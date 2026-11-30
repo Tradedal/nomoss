@@ -2,6 +2,41 @@ import { Data, Schema } from "effect";
 import type { HttpMethod } from "effect/http";
 import type { HttpApiSchema } from "effect/http-api";
 
+const AwsQueryMember = Schema.Struct({
+  name: Schema.NonEmptyString,
+  target: Schema.optionalKey(Schema.NonEmptyString),
+  xmlName: Schema.optionalKey(Schema.NonEmptyString),
+  xmlFlattened: Schema.optionalKey(Schema.Literal(true)),
+  xmlAttribute: Schema.optionalKey(Schema.Literal(true)),
+});
+
+/**
+ * The AwsQueryShapes schema checks the wire bindings before code generation.
+ * A list has one item binding, and a map has separate key and value bindings.
+ * A target name allows operations to share an aggregate without repeating its members.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Query key resolution)
+ */
+export const AwsQueryShapes = Schema.Record(
+  Schema.String,
+  Schema.Union([
+    Schema.Struct({
+      type: Schema.Literals(["structure", "union"]),
+      members: Schema.Array(AwsQueryMember),
+    }),
+    Schema.Struct({
+      type: Schema.Literal("list"),
+      members: Schema.Tuple([AwsQueryMember]),
+    }),
+    Schema.Struct({
+      type: Schema.Literal("map"),
+      members: Schema.Tuple([AwsQueryMember, AwsQueryMember]),
+    }),
+  ]),
+);
+
+export type AwsQueryShapes = typeof AwsQueryShapes.Type;
+
 /**
  * The AwsCompiledRoute schema lets regions share a result from Smithy's
  * `RuleEvaluator.evaluate` when their address and signing rules agree.

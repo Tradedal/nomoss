@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.HttpChecksumTrait;
 import software.amazon.smithy.aws.traits.customizations.S3UnwrappedXmlOutputTrait;
-import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
 import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
@@ -549,8 +548,7 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
       var model = context.getModel();
       var service = model.expectShape(context.getConfig().getService());
       var shape = context.getShape();
-      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID))
-          || !isXmlContainer(shape)) {
+      if (!service.hasTrait(RestXmlTrait.ID) || !isXmlContainer(shape)) {
         return builder;
       }
 

@@ -6,11 +6,6 @@ export {
   awsJsonRpcEmptyOutput,
   optionalRestJsonMember,
 } from "./awsJsonCodecs.js";
-export {
-  awsQueryEmptyOutput,
-  awsQueryForm,
-  awsQueryOutput,
-} from "./awsQueryCodecs.js";
 export { awsRestXmlOutput } from "./awsRestXmlCodecs.js";
 
 /**

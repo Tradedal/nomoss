@@ -40,6 +40,7 @@ import {
   type AwsStreamingOutput,
 } from "./awsClientModel.js";
 import { AwsEventStream } from "./awsEventStream.js";
+import { AwsQueryCodec } from "./awsQueryCodec.js";
 import { awsHttpEndpoint, awsHttpRequest } from "./awsHttpContract.js";
 import { AwsRequestSigner, awsRequestSignerLayer } from "./awsRequestSigner.js";
 import {
@@ -47,6 +48,7 @@ import {
   awsResponseDecoderLayer,
 } from "./awsResponseDecoder.js";
 import { AwsRetryPolicy } from "./awsRetryPolicy.js";
+import { AwsXmlCodec } from "./awsXmlCodec.js";
 import { awsPartitions } from "./generated/partitions.js";
 
 /**
@@ -485,6 +487,8 @@ export class AwsClient extends Context.Service<AwsClient>()(
       const transport = yield* AwsHttpTransport;
       const retry = yield* AwsRetryPolicy;
       const eventStream = yield* AwsEventStream;
+      const queryCodec = yield* AwsQueryCodec;
+      const xmlCodec = yield* AwsXmlCodec;
       const random = yield* SecureRandom.SecureRandom;
 
       const wireHeaders = Schema.Record(Schema.String, Schema.String);
@@ -916,6 +920,8 @@ export class AwsClient extends Context.Service<AwsClient>()(
 
       return {
         prefixHeaders,
+        queryCodec,
+        xmlCodec,
         prepareInput,
         encodeRequest,
         prepareCall,
@@ -942,6 +948,8 @@ export const awsClientLayer = Layer.effect(AwsClient, AwsClient.make).pipe(
   Layer.provide([
     AwsHttpTransport.layer,
     AwsEventStream.layer,
+    AwsQueryCodec.layer,
+    AwsXmlCodec.layer,
     Layer.effect(AwsRetryPolicy, AwsRetryPolicy.make),
     SecureRandom.layerWebCrypto,
   ]),

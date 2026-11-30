@@ -797,28 +797,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
           Match.exhaustive,
         );
 
-      /**
-       * The queryResponseExpression method reads the output under
-       * `GetCallerIdentityResult` for a GetCallerIdentity response. AWS
-       * sends `ResponseMetadata` beside that result, outside the modeled output.
-       *
-       * @see AWS Query protocol, "Response serialization".
-       * @see Effect Schema.decodeTo.
-       */
-      const queryResponseExpression = (
-        name: string,
-        output: ts.Expression,
-        layout: XmlSchema,
-      ) => {
-        const modeled = Option.getOrElse(
-          xmlDocumentExpression(layout, output),
-          () => output,
-        );
-
-        return call(identifier("awsQueryOutput"), [literal(name), modeled]);
-      };
-
-      return { responseExpression, queryResponseExpression };
+      return { responseExpression };
     }),
   },
 ) {}

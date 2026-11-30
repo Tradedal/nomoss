@@ -36,25 +36,14 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
   "nomoss/tools/awsCloudControl/openApi/AwsOpenApi",
   {
     make: Effect.sync(() => {
-      /**
-       * The collectSchemaDefinitions service method supplies the definitions
-       * needed to compile all selected operations together. Conflicting
-       * definitions with the same component name fail before emission because
-       * the generated module can provide only one schema under that name.
-       */
-      const collectSchemaDefinitions = Effect.fn(
-        "AwsOpenApi.collectSchemaDefinitions",
-      )(function* (documents: ReadonlyArray<AwsOpenApiDocument>) {
-        const components = Arr.groupBy(
-          Arr.flatMap(documents, (document) =>
-            Record.toEntries(document.components.schemas),
-          ),
-          ([name]) => name,
-        );
+      const collectDefinitions = <A extends Schema.Json>(
+        entries: ReadonlyArray<readonly [string, A]>,
+      ) => {
+        const components = Arr.groupBy(entries, ([name]) => name);
 
-        const equivalent = Schema.toEquivalence(Schema.JsonObject);
+        const equivalent = Schema.toEquivalence(Schema.Json);
 
-        const entries = yield* Effect.forEach(
+        return Effect.forEach(
           Record.toEntries(components),
           ([name, definitions]) => {
             const first = definitions[0][1];
@@ -69,16 +58,34 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
                 () =>
                   new OperationCatalogError({
                     source: name,
-                    message: `Conflicting component definitions for ${name} cannot share a generated schema`,
+                    message: `Conflicting definitions for ${name} cannot share a generated binding`,
                   }),
               ),
             );
           },
+        ).pipe(Effect.map(Record.fromEntries));
+      };
+
+      /**
+       * The collectSchemaDefinitions service method lets operations share a
+       * component and its Query bindings. It rejects conflicting definitions
+       * because each name refers to one declaration in a generated client.
+       */
+      const collectSchemaDefinitions = Effect.fn(
+        "AwsOpenApi.collectSchemaDefinitions",
+      )(function* (documents: ReadonlyArray<AwsOpenApiDocument>) {
+        const definitions: JsonSchema.Definitions = yield* collectDefinitions(
+          Arr.flatMap(documents, (document) =>
+            Record.toEntries(document.components.schemas),
+          ),
+        );
+        const queryShapes = yield* collectDefinitions(
+          Arr.flatMap(documents, (document) =>
+            Record.toEntries(document["x-aws-query-shapes"] ?? {}),
+          ),
         );
 
-        const definitions: JsonSchema.Definitions = Record.fromEntries(entries);
-
-        return definitions;
+        return { definitions, queryShapes };
       });
 
       /**

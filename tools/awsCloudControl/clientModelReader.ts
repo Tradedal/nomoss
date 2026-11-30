@@ -409,7 +409,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             );
           });
 
-          const definitions =
+          const { definitions, queryShapes } =
             yield* openApi.collectSchemaDefinitions(providerDocuments);
 
           const discovered = yield* Effect.forEach(
@@ -455,36 +455,39 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             AwsOpenApiInvocation["errors"][number]
           >();
 
-          const queryProtocol = Option.liftPredicate(
-            serviceDefinition.protocol,
-            (protocol) => protocol === "awsQuery",
+          const query = yield* Match.value(serviceDefinition).pipe(
+            Match.when({ protocol: "awsQuery" }, () =>
+              Effect.gen(function* () {
+                yield* Effect.forEach(operations, ({ input, output }) =>
+                  Effect.forEach(
+                    [input, ...Option.toArray(Option.fromNullOr(output))],
+                    (name) =>
+                      Effect.fromOption(
+                        Record.get(queryShapes, name),
+                        () =>
+                          new AwsClientModelReaderError({
+                            message: `Missing AWS Query binding for ${name}`,
+                          }),
+                      ),
+                  ),
+                );
+
+                return Option.some(queryShapes);
+              }),
+            ),
+            Match.orElse(() => Effect.succeed(Option.none())),
           );
 
           const prepared = yield* Effect.forEach(operations, (operation) =>
             Effect.try(() =>
-              Result.gen(function* () {
-                const restXml = yield* Result.transposeMapOption(
-                  Option.fromUndefinedOr(operation.restXml),
-                  (bindings) =>
-                    xml.readOperation(operation, bindings, readDocument),
-                );
-                const query = yield* Result.transposeMapOption(
-                  queryProtocol,
-                  () =>
-                    Result.all({
-                      input: readDocument(operation.input),
-                      output: Result.transposeMapOption(
-                        Option.fromNullOr(operation.output),
-                        readDocument,
-                      ),
-                    }),
-                );
-
-                return { restXml, query };
-              }),
+              Result.transposeMapOption(
+                Option.fromUndefinedOr(operation.restXml),
+                (bindings) =>
+                  xml.readOperation(operation, bindings, readDocument),
+              ),
             ).pipe(
               Effect.flatMap(Effect.fromResult),
-              Effect.map(({ restXml, query }) => {
+              Effect.map((restXml) => {
                 Arr.forEach(operation.errors, (error) =>
                   MutableHashMap.modifyAt(
                     errors,
@@ -495,7 +498,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
 
                 return Struct.assign(operation, {
                   xml: Option.getOrUndefined(restXml),
-                  queryLayout: Option.getOrUndefined(query),
                 });
               }),
             ),
@@ -505,6 +507,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             service: serviceDefinition,
             operations: prepared,
             schemas,
+            query,
             errors: Arr.fromIterable(MutableHashMap.values(errors)),
           };
         },

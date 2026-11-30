@@ -24,6 +24,7 @@ import {
   identifier,
   literal,
   property,
+  strings,
 } from "../codegen/typeScriptNodes.js";
 import type { AwsClientModel } from "./clientModelReader.js";
 import { AwsHttpRequestDefinition } from "./httpRequestDefinition.js";
@@ -136,12 +137,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         "@nomoss/aws/http-operation",
         "AwsXml",
       );
-      const queryEmptyOutputImport = namedImport("@nomoss/aws/http-operation", [
-        "awsQueryEmptyOutput",
-      ]);
-      const queryFormImport = namedImport("@nomoss/aws/http-operation", [
-        "awsQueryForm",
-      ]);
+      const queryShapes = identifier("queryShapes");
 
       const documented = <Node extends ts.Node>(
         node: Node,
@@ -296,7 +292,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         // document needs a codec for the modeled root element before the
         // method can return its contents. See Effect HttpApiSchema (Empty)
         // and Smithy IDL, Protocol traits (xmlName).
-        const response = Match.value(operation).pipe(
+        const response = Match.value({ ...operation, protocol }).pipe(
           Match.when({ xml: Match.defined }, ({ xml, successStatus }) => {
             const expression = xmlResponses.responseExpression(
               xml,
@@ -321,24 +317,30 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
             return { expression, imports };
           }),
-          Match.when({ queryLayout: Match.defined }, ({ queryLayout, name }) =>
-            Option.match(queryLayout.output, {
-              onNone: () => ({
-                expression: call(identifier("awsQueryEmptyOutput"), [
-                  literal(name),
-                ]),
-                imports: [queryEmptyOutputImport],
-              }),
-              onSome: (layout) => ({
-                expression: xmlResponses.queryResponseExpression(
-                  name,
-                  outputSchema,
-                  layout,
+          Match.when({ protocol: "awsQuery" }, ({ name, output }) => {
+            const result = Option.fromNullOr(output);
+            const path = Arr.prepend(
+              Option.toArray(Option.map(result, () => `${name}Result`)),
+              `${name}Response`,
+            );
+            const layout = Option.map(result, (target) =>
+              factory.createObjectLiteralExpression([
+                property("shapes", queryShapes),
+                property("target", literal(target)),
+              ]),
+            );
+
+            return {
+              expression: call(
+                access(access("aws", "xmlCodec"), "response"),
+                Arr.appendAll(
+                  [outputSchema, literal("text/xml"), strings(path)],
+                  Option.toArray(layout),
                 ),
-                imports: [xmlOutputImport],
-              }),
-            }),
-          ),
+              ),
+              imports: [],
+            };
+          }),
           Match.when({ output: Match.string }, () => ({
             expression: outputSchema,
             imports: [],
@@ -363,10 +365,27 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           (xml) => requests.restXmlFields(input, xml, withRest),
         );
 
-        const queryRequest = Option.map(
-          Option.fromUndefinedOr(operation.queryLayout),
-          ({ input: layout }) =>
-            requests.queryFields(operation.name, version, input, layout),
+        const queryRequest = Option.liftPredicate(
+          protocol,
+          (protocol) => protocol === "awsQuery",
+        ).pipe(
+          Option.map(() =>
+            factory.createObjectLiteralExpression(
+              [
+                property(
+                  "payload",
+                  call(access(access("aws", "queryCodec"), "form"), [
+                    input,
+                    literal(operation.name),
+                    literal(version),
+                    queryShapes,
+                    literal(operation.input),
+                  ]),
+                ),
+              ],
+              true,
+            ),
+          ),
         );
         const requestFields = queryRequest.pipe(
           Option.orElse(() =>
@@ -399,14 +418,16 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
         // A prefixed header codec is available from the acquired AwsClient.
         // Keep its operation in the factory that binds the resulting method.
-        const requiresClient = Option.exists(
-          Option.fromUndefinedOr(operation.xml),
-          ({ requestPrefixHeaders, response }) =>
-            (Option.isSome(xmlRequest) &&
-              Option.isSome(requestPrefixHeaders)) ||
-            ((response._tag === "Headers" || response._tag === "Stream") &&
-              Option.isSome(response.prefixHeaders)),
-        );
+        const requiresClient =
+          protocol === "awsQuery" ||
+          Option.exists(
+            Option.fromUndefinedOr(operation.xml),
+            ({ requestPrefixHeaders, response }) =>
+              (Option.isSome(xmlRequest) &&
+                Option.isSome(requestPrefixHeaders)) ||
+              ((response._tag === "Headers" || response._tag === "Stream") &&
+                Option.isSome(response.prefixHeaders)),
+          );
 
         const events = Option.fromUndefinedOr(operation.xml).pipe(
           Option.map(({ response }) => response),
@@ -422,9 +443,6 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               Option.map(({ imports }) => imports),
               Option.filter((names) => Arr.isReadonlyArrayNonEmpty(names)),
               Option.map(() => xmlOutputImport),
-            ),
-            Option.liftPredicate(queryFormImport, () =>
-              Option.isSome(queryRequest),
             ),
             Option.liftPredicate(
               httpApiSchemaImport,
@@ -731,8 +749,16 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           })),
         );
 
+        const query = Option.map(model.query, (shapes) =>
+          constant(
+            "queryShapes",
+            jsonExpression(shapes),
+            factory.createTypeReferenceNode("AwsQueryShapes"),
+          ),
+        );
         const declarations = Arr.flatten([
           files.declarations,
+          Option.toArray(query),
           plan.declarations,
           [
             clientDeclaration(
@@ -751,6 +777,11 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           ],
           plan.imports,
           files.imports,
+          Option.toArray(
+            Option.map(query, () =>
+              namedImport("@nomoss/aws/model", ["AwsQueryShapes"], true),
+            ),
+          ),
         ]);
 
         const definition: ClientModuleDefinition = {

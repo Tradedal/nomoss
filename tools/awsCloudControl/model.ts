@@ -1,5 +1,6 @@
 import {
   AwsPagination,
+  AwsQueryShapes,
   AwsServiceDefinition,
   AwsXmlBindings,
 } from "@nomoss/aws/model";
@@ -184,6 +185,7 @@ export const AwsOpenApiDocument = Schema.Struct({
   info: Schema.Struct({ title: Schema.String, version: Schema.String }),
   components: Schema.Struct({ schemas: Schema.Record(Identifier, JsonObject) }),
   "x-aws-service": AwsOpenApiService,
+  "x-aws-query-shapes": Schema.optionalKey(AwsQueryShapes),
 });
 
 export type AwsOpenApiDocument = typeof AwsOpenApiDocument.Type;

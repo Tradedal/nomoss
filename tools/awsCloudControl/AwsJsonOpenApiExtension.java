@@ -27,11 +27,14 @@ import software.amazon.smithy.model.knowledge.HttpBinding;
 import software.amazon.smithy.model.knowledge.HttpBindingIndex;
 import software.amazon.smithy.model.knowledge.PaginatedIndex;
 import software.amazon.smithy.model.knowledge.OperationIndex;
+import software.amazon.smithy.model.neighbor.Walker;
 import software.amazon.smithy.model.node.ArrayNode;
 import software.amazon.smithy.model.node.Node;
 import software.amazon.smithy.model.node.ObjectNode;
+import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ServiceShape;
+import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.shapes.ShapeId;
 import software.amazon.smithy.model.shapes.StructureShape;
 import software.amazon.smithy.model.traits.ErrorTrait;
@@ -42,6 +45,9 @@ import software.amazon.smithy.model.traits.RetryableTrait;
 import software.amazon.smithy.model.traits.TimestampFormatTrait;
 import software.amazon.smithy.model.traits.Trait;
 import software.amazon.smithy.model.traits.UnitTypeTrait;
+import software.amazon.smithy.model.traits.XmlAttributeTrait;
+import software.amazon.smithy.model.traits.XmlFlattenedTrait;
+import software.amazon.smithy.model.traits.XmlNameTrait;
 import software.amazon.smithy.model.traits.XmlNamespaceTrait;
 import software.amazon.smithy.openapi.OpenApiConfig;
 import software.amazon.smithy.openapi.fromsmithy.Context;
@@ -616,6 +622,79 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           .build();
 
       builder.putExtension("x-aws-service", metadata);
+
+      if (protocol instanceof AwsQueryTrait) {
+        builder.putExtension("x-aws-query-shapes", queryShapes(context));
+      }
+    }
+
+    /**
+     * The queryShapes mapper retains collection identities from the projected
+     * model because Smithy's DefaultRefStrategy inlines collections into their
+     * OpenAPI uses. Both Query codecs can refer to the same modeled member
+     * binding even when a collection appears in several operations.
+     * OperationShape#getInputShape supplies Unit for an operation whose
+     * input has no relationship in Walker.
+     *
+     * @see software.amazon.smithy.openapi.fromsmithy.Context#getPointer
+     * @see software.amazon.smithy.model.neighbor.Walker#walkShapes
+     * @see refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Query key resolution)
+     */
+    private static ObjectNode queryShapes(Context<? extends Trait> context) {
+      var model = context.getModel();
+      var connected = new Walker(model).walkShapes(context.getService());
+      var unitInput = connected.stream().flatMap(shape -> shape.asOperationShape().stream())
+          .map(OperationShape::getInputShape)
+          .filter(UnitTypeTrait.UNIT::equals)
+          .findFirst()
+          .map(model::expectShape);
+
+      return Stream.concat(connected.stream(), unitInput.stream()).distinct()
+          .filter(AwsServiceMetadata::isQueryAggregate)
+          .sorted()
+          .collect(ObjectNode.collectStringKeys(
+              shape -> queryComponent(context, shape),
+              shape -> Node.objectNodeBuilder()
+                  .withMember("type", shape.isSetShape() ? "list" : shape.getType().toString())
+                  .withMember("members", queryMembers(shape).stream()
+                      .map(member -> queryMember(context, member))
+                      .collect(ArrayNode.collect()))
+                  .build()));
+    }
+
+    private static boolean isQueryAggregate(Shape shape) {
+      return switch (shape.getType()) {
+        case STRUCTURE, UNION, LIST, SET, MAP -> true;
+        default -> false;
+      };
+    }
+
+    private static Collection<MemberShape> queryMembers(Shape shape) {
+      return shape.asMapShape()
+          .<Collection<MemberShape>>map(map -> List.of(map.getKey(), map.getValue()))
+          .orElseGet(shape::members);
+    }
+
+    private static String queryComponent(Context<? extends Trait> context, Shape shape) {
+      String pointer = context.getPointer(shape);
+      return pointer.substring(pointer.lastIndexOf('/') + 1);
+    }
+
+    private static ObjectNode queryMember(Context<? extends Trait> context, MemberShape member) {
+      var model = context.getModel();
+      var target = model.expectShape(member.getTarget());
+      var aggregate = Optional.of(target).filter(AwsServiceMetadata::isQueryAggregate)
+          .map(shape -> Node.from(queryComponent(context, shape)));
+
+      return Node.objectNodeBuilder()
+          .withMember("name", member.getMemberName())
+          .withOptionalMember("target", aggregate)
+          .withOptionalMember("xmlName", member.getMemberTrait(model, XmlNameTrait.class))
+          .withOptionalMember("xmlFlattened",
+              member.getTrait(XmlFlattenedTrait.class).map(trait -> Node.from(true)))
+          .withOptionalMember("xmlAttribute",
+              member.getTrait(XmlAttributeTrait.class).map(trait -> Node.from(true)))
+          .build();
     }
 
     /**
