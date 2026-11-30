@@ -261,6 +261,38 @@ export const MessageAttributeValue = Schema.StructWithRest(
 
 export type MessageAttributeValue = typeof MessageAttributeValue.Type;
 
+export const MessageBodyAttributeMap = Schema.Record(
+  Schema.String,
+  MessageAttributeValue,
+).check(
+  Schema.isPropertyNames(Schema.String).annotate({
+    expected: "an object with property names matching the schema",
+    identifier: "MessageBodyAttributeMap",
+  }),
+);
+
+export type MessageBodyAttributeMap = typeof MessageBodyAttributeMap.Type;
+
+export const Message = Schema.StructWithRest(
+  Schema.Struct({
+    MessageId: Schema.optionalKey(Schema.String),
+    ReceiptHandle: Schema.optionalKey(Schema.String),
+    MD5OfBody: Schema.optionalKey(Schema.String),
+    Body: Schema.optionalKey(Schema.String),
+    Attributes: Schema.optionalKey(MessageSystemAttributeMap),
+    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
+    MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "Message" });
+
+export type Message = typeof Message.Type;
+
 export const MessageSystemAttributeValue = Schema.StructWithRest(
   Schema.Struct({
     StringValue: Schema.optionalKey(Schema.String),
@@ -284,38 +316,6 @@ export const MessageSystemAttributeValue = Schema.StructWithRest(
 export type MessageSystemAttributeValue =
   typeof MessageSystemAttributeValue.Type;
 
-export const SendMessageBatchResultEntry = Schema.StructWithRest(
-  Schema.Struct({
-    Id: Schema.String,
-    MessageId: Schema.String,
-    MD5OfMessageBody: Schema.String,
-    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
-    MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
-    SequenceNumber: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "SendMessageBatchResultEntry" });
-
-export type SendMessageBatchResultEntry =
-  typeof SendMessageBatchResultEntry.Type;
-
-export const MessageBodyAttributeMap = Schema.Record(
-  Schema.String,
-  MessageAttributeValue,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MessageBodyAttributeMap",
-  }),
-);
-
-export type MessageBodyAttributeMap = typeof MessageBodyAttributeMap.Type;
-
 export const MessageBodySystemAttributeMap = Schema.Record(
   Schema.String,
   MessageSystemAttributeValue,
@@ -328,26 +328,6 @@ export const MessageBodySystemAttributeMap = Schema.Record(
 
 export type MessageBodySystemAttributeMap =
   typeof MessageBodySystemAttributeMap.Type;
-
-export const Message = Schema.StructWithRest(
-  Schema.Struct({
-    MessageId: Schema.optionalKey(Schema.String),
-    ReceiptHandle: Schema.optionalKey(Schema.String),
-    MD5OfBody: Schema.optionalKey(Schema.String),
-    Body: Schema.optionalKey(Schema.String),
-    Attributes: Schema.optionalKey(MessageSystemAttributeMap),
-    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
-    MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "Message" });
-
-export type Message = typeof Message.Type;
 
 export const SendMessageBatchRequestEntry = Schema.StructWithRest(
   Schema.Struct({
@@ -373,6 +353,26 @@ export const SendMessageBatchRequestEntry = Schema.StructWithRest(
 
 export type SendMessageBatchRequestEntry =
   typeof SendMessageBatchRequestEntry.Type;
+
+export const SendMessageBatchResultEntry = Schema.StructWithRest(
+  Schema.Struct({
+    Id: Schema.String,
+    MessageId: Schema.String,
+    MD5OfMessageBody: Schema.String,
+    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
+    MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
+    SequenceNumber: Schema.optionalKey(Schema.String),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "SendMessageBatchResultEntry" });
+
+export type SendMessageBatchResultEntry =
+  typeof SendMessageBatchResultEntry.Type;
 
 export const AddPermissionRequest = Schema.StructWithRest(
   Schema.Struct({
@@ -2381,342 +2381,131 @@ export const sqsService: AwsServiceDefinition = {
   version: "2012-11-05",
   protocol: "awsJson1_0",
   signingName: "sqs",
-  endpointRules: {
-    version: "1.0",
-    parameters: {
-      Region: {
-        type: "string",
-        required: false,
-      },
-      UseDualStack: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      UseFIPS: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      Endpoint: {
-        type: "string",
-        required: false,
-      },
-    },
-    rules: [
+  routes: {
+    standard: [
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Endpoint",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseFIPS",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: FIPS and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseDualStack",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: Dualstack and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [],
-            endpoint: {
-              url: {
-                ref: "Endpoint",
-              },
-              properties: {},
-              headers: {},
-            },
-            type: "endpoint",
-          },
-        ],
-        type: "tree",
+        locations: ["aws", "aws-us-gov"],
+        url: "https://sqs.{region}.amazonaws.com",
       },
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Region",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "aws.partition",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                ],
-                assign: "PartitionResult",
-              },
-            ],
-            rules: [
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://sqs-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS and DualStack are enabled, but this partition does not support one or both",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                          true,
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [
-                          {
-                            fn: "stringEquals",
-                            argv: [
-                              {
-                                fn: "getAttr",
-                                argv: [
-                                  {
-                                    ref: "PartitionResult",
-                                  },
-                                  "name",
-                                ],
-                              },
-                              "aws-us-gov",
-                            ],
-                          },
-                        ],
-                        endpoint: {
-                          url: "https://sqs.{Region}.amazonaws.com",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://sqs-fips.{Region}.{PartitionResult#dnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS is enabled but this partition does not support FIPS",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://sqs.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "DualStack is enabled but this partition does not support DualStack",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [],
-                endpoint: {
-                  url: "https://sqs.{Region}.{PartitionResult#dnsSuffix}",
-                  properties: {},
-                  headers: {},
-                },
-                type: "endpoint",
-              },
-            ],
-            type: "tree",
-          },
-        ],
-        type: "tree",
+        locations: ["aws-cn"],
+        url: "https://sqs.{region}.amazonaws.com.cn",
       },
       {
-        conditions: [],
-        error: "Invalid Configuration: Missing Region",
-        type: "error",
+        locations: ["aws-iso"],
+        url: "https://sqs.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://sqs.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://sqs.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://sqs.{region}.amazonaws.eu",
+      },
+    ],
+    fips: [
+      {
+        locations: ["aws"],
+        url: "https://sqs-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-us-gov"],
+        url: "https://sqs.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://sqs-fips.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://sqs-fips.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://sqs-fips.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://sqs-fips.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://sqs-fips.{region}.amazonaws.eu",
+      },
+    ],
+    dualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://sqs.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://sqs.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://sqs.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://sqs.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://sqs.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://sqs.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    fipsDualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://sqs-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://sqs-fips.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://sqs-fips.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://sqs-fips.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://sqs-fips.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://sqs-fips.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    custom: [
+      {
+        locations: [
+          "aws",
+          "aws-us-gov",
+          "aws-cn",
+          "aws-iso",
+          "aws-iso-b",
+          "aws-iso-f",
+          "aws-eusc",
+        ],
+        url: "{url}",
       },
     ],
   },
+  awsQueryCompatible: true,
 };
 
 /** The makeSQSClient Effect gives callers access to SQS with the region and credentials configured in their AWS runtime. */

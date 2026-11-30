@@ -1,5 +1,4 @@
 import { Schema } from "effect";
-import { AwsAttributeResourceMapping } from "../../providers/aws/management/resourceConfiguration.js";
 import {
   CloudFormationRelationshipsSchema,
   type RegistryResourceSchema,
@@ -8,23 +7,6 @@ import type { AwsResourceMetadata } from "../awsResources/awsResourceMetadata.js
 import { SourceCorrection } from "../codegen/correctionSchemas.js";
 import type { ResourceOutputCatalog } from "../codegen/resourceSchemas.js";
 import { SpecificationFile } from "../codegen/sourceSchemas.js";
-
-/**
- * The AwsResourceLifecycleHints schema records the API choices that Registry
- * definitions do not describe. The generator combines these choices with
- * imported identity and tagging metadata and the original Registry properties.
- */
-export const AwsResourceLifecycleHints = Schema.Struct({
-  operations: AwsAttributeResourceMapping.fields.operations,
-  nameProperty: Schema.NonEmptyString,
-  fifoProperty: Schema.optionalKey(Schema.NonEmptyString),
-  createTagsParameter: Schema.NonEmptyString,
-  outputAttributes: AwsAttributeResourceMapping.fields.outputAttributes,
-  missingErrors: AwsAttributeResourceMapping.fields.missingErrors,
-  resets: Schema.Record(Schema.String, Schema.Json),
-  attributeMapSchema: Schema.NonEmptyString,
-  tagMapSchema: Schema.NonEmptyString,
-});
 
 /**
  * The AwsServiceResourceManifest schema pins the Registry and Smithy source
@@ -45,7 +27,6 @@ export const AwsServiceResourceManifest = Schema.Struct({
     Schema.fieldsAssign({ region: Schema.NonEmptyString }),
   ),
   relationships: Schema.optionalKey(SpecificationFile),
-  lifecycle: Schema.optionalKey(AwsResourceLifecycleHints),
 });
 
 export type AwsServiceResourceManifest = typeof AwsServiceResourceManifest.Type;

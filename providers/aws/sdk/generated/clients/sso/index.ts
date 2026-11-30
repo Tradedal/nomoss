@@ -205,339 +205,127 @@ export const ssoService: AwsServiceDefinition = {
   version: "2019-06-10",
   protocol: "restJson1",
   signingName: "awsssoportal",
-  endpointRules: {
-    version: "1.0",
-    parameters: {
-      Region: {
-        type: "string",
-        required: false,
-      },
-      UseDualStack: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      UseFIPS: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      Endpoint: {
-        type: "string",
-        required: false,
-      },
-    },
-    rules: [
+  routes: {
+    standard: [
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Endpoint",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseFIPS",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: FIPS and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseDualStack",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: Dualstack and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [],
-            endpoint: {
-              url: {
-                ref: "Endpoint",
-              },
-              properties: {},
-              headers: {},
-            },
-            type: "endpoint",
-          },
-        ],
-        type: "tree",
+        locations: ["aws", "aws-us-gov"],
+        url: "https://portal.sso.{region}.amazonaws.com",
       },
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Region",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "aws.partition",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                ],
-                assign: "PartitionResult",
-              },
-            ],
-            rules: [
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://portal.sso-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS and DualStack are enabled, but this partition does not support one or both",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                          true,
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [
-                          {
-                            fn: "stringEquals",
-                            argv: [
-                              {
-                                fn: "getAttr",
-                                argv: [
-                                  {
-                                    ref: "PartitionResult",
-                                  },
-                                  "name",
-                                ],
-                              },
-                              "aws-us-gov",
-                            ],
-                          },
-                        ],
-                        endpoint: {
-                          url: "https://portal.sso.{Region}.amazonaws.com",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://portal.sso-fips.{Region}.{PartitionResult#dnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS is enabled but this partition does not support FIPS",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://portal.sso.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "DualStack is enabled but this partition does not support DualStack",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [],
-                endpoint: {
-                  url: "https://portal.sso.{Region}.{PartitionResult#dnsSuffix}",
-                  properties: {},
-                  headers: {},
-                },
-                type: "endpoint",
-              },
-            ],
-            type: "tree",
-          },
-        ],
-        type: "tree",
+        locations: ["aws-cn"],
+        url: "https://portal.sso.{region}.amazonaws.com.cn",
       },
       {
-        conditions: [],
-        error: "Invalid Configuration: Missing Region",
-        type: "error",
+        locations: ["aws-iso"],
+        url: "https://portal.sso.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://portal.sso.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://portal.sso.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://portal.sso.{region}.amazonaws.eu",
+      },
+    ],
+    fips: [
+      {
+        locations: ["aws"],
+        url: "https://portal.sso-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-us-gov"],
+        url: "https://portal.sso.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://portal.sso-fips.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://portal.sso-fips.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://portal.sso-fips.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://portal.sso-fips.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://portal.sso-fips.{region}.amazonaws.eu",
+      },
+    ],
+    dualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://portal.sso.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://portal.sso.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://portal.sso.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://portal.sso.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://portal.sso.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://portal.sso.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    fipsDualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://portal.sso-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://portal.sso-fips.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://portal.sso-fips.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://portal.sso-fips.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://portal.sso-fips.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://portal.sso-fips.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    custom: [
+      {
+        locations: [
+          "aws",
+          "aws-us-gov",
+          "aws-cn",
+          "aws-iso",
+          "aws-iso-b",
+          "aws-iso-f",
+          "aws-eusc",
+        ],
+        url: "{url}",
       },
     ],
   },

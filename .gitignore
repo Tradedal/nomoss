@@ -46,8 +46,10 @@ jspm_packages/
 !/.github/workflows/upgrade-main.yml
 !/.github/pull_request_template.md
 !/providers/aws/sdk/package.json
+!/providers/aws/sdk/tsconfig.build.json
 .nomoss/
 refs/
+/providers/aws/sdk/dist/
 !/tsconfig.json
 !/.release-please-manifest.json
 !/release-please-config.json

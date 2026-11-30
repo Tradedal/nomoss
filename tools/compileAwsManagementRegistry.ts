@@ -6,22 +6,13 @@ import {
   Effect,
   FileSystem,
   Layer,
-  Match,
   Option,
   Order,
   Path,
   Record,
   String as Str,
 } from "effect";
-import {
-  Node,
-  Project,
-  type SourceFile,
-  SyntaxKind,
-  ts,
-  VariableDeclarationKind,
-} from "ts-morph";
-import { call, identifier, literal, print } from "./codegen/typeScriptNodes.js";
+import { Node, Project, type SourceFile } from "ts-morph";
 import {
   TypeScriptModulePublisher,
   typeScriptModulePublisherLayer,
@@ -35,12 +26,11 @@ const registryPath = `${generatedRoot}/managementRegistry.ts`;
 type ManagementDirectory = "mappings" | "operations";
 
 interface ManagementRegistration {
-  readonly key: string;
   readonly declarationPath: string;
   readonly sourcePath: string;
   readonly moduleSpecifier: string;
   readonly exportName: string;
-  readonly directory: ManagementDirectory;
+  readonly localName: string;
 }
 
 class AwsManagementRegistrationInvalid extends Data.TaggedError(
@@ -48,19 +38,11 @@ class AwsManagementRegistrationInvalid extends Data.TaggedError(
 )<{ readonly message: string }> {}
 
 /**
- * The mappingExport pattern extracts "GroupPolicy" from
- * "makeGroupPolicyManagement" to identify the resource in saved state.
- * An export such as "iamLifecycleSettings" can share the module without
- * a registry entry.
+ * The managementExport pattern finds the resource name in exports such as
+ * "GroupPolicyManagement". An export such as "iamLifecycleSettings" can
+ * share the module without identifying a managed resource.
  */
-const mappingExport = /^make([A-Z][A-Za-z0-9]*)Management$/;
-
-/**
- * The operationExport pattern extracts "AccessKey" from
- * "AccessKeyManagement" so the registry can select the service constructor.
- * An error class such as "ResourceIdentityMismatch" has no registry entry.
- */
-const operationExport = /^([A-Z][A-Za-z0-9]*)Management$/;
+const managementExport = /^([A-Z][A-Za-z0-9]*)Management$/;
 
 /**
  * The sourceExtension pattern converts "group.ts" to "group.js" for the
@@ -68,7 +50,7 @@ const operationExport = /^([A-Z][A-Za-z0-9]*)Management$/;
  */
 const sourceExtension = /\.ts$/;
 
-const exportedMappings = (source: SourceFile) => {
+const exportedConstants = (source: SourceFile) => {
   const exports = Arr.filter(source.getVariableStatements(), (statement) =>
     statement.hasExportKeyword(),
   );
@@ -83,7 +65,7 @@ const exportedMappings = (source: SourceFile) => {
   );
 };
 
-const exportedOperations = (source: SourceFile) => {
+const exportedClasses = (source: SourceFile) => {
   const exports = Arr.filter(source.getClasses(), (declaration) =>
     declaration.hasExportKeyword(),
   );
@@ -95,128 +77,44 @@ const exportedOperations = (source: SourceFile) => {
 
 const registrationOrder = Order.mapInput(
   Order.String,
-  (registration: ManagementRegistration) => registration.key,
+  (registration: ManagementRegistration) => registration.declarationPath,
 );
-
-const loaderDeclaration = (
-  registration: ManagementRegistration,
-  importKeyword: ts.Expression,
-) => {
-  const factory = ts.factory;
-  const key = literal(registration.key);
-  const module = identifier("module");
-  const exported = factory.createPropertyAccessExpression(
-    module,
-    registration.exportName,
-  );
-
-  const definition = Match.value(registration.directory).pipe(
-    Match.when("mappings", () => exported),
-    Match.when("operations", () =>
-      factory.createPropertyAccessExpression(exported, "make"),
-    ),
-    Match.exhaustive,
-  );
-
-  const loadModule = call(importKeyword, [
-    literal(registration.moduleSpecifier),
-  ]);
-
-  ts.addSyntheticLeadingComment(
-    loadModule,
-    ts.SyntaxKind.SingleLineCommentTrivia,
-    " biome-ignore lint/plugin: Defer this import until a stack command requests the saved resource type.",
-    true,
-  );
-
-  const arrow = (
-    parameters: ReadonlyArray<ts.ParameterDeclaration>,
-    body: ts.Expression,
-  ) =>
-    factory.createArrowFunction(
-      undefined,
-      undefined,
-      parameters,
-      undefined,
-      undefined,
-      body,
-    );
-
-  const load = arrow([], loadModule);
-  const select = arrow(
-    [factory.createParameterDeclaration(undefined, undefined, module)],
-    definition,
-  );
-
-  const loader = call(identifier("loadAwsManagementDefinition"), [
-    key,
-    load,
-    select,
-  ]);
-
-  return factory.createPropertyAssignment(key, loader);
-};
 
 const renderRegistry = (
   registrations: ReadonlyArray<ManagementRegistration>,
-  importKeyword: ts.Expression,
 ) => {
   const project = new Project({ useInMemoryFileSystem: true });
   const source = project.createSourceFile(registryPath);
 
-  const entries = Arr.map(
-    Arr.sort(registrations, registrationOrder),
-    (registration) => loaderDeclaration(registration, importKeyword),
+  const ordered = Arr.sort(registrations, registrationOrder);
+  const names = Arr.groupBy(ordered, ({ exportName }) => exportName);
+  const modules = Arr.groupBy(
+    ordered,
+    ({ moduleSpecifier }) => moduleSpecifier,
   );
 
-  source.addImportDeclaration({
-    moduleSpecifier: "../management/resourceManagementModule.js",
-    namedImports: ["loadAwsManagementDefinition"],
-  });
+  source.addStatements("// Generated by yarn generate:aws-management.\n");
+  source.addExportDeclarations(
+    Arr.map(Record.toEntries(modules), ([moduleSpecifier, definitions]) => ({
+      moduleSpecifier,
+      namedExports: Arr.map(definitions, ({ exportName, localName }) => {
+        const alias = Option.liftPredicate(
+          localName,
+          () => names[exportName].length > 1,
+        ).pipe(Option.getOrUndefined);
 
-  source.addVariableStatement({
-    isExported: true,
-    declarationKind: VariableDeclarationKind.Const,
-    docs: [
-      {
-        description: [
-          "The awsManagementLoaders registry lets teardown find the AWS lifecycle",
-          "from the resource type in saved state after you remove its declaration.",
-          "Run `yarn generate:aws-management` after a change to a management export.",
-        ].join("\n"),
-      },
-    ],
-    declarations: [
-      {
-        name: "awsManagementLoaders",
-        initializer: print(
-          ts.factory.createObjectLiteralExpression(entries, true),
-        ),
-      },
-    ],
-  });
-
-  const registry = source
-    .getVariableDeclarationOrThrow("awsManagementLoaders")
-    .getInitializerIfKindOrThrow(SyntaxKind.ObjectLiteralExpression);
-
-  const entryLines = Arr.map(
-    Arr.drop(registry.getProperties(), 1),
-    (property) => property.getStartLinePos(),
+        return { name: exportName, alias };
+      }),
+    })),
   );
-
-  Arr.forEach(Arr.reverse(entryLines), (position) => {
-    source.insertText(position, "\n");
-  });
 
   return source.getFullText();
 };
 
 /**
- * The AwsManagementRegistryCompiler service uses exports under each AWS
- * service directory as the source for the runtime registry. An exported
- * mapping provides the lifecycle definition directly. An operation class
- * provides it through its service constructor.
+ * Run the AwsManagementRegistryCompiler service after adding native AWS
+ * management. Teardown needs the static export to find a saved resource's
+ * management definition after the declaration disappears.
  */
 class AwsManagementRegistryCompiler extends Context.Service<AwsManagementRegistryCompiler>()(
   "nomoss/tools/compileAwsManagementRegistry/AwsManagementRegistryCompiler",
@@ -229,13 +127,13 @@ class AwsManagementRegistryCompiler extends Context.Service<AwsManagementRegistr
       const project = new Project({ useInMemoryFileSystem: true });
 
       /**
-       * The readRegistrations operation uses the service directory and the
-       * export name to identify a resource. Each IAM inline policy has a
-       * separate key even though the three definitions share a module.
+       * The readRegistrations operation accepts several resource definitions
+       * in one file. The three IAM inline policies share a module and each
+       * needs its own export so teardown can find it.
        */
       const readRegistrations = Effect.fn(
         "AwsManagementRegistryCompiler.readRegistrations",
-      )(function* (directory: ManagementDirectory, sourcePath: string) {
+      )(function* (sourcePath: string) {
         const content = yield* fs.readFileString(sourcePath);
 
         const source = project.createSourceFile(sourcePath, content, {
@@ -243,51 +141,45 @@ class AwsManagementRegistryCompiler extends Context.Service<AwsManagementRegistr
         });
 
         const service = path.basename(path.dirname(sourcePath));
+
         const moduleSpecifier = Str.replace(
           sourceExtension,
           ".js",
         )(path.relative(generatedRoot, sourcePath));
 
-        const { names, pattern } = Match.value(directory).pipe(
-          Match.when("mappings", () => ({
-            names: exportedMappings(source),
-            pattern: mappingExport,
-          })),
-          Match.when("operations", () => ({
-            names: exportedOperations(source),
-            pattern: operationExport,
-          })),
-          Match.exhaustive,
+        const names = Arr.appendAll(
+          exportedConstants(source),
+          exportedClasses(source),
         );
 
         return Arr.flatMap(names, (exportName) =>
-          Str.match(pattern)(exportName).pipe(
+          Str.match(managementExport)(exportName).pipe(
             Option.flatMap(Arr.get(1)),
-            Option.map(Str.toLowerCase),
-            Option.map(
-              (resource): ManagementRegistration => ({
-                key: `${service}:${resource}:create`,
+            Option.map((resource): ManagementRegistration => {
+              const resourceType = Str.toLowerCase(resource);
+
+              return {
                 declarationPath: path.join(
                   generatedRoot,
                   "resources",
                   service,
-                  `${resource}.ts`,
+                  `${resourceType}.ts`,
                 ),
                 sourcePath,
                 moduleSpecifier,
                 exportName,
-                directory,
-              }),
-            ),
+                localName: Str.camelCase(`${service}-${resource}-management`),
+              };
+            }),
             Option.toArray,
           ),
         );
       });
 
       /**
-       * The discoverRegistrations operation searches TypeScript modules
-       * directly under each AWS service directory. Definition authors can
-       * put helper modules deeper in that directory.
+       * The discoverRegistrations operation only considers files directly
+       * under a service directory. Place helpers in a subdirectory when
+       * their exports should stay out of the registry.
        *
        * @see ../refs/effect/packages/effect/src/FileSystem.ts (glob paths are relative to the supplied root)
        */
@@ -295,36 +187,37 @@ class AwsManagementRegistryCompiler extends Context.Service<AwsManagementRegistr
         "AwsManagementRegistryCompiler.discoverRegistrations",
       )(function* (directory: ManagementDirectory) {
         const root = path.join(managementRoot, directory);
+
         const files = yield* fs.glob("*/*.ts", { root });
 
         const registrations = yield* Effect.forEach(files, (file) =>
-          readRegistrations(directory, path.join(root, file)),
+          readRegistrations(path.join(root, file)),
         );
 
         return Arr.flatten(registrations);
       });
 
       /**
-       * The validateRegistrations operation checks that each key identifies
-       * exactly one definition with a generated declaration. If two definitions
-       * claim the same key, the error names each export and its source path.
+       * The validateRegistrations operation prevents an ambiguous lifecycle
+       * from reaching the registry. A missing declaration fails generation,
+       * and a conflict reports each export that claims the same resource.
        */
       const validateRegistrations = Effect.fn(
         "AwsManagementRegistryCompiler.validateRegistrations",
       )(function* (registrations: ReadonlyArray<ManagementRegistration>) {
-        const byKey = Arr.groupBy(
+        const byDeclaration = Arr.groupBy(
           registrations,
-          (registration) => registration.key,
+          (registration) => registration.declarationPath,
         );
 
         const duplicates = Arr.filter(
-          Record.toEntries(byKey),
+          Record.toEntries(byDeclaration),
           ([, definitions]) => definitions.length > 1,
         );
 
         yield* Effect.forEach(
           duplicates,
-          ([key, definitions]) => {
+          ([declarationPath, definitions]) => {
             const exports = Arr.map(
               definitions,
               ({ sourcePath, exportName }) => `${sourcePath} (${exportName})`,
@@ -332,7 +225,7 @@ class AwsManagementRegistryCompiler extends Context.Service<AwsManagementRegistr
 
             return Effect.fail(
               new AwsManagementRegistrationInvalid({
-                message: `${key} has multiple management exports: ${Arr.join(exports, ", ")}`,
+                message: `${declarationPath} has multiple management exports: ${Arr.join(exports, ", ")}`,
               }),
             );
           },
@@ -356,9 +249,9 @@ class AwsManagementRegistryCompiler extends Context.Service<AwsManagementRegistr
       });
 
       /**
-       * The compile service method returns the path of the registry that stack
-       * commands import. If registration or candidate source validation fails,
-       * the previous registry remains available.
+       * Use the compile service method to refresh the registry before running
+       * stack commands. If validation fails, the existing registry remains
+       * available.
        *
        * @see typeScriptModulePublisher.ts (publishModule validates the candidate before it writes the destination)
        */
@@ -371,23 +264,7 @@ class AwsManagementRegistryCompiler extends Context.Service<AwsManagementRegistr
 
           yield* validateRegistrations(registrations);
 
-          // The import keyword node must be an expression for createCallExpression.
-          // TypeScript's createToken signature only promises a keyword node.
-          // See node_modules/@ts-morph/common/lib/typescript.d.ts (NodeFactory and isExpression).
-          const token: ts.Node = ts.factory.createToken(
-            ts.SyntaxKind.ImportKeyword,
-          );
-          const importKeyword = yield* Effect.succeed(token).pipe(
-            Effect.filterOrFail(
-              ts.isExpression,
-              () =>
-                new AwsManagementRegistrationInvalid({
-                  message: "TypeScript did not create an import expression.",
-                }),
-            ),
-          );
-
-          const source = renderRegistry(registrations, importKeyword);
+          const source = renderRegistry(registrations);
 
           const publishedPath: string = yield* publisher.publishModule(
             registryPath,

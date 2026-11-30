@@ -8,7 +8,6 @@ import {
   Option,
   Record,
   Schema,
-  SchemaRepresentation,
   String as Str,
 } from "effect";
 import {
@@ -30,6 +29,10 @@ import {
   referenceSchema,
 } from "../codegen/resourceInputSchemas.js";
 import type { ResourceOutputCatalog } from "../codegen/resourceSchemas.js";
+import {
+  SchemaCompilation,
+  schemaCompilationLayer,
+} from "../codegen/schemaCompilation.js";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
 import {
   access,
@@ -59,6 +62,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
     make: Effect.gen(function* () {
       const schemas = yield* AwsResourceTypeScript;
       const entities = yield* ResourceDeclarations;
+      const compilation = yield* SchemaCompilation;
 
       /**
        * The emitRegistration service method adds a declaration function that
@@ -192,8 +196,6 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
        * including those inside arrays. Several output choices for the same
        * source type are retained in the generated relationship issues and keep
        * their ordinary provider input type until a mapping is reviewed.
-       * Nested create-only paths fail until their Registry paths can be
-       * translated into core property paths.
        * The output binding import must resolve from the module's publication
        * directory. The caller validates and publishes the returned source.
        */
@@ -240,9 +242,11 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           outputCatalog: catalog,
         };
 
-        // Core replacement rules select property paths in the declared model.
-        // Only top-level Registry paths currently translate completely; reject
-        // deeper paths before emitting a declaration with incomplete rules.
+        // The replacement rule uses the precise field from the Registry. A
+        // change to a Pipe's starting position replaces it, while a change
+        // to a sibling setting can still use the update operation.
+        // See ../../refs/cloudformation-resource-schema/README.md (createOnlyProperties)
+        // and ../../refs/effect/packages/effect/src/JsonPointer.ts (parseUriFragment).
         const replacementProperties = yield* Effect.forEach(
           registry.createOnlyProperties,
           (path) => {
@@ -260,21 +264,25 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
               Effect.filterOrFail(
                 (segments) => {
                   const selectsProperty =
-                    segments.length === 2 && segments[0] === "properties";
+                    segments.length >= 2 && segments[0] === "properties";
                   const propertyExists = Record.has(
                     registry.properties,
                     segments[1],
                   );
 
-                  return selectsProperty && propertyExists;
+                  return (
+                    selectsProperty &&
+                    propertyExists &&
+                    !Arr.contains(segments, "*")
+                  );
                 },
                 () =>
                   new ResourceSourceInvalid({
                     typeName,
-                    message: `Create-only path ${path} must select a declared top-level property; nested paths require translation before emission`,
+                    message: `Create-only path ${path} must select a declared property without a wildcard`,
                   }),
               ),
-              Effect.map((segments) => [segments[1]]),
+              Effect.map(Arr.drop(1)),
             );
           },
         );
@@ -411,13 +419,11 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           true,
         );
 
-        const code = SchemaRepresentation.toCodeDocument(
-          SchemaRepresentation.toRepresentations([
-            propsAst,
-            imported[1].ast,
-            imported[0].ast,
-          ]),
-        );
+        const code = yield* compilation.compileSchemas([
+          Schema.make(propsAst),
+          imported[1],
+          imported[0],
+        ]);
 
         schemas.emitSchemas(module, definition, code, name);
         schemas
@@ -609,4 +615,4 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
 export const awsServiceResourceDeclarationsLayer = Layer.effect(
   AwsServiceResourceDeclarations,
   AwsServiceResourceDeclarations.make,
-);
+).pipe(Layer.provide(schemaCompilationLayer));

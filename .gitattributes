@@ -24,6 +24,7 @@
 /LICENSE linguist-generated
 /package.json linguist-generated
 /providers/aws/sdk/package.json linguist-generated
+/providers/aws/sdk/tsconfig.build.json linguist-generated
 /release-please-config.json linguist-generated
 /tsconfig.json linguist-generated
 /yarn.lock linguist-generated

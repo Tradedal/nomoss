@@ -110,6 +110,8 @@ Follow the [resource management development guide](docs/development/effect-nativ
 
 ## Effect primitives
 
+Use static imports in source and generated code.
+
 Locate and use the full set of Effect constructs applicable to the service being implemented. Read the relevant Effect source in `node_modules/effect/src`. Use the Effect patterns established in this repository. Treat code that reimplements an Effect capability as a foundation defect and replace it with the corresponding Effect construct.
 
 ## Documentation
@@ -126,7 +128,7 @@ Do not create tests or test infrastructure that reproduce implementation details
 
 Use documented internal tools and checked-in repository utilities with their declared configuration. Change that configuration only at the user's explicit direction. Read external package documentation in `refs/`.
 
-Configure shared tooling through Projen at the project root.
+Only Projen may write its managed files. Run it from the project root only when the task requires it.
 
 Investigate a failed operation through its operating procedure and existing `DEBUG` logging. Collect evidence about that operation. Use debuggers or write diagnostic code only at the user's explicit request.
 

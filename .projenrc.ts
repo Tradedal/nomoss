@@ -26,19 +26,22 @@ import {
 import packageExports from "./tools/package-exports.json" with { type: "json" };
 
 const currentPackageVersion: string = packageManifest.version;
+
 const awsSdkVersion = Match.value(process.env.NOMOSS_RELEASE).pipe(
   Match.when("1", () => currentPackageVersion),
   Match.orElse(() => "0.0.1-dev"),
 );
-const effectVersion = "4.1.4";
+const effectVersion = "4.1.7";
+const typescriptVersion = "7.0.2";
+
 const project = new javascript.NodeProject({
   defaultReleaseBranch: "main",
   description: "Effect-native infrastructure automation for TypeScript.",
   deps: [
     `${awsSdkPackage}@workspace:^`,
 
-    // Effect runs stack operations on Node.js. Redis satisfies the Node platform package's peer dependency.
-    "@effect/platform-node@4.1.4",
+    // Redis satisfies the peer dependency declared by @effect/platform-node.
+    `@effect/platform-node@${effectVersion}`,
     `effect@${effectVersion}`,
     "redis@^6.3.1",
 
@@ -56,24 +59,21 @@ const project = new javascript.NodeProject({
     "@aws-cdk/service-spec-importers@0.0.145",
     "@aws-cdk/service-spec-types@0.0.289",
 
-    // Biome checks repository code with the shared Effect lint rules.
     "@biomejs/biome@2.6.9",
     "@tradedal/linteffect@0.1.2-dev",
 
     // Effect's compiler diagnostics extend the project's TypeScript checks for Node.js.
     "@effect/tsgo@0.73.4",
     "@types/node@^24.0.0",
-    "typescript@7.0.2",
+    `typescript@${typescriptVersion}`,
 
-    // Projen generates the package manifest, project tasks, and release configuration.
     "projen@^0.98.34",
 
-    // The generators emit TypeScript syntax trees with ts-morph. The alias makes TypeScript 6 available alongside the project compiler.
+    // The generators use the TypeScript 6 AST API alongside the TypeScript 7 project compiler.
     "ts-morph@27.0.2",
     "typescript-ast@npm:typescript@6.0.2",
 
-    // Vitest runs the suites through Vite. Effect's test integration runs cases that require Effect services.
-    "@effect/vitest@4.1.4",
+    `@effect/vitest@${effectVersion}`,
     "vite@^8.0.7",
     "vitest@^5.0.5",
   ],
@@ -117,9 +117,25 @@ project.release?.publisher?.publishToNpm({
 project.package.addVersion(currentPackageVersion);
 project.package.addField("type", "module");
 project.package.addField("engines", { node: ">=24" });
-// NodePackage.addField publishes the import paths applications use, such as nomoss/core.
 project.package.addField("exports", packageExports);
 project.package.addField("workspaces", [awsSdkDirectory]);
+
+const awsSdkEntries = Record.fromEntries([
+  [".", "client-core/awsClient"],
+  ["./config", "credentials/awsClientConfig"],
+  ["./credentials", "credentials/index"],
+  ["./decoder", "client-core/awsResponseDecoder"],
+  ["./event-stream", "client-core/awsEventStream"],
+  ["./http-operation", "client-core/awsHttpOperation"],
+  ["./model", "client-core/awsClientModel"],
+  ["./retry", "client-core/awsRetryPolicy"],
+  ["./signer", "client-core/awsRequestSigner"],
+  ...Arr.map(
+    awsServiceClients,
+    ({ service }) =>
+      [`./${service}`, `generated/clients/${service}/index`] as const,
+  ),
+]);
 
 new JsonFile(project, `${awsSdkDirectory}/package.json`, {
   marker: false,
@@ -132,37 +148,53 @@ new JsonFile(project, `${awsSdkDirectory}/package.json`, {
     type: "module",
     license: "MIT",
     engines: { node: ">=24" },
+    contributors: [{ name: "Roman Naumenko" }],
+    homepage: `https://github.com/Tradedal/nomoss/tree/main/${awsSdkDirectory}#readme`,
+    bugs: { url: "https://github.com/Tradedal/nomoss/issues" },
     repository: {
       type: "git",
       url: "git+https://github.com/Tradedal/nomoss.git",
       directory: awsSdkDirectory,
     },
-    files: [
+    files: ["dist"],
+    exports: Record.map(awsSdkEntries, (path) => `./${path}.ts`),
+    scripts: { prepack: "tsc --project tsconfig.build.json" },
+    dependencies: {
+      "@effect/platform-node": effectVersion,
+      "@effect/platform-node-shared": effectVersion,
+      "@smithy/core": "3.38.1",
+      "fast-xml-parser": "5.10.1",
+    },
+    devDependencies: { effect: effectVersion, typescript: typescriptVersion },
+    peerDependencies: { effect: effectVersion },
+    publishConfig: {
+      access: "public",
+      exports: Record.map(awsSdkEntries, (path) => ({
+        types: `./dist/${path}.d.ts`,
+        default: `./dist/${path}.js`,
+      })),
+    },
+  },
+});
+
+new JsonFile(project, `${awsSdkDirectory}/tsconfig.build.json`, {
+  obj: {
+    compilerOptions: {
+      declaration: true,
+      module: "NodeNext",
+      outDir: "dist",
+      rootDir: ".",
+      skipLibCheck: true,
+      strict: true,
+      target: "ESNext",
+      types: ["node"],
+      verbatimModuleSyntax: true,
+    },
+    include: [
       "client-core/**/*.ts",
       "credentials/*.ts",
       "generated/clients/*/index.ts",
     ],
-    exports: Record.fromEntries([
-      [".", "./client-core/awsClient.ts"],
-      ["./config", "./client-core/awsClientConfig.ts"],
-      ["./credentials", "./credentials/index.ts"],
-      ["./decoder", "./client-core/awsResponseDecoder.ts"],
-      ["./http-operation", "./client-core/awsHttpOperation.ts"],
-      ["./model", "./client-core/awsClientModel.ts"],
-      ["./retry", "./client-core/awsRetryPolicy.ts"],
-      ["./signer", "./client-core/awsRequestSigner.ts"],
-      ...Arr.map(
-        awsServiceClients,
-        ({ service }) =>
-          [`./${service}`, `./generated/clients/${service}/index.ts`] as const,
-      ),
-    ]),
-    dependencies: {
-      "@effect/platform-node-shared": effectVersion,
-      effect: effectVersion,
-      "fast-xml-parser": "5.10.1",
-    },
-    publishConfig: { access: "public" },
   },
 });
 
@@ -210,6 +242,7 @@ project.package.addField("scripts", {
 
 project.gitignore.addPatterns(".nomoss/");
 project.gitignore.addPatterns("refs/");
+project.gitignore.addPatterns(`/${awsSdkDirectory}/dist/`);
 project.npmignore?.addPatterns("/refs/");
 project.defaultTask?.reset("tsx .projenrc.ts");
 project.testTask.exec("yarn check");
@@ -313,6 +346,7 @@ new JsonFile(project, "tsconfig.json", {
       "vitest.config.ts",
       "vitest.integration.config.ts",
     ],
+    exclude: [`${awsSdkDirectory}/dist`],
   },
 });
 
@@ -322,10 +356,8 @@ const lintEffectPreset = Schema.fromJsonString(
 );
 
 /**
- * The biomeConfig object gives repository checks and generated TypeScript
- * publication the same formatting and built-in lint rules. The publisher
- * stages candidates under tools/generated in a temporary workspace so the
- * tools include pattern also selects those files before publication.
+ * The biomeConfig object includes candidate TypeScript under tools/generated
+ * so the publisher can reject code that would fail the repository's checks.
  *
  * @see node_modules/@biomejs/biome/configuration_schema.json (files.includes)
  */
@@ -440,6 +472,24 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-release"
           yarn workspaces foreach --all --no-private pack --out "$RUNNER_TEMP/nomoss-release/%s.tgz"
+      - name: Verify AWS SDK archive
+        run: |
+          mkdir -p "$RUNNER_TEMP/nomoss-sdk-check"
+          cd "$RUNNER_TEMP/nomoss-sdk-check"
+          npm install --no-save --no-package-lock --ignore-scripts "$RUNNER_TEMP/nomoss-release/@nomoss-aws.tgz"
+          cat > smoke.mts <<'EOF'
+          import { awsClientLayerLive } from "@nomoss/aws/credentials";
+          import { makeIAMClient } from "@nomoss/aws/iam";
+          import { makeSQSClient } from "@nomoss/aws/sqs";
+          import { Effect } from "effect";
+
+          await Effect.runPromise(Effect.gen(function* () {
+            yield* makeIAMClient;
+            yield* makeSQSClient;
+          }).pipe(Effect.provide(awsClientLayerLive)));
+          EOF
+          node smoke.mts
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --noEmit --strict --skipLibCheck --module NodeNext --target ESNext smoke.mts
       - name: Stage npm packages
         env:
           NPM_CONFIG_PROVENANCE: "true"
@@ -457,8 +507,8 @@ Effect.gen(function* () {
     .readFileString(requireFromProject.resolve("@tradedal/linteffect"))
     .pipe(Effect.flatMap(Schema.decodeEffect(lintEffectPreset)));
 
-  // Biome matches plugin includes against each file before invoking Grit.
-  // Generated schemas contain many regex constructors this rule inspects.
+  // Exclude generated schemas from the collection rule so it can focus on
+  // handwritten code that chooses between native and Effect collections.
   // See node_modules/@biomejs/biome/configuration_schema.json (PluginWithOptions).
   const plugins = Arr.map(preset.plugins, (path) =>
     Match.value(Str.endsWith("/warn-native-collections.grit")(path)).pipe(
@@ -475,6 +525,7 @@ Effect.gen(function* () {
     readonly: false,
     obj: { ...biomeConfig, plugins },
   });
+
   project.synth();
 
   yield* fs.chmod(releaseWorkflowPath, 0o644);

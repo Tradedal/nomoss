@@ -1,4 +1,3 @@
-import { NodeFileSystem, NodePath } from "@effect/platform-node-shared";
 import {
   AwsClientConfigurationError,
   AwsCredentialProvider,
@@ -24,21 +23,22 @@ import {
   AwsIdentityCenter,
   IdentityCenterProfile,
 } from "./awsIdentityCenter.js";
+import { awsSharedProfilesLayer } from "./awsSharedProfilesLayer.js";
 
 /**
- * The staticCredentials schema distinguishes complete signing credentials
- * from a source that has only one of the two required keys.
+ * The staticCredentials schema requires both keys before an environment or
+ * profile credential source can sign an AWS request.
  */
 const staticCredentials = AwsCredentials.mapFields(Struct.omit(["expiration"]));
 
 const setting = (name: string) => Config.option(Config.NonEmptyString(name));
 
 /**
- * The awsDefaultCredentialsLayer Layer lets the signer use environment keys
- * or a shared AWS profile. An explicit profile takes precedence over
- * environment keys. An Identity Center profile uses the AWS CLI sign-in for
- * its designated role. Supply an HTTP client for that exchange or when
- * using this Layer as the source for STS role assumption.
+ * Use the awsDefaultCredentialsLayer Layer to sign with environment keys or
+ * a shared profile. A profile selected by the application or `AWS_PROFILE`
+ * takes precedence. For IAM Identity Center, sign in with the AWS CLI and
+ * supply an HTTP client so the SDK can obtain role credentials. STS role
+ * assumption also needs an HTTP client.
  *
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-node/src/defaultProvider.ts (profile precedence)
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (effect and provide)
@@ -52,14 +52,15 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     const identityCenter = yield* AwsIdentityCenter;
 
     /**
-     * The resolveIdentityCenter operation validates the profile's sign-in
-     * mode before requesting a role. A profile that names a session must
-     * supply that session's regional settings.
+     * The resolveIdentityCenter operation uses the sign-in region to obtain
+     * credentials for the account and role in the profile. For a named
+     * session, the region comes from that session's entry.
      */
     const resolveIdentityCenter = Effect.fnUntraced(function* (
       source: typeof AwsSharedProfile.Type,
     ) {
       const { profile, session } = source;
+
       const signIn = Option.match(Option.fromUndefinedOr(profile.sso_session), {
         onNone: () => ({
           _tag: "Legacy",
@@ -87,9 +88,9 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     }, Effect.asSome);
 
     /**
-     * The readProfile operation resolves only the source selected by the
-     * profile. It returns None for an absent or unsupported source so the
-     * signer cannot accidentally use credentials for a different account.
+     * The readProfile operation returns no credentials when the selected
+     * profile is missing or unsupported. The signer fails without trying
+     * keys that might belong to a different AWS account.
      */
     const readProfile = Effect.fn("AwsDefaultCredentials.readProfile")(
       function* (name: string) {
@@ -126,8 +127,10 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     );
 
     /**
-     * The discoverCredentials operation uses environment keys only when
-     * the application and AWS_PROFILE both leave the profile unspecified.
+     * The discoverCredentials operation can use a Lambda execution role's
+     * environment keys when neither the application nor `AWS_PROFILE`
+     * selects a profile. An incomplete key pair falls back to the default
+     * profile.
      */
     const discoverCredentials = Effect.fnUntraced(function* () {
       const env = yield* Config.all({
@@ -136,7 +139,9 @@ export const awsDefaultCredentialsLayer = Layer.effect(
         secretAccessKey: setting("AWS_SECRET_ACCESS_KEY"),
         sessionToken: setting("AWS_SESSION_TOKEN"),
       });
+
       const selectedProfile = Option.orElse(profile, () => env.profile);
+
       const environmentCredentials = Schema.decodeUnknownOption(
         staticCredentials,
       )({
@@ -156,13 +161,15 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     });
 
     /**
-     * The acquireSession operation keeps expired credentials out of retries.
-     * A session remains reusable only until it is due for renewal.
+     * The acquireSession operation rejects credentials already due for
+     * renewal. The signing cache uses the returned lifetime to decide when
+     * to ask for credentials again.
      */
     const acquireSession = Effect.fnUntraced(function* () {
       const credentials = yield* discoverCredentials().pipe(
         Effect.flatMap(Effect.fromOption),
       );
+
       const now = yield* Clock.currentTimeMillis;
       const ttl = credentialSessionTtl(credentials, now);
 
@@ -184,9 +191,9 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     );
 
     /**
-     * The resolveCredentials service method returns the selected AWS
-     * identity for a signature. It shares acquisition with concurrent
-     * callers and reports unavailable credentials without exposing secrets.
+     * Concurrent signing attempts share credential acquisition through the
+     * resolveCredentials service method. A failure tells callers to check
+     * the selected profile or sign in again without revealing any keys.
      */
     const resolveCredentials = Effect.fn(
       "AwsDefaultCredentials.resolveCredentials",
@@ -205,6 +212,6 @@ export const awsDefaultCredentialsLayer = Layer.effect(
   }),
 ).pipe(
   Layer.provide(AwsIdentityCenter.layer),
-  Layer.provide(AwsSharedProfiles.layer),
-  Layer.provide([NodeFileSystem.layer, NodePath.layer, Digest.layerWebCrypto]),
+  Layer.provide(awsSharedProfilesLayer),
+  Layer.provide(Digest.layerWebCrypto),
 );

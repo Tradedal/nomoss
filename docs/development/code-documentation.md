@@ -6,6 +6,8 @@ The first sentence must name the entity and identify its kind, such as a functio
 
 An inline comment must identify the domain entity or operation implemented by its block. Name the relevant schema module, client constructor, or other entity and explain the behavior or constraint its consumer relies on. Place this explanation beside each large body within a method so the reader can understand its purpose at that location.
 
+Separate logical groups of statements with a blank line. For example, when a decoder reads a service response and then selects an application error, leave a blank line between those decisions. If a protocol defines the response fields, cite the checked-in section that defines them beside the decoder and explain how the application handles a missing or invalid value.
+
 A comment must add a supported contract, condition, failure, or consequence that the declaration and adjacent statements do not explain. Do not narrate code content or implementation stages.
 
 Write relationships in complete sentences with articles, verbs, and prepositions. Unpack phrases such as "provider field access" into ordinary English that says which field a helper reads and why its name needs quotes.

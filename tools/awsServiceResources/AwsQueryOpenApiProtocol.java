@@ -1,7 +1,9 @@
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
+import software.amazon.smithy.jsonschema.Schema;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.OperationIndex;
 import software.amazon.smithy.model.node.ArrayNode;
@@ -13,13 +15,16 @@ import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.shapes.ShapeId;
+import software.amazon.smithy.model.shapes.ShapeType;
 import software.amazon.smithy.model.shapes.StructureShape;
 import software.amazon.smithy.model.traits.Trait;
 import software.amazon.smithy.model.traits.UnitTypeTrait;
+import software.amazon.smithy.model.traits.XmlNameTrait;
 import software.amazon.smithy.openapi.fromsmithy.Context;
 import software.amazon.smithy.openapi.fromsmithy.OpenApiProtocol;
 import software.amazon.smithy.openapi.model.MediaTypeObject;
 import software.amazon.smithy.openapi.model.OperationObject;
+import software.amazon.smithy.openapi.model.RequestBodyObject;
 import software.amazon.smithy.openapi.model.ResponseObject;
 
 /**
@@ -29,6 +34,21 @@ import software.amazon.smithy.openapi.model.ResponseObject;
  * See refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst
  */
 public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTrait> {
+  /**
+   * The FORM_PROPERTY_TYPES set covers values the converter can describe
+   * with their original scalar schema. Other Query values can require a
+   * different wire representation, such as Base64 for a blob.
+   */
+  private static final Set<ShapeType> FORM_PROPERTY_TYPES = Set.of(
+      ShapeType.STRING,
+      ShapeType.ENUM,
+      ShapeType.BOOLEAN,
+      ShapeType.BYTE,
+      ShapeType.SHORT,
+      ShapeType.INTEGER,
+      ShapeType.LONG,
+      ShapeType.INT_ENUM);
+
   @Override
   public Class<AwsQueryTrait> getProtocolType() {
     return AwsQueryTrait.class;
@@ -71,33 +91,57 @@ public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTr
         .map(schema -> MediaTypeObject.builder().schema(schema).build())
         .ifPresent(content -> success.putContent("text/xml", content));
 
-    var tokens =
-        input.members().stream()
-            .filter(member -> member.hasTrait("smithy.api#idempotencyToken"))
-            .map(MemberShape::getMemberName)
-            .map(Node::from)
-            .collect(ArrayNode.collect());
-
-    var pagination =
-        operation.findTrait("smithy.api#paginated").map(Trait::toNode).orElse(Node.objectNode());
-    var waiters =
-        operation.findTrait("smithy.waiters#waitable").map(Trait::toNode).orElse(Node.objectNode());
-
-    // The runtime uses Smithy's marker names and wait conditions after it
-    // decodes the XML result. Keep those traits beside the wire schema.
-    // See refs/smithy/docs/source-2.0/spec/behavior-traits.rst (paginated and waitable).
+    var inputSchema = AwsJsonOpenApiExtension.operationInputRef(context, operation);
     var projected =
         OperationObject.builder()
             .operationId(operation.getId().getName())
             .putResponse("200", success.build())
-            .putExtension("x-aws-input", context.createRef(input).toNode())
+            .putExtension("x-aws-input", inputSchema.toNode())
             .putExtension("x-aws-errors", errors)
-            .putExtension("x-aws-query", wire)
-            .putExtension("x-aws-idempotency-tokens", tokens)
-            .putExtension("x-aws-pagination", pagination)
-            .putExtension("x-aws-waiters", waiters);
+            .putExtension("x-aws-query", wire);
+
+    formBody(model, input, inputSchema).ifPresent(projected::requestBody);
 
     return Optional.of(Operation.create("POST", "/", projected));
+  }
+
+  /**
+   * The formBody method exposes an OpenAPI form schema when the input has
+   * fields and each field can use its modeled name and scalar schema. Query
+   * metadata remains available for input that needs its own wire encoding.
+   */
+  private static Optional<RequestBodyObject> formBody(
+      Model model, StructureShape input, Schema inputSchema) {
+    var members = input.members();
+    if (members.isEmpty()) {
+      return Optional.empty();
+    }
+
+    var canUseModeledSchema = members.stream().allMatch(member -> isFormProperty(model, member));
+    if (!canUseModeledSchema) {
+      return Optional.empty();
+    }
+
+    var content = MediaTypeObject.builder().schema(inputSchema).build();
+    return Optional.of(RequestBodyObject.builder()
+        .required(true)
+        .putContent("application/x-www-form-urlencoded", content)
+        .build());
+  }
+
+  /**
+   * The isFormProperty method requires a member's Query key to match its
+   * OpenAPI property name. An xmlName override or a type with a different
+   * wire representation requires the generator to use the Query metadata.
+   *
+   * @see "AWS Query, Query key resolution and Query shape serialization"
+   */
+  private static boolean isFormProperty(Model model, MemberShape member) {
+    if (member.hasTrait(XmlNameTrait.ID)) {
+      return false;
+    }
+
+    return FORM_PROPERTY_TYPES.contains(model.expectShape(member.getTarget()).getType());
   }
 
   /**
@@ -107,7 +151,7 @@ public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTr
    * See refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst
    * (Query key resolution and XML shape serialization).
    */
-  private static ObjectNode wireShapes(Model model, ShapeId input, ShapeId output) {
+  static ObjectNode wireShapes(Model model, ShapeId input, ShapeId output) {
     var pending = new ArrayDeque<ShapeId>();
     var seen = new HashSet<ShapeId>();
     var shapes = Node.objectNodeBuilder();

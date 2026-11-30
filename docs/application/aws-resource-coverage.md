@@ -1,6 +1,42 @@
 # AWS provider resource coverage
 
-Nomoss manages the IAM resources listed below through native AWS operations. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) also lists resources that applications can declare while their native lifecycle is still under development.
+The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) lists the AWS resources with generated TypeScript declarations. Applications can import these types and use their declared inputs and output references. Deploying a stack resource also requires a management registration. The sections below distinguish verified lifecycle behavior from declaration availability.
+
+## Core AWS declarations
+
+The [generated resource modules](../../providers/aws/generated/resources/) provide 168 declarations across 28 AWS services. Import a declaration from `nomoss/providers/aws/<service>/<resource>`, for example `nomoss/providers/aws/dynamodb/table`. The manifest gives the exact selection and pinned Registry source for each type.
+
+| Application need | Services with declarations |
+| --- | --- |
+| Run APIs and serverless workloads | API Gateway, API Gateway V2, AppSync, Lambda, Step Functions, and EventBridge with Scheduler, Pipes, and Schemas |
+| Store data and deliver messages | S3, DynamoDB, RDS, SQS, and SNS |
+| Run containers and instances | ECS, ECR, and EC2 |
+| Connect and publish services | VPC resources in EC2, Elastic Load Balancing V2, CloudFront, Route 53, and ACM |
+| Manage access, configuration, and telemetry | IAM, Cognito, KMS, Secrets Manager, Systems Manager, CloudWatch, and CloudWatch Logs |
+
+## API Gateway V2
+
+The generated declarations include API, API mapping, authorizer, deployment, domain name, integration, integration response, model, route, route response, routing rule, stage, and VPC link. The API Gateway catalog also includes the API key, usage plan, and usage plan key used by WebSocket applications.
+
+The [live WebSocket cases](../../tests/aws/native/apigatewayv2/) verify that a stack creates and updates a route or model, reads the changed values at the original ID, and removes the resource after its declaration is gone. The route case changes the target and checks that another route stays active. The model case changes the JSON document that defines acceptable payloads.
+
+The [live HTTP case](../../tests/aws/native/apigatewayv2/httpApi.integration.test.ts) deploys an API, Lambda integration, route, and automatic stage. An IAM role grants API Gateway permission to invoke the declared function. The test invokes the same route after removing a Lambda environment variable and again after clearing the environment. It confirms that the API and function disappear after teardown.
+
+The remaining API Gateway V2 declarations await management. Workflows such as adding a JWT authorizer or routing through a private load balancer also need the relevant relationships and permissions. The [AWS development tracker](../../attempts/dev-attempts_aws-smithy-resource-generation.md#tasks) tracks those workflows.
+
+## Lambda
+
+To create a function, supply the bucket and key of a ZIP package in the function's region, its runtime, handler, and execution role. Supply `Code.S3ObjectVersion` to select a version of the package. The stack can update the configuration, clear the environment, and remove the function. Updating deployed code and managing a separate Lambda permission declaration are pending.
+
+## AppSync, Systems Manager, and EventBridge
+
+The catalog includes all 12 pinned AppSync types for GraphQL and Events. A GraphQL schema can refer directly to a GraphQL API declaration, and a channel namespace can refer directly to an Events API declaration. Data sources, API keys, and custom domain associations accept either API type.
+
+Systems Manager includes all nine pinned `AWS::SSM` declarations. Applications can refer to a document from an association and to a maintenance window from its targets and tasks. The catalog also includes Parameter Store, patch baselines, resource data sync, and resource policies.
+
+EventBridge includes all 14 pinned declarations across Events, EventSchemas, Scheduler, and Pipes. The catalog includes global routing and schema discovery as well as event buses, rules, schedules, and pipes. A schema or registry policy can refer directly to its schema registry.
+
+These three groups have generated declarations. Their native management registrations are still pending.
 
 ## IAM
 

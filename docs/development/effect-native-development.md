@@ -36,6 +36,8 @@ Stop the active stream before its replacement starts. Give each stream its own s
 
 ## Develop resource management
 
+Resource declarations and lifecycle operations must accept the full API defined by their provider schemas. Handwritten types, field lists, configuration, and mappings must not narrow that API.
+
 ### Establish the resource lifecycle
 
 Start with what the stack must be able to create, observe, change, replace, and remove. Read the provider specification and trace each action through the existing lifecycle service and saved state. Establish which provider values identify the owned object, which properties can change, what confirms a mutation, and what a retry needs after partial success. See the [resource lifecycle contract](../application/resource-operations.md).
@@ -46,17 +48,21 @@ Use a branded schema for AWS identities and metadata that pass between services.
 
 Generate schemas and typed client operations from the provider specifications. Use a resource definition to select those operations and map identities, requests, and confirmed results through the shared lifecycle contract. A resource that follows a supported lifecycle should require only its definition and generator inputs. New field names, operation names, and response formats belong in mappings.
 
+Prove a management pattern in a Nomoss workload before you automate its repetition. Choose a workload in which related resources do something together, such as an HTTP API invoking a Lambda function. Verify the result through the same application path after apply and after a meaningful update. Try the pattern on another workload before making it the default for other resource types.
+
 If the contract lacks a required behavior, explain the provider rule and what happens if the stack omits it. Extend the shared contract if the rule applies to other resources. Supply a typed Effect operation at the affected lifecycle step if a resource needs its own decision or sequence. The shared lifecycle still validates inputs, checks ownership, confirms changes, and saves state. A new interface, manifest field, or renderer requires a distinct behavior that the existing contract cannot express. See [Generate lifecycle operations](../application/generation-architecture.md#generate-lifecycle-operations).
+
+When AWS preserves a setting omitted from an update, supply the reset value in the resource definition. Verify the reset against the provider observation and the behavior that setting controls. Normalize known provider defaults in the observation mapping while keeping equality for application-owned settings whose removed entries would still affect the workload.
 
 ### Resolve management by resource type
 
-The provider Layer supplies services shared across resource types. A catalog indexed by resource type can tell the runtime where to find each management definition. Resolve the types a stack operation needs from declarations and saved state. Load and initialize those definitions within the existing application scope. The stack must still manage a saved resource after its declaration disappears. If a definition is missing, report the unsupported command before the runtime sends a request for that resource.
+The provider Layer supplies services shared across resource types. Import management definitions statically and index them by resource type. Initialize a definition when a stack command needs it, using the existing application scope. The stack must still manage a saved resource after its declaration disappears. If a definition is missing, report the unsupported command before the runtime sends a request for that resource.
 
 A new resource must leave provider runtime composition unchanged. A provider-wide `Layer.mergeAll` of resource command Layers builds every registration at startup. A generated list has the same cost, even if the generator writes one list per service. Keep that pattern out of provider composition. See the [Effect Layer implementation](../../../command-options-fund/refs/effect/packages/effect/src/Layer.ts) for how `mergeAll` builds its inputs.
 
 ### Verify the pattern at catalog scale
 
-Show that a new resource can use an existing lifecycle through its definition and generator inputs. Run a fixed stack against a catalog of hundreds of resource types and check which management definitions load and initialize. Record the catalog size, the types the stack uses, and the observed startup work. Use the stack to verify mutation results, recovery after a failure, and removal after a declaration disappears.
+Show that a new resource can use an existing lifecycle through its definition and generator inputs. Run a fixed stack against a catalog of hundreds of resource types and check which management services initialize. Record the catalog size, the types the stack uses, and the observed startup work. Use the stack to verify mutation results, recovery after a failure, and removal after a declaration disappears.
 
 ### Use a local AWS client from another repository
 

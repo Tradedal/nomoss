@@ -1,7 +1,14 @@
-import { AwsQueryWire } from "@nomoss/aws/model";
+import {
+  AwsQueryWire,
+  AwsServiceDefinition,
+  AwsXmlBindings,
+  AwsXmlMembers,
+} from "@nomoss/aws/model";
 import { Schema } from "effect";
+import { ClientOperation } from "../codegen/operationSchemas.js";
 
 const JsonObject = Schema.Record(Schema.String, Schema.Json);
+
 const Identifier = Schema.String.check(
   Schema.isPattern(/^[A-Za-z_][A-Za-z0-9_]*$/),
 );
@@ -25,29 +32,9 @@ export const SmithyDependencies = Schema.Struct({
  * requests in the region selected by AWS. Global IAM routes can specify a
  * signing region different from the region configured by the application.
  *
- * @see ../../refs/smithy/docs/source-2.0/additional-specs/rules-engine/specification.rst (Rule set and parameter objects)
+ * @see Smithy IDL, Rules engine specification (Rule set and parameter objects)
  */
-export const AwsOpenApiService = Schema.Struct({
-  service: Schema.NonEmptyString,
-  version: Schema.NonEmptyString,
-  protocol: Schema.Literals(["awsJson1_0", "restJson1", "awsQuery"]),
-  signingName: Schema.NonEmptyString,
-  endpointRules: Schema.Struct({
-    version: Schema.NonEmptyString,
-    parameters: Schema.Record(
-      Schema.String,
-      Schema.Struct({
-        type: Schema.Literals(["String", "string", "Boolean", "boolean"]),
-        required: Schema.optionalKey(Schema.Boolean),
-        default: Schema.optionalKey(
-          Schema.Union([Schema.String, Schema.Boolean]),
-        ),
-      }),
-    ),
-    rules: Schema.Array(JsonObject),
-  }),
-  xmlNamespace: Schema.optionalKey(Schema.NonEmptyString),
-});
+export const AwsOpenApiService = AwsServiceDefinition;
 
 /**
  * The AwsOpenApiError schema preserves the AWS error name, status, and retry
@@ -74,24 +61,48 @@ export const OpenApiComponentReference = Schema.Struct({
 
 export type AwsOpenApiReference = typeof OpenApiComponentReference.Type;
 
-const ResponseSchema = Schema.Union([
+export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
+  "x-aws-input": OpenApiComponentReference,
+  "x-aws-output": Schema.optionalKey(OpenApiComponentReference),
+  "x-aws-errors": Schema.Array(OpenApiComponentReference),
+  "x-aws-rest-xml": Schema.Struct({
+    outputXmlName: Schema.NonEmptyString,
+    request: AwsXmlBindings,
+    requestXmlRoot: Schema.optionalKey(
+      Schema.Struct({
+        name: Schema.NonEmptyString,
+        namespace: Schema.optionalKey(
+          Schema.Struct({
+            uri: Schema.NonEmptyString,
+            prefix: Schema.optionalKey(Schema.NonEmptyString),
+          }),
+        ),
+      }),
+    ),
+    response: AwsXmlBindings,
+    query: Schema.Record(Schema.String, Schema.String),
+  }),
+});
+
+/**
+ * The XmlDocumentShape schema lets the REST XML emitters read a component
+ * alongside the XML traits that may change its member names on the wire.
+ *
+ * @see Smithy IDL, Protocol traits (xmlName)
+ */
+export const XmlDocumentShape = Schema.Struct({
+  $ref: Schema.optionalKey(Schema.NonEmptyString),
+  type: Schema.optionalKey(Schema.String),
+  properties: Schema.optionalKey(Schema.Record(Schema.String, Schema.Unknown)),
+  required: Schema.optionalKey(Schema.Array(Schema.String)),
+  items: Schema.optionalKey(Schema.Unknown),
+  awsXmlMembers: Schema.optionalKey(AwsXmlMembers),
+});
+
+export const AwsRpcErrorReferences = Schema.Union([
   OpenApiComponentReference,
   Schema.Struct({ anyOf: Schema.NonEmptyArray(OpenApiComponentReference) }),
 ]);
-
-/**
- * The AwsOpenApiResponseContent schema retains the modeled errors and success
- * payloads used to compile decoding schemas. A declared error response must
- * supply content for the operation's protocol before generation can continue.
- */
-export const AwsOpenApiResponseContent = Schema.Record(
-  Schema.String,
-  Schema.Struct({ schema: ResponseSchema }),
-);
-
-const Response = Schema.Struct({
-  content: Schema.optionalKey(AwsOpenApiResponseContent),
-});
 
 /**
  * The AwsRpcRequest schema validates the target header and body reference
@@ -101,7 +112,7 @@ export const AwsRpcRequest = Schema.TaggedStruct("Rpc", {
   parameters: Schema.Array(
     Schema.Struct({
       name: Schema.NonEmptyString,
-      in: Schema.Literal("header"),
+      location: Schema.Literal("header"),
       required: Schema.Boolean,
       schema: Schema.Struct({ enum: Schema.NonEmptyArray(Schema.String) }),
     }),
@@ -116,26 +127,19 @@ export const AwsRpcRequest = Schema.TaggedStruct("Rpc", {
 });
 
 /**
- * The AwsRestRequest schema validates the complete input reference and HTTP
- * bindings that the REST JSON extension adds beside the OpenAPI body. The
- * member-name mapping lets resource codecs use modeled names when the wire
- * uses different names, such as `RouteKey` in Nomoss and `routeKey` on AWS.
+ * The AwsRestRequest schema requires the full input reference because
+ * OpenAPI separates the body from parameters. The generated method can
+ * then validate every argument before assigning fields to HTTP locations.
  *
- * @see ../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (jsonName)
+ * @see Smithy IDL, HTTP bindings (HTTP message bindings)
  */
 export const AwsRestRequest = Schema.TaggedStruct("Rest", {
-  "x-aws-member-names": Schema.optionalKey(
-    Schema.Struct({
-      input: Schema.Record(Schema.String, Schema.String),
-      output: Schema.Record(Schema.String, Schema.String),
-    }),
-  ),
   "x-aws-input": OpenApiComponentReference,
   "x-aws-errors": Schema.Array(OpenApiComponentReference),
   "x-aws-http-bindings": Schema.Record(
     Schema.String,
     Schema.Struct({
-      location: Schema.Literals(["LABEL", "QUERY", "HEADER"]),
+      location: Schema.Literals(["LABEL", "QUERY", "HEADER", "DOCUMENT"]),
       name: Schema.NonEmptyString,
     }),
   ),
@@ -159,7 +163,7 @@ export const AwsQueryRequest = Schema.TaggedStruct("Query", {
  */
 export const AwsOpenApiOperation = Schema.Struct({
   operationId: Identifier,
-  responses: Schema.Record(Schema.String, Response),
+  responses: ClientOperation.fields.responses,
   "x-aws-idempotency-tokens": Schema.Array(Identifier),
   "x-aws-pagination": JsonObject,
 });
@@ -186,16 +190,6 @@ export const AwsOpenApiMethod = Schema.Literals([
 export const AwsOpenApiDocument = Schema.Struct({
   openapi: Schema.Literal("3.1.0"),
   info: Schema.Struct({ title: Schema.String, version: Schema.String }),
-  paths: Schema.Record(
-    Schema.TemplateLiteral(["/", Schema.String]),
-    Schema.Record(
-      Schema.String,
-      Schema.Struct({
-        operationId: Identifier,
-        description: Schema.optionalKey(Schema.String),
-      }),
-    ),
-  ),
   components: Schema.Struct({ schemas: Schema.Record(Identifier, JsonObject) }),
   "x-aws-service": AwsOpenApiService,
 });
@@ -208,13 +202,22 @@ export type AwsOpenApiDocument = typeof AwsOpenApiDocument.Type;
  * bind invocation and validation to the same OpenAPI definition.
  */
 export interface AwsOpenApiInvocation {
+  readonly hostPrefix: string | undefined;
   readonly description: string | undefined;
-  readonly memberNames: (typeof AwsRestRequest.Type)["x-aws-member-names"];
   readonly name: string;
   readonly unsigned: true | undefined;
+
   readonly method: typeof AwsOpenApiMethod.Type;
   readonly path: `/${string}`;
   readonly query: (typeof AwsQueryRequest.Type)["x-aws-query"] | undefined;
+  readonly restXml:
+    | (typeof AwsRestXmlRequest.Type)["x-aws-rest-xml"]
+    | undefined;
+  readonly successStatus: number;
+  readonly successMediaTypes: ReadonlyArray<string>;
+  readonly requestMediaType: string | undefined;
+  readonly hasRequestBody: boolean;
+
   readonly input: string;
   readonly output: string | null;
   readonly headers: Readonly<Record<string, string>>;

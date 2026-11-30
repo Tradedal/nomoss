@@ -22,7 +22,7 @@
     },
     {
       "name": "@effect/vitest",
-      "version": "4.1.4",
+      "version": "4.1.7",
       "type": "build"
     },
     {
@@ -76,7 +76,7 @@
     },
     {
       "name": "@effect/platform-node",
-      "version": "4.1.4",
+      "version": "4.1.7",
       "type": "runtime"
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "name": "effect",
-      "version": "4.1.4",
+      "version": "4.1.7",
       "type": "runtime"
     },
     {

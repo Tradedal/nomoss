@@ -14,6 +14,7 @@ export const awsCredentialClients = [
 
 export const awsServiceClients = [
   ...awsCredentialClients,
+  { service: "s3", serviceId: "com.amazonaws.s3#AmazonS3" },
   {
     service: "iam",
     serviceId: "com.amazonaws.iam#AWSIdentityManagementV20100508",

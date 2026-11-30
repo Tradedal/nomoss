@@ -15,21 +15,29 @@
   "engines": {
     "node": ">=24"
   },
+  "contributors": [
+    {
+      "name": "Roman Naumenko"
+    }
+  ],
+  "homepage": "https://github.com/Tradedal/nomoss/tree/main/providers/aws/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/Tradedal/nomoss/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Tradedal/nomoss.git",
     "directory": "providers/aws/sdk"
   },
   "files": [
-    "client-core/**/*.ts",
-    "credentials/*.ts",
-    "generated/clients/*/index.ts"
+    "dist"
   ],
   "exports": {
     ".": "./client-core/awsClient.ts",
-    "./config": "./client-core/awsClientConfig.ts",
+    "./config": "./credentials/awsClientConfig.ts",
     "./credentials": "./credentials/index.ts",
     "./decoder": "./client-core/awsResponseDecoder.ts",
+    "./event-stream": "./client-core/awsEventStream.ts",
     "./http-operation": "./client-core/awsHttpOperation.ts",
     "./model": "./client-core/awsClientModel.ts",
     "./retry": "./client-core/awsRetryPolicy.ts",
@@ -44,12 +52,97 @@
     "./cloudcontrol": "./generated/clients/cloudcontrol/index.ts",
     "./sfn": "./generated/clients/sfn/index.ts"
   },
+  "scripts": {
+    "prepack": "tsc --project tsconfig.build.json"
+  },
   "dependencies": {
-    "@effect/platform-node-shared": "4.1.4",
-    "effect": "4.1.4",
+    "@effect/platform-node": "4.1.7",
+    "@effect/platform-node-shared": "4.1.7",
+    "@smithy/core": "3.38.1",
     "fast-xml-parser": "5.10.1"
   },
+  "devDependencies": {
+    "effect": "4.1.7",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "4.1.7"
+  },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/client-core/awsClient.d.ts",
+        "default": "./dist/client-core/awsClient.js"
+      },
+      "./config": {
+        "types": "./dist/credentials/awsClientConfig.d.ts",
+        "default": "./dist/credentials/awsClientConfig.js"
+      },
+      "./credentials": {
+        "types": "./dist/credentials/index.d.ts",
+        "default": "./dist/credentials/index.js"
+      },
+      "./decoder": {
+        "types": "./dist/client-core/awsResponseDecoder.d.ts",
+        "default": "./dist/client-core/awsResponseDecoder.js"
+      },
+      "./event-stream": {
+        "types": "./dist/client-core/awsEventStream.d.ts",
+        "default": "./dist/client-core/awsEventStream.js"
+      },
+      "./http-operation": {
+        "types": "./dist/client-core/awsHttpOperation.d.ts",
+        "default": "./dist/client-core/awsHttpOperation.js"
+      },
+      "./model": {
+        "types": "./dist/client-core/awsClientModel.d.ts",
+        "default": "./dist/client-core/awsClientModel.js"
+      },
+      "./retry": {
+        "types": "./dist/client-core/awsRetryPolicy.d.ts",
+        "default": "./dist/client-core/awsRetryPolicy.js"
+      },
+      "./signer": {
+        "types": "./dist/client-core/awsRequestSigner.d.ts",
+        "default": "./dist/client-core/awsRequestSigner.js"
+      },
+      "./sso": {
+        "types": "./dist/generated/clients/sso/index.d.ts",
+        "default": "./dist/generated/clients/sso/index.js"
+      },
+      "./sso-oidc": {
+        "types": "./dist/generated/clients/sso-oidc/index.d.ts",
+        "default": "./dist/generated/clients/sso-oidc/index.js"
+      },
+      "./sts": {
+        "types": "./dist/generated/clients/sts/index.d.ts",
+        "default": "./dist/generated/clients/sts/index.js"
+      },
+      "./iam": {
+        "types": "./dist/generated/clients/iam/index.d.ts",
+        "default": "./dist/generated/clients/iam/index.js"
+      },
+      "./sqs": {
+        "types": "./dist/generated/clients/sqs/index.d.ts",
+        "default": "./dist/generated/clients/sqs/index.js"
+      },
+      "./lambda": {
+        "types": "./dist/generated/clients/lambda/index.d.ts",
+        "default": "./dist/generated/clients/lambda/index.js"
+      },
+      "./apigatewayv2": {
+        "types": "./dist/generated/clients/apigatewayv2/index.d.ts",
+        "default": "./dist/generated/clients/apigatewayv2/index.js"
+      },
+      "./cloudcontrol": {
+        "types": "./dist/generated/clients/cloudcontrol/index.d.ts",
+        "default": "./dist/generated/clients/cloudcontrol/index.js"
+      },
+      "./sfn": {
+        "types": "./dist/generated/clients/sfn/index.d.ts",
+        "default": "./dist/generated/clients/sfn/index.js"
+      }
+    }
   }
 }

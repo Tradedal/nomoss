@@ -77,10 +77,14 @@ export const strings = (values: ReadonlyArray<string>) => {
  * be absent, so the read does not require a previous observation.
  */
 export const access = (
-  target: ts.Expression,
+  target: string | ts.Expression,
   name: string,
   optional = false,
 ) => {
+  const receiver = Match.value(target).pipe(
+    Match.when(Match.string, identifier),
+    Match.orElse((expression) => expression),
+  );
   const token = Match.value(optional).pipe(
     Match.when(true, () =>
       ts.factory.createToken(ts.SyntaxKind.QuestionDotToken),
@@ -92,10 +96,10 @@ export const access = (
     /^[$_\p{ID_Start}](?:[$\p{ID_Continue}]|\u200C|\u200D)*$/u.test(name),
   ).pipe(
     Match.when(true, () =>
-      ts.factory.createPropertyAccessChain(target, token, name),
+      ts.factory.createPropertyAccessChain(receiver, token, name),
     ),
     Match.orElse(() =>
-      ts.factory.createElementAccessChain(target, token, literal(name)),
+      ts.factory.createElementAccessChain(receiver, token, literal(name)),
     ),
   );
 
@@ -153,6 +157,32 @@ export const yieldAll = (value: ts.Expression) => {
   );
 
   return expression;
+};
+
+/**
+ * The expressionArrow helper lets codecs return a computed object. Parentheses
+ * keep an object literal from becoming the body block of the generated arrow.
+ */
+export const expressionArrow = (
+  name: string | ts.Identifier,
+  expression: ts.Expression,
+) => {
+  const body = Match.value(expression).pipe(
+    Match.when(
+      ts.isObjectLiteralExpression,
+      ts.factory.createParenthesizedExpression,
+    ),
+    Match.orElse((value) => value),
+  );
+
+  return ts.factory.createArrowFunction(
+    undefined,
+    undefined,
+    [ts.factory.createParameterDeclaration(undefined, undefined, name)],
+    undefined,
+    undefined,
+    body,
+  );
 };
 
 /**

@@ -8,7 +8,7 @@ Generated clients and resource definitions drive live AWS and Stripe deployments
 
 The goal is full AWS and Stripe resource coverage through the TypeScript declaration API. Applications can pass related resources directly, grant permissions through resource methods, and manage nested Stripe resources across deployments.
 
-The [AWS provider resource coverage list](docs/application/aws-resource-coverage.md) records support for every resource type in the checked-in CloudFormation Registry catalog.
+The [AWS provider resource coverage list](docs/application/aws-resource-coverage.md) describes the generated catalog and the native lifecycles verified in stack workflows.
 
 ## Beta
 

@@ -49,6 +49,145 @@ export const HandlerErrorCode = Schema.Literals([
 
 export type HandlerErrorCode = typeof HandlerErrorCode.Type;
 
+export const ProgressEvent = Schema.StructWithRest(
+  Schema.Struct({
+    TypeName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(10).annotate({
+          expected: "a string with at least 10 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(196).annotate({
+            expected: "a string with at most 196 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
+          }),
+        ),
+    ),
+    Identifier: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(1024).annotate({
+            expected: "a string with at most 1024 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
+            expected: "a string matching the RegExp ^.+$",
+          }),
+        ),
+    ),
+    RequestToken: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
+          }),
+        ),
+    ),
+    HooksRequestToken: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
+          }),
+        ),
+    ),
+    Operation: Schema.optionalKey(Operation),
+    OperationStatus: Schema.optionalKey(OperationStatus),
+    EventTime: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+    ResourceModel: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(262144).annotate({
+            expected: "a string with at most 262144 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\s\\S]*$",
+          }),
+        ),
+    ),
+    StatusMessage: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\s\\S]*$",
+          }),
+        ),
+    ),
+    ErrorCode: Schema.optionalKey(HandlerErrorCode),
+    RetryAfter: Schema.optionalKey(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "ProgressEvent" });
+
+export type ProgressEvent = typeof ProgressEvent.Type;
+
 export const ResourceDescription = Schema.StructWithRest(
   Schema.Struct({
     Identifier: Schema.optionalKey(
@@ -265,145 +404,6 @@ export const ResourceRequestStatusFilter = Schema.StructWithRest(
 
 export type ResourceRequestStatusFilter =
   typeof ResourceRequestStatusFilter.Type;
-
-export const ProgressEvent = Schema.StructWithRest(
-  Schema.Struct({
-    TypeName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(10).annotate({
-          expected: "a string with at least 10 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(196).annotate({
-            expected: "a string with at most 196 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}$",
-          }),
-        ),
-    ),
-    Identifier: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-            expected: "a string matching the RegExp ^.+$",
-          }),
-        ),
-    ),
-    RequestToken: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-          }),
-        ),
-    ),
-    HooksRequestToken: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[-A-Za-z0-9+/=]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[-A-Za-z0-9+/=]+$",
-          }),
-        ),
-    ),
-    Operation: Schema.optionalKey(Operation),
-    OperationStatus: Schema.optionalKey(OperationStatus),
-    EventTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    ResourceModel: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(262144).annotate({
-            expected: "a string with at most 262144 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-            expected: "a string matching the RegExp ^[\\s\\S]*$",
-          }),
-        ),
-    ),
-    StatusMessage: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(2048).annotate({
-            expected: "a string with at most 2048 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-            expected: "a string matching the RegExp ^[\\s\\S]*$",
-          }),
-        ),
-    ),
-    ErrorCode: Schema.optionalKey(HandlerErrorCode),
-    RetryAfter: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "ProgressEvent" });
-
-export type ProgressEvent = typeof ProgressEvent.Type;
 
 export const CancelResourceRequestInput = Schema.StructWithRest(
   Schema.Struct({
@@ -2371,314 +2371,123 @@ export const cloudControlService: AwsServiceDefinition = {
   version: "2021-09-30",
   protocol: "awsJson1_0",
   signingName: "cloudcontrolapi",
-  endpointRules: {
-    version: "1.0",
-    parameters: {
-      Region: {
-        type: "string",
-        required: false,
-      },
-      UseDualStack: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      UseFIPS: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      Endpoint: {
-        type: "string",
-        required: false,
-      },
-    },
-    rules: [
+  routes: {
+    standard: [
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Endpoint",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseFIPS",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: FIPS and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseDualStack",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: Dualstack and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [],
-            endpoint: {
-              url: {
-                ref: "Endpoint",
-              },
-              properties: {},
-              headers: {},
-            },
-            type: "endpoint",
-          },
-        ],
-        type: "tree",
+        locations: ["aws", "aws-us-gov"],
+        url: "https://cloudcontrolapi.{region}.amazonaws.com",
       },
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Region",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "aws.partition",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                ],
-                assign: "PartitionResult",
-              },
-            ],
-            rules: [
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://cloudcontrolapi-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS and DualStack are enabled, but this partition does not support one or both",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                          true,
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://cloudcontrolapi-fips.{Region}.{PartitionResult#dnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS is enabled but this partition does not support FIPS",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://cloudcontrolapi.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "DualStack is enabled but this partition does not support DualStack",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [],
-                endpoint: {
-                  url: "https://cloudcontrolapi.{Region}.{PartitionResult#dnsSuffix}",
-                  properties: {},
-                  headers: {},
-                },
-                type: "endpoint",
-              },
-            ],
-            type: "tree",
-          },
-        ],
-        type: "tree",
+        locations: ["aws-cn"],
+        url: "https://cloudcontrolapi.{region}.amazonaws.com.cn",
       },
       {
-        conditions: [],
-        error: "Invalid Configuration: Missing Region",
-        type: "error",
+        locations: ["aws-iso"],
+        url: "https://cloudcontrolapi.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://cloudcontrolapi.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://cloudcontrolapi.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://cloudcontrolapi.{region}.amazonaws.eu",
+      },
+    ],
+    fips: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://cloudcontrolapi-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://cloudcontrolapi-fips.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://cloudcontrolapi-fips.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://cloudcontrolapi-fips.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://cloudcontrolapi-fips.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://cloudcontrolapi-fips.{region}.amazonaws.eu",
+      },
+    ],
+    dualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://cloudcontrolapi.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://cloudcontrolapi.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://cloudcontrolapi.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://cloudcontrolapi.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://cloudcontrolapi.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://cloudcontrolapi.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    fipsDualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://cloudcontrolapi-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://cloudcontrolapi-fips.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://cloudcontrolapi-fips.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://cloudcontrolapi-fips.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://cloudcontrolapi-fips.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://cloudcontrolapi-fips.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    custom: [
+      {
+        locations: [
+          "aws",
+          "aws-us-gov",
+          "aws-cn",
+          "aws-iso",
+          "aws-iso-b",
+          "aws-iso-f",
+          "aws-eusc",
+        ],
+        url: "{url}",
       },
     ],
   },

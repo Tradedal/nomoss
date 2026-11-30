@@ -18,6 +18,8 @@ The Queue batch covers settings, saved identity, tags, propagation, and confirme
 
 CloudFormation supplies property and identity rules. Smithy supplies operation contracts and execution traits. Record the source for each mapping. Use existing metadata APIs and reviewed configuration for choices the sources cannot express.
 
+Generate declarations for commonly used AWS resources in batches. Add native management in the order applications need it. Establish a basic lifecycle with a real stack workflow before claiming deployment coverage, then expand the recorded coverage as the stack supports more properties, relationships, and recovery cases.
+
 Reuse the Effect Layer graph, native schema compilation, and AST emission. Verify source checksums and expected values before corrections. Reject invalid schemas and unresolved lifecycle mappings before publishing affected operations. Preserve import diagnostics beside their definitions.
 
 ## Completed work
@@ -40,11 +42,23 @@ Reuse the Effect Layer graph, native schema compilation, and AST emission. Verif
 
 - [x] The state machine example declares its execution role and tears both resources down through the graph. Generated JSON RPC contracts with no output members accept an empty reply or an empty JSON object. [State machine example](../examples/state-machine/application.ts) · [Pinned protocol](../refs/smithy/docs/source-2.0/aws/protocols/aws-json.rst.template)
 
+- [x] API Gateway Route and Model use one definition pattern for native create, read, update, and removal. The route case verifies that a target change keeps the saved route ID and that teardown leaves the sibling route active. The model case covers a workflow the route case cannot prove: it changes a WebSocket validation document, reads the revised object at the original model ID, and removes the model from AWS and saved state. [Direct lifecycle](../providers/aws/management/directResourceLifecycle.ts) · [Live cases](../tests/aws/native/apigatewayv2/)
+
+- [x] The declaration generator exposes 168 AWS resource types across 28 services, including the full pinned AppSync, Systems Manager, and EventBridge catalogs. It retains nested replacement rules such as the starting position of a DynamoDB stream in an EventBridge Pipe. The management registry continues to list the resources with native lifecycles. [Declaration manifest](../tools/awsServiceResources/sources/resources.json) · [Coverage reference](../docs/application/aws-resource-coverage.md)
+
 ## Tasks
 
 ### Cleanup before the next native AWS registration
 
 The native SQS registration was removed because the attribute-map path embedded SQS rules in shared code and ran a separate lifecycle. The existing native stack tests are disabled pending a generated registration. [SQS workflow](../tests/awsServiceResources.integration.test.ts)
+
+- [ ] Define how a resource assigns related properties to separate AWS operations while keeping one saved identity and one lifecycle. Use Lambda Function code and configuration to prove that a later write waits for the previous change to become ready. Use S3 Bucket versioning and one independently removable bucket configuration to prove that the same contract can read, change, and clear settings through separate AWS requests. Require each declared property to have a supported mapping before AWS receives a mutation. Keep readiness, recovery, and teardown in the shared lifecycle. [Lambda model](../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json) · [S3 Registry definition](../refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-bucket.json)
+
+- [ ] Extend API Gateway coverage through the Registry schemas and Smithy operations. Account for API definitions supplied as OpenAPI documents, stage and API tag changes, and the different Registry and native shapes of integration response parameters before registering those resources. Verify that each declared property reaches the operation that owns it or produces an actionable failure before mutation. [API Gateway operations](../tools/awsServiceResources/sources/apigatewayv2.json)
+
+- [ ] Deploy and invoke an HTTP API backed by a declared Lambda function. The application must declare an API, route, integration, stage, function, and permission. Updating the route or function must leave it callable, and deleting the route must remove the permission that belongs to it. Once the explicit declarations work, use them to implement the application helper that attaches Lambda to a route.
+
+- [ ] Expand API Gateway composition after the basic HTTP workflow works. Verify that a JWT authorizer accepts a valid token and rejects unauthorized requests, that a private integration can reach its declared load balancer through a VPC link, and that an EventBridge integration can publish only to its declared event bus. Add a route grant for callers when IAM authorization is enabled. [CDK integration examples](../refs/aws-cdk/packages/aws-cdk-lib/aws-apigatewayv2-integrations/README.md) · [CDK authorizer examples](../refs/aws-cdk/packages/aws-cdk-lib/aws-apigatewayv2-authorizers/README.md)
 
 - [ ] Make the staged AWS changes build on their own. The staged snapshot produced 51 compiler errors. Its runtime imports lifecycle services that exist only in the working tree, its generated command registry includes only SQS, and its generator and parser disagree with their consumers about `renderPolicies` and `memberNames`. Verify the intended registrations against the manifest, then run `effect-tsgo tsc --build . --force` on a fresh export of the index. The staged build must finish with zero errors or warnings using only the source and dependency records in that export.
 

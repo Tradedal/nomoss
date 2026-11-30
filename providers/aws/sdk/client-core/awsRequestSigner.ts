@@ -11,9 +11,9 @@ import {
   pipe,
   Record,
 } from "effect";
-import { Digest, Mac, SecureRandom } from "effect/crypto";
+import { type CryptoError, Digest, Mac, SecureRandom } from "effect/crypto";
 import { Hex } from "effect/encoding";
-import { HttpClientRequest } from "effect/http";
+import { type HttpBody, HttpClientRequest } from "effect/http";
 import type { AwsCredentials } from "./awsClientConfig.js";
 
 export interface AwsSigningContext {
@@ -28,6 +28,7 @@ export class AwsRequestSigningError extends Data.TaggedError(
   "AwsRequestSigningError",
 )<{
   readonly message: string;
+  readonly cause?: CryptoError.CryptoError;
 }> {}
 
 const algorithm = "AWS4-HMAC-SHA256";
@@ -68,7 +69,8 @@ const headerSpaceRuns = /[ \t]+/g;
 /** The headerPadding pattern removes edge spaces from " value " and leaves "a b" unchanged. */
 const headerPadding = /^ | $/g;
 
-const encodeUri = (value: string) =>
+/** AWS uses RFC 3986 escapes in request labels and the canonical request. Encode each segment of a greedy label separately to preserve its slashes. */
+export const encodeUri = (value: string) =>
   encodeURIComponent(value).replace(
     uriReservedCharacters,
     (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
@@ -145,14 +147,49 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
         );
 
       /**
+       * The hashPayload method supplies the value SigV4 signs for the body.
+       * For an HTTPS stream it uses UNSIGNED-PAYLOAD so the HTTP client can
+       * consume the stream once. An unserialized body or a stream over HTTP
+       * fails before the transport sends it.
+       *
+       * @see AWS SigV4 payload hashing; Effect Digest.digestHex.
+       */
+      const hashPayload = Effect.fn("AwsRequestSigner.hashPayload")(
+        (body: HttpBody.HttpBody, protocol: string) =>
+          Match.value(body).pipe(
+            Match.tag("Empty", () =>
+              digest.digestHex(Digest.sha256, new Uint8Array()),
+            ),
+            Match.tag("Uint8Array", (value) =>
+              digest.digestHex(Digest.sha256, value.body),
+            ),
+            Match.tag("Stream", () =>
+              Effect.succeed("UNSIGNED-PAYLOAD").pipe(
+                Effect.filterOrFail(
+                  () => protocol === "https:",
+                  () =>
+                    new AwsRequestSigningError({
+                      message: "Streaming AWS signatures require HTTPS",
+                    }),
+                ),
+              ),
+            ),
+            Match.orElse(() =>
+              Effect.fail(
+                new AwsRequestSigningError({
+                  message: "AWS request signing requires a serialized body",
+                }),
+              ),
+            ),
+          ),
+      );
+
+      /**
        * The signRequest service method returns a request whose signature
        * applies to the URL and bytes supplied by the caller. A body that
        * still needs serialization fails before the caller can send it.
        *
-       * @see ../../../../refs/smithy/docs/source-2.0/aws/aws-auth.rst (aws.auth#sigv4)
-       * @see ../../../../refs/smithy-typescript/packages/signature-v4/src/SignatureV4Base.ts (createCanonicalRequest and getCanonicalPath)
-       * @see ../../../../refs/effect/packages/effect/src/crypto/Digest.ts (digestHex)
-       * @see ../../../../refs/effect/packages/effect/src/crypto/Mac.ts (key and sign)
+       * @see Smithy SignatureV4Base.createCanonicalRequest; Effect Mac.key and Mac.sign.
        */
       const signRequest = Effect.fn("AwsRequestSigner.signRequest")(
         function* (
@@ -169,17 +206,7 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
             ),
           );
 
-          const body = yield* Match.value(request.body).pipe(
-            Match.tag("Empty", () => Effect.succeed(new Uint8Array())),
-            Match.tag("Uint8Array", (value) => Effect.succeed(value.body)),
-            Match.orElse(() =>
-              Effect.fail(
-                new AwsRequestSigningError({
-                  message: "AWS request signing requires a serialized body",
-                }),
-              ),
-            ),
-          );
+          const payloadHash = yield* hashPayload(request.body, url.protocol);
 
           const timestamp = DateTime.formatIso(yield* DateTime.now).replace(
             timestampSeparators,
@@ -193,8 +220,6 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
             context.signingName,
             scopeSuffix,
           ].join("/");
-
-          const payloadHash = yield* digest.digestHex(Digest.sha256, body);
 
           const sessionToken = Option.fromUndefinedOr(
             context.credentials.sessionToken,
@@ -258,20 +283,17 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
             `${algorithm} Credential=${context.credentials.accessKeyId}/${scope}, SignedHeaders=${headers.names}, Signature=${Hex.encode(signature)}`,
           );
         },
-        (effect) => {
-          const failure = () =>
+        Effect.catchTag("CryptoError", (cause) =>
+          Effect.fail(
             new AwsRequestSigningError({
               message: "AWS request signing failed",
-            });
-
-          return effect.pipe(
-            Effect.catchTag("CryptoError", () => Effect.fail(failure())),
-            Effect.catchDefect(() => Effect.fail(failure())),
-          );
-        },
+              cause,
+            }),
+          ),
+        ),
       );
 
-      return { signRequest };
+      return { hashPayload, signRequest };
     }),
   },
 ) {}

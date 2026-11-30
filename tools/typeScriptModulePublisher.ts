@@ -10,6 +10,7 @@ import {
 } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { Project } from "ts-morph";
+import { makeGenerationWorkspace } from "./codegen/generationWorkspace.js";
 
 const candidateDirectory = "tools/generated";
 
@@ -65,16 +66,20 @@ export class TypeScriptModulePublisher extends Context.Service<TypeScriptModuleP
       const processes = yield* ChildProcessSpawner.ChildProcessSpawner;
 
       /**
-       * The prepareWorkspace operation lets Biome check unpublished modules
-       * outside the checkout. The generated directory makes Biome apply the
-       * same plugin file filters as it does to published generated modules.
+       * The prepareWorkspace operation gives Biome the project's configuration
+       * and the generated source path it uses to select lint rules. The owning
+       * scope removes unpublished module files, including after a failed check.
        *
-       * @see ../../command-options-fund/refs/effect/packages/effect/src/FileSystem.ts (makeTempDirectoryScoped)
+       * @see Effect FileSystem (makeTempDirectoryScoped)
        */
       const prepareWorkspace = Effect.fn(
         "TypeScriptModulePublisher.prepareWorkspace",
       )(function* () {
-        const workspace = yield* fs.makeTempDirectoryScoped();
+        const workspace = yield* makeGenerationWorkspace(
+          fs,
+          path,
+          "typescript-",
+        );
 
         yield* Effect.forEach(
           ["biome.jsonc", ".gitignore", "node_modules"],

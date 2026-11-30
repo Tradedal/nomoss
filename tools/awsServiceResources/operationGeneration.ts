@@ -1,6 +1,7 @@
 import {
   Array as Arr,
   Context,
+  Data,
   Effect,
   FileSystem,
   Option,
@@ -8,7 +9,10 @@ import {
   Record,
   Schema,
 } from "effect";
-import { AwsCloudControlClientGenerator } from "../awsCloudControl/AwsCloudControlClientGenerator.js";
+import { awsClientDirectory, awsServiceClients } from "../awsClientPackages.js";
+import { AwsClientGenerator } from "../awsCloudControl/clientGenerator.js";
+import { makeGenerationWorkspace } from "../codegen/generationWorkspace.js";
+import { TypeScriptModulePublisher } from "../typeScriptModulePublisher.js";
 import type { AwsServiceResourceManifest } from "./model.js";
 
 interface AwsServiceOperationSource {
@@ -19,6 +23,17 @@ interface AwsServiceOperationSource {
       "serviceId" | "operations"
     >;
   };
+}
+
+/** An UnregisteredAwsClient error identifies a Smithy service that has no SDK publication directory in the package registry. */
+export class UnregisteredAwsClient extends Data.TaggedError(
+  "UnregisteredAwsClient",
+)<{
+  readonly serviceId: string;
+}> {
+  override get message() {
+    return `No registered AWS client directory for ${this.serviceId}`;
+  }
 }
 
 /**
@@ -47,7 +62,12 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const converter = yield* AwsCloudControlClientGenerator;
+      const converter = yield* AwsClientGenerator;
+      const publisher = yield* TypeScriptModulePublisher;
+
+      const classpath = yield* converter
+        .prepareSmithyConverter("tools/awsCloudControl")
+        .pipe(Effect.withSpan("codegen.smithy.prepare"));
 
       /**
        * The operationDocuments service method returns the selected operation
@@ -57,13 +77,11 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
       const operationDocuments = Effect.fn(
         "AwsServiceOperationGeneration.operationDocuments",
       )(function* (prepared: AwsServiceOperationSource) {
-        const directory = yield* fs.makeTempDirectoryScoped({
-          prefix: "nomoss-aws-service-",
-        });
-
-        const classpath = yield* converter
-          .prepareSmithyConverter("tools/awsCloudControl")
-          .pipe(Effect.withSpan("codegen.smithy.prepare"));
+        const directory = yield* makeGenerationWorkspace(
+          fs,
+          path,
+          "aws-operations-",
+        );
 
         const modelPath = path.join(directory, "model.json");
 
@@ -102,27 +120,102 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
           prepared.smithy.shapes,
         );
         const namespace = prepared.source.smithy.serviceId.split("#")[0];
-        const unsignedOperations = Arr.filter(
-          prepared.source.smithy.operations ?? [],
-          (operation) =>
-            Record.get(shapes, `${namespace}#${operation}`).pipe(
-              Option.flatMap(
-                Schema.decodeUnknownOption(OperationAuthentication),
+
+        const unsignedOperations = Arr.flatMap(
+          Record.toEntries(shapes),
+          ([id, shape]) =>
+            Schema.decodeUnknownOption(OperationAuthentication)(shape).pipe(
+              Option.filter(
+                (operation) =>
+                  id.startsWith(`${namespace}#`) &&
+                  operation.traits?.["smithy.api#auth"]?.length === 0,
               ),
-              Option.exists(
-                (shape) => shape.traits?.["smithy.api#auth"]?.length === 0,
-              ),
+              Option.map(() => id.substring(namespace.length + 1)),
+              Option.toArray,
             ),
         );
 
-        const source: string = yield* converter
+        const source = yield* converter
           .emitClientModule(documents, serviceName, unsignedOperations)
           .pipe(Effect.withSpan("codegen.typescript.emitClient"));
 
         return source;
       });
 
-      return { operationDocuments, renderClient };
+      /**
+       * The publishClient service method returns the path to the client's entry
+       * file. If the entry file or any generated dependency fails validation,
+       * the existing client files stay in place.
+       *
+       * @see ../typeScriptModulePublisher.ts (checkModuleTypes and publishModules)
+       */
+      const publishClient = Effect.fn(
+        "AwsServiceOperationGeneration.publishClient",
+      )(function* (
+        prepared: AwsServiceOperationSource,
+        serviceName: string,
+        operation?: string,
+      ) {
+        const { serviceId } = prepared.source.smithy;
+        const registration = yield* Effect.fromOption(
+          Arr.findFirst(
+            awsServiceClients,
+            (entry) => entry.serviceId === serviceId,
+          ),
+          () => new UnregisteredAwsClient({ serviceId }),
+        );
+
+        const root = path.join(awsClientDirectory, registration.service);
+
+        // An inspection client includes only the named operation. Its own
+        // directory lets it coexist with the client at the service root.
+        // See Effect Array.of.
+        const { source, directory } = Option.match(
+          Option.fromUndefinedOr(operation),
+          {
+            onNone: () => ({ source: prepared.source, directory: root }),
+            onSome: (name) => ({
+              source: {
+                smithy: {
+                  serviceId,
+                  operations: Arr.of(name),
+                },
+              },
+              directory: path.join(root, "operations", name),
+            }),
+          },
+        );
+
+        const client = yield* renderClient(
+          { smithy: prepared.smithy, source },
+          serviceName,
+        );
+
+        const outputPath = path.join(directory, "index.ts");
+        const dependencies = Arr.map(
+          client.dependencies,
+          ({ name, source }) => ({
+            outputPath: path.join(directory, name),
+            source,
+          }),
+        );
+
+        // The publisher writes files in order. The entry file comes last so
+        // its generated imports are already in place when it is written.
+        // See Effect Array.append.
+        const modules = Arr.append(dependencies, {
+          outputPath,
+          source: client.source,
+        });
+
+        yield* publisher.checkModuleTypes(modules);
+
+        yield* publisher.publishModules(directory, modules);
+
+        return outputPath;
+      });
+
+      return { operationDocuments, renderClient, publishClient };
     }),
   },
 ) {}

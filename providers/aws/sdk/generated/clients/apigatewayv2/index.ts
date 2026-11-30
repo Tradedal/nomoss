@@ -458,6 +458,42 @@ export const CreateIntegrationResponseContent = Schema.StructWithRest(
 export type CreateIntegrationResponseContent =
   typeof CreateIntegrationResponseContent.Type;
 
+export const CreateModelRequest = Schema.StructWithRest(
+  Schema.Struct({
+    ApiId: Schema.String,
+    contentType: optionalRestJsonMember(Schema.String),
+    description: optionalRestJsonMember(Schema.String),
+    name: Schema.String,
+    schema: Schema.String,
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type CreateModelRequest = typeof CreateModelRequest.Type;
+
+export const CreateModelResponseContent = Schema.StructWithRest(
+  Schema.Struct({
+    contentType: optionalRestJsonMember(Schema.String),
+    description: optionalRestJsonMember(Schema.String),
+    modelId: optionalRestJsonMember(Schema.String),
+    name: optionalRestJsonMember(Schema.String),
+    schema: optionalRestJsonMember(Schema.String),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type CreateModelResponseContent = typeof CreateModelResponseContent.Type;
+
 export const CreateRouteRequest = Schema.StructWithRest(
   Schema.Struct({
     ApiId: Schema.String,
@@ -588,6 +624,18 @@ export const DeleteIntegrationRequest = Schema.StructWithRest(
 
 export type DeleteIntegrationRequest = typeof DeleteIntegrationRequest.Type;
 
+export const DeleteModelRequest = Schema.StructWithRest(
+  Schema.Struct({ ApiId: Schema.String, ModelId: Schema.String }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type DeleteModelRequest = typeof DeleteModelRequest.Type;
+
 export const DeleteRouteRequest = Schema.StructWithRest(
   Schema.Struct({ ApiId: Schema.String, RouteId: Schema.String }),
   [
@@ -713,6 +761,36 @@ export const GetIntegrationResponseContent = Schema.StructWithRest(
 
 export type GetIntegrationResponseContent =
   typeof GetIntegrationResponseContent.Type;
+
+export const GetModelRequest = Schema.StructWithRest(
+  Schema.Struct({ ApiId: Schema.String, ModelId: Schema.String }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type GetModelRequest = typeof GetModelRequest.Type;
+
+export const GetModelResponseContent = Schema.StructWithRest(
+  Schema.Struct({
+    contentType: optionalRestJsonMember(Schema.String),
+    description: optionalRestJsonMember(Schema.String),
+    modelId: optionalRestJsonMember(Schema.String),
+    name: optionalRestJsonMember(Schema.String),
+    schema: optionalRestJsonMember(Schema.String),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type GetModelResponseContent = typeof GetModelResponseContent.Type;
 
 export const GetRouteRequest = Schema.StructWithRest(
   Schema.Struct({ ApiId: Schema.String, RouteId: Schema.String }),
@@ -940,6 +1018,43 @@ export const UpdateIntegrationResponseContent = Schema.StructWithRest(
 
 export type UpdateIntegrationResponseContent =
   typeof UpdateIntegrationResponseContent.Type;
+
+export const UpdateModelRequest = Schema.StructWithRest(
+  Schema.Struct({
+    ApiId: Schema.String,
+    contentType: optionalRestJsonMember(Schema.String),
+    description: optionalRestJsonMember(Schema.String),
+    ModelId: Schema.String,
+    name: optionalRestJsonMember(Schema.String),
+    schema: optionalRestJsonMember(Schema.String),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type UpdateModelRequest = typeof UpdateModelRequest.Type;
+
+export const UpdateModelResponseContent = Schema.StructWithRest(
+  Schema.Struct({
+    contentType: optionalRestJsonMember(Schema.String),
+    description: optionalRestJsonMember(Schema.String),
+    modelId: optionalRestJsonMember(Schema.String),
+    name: optionalRestJsonMember(Schema.String),
+    schema: optionalRestJsonMember(Schema.String),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type UpdateModelResponseContent = typeof UpdateModelResponseContent.Type;
 
 export const UpdateRouteRequest = Schema.StructWithRest(
   Schema.Struct({
@@ -1228,6 +1343,52 @@ export const createIntegrationEndpoint = awsHttpEndpoint(
   createIntegrationOperation,
 );
 
+export const createModelMemberNames = {
+  input: {
+    Description: "description",
+    ContentType: "contentType",
+    Schema: "schema",
+    Name: "name",
+  },
+  output: {
+    ContentType: "contentType",
+    Description: "description",
+    ModelId: "modelId",
+    Name: "name",
+    Schema: "schema",
+  },
+} as const;
+
+export const createModelOperation: AwsRestJsonOperation & {
+  readonly input: typeof CreateModelRequest;
+  readonly output: typeof CreateModelResponseContent;
+} = {
+  name: "CreateModel",
+  method: "POST",
+  path: "/v2/apis/{ApiId}/models",
+  headers: {},
+  rest: {
+    bindings: {
+      ApiId: {
+        location: "LABEL",
+        name: "ApiId",
+      },
+    },
+    status: 201,
+    body: true,
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  input: CreateModelRequest,
+  output: CreateModelResponseContent,
+  errors: createApiErrors,
+};
+
+export const createModelEndpoint = awsHttpEndpoint(
+  "CreateModel",
+  createModelOperation,
+);
+
 export const createRouteMemberNames = {
   input: {
     Target: "target",
@@ -1418,6 +1579,42 @@ export const deleteIntegrationEndpoint = awsHttpEndpoint(
   deleteIntegrationOperation,
 );
 
+export const DeleteModelOutput = HttpApiSchema.Empty(204);
+
+export const deleteModelOperation: AwsRestJsonOperation & {
+  readonly input: typeof DeleteModelRequest;
+  readonly output: typeof DeleteModelOutput;
+} = {
+  name: "DeleteModel",
+  method: "DELETE",
+  path: "/v2/apis/{ApiId}/models/{ModelId}",
+  headers: {},
+  rest: {
+    bindings: {
+      ApiId: {
+        location: "LABEL",
+        name: "ApiId",
+      },
+      ModelId: {
+        location: "LABEL",
+        name: "ModelId",
+      },
+    },
+    status: 204,
+    body: false,
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  input: DeleteModelRequest,
+  output: DeleteModelOutput,
+  errors: deleteApiErrors,
+};
+
+export const deleteModelEndpoint = awsHttpEndpoint(
+  "DeleteModel",
+  deleteModelOperation,
+);
+
 export const DeleteRouteOutput = HttpApiSchema.Empty(204);
 
 export const deleteRouteOperation: AwsRestJsonOperation & {
@@ -1600,6 +1797,48 @@ export const getIntegrationEndpoint = awsHttpEndpoint(
   "GetIntegration",
   getIntegrationOperation,
 );
+
+export const getModelMemberNames = {
+  input: {},
+  output: {
+    ContentType: "contentType",
+    Description: "description",
+    ModelId: "modelId",
+    Name: "name",
+    Schema: "schema",
+  },
+} as const;
+
+export const getModelOperation: AwsRestJsonOperation & {
+  readonly input: typeof GetModelRequest;
+  readonly output: typeof GetModelResponseContent;
+} = {
+  name: "GetModel",
+  method: "GET",
+  path: "/v2/apis/{ApiId}/models/{ModelId}",
+  headers: {},
+  rest: {
+    bindings: {
+      ApiId: {
+        location: "LABEL",
+        name: "ApiId",
+      },
+      ModelId: {
+        location: "LABEL",
+        name: "ModelId",
+      },
+    },
+    status: 200,
+    body: false,
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  input: GetModelRequest,
+  output: GetModelResponseContent,
+  errors: deleteApiErrors,
+};
+
+export const getModelEndpoint = awsHttpEndpoint("GetModel", getModelOperation);
 
 export const getRouteMemberNames = {
   input: {},
@@ -1847,6 +2086,56 @@ export const updateIntegrationEndpoint = awsHttpEndpoint(
   updateIntegrationOperation,
 );
 
+export const updateModelMemberNames = {
+  input: {
+    Description: "description",
+    ContentType: "contentType",
+    Schema: "schema",
+    Name: "name",
+  },
+  output: {
+    ContentType: "contentType",
+    Description: "description",
+    ModelId: "modelId",
+    Name: "name",
+    Schema: "schema",
+  },
+} as const;
+
+export const updateModelOperation: AwsRestJsonOperation & {
+  readonly input: typeof UpdateModelRequest;
+  readonly output: typeof UpdateModelResponseContent;
+} = {
+  name: "UpdateModel",
+  method: "PATCH",
+  path: "/v2/apis/{ApiId}/models/{ModelId}",
+  headers: {},
+  rest: {
+    bindings: {
+      ApiId: {
+        location: "LABEL",
+        name: "ApiId",
+      },
+      ModelId: {
+        location: "LABEL",
+        name: "ModelId",
+      },
+    },
+    status: 201,
+    body: true,
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  input: UpdateModelRequest,
+  output: UpdateModelResponseContent,
+  errors: createApiErrors,
+};
+
+export const updateModelEndpoint = awsHttpEndpoint(
+  "UpdateModel",
+  updateModelOperation,
+);
+
 export const updateRouteMemberNames = {
   input: {
     OperationName: "operationName",
@@ -1897,7 +2186,7 @@ export const updateRouteOperation: AwsRestJsonOperation & {
         name: "ApiId",
       },
     },
-    status: 200,
+    status: 201,
     body: true,
   },
   idempotencyTokens: [],
@@ -1978,18 +2267,22 @@ export const updateStageEndpoint = awsHttpEndpoint(
 export const apiGatewayV2Operations = {
   CreateApi: createApiOperation,
   CreateIntegration: createIntegrationOperation,
+  CreateModel: createModelOperation,
   CreateRoute: createRouteOperation,
   CreateStage: createStageOperation,
   DeleteApi: deleteApiOperation,
   DeleteIntegration: deleteIntegrationOperation,
+  DeleteModel: deleteModelOperation,
   DeleteRoute: deleteRouteOperation,
   DeleteStage: deleteStageOperation,
   GetApi: getApiOperation,
   GetIntegration: getIntegrationOperation,
+  GetModel: getModelOperation,
   GetRoute: getRouteOperation,
   GetStage: getStageOperation,
   UpdateApi: updateApiOperation,
   UpdateIntegration: updateIntegrationOperation,
+  UpdateModel: updateModelOperation,
   UpdateRoute: updateRouteOperation,
   UpdateStage: updateStageOperation,
 };
@@ -1998,18 +2291,22 @@ export const apiGatewayV2Api = HttpApi.make("ApiGatewayV2").add(
   HttpApiGroup.make("apigatewayv2").add(
     createApiEndpoint,
     createIntegrationEndpoint,
+    createModelEndpoint,
     createRouteEndpoint,
     createStageEndpoint,
     deleteApiEndpoint,
     deleteIntegrationEndpoint,
+    deleteModelEndpoint,
     deleteRouteEndpoint,
     deleteStageEndpoint,
     getApiEndpoint,
     getIntegrationEndpoint,
+    getModelEndpoint,
     getRouteEndpoint,
     getStageEndpoint,
     updateApiEndpoint,
     updateIntegrationEndpoint,
+    updateModelEndpoint,
     updateRouteEndpoint,
     updateStageEndpoint,
   ),
@@ -2344,6 +2641,8 @@ export const makeApiGatewayV2Client = Effect.gen(function* () {
     createApi: bindOperation(createApiOperation),
     /** Creates an Integration. */
     createIntegration: bindOperation(createIntegrationOperation),
+    /** Creates a Model for an API. */
+    createModel: bindOperation(createModelOperation),
     /** Creates a Route for an API. */
     createRoute: bindOperation(createRouteOperation),
     /** Creates a Stage for an API. */
@@ -2352,6 +2651,8 @@ export const makeApiGatewayV2Client = Effect.gen(function* () {
     deleteApi: bindOperation(deleteApiOperation),
     /** Deletes an Integration. Success means AWS accepted the request. */
     deleteIntegration: bindOperation(deleteIntegrationOperation),
+    /** Deletes a Model. Success means AWS accepted the request. */
+    deleteModel: bindOperation(deleteModelOperation),
     /** Deletes a Route. Success means AWS accepted the request. */
     deleteRoute: bindOperation(deleteRouteOperation),
     /** Deletes a Stage. Success means AWS accepted the request. */
@@ -2360,6 +2661,8 @@ export const makeApiGatewayV2Client = Effect.gen(function* () {
     getApi: bindOperation(getApiOperation),
     /** Gets an Integration. */
     getIntegration: bindOperation(getIntegrationOperation),
+    /** Gets a Model. */
+    getModel: bindOperation(getModelOperation),
     /** Gets a Route. */
     getRoute: bindOperation(getRouteOperation),
     /** Gets a Stage. */
@@ -2368,6 +2671,8 @@ export const makeApiGatewayV2Client = Effect.gen(function* () {
     updateApi: bindOperation(updateApiOperation),
     /** Updates an Integration. */
     updateIntegration: bindOperation(updateIntegrationOperation),
+    /** Updates a Model. */
+    updateModel: bindOperation(updateModelOperation),
     /** Updates a Route. */
     updateRoute: bindOperation(updateRouteOperation),
     /** Updates a Stage. */

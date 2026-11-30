@@ -1,7 +1,7 @@
+import { NodeHttpClient } from "@effect/platform-node";
 import { awsClientLayer } from "@nomoss/aws";
 import { awsClientConfigLayerFromProvider } from "@nomoss/aws/config";
 import { Layer } from "effect";
-import { FetchHttpClient } from "effect/http";
 import { awsDefaultCredentialsLayer } from "./awsDefaultCredentials.js";
 
 export {
@@ -24,12 +24,14 @@ export const awsClientConfigLayer = awsClientConfigLayerFromProvider.pipe(
 
 /**
  * The awsClientConfigurationLayerLive Layer lets stacks and generated clients
- * in one application use the same credential session and Fetch transport.
+ * in one application use the same credential session. A streaming upload
+ * can supply a Content-Length for signing because the Node transport sends
+ * the declared length with the stream.
  *
- * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provideMerge)
+ * @see Effect NodeHttpClient.layerNodeHttp and Layer.provideMerge.
  */
 export const awsClientConfigurationLayerLive = awsClientConfigLayer.pipe(
-  Layer.provideMerge(FetchHttpClient.layer),
+  Layer.provideMerge(NodeHttpClient.layerNodeHttp),
 );
 
 /**

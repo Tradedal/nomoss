@@ -10,7 +10,7 @@ import type {
   AwsRestJsonOperation,
   AwsServiceDefinition,
 } from "@nomoss/aws/model";
-import { Effect, Schema } from "effect";
+import { Effect, Schema, Struct } from "effect";
 import { HttpApi, HttpApiGroup, HttpApiSchema } from "effect/http-api";
 
 export const FunctionUrlAuthType = Schema.Union([
@@ -99,6 +99,101 @@ export const S3ObjectStorageMode = Schema.Union([
 ]).annotate({ identifier: "S3ObjectStorageMode" });
 
 export type S3ObjectStorageMode = typeof S3ObjectStorageMode.Type;
+
+export const FunctionCode = Schema.StructWithRest(
+  Schema.Struct({
+    ZipFile: optionalRestJsonMember(
+      Schema.String.annotate({ contentEncoding: "byte" }),
+    ),
+    S3Bucket: optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(3).annotate({
+          expected: "a string with at least 3 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(63).annotate({
+            expected: "a string with at most 63 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[0-9A-Za-z\\.\\-_]*(?<!\\.)$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[0-9A-Za-z\\.\\-_]*(?<!\\.)$",
+          }),
+        ),
+    ),
+    S3Key: optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(1024).annotate({
+            expected: "a string with at most 1024 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+            expected: "a string matching the RegExp ^.*$",
+          }),
+        ),
+    ),
+    S3ObjectVersion: optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(1024).annotate({
+            expected: "a string with at most 1024 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+            expected: "a string matching the RegExp ^.*$",
+          }),
+        ),
+    ),
+    S3ObjectStorageMode: optionalRestJsonMember(S3ObjectStorageMode),
+    ImageUri: optionalRestJsonMember(Schema.String),
+    SourceKMSKeyArn: optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(10000).annotate({
+            expected: "a string with at most 10000 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$",
+          }),
+        ),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "FunctionCode" });
+
+export type FunctionCode = typeof FunctionCode.Type;
 
 export const FunctionVersionLatestPublished = Schema.Literal(
   "LATEST_PUBLISHED",
@@ -249,12 +344,36 @@ export const EnvironmentVariables = Schema.Record(
 
 export type EnvironmentVariables = typeof EnvironmentVariables.Type;
 
+export const Environment = Schema.StructWithRest(
+  Schema.Struct({ Variables: optionalRestJsonMember(EnvironmentVariables) }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "Environment" });
+
+export type Environment = typeof Environment.Type;
+
 export const TracingMode = Schema.Union([
   Schema.Literals(["Active", "PassThrough"]),
   Schema.String,
 ]).annotate({ identifier: "TracingMode" });
 
 export type TracingMode = typeof TracingMode.Type;
+
+export const TracingConfig = Schema.StructWithRest(
+  Schema.Struct({ Mode: optionalRestJsonMember(TracingMode) }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "TracingConfig" });
+
+export type TracingConfig = typeof TracingConfig.Type;
 
 export const Tags = Schema.Record(
   Schema.String,
@@ -310,6 +429,70 @@ export const DirectS3Read = Schema.Union([
 ]).annotate({ identifier: "DirectS3Read" });
 
 export type DirectS3Read = typeof DirectS3Read.Type;
+
+export const S3FilesConfig = Schema.StructWithRest(
+  Schema.Struct({ DirectS3Read: optionalRestJsonMember(DirectS3Read) }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "S3FilesConfig" });
+
+export type S3FilesConfig = typeof S3FilesConfig.Type;
+
+export const FileSystemConfig = Schema.StructWithRest(
+  Schema.Struct({
+    Arn: Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^arn:aws[a-zA-Z-]*:elasticfilesystem:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:access-point\\/fsap-[a-f0-9]{17}$|^arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system\\/fs-[0-9a-f]{17,40}\\/access-point\\/fsap-[0-9a-f]{17,40}$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^arn:aws[a-zA-Z-]*:elasticfilesystem:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:access-point\\/fsap-[a-f0-9]{17}$|^arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system\\/fs-[0-9a-f]{17,40}\\/access-point\\/fsap-[0-9a-f]{17,40}$",
+        }),
+      ),
+    LocalMountPath: Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(160).annotate({
+          expected: "a string with at most 160 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("^\\/mnt\\/[a-zA-Z0-9-_.]+$", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp ^\\/mnt\\/[a-zA-Z0-9-_.]+$",
+        }),
+      ),
+    S3FilesConfig: optionalRestJsonMember(S3FilesConfig),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "FileSystemConfig" });
+
+export type FileSystemConfig = typeof FileSystemConfig.Type;
 
 export const ImageConfig = Schema.StructWithRest(
   Schema.Struct({
@@ -397,6 +580,18 @@ export const SnapStartApplyOn = Schema.Union([
 
 export type SnapStartApplyOn = typeof SnapStartApplyOn.Type;
 
+export const SnapStart = Schema.StructWithRest(
+  Schema.Struct({ ApplyOn: optionalRestJsonMember(SnapStartApplyOn) }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "SnapStart" });
+
+export type SnapStart = typeof SnapStart.Type;
+
 export const LogFormat = Schema.Union([
   Schema.Literals(["JSON", "Text"]),
   Schema.String,
@@ -418,11 +613,58 @@ export const SystemLogLevel = Schema.Union([
 
 export type SystemLogLevel = typeof SystemLogLevel.Type;
 
+export const LoggingConfig = Schema.StructWithRest(
+  Schema.Struct({
+    LogFormat: optionalRestJsonMember(LogFormat),
+    ApplicationLogLevel: optionalRestJsonMember(ApplicationLogLevel),
+    SystemLogLevel: optionalRestJsonMember(SystemLogLevel),
+    LogGroup: optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\.\\-_/#A-Za-z0-9]+$",
+          }),
+        ),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "LoggingConfig" });
+
+export type LoggingConfig = typeof LoggingConfig.Type;
+
 export const TenantIsolationMode = Schema.Literal("PER_TENANT").annotate({
   identifier: "TenantIsolationMode",
 });
 
 export type TenantIsolationMode = typeof TenantIsolationMode.Type;
+
+export const TenancyConfig = Schema.StructWithRest(
+  Schema.Struct({ TenantIsolationMode: TenantIsolationMode }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "TenancyConfig" });
+
+export type TenancyConfig = typeof TenancyConfig.Type;
 
 export const LambdaManagedInstancesCapacityProviderConfig =
   Schema.StructWithRest(
@@ -484,6 +726,21 @@ export const LambdaManagedInstancesCapacityProviderConfig =
 
 export type LambdaManagedInstancesCapacityProviderConfig =
   typeof LambdaManagedInstancesCapacityProviderConfig.Type;
+
+export const CapacityProviderConfig = Schema.StructWithRest(
+  Schema.Struct({
+    LambdaManagedInstancesCapacityProviderConfig:
+      LambdaManagedInstancesCapacityProviderConfig,
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "CapacityProviderConfig" });
+
+export type CapacityProviderConfig = typeof CapacityProviderConfig.Type;
 
 export const DurableConfig = Schema.StructWithRest(
   Schema.Struct({
@@ -636,6 +893,33 @@ export const EnvironmentError = Schema.StructWithRest(
 ).annotate({ identifier: "EnvironmentError" });
 
 export type EnvironmentError = typeof EnvironmentError.Type;
+
+export const EnvironmentResponse = Schema.StructWithRest(
+  Schema.Struct({
+    Variables: optionalRestJsonMember(EnvironmentVariables),
+    Error: optionalRestJsonMember(EnvironmentError),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "EnvironmentResponse" });
+
+export type EnvironmentResponse = typeof EnvironmentResponse.Type;
+
+export const TracingConfigResponse = Schema.StructWithRest(
+  Schema.Struct({ Mode: optionalRestJsonMember(TracingMode) }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "TracingConfigResponse" });
+
+export type TracingConfigResponse = typeof TracingConfigResponse.Type;
 
 export const Layer = Schema.StructWithRest(
   Schema.Struct({
@@ -856,6 +1140,21 @@ export const ImageConfigError = Schema.StructWithRest(
 
 export type ImageConfigError = typeof ImageConfigError.Type;
 
+export const ImageConfigResponse = Schema.StructWithRest(
+  Schema.Struct({
+    ImageConfig: optionalRestJsonMember(ImageConfig),
+    Error: optionalRestJsonMember(ImageConfigError),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "ImageConfigResponse" });
+
+export type ImageConfigResponse = typeof ImageConfigResponse.Type;
+
 export const SnapStartOptimizationStatus = Schema.Union([
   Schema.Literals(["On", "Off"]),
   Schema.String,
@@ -863,6 +1162,21 @@ export const SnapStartOptimizationStatus = Schema.Union([
 
 export type SnapStartOptimizationStatus =
   typeof SnapStartOptimizationStatus.Type;
+
+export const SnapStartResponse = Schema.StructWithRest(
+  Schema.Struct({
+    ApplyOn: optionalRestJsonMember(SnapStartApplyOn),
+    OptimizationStatus: optionalRestJsonMember(SnapStartOptimizationStatus),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "SnapStartResponse" });
+
+export type SnapStartResponse = typeof SnapStartResponse.Type;
 
 export const RuntimeVersionError = Schema.StructWithRest(
   Schema.Struct({
@@ -880,268 +1194,6 @@ export const RuntimeVersionError = Schema.StructWithRest(
 ).annotate({ identifier: "RuntimeVersionError" });
 
 export type RuntimeVersionError = typeof RuntimeVersionError.Type;
-
-export const FunctionCode = Schema.StructWithRest(
-  Schema.Struct({
-    ZipFile: optionalRestJsonMember(
-      Schema.String.annotate({ contentEncoding: "byte" }),
-    ),
-    S3Bucket: optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(3).annotate({
-          expected: "a string with at least 3 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(63).annotate({
-            expected: "a string with at most 63 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[0-9A-Za-z\\.\\-_]*(?<!\\.)$", "u"),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[0-9A-Za-z\\.\\-_]*(?<!\\.)$",
-          }),
-        ),
-    ),
-    S3Key: optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
-            expected: "a string matching the RegExp ^.*$",
-          }),
-        ),
-    ),
-    S3ObjectVersion: optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
-            expected: "a string matching the RegExp ^.*$",
-          }),
-        ),
-    ),
-    S3ObjectStorageMode: optionalRestJsonMember(S3ObjectStorageMode),
-    ImageUri: optionalRestJsonMember(Schema.String),
-    SourceKMSKeyArn: optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(10000).annotate({
-            expected: "a string with at most 10000 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$",
-          }),
-        ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "FunctionCode" });
-
-export type FunctionCode = typeof FunctionCode.Type;
-
-export const Environment = Schema.StructWithRest(
-  Schema.Struct({ Variables: optionalRestJsonMember(EnvironmentVariables) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "Environment" });
-
-export type Environment = typeof Environment.Type;
-
-export const TracingConfig = Schema.StructWithRest(
-  Schema.Struct({ Mode: optionalRestJsonMember(TracingMode) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "TracingConfig" });
-
-export type TracingConfig = typeof TracingConfig.Type;
-
-export const TracingConfigResponse = Schema.StructWithRest(
-  Schema.Struct({ Mode: optionalRestJsonMember(TracingMode) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "TracingConfigResponse" });
-
-export type TracingConfigResponse = typeof TracingConfigResponse.Type;
-
-export const S3FilesConfig = Schema.StructWithRest(
-  Schema.Struct({ DirectS3Read: optionalRestJsonMember(DirectS3Read) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "S3FilesConfig" });
-
-export type S3FilesConfig = typeof S3FilesConfig.Type;
-
-export const SnapStart = Schema.StructWithRest(
-  Schema.Struct({ ApplyOn: optionalRestJsonMember(SnapStartApplyOn) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "SnapStart" });
-
-export type SnapStart = typeof SnapStart.Type;
-
-export const LoggingConfig = Schema.StructWithRest(
-  Schema.Struct({
-    LogFormat: optionalRestJsonMember(LogFormat),
-    ApplicationLogLevel: optionalRestJsonMember(ApplicationLogLevel),
-    SystemLogLevel: optionalRestJsonMember(SystemLogLevel),
-    LogGroup: optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(512).annotate({
-            expected: "a string with at most 512 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[\\.\\-_/#A-Za-z0-9]+$",
-          }),
-        ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "LoggingConfig" });
-
-export type LoggingConfig = typeof LoggingConfig.Type;
-
-export const TenancyConfig = Schema.StructWithRest(
-  Schema.Struct({ TenantIsolationMode: TenantIsolationMode }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "TenancyConfig" });
-
-export type TenancyConfig = typeof TenancyConfig.Type;
-
-export const CapacityProviderConfig = Schema.StructWithRest(
-  Schema.Struct({
-    LambdaManagedInstancesCapacityProviderConfig:
-      LambdaManagedInstancesCapacityProviderConfig,
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "CapacityProviderConfig" });
-
-export type CapacityProviderConfig = typeof CapacityProviderConfig.Type;
-
-export const EnvironmentResponse = Schema.StructWithRest(
-  Schema.Struct({
-    Variables: optionalRestJsonMember(EnvironmentVariables),
-    Error: optionalRestJsonMember(EnvironmentError),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "EnvironmentResponse" });
-
-export type EnvironmentResponse = typeof EnvironmentResponse.Type;
-
-export const ImageConfigResponse = Schema.StructWithRest(
-  Schema.Struct({
-    ImageConfig: optionalRestJsonMember(ImageConfig),
-    Error: optionalRestJsonMember(ImageConfigError),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "ImageConfigResponse" });
-
-export type ImageConfigResponse = typeof ImageConfigResponse.Type;
-
-export const SnapStartResponse = Schema.StructWithRest(
-  Schema.Struct({
-    ApplyOn: optionalRestJsonMember(SnapStartApplyOn),
-    OptimizationStatus: optionalRestJsonMember(SnapStartOptimizationStatus),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "SnapStartResponse" });
-
-export type SnapStartResponse = typeof SnapStartResponse.Type;
 
 export const RuntimeVersionConfig = Schema.StructWithRest(
   Schema.Struct({
@@ -1179,58 +1231,6 @@ export const RuntimeVersionConfig = Schema.StructWithRest(
 ).annotate({ identifier: "RuntimeVersionConfig" });
 
 export type RuntimeVersionConfig = typeof RuntimeVersionConfig.Type;
-
-export const FileSystemConfig = Schema.StructWithRest(
-  Schema.Struct({
-    Arn: Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-zA-Z-]*:elasticfilesystem:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:access-point\\/fsap-[a-f0-9]{17}$|^arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system\\/fs-[0-9a-f]{17,40}\\/access-point\\/fsap-[0-9a-f]{17,40}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-zA-Z-]*:elasticfilesystem:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:access-point\\/fsap-[a-f0-9]{17}$|^arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system\\/fs-[0-9a-f]{17,40}\\/access-point\\/fsap-[0-9a-f]{17,40}$",
-        }),
-      ),
-    LocalMountPath: Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(160).annotate({
-          expected: "a string with at most 160 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/mnt\\/[a-zA-Z0-9-_.]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/mnt\\/[a-zA-Z0-9-_.]+$",
-        }),
-      ),
-    S3FilesConfig: optionalRestJsonMember(S3FilesConfig),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "FileSystemConfig" });
-
-export type FileSystemConfig = typeof FileSystemConfig.Type;
 
 export const AddPermissionRequest = Schema.StructWithRest(
   Schema.Struct({
@@ -3877,33 +3877,43 @@ export const updateFunctionConfigurationErrors = [
   lambdaErrors.TooManyRequestsException,
 ];
 
-export const addPermissionOperation: AwsRestJsonOperation & {
-  readonly input: typeof AddPermissionRequest;
-  readonly output: typeof AddPermissionResponseContent;
-} = {
+export const addPermissionOperation = {
   name: "AddPermission",
   method: "POST",
-  path: "/2015-03-31/functions/{FunctionName}/policy",
+  path: "/2015-03-31/functions/:FunctionName/policy",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   rest: {
-    bindings: {
-      FunctionName: {
-        location: "LABEL",
-        name: "FunctionName",
-      },
-      Qualifier: {
-        location: "QUERY",
-        name: "Qualifier",
-      },
-    },
     status: 201,
     body: true,
   },
-  idempotencyTokens: [],
-  pagination: {},
+  requestFields: {
+    params: AddPermissionRequest.schema.mapFields(
+      Struct.pick(["FunctionName"]),
+    ),
+    query: AddPermissionRequest.schema.mapFields(Struct.pick(["Qualifier"])),
+    payload: AddPermissionRequest.schema.mapFields(
+      Struct.pick([
+        "Action",
+        "InvokedViaFunctionUrl",
+        "SourceArn",
+        "FunctionUrlAuthType",
+        "EventSourceToken",
+        "StatementId",
+        "SourceAccount",
+        "PrincipalOrgID",
+        "Principal",
+        "RevisionId",
+      ]),
+    ),
+  },
   input: AddPermissionRequest,
   output: AddPermissionResponseContent,
   errors: addPermissionErrors,
+} satisfies AwsRestJsonOperation & {
+  readonly input: typeof AddPermissionRequest;
+  readonly output: typeof AddPermissionResponseContent;
 };
 
 export const addPermissionEndpoint = awsHttpEndpoint(
@@ -3911,24 +3921,57 @@ export const addPermissionEndpoint = awsHttpEndpoint(
   addPermissionOperation,
 );
 
-export const createFunctionOperation: AwsRestJsonOperation & {
-  readonly input: typeof CreateFunctionRequest;
-  readonly output: typeof CreateFunctionResponseContent;
-} = {
+export const createFunctionOperation = {
   name: "CreateFunction",
   method: "POST",
   path: "/2015-03-31/functions",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   rest: {
-    bindings: {},
     status: 201,
     body: true,
   },
-  idempotencyTokens: [],
-  pagination: {},
+  requestFields: {
+    payload: CreateFunctionRequest.schema.mapFields(
+      Struct.pick([
+        "Description",
+        "VpcConfig",
+        "TracingConfig",
+        "DurableConfig",
+        "SnapStart",
+        "FunctionName",
+        "FileSystemConfigs",
+        "Runtime",
+        "PackageType",
+        "CodeSigningConfigArn",
+        "Layers",
+        "TenancyConfig",
+        "Publish",
+        "Tags",
+        "ImageConfig",
+        "MemorySize",
+        "KMSKeyArn",
+        "Timeout",
+        "DeadLetterConfig",
+        "CapacityProviderConfig",
+        "Handler",
+        "Code",
+        "Role",
+        "LoggingConfig",
+        "Environment",
+        "EphemeralStorage",
+        "PublishTo",
+        "Architectures",
+      ]),
+    ),
+  },
   input: CreateFunctionRequest,
   output: CreateFunctionResponseContent,
   errors: createFunctionErrors,
+} satisfies AwsRestJsonOperation & {
+  readonly input: typeof CreateFunctionRequest;
+  readonly output: typeof CreateFunctionResponseContent;
 };
 
 export const createFunctionEndpoint = awsHttpEndpoint(
@@ -3938,33 +3981,29 @@ export const createFunctionEndpoint = awsHttpEndpoint(
 
 export const DeleteFunctionOutput = HttpApiSchema.Empty(204);
 
-export const deleteFunctionOperation: AwsRestJsonOperation & {
-  readonly input: typeof DeleteFunctionRequest;
-  readonly output: typeof DeleteFunctionOutput;
-} = {
+export const deleteFunctionOperation = {
   name: "DeleteFunction",
   method: "DELETE",
-  path: "/2015-03-31/functions/{FunctionName}",
+  path: "/2015-03-31/functions/:FunctionName",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   rest: {
-    bindings: {
-      FunctionName: {
-        location: "LABEL",
-        name: "FunctionName",
-      },
-      Qualifier: {
-        location: "QUERY",
-        name: "Qualifier",
-      },
-    },
     status: 204,
     body: false,
   },
-  idempotencyTokens: [],
-  pagination: {},
+  requestFields: {
+    params: DeleteFunctionRequest.schema.mapFields(
+      Struct.pick(["FunctionName"]),
+    ),
+    query: DeleteFunctionRequest.schema.mapFields(Struct.pick(["Qualifier"])),
+  },
   input: DeleteFunctionRequest,
   output: DeleteFunctionOutput,
   errors: deleteFunctionErrors,
+} satisfies AwsRestJsonOperation & {
+  readonly input: typeof DeleteFunctionRequest;
+  readonly output: typeof DeleteFunctionOutput;
 };
 
 export const deleteFunctionEndpoint = awsHttpEndpoint(
@@ -3972,33 +4011,31 @@ export const deleteFunctionEndpoint = awsHttpEndpoint(
   deleteFunctionOperation,
 );
 
-export const getFunctionConfigurationOperation: AwsRestJsonOperation & {
-  readonly input: typeof GetFunctionConfigurationRequest;
-  readonly output: typeof GetFunctionConfigurationResponseContent;
-} = {
+export const getFunctionConfigurationOperation = {
   name: "GetFunctionConfiguration",
   method: "GET",
-  path: "/2015-03-31/functions/{FunctionName}/configuration",
+  path: "/2015-03-31/functions/:FunctionName/configuration",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   rest: {
-    bindings: {
-      FunctionName: {
-        location: "LABEL",
-        name: "FunctionName",
-      },
-      Qualifier: {
-        location: "QUERY",
-        name: "Qualifier",
-      },
-    },
     status: 200,
     body: false,
   },
-  idempotencyTokens: [],
-  pagination: {},
+  requestFields: {
+    params: GetFunctionConfigurationRequest.schema.mapFields(
+      Struct.pick(["FunctionName"]),
+    ),
+    query: GetFunctionConfigurationRequest.schema.mapFields(
+      Struct.pick(["Qualifier"]),
+    ),
+  },
   input: GetFunctionConfigurationRequest,
   output: GetFunctionConfigurationResponseContent,
   errors: getFunctionConfigurationErrors,
+} satisfies AwsRestJsonOperation & {
+  readonly input: typeof GetFunctionConfigurationRequest;
+  readonly output: typeof GetFunctionConfigurationResponseContent;
 };
 
 export const getFunctionConfigurationEndpoint = awsHttpEndpoint(
@@ -4006,33 +4043,27 @@ export const getFunctionConfigurationEndpoint = awsHttpEndpoint(
   getFunctionConfigurationOperation,
 );
 
-export const getPolicyOperation: AwsRestJsonOperation & {
-  readonly input: typeof GetPolicyRequest;
-  readonly output: typeof GetPolicyResponseContent;
-} = {
+export const getPolicyOperation = {
   name: "GetPolicy",
   method: "GET",
-  path: "/2015-03-31/functions/{FunctionName}/policy",
+  path: "/2015-03-31/functions/:FunctionName/policy",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   rest: {
-    bindings: {
-      FunctionName: {
-        location: "LABEL",
-        name: "FunctionName",
-      },
-      Qualifier: {
-        location: "QUERY",
-        name: "Qualifier",
-      },
-    },
     status: 200,
     body: false,
   },
-  idempotencyTokens: [],
-  pagination: {},
+  requestFields: {
+    params: GetPolicyRequest.schema.mapFields(Struct.pick(["FunctionName"])),
+    query: GetPolicyRequest.schema.mapFields(Struct.pick(["Qualifier"])),
+  },
   input: GetPolicyRequest,
   output: GetPolicyResponseContent,
   errors: getFunctionConfigurationErrors,
+} satisfies AwsRestJsonOperation & {
+  readonly input: typeof GetPolicyRequest;
+  readonly output: typeof GetPolicyResponseContent;
 };
 
 export const getPolicyEndpoint = awsHttpEndpoint(
@@ -4042,41 +4073,31 @@ export const getPolicyEndpoint = awsHttpEndpoint(
 
 export const RemovePermissionOutput = HttpApiSchema.Empty(204);
 
-export const removePermissionOperation: AwsRestJsonOperation & {
-  readonly input: typeof RemovePermissionRequest;
-  readonly output: typeof RemovePermissionOutput;
-} = {
+export const removePermissionOperation = {
   name: "RemovePermission",
   method: "DELETE",
-  path: "/2015-03-31/functions/{FunctionName}/policy/{StatementId}",
+  path: "/2015-03-31/functions/:FunctionName/policy/:StatementId",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   rest: {
-    bindings: {
-      FunctionName: {
-        location: "LABEL",
-        name: "FunctionName",
-      },
-      StatementId: {
-        location: "LABEL",
-        name: "StatementId",
-      },
-      Qualifier: {
-        location: "QUERY",
-        name: "Qualifier",
-      },
-      RevisionId: {
-        location: "QUERY",
-        name: "RevisionId",
-      },
-    },
     status: 204,
     body: false,
   },
-  idempotencyTokens: [],
-  pagination: {},
+  requestFields: {
+    params: RemovePermissionRequest.schema.mapFields(
+      Struct.pick(["FunctionName", "StatementId"]),
+    ),
+    query: RemovePermissionRequest.schema.mapFields(
+      Struct.pick(["Qualifier", "RevisionId"]),
+    ),
+  },
   input: RemovePermissionRequest,
   output: RemovePermissionOutput,
   errors: removePermissionErrors,
+} satisfies AwsRestJsonOperation & {
+  readonly input: typeof RemovePermissionRequest;
+  readonly output: typeof RemovePermissionOutput;
 };
 
 export const removePermissionEndpoint = awsHttpEndpoint(
@@ -4084,29 +4105,44 @@ export const removePermissionEndpoint = awsHttpEndpoint(
   removePermissionOperation,
 );
 
-export const updateFunctionCodeOperation: AwsRestJsonOperation & {
-  readonly input: typeof UpdateFunctionCodeRequest;
-  readonly output: typeof UpdateFunctionCodeResponseContent;
-} = {
+export const updateFunctionCodeOperation = {
   name: "UpdateFunctionCode",
   method: "PUT",
-  path: "/2015-03-31/functions/{FunctionName}/code",
+  path: "/2015-03-31/functions/:FunctionName/code",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   rest: {
-    bindings: {
-      FunctionName: {
-        location: "LABEL",
-        name: "FunctionName",
-      },
-    },
     status: 200,
     body: true,
   },
-  idempotencyTokens: [],
-  pagination: {},
+  requestFields: {
+    params: UpdateFunctionCodeRequest.schema.mapFields(
+      Struct.pick(["FunctionName"]),
+    ),
+    payload: UpdateFunctionCodeRequest.schema.mapFields(
+      Struct.pick([
+        "S3ObjectVersion",
+        "DryRun",
+        "ImageUri",
+        "RevisionId",
+        "SourceKMSKeyArn",
+        "ZipFile",
+        "S3Bucket",
+        "S3Key",
+        "S3ObjectStorageMode",
+        "PublishTo",
+        "Publish",
+        "Architectures",
+      ]),
+    ),
+  },
   input: UpdateFunctionCodeRequest,
   output: UpdateFunctionCodeResponseContent,
   errors: updateFunctionCodeErrors,
+} satisfies AwsRestJsonOperation & {
+  readonly input: typeof UpdateFunctionCodeRequest;
+  readonly output: typeof UpdateFunctionCodeResponseContent;
 };
 
 export const updateFunctionCodeEndpoint = awsHttpEndpoint(
@@ -4114,29 +4150,52 @@ export const updateFunctionCodeEndpoint = awsHttpEndpoint(
   updateFunctionCodeOperation,
 );
 
-export const updateFunctionConfigurationOperation: AwsRestJsonOperation & {
-  readonly input: typeof UpdateFunctionConfigurationRequest;
-  readonly output: typeof UpdateFunctionConfigurationResponseContent;
-} = {
+export const updateFunctionConfigurationOperation = {
   name: "UpdateFunctionConfiguration",
   method: "PUT",
-  path: "/2015-03-31/functions/{FunctionName}/configuration",
+  path: "/2015-03-31/functions/:FunctionName/configuration",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   rest: {
-    bindings: {
-      FunctionName: {
-        location: "LABEL",
-        name: "FunctionName",
-      },
-    },
     status: 200,
     body: true,
   },
-  idempotencyTokens: [],
-  pagination: {},
+  requestFields: {
+    params: UpdateFunctionConfigurationRequest.schema.mapFields(
+      Struct.pick(["FunctionName"]),
+    ),
+    payload: UpdateFunctionConfigurationRequest.schema.mapFields(
+      Struct.pick([
+        "ImageConfig",
+        "MemorySize",
+        "KMSKeyArn",
+        "Description",
+        "VpcConfig",
+        "TracingConfig",
+        "Timeout",
+        "DeadLetterConfig",
+        "CapacityProviderConfig",
+        "DurableConfig",
+        "Handler",
+        "SnapStart",
+        "RevisionId",
+        "Role",
+        "FileSystemConfigs",
+        "Runtime",
+        "LoggingConfig",
+        "Environment",
+        "EphemeralStorage",
+        "Layers",
+      ]),
+    ),
+  },
   input: UpdateFunctionConfigurationRequest,
   output: UpdateFunctionConfigurationResponseContent,
   errors: updateFunctionConfigurationErrors,
+} satisfies AwsRestJsonOperation & {
+  readonly input: typeof UpdateFunctionConfigurationRequest;
+  readonly output: typeof UpdateFunctionConfigurationResponseContent;
 };
 
 export const updateFunctionConfigurationEndpoint = awsHttpEndpoint(
@@ -4173,314 +4232,123 @@ export const lambdaService: AwsServiceDefinition = {
   version: "2015-03-31",
   protocol: "restJson1",
   signingName: "lambda",
-  endpointRules: {
-    version: "1.0",
-    parameters: {
-      Region: {
-        type: "string",
-        required: false,
-      },
-      UseDualStack: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      UseFIPS: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      Endpoint: {
-        type: "string",
-        required: false,
-      },
-    },
-    rules: [
+  routes: {
+    standard: [
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Endpoint",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseFIPS",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: FIPS and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseDualStack",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: Dualstack and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [],
-            endpoint: {
-              url: {
-                ref: "Endpoint",
-              },
-              properties: {},
-              headers: {},
-            },
-            type: "endpoint",
-          },
-        ],
-        type: "tree",
+        locations: ["aws", "aws-us-gov"],
+        url: "https://lambda.{region}.amazonaws.com",
       },
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Region",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "aws.partition",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                ],
-                assign: "PartitionResult",
-              },
-            ],
-            rules: [
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://lambda-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS and DualStack are enabled, but this partition does not support one or both",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                          true,
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://lambda-fips.{Region}.{PartitionResult#dnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS is enabled but this partition does not support FIPS",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://lambda.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "DualStack is enabled but this partition does not support DualStack",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [],
-                endpoint: {
-                  url: "https://lambda.{Region}.{PartitionResult#dnsSuffix}",
-                  properties: {},
-                  headers: {},
-                },
-                type: "endpoint",
-              },
-            ],
-            type: "tree",
-          },
-        ],
-        type: "tree",
+        locations: ["aws-cn"],
+        url: "https://lambda.{region}.amazonaws.com.cn",
       },
       {
-        conditions: [],
-        error: "Invalid Configuration: Missing Region",
-        type: "error",
+        locations: ["aws-iso"],
+        url: "https://lambda.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://lambda.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://lambda.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://lambda.{region}.amazonaws.eu",
+      },
+    ],
+    fips: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://lambda-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://lambda-fips.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://lambda-fips.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://lambda-fips.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://lambda-fips.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://lambda-fips.{region}.amazonaws.eu",
+      },
+    ],
+    dualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://lambda.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://lambda.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://lambda.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://lambda.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://lambda.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://lambda.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    fipsDualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://lambda-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://lambda-fips.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://lambda-fips.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://lambda-fips.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://lambda-fips.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://lambda-fips.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    custom: [
+      {
+        locations: [
+          "aws",
+          "aws-us-gov",
+          "aws-cn",
+          "aws-iso",
+          "aws-iso-b",
+          "aws-iso-f",
+          "aws-eusc",
+        ],
+        url: "{url}",
       },
     ],
   },

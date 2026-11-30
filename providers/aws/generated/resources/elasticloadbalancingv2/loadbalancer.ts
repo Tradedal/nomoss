@@ -1,0 +1,708 @@
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+import { Effect, Schema } from "effect";
+import {
+  annotateResourceSchema,
+  ResourceEntity,
+  ResourceGraphBuilder,
+  type ResourceKey,
+  ResourceReferenceSchema,
+  ResourceSchemaAnnotationSchema,
+} from "nomoss/core";
+import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
+
+interface LoadBalancerAttribute {
+  readonly Value?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "s3";
+        readonly resource: "bucket";
+      }>
+    | string;
+  readonly Key?: string;
+}
+
+const LoadBalancerAttribute = Schema.Struct({
+  Value: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("s3"),
+            resource: Schema.Literal("bucket"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["BucketName"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({ description: "The value of the attribute." }),
+    ]),
+  ),
+  Key: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the attribute.\n The following attributes are supported by all load balancers:\n  +  ``deletion_protection.enabled`` - Indicates whether deletion protection is enabled. The value is ``true`` or ``false``. The default is ``false``.\n  +  ``load_balancing.cross_zone.enabled`` - Indicates whether cross-zone load balancing is enabled. The possible values are ``true`` and ``false``. The default for Network Load Balancers and Gateway Load Balancers is ``false``. The default for Application Load Balancers is ``true``, and can't be changed.\n  \n The following attributes are supported by both Application Load Balancers and Network Load Balancers:\n  +  ``access_logs.s3.enabled`` - Indicates whether access logs are enabled. The value is ``true`` or ``false``. The default is ``false``.\n  +  ``access_logs.s3.bucket`` - The name of the S3 bucket for the access logs. This attribute is required if access logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.\n  +  ``access_logs.s3.prefix`` - The prefix for the location in the S3 bucket for the access logs.\n  +  ``ipv6.deny_all_igw_traffic`` - Blocks internet gateway (IGW) access to the load balancer. It is set to ``false`` for internet-facing load balancers and ``true`` for internal load balancers, preventing unintended access to your internal load balancer through an internet gateway.\n  +  ``zonal_shift.config.enabled`` - Indicates whether zonal shift is enabled. The possible values are ``true`` and ``false``. The default is ``false``.\n  \n The following attributes are supported by only Application Load Balancers:\n  +  ``idle_timeout.timeout_seconds`` - The idle timeout value, in seconds. The valid range is 1-4000 seconds. The default is 60 seconds.\n  +  ``client_keep_alive.seconds`` - The client keep alive value, in seconds. The valid range is 60-604800 seconds. The default is 3600 seconds.\n  +  ``connection_logs.s3.enabled`` - Indicates whether connection logs are enabled. The value is ``true`` or ``false``. The default is ``false``.\n  +  ``connection_logs.s3.bucket`` - The name of the S3 bucket for the connection logs. This attribute is required if connection logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.\n  +  ``connection_logs.s3.prefix`` - The prefix for the location in the S3 bucket for the connection logs.\n  +  ``health_check_logs.s3.enabled`` - Indicates whether health check logs are enabled. The value is ``true`` or ``false``. The default is ``false``.\n  +  ``health_check_logs.s3.bucket`` - The name of the S3 bucket for the health check logs. This attribute is required if health check logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.\n  +  ``health_check_logs.s3.prefix`` - The prefix for the location in the S3 bucket for the health check logs.\n  +  ``routing.http.desync_mitigation_mode`` - Determines how the load balancer handles requests that might pose a security risk to your application. The possible values are ``monitor``, ``defensive``, and ``strictest``. The default is ``defensive``.\n  +  ``routing.http.drop_invalid_header_fields.enabled`` - Indicates whether HTTP headers with invalid header fields are removed by the load balancer (``true``) or routed to targets (``false``). The default is ``false``.\n  +  ``routing.http.preserve_host_header.enabled`` - Indicates whether the Application Load Balancer should preserve the ``Host`` header in the HTTP request and send it to the target without any change. The possible values are ``true`` and ``false``. The default is ``false``.\n  +  ``routing.http.x_amzn_tls_version_and_cipher_suite.enabled`` - Indicates whether the two headers (``x-amzn-tls-version`` and ``x-amzn-tls-cipher-suite``), which contain information about the negotiated TLS version and cipher suite, are added to the client request before sending it to the target. The ``x-amzn-tls-version`` header has information about the TLS protocol version negotiated with the client, and the ``x-amzn-tls-cipher-suite`` header has information about the cipher suite negotiated with the client. Both headers are in OpenSSL format. The possible values for the attribute are ``true`` and ``false``. The default is ``false``.\n  +  ``routing.http.xff_client_port.enabled`` - Indicates whether the ``X-Forwarded-For`` header should preserve the source port that the client used to connect to the load balancer. The possible values are ``true`` and ``false``. The default is ``false``.\n  +  ``routing.http.xff_header_processing.mode`` - Enables you to modify, preserve, or remove the ``X-Forwarded-For`` header in the HTTP request before the Application Load Balancer sends the request to the target. The possible values are ``append``, ``preserve``, and ``remove``. The default is ``append``.\n  +  If the value is ``append``, the Application Load Balancer adds the client IP address (of the last hop) to the ``X-Forwarded-For`` header in the HTTP request before it sends it to targets.\n  +  If the value is ``preserve`` the Application Load Balancer preserves the ``X-Forwarded-For`` header in the HTTP request, and sends it to targets without any change.\n  +  If the value is ``remove``, the Application Load Balancer removes the ``X-Forwarded-For`` header in the HTTP request before it sends it to targets.\n  \n  +  ``routing.http2.enabled`` - Indicates whether clients can connect to the load balancer using HTTP/2. If ``true``, clients can connect using HTTP/2 or HTTP/1.1. However, all client requests are subject to the stricter HTTP/2 header validation rules. For example, message header names must contain only alphanumeric characters and hyphens. If ``false``, clients must connect using HTTP/1.1. The default is ``true``.\n  +  ``waf.fail_open.enabled`` - Indicates whether to allow a WAF-enabled load balancer to route requests to targets if it is unable to forward the request to AWS WAF. The possible values are ``true`` and ``false``. The default is ``false``.\n  \n The following attributes are supported by only Network Load Balancers:\n  +  ``dns_record.client_routing_policy`` - Indicates how traffic is distributed among the load balancer Availability Zones. The possible values are ``availability_zone_affinity`` with 100 percent zonal affinity, ``partial_availability_zone_affinity`` with 85 percent zonal affinity, and ``any_availability_zone`` with 0 percent zonal affinity.\n  +  ``secondary_ips.auto_assigned.per_subnet`` - The number of secondary IP addresses to configure for your load balancer nodes. Use to address port allocation errors if you can't add targets. The valid range is 0 to 7. The default is 0. After you set this value, you can't decrease it.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies an attribute for an Application Load Balancer, a Network Load Balancer, or a Gateway Load Balancer.",
+  identifier: "LoadBalancerAttribute",
+});
+
+interface MinimumLoadBalancerCapacity {
+  readonly CapacityUnits: number;
+}
+
+const MinimumLoadBalancerCapacity = Schema.Struct({
+  CapacityUnits: Schema.Number.annotate({
+    description: "The number of capacity units.",
+  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+}).annotate({
+  description: "The minimum capacity for a load balancer.",
+  identifier: "MinimumLoadBalancerCapacity",
+});
+
+interface Tag {
+  readonly Value?: string;
+  readonly Key: string;
+}
+
+const Tag = Schema.Struct({
+  Value: Schema.optionalKey(
+    Schema.String.annotate({ description: "The value of the tag." }),
+  ),
+  Key: Schema.String.annotate({ description: "The key of the tag." }),
+}).annotate({ description: "Information about a tag.", identifier: "Tag" });
+
+interface SubnetMapping {
+  readonly SubnetId:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "ec2";
+        readonly resource: "subnet";
+      }>
+    | string;
+  readonly AllocationId?: string;
+  readonly PrivateIPv4Address?: string;
+  readonly IPv6Address?: string;
+  readonly SourceNatIpv6Prefix?: string;
+}
+
+const SubnetMapping = Schema.Struct({
+  SubnetId: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("ec2"),
+          resource: Schema.Literal("subnet"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["SubnetId"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({ description: "The ID of the subnet." }),
+  ]),
+  AllocationId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "[Network Load Balancers] The allocation ID of the Elastic IP address for an internet-facing load balancer.",
+    }),
+  ),
+  PrivateIPv4Address: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "[Network Load Balancers] The private IPv4 address for an internal load balancer.",
+    }),
+  ),
+  IPv6Address: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "[Network Load Balancers] The IPv6 address.",
+    }),
+  ),
+  SourceNatIpv6Prefix: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "[Network Load Balancers with UDP listeners] The IPv6 prefix to use for source NAT. Specify an IPv6 prefix (/80 netmask) from the subnet CIDR block or ``auto_assigned`` to use an IPv6 prefix selected at random from the subnet CIDR block.",
+    }),
+  ),
+}).annotate({
+  description: "Specifies a subnet for a load balancer.",
+  identifier: "SubnetMapping",
+});
+
+interface LoadBalancerAttribute_1 {
+  readonly Value?: string;
+  readonly Key?: string;
+}
+
+const LoadBalancerAttribute_1 = Schema.Struct({
+  Value: Schema.optionalKey(
+    Schema.String.annotate({ description: "The value of the attribute." }),
+  ),
+  Key: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the attribute.\n The following attributes are supported by all load balancers:\n  +  ``deletion_protection.enabled`` - Indicates whether deletion protection is enabled. The value is ``true`` or ``false``. The default is ``false``.\n  +  ``load_balancing.cross_zone.enabled`` - Indicates whether cross-zone load balancing is enabled. The possible values are ``true`` and ``false``. The default for Network Load Balancers and Gateway Load Balancers is ``false``. The default for Application Load Balancers is ``true``, and can't be changed.\n  \n The following attributes are supported by both Application Load Balancers and Network Load Balancers:\n  +  ``access_logs.s3.enabled`` - Indicates whether access logs are enabled. The value is ``true`` or ``false``. The default is ``false``.\n  +  ``access_logs.s3.bucket`` - The name of the S3 bucket for the access logs. This attribute is required if access logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.\n  +  ``access_logs.s3.prefix`` - The prefix for the location in the S3 bucket for the access logs.\n  +  ``ipv6.deny_all_igw_traffic`` - Blocks internet gateway (IGW) access to the load balancer. It is set to ``false`` for internet-facing load balancers and ``true`` for internal load balancers, preventing unintended access to your internal load balancer through an internet gateway.\n  +  ``zonal_shift.config.enabled`` - Indicates whether zonal shift is enabled. The possible values are ``true`` and ``false``. The default is ``false``.\n  \n The following attributes are supported by only Application Load Balancers:\n  +  ``idle_timeout.timeout_seconds`` - The idle timeout value, in seconds. The valid range is 1-4000 seconds. The default is 60 seconds.\n  +  ``client_keep_alive.seconds`` - The client keep alive value, in seconds. The valid range is 60-604800 seconds. The default is 3600 seconds.\n  +  ``connection_logs.s3.enabled`` - Indicates whether connection logs are enabled. The value is ``true`` or ``false``. The default is ``false``.\n  +  ``connection_logs.s3.bucket`` - The name of the S3 bucket for the connection logs. This attribute is required if connection logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.\n  +  ``connection_logs.s3.prefix`` - The prefix for the location in the S3 bucket for the connection logs.\n  +  ``health_check_logs.s3.enabled`` - Indicates whether health check logs are enabled. The value is ``true`` or ``false``. The default is ``false``.\n  +  ``health_check_logs.s3.bucket`` - The name of the S3 bucket for the health check logs. This attribute is required if health check logs are enabled. The bucket must exist in the same region as the load balancer and have a bucket policy that grants Elastic Load Balancing permissions to write to the bucket.\n  +  ``health_check_logs.s3.prefix`` - The prefix for the location in the S3 bucket for the health check logs.\n  +  ``routing.http.desync_mitigation_mode`` - Determines how the load balancer handles requests that might pose a security risk to your application. The possible values are ``monitor``, ``defensive``, and ``strictest``. The default is ``defensive``.\n  +  ``routing.http.drop_invalid_header_fields.enabled`` - Indicates whether HTTP headers with invalid header fields are removed by the load balancer (``true``) or routed to targets (``false``). The default is ``false``.\n  +  ``routing.http.preserve_host_header.enabled`` - Indicates whether the Application Load Balancer should preserve the ``Host`` header in the HTTP request and send it to the target without any change. The possible values are ``true`` and ``false``. The default is ``false``.\n  +  ``routing.http.x_amzn_tls_version_and_cipher_suite.enabled`` - Indicates whether the two headers (``x-amzn-tls-version`` and ``x-amzn-tls-cipher-suite``), which contain information about the negotiated TLS version and cipher suite, are added to the client request before sending it to the target. The ``x-amzn-tls-version`` header has information about the TLS protocol version negotiated with the client, and the ``x-amzn-tls-cipher-suite`` header has information about the cipher suite negotiated with the client. Both headers are in OpenSSL format. The possible values for the attribute are ``true`` and ``false``. The default is ``false``.\n  +  ``routing.http.xff_client_port.enabled`` - Indicates whether the ``X-Forwarded-For`` header should preserve the source port that the client used to connect to the load balancer. The possible values are ``true`` and ``false``. The default is ``false``.\n  +  ``routing.http.xff_header_processing.mode`` - Enables you to modify, preserve, or remove the ``X-Forwarded-For`` header in the HTTP request before the Application Load Balancer sends the request to the target. The possible values are ``append``, ``preserve``, and ``remove``. The default is ``append``.\n  +  If the value is ``append``, the Application Load Balancer adds the client IP address (of the last hop) to the ``X-Forwarded-For`` header in the HTTP request before it sends it to targets.\n  +  If the value is ``preserve`` the Application Load Balancer preserves the ``X-Forwarded-For`` header in the HTTP request, and sends it to targets without any change.\n  +  If the value is ``remove``, the Application Load Balancer removes the ``X-Forwarded-For`` header in the HTTP request before it sends it to targets.\n  \n  +  ``routing.http2.enabled`` - Indicates whether clients can connect to the load balancer using HTTP/2. If ``true``, clients can connect using HTTP/2 or HTTP/1.1. However, all client requests are subject to the stricter HTTP/2 header validation rules. For example, message header names must contain only alphanumeric characters and hyphens. If ``false``, clients must connect using HTTP/1.1. The default is ``true``.\n  +  ``waf.fail_open.enabled`` - Indicates whether to allow a WAF-enabled load balancer to route requests to targets if it is unable to forward the request to AWS WAF. The possible values are ``true`` and ``false``. The default is ``false``.\n  \n The following attributes are supported by only Network Load Balancers:\n  +  ``dns_record.client_routing_policy`` - Indicates how traffic is distributed among the load balancer Availability Zones. The possible values are ``availability_zone_affinity`` with 100 percent zonal affinity, ``partial_availability_zone_affinity`` with 85 percent zonal affinity, and ``any_availability_zone`` with 0 percent zonal affinity.\n  +  ``secondary_ips.auto_assigned.per_subnet`` - The number of secondary IP addresses to configure for your load balancer nodes. Use to address port allocation errors if you can't add targets. The valid range is 0 to 7. The default is 0. After you set this value, you can't decrease it.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies an attribute for an Application Load Balancer, a Network Load Balancer, or a Gateway Load Balancer.",
+  identifier: "LoadBalancerAttribute_1",
+});
+
+interface SubnetMapping_1 {
+  readonly SubnetId: string;
+  readonly AllocationId?: string;
+  readonly PrivateIPv4Address?: string;
+  readonly IPv6Address?: string;
+  readonly SourceNatIpv6Prefix?: string;
+}
+
+const SubnetMapping_1 = Schema.Struct({
+  SubnetId: Schema.String.annotate({ description: "The ID of the subnet." }),
+  AllocationId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "[Network Load Balancers] The allocation ID of the Elastic IP address for an internet-facing load balancer.",
+    }),
+  ),
+  PrivateIPv4Address: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "[Network Load Balancers] The private IPv4 address for an internal load balancer.",
+    }),
+  ),
+  IPv6Address: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "[Network Load Balancers] The IPv6 address.",
+    }),
+  ),
+  SourceNatIpv6Prefix: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "[Network Load Balancers with UDP listeners] The IPv6 prefix to use for source NAT. Specify an IPv6 prefix (/80 netmask) from the subnet CIDR block or ``auto_assigned`` to use an IPv6 prefix selected at random from the subnet CIDR block.",
+    }),
+  ),
+}).annotate({
+  description: "Specifies a subnet for a load balancer.",
+  identifier: "SubnetMapping_1",
+});
+
+export interface AWSLoadBalancerProps {
+  readonly IpAddressType?: string;
+  readonly EnablePrefixForIpv6SourceNat?: string;
+  readonly SecurityGroups?: ReadonlyArray<
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "ec2";
+        readonly resource: "securitygroup";
+      }>
+    | string
+  >;
+  readonly LoadBalancerAttributes?: ReadonlyArray<LoadBalancerAttribute>;
+  readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
+  readonly EnableCapacityReservationProvisionStabilize?: boolean;
+  readonly Scheme?: string;
+  readonly Name?: string;
+  readonly Subnets?: ReadonlyArray<
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "ec2";
+        readonly resource: "subnet";
+      }>
+    | string
+  >;
+  readonly Type?: string;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly SubnetMappings?: ReadonlyArray<SubnetMapping>;
+  readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
+  readonly Ipv4IpamPoolId?: string;
+}
+
+export const AWSLoadBalancerResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "elasticloadbalancingv2",
+    resource: "loadbalancer",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["Name"], ["Type"], ["Scheme"]],
+    },
+    primaryIdentifier: ["/properties/LoadBalancerArn"],
+  });
+
+export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
+  Schema.Struct({
+    IpAddressType: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The IP address type. Internal load balancers must use ``ipv4``.\n [Application Load Balancers] The possible values are ``ipv4`` (IPv4 addresses), ``dualstack`` (IPv4 and IPv6 addresses), and ``dualstack-without-public-ipv4`` (public IPv6 addresses and private IPv4 and IPv6 addresses).\n Application Load Balancer authentication supports IPv4 addresses only when connecting to an Identity Provider (IdP) or Amazon Cognito endpoint. Without a public IPv4 address the load balancer can't complete the authentication process, resulting in HTTP 500 errors.\n [Network Load Balancers and Gateway Load Balancers] The possible values are ``ipv4`` (IPv4 addresses) and ``dualstack`` (IPv4 and IPv6 addresses).",
+      }),
+    ),
+    EnablePrefixForIpv6SourceNat: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "[Network Load Balancers with UDP listeners] Indicates whether to use an IPv6 prefix from each subnet for source NAT. The IP address type must be ``dualstack``. The default value is ``off``.",
+      }),
+    ),
+    SecurityGroups: Schema.optionalKey(
+      Schema.Array(
+        Schema.Union([
+          Schema.Union([
+            ResourceReferenceSchema(
+              Schema.Struct({
+                provider: Schema.Literal("aws"),
+                service: Schema.Literal("ec2"),
+                resource: Schema.Literal("securitygroup"),
+              }),
+              {
+                value: null,
+                outputs: [
+                  {
+                    source: ["Id"],
+                    target: [],
+                  },
+                ],
+              },
+            ).annotate({ expected: "ResourceEntity" }),
+          ]),
+          Schema.String,
+        ]),
+      )
+        .annotate({
+          description:
+            "[Application Load Balancers and Network Load Balancers] The IDs of the security groups for the load balancer.",
+        })
+        .check(
+          Schema.isUnique().annotate({
+            expected: "an array with unique items",
+          }),
+        ),
+    ),
+    LoadBalancerAttributes: Schema.optionalKey(
+      Schema.Array(LoadBalancerAttribute)
+        .annotate({
+          description:
+            "The load balancer attributes. Attributes that you do not modify retain their current values.",
+        })
+        .check(
+          Schema.isUnique().annotate({
+            expected: "an array with unique items",
+          }),
+        ),
+    ),
+    MinimumLoadBalancerCapacity: Schema.optionalKey(
+      MinimumLoadBalancerCapacity,
+    ),
+    EnableCapacityReservationProvisionStabilize: Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description:
+          "Indicates whether to enable stabilization when creating or updating an LCU reservation. This ensures that the final stack status reflects the status of the LCU reservation. The default is ``false``.",
+      }),
+    ),
+    Scheme: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The nodes of an Internet-facing load balancer have public IP addresses. The DNS name of an Internet-facing load balancer is publicly resolvable to the public IP addresses of the nodes. Therefore, Internet-facing load balancers can route requests from clients over the internet.\n The nodes of an internal load balancer have only private IP addresses. The DNS name of an internal load balancer is publicly resolvable to the private IP addresses of the nodes. Therefore, internal load balancers can route requests only from clients with access to the VPC for the load balancer.\n The default is an Internet-facing load balancer.\n You can't specify a scheme for a Gateway Load Balancer.",
+      }),
+    ),
+    Name: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          'The name of the load balancer. This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with "internal-".\n If you don\'t specify a name, AWS CloudFormation generates a unique physical ID for the load balancer. If you specify a name, you cannot perform updates that require replacement of this resource, but you can perform other updates. To replace the resource, specify a new name.',
+      }),
+    ),
+    Subnets: Schema.optionalKey(
+      Schema.Array(
+        Schema.Union([
+          Schema.Union([
+            ResourceReferenceSchema(
+              Schema.Struct({
+                provider: Schema.Literal("aws"),
+                service: Schema.Literal("ec2"),
+                resource: Schema.Literal("subnet"),
+              }),
+              {
+                value: null,
+                outputs: [
+                  {
+                    source: ["SubnetId"],
+                    target: [],
+                  },
+                ],
+              },
+            ).annotate({ expected: "ResourceEntity" }),
+          ]),
+          Schema.String,
+        ]),
+      )
+        .annotate({
+          description:
+            "The IDs of the subnets. You can specify only one subnet per Availability Zone. You must specify either subnets or subnet mappings, but not both. To specify an Elastic IP address, specify subnet mappings instead of subnets.\n [Application Load Balancers] You must specify subnets from at least two Availability Zones.\n [Application Load Balancers on Outposts] You must specify one Outpost subnet.\n [Application Load Balancers on Local Zones] You can specify subnets from one or more Local Zones.\n [Network Load Balancers and Gateway Load Balancers] You can specify subnets from one or more Availability Zones.",
+        })
+        .check(
+          Schema.isUnique().annotate({
+            expected: "an array with unique items",
+          }),
+        ),
+    ),
+    Type: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "The type of load balancer. The default is ``application``.",
+      }),
+    ),
+    Tags: Schema.optionalKey(
+      Schema.Array(Tag).annotate({
+        description: "The tags to assign to the load balancer.",
+      }),
+    ),
+    SubnetMappings: Schema.optionalKey(
+      Schema.Array(SubnetMapping)
+        .annotate({
+          description:
+            "The IDs of the subnets. You can specify only one subnet per Availability Zone. You must specify either subnets or subnet mappings, but not both.\n [Application Load Balancers] You must specify subnets from at least two Availability Zones. You can't specify Elastic IP addresses for your subnets.\n [Application Load Balancers on Outposts] You must specify one Outpost subnet.\n [Application Load Balancers on Local Zones] You can specify subnets from one or more Local Zones.\n [Network Load Balancers] You can specify subnets from one or more Availability Zones. You can specify one Elastic IP address per subnet if you need static IP addresses for your internet-facing load balancer. For internal load balancers, you can specify one private IP address per subnet from the IPv4 range of the subnet. For internet-facing load balancer, you can specify one IPv6 address per subnet.\n [Gateway Load Balancers] You can specify subnets from one or more Availability Zones. You can't specify Elastic IP addresses for your subnets.",
+        })
+        .check(
+          Schema.isUnique().annotate({
+            expected: "an array with unique items",
+          }),
+        ),
+    ),
+    EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
+      Schema.String.annotate({
+        description:
+          "Indicates whether to evaluate inbound security group rules for traffic sent to a Network Load Balancer through privatelink. The default is ``on``.\n You can't configure this property on a Network Load Balancer unless you associated a security group with the load balancer when you created it.",
+      }),
+    ),
+    Ipv4IpamPoolId: Schema.optionalKey(
+      Schema.String.annotate({ description: "The ID of the IPv4 IPAM pool." }),
+    ),
+  }),
+  AWSLoadBalancerResourceSchema,
+);
+
+export interface AWSLoadBalancerOutputs {
+  readonly LoadBalancerName?: string;
+  readonly LoadBalancerFullName?: string;
+  readonly CanonicalHostedZoneID?: string;
+  readonly LoadBalancerArn?: string;
+  readonly DNSName?: string;
+}
+
+export const AWSLoadBalancerOutputsSchema = Schema.Struct({
+  LoadBalancerName: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  LoadBalancerFullName: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  CanonicalHostedZoneID: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  LoadBalancerArn: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  DNSName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
+});
+
+export interface AWSLoadBalancerRequest {
+  readonly IpAddressType?: string;
+  readonly EnablePrefixForIpv6SourceNat?: string;
+  readonly SecurityGroups?: ReadonlyArray<string>;
+  readonly LoadBalancerAttributes?: ReadonlyArray<LoadBalancerAttribute_1>;
+  readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
+  readonly EnableCapacityReservationProvisionStabilize?: boolean;
+  readonly Scheme?: string;
+  readonly Name?: string;
+  readonly Subnets?: ReadonlyArray<string>;
+  readonly Type?: string;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly SubnetMappings?: ReadonlyArray<SubnetMapping_1>;
+  readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
+  readonly Ipv4IpamPoolId?: string;
+}
+
+export const AWSLoadBalancerRequestSchema = Schema.Struct({
+  IpAddressType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The IP address type. Internal load balancers must use ``ipv4``.\n [Application Load Balancers] The possible values are ``ipv4`` (IPv4 addresses), ``dualstack`` (IPv4 and IPv6 addresses), and ``dualstack-without-public-ipv4`` (public IPv6 addresses and private IPv4 and IPv6 addresses).\n Application Load Balancer authentication supports IPv4 addresses only when connecting to an Identity Provider (IdP) or Amazon Cognito endpoint. Without a public IPv4 address the load balancer can't complete the authentication process, resulting in HTTP 500 errors.\n [Network Load Balancers and Gateway Load Balancers] The possible values are ``ipv4`` (IPv4 addresses) and ``dualstack`` (IPv4 and IPv6 addresses).",
+    }),
+  ),
+  EnablePrefixForIpv6SourceNat: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "[Network Load Balancers with UDP listeners] Indicates whether to use an IPv6 prefix from each subnet for source NAT. The IP address type must be ``dualstack``. The default value is ``off``.",
+    }),
+  ),
+  SecurityGroups: Schema.optionalKey(
+    Schema.Array(Schema.String)
+      .annotate({
+        description:
+          "[Application Load Balancers and Network Load Balancers] The IDs of the security groups for the load balancer.",
+      })
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+  LoadBalancerAttributes: Schema.optionalKey(
+    Schema.Array(LoadBalancerAttribute_1)
+      .annotate({
+        description:
+          "The load balancer attributes. Attributes that you do not modify retain their current values.",
+      })
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+  MinimumLoadBalancerCapacity: Schema.optionalKey(MinimumLoadBalancerCapacity),
+  EnableCapacityReservationProvisionStabilize: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Indicates whether to enable stabilization when creating or updating an LCU reservation. This ensures that the final stack status reflects the status of the LCU reservation. The default is ``false``.",
+    }),
+  ),
+  Scheme: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The nodes of an Internet-facing load balancer have public IP addresses. The DNS name of an Internet-facing load balancer is publicly resolvable to the public IP addresses of the nodes. Therefore, Internet-facing load balancers can route requests from clients over the internet.\n The nodes of an internal load balancer have only private IP addresses. The DNS name of an internal load balancer is publicly resolvable to the private IP addresses of the nodes. Therefore, internal load balancers can route requests only from clients with access to the VPC for the load balancer.\n The default is an Internet-facing load balancer.\n You can't specify a scheme for a Gateway Load Balancer.",
+    }),
+  ),
+  Name: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'The name of the load balancer. This name must be unique per region per account, can have a maximum of 32 characters, must contain only alphanumeric characters or hyphens, must not begin or end with a hyphen, and must not begin with "internal-".\n If you don\'t specify a name, AWS CloudFormation generates a unique physical ID for the load balancer. If you specify a name, you cannot perform updates that require replacement of this resource, but you can perform other updates. To replace the resource, specify a new name.',
+    }),
+  ),
+  Subnets: Schema.optionalKey(
+    Schema.Array(Schema.String)
+      .annotate({
+        description:
+          "The IDs of the subnets. You can specify only one subnet per Availability Zone. You must specify either subnets or subnet mappings, but not both. To specify an Elastic IP address, specify subnet mappings instead of subnets.\n [Application Load Balancers] You must specify subnets from at least two Availability Zones.\n [Application Load Balancers on Outposts] You must specify one Outpost subnet.\n [Application Load Balancers on Local Zones] You can specify subnets from one or more Local Zones.\n [Network Load Balancers and Gateway Load Balancers] You can specify subnets from one or more Availability Zones.",
+      })
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+  Type: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The type of load balancer. The default is ``application``.",
+    }),
+  ),
+  Tags: Schema.optionalKey(
+    Schema.Array(Tag).annotate({
+      description: "The tags to assign to the load balancer.",
+    }),
+  ),
+  SubnetMappings: Schema.optionalKey(
+    Schema.Array(SubnetMapping_1)
+      .annotate({
+        description:
+          "The IDs of the subnets. You can specify only one subnet per Availability Zone. You must specify either subnets or subnet mappings, but not both.\n [Application Load Balancers] You must specify subnets from at least two Availability Zones. You can't specify Elastic IP addresses for your subnets.\n [Application Load Balancers on Outposts] You must specify one Outpost subnet.\n [Application Load Balancers on Local Zones] You can specify subnets from one or more Local Zones.\n [Network Load Balancers] You can specify subnets from one or more Availability Zones. You can specify one Elastic IP address per subnet if you need static IP addresses for your internet-facing load balancer. For internal load balancers, you can specify one private IP address per subnet from the IPv4 range of the subnet. For internet-facing load balancer, you can specify one IPv6 address per subnet.\n [Gateway Load Balancers] You can specify subnets from one or more Availability Zones. You can't specify Elastic IP addresses for your subnets.",
+      })
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+  EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Indicates whether to evaluate inbound security group rules for traffic sent to a Network Load Balancer through privatelink. The default is ``on``.\n You can't configure this property on a Network Load Balancer unless you associated a security group with the load balancer when you created it.",
+    }),
+  ),
+  Ipv4IpamPoolId: Schema.optionalKey(
+    Schema.String.annotate({ description: "The ID of the IPv4 IPAM pool." }),
+  ),
+});
+
+/**
+ * The AWSLoadBalancerRelationshipIssues array lists inputs that can use several outputs
+ * from one source type. Each input retains its provider value until a reviewed
+ * mapping chooses an output.
+ */
+export const AWSLoadBalancerRelationshipIssues = [];
+
+export const AWSLoadBalancerResourceTypeSchema = Schema.Struct({
+  provider: Schema.Literal("aws"),
+  service: Schema.Literal("elasticloadbalancingv2"),
+  resource: Schema.Literal("loadbalancer"),
+});
+
+/**
+ * The AWSLoadBalancerResource class retains its owning stack across declarations.
+ * Applied output properties are ordinary values maintained by the lifecycle.
+ */
+export class AWSLoadBalancerResource<
+  Props = AWSLoadBalancerProps,
+> extends ResourceEntity<{
+  readonly provider: "aws";
+  readonly service: "elasticloadbalancingv2";
+  readonly resource: "loadbalancer";
+}> {
+  constructor(
+    key: ResourceKey,
+    readonly props: Props,
+    private readonly binding?: ResourceOutputBinding,
+  ) {
+    super({
+      key,
+      resourceType: {
+        provider: "aws",
+        service: "elasticloadbalancingv2",
+        resource: "loadbalancer",
+      },
+    });
+  }
+
+  /**
+   * Successful lifecycle writes update this value for declarations owned by the stack.
+   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   */
+  get LoadBalancerName(): Required<AWSLoadBalancerOutputs>["LoadBalancerName"] {
+    const value: Required<AWSLoadBalancerOutputs>["LoadBalancerName"] =
+      ResourceOutputBinding.value(
+        this.binding,
+        this.key,
+        "LoadBalancerName",
+        Schema.requiredKey(
+          AWSLoadBalancerOutputsSchema.fields.LoadBalancerName,
+        ),
+      );
+    return value;
+  }
+
+  /**
+   * Successful lifecycle writes update this value for declarations owned by the stack.
+   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   */
+  get LoadBalancerFullName(): Required<AWSLoadBalancerOutputs>["LoadBalancerFullName"] {
+    const value: Required<AWSLoadBalancerOutputs>["LoadBalancerFullName"] =
+      ResourceOutputBinding.value(
+        this.binding,
+        this.key,
+        "LoadBalancerFullName",
+        Schema.requiredKey(
+          AWSLoadBalancerOutputsSchema.fields.LoadBalancerFullName,
+        ),
+      );
+    return value;
+  }
+
+  /**
+   * Successful lifecycle writes update this value for declarations owned by the stack.
+   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   */
+  get CanonicalHostedZoneID(): Required<AWSLoadBalancerOutputs>["CanonicalHostedZoneID"] {
+    const value: Required<AWSLoadBalancerOutputs>["CanonicalHostedZoneID"] =
+      ResourceOutputBinding.value(
+        this.binding,
+        this.key,
+        "CanonicalHostedZoneID",
+        Schema.requiredKey(
+          AWSLoadBalancerOutputsSchema.fields.CanonicalHostedZoneID,
+        ),
+      );
+    return value;
+  }
+
+  /**
+   * Successful lifecycle writes update this value for declarations owned by the stack.
+   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   */
+  get LoadBalancerArn(): Required<AWSLoadBalancerOutputs>["LoadBalancerArn"] {
+    const value: Required<AWSLoadBalancerOutputs>["LoadBalancerArn"] =
+      ResourceOutputBinding.value(
+        this.binding,
+        this.key,
+        "LoadBalancerArn",
+        Schema.requiredKey(AWSLoadBalancerOutputsSchema.fields.LoadBalancerArn),
+      );
+    return value;
+  }
+
+  /**
+   * Successful lifecycle writes update this value for declarations owned by the stack.
+   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   */
+  get DNSName(): Required<AWSLoadBalancerOutputs>["DNSName"] {
+    const value: Required<AWSLoadBalancerOutputs>["DNSName"] =
+      ResourceOutputBinding.value(
+        this.binding,
+        this.key,
+        "DNSName",
+        Schema.requiredKey(AWSLoadBalancerOutputsSchema.fields.DNSName),
+      );
+    return value;
+  }
+}
+
+/**
+ * Callers must validate properties before constructing the declaration.
+ * Compatible resources can depend on it before apply supplies provider values.
+ * Reading applied outputs requires a binding to the owning stack.
+ */
+export function createAWSLoadBalancerDeclaration<Props>(
+  key: ResourceKey,
+  props: Props,
+  binding?: ResourceOutputBinding,
+): AWSLoadBalancerResource<Props> {
+  const resource: AWSLoadBalancerResource<Props> =
+    new AWSLoadBalancerResource<Props>(key, props, binding);
+
+  return resource;
+}
+
+/**
+ * The AWSLoadBalancer resource factory registers a validated declaration in the
+ * stack graph. Its outputs become available after apply saves the resource.
+ */
+export const AWSLoadBalancer = Effect.fn("AWSLoadBalancer")(function* (input: {
+  logicalId: string;
+  props: AWSLoadBalancerProps;
+}) {
+  const graph = yield* ResourceGraphBuilder;
+
+  const key: ResourceKey = { logicalId: input.logicalId };
+
+  const declaration = yield* graph.resource(key);
+
+  const props = yield* Schema.decodeEffect(AWSLoadBalancerPropsSchema)(
+    input.props,
+  );
+
+  yield* declaration.registerEntity(AWSLoadBalancerResourceTypeSchema, {
+    propsSchema: AWSLoadBalancerPropsSchema,
+    requestSchema: AWSLoadBalancerRequestSchema,
+    outputsSchema: AWSLoadBalancerOutputsSchema,
+    props,
+  });
+
+  const resource: AWSLoadBalancerResource = createAWSLoadBalancerDeclaration(
+    key,
+    props,
+    declaration.outputs,
+  );
+
+  return resource;
+});

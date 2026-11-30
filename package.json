@@ -27,7 +27,7 @@
     "@aws-cdk/service-spec-types": "0.0.289",
     "@biomejs/biome": "2.6.9",
     "@effect/tsgo": "0.73.4",
-    "@effect/vitest": "4.1.4",
+    "@effect/vitest": "4.1.7",
     "@tradedal/linteffect": "0.1.2-dev",
     "@types/node": "^24.0.0",
     "commit-and-tag-version": "^12",
@@ -40,9 +40,9 @@
     "vitest": "^5.0.5"
   },
   "dependencies": {
-    "@effect/platform-node": "4.1.4",
+    "@effect/platform-node": "4.1.7",
     "@nomoss/aws": "workspace:^",
-    "effect": "4.1.4",
+    "effect": "4.1.7",
     "esbuild": "^0.27.0",
     "fflate": "^0.8.3",
     "redis": "^6.3.1",

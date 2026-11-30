@@ -2,6 +2,18 @@
   "version": "1.74.1",
   "artifacts": [
     {
+      "name": "smithy-rules-engine",
+      "sha256": "413dc1e400a752b17c0edb903953250a36c65cc29c3bd91d7556a613a75697dc"
+    },
+    {
+      "name": "smithy-aws-endpoints",
+      "sha256": "55f81c8e1b87592d4f110f0dd0172a29cd5d464f04213732d23a2804ad18ce15"
+    },
+    {
+      "name": "smithy-model-jmespath",
+      "sha256": "53137945a24d280465df1c121394f234b08e6ca109bb5c40818638edf953e199"
+    },
+    {
       "name": "smithy-openapi",
       "sha256": "5b12efc06cd60178981bb1445196c3d60158464cfac4255c5dfffa78812afe08"
     },

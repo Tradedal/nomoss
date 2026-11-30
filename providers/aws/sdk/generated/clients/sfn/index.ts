@@ -8,7 +8,12 @@ import type {
   AwsServiceDefinition,
 } from "@nomoss/aws/model";
 import { Effect, Schema } from "effect";
-import { HttpApi, HttpApiEndpoint, HttpApiGroup } from "effect/http-api";
+import {
+  HttpApi,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from "effect/http-api";
 
 export const StateMachineType = Schema.Literals([
   "STANDARD",
@@ -49,6 +54,38 @@ export const CloudWatchLogsLogGroup = Schema.StructWithRest(
 ).annotate({ identifier: "CloudWatchLogsLogGroup" });
 
 export type CloudWatchLogsLogGroup = typeof CloudWatchLogsLogGroup.Type;
+
+export const LogDestination = Schema.StructWithRest(
+  Schema.Struct({
+    cloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "LogDestination" });
+
+export type LogDestination = typeof LogDestination.Type;
+
+export const LoggingConfiguration = Schema.StructWithRest(
+  Schema.Struct({
+    level: Schema.optionalKey(LogLevel),
+    includeExecutionData: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    destinations: Schema.optionalKey(Schema.Array(LogDestination)),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "LoggingConfiguration" });
+
+export type LoggingConfiguration = typeof LoggingConfiguration.Type;
 
 export const Tag = Schema.StructWithRest(
   Schema.Struct({
@@ -106,6 +143,45 @@ export const EncryptionType = Schema.Literals([
 
 export type EncryptionType = typeof EncryptionType.Type;
 
+export const EncryptionConfiguration = Schema.StructWithRest(
+  Schema.Struct({
+    kmsKeyId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+    ),
+    kmsDataKeyReusePeriodSeconds: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(60).annotate({
+            expected: "a value greater than or equal to 60",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(900).annotate({
+            expected: "a value less than or equal to 900",
+          }),
+        ),
+    ),
+    type: EncryptionType,
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+).annotate({ identifier: "EncryptionConfiguration" });
+
+export type EncryptionConfiguration = typeof EncryptionConfiguration.Type;
+
 export const ValidationExceptionReason = Schema.Literals([
   "API_DOES_NOT_SUPPORT_LABELED_ARNS",
   "MISSING_REQUIRED_PARAMETER",
@@ -162,77 +238,6 @@ export const KmsKeyState = Schema.Literals([
 ]).annotate({ identifier: "KmsKeyState" });
 
 export type KmsKeyState = typeof KmsKeyState.Type;
-
-export const LogDestination = Schema.StructWithRest(
-  Schema.Struct({
-    cloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "LogDestination" });
-
-export type LogDestination = typeof LogDestination.Type;
-
-export const EncryptionConfiguration = Schema.StructWithRest(
-  Schema.Struct({
-    kmsKeyId: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    ),
-    kmsDataKeyReusePeriodSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(60).annotate({
-            expected: "a value greater than or equal to 60",
-          }),
-        )
-        .check(
-          Schema.isLessThanOrEqualTo(900).annotate({
-            expected: "a value less than or equal to 900",
-          }),
-        ),
-    ),
-    type: EncryptionType,
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "EncryptionConfiguration" });
-
-export type EncryptionConfiguration = typeof EncryptionConfiguration.Type;
-
-export const LoggingConfiguration = Schema.StructWithRest(
-  Schema.Struct({
-    level: Schema.optionalKey(LogLevel),
-    includeExecutionData: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    destinations: Schema.optionalKey(Schema.Array(LogDestination)),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "LoggingConfiguration" });
-
-export type LoggingConfiguration = typeof LoggingConfiguration.Type;
 
 export const CreateStateMachineInput = Schema.StructWithRest(
   Schema.Struct({
@@ -678,6 +683,132 @@ export const StateMachineDoesNotExist = Schema.StructWithRest(
 
 export type StateMachineDoesNotExist = typeof StateMachineDoesNotExist.Type;
 
+export const StartExecutionInput = Schema.StructWithRest(
+  Schema.Struct({
+    stateMachineArn: Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    ),
+    name: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(80).annotate({
+          expected: "a string with at most 80 code points",
+        }),
+      ),
+    ),
+    input: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" })
+        .check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(262144).annotate({
+            expected: "a string with at most 262144 code points",
+          }),
+        ),
+    ),
+    traceHeader: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^\\p{ASCII}*$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^\\p{ASCII}*$",
+          }),
+        ),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type StartExecutionInput = typeof StartExecutionInput.Type;
+
+export const StartExecutionOutput = Schema.StructWithRest(
+  Schema.Struct({
+    executionArn: Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    ),
+    startDate: Schema.Number.annotate({ format: "double" }).check(
+      Schema.isFinite().annotate({ expected: "a finite number" }),
+    ),
+  }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type StartExecutionOutput = typeof StartExecutionOutput.Type;
+
+export const ExecutionAlreadyExists = Schema.StructWithRest(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type ExecutionAlreadyExists = typeof ExecutionAlreadyExists.Type;
+
+export const ExecutionLimitExceeded = Schema.StructWithRest(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type ExecutionLimitExceeded = typeof ExecutionLimitExceeded.Type;
+
+export const InvalidExecutionInput = Schema.StructWithRest(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+  [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+);
+
+export type InvalidExecutionInput = typeof InvalidExecutionInput.Type;
+
 export const UpdateStateMachineInput = Schema.StructWithRest(
   Schema.Struct({
     stateMachineArn: Schema.String.check(
@@ -914,6 +1045,27 @@ export const stepFunctionsErrors = {
     retryable: null,
     schema: StateMachineDoesNotExist,
   },
+  ExecutionAlreadyExists: {
+    name: "ExecutionAlreadyExists",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: ExecutionAlreadyExists,
+  },
+  ExecutionLimitExceeded: {
+    name: "ExecutionLimitExceeded",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: ExecutionLimitExceeded,
+  },
+  InvalidExecutionInput: {
+    name: "InvalidExecutionInput",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: InvalidExecutionInput,
+  },
   MissingRequiredParameter: {
     name: "MissingRequiredParameter",
     fault: "client",
@@ -961,6 +1113,20 @@ export const describeStateMachineErrors = [
   stepFunctionsErrors.StateMachineDoesNotExist,
 ];
 
+export const startExecutionErrors = [
+  stepFunctionsErrors.ExecutionAlreadyExists,
+  stepFunctionsErrors.ExecutionLimitExceeded,
+  stepFunctionsErrors.InvalidArn,
+  stepFunctionsErrors.InvalidExecutionInput,
+  stepFunctionsErrors.InvalidName,
+  stepFunctionsErrors.KmsAccessDeniedException,
+  stepFunctionsErrors.KmsInvalidStateException,
+  stepFunctionsErrors.KmsThrottlingException,
+  stepFunctionsErrors.StateMachineDeleting,
+  stepFunctionsErrors.StateMachineDoesNotExist,
+  stepFunctionsErrors.ValidationException,
+];
+
 export const updateStateMachineErrors = [
   stepFunctionsErrors.InvalidArn,
   stepFunctionsErrors.InvalidDefinition,
@@ -977,10 +1143,7 @@ export const updateStateMachineErrors = [
   stepFunctionsErrors.ConflictException,
 ];
 
-export const createStateMachineOperation: AwsJsonRpcOperation & {
-  readonly input: typeof CreateStateMachineInput;
-  readonly output: typeof CreateStateMachineOutput;
-} = {
+export const createStateMachineOperation = {
   name: "CreateStateMachine",
   method: "POST",
   path: "/",
@@ -990,16 +1153,26 @@ export const createStateMachineOperation: AwsJsonRpcOperation & {
   },
   idempotencyTokens: [],
   pagination: {},
+  requestFields: {
+    payload: CreateStateMachineInput.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
   input: CreateStateMachineInput,
   output: CreateStateMachineOutput,
   errors: createStateMachineErrors,
+} satisfies AwsJsonRpcOperation & {
+  readonly input: typeof CreateStateMachineInput;
+  readonly output: typeof CreateStateMachineOutput;
 };
 
 export const createStateMachineEndpoint = HttpApiEndpoint.make("POST")(
   "CreateStateMachine",
   "/",
   {
-    payload: CreateStateMachineInput,
+    payload: createStateMachineOperation.requestFields.payload,
     success: CreateStateMachineOutput,
   },
 );
@@ -1008,10 +1181,7 @@ export const DeleteStateMachineOutput = awsJsonRpcEmptyOutput(
   "application/x-amz-json-1.0",
 );
 
-export const deleteStateMachineOperation: AwsJsonRpcOperation & {
-  readonly input: typeof DeleteStateMachineInput;
-  readonly output: typeof DeleteStateMachineOutput;
-} = {
+export const deleteStateMachineOperation = {
   name: "DeleteStateMachine",
   method: "POST",
   path: "/",
@@ -1021,24 +1191,31 @@ export const deleteStateMachineOperation: AwsJsonRpcOperation & {
   },
   idempotencyTokens: [],
   pagination: {},
+  requestFields: {
+    payload: DeleteStateMachineInput.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
   input: DeleteStateMachineInput,
   output: DeleteStateMachineOutput,
   errors: deleteStateMachineErrors,
+} satisfies AwsJsonRpcOperation & {
+  readonly input: typeof DeleteStateMachineInput;
+  readonly output: typeof DeleteStateMachineOutput;
 };
 
 export const deleteStateMachineEndpoint = HttpApiEndpoint.make("POST")(
   "DeleteStateMachine",
   "/",
   {
-    payload: DeleteStateMachineInput,
+    payload: deleteStateMachineOperation.requestFields.payload,
     success: DeleteStateMachineOutput,
   },
 );
 
-export const describeStateMachineOperation: AwsJsonRpcOperation & {
-  readonly input: typeof DescribeStateMachineInput;
-  readonly output: typeof DescribeStateMachineOutput;
-} = {
+export const describeStateMachineOperation = {
   name: "DescribeStateMachine",
   method: "POST",
   path: "/",
@@ -1048,24 +1225,65 @@ export const describeStateMachineOperation: AwsJsonRpcOperation & {
   },
   idempotencyTokens: [],
   pagination: {},
+  requestFields: {
+    payload: DescribeStateMachineInput.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
   input: DescribeStateMachineInput,
   output: DescribeStateMachineOutput,
   errors: describeStateMachineErrors,
+} satisfies AwsJsonRpcOperation & {
+  readonly input: typeof DescribeStateMachineInput;
+  readonly output: typeof DescribeStateMachineOutput;
 };
 
 export const describeStateMachineEndpoint = HttpApiEndpoint.make("POST")(
   "DescribeStateMachine",
   "/",
   {
-    payload: DescribeStateMachineInput,
+    payload: describeStateMachineOperation.requestFields.payload,
     success: DescribeStateMachineOutput,
   },
 );
 
-export const updateStateMachineOperation: AwsJsonRpcOperation & {
-  readonly input: typeof UpdateStateMachineInput;
-  readonly output: typeof UpdateStateMachineOutput;
-} = {
+export const startExecutionOperation = {
+  name: "StartExecution",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AWSStepFunctions.StartExecution",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: StartExecutionInput.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: StartExecutionInput,
+  output: StartExecutionOutput,
+  errors: startExecutionErrors,
+} satisfies AwsJsonRpcOperation & {
+  readonly input: typeof StartExecutionInput;
+  readonly output: typeof StartExecutionOutput;
+};
+
+export const startExecutionEndpoint = HttpApiEndpoint.make("POST")(
+  "StartExecution",
+  "/",
+  {
+    payload: startExecutionOperation.requestFields.payload,
+    success: StartExecutionOutput,
+  },
+);
+
+export const updateStateMachineOperation = {
   name: "UpdateStateMachine",
   method: "POST",
   path: "/",
@@ -1075,16 +1293,26 @@ export const updateStateMachineOperation: AwsJsonRpcOperation & {
   },
   idempotencyTokens: [],
   pagination: {},
+  requestFields: {
+    payload: UpdateStateMachineInput.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
   input: UpdateStateMachineInput,
   output: UpdateStateMachineOutput,
   errors: updateStateMachineErrors,
+} satisfies AwsJsonRpcOperation & {
+  readonly input: typeof UpdateStateMachineInput;
+  readonly output: typeof UpdateStateMachineOutput;
 };
 
 export const updateStateMachineEndpoint = HttpApiEndpoint.make("POST")(
   "UpdateStateMachine",
   "/",
   {
-    payload: UpdateStateMachineInput,
+    payload: updateStateMachineOperation.requestFields.payload,
     success: UpdateStateMachineOutput,
   },
 );
@@ -1093,6 +1321,7 @@ export const stepFunctionsOperations = {
   CreateStateMachine: createStateMachineOperation,
   DeleteStateMachine: deleteStateMachineOperation,
   DescribeStateMachine: describeStateMachineOperation,
+  StartExecution: startExecutionOperation,
   UpdateStateMachine: updateStateMachineOperation,
 };
 
@@ -1101,6 +1330,7 @@ export const stepFunctionsApi = HttpApi.make("StepFunctions").add(
     createStateMachineEndpoint,
     deleteStateMachineEndpoint,
     describeStateMachineEndpoint,
+    startExecutionEndpoint,
     updateStateMachineEndpoint,
   ),
 );
@@ -1110,424 +1340,131 @@ export const stepFunctionsService: AwsServiceDefinition = {
   version: "2016-11-23",
   protocol: "awsJson1_0",
   signingName: "states",
-  endpointRules: {
-    version: "1.0",
-    parameters: {
-      UseDualStack: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      UseFIPS: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      Endpoint: {
-        type: "string",
-        required: false,
-      },
-      Region: {
-        type: "string",
-        required: false,
-      },
-    },
-    rules: [
+  routes: {
+    standard: [
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Endpoint",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseFIPS",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: FIPS and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [],
-            rules: [
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                error:
-                  "Invalid Configuration: Dualstack and custom endpoint are not supported",
-                type: "error",
-              },
-              {
-                conditions: [],
-                endpoint: {
-                  url: {
-                    ref: "Endpoint",
-                  },
-                  properties: {},
-                  headers: {},
-                },
-                type: "endpoint",
-              },
-            ],
-            type: "tree",
-          },
-        ],
-        type: "tree",
+        locations: ["aws", "aws-us-gov"],
+        url: "https://states.{region}.amazonaws.com",
       },
       {
-        conditions: [],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "isSet",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                ],
-              },
-            ],
-            rules: [
-              {
-                conditions: [
-                  {
-                    fn: "aws.partition",
-                    argv: [
-                      {
-                        ref: "Region",
-                      },
-                    ],
-                    assign: "PartitionResult",
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "stringEquals",
-                        argv: [
-                          {
-                            ref: "Region",
-                          },
-                          "us-gov-west-1",
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseFIPS",
-                          },
-                          true,
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseDualStack",
-                          },
-                          false,
-                        ],
-                      },
-                    ],
-                    endpoint: {
-                      url: "https://states.{Region}.{PartitionResult#dnsSuffix}",
-                      properties: {},
-                      headers: {},
-                    },
-                    type: "endpoint",
-                  },
-                  {
-                    conditions: [
-                      {
-                        fn: "stringEquals",
-                        argv: [
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "name",
-                            ],
-                          },
-                          "aws-us-gov",
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseFIPS",
-                          },
-                          false,
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseDualStack",
-                          },
-                          true,
-                        ],
-                      },
-                    ],
-                    endpoint: {
-                      url: "https://states-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                      properties: {},
-                      headers: {},
-                    },
-                    type: "endpoint",
-                  },
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseFIPS",
-                          },
-                          true,
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseDualStack",
-                          },
-                          true,
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [
-                          {
-                            fn: "booleanEquals",
-                            argv: [
-                              true,
-                              {
-                                fn: "getAttr",
-                                argv: [
-                                  {
-                                    ref: "PartitionResult",
-                                  },
-                                  "supportsFIPS",
-                                ],
-                              },
-                            ],
-                          },
-                          {
-                            fn: "booleanEquals",
-                            argv: [
-                              true,
-                              {
-                                fn: "getAttr",
-                                argv: [
-                                  {
-                                    ref: "PartitionResult",
-                                  },
-                                  "supportsDualStack",
-                                ],
-                              },
-                            ],
-                          },
-                        ],
-                        rules: [
-                          {
-                            conditions: [],
-                            endpoint: {
-                              url: "https://states-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                              properties: {},
-                              headers: {},
-                            },
-                            type: "endpoint",
-                          },
-                        ],
-                        type: "tree",
-                      },
-                      {
-                        conditions: [],
-                        error:
-                          "FIPS and DualStack are enabled, but this partition does not support one or both",
-                        type: "error",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseFIPS",
-                          },
-                          true,
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseDualStack",
-                          },
-                          false,
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [
-                          {
-                            fn: "booleanEquals",
-                            argv: [
-                              {
-                                fn: "getAttr",
-                                argv: [
-                                  {
-                                    ref: "PartitionResult",
-                                  },
-                                  "supportsFIPS",
-                                ],
-                              },
-                              true,
-                            ],
-                          },
-                        ],
-                        rules: [
-                          {
-                            conditions: [],
-                            endpoint: {
-                              url: "https://states-fips.{Region}.{PartitionResult#dnsSuffix}",
-                              properties: {},
-                              headers: {},
-                            },
-                            type: "endpoint",
-                          },
-                        ],
-                        type: "tree",
-                      },
-                      {
-                        conditions: [],
-                        error:
-                          "FIPS is enabled but this partition does not support FIPS",
-                        type: "error",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseFIPS",
-                          },
-                          false,
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            ref: "UseDualStack",
-                          },
-                          true,
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [
-                          {
-                            fn: "booleanEquals",
-                            argv: [
-                              true,
-                              {
-                                fn: "getAttr",
-                                argv: [
-                                  {
-                                    ref: "PartitionResult",
-                                  },
-                                  "supportsDualStack",
-                                ],
-                              },
-                            ],
-                          },
-                        ],
-                        rules: [
-                          {
-                            conditions: [],
-                            endpoint: {
-                              url: "https://states.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                              properties: {},
-                              headers: {},
-                            },
-                            type: "endpoint",
-                          },
-                        ],
-                        type: "tree",
-                      },
-                      {
-                        conditions: [],
-                        error:
-                          "DualStack is enabled but this partition does not support DualStack",
-                        type: "error",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    endpoint: {
-                      url: "https://states.{Region}.{PartitionResult#dnsSuffix}",
-                      properties: {},
-                      headers: {},
-                    },
-                    type: "endpoint",
-                  },
-                ],
-                type: "tree",
-              },
-            ],
-            type: "tree",
-          },
-          {
-            conditions: [],
-            error: "Invalid Configuration: Missing Region",
-            type: "error",
-          },
+        locations: ["aws-cn"],
+        url: "https://states.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://states.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://states.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://states.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://states.{region}.amazonaws.eu",
+      },
+    ],
+    fips: [
+      {
+        locations: ["aws", "us-gov-east-1", "aws-us-gov-global"],
+        url: "https://states-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["us-gov-west-1"],
+        url: "https://states.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://states-fips.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://states-fips.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://states-fips.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://states-fips.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://states-fips.{region}.amazonaws.eu",
+      },
+    ],
+    dualStack: [
+      {
+        locations: ["aws"],
+        url: "https://states.{region}.api.aws",
+      },
+      {
+        locations: ["aws-us-gov"],
+        url: "https://states-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://states.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://states.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://states.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://states.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://states.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    fipsDualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://states-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://states-fips.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://states-fips.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://states-fips.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://states-fips.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://states-fips.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    custom: [
+      {
+        locations: [
+          "aws",
+          "aws-us-gov",
+          "aws-cn",
+          "aws-iso",
+          "aws-iso-b",
+          "aws-iso-f",
+          "aws-eusc",
         ],
-        type: "tree",
+        url: "{url}",
       },
     ],
   },
@@ -1546,6 +1483,8 @@ export const makeStepFunctionsClient = Effect.gen(function* () {
     deleteStateMachine: bindOperation(deleteStateMachineOperation),
     /** Provides information about a state machine's definition, its IAM role Amazon Resource Name (ARN), and configuration. */
     describeStateMachine: bindOperation(describeStateMachineOperation),
+    /** Starts a state machine execution. */
+    startExecution: bindOperation(startExecutionOperation),
     /** Updates an existing state machine by modifying its definition, roleArn, loggingConfiguration, or EncryptionConfiguration. Running executions will continue to use the previous definition and roleArn. You must include at least one of definition or roleArn or you will receive a MissingRequiredParameter error. */
     updateStateMachine: bindOperation(updateStateMachineOperation),
   };

@@ -6,6 +6,8 @@ Start with the [engine design](application/engine-design.md) for Nomoss requirem
 
 For provider generation, read the [generation architecture](application/generation-architecture.md) and [resource mapping specification](application/resource-mapping.md). The [resource lifecycle requirements](application/resource-operations.md) describe generated operations and the behavior that still needs handwritten policies. The [AWS execution contract](application/aws-resource-lifecycle-management.md) specifies how AWS resource operations run. The [trace contract](application/tracing.md) defines the telemetry used to inspect execution.
 
+The [AWS response decoding design](application/designs/getBucketTaggingResponseDecoding.ts) traces an XML response from S3 to the typed result returned to the application.
+
 ## Development process
 
 Create and maintain development trackers with the [tracker template](../attempts/tracker-template.md). It defines how to capture scope, direction, delivered outcomes, and the work that remains.

@@ -4,13 +4,15 @@ import {
   Effect,
   Layer,
   Match,
+  Optic,
   Option,
-  Predicate,
   Record,
-  Ref,
+  Result,
   Schema,
+  SchemaTransformation,
   String as Str,
   Stream,
+  Struct,
   Tuple,
 } from "effect";
 import { SecureRandom } from "effect/crypto";
@@ -18,7 +20,8 @@ import {
   Headers,
   HttpClient,
   HttpClientRequest,
-  type HttpClientResponse,
+  HttpClientResponse,
+  Url,
 } from "effect/http";
 import { HttpApi, HttpApiClient, HttpApiGroup } from "effect/http-api";
 import {
@@ -29,535 +32,807 @@ import {
   AwsJsonRpcPayload,
   type AwsOperation,
   AwsPagination,
-  type AwsQueryOperation,
   AwsRequestError,
+  type AwsRestXmlStreamOperation,
   type AwsServiceDefinition,
+  type AwsStreamingOutput,
 } from "./awsClientModel.js";
-import { awsHttpEndpoint, awsHttpRequest } from "./awsHttpOperation.js";
-import { awsQueryOutput, awsQueryRequest } from "./awsQueryOperation.js";
+import { AwsEventStream } from "./awsEventStream.js";
+import { awsHttpEndpoint, awsHttpRequest } from "./awsHttpContract.js";
+import { AwsRequestSigner, awsRequestSignerLayer } from "./awsRequestSigner.js";
 import {
-  AwsRequestSigner,
-  type AwsSigningContext,
-  awsRequestSignerLayer,
-} from "./awsRequestSigner.js";
-import { AwsResponseDecoder } from "./awsResponseDecoder.js";
+  AwsResponseDecoder,
+  awsResponseDecoderLayer,
+} from "./awsResponseDecoder.js";
 import { AwsRetryPolicy } from "./awsRetryPolicy.js";
-import { resolveAwsServiceAddress } from "./awsServiceAddress.js";
+import { awsPartitions } from "./generated/partitions.js";
 
 /**
- * The AwsRetryProgress reference lets an application show retry messages in
- * its own progress display. Return true after displaying a message to suppress
- * the client's duplicate log entry. Effect uses the default per
- * Context.Reference when the caller has no display.
- *
- * @see ../../../../refs/effect/packages/effect/src/Context.ts (Reference)
+ * The Operation type lets a generated binding infer its argument and return
+ * value from the same schemas used to execute the request.
  */
-export const AwsRetryProgress = Context.Reference(
-  "@nomoss/aws/retry-progress",
-  { defaultValue: () => (_message: string) => Effect.succeed<boolean>(false) },
-);
-
-type OperationContract<Input, Output, Encoded> = AwsOperation & {
-  readonly input: Schema.Codec<Input, AwsJsonRpcPayload>;
-  readonly output: Schema.Codec<Output, Encoded>;
+type Operation<I, O> = Exclude<AwsOperation, AwsRestXmlStreamOperation> & {
+  readonly input: Schema.Codec<I, unknown>;
+  readonly output: Schema.Decoder<O>;
 };
 
-const PaginationToken = Schema.Union([
+type StreamingOperation<
+  I,
+  Output extends AwsStreamingOutput,
+> = AwsRestXmlStreamOperation & {
+  readonly input: Schema.Codec<I, unknown>;
+  readonly output: Output;
+};
+
+/**
+ * The AwsAddress type lets the transport use the signing region required
+ * by a Smithy route even when the application configures a different region.
+ * For example, the IAM route for the `aws` partition specifies
+ * `https://iam.amazonaws.com` and a signing region of `us-east-1` for a
+ * caller configured for `us-west-2`. SigV4 uses the signing region to
+ * derive the key and populate the authorization header. A route can also
+ * require the signer to preserve the request path and its percent escapes.
+ *
+ * @see Smithy SignatureV4.signRequest and SignatureV4Base.getCanonicalPath.
+ */
+type AwsAddress = {
+  readonly url: string;
+  readonly signingRegion: string;
+  readonly disableDoubleEncoding: boolean;
+};
+
+/**
+ * The RequestInput schema requires named fields so the client can look up
+ * a host label or supply a missing request token. The generated schemas
+ * remain responsible for validating the individual field values.
+ */
+const RequestInput = Schema.Record(Schema.String, Schema.Unknown);
+
+/**
+ * The AwsContinuationToken schema keeps a nonempty token from an already
+ * decoded page. Smithy's `paginated` trait allows a string or a map, so a
+ * key map can continue a scan and an empty map ends it.
+ */
+const AwsContinuationToken = Schema.Union([
   Schema.NonEmptyString,
-  AwsJsonRpcPayload,
+  RequestInput.check(Schema.isMinProperties(1)),
 ]);
 
 /**
- * The paginationMember function lets the paginator read a token even when
- * AWS places it inside a nested response object. It returns None when the
- * response omits any member of the modeled path.
- *
- * @see ../../../../refs/smithy/docs/source-2.0/spec/behavior-traits.rst (Pagination paths)
+ * The hostPlaceholder pattern matches "{Route}" in "{Route}.data.".
+ * Substituting "west" produces "west.data.". A literal such as "data." has
+ * no placeholder to replace.
  */
-const paginationMember = (output: unknown, path: string) =>
-  Arr.reduce(
-    Str.split(path, "."),
-    Option.some<unknown>(output),
-    (value, member) =>
-      value.pipe(
-        Option.filter(Predicate.isObject),
-        Option.flatMap((record) => Record.get(record, member)),
-      ),
-  );
+const hostPlaceholder = /\{(\w+)\}/g;
 
 /**
- * The AwsClient service executes generated AWS operations through their input, output, and
- * invocation contracts. Generated clients share its request preparation and
- * retry behavior, while applications provide credentials, signing, transport,
- * and error decoding through the same service graph.
+ * The hostMemberPattern expression accepts a label fragment such as
+ * "route-1". It rejects "route.example" because the dot adds a DNS label.
+ */
+const hostMemberPattern = /^[a-z\d-]+$/i;
+
+/**
+ * The hostMember schema rejects an absent or empty label before the URL is
+ * used. Smithy's hostLabel trait uses the value alongside any HTTP binding
+ * on the same input member.
+ */
+const hostMember = Schema.String.check(Schema.isPattern(hostMemberPattern));
+
+/**
+ * The dnsLabel pattern accepts a complete label such as "route-1" and
+ * rejects "-route". Checking the complete label matters when two input
+ * members contribute to the same label in a Smithy host prefix.
+ */
+const dnsLabel = /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i;
+
+/**
+ * The hostLabels schema checks the complete hostname before signing. A
+ * valid fragment can form an invalid DNS label when joined to a literal.
+ */
+const hostLabels = Schema.Array(
+  Schema.String.check(Schema.isPattern(dnsLabel)),
+);
+
+/**
+ * The AwsHttpTransport service signs the URL, headers and body that the
+ * application's HTTP client sends. When AWS rejects a request, the caller
+ * gets the decoded error with the metadata needed to decide whether to retry.
+ */
+export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
+  "@nomoss/aws/client-core/awsClient/AwsHttpTransport",
+  {
+    make: Effect.gen(function* () {
+      const config = yield* AwsClientConfig;
+      const http = yield* HttpClient.HttpClient;
+      const signer = yield* AwsRequestSigner;
+      const errors = yield* AwsResponseDecoder;
+
+      /**
+       * The resolveRoute method accepts a route that names the requested
+       * region or its partition. Generation records the partition ID when
+       * Smithy's RuleEvaluator gives every region in that partition the same
+       * route. Missing coverage for the requested settings fails before signing.
+       */
+      const resolveRoute = Effect.fn("AwsHttpTransport.resolveRoute")(
+        (service: AwsServiceDefinition, settings: AwsClientConfiguration) => {
+          const mode = Match.value(settings).pipe(
+            Match.when(
+              { Endpoint: Match.string, UseFIPS: false, UseDualStack: false },
+              () => "custom",
+            ),
+            Match.when({ Endpoint: Match.string }, () => "unsupported"),
+            Match.when(
+              { UseFIPS: true, UseDualStack: true },
+              () => "fipsDualStack",
+            ),
+            Match.when({ UseFIPS: true }, () => "fips"),
+            Match.when({ UseDualStack: true }, () => "dualStack"),
+            Match.orElse(() => "standard"),
+          );
+
+          return Option.all({
+            routes: Option.fromUndefinedOr(service.routes?.[mode]),
+            partition: Arr.findFirst(awsPartitions, ({ regions }) =>
+              Arr.contains(regions, settings.Region),
+            ),
+          }).pipe(
+            Option.flatMap(({ routes, partition }) =>
+              Arr.findFirst(
+                routes,
+                ({ locations }) =>
+                  Arr.contains(locations, settings.Region) ||
+                  Arr.contains(locations, partition.id),
+              ),
+            ),
+            Effect.fromOption(
+              () =>
+                new AwsRequestError({
+                  message: `No compiled ${mode} address for ${service.service} in ${settings.Region}`,
+                }),
+            ),
+          );
+        },
+      );
+
+      /**
+       * The resolveHostname method accepts a Smithy host prefix and an
+       * existing hostname. An empty label or an invalid hostname fails
+       * before signing. Smithy's hostPrefix client rules require the expanded
+       * prefix to join the existing host without adding a separator.
+       */
+      const resolveHostname = Effect.fn("AwsHttpTransport.resolveHostname")(
+        function* (
+          operationName: string,
+          template: string,
+          input: Readonly<Record<string, unknown>>,
+          hostname: string,
+        ) {
+          const labels = yield* Effect.forEach(
+            Str.matchAll(hostPlaceholder)(template),
+            ([token, name]) =>
+              Schema.decodeUnknownEffect(hostMember)(input[name]).pipe(
+                Effect.mapError(
+                  () =>
+                    new AwsRequestError({
+                      message: `Invalid or missing AWS host label ${name}`,
+                    }),
+                ),
+                Effect.map((value) => Tuple.make(token, value)),
+              ),
+          ).pipe(Effect.map(Record.fromEntries));
+
+          const resolved =
+            template.replace(hostPlaceholder, (token) => labels[token]) +
+            hostname;
+
+          return yield* Effect.succeed(resolved).pipe(
+            Effect.filterOrFail(
+              (host) => Schema.is(hostLabels)(Str.split(host, ".")),
+              () =>
+                new AwsRequestError({
+                  message: `Invalid host prefix for ${operationName}`,
+                }),
+            ),
+          );
+        },
+      );
+
+      /**
+       * The resolveAddress method returns the URL and signing settings for
+       * a request. A custom URL requires a route that permits overrides.
+       * When the route specifies a signing region, the signer uses that
+       * region even when the request uses a different regional address.
+       */
+      const resolveAddress = Effect.fn("AwsHttpTransport.resolveAddress")(
+        function* (
+          service: AwsServiceDefinition,
+          settings: AwsClientConfiguration,
+          operation: AwsOperation,
+          input: Readonly<Record<string, unknown>>,
+        ) {
+          const route = yield* resolveRoute(service, settings);
+          const url = yield* Schema.decodeEffect(Schema.URLFromString)(
+            settings.Endpoint ??
+              Str.replace("{region}", settings.Region)(route.url),
+          );
+
+          const hostname = yield* Match.value(operation.hostPrefix).pipe(
+            Match.when(Match.nonEmptyString, (prefix) =>
+              resolveHostname(operation.name, prefix, input, url.hostname),
+            ),
+            Match.orElse(() => Effect.succeed(url.hostname)),
+          );
+
+          const address: AwsAddress = {
+            url: Url.setHostname(url, hostname).href,
+            signingRegion: route.signingRegion ?? settings.Region,
+            disableDoubleEncoding: route.disableDoubleEncoding ?? false,
+          };
+
+          return address;
+        },
+      );
+
+      /**
+       * The prepareRequest method accepts the encoded HTTP request. The
+       * signature includes any query literals from the Smithy HTTP binding.
+       * Each signed attempt can use refreshed credentials. An operation
+       * marked unsigned skips credential resolution.
+       */
+      const prepareRequest = Effect.fn("AwsHttpTransport.prepareRequest")(
+        (
+          service: AwsServiceDefinition,
+          operation: AwsOperation,
+          address: AwsAddress,
+          relative: HttpClientRequest.HttpClientRequest,
+        ) => {
+          const request = relative.pipe(
+            HttpClientRequest.prependUrl(address.url),
+            HttpClientRequest.setUrlParams(operation.restXml?.query ?? {}),
+            HttpClientRequest.setHeaders(operation.headers),
+          );
+
+          return Match.value(operation.unsigned).pipe(
+            Match.when(true, () => Effect.succeed(request)),
+            Match.orElse(() =>
+              config.resolveCredentials().pipe(
+                Effect.flatMap((credentials) =>
+                  signer.signRequest(request, {
+                    credentials,
+                    region: address.signingRegion,
+                    disableDoubleEncoding: address.disableDoubleEncoding,
+                    disableNormalizePath: address.disableDoubleEncoding,
+                    signingName: service.signingName,
+                  }),
+                ),
+              ),
+            ),
+          );
+        },
+      );
+
+      /**
+       * The forOperation method supplies the configured HTTP client and
+       * attempt limit for a call. Effect's HttpClient.mapRequestEffect runs
+       * request preparation on each send, so retrying the client signs a
+       * fresh request while keeping the resolved address.
+       */
+      const forOperation = Effect.fn("AwsHttpTransport.forOperation")(
+        function* (
+          service: AwsServiceDefinition,
+          operation: AwsOperation,
+          input: Readonly<Record<string, unknown>>,
+        ) {
+          const settings = yield* config.resolveConfiguration();
+          const address = yield* resolveAddress(
+            service,
+            settings,
+            operation,
+            input,
+          );
+
+          const client = http.pipe(
+            HttpClient.mapRequestEffect((request) =>
+              prepareRequest(service, operation, address, request),
+            ),
+            HttpClient.transformResponse(
+              Effect.filterOrElse(
+                (response: HttpClientResponse.HttpClientResponse) =>
+                  response.status < 300,
+                (response) =>
+                  errors
+                    .decodeError(service, operation, response)
+                    .pipe(Effect.flatMap(Effect.fail)),
+              ),
+            ),
+          );
+
+          return { client, maxAttempts: settings.maxAttempts };
+        },
+      );
+
+      return {
+        resolveRoute,
+        resolveHostname,
+        resolveAddress,
+        prepareRequest,
+        forOperation,
+      };
+    }),
+  },
+) {
+  /**
+   * The layer supplies the transport's signer and error decoder. The
+   * caller provides the HTTP client and AWS configuration through Effect
+   * Layer.provide, so credential and service requests can share that setup.
+   */
+  static readonly layer = Layer.effect(
+    AwsHttpTransport,
+    AwsHttpTransport.make,
+  ).pipe(Layer.provide([awsResponseDecoderLayer, awsRequestSignerLayer]));
+}
+
+/**
+ * The AwsClient service keeps the request token stable across attempts of a
+ * generated operation. A caller can request one result or read successive
+ * pages using the same HTTP transport and retry policy.
  */
 export class AwsClient extends Context.Service<AwsClient>()(
   "@nomoss/aws/client-core/awsClient",
   {
     make: Effect.gen(function* () {
-      const config = yield* AwsClientConfig;
-      const signer = yield* AwsRequestSigner;
-      const decoder = yield* AwsResponseDecoder;
-      const retryPolicy = yield* AwsRetryPolicy;
+      const transport = yield* AwsHttpTransport;
+      const retry = yield* AwsRetryPolicy;
+      const eventStream = yield* AwsEventStream;
       const random = yield* SecureRandom.SecureRandom;
-      const transport = yield* HttpClient.HttpClient;
-      const redactedHeaderNames = yield* Headers.CurrentRedactedNames;
 
-      const redactions = Arr.appendAll(redactedHeaderNames, [
-        "x-amz-security-token",
-        "x-amz-sso_bearer_token",
-      ]);
-
-      /**
-       * The preparePayload service method fills in missing idempotency
-       * tokens for one invocation. Reuse its result across retries so AWS
-       * receives the same token on each attempt.
-       *
-       * @see ../../../../refs/smithy/docs/source-2.0/spec/behavior-traits.rst (idempotencyToken)
-       */
-      const preparePayload = Effect.fn("AwsClient.preparePayload")(function* (
-        operation: AwsOperation,
-        payload: AwsJsonRpcPayload,
-      ) {
-        const missingTokens = Arr.filter(
-          operation.idempotencyTokens,
-          (token) => !Record.has(payload, token),
-        );
-
-        const prepared: AwsJsonRpcPayload = yield* Effect.reduce(
-          missingTokens,
-          () => payload,
-          (current, token) =>
-            random
-              .uuidV4()
-              .pipe(Effect.map((value) => Record.set(current, token, value))),
-        );
-
-        return prepared;
-      });
-
-      /**
-       * The authorizeRequest operation signs with the identity available
-       * for this attempt. An unsigned AWS operation can run before the
-       * application has acquired credentials.
-       */
-      const authorizeRequest = Effect.fnUntraced(function* (
-        request: HttpClientRequest.HttpClientRequest,
-        signing: Option.Option<Omit<AwsSigningContext, "credentials">>,
-      ) {
-        const signed = yield* signing.pipe(
-          Option.map((scope) =>
-            config
-              .resolveCredentials()
-              .pipe(
-                Effect.flatMap((credentials) =>
-                  signer.signRequest(request, { credentials, ...scope }),
-                ),
-              ),
-          ),
-          Effect.transposeOption,
-        );
-
-        return Option.getOrElse(signed, () => request);
-      });
-
-      /**
-       * The sendRequest service method lets the retry policy distinguish an AWS
-       * rejection from a transport failure. Each attempt uses the credentials
-       * available at the time it sends the request.
-       *
-       * @see ./awsRequestSigner.ts (AwsRequestSigner)
-       * @see ./awsResponseDecoder.ts (AwsResponseDecoder)
-       */
-      const sendRequest = Effect.fn("AwsClient.sendRequest")(function* (
-        service: AwsServiceDefinition,
-        operation: AwsOperation,
-        signing: Option.Option<Omit<AwsSigningContext, "credentials">>,
-        request: HttpClientRequest.HttpClientRequest,
-      ) {
-        yield* Effect.annotateCurrentSpan({
-          "aws.service": service.service,
-          "aws.operation": operation.name,
-          "aws.region": Option.map(signing, ({ region }) => region).pipe(
-            Option.getOrUndefined,
-          ),
-        });
-
-        const authorized = yield* authorizeRequest(request, signing);
-
-        const received = yield* transport
-          .postprocess(Effect.succeed(authorized))
-          .pipe(
-            Effect.provideService(Headers.CurrentRedactedNames, redactions),
-          );
-
-        yield* Effect.annotateCurrentSpan({
-          "http.response.status_code": received.status,
-          "aws.request_id": received.headers["x-amzn-requestid"],
-        });
-
-        yield* Effect.when(
-          decoder
-            .decodeError(service, operation, received)
-            .pipe(Effect.flatMap(Effect.fail)),
-          Effect.succeed(received.status < 200 || received.status >= 300),
-        );
-
-        const response: HttpClientResponse.HttpClientResponse = received;
-
-        return response;
-      });
-
-      /**
-       * The waitForRetry operation reports when the caller can expect the
-       * next attempt. AWS can extend that wait with Retry-After. A stack's
-       * progress display takes precedence over the client's log.
-       */
-      const waitForRetry = Effect.fnUntraced(function* (
-        operation: string,
-        attempt: number,
-        retryAfter: string | undefined,
-        reason: string,
-      ) {
-        const delay = yield* retryPolicy.retryDelay({ attempt, retryAfter });
-        const report = yield* AwsRetryProgress;
-        const reported = yield* report(
-          `Retrying ${operation} in ${Math.round(delay)}ms`,
-        );
-
-        yield* Effect.logInfo("Retrying AWS request").pipe(
-          Effect.annotateLogs({
-            "aws.operation": operation,
-            "aws.retry.attempt": attempt,
-            "aws.retry.delay_ms": delay,
-            "aws.retry.reason": reason,
-          }),
-          Effect.when(Effect.succeed(!reported)),
-        );
-
-        yield* Effect.sleep(delay);
-      });
-
-      /**
-       * The execute service method lets callers retry a transient AWS failure
-       * without changing the request's idempotency token. Interruption stops
-       * local requests and retry waits.
-       *
-       * @see ../../../../refs/effect/packages/effect/src/Effect.ts (retry)
-       */
-      const execute = Effect.fn("AwsClient.execute")(function* (
-        service: AwsServiceDefinition,
-        operation: AwsOperation,
-        configuration: AwsClientConfiguration,
-        signing: Option.Option<Omit<AwsSigningContext, "credentials">>,
-        request: HttpClientRequest.HttpClientRequest,
-      ) {
-        const attempts = yield* Ref.make(0);
-
-        /**
-         * The shouldRetry operation leaves authorization and validation
-         * failures with the caller and waits only for retryable failures.
-         */
-        const shouldRetry = Effect.fnUntraced(function* (
-          failure: Effect.Error<ReturnType<typeof sendRequest>>,
-        ) {
-          const retryable = Match.value(failure).pipe(
-            Match.tag("AwsServiceError", (error) => error.retryable),
-            Match.tag("HttpClientError", () => true),
-            Match.orElse(() => false),
-          );
-
-          const attempt = yield* Ref.updateAndGet(
-            attempts,
-            (count) => count + 1,
-          );
-
-          const retryAfter = Match.value(failure).pipe(
-            Match.tag("AwsServiceError", (error) => error.retryAfter),
-            Match.orElse(() => undefined),
-          );
-
-          yield* waitForRetry(
-            operation.name,
-            attempt,
-            retryAfter,
-            failure._tag,
-          ).pipe(Effect.when(Effect.succeed(retryable)));
-
-          return retryable;
-        });
-
-        const response: HttpClientResponse.HttpClientResponse =
-          yield* sendRequest(service, operation, signing, request).pipe(
-            Effect.retry({
-              times: configuration.maxAttempts - 1,
-              while: shouldRetry,
-            }),
-          );
-
-        return response;
-      });
-
-      /**
-       * The createHttpClient service method applies the resolved AWS address
-       * to the operation path before signing. The generated path and query
-       * parameters must reach the signer and transport together.
-       *
-       * @see ../../../../refs/effect/packages/effect/src/http/HttpClientRequest.ts (prependUrl)
-       */
-      const createHttpClient = Effect.fn("AwsClient.createHttpClient")(
-        function* (service: AwsServiceDefinition, operation: AwsOperation) {
-          const configuration = yield* config.resolveConfiguration();
-
-          const address = yield* resolveAwsServiceAddress(
-            service.endpointRules,
-            { ...configuration },
-            Option.liftPredicate(
-              service.signingName,
-              () => operation.unsigned !== true,
-            ).pipe(Option.getOrUndefined),
-          );
-
-          const client = HttpClient.transform(
-            HttpClient.mapRequest(transport, (request) =>
-              request.pipe(
-                HttpClientRequest.prependUrl(address.url.toString()),
-                HttpClientRequest.setHeaders(operation.headers),
-                HttpClientRequest.setHeaders(address.headers),
-              ),
-            ),
-            (_send, request) =>
-              execute(
-                service,
-                operation,
-                configuration,
-                address.signing,
-                request,
-              ),
-          );
-
-          return client;
-        },
+      const wireHeaders = Schema.Record(Schema.String, Schema.String);
+      const headerInput = Schema.Record(
+        Schema.String,
+        Schema.Union([
+          Schema.String,
+          Schema.Array(Schema.String),
+          Schema.Undefined,
+        ]),
       );
 
       /**
-       * The executeJson method gives HttpApiClient the modeled request and
-       * expected response status for JSON operations. The supplied HTTP
-       * client signs and sends the request after it has been encoded.
+       * The prefixHeaders method lets a generated operation use its ordinary
+       * header schema and a map on the same HTTP record. An empty prefix lets
+       * the map read every header. When both fields supply the same name on
+       * encode, the explicitly bound header takes precedence.
        *
-       * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (makeWith)
+       * @see Smithy HTTP bindings (Disambiguation of httpPrefixHeaders).
+       * @see Effect Schema guide (Key Transformations), Headers.setAll.
        */
-      const executeJson = <Output, Encoded>(
-        operation: AwsOperation & {
-          readonly output: Schema.Codec<Output, Encoded>;
+      const prefixHeaders = <
+        Ordinary extends Schema.Top,
+        Map extends Schema.Top,
+        Logical extends Schema.Top,
+      >(
+        ordinary: Ordinary,
+        prefix: string,
+        map: Map,
+        logical: Logical,
+        {
+          decode,
+          encode,
+        }: {
+          readonly decode: (fields: {
+            readonly ordinary: NoInfer<Ordinary["Type"]>;
+            readonly prefixed: NoInfer<Map["Type"]>;
+          }) => NoInfer<Logical["Type"]>;
+          readonly encode: (value: NoInfer<Logical["Type"]>) => {
+            readonly ordinary: NoInfer<Ordinary["Type"]>;
+            readonly prefixed: NoInfer<Map["Type"]>;
+          };
         },
-        httpClient: Effect.Success<ReturnType<typeof createHttpClient>>,
-        payload: AwsJsonRpcPayload,
       ) => {
-        const api = HttpApi.make("AwsJsonOperation").add(
-          HttpApiGroup.make("operation", { topLevel: true }).add(
-            awsHttpEndpoint("execute", operation),
+        const key = Schema.TemplateLiteral([prefix, Schema.String]).pipe(
+          Schema.decodeTo(
+            Schema.String,
+            SchemaTransformation.transform({
+              decode: (name) => name.substring(prefix.length),
+              encode: (name) => `${prefix}${name}`,
+            }),
           ),
         );
 
-        return HttpApiClient.makeWith(api, { httpClient }).pipe(
-          Effect.flatMap((client) =>
-            client.execute(awsHttpRequest(operation, payload)),
+        const ordinaryCodec = Schema.toCodecStringTree(ordinary);
+        const prefixCodec = Schema.Record(key, Schema.String).pipe(
+          Schema.decodeTo(Schema.toType(map)),
+        );
+
+        return wireHeaders.pipe(
+          Schema.decodeTo(
+            Schema.toType(logical),
+            SchemaTransformation.transformEffect({
+              decode: (wire: typeof wireHeaders.Type) =>
+                Effect.all({
+                  ordinary: Schema.decodeEffect(ordinaryCodec)(wire),
+                  prefixed: Schema.decodeEffect(prefixCodec)(wire),
+                }).pipe(
+                  Effect.map(decode),
+                  Effect.mapError((error) => error.issue),
+                ),
+              encode: (value: Logical["Type"]) => {
+                const { ordinary, prefixed } = encode(value);
+
+                return Effect.all({
+                  ordinary: Schema.encodeEffect(ordinaryCodec)(ordinary).pipe(
+                    Effect.flatMap(Schema.decodeUnknownEffect(headerInput)),
+                  ),
+                  prefixed: Schema.encodeEffect(prefixCodec)(prefixed),
+                }).pipe(
+                  Effect.map(({ ordinary, prefixed }) =>
+                    Headers.setAll(Headers.fromInput(prefixed), ordinary),
+                  ),
+                  Effect.mapError((error) => error.issue),
+                );
+              },
+            }),
           ),
         );
       };
 
       /**
-       * The executeQuery method uses the Smithy wire shapes for the form
-       * request and XML reply. It validates the decoded reply against the
-       * same Effect schema that the generated IAM client exposes.
-       *
-       * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Overview)
+       * The prepareInput method supplies a UUID for a missing Smithy
+       * idempotencyToken member. It keeps a token supplied by the caller.
+       * The prepared input is reusable across attempts of the same call.
        */
-      const executeQuery = <Output, Encoded>(
-        service: AwsServiceDefinition,
-        operation: AwsQueryOperation & {
-          readonly output: Schema.Codec<Output, Encoded>;
+      const prepareInput = Effect.fn("AwsClient.prepareInput")(function* (
+        operation: Pick<AwsOperation, "requestFields" | "idempotencyTokens"> & {
+          readonly input: Schema.Encoder<unknown>;
         },
-        httpClient: Effect.Success<ReturnType<typeof createHttpClient>>,
-        payload: AwsJsonRpcPayload,
-      ) =>
-        httpClient.execute(awsQueryRequest(service, operation, payload)).pipe(
-          Effect.flatMap((response) => awsQueryOutput(operation, response)),
-          Effect.flatMap(Schema.decodeUnknownEffect(operation.output)),
+        input: unknown,
+      ) {
+        const fields = yield* Match.value(operation.requestFields).pipe(
+          Match.when(undefined, () =>
+            Schema.encodeUnknownEffect(operation.input)(input),
+          ),
+          Match.orElse(() => Effect.succeed(input)),
+          Effect.flatMap(Schema.decodeUnknownEffect(RequestInput)),
         );
 
+        return yield* Effect.forEach(
+          Arr.filter(
+            operation.idempotencyTokens,
+            (key) => !Record.has(fields, key),
+          ),
+          (key) =>
+            random.uuidV4().pipe(Effect.map((value) => Tuple.make(key, value))),
+        ).pipe(
+          Effect.map(Record.fromEntries),
+          Effect.map(Struct.assign(fields)),
+        );
+      });
+
       /**
-       * The bindOperation service method turns a generated AWS operation into
-       * a callable Effect. It encodes inputs before signing and uses the
-       * operation's success schema and HTTP status to decode the response.
+       * The encodeRequest method gives Effect's HttpApiClient the values
+       * for each HTTP binding. A generated binding codec receives the
+       * original fields so it can select its own members. Operations that
+       * still use document encoding supply the encoded member names.
+       */
+      const encodeRequest = Effect.fn("AwsClient.encodeRequest")(
+        (operation: AwsOperation, payload: typeof RequestInput.Type) =>
+          Match.value(operation.requestFields).pipe(
+            Match.when(undefined, () =>
+              Schema.decodeUnknownResult(AwsJsonRpcPayload)(payload).pipe(
+                Result.map((encoded) => awsHttpRequest(operation, encoded)),
+              ),
+            ),
+            Match.orElse(() =>
+              Result.succeed({
+                params: payload,
+                headers: payload,
+                query: payload,
+                payload,
+              }),
+            ),
+            Effect.fromResult,
+          ),
+      );
+
+      /**
+       * The attempt limit returned by prepareCall includes the first send.
+       * A streaming upload gets a single attempt because the HTTP client
+       * can consume its input before the attempt fails.
+       */
+      const prepareCall = Effect.fn("AwsClient.prepareCall")(function* <
+        Output extends Schema.Top,
+      >(
+        service: AwsServiceDefinition,
+        operation: AwsOperation & {
+          readonly input: Schema.Encoder<unknown>;
+          readonly output: Output;
+        },
+        input: unknown,
+      ) {
+        const payload = yield* prepareInput(operation, input);
+
+        const { client, maxAttempts } = yield* transport.forOperation(
+          service,
+          operation,
+          payload,
+        );
+
+        const request = yield* encodeRequest(operation, payload);
+        const api = HttpApi.make("aws").add(
+          HttpApiGroup.make("service").add(
+            awsHttpEndpoint<"call", Output>("call", operation),
+          ),
+        );
+
+        const attemptLimit = Match.value(Record.values(payload)).pipe(
+          Match.when(Arr.some(Stream.isStream), () => 1),
+          Match.orElse(() => maxAttempts),
+        );
+
+        return { api, client, request, attemptLimit };
+      });
+
+      /**
+       * The decodeBodylessResponse method accepts a raw response from
+       * HttpApiClient's `response-only` mode. It rejects an undeclared
+       * success status and lets the output schema decode any modeled
+       * headers from an accepted response without reading its body.
+       */
+      const decodeBodylessResponse = Effect.fn(
+        "AwsClient.decodeBodylessResponse",
+      )(
+        <O>(
+          response: HttpClientResponse.HttpClientResponse,
+          output: Schema.Decoder<O>,
+          status: number | readonly number[],
+          body: "empty" | "headers",
+        ) =>
+          HttpClientResponse.filterStatus(response, (code) =>
+            Arr.contains(Arr.ensure(status), code),
+          ).pipe(
+            Effect.map(({ headers }) =>
+              Match.value(body).pipe(
+                Match.when("headers", () => ({ body: undefined, headers })),
+                Match.when("empty", () => undefined),
+                Match.exhaustive,
+              ),
+            ),
+            Effect.flatMap(Schema.decodeUnknownEffect(output)),
+          ),
+      );
+
+      /**
+       * The execute method reuses the prepared input for each retry. A
+       * streaming request gets one attempt because the first can consume
+       * its body. An AWS Query operation fails before a request is sent.
+       */
+      const execute = Effect.fnUntraced(
+        function* <I, O>(
+          service: AwsServiceDefinition,
+          operation: Operation<I, O>,
+          input: unknown,
+        ) {
+          yield* Effect.when(
+            Effect.fail(
+              new AwsRequestError({
+                message: `${operation.name} uses AWS Query, which the shared client cannot execute`,
+              }),
+            ),
+            Effect.succeed(operation.query !== undefined),
+          );
+
+          const { api, client, request, attemptLimit } = yield* prepareCall<
+            Schema.Decoder<O>
+          >(service, operation, input);
+
+          const call = yield* HttpApiClient.endpoint(api, {
+            group: "service",
+            endpoint: "call",
+            httpClient: client,
+          });
+
+          const bodyless = Match.value(operation.restXml).pipe(
+            Match.when({ successBody: Match.is("empty", "headers") }, (rest) =>
+              Option.some(rest),
+            ),
+            Match.orElse(() => Option.none()),
+          );
+
+          return yield* Option.match(bodyless, {
+            onNone: () => call(request),
+            onSome: ({ status, successBody }) =>
+              Effect.gen(function* () {
+                const response = yield* call(
+                  Struct.assign(request, {
+                    responseMode: "response-only",
+                  } as const),
+                );
+
+                return yield* decodeBodylessResponse(
+                  response,
+                  operation.output,
+                  status,
+                  successBody,
+                );
+              }),
+          }).pipe(Effect.retry(retry.schedule(attemptLimit)));
+        },
+        (call, _, operation) => Effect.withSpan(call, operation.name),
+      );
+
+      /**
+       * The executeStreaming method applies the retry policy while opening
+       * the response. Once the stream reaches the caller, a
+       * read failure cannot start another request; the caller may already
+       * have acted on the bytes it received.
        *
-       * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (makeWith)
+       * @see Effect HttpClient.withScope and HttpApiClient.endpoint.
+       */
+      const executeStreaming = Effect.fnUntraced(
+        function* <
+          I,
+          Output extends AwsStreamingOutput,
+          const Mode extends "decoded-only" | "decoded-and-response",
+        >(
+          service: AwsServiceDefinition,
+          operation: StreamingOperation<I, Output>,
+          input: I,
+          responseMode: Mode,
+        ) {
+          const { api, client, request, attemptLimit } =
+            yield* prepareCall<Output>(service, operation, input);
+
+          const call = yield* HttpApiClient.endpoint(api, {
+            group: "service",
+            endpoint: "call",
+            httpClient: HttpClient.withScope(client),
+          });
+
+          return yield* call(Struct.assign(request, { responseMode })).pipe(
+            Effect.retry(retry.schedule(attemptLimit)),
+          );
+        },
+        (call, _, operation) => Effect.withSpan(call, operation.name),
+      );
+
+      /**
+       * The bindOperation method lets a generated client bind an operation
+       * before a caller has input. When the caller runs the Effect returned
+       * by the bound method, its trace uses the Smithy operation name.
        */
       const bindOperation =
         (service: AwsServiceDefinition) =>
-        <Input, Output, Encoded>(
-          operation: OperationContract<Input, Output, Encoded>,
-        ) => {
-          /**
-           * The invoke operation fills any missing idempotency token before
-           * execution so retries can recover the same AWS result.
-           */
-          const invoke = Effect.fn(`${service.signingName}.${operation.name}`, {
-            attributes: {
-              "aws.service": service.service,
-              "aws.operation": operation.name,
-            },
-          })(
-            function* (input: Input) {
-              const payload: AwsJsonRpcPayload = yield* Schema.encodeEffect(
-                operation.input,
-              )(input);
-
-              const prepared: AwsJsonRpcPayload = yield* preparePayload(
-                operation,
-                payload,
-              );
-
-              yield* Effect.annotateCurrentSpan(
-                Record.filter(
-                  { "aws.cloudcontrol.type_name": prepared.TypeName },
-                  (value) => value !== undefined,
-                ),
-              );
-
-              const httpClient = yield* createHttpClient(service, operation);
-
-              const result: Output = yield* Match.value(operation).pipe(
-                Match.when(
-                  (
-                    operation,
-                  ): operation is typeof operation & AwsQueryOperation =>
-                    operation.query !== undefined,
-                  (query) => executeQuery(service, query, httpClient, prepared),
-                ),
-                Match.orElse((operation) =>
-                  executeJson(operation, httpClient, prepared),
-                ),
-              );
-
-              return result;
-            },
-            Effect.annotateSpans({
-              "aws.service": service.service,
-              "aws.operation": operation.name,
-            }),
-          );
-
-          return invoke;
-        };
+        <I, O>(operation: Operation<I, O>) =>
+        (input: I) =>
+          execute(service, operation, input);
 
       /**
-       * The bindOperationPages service method lets a generated client read all
-       * results that match one request, one response page at a time. Callers
-       * can stop after any page. If AWS Query reports more results but omits
-       * the continuation token, the stream fails so the caller can distinguish
-       * an incomplete result from the end of the list.
+       * The bindStreamingOperation method supports callers that decide
+       * whether to download an object from its headers. Keep the call and
+       * any reads in the same scope. Leaving that scope releases the
+       * response even when the caller skips the body.
+       */
+      const bindStreamingOperation =
+        (service: AwsServiceDefinition) =>
+        <I, Output extends AwsStreamingOutput>(
+          operation: StreamingOperation<I, Output>,
+        ) =>
+        (input: I) =>
+          executeStreaming(service, operation, input, "decoded-only");
+
+      /**
+       * A method bound by bindEventStreamOperation opens the HTTP response
+       * when the caller starts reading. Taking one event for a preview
+       * releases the response when the stream ends, even if AWS has more
+       * events to send.
        *
-       * @see ../../../../refs/smithy/docs/source-2.0/spec/behavior-traits.rst (Pagination client behavior)
-       * @see ../../../../refs/effect/packages/effect/src/Stream.ts (paginate and unwrap)
+       * @see Effect Stream.unwrap and HttpApiClient's decoded-and-response mode.
+       */
+      const bindEventStreamOperation =
+        (service: AwsServiceDefinition) =>
+        <I, Output extends AwsStreamingOutput>(
+          operation: StreamingOperation<I, Output>,
+        ) =>
+        (input: I) =>
+          executeStreaming(
+            service,
+            operation,
+            input,
+            "decoded-and-response",
+          ).pipe(
+            Effect.map(([, response]) =>
+              eventStream.read(service, operation, response),
+            ),
+            Stream.unwrap,
+          );
+
+      /**
+       * The selectContinuationToken method prepares a reader for a Smithy
+       * `outputToken` path such as `EngineDefaults.Marker`. Effect's
+       * `Optic.at` handles an absent member along that path. A missing or
+       * empty token means the current page is the last one.
+       */
+      const selectContinuationToken = (path: string) => {
+        const token = Arr.reduce<string, Optic.Optional<unknown, unknown>>(
+          Str.split(path, "."),
+          Optic.id<unknown>(),
+          (focus, member) => focus.refine(Schema.is(RequestInput)).at(member),
+        ).refine(Schema.is(AwsContinuationToken));
+
+        return (page: unknown) =>
+          Result.getSuccess(Optic.getResult(page, token));
+      };
+
+      /**
+       * The paginateOperation method keeps the original request filters for
+       * every page. Smithy's `paginated` trait allows the caller's starting
+       * token on the first request and uses the last reply's token thereafter.
+       * Effect's `Stream.paginate` stops when there is no token or the caller
+       * stops reading.
+       */
+      const paginateOperation = Effect.fnUntraced(function* <I, O>(
+        service: AwsServiceDefinition,
+        operation: Operation<I, O>,
+        input: I,
+      ) {
+        const { inputToken, outputToken } = yield* Schema.decodeUnknownEffect(
+          AwsPagination,
+        )(operation.pagination);
+        const firstRequest =
+          yield* Schema.decodeUnknownEffect(RequestInput)(input);
+
+        const readToken = selectContinuationToken(outputToken);
+        const nextRequest = (page: O) =>
+          Option.map(readToken(page), (token) =>
+            Record.set(firstRequest, inputToken, token),
+          );
+        const fetchPage = (request: typeof RequestInput.Type) =>
+          execute(service, operation, request).pipe(
+            Effect.map((page) => Tuple.make([page], nextRequest(page))),
+          );
+
+        return Stream.paginate(firstRequest, fetchPage);
+      }, Stream.unwrap);
+
+      /**
+       * The bindOperationPages method lets a generated client expose a
+       * stream with the operation's input and output types. Running the
+       * stream fails before the first request if its pagination metadata
+       * does not identify both token fields.
        */
       const bindOperationPages =
         (service: AwsServiceDefinition) =>
-        <Input, Output, Encoded>(
-          operation: OperationContract<Input, Output, Encoded>,
-        ) => {
-          const invoke = bindOperation(service)(operation);
+        <I, O>(operation: Operation<I, O>) =>
+        (input: I) =>
+          paginateOperation(service, operation, input);
 
-          /**
-           * The paginate operation reads the pagination contract before the
-           * first request, so invalid model metadata fails without sending it.
-           */
-          const paginate = Effect.fnUntraced(function* (input: Input) {
-            const pagination = yield* Schema.decodeUnknownEffect(AwsPagination)(
-              operation.pagination,
-            );
-            const { inputToken, outputToken } = pagination;
-
-            /**
-             * The nextRequest operation leaves the original filters and
-             * page size in place when it adds AWS's continuation token.
-             */
-            const nextRequest = Effect.fnUntraced(function* (value: unknown) {
-              const token =
-                yield* Schema.decodeUnknownEffect(PaginationToken)(value);
-
-              const original = yield* Schema.encodeEffect(operation.input)(
-                input,
-              );
-              const continued = Record.set(original, inputToken, token);
-
-              return yield* Schema.decodeEffect(operation.input)(continued);
-            });
-
-            /**
-             * The readPage operation refuses to return an incomplete
-             * list as final when AWS signals a continuation without a token.
-             */
-            const readPage = Effect.fnUntraced(function* (request: Input) {
-              const page = yield* invoke(request);
-
-              const token = paginationMember(page, outputToken).pipe(
-                Option.filter(Predicate.isNotNullish),
-                Option.filter((value) => value !== ""),
-                Option.filter(
-                  (value) =>
-                    !Predicate.isObject(value) || !Record.isEmptyRecord(value),
-                ),
-              );
-
-              // A truncated AWS Query page promises a continuation, even if
-              // the response omitted its marker. Report the incomplete read.
-              const queryTruncated =
-                operation.query !== undefined &&
-                Option.contains(paginationMember(page, "IsTruncated"), true);
-              const missingContinuation =
-                queryTruncated && Option.isNone(token);
-
-              yield* Effect.succeed(missingContinuation).pipe(
-                Effect.filterOrFail(
-                  (missing) => !missing,
-                  () =>
-                    new AwsRequestError({
-                      message: `AWS ${operation.name} returned a truncated page without ${outputToken}`,
-                    }),
-                ),
-              );
-
-              const next = yield* token.pipe(
-                Option.map(nextRequest),
-                Effect.transposeOption,
-              );
-
-              return Tuple.make([page], next);
-            });
-
-            return Stream.paginate(input, readPage);
-          });
-
-          return (input: Input) => Stream.unwrap(paginate(input));
-        };
-
-      return { bindOperation, bindOperationPages };
+      return {
+        prefixHeaders,
+        prepareInput,
+        encodeRequest,
+        prepareCall,
+        decodeBodylessResponse,
+        execute,
+        bindOperation,
+        executeStreaming,
+        bindStreamingOperation,
+        bindEventStreamOperation,
+        selectContinuationToken,
+        paginateOperation,
+        bindOperationPages,
+      };
     }),
   },
 ) {}
 
 /**
- * Callers of generated AWS operations can use the awsClientLayer Layer with
- * their own configuration and HTTP transport. Credential refresh and signing
- * follow that configuration whether the operation comes from a stack command
- * or a direct API call.
+ * The awsClientLayer composition requires the application's AwsClientConfig
+ * and HttpClient. Effect Layer.provide supplies the signer, retry policy and
+ * secure random source so generated operations share those services.
  */
 export const awsClientLayer = Layer.effect(AwsClient, AwsClient.make).pipe(
   Layer.provide([
-    awsRequestSignerLayer,
-    Layer.effect(AwsResponseDecoder, AwsResponseDecoder.make),
+    AwsHttpTransport.layer,
+    AwsEventStream.layer,
     Layer.effect(AwsRetryPolicy, AwsRetryPolicy.make),
     SecureRandom.layerWebCrypto,
   ]),

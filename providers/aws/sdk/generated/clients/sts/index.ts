@@ -818,6 +818,321 @@ export const GetCallerIdentityResponse = Schema.StructWithRest(
 
 export type GetCallerIdentityResponse = typeof GetCallerIdentityResponse.Type;
 
+export const stsQueryShapes: AwsQueryOperation["query"]["shapes"] = {
+  "com.amazonaws.sts#AssumeRoleRequest": {
+    type: "structure",
+    members: {
+      RoleArn: {
+        target: "com.amazonaws.sts#arnType",
+      },
+      RoleSessionName: {
+        target: "com.amazonaws.sts#roleSessionNameType",
+      },
+      PolicyArns: {
+        target: "com.amazonaws.sts#policyDescriptorListType",
+      },
+      Policy: {
+        target: "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType",
+      },
+      DurationSeconds: {
+        target: "com.amazonaws.sts#roleDurationSecondsType",
+      },
+      Tags: {
+        target: "com.amazonaws.sts#tagListType",
+      },
+      TransitiveTagKeys: {
+        target: "com.amazonaws.sts#tagKeyListType",
+      },
+      ExternalId: {
+        target: "com.amazonaws.sts#externalIdType",
+      },
+      SerialNumber: {
+        target: "com.amazonaws.sts#serialNumberType",
+      },
+      TokenCode: {
+        target: "com.amazonaws.sts#tokenCodeType",
+      },
+      SourceIdentity: {
+        target: "com.amazonaws.sts#sourceIdentityType",
+      },
+      ProvidedContexts: {
+        target: "com.amazonaws.sts#ProvidedContextsListType",
+      },
+      MinimumSessionTokenSize: {
+        target: "com.amazonaws.sts#minimumSessionTokenSizeType",
+      },
+    },
+  },
+  "com.amazonaws.sts#AssumeRoleResponse": {
+    type: "structure",
+    members: {
+      Credentials: {
+        target: "com.amazonaws.sts#Credentials",
+      },
+      AssumedRoleUser: {
+        target: "com.amazonaws.sts#AssumedRoleUser",
+      },
+      PackedPolicySize: {
+        target: "com.amazonaws.sts#nonNegativeIntegerType",
+      },
+      SourceIdentity: {
+        target: "com.amazonaws.sts#sourceIdentityType",
+      },
+      SessionTokenUtilization: {
+        target: "com.amazonaws.sts#sessionTokenUtilizationType",
+      },
+      SessionTokenSize: {
+        target: "com.amazonaws.sts#sessionTokenSizeType",
+      },
+    },
+  },
+  "com.amazonaws.sts#arnType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#roleSessionNameType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#policyDescriptorListType": {
+    type: "list",
+    member: {
+      target: "com.amazonaws.sts#PolicyDescriptorType",
+    },
+  },
+  "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#roleDurationSecondsType": {
+    type: "number",
+  },
+  "com.amazonaws.sts#tagListType": {
+    type: "list",
+    member: {
+      target: "com.amazonaws.sts#Tag",
+    },
+  },
+  "com.amazonaws.sts#tagKeyListType": {
+    type: "list",
+    member: {
+      target: "com.amazonaws.sts#tagKeyType",
+    },
+  },
+  "com.amazonaws.sts#externalIdType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#serialNumberType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#tokenCodeType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#sourceIdentityType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#ProvidedContextsListType": {
+    type: "list",
+    member: {
+      target: "com.amazonaws.sts#ProvidedContext",
+    },
+  },
+  "com.amazonaws.sts#minimumSessionTokenSizeType": {
+    type: "number",
+  },
+  "com.amazonaws.sts#Credentials": {
+    type: "structure",
+    members: {
+      AccessKeyId: {
+        target: "com.amazonaws.sts#accessKeyIdType",
+      },
+      SecretAccessKey: {
+        target: "com.amazonaws.sts#accessKeySecretType",
+      },
+      SessionToken: {
+        target: "com.amazonaws.sts#tokenType",
+      },
+      Expiration: {
+        target: "com.amazonaws.sts#dateType",
+      },
+    },
+  },
+  "com.amazonaws.sts#AssumedRoleUser": {
+    type: "structure",
+    members: {
+      AssumedRoleId: {
+        target: "com.amazonaws.sts#assumedRoleIdType",
+      },
+      Arn: {
+        target: "com.amazonaws.sts#arnType",
+      },
+    },
+  },
+  "com.amazonaws.sts#nonNegativeIntegerType": {
+    type: "number",
+  },
+  "com.amazonaws.sts#sessionTokenUtilizationType": {
+    type: "number",
+  },
+  "com.amazonaws.sts#sessionTokenSizeType": {
+    type: "number",
+  },
+  "com.amazonaws.sts#PolicyDescriptorType": {
+    type: "structure",
+    members: {
+      arn: {
+        target: "com.amazonaws.sts#arnType",
+      },
+    },
+  },
+  "com.amazonaws.sts#Tag": {
+    type: "structure",
+    members: {
+      Key: {
+        target: "com.amazonaws.sts#tagKeyType",
+      },
+      Value: {
+        target: "com.amazonaws.sts#tagValueType",
+      },
+    },
+  },
+  "com.amazonaws.sts#tagKeyType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#ProvidedContext": {
+    type: "structure",
+    members: {
+      ProviderArn: {
+        target: "com.amazonaws.sts#arnType",
+      },
+      ContextAssertion: {
+        target: "com.amazonaws.sts#contextAssertionType",
+      },
+    },
+  },
+  "com.amazonaws.sts#accessKeyIdType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#accessKeySecretType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#tokenType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#dateType": {
+    type: "timestamp",
+  },
+  "com.amazonaws.sts#assumedRoleIdType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#tagValueType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#contextAssertionType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#AssumeRoleWithWebIdentityRequest": {
+    type: "structure",
+    members: {
+      RoleArn: {
+        target: "com.amazonaws.sts#arnType",
+      },
+      RoleSessionName: {
+        target: "com.amazonaws.sts#roleSessionNameType",
+      },
+      WebIdentityToken: {
+        target: "com.amazonaws.sts#clientTokenType",
+      },
+      ProviderId: {
+        target: "com.amazonaws.sts#urlType",
+      },
+      PolicyArns: {
+        target: "com.amazonaws.sts#policyDescriptorListType",
+      },
+      Policy: {
+        target: "com.amazonaws.sts#sessionPolicyDocumentType",
+      },
+      DurationSeconds: {
+        target: "com.amazonaws.sts#roleDurationSecondsType",
+      },
+      MinimumSessionTokenSize: {
+        target: "com.amazonaws.sts#minimumSessionTokenSizeType",
+      },
+    },
+  },
+  "com.amazonaws.sts#AssumeRoleWithWebIdentityResponse": {
+    type: "structure",
+    members: {
+      Credentials: {
+        target: "com.amazonaws.sts#Credentials",
+      },
+      SubjectFromWebIdentityToken: {
+        target: "com.amazonaws.sts#webIdentitySubjectType",
+      },
+      AssumedRoleUser: {
+        target: "com.amazonaws.sts#AssumedRoleUser",
+      },
+      PackedPolicySize: {
+        target: "com.amazonaws.sts#nonNegativeIntegerType",
+      },
+      Provider: {
+        target: "com.amazonaws.sts#Issuer",
+      },
+      Audience: {
+        target: "com.amazonaws.sts#Audience",
+      },
+      SourceIdentity: {
+        target: "com.amazonaws.sts#sourceIdentityType",
+      },
+      SessionTokenUtilization: {
+        target: "com.amazonaws.sts#sessionTokenUtilizationType",
+      },
+      SessionTokenSize: {
+        target: "com.amazonaws.sts#sessionTokenSizeType",
+      },
+    },
+  },
+  "com.amazonaws.sts#clientTokenType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#urlType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#sessionPolicyDocumentType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#webIdentitySubjectType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#Issuer": {
+    type: "string",
+  },
+  "com.amazonaws.sts#Audience": {
+    type: "string",
+  },
+  "com.amazonaws.sts#GetCallerIdentityRequest": {
+    type: "structure",
+    members: {},
+  },
+  "com.amazonaws.sts#GetCallerIdentityResponse": {
+    type: "structure",
+    members: {
+      UserId: {
+        target: "com.amazonaws.sts#userIdType",
+      },
+      Account: {
+        target: "com.amazonaws.sts#accountType",
+      },
+      Arn: {
+        target: "com.amazonaws.sts#arnType",
+      },
+    },
+  },
+  "com.amazonaws.sts#userIdType": {
+    type: "string",
+  },
+  "com.amazonaws.sts#accountType": {
+    type: "string",
+  },
+};
+
 export const stsErrors = {
   ExpiredTokenException: {
     name: "ExpiredTokenException",
@@ -904,223 +1219,13 @@ export const assumeRoleOperation: AwsQueryOperation & {
   method: "POST",
   path: "/",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   query: {
     input: "com.amazonaws.sts#AssumeRoleRequest",
     output: "com.amazonaws.sts#AssumeRoleResponse",
-    shapes: {
-      "com.amazonaws.sts#AssumeRoleRequest": {
-        type: "structure",
-        members: {
-          RoleArn: {
-            target: "com.amazonaws.sts#arnType",
-          },
-          RoleSessionName: {
-            target: "com.amazonaws.sts#roleSessionNameType",
-          },
-          PolicyArns: {
-            target: "com.amazonaws.sts#policyDescriptorListType",
-          },
-          Policy: {
-            target: "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType",
-          },
-          DurationSeconds: {
-            target: "com.amazonaws.sts#roleDurationSecondsType",
-          },
-          Tags: {
-            target: "com.amazonaws.sts#tagListType",
-          },
-          TransitiveTagKeys: {
-            target: "com.amazonaws.sts#tagKeyListType",
-          },
-          ExternalId: {
-            target: "com.amazonaws.sts#externalIdType",
-          },
-          SerialNumber: {
-            target: "com.amazonaws.sts#serialNumberType",
-          },
-          TokenCode: {
-            target: "com.amazonaws.sts#tokenCodeType",
-          },
-          SourceIdentity: {
-            target: "com.amazonaws.sts#sourceIdentityType",
-          },
-          ProvidedContexts: {
-            target: "com.amazonaws.sts#ProvidedContextsListType",
-          },
-          MinimumSessionTokenSize: {
-            target: "com.amazonaws.sts#minimumSessionTokenSizeType",
-          },
-        },
-      },
-      "com.amazonaws.sts#AssumeRoleResponse": {
-        type: "structure",
-        members: {
-          Credentials: {
-            target: "com.amazonaws.sts#Credentials",
-          },
-          AssumedRoleUser: {
-            target: "com.amazonaws.sts#AssumedRoleUser",
-          },
-          PackedPolicySize: {
-            target: "com.amazonaws.sts#nonNegativeIntegerType",
-          },
-          SourceIdentity: {
-            target: "com.amazonaws.sts#sourceIdentityType",
-          },
-          SessionTokenUtilization: {
-            target: "com.amazonaws.sts#sessionTokenUtilizationType",
-          },
-          SessionTokenSize: {
-            target: "com.amazonaws.sts#sessionTokenSizeType",
-          },
-        },
-      },
-      "com.amazonaws.sts#arnType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#roleSessionNameType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#policyDescriptorListType": {
-        type: "list",
-        member: {
-          target: "com.amazonaws.sts#PolicyDescriptorType",
-        },
-      },
-      "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#roleDurationSecondsType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#tagListType": {
-        type: "list",
-        member: {
-          target: "com.amazonaws.sts#Tag",
-        },
-      },
-      "com.amazonaws.sts#tagKeyListType": {
-        type: "list",
-        member: {
-          target: "com.amazonaws.sts#tagKeyType",
-        },
-      },
-      "com.amazonaws.sts#externalIdType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#serialNumberType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#tokenCodeType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#sourceIdentityType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#ProvidedContextsListType": {
-        type: "list",
-        member: {
-          target: "com.amazonaws.sts#ProvidedContext",
-        },
-      },
-      "com.amazonaws.sts#minimumSessionTokenSizeType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#Credentials": {
-        type: "structure",
-        members: {
-          AccessKeyId: {
-            target: "com.amazonaws.sts#accessKeyIdType",
-          },
-          SecretAccessKey: {
-            target: "com.amazonaws.sts#accessKeySecretType",
-          },
-          SessionToken: {
-            target: "com.amazonaws.sts#tokenType",
-          },
-          Expiration: {
-            target: "com.amazonaws.sts#dateType",
-          },
-        },
-      },
-      "com.amazonaws.sts#AssumedRoleUser": {
-        type: "structure",
-        members: {
-          AssumedRoleId: {
-            target: "com.amazonaws.sts#assumedRoleIdType",
-          },
-          Arn: {
-            target: "com.amazonaws.sts#arnType",
-          },
-        },
-      },
-      "com.amazonaws.sts#nonNegativeIntegerType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#sessionTokenUtilizationType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#sessionTokenSizeType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#PolicyDescriptorType": {
-        type: "structure",
-        members: {
-          arn: {
-            target: "com.amazonaws.sts#arnType",
-          },
-        },
-      },
-      "com.amazonaws.sts#Tag": {
-        type: "structure",
-        members: {
-          Key: {
-            target: "com.amazonaws.sts#tagKeyType",
-          },
-          Value: {
-            target: "com.amazonaws.sts#tagValueType",
-          },
-        },
-      },
-      "com.amazonaws.sts#tagKeyType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#ProvidedContext": {
-        type: "structure",
-        members: {
-          ProviderArn: {
-            target: "com.amazonaws.sts#arnType",
-          },
-          ContextAssertion: {
-            target: "com.amazonaws.sts#contextAssertionType",
-          },
-        },
-      },
-      "com.amazonaws.sts#accessKeyIdType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#accessKeySecretType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#tokenType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#dateType": {
-        type: "timestamp",
-      },
-      "com.amazonaws.sts#assumedRoleIdType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#tagValueType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#contextAssertionType": {
-        type: "string",
-      },
-    },
+    shapes: stsQueryShapes,
   },
-  idempotencyTokens: [],
-  pagination: {},
   input: AssumeRoleRequest,
   output: AssumeRoleResponse,
   errors: assumeRoleErrors,
@@ -1135,174 +1240,13 @@ export const assumeRoleWithWebIdentityOperation: AwsQueryOperation & {
   method: "POST",
   path: "/",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   query: {
     input: "com.amazonaws.sts#AssumeRoleWithWebIdentityRequest",
     output: "com.amazonaws.sts#AssumeRoleWithWebIdentityResponse",
-    shapes: {
-      "com.amazonaws.sts#AssumeRoleWithWebIdentityRequest": {
-        type: "structure",
-        members: {
-          RoleArn: {
-            target: "com.amazonaws.sts#arnType",
-          },
-          RoleSessionName: {
-            target: "com.amazonaws.sts#roleSessionNameType",
-          },
-          WebIdentityToken: {
-            target: "com.amazonaws.sts#clientTokenType",
-          },
-          ProviderId: {
-            target: "com.amazonaws.sts#urlType",
-          },
-          PolicyArns: {
-            target: "com.amazonaws.sts#policyDescriptorListType",
-          },
-          Policy: {
-            target: "com.amazonaws.sts#sessionPolicyDocumentType",
-          },
-          DurationSeconds: {
-            target: "com.amazonaws.sts#roleDurationSecondsType",
-          },
-          MinimumSessionTokenSize: {
-            target: "com.amazonaws.sts#minimumSessionTokenSizeType",
-          },
-        },
-      },
-      "com.amazonaws.sts#AssumeRoleWithWebIdentityResponse": {
-        type: "structure",
-        members: {
-          Credentials: {
-            target: "com.amazonaws.sts#Credentials",
-          },
-          SubjectFromWebIdentityToken: {
-            target: "com.amazonaws.sts#webIdentitySubjectType",
-          },
-          AssumedRoleUser: {
-            target: "com.amazonaws.sts#AssumedRoleUser",
-          },
-          PackedPolicySize: {
-            target: "com.amazonaws.sts#nonNegativeIntegerType",
-          },
-          Provider: {
-            target: "com.amazonaws.sts#Issuer",
-          },
-          Audience: {
-            target: "com.amazonaws.sts#Audience",
-          },
-          SourceIdentity: {
-            target: "com.amazonaws.sts#sourceIdentityType",
-          },
-          SessionTokenUtilization: {
-            target: "com.amazonaws.sts#sessionTokenUtilizationType",
-          },
-          SessionTokenSize: {
-            target: "com.amazonaws.sts#sessionTokenSizeType",
-          },
-        },
-      },
-      "com.amazonaws.sts#arnType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#roleSessionNameType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#clientTokenType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#urlType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#policyDescriptorListType": {
-        type: "list",
-        member: {
-          target: "com.amazonaws.sts#PolicyDescriptorType",
-        },
-      },
-      "com.amazonaws.sts#sessionPolicyDocumentType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#roleDurationSecondsType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#minimumSessionTokenSizeType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#Credentials": {
-        type: "structure",
-        members: {
-          AccessKeyId: {
-            target: "com.amazonaws.sts#accessKeyIdType",
-          },
-          SecretAccessKey: {
-            target: "com.amazonaws.sts#accessKeySecretType",
-          },
-          SessionToken: {
-            target: "com.amazonaws.sts#tokenType",
-          },
-          Expiration: {
-            target: "com.amazonaws.sts#dateType",
-          },
-        },
-      },
-      "com.amazonaws.sts#webIdentitySubjectType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#AssumedRoleUser": {
-        type: "structure",
-        members: {
-          AssumedRoleId: {
-            target: "com.amazonaws.sts#assumedRoleIdType",
-          },
-          Arn: {
-            target: "com.amazonaws.sts#arnType",
-          },
-        },
-      },
-      "com.amazonaws.sts#nonNegativeIntegerType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#Issuer": {
-        type: "string",
-      },
-      "com.amazonaws.sts#Audience": {
-        type: "string",
-      },
-      "com.amazonaws.sts#sourceIdentityType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#sessionTokenUtilizationType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#sessionTokenSizeType": {
-        type: "number",
-      },
-      "com.amazonaws.sts#PolicyDescriptorType": {
-        type: "structure",
-        members: {
-          arn: {
-            target: "com.amazonaws.sts#arnType",
-          },
-        },
-      },
-      "com.amazonaws.sts#accessKeyIdType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#accessKeySecretType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#tokenType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#dateType": {
-        type: "timestamp",
-      },
-      "com.amazonaws.sts#assumedRoleIdType": {
-        type: "string",
-      },
-    },
+    shapes: stsQueryShapes,
   },
-  idempotencyTokens: [],
-  pagination: {},
   input: AssumeRoleWithWebIdentityRequest,
   output: AssumeRoleWithWebIdentityResponse,
   errors: assumeRoleWithWebIdentityErrors,
@@ -1316,41 +1260,13 @@ export const getCallerIdentityOperation: AwsQueryOperation & {
   method: "POST",
   path: "/",
   headers: {},
+  idempotencyTokens: [],
+  pagination: {},
   query: {
     input: "com.amazonaws.sts#GetCallerIdentityRequest",
     output: "com.amazonaws.sts#GetCallerIdentityResponse",
-    shapes: {
-      "com.amazonaws.sts#GetCallerIdentityRequest": {
-        type: "structure",
-        members: {},
-      },
-      "com.amazonaws.sts#GetCallerIdentityResponse": {
-        type: "structure",
-        members: {
-          UserId: {
-            target: "com.amazonaws.sts#userIdType",
-          },
-          Account: {
-            target: "com.amazonaws.sts#accountType",
-          },
-          Arn: {
-            target: "com.amazonaws.sts#arnType",
-          },
-        },
-      },
-      "com.amazonaws.sts#userIdType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#accountType": {
-        type: "string",
-      },
-      "com.amazonaws.sts#arnType": {
-        type: "string",
-      },
-    },
+    shapes: stsQueryShapes,
   },
-  idempotencyTokens: [],
-  pagination: {},
   input: GetCallerIdentityRequest,
   output: GetCallerIdentityResponse,
   errors: getCallerIdentityErrors,
@@ -1367,884 +1283,168 @@ export const stsService: AwsServiceDefinition = {
   version: "2011-06-15",
   protocol: "awsQuery",
   signingName: "sts",
-  endpointRules: {
-    version: "1.0",
-    parameters: {
-      Region: {
-        type: "string",
-        required: false,
-      },
-      UseDualStack: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      UseFIPS: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-      Endpoint: {
-        type: "string",
-        required: false,
-      },
-      UseGlobalEndpoint: {
-        type: "boolean",
-        required: true,
-        default: false,
-      },
-    },
-    rules: [
+  routes: {
+    standard: [
       {
-        conditions: [
-          {
-            fn: "booleanEquals",
-            argv: [
-              {
-                ref: "UseGlobalEndpoint",
-              },
-              true,
-            ],
-          },
-          {
-            fn: "not",
-            argv: [
-              {
-                fn: "isSet",
-                argv: [
-                  {
-                    ref: "Endpoint",
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Region",
-              },
-            ],
-          },
-          {
-            fn: "aws.partition",
-            argv: [
-              {
-                ref: "Region",
-              },
-            ],
-            assign: "PartitionResult",
-          },
-          {
-            fn: "booleanEquals",
-            argv: [
-              {
-                ref: "UseFIPS",
-              },
-              false,
-            ],
-          },
-          {
-            fn: "booleanEquals",
-            argv: [
-              {
-                ref: "UseDualStack",
-              },
-              false,
-            ],
-          },
+        locations: [
+          "af-south-1",
+          "ap-east-1",
+          "ap-east-2",
+          "ap-northeast-1",
+          "ap-northeast-2",
+          "ap-northeast-3",
+          "ap-south-1",
+          "ap-south-2",
+          "ap-southeast-1",
+          "ap-southeast-2",
+          "ap-southeast-3",
+          "ap-southeast-4",
+          "ap-southeast-5",
+          "ap-southeast-6",
+          "ap-southeast-7",
+          "ca-central-1",
+          "ca-west-1",
+          "eu-central-1",
+          "eu-central-2",
+          "eu-north-1",
+          "eu-south-1",
+          "eu-south-2",
+          "eu-west-1",
+          "eu-west-2",
+          "eu-west-3",
+          "il-central-1",
+          "me-central-1",
+          "me-south-1",
+          "mx-central-1",
+          "sa-east-1",
+          "us-east-1",
+          "us-east-2",
+          "us-west-1",
+          "us-west-2",
+          "aws-us-gov",
         ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "ap-northeast-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "ap-south-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "ap-southeast-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "ap-southeast-2",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "aws-global",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "ca-central-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "eu-central-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "eu-north-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "eu-west-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "eu-west-2",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "eu-west-3",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "sa-east-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "us-east-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "us-east-2",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "us-west-1",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [
-              {
-                fn: "stringEquals",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                  "us-west-2",
-                ],
-              },
-            ],
-            endpoint: {
-              url: "https://sts.amazonaws.com",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "us-east-1",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-          {
-            conditions: [],
-            endpoint: {
-              url: "https://sts.{Region}.{PartitionResult#dnsSuffix}",
-              properties: {
-                authSchemes: [
-                  {
-                    name: "sigv4",
-                    signingName: "sts",
-                    signingRegion: "{Region}",
-                  },
-                ],
-              },
-              headers: {},
-            },
-            type: "endpoint",
-          },
-        ],
-        type: "tree",
+        url: "https://sts.{region}.amazonaws.com",
       },
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Endpoint",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseFIPS",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: FIPS and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [
-              {
-                fn: "booleanEquals",
-                argv: [
-                  {
-                    ref: "UseDualStack",
-                  },
-                  true,
-                ],
-              },
-            ],
-            error:
-              "Invalid Configuration: Dualstack and custom endpoint are not supported",
-            type: "error",
-          },
-          {
-            conditions: [],
-            endpoint: {
-              url: {
-                ref: "Endpoint",
-              },
-              properties: {},
-              headers: {},
-            },
-            type: "endpoint",
-          },
-        ],
-        type: "tree",
+        locations: ["aws-global"],
+        url: "https://sts.amazonaws.com",
+        signingRegion: "us-east-1",
       },
       {
-        conditions: [
-          {
-            fn: "isSet",
-            argv: [
-              {
-                ref: "Region",
-              },
-            ],
-          },
-        ],
-        rules: [
-          {
-            conditions: [
-              {
-                fn: "aws.partition",
-                argv: [
-                  {
-                    ref: "Region",
-                  },
-                ],
-                assign: "PartitionResult",
-              },
-            ],
-            rules: [
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                        ],
-                      },
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://sts-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS and DualStack are enabled, but this partition does not support one or both",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseFIPS",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsFIPS",
-                            ],
-                          },
-                          true,
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [
-                          {
-                            fn: "stringEquals",
-                            argv: [
-                              {
-                                fn: "getAttr",
-                                argv: [
-                                  {
-                                    ref: "PartitionResult",
-                                  },
-                                  "name",
-                                ],
-                              },
-                              "aws-us-gov",
-                            ],
-                          },
-                        ],
-                        endpoint: {
-                          url: "https://sts.{Region}.amazonaws.com",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://sts-fips.{Region}.{PartitionResult#dnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "FIPS is enabled but this partition does not support FIPS",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "booleanEquals",
-                    argv: [
-                      {
-                        ref: "UseDualStack",
-                      },
-                      true,
-                    ],
-                  },
-                ],
-                rules: [
-                  {
-                    conditions: [
-                      {
-                        fn: "booleanEquals",
-                        argv: [
-                          true,
-                          {
-                            fn: "getAttr",
-                            argv: [
-                              {
-                                ref: "PartitionResult",
-                              },
-                              "supportsDualStack",
-                            ],
-                          },
-                        ],
-                      },
-                    ],
-                    rules: [
-                      {
-                        conditions: [],
-                        endpoint: {
-                          url: "https://sts.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                          properties: {},
-                          headers: {},
-                        },
-                        type: "endpoint",
-                      },
-                    ],
-                    type: "tree",
-                  },
-                  {
-                    conditions: [],
-                    error:
-                      "DualStack is enabled but this partition does not support DualStack",
-                    type: "error",
-                  },
-                ],
-                type: "tree",
-              },
-              {
-                conditions: [
-                  {
-                    fn: "stringEquals",
-                    argv: [
-                      {
-                        ref: "Region",
-                      },
-                      "aws-global",
-                    ],
-                  },
-                ],
-                endpoint: {
-                  url: "https://sts.amazonaws.com",
-                  properties: {
-                    authSchemes: [
-                      {
-                        name: "sigv4",
-                        signingName: "sts",
-                        signingRegion: "us-east-1",
-                      },
-                    ],
-                  },
-                  headers: {},
-                },
-                type: "endpoint",
-              },
-              {
-                conditions: [],
-                endpoint: {
-                  url: "https://sts.{Region}.{PartitionResult#dnsSuffix}",
-                  properties: {},
-                  headers: {},
-                },
-                type: "endpoint",
-              },
-            ],
-            type: "tree",
-          },
-        ],
-        type: "tree",
+        locations: ["aws-cn"],
+        url: "https://sts.{region}.amazonaws.com.cn",
       },
       {
-        conditions: [],
-        error: "Invalid Configuration: Missing Region",
-        type: "error",
+        locations: ["aws-iso"],
+        url: "https://sts.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://sts.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://sts.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://sts.{region}.amazonaws.eu",
+      },
+    ],
+    fips: [
+      {
+        locations: ["aws"],
+        url: "https://sts-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-us-gov"],
+        url: "https://sts.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://sts-fips.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://sts-fips.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://sts-fips.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://sts-fips.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://sts-fips.{region}.amazonaws.eu",
+      },
+    ],
+    dualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://sts.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://sts.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://sts.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://sts.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://sts.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://sts.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    fipsDualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://sts-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://sts-fips.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://sts-fips.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://sts-fips.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://sts-fips.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://sts-fips.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    custom: [
+      {
+        locations: [
+          "aws",
+          "aws-us-gov",
+          "aws-cn",
+          "aws-iso",
+          "aws-iso-b",
+          "aws-iso-f",
+          "aws-eusc",
+        ],
+        url: "{url}",
       },
     ],
   },

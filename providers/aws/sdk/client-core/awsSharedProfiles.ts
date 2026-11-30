@@ -8,8 +8,11 @@ import {
   Layer,
   Option,
   Path,
+  pipe,
   Record,
   Schema,
+  String as Str,
+  Tuple,
 } from "effect";
 
 /**
@@ -38,37 +41,81 @@ export const AwsSharedProfile = Schema.Struct({
  * An assignment such as "region = us-east-1" stays in the profile body.
  */
 const sectionHeader = /^[ \t]*\[([^\]\r\n]+)\][ \t]*(?:[;#][^\r\n]*)?\r?$/m;
-/** The lineBreak pattern separates settings written with LF or CRLF. */
+
+/**
+ * The lineBreak pattern separates two assignments in "region=west\r\noutput=json".
+ * A space in "output = json" stays within the assignment.
+ */
 const lineBreak = /\r?\n/;
+
 /**
  * The inlineComment pattern lets the parser remove "# staging" from
  * "region = us-east-1 # staging". A hash inside "key = a#b" stays in the value.
  */
 const inlineComment = /(^|\s)[;#]/;
+
 /**
  * The settingAssignment pattern captures "region" and "us-east-1" from
  * "region = us-east-1". An empty assignment such as "region =" supplies no value.
  */
 const settingAssignment = /^([\w.-]+)\s*=\s*(.+)$/;
+
 /**
  * The sectionQuote pattern lets a profile named deploy match [profile "deploy"].
  * Unquoted section names stay as written.
  */
 const sectionQuote = /['"]/g;
 
-const readSection = (contents: string, name: string) =>
-  Record.fromEntries(
-    Arr.chunksOf(Arr.drop(contents.split(sectionHeader), 1), 2).flatMap(
-      ([section, body = ""]) =>
-        body.split(lineBreak).flatMap((line) =>
-          Option.fromNullishOr(
-            settingAssignment.exec(line.split(inlineComment)[0].trim()),
-          ).pipe(
-            Option.filter(() => section.replace(sectionQuote, "") === name),
-            Option.map(([, key, value]) => [key, value.trim()] as const),
-            Option.toArray,
-          ),
-        ),
+/**
+ * The indexSections function keeps repeated sections in file order. A read
+ * can select a profile and its named session from the same file contents.
+ *
+ * @see Smithy shared INI file loader, parseIni.
+ */
+const indexSections = (contents: string) =>
+  pipe(
+    contents,
+    Str.split(sectionHeader),
+    Arr.drop(1),
+    Arr.chunksOf(2),
+    Arr.groupBy(([name]) => Str.replace(sectionQuote, "")(name)),
+  );
+
+/**
+ * The parseAssignment function keeps an inline hash in a value such as
+ * "a#b". Only a hash or semicolon at the start of the line or following
+ * whitespace introduces an INI comment.
+ *
+ * @see Smithy shared INI file loader, parseIni; Effect String.match.
+ */
+const parseAssignment = (line: string) =>
+  pipe(
+    line,
+    Str.split(inlineComment),
+    Arr.headNonEmpty,
+    Str.trim,
+    Str.match(settingAssignment),
+    Option.map(([, key, value]) => Tuple.make(key, Str.trim(value))),
+  );
+
+/**
+ * The readSection function returns no value for an absent section. An
+ * existing section can be empty, and later assignments override earlier
+ * ones when the file repeats a section.
+ */
+const readSection = (
+  sections: ReturnType<typeof indexSections>,
+  name: string,
+) =>
+  Record.get(sections, name).pipe(
+    Option.map((blocks) =>
+      pipe(
+        blocks,
+        Arr.flatMap(([, body = ""]) => Str.split(body, lineBreak)),
+        Arr.map(parseAssignment),
+        Arr.getSomes,
+        Record.fromEntries,
+      ),
     ),
   );
 
@@ -104,13 +151,24 @@ export class AwsSharedProfiles extends Context.Service<AwsSharedProfiles>()(
       );
 
       /**
-       * The read service method combines the selected profile's settings. The
-       * credentials file takes precedence for keys present in both files. A
-       * missing file contributes no settings. Other file errors fail the read.
+       * The readSettingsFile function tolerates a missing shared file so
+       * its companion file can still supply the profile. Permission and
+       * other filesystem failures reach the caller.
        *
-       * @see ../../../../refs/smithy-typescript/packages/core/src/submodules/config/shared-ini-file-loader/parseIni.ts (section syntax)
-       * @see ../../../../refs/smithy-typescript/packages/core/src/submodules/config/shared-ini-file-loader/mergeConfigFiles.ts (profile precedence)
-       * @see ../../../../refs/effect/packages/effect/src/FileSystem.ts (readFileString)
+       * @see Effect FileSystem.readFileString and Effect.catchReason.
+       */
+      const readSettingsFile = (file: string) =>
+        fs.readFileString(file).pipe(
+          Effect.catchReason("PlatformError", "NotFound", () =>
+            Effect.succeed(""),
+          ),
+          Effect.map(indexSections),
+        );
+
+      /**
+       * The read service method combines the selected profile's settings. The
+       * credentials file takes precedence for keys present in both files.
+       * A reference to an absent sso-session section leaves session empty.
        */
       const read = Effect.fn("AwsSharedProfiles.read")(function* (
         profileName: string,
@@ -121,46 +179,30 @@ export class AwsSharedProfiles extends Context.Service<AwsSharedProfiles>()(
         });
         const home = yield* resolveHome();
 
-        /**
-         * The readSettingsFile operation accepts a missing file so the
-         * other shared file can still supply the requested profile.
-         */
-        const readSettingsFile = (file: string) =>
-          fs
-            .readFileString(file)
-            .pipe(
-              Effect.catchReason("PlatformError", "NotFound", () =>
-                Effect.succeed(""),
-              ),
-            );
-        const [configFile, credentialsFile] = yield* Effect.all(
-          [
-            readSettingsFile(
-              Option.getOrElse(configured.config, () =>
-                path.join(home, ".aws", "config"),
-              ),
-            ),
-            readSettingsFile(
-              Option.getOrElse(configured.credentials, () =>
-                path.join(home, ".aws", "credentials"),
-              ),
-            ),
-          ],
-          { concurrency: "unbounded" },
+        const configPath = Option.getOrElse(configured.config, () =>
+          path.join(home, ".aws", "config"),
+        );
+        const credentialsPath = Option.getOrElse(configured.credentials, () =>
+          path.join(home, ".aws", "credentials"),
+        );
+        const { config, credentials } = yield* Effect.all(
+          {
+            config: readSettingsFile(configPath),
+            credentials: readSettingsFile(credentialsPath),
+          },
+          { concurrency: 2 },
         );
 
-        const defaultProfile = Option.liftPredicate(
+        const defaultSection = Option.liftPredicate(
           profileName,
           (name) => name === "default",
-        );
+        ).pipe(Option.flatMap((name) => readSection(config, name)));
         const profile = Arr.reduce(
-          [
-            readSection(configFile, `profile ${profileName}`),
-            Option.map(defaultProfile, (name) =>
-              readSection(configFile, name),
-            ).pipe(Option.getOrElse(() => ({}))),
-            readSection(credentialsFile, profileName),
-          ],
+          Arr.getSomes([
+            readSection(config, `profile ${profileName}`),
+            defaultSection,
+            readSection(credentials, profileName),
+          ]),
           Record.empty<string, string>(),
           (profile, settings) =>
             Record.union(profile, settings, (_, latest) => latest),
@@ -168,9 +210,9 @@ export class AwsSharedProfiles extends Context.Service<AwsSharedProfiles>()(
 
         const sharedProfile: typeof AwsSharedProfile.Type = {
           profile,
-          session: Option.fromUndefinedOr(profile.sso_session).pipe(
-            Option.map((name) =>
-              readSection(configFile, `sso-session ${name}`),
+          session: Record.get(profile, "sso_session").pipe(
+            Option.flatMap((name) =>
+              readSection(config, `sso-session ${name}`),
             ),
           ),
         };

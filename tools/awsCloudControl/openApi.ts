@@ -21,13 +21,16 @@ import {
   type AwsOpenApiReference,
   AwsQueryRequest,
   AwsRestRequest,
+  AwsRestXmlRequest,
+  AwsRpcErrorReferences,
   AwsRpcRequest,
   OpenApiComponentReference,
 } from "./model.js";
 
 /**
- * The AwsOpenApi service resolves the converter's schemas and operation
- * metadata so the TypeScript emitter can bind each call to its contract.
+ * The AwsOpenApi service requires components with the same name to agree
+ * across the operation documents. All methods in one client refer to the
+ * same declaration for a given component name.
  */
 export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
   "nomoss/tools/awsCloudControl/openApi/AwsOpenApi",
@@ -108,11 +111,14 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
                       message: `Operation ${operation.operationId} response ${status} must declare modeled errors for ${contentType}`,
                     }),
                 ),
+                Effect.flatMap(({ schema }) =>
+                  Schema.decodeUnknownEffect(AwsRpcErrorReferences)(schema),
+                ),
               ),
           ).pipe(
             Effect.map(
               Arr.flatMap(
-                ({ schema }): ReadonlyArray<AwsOpenApiReference> =>
+                (schema): ReadonlyArray<AwsOpenApiReference> =>
                   Match.value(schema).pipe(
                     Match.when({ $ref: Match.string }, (reference) => [
                       reference,
@@ -125,11 +131,11 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
       );
 
       /**
-       * The bindClientOperation operation resolves schemas and HTTP metadata
-       * for one generated call. It uses the success status from the OpenAPI
-       * document so an empty reply can be decoded with the correct status.
+       * The bindClientOperation method prepares the contract for one SDK
+       * call. A successful reply can have no body; the contract still
+       * supplies the HTTP status the client must accept.
        *
-       * @see ../../refs/smithy/smithy-openapi/src/main/java/software/amazon/smithy/openapi/fromsmithy/OpenApiMapper.java (updateOperation)
+       * @see Smithy OpenAPI mapper (OpenApiMapper.updateOperation)
        */
       const bindClientOperation = Effect.fn("AwsOpenApi.bindClientOperation")(
         function* (
@@ -146,7 +152,23 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             Str.toUpperCase(declaration.method),
           );
 
+          const requestMediaTypes = Record.keys(
+            declaration.requestBody?.content ?? {},
+          );
+
+          // Each generated method has one request encoder. The operation
+          // cannot offer several formats for the same argument.
+          yield* Effect.fail(
+            new OperationCatalogError({
+              message: `Operation ${declaration.operationId} declares multiple request media types: ${requestMediaTypes.join(", ")}`,
+            }),
+          ).pipe(Effect.when(Effect.succeed(requestMediaTypes.length > 1)));
+
           const contract = Match.value(document["x-aws-service"]).pipe(
+            Match.when({ protocol: "restXml" }, () => ({
+              _tag: "RestXml",
+              ...declaration.extensions,
+            })),
             Match.when({ protocol: "awsQuery" }, () => ({
               _tag: "Query",
               ...declaration.extensions,
@@ -157,10 +179,7 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             })),
             Match.orElse(() => ({
               _tag: "Rpc",
-              parameters: Arr.map(declaration.parameters, (parameter) => ({
-                ...parameter,
-                in: parameter.location,
-              })),
+              parameters: declaration.parameters,
               requestBody: declaration.requestBody,
             })),
           );
@@ -174,33 +193,31 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
           });
 
           const decoded = yield* Schema.decodeUnknownEffect(
-            Schema.Union([AwsRestRequest, AwsRpcRequest, AwsQueryRequest]),
+            Schema.Union([
+              AwsRestRequest,
+              AwsRpcRequest,
+              AwsQueryRequest,
+              AwsRestXmlRequest,
+            ]),
           )(contract);
 
-          // The REST operation carries a full input schema because OpenAPI
-          // separates its labels and parameters from the request body.
-          // The RPC extension keeps its input under the sole media type.
+          const mediaTypes = {
+            Rest: "application/json",
+            RestXml: "application/xml",
+            Query: "text/xml",
+          };
+
+          // OpenAPI puts the RPC input under its media type. The other
+          // protocols require the complete Smithy input because HTTP
+          // fields and Query form values can be separate from the body schema.
+          // See Smithy IDL, HTTP bindings (HTTP message bindings).
           const request = yield* Match.value(decoded).pipe(
-            Match.tag("Rest", (request) =>
+            Match.tag("Rest", "RestXml", "Query", (request) =>
               Option.some({
                 input: request["x-aws-input"],
                 headers: {},
-                contentType: "application/json",
+                contentType: mediaTypes[request._tag],
                 errors: Option.some(request["x-aws-errors"]),
-                bindings: Option.some(request["x-aws-http-bindings"]),
-                memberNames: request["x-aws-member-names"],
-                query: undefined,
-              }),
-            ),
-            Match.tag("Query", (request) =>
-              Option.some({
-                input: request["x-aws-input"],
-                headers: {},
-                contentType: "text/xml",
-                errors: Option.some(request["x-aws-errors"]),
-                bindings: Option.none(),
-                query: request["x-aws-query"],
-                memberNames: undefined,
               }),
             ),
             Match.tag("Rpc", (request) =>
@@ -219,9 +236,6 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
                   ),
                   contentType,
                   errors: Option.none(),
-                  bindings: Option.none(),
-                  query: undefined,
-                  memberNames: undefined,
                 })),
               ),
             ),
@@ -236,25 +250,45 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             ),
           );
 
-          const output = yield* Option.fromUndefinedOr(success.content).pipe(
-            Option.map((content) =>
-              Record.get(content, request.contentType).pipe(
-                Effect.fromOption(
-                  () =>
-                    new OperationCatalogError({
-                      source: catalog.source.name,
-                      message: `Operation ${operationContract.operationId} must declare response content for ${request.contentType}`,
-                    }),
-                ),
-                Effect.flatMap((response) =>
-                  Schema.decodeUnknownEffect(OpenApiComponentReference)(
-                    response.schema,
+          // The REST XML output can contain modeled headers even when the
+          // HTTP reply has no body. The output reference lets the generated
+          // method validate the value it returns to the caller in both cases.
+          // See Smithy IDL, HTTP bindings (httpHeader).
+          const logicalOutput = yield* Match.value(decoded).pipe(
+            Match.tag("RestXml", (xml) =>
+              Effect.succeed(Option.fromUndefinedOr(xml["x-aws-output"])),
+            ),
+            Match.orElse(() =>
+              Option.fromUndefinedOr(success.content).pipe(
+                Option.map((content) =>
+                  Record.get(content, request.contentType).pipe(
+                    Effect.fromOption(
+                      () =>
+                        new OperationCatalogError({
+                          source: catalog.source.name,
+                          message: `Operation ${operationContract.operationId} must declare response content for ${request.contentType}`,
+                        }),
+                    ),
+                    Effect.flatMap((response) =>
+                      Schema.decodeUnknownEffect(OpenApiComponentReference)(
+                        response.schema,
+                      ),
+                    ),
                   ),
                 ),
+                Effect.transposeOption,
               ),
             ),
-            Effect.transposeOption,
           );
+
+          // A null output name marks an operation without a modeled return
+          // value. The generator still has the status to check a bodyless
+          // REST response.
+          const outputName = Option.match(logicalOutput, {
+            onNone: () => null,
+            onSome: (reference) =>
+              Str.replace("#/components/schemas/", "")(reference.$ref),
+          });
 
           const errorReferences = yield* Option.match(request.errors, {
             onSome: Effect.succeed,
@@ -282,32 +316,54 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             ),
           );
 
-          const outputName = Option.match(output, {
-            onNone: () => null,
-            onSome: (reference) =>
-              Str.replace("#/components/schemas/", "")(reference.$ref),
-          });
-
-          const rest = Option.getOrUndefined(
-            Option.map(request.bindings, (bindings) => ({
-              bindings,
+          // The client needs the Smithy bindings for request serialization
+          // and response decoding even when its input and output schemas
+          // have the same logical shape across different protocols.
+          const rest = Match.value(decoded).pipe(
+            Match.tag("Rest", (request) => ({
+              bindings: request["x-aws-http-bindings"],
               status: Number(status),
               body: declaration.requestBody !== undefined,
             })),
+            Match.orElse(() => undefined),
+          );
+
+          const query = Match.value(decoded).pipe(
+            Match.tag("Query", (request) => request["x-aws-query"]),
+            Match.orElse(() => undefined),
+          );
+
+          const restXml = Match.value(decoded).pipe(
+            Match.tag("RestXml", (xml) => xml["x-aws-rest-xml"]),
+            Match.orElse(() => undefined),
           );
 
           const operation: AwsOpenApiInvocation = {
+            hostPrefix: yield* Schema.decodeUnknownEffect(
+              Schema.UndefinedOr(Schema.NonEmptyString),
+            )(document["x-aws-host-prefix"]),
             description: declaration.description,
-            memberNames: request.memberNames,
             name: operationContract.operationId,
             unsigned: undefined,
+
             method,
             path,
+            headers: request.headers,
+
             input: Str.replace("#/components/schemas/", "")(request.input.$ref),
             output: outputName,
-            headers: request.headers,
+
             rest,
-            query: request.query,
+            query,
+            restXml,
+
+            successStatus: Number(status),
+            successMediaTypes: Record.keys(success.content ?? {}),
+            requestMediaType: Option.getOrUndefined(
+              Arr.head(requestMediaTypes),
+            ),
+            hasRequestBody: declaration.requestBody !== undefined,
+
             idempotencyTokens: operationContract["x-aws-idempotency-tokens"],
             pagination: operationContract["x-aws-pagination"],
             errors: Arr.dedupeWith(
