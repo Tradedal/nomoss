@@ -16,6 +16,16 @@ Generate request schemas, response schemas, and invocation metadata from publish
 
 Generate methods, schemas, documentation, and exports together through ts-morph and TypeScript AST operations. Compile the generated schemas through Effect.
 
+## Change a provider generator
+
+A generator change starts with one operation from a pinned model and a result its caller can verify. For AWS, trace the shape or member and its Smithy trait to the generated declaration. The [Smithy semantic model guide](../../refs/smithy/docs/source-2.0/guides/building-codegen/using-the-semantic-model.rst) explains how indexes expose model facts. Name the public index or converter hook that supplies the value. For validation changes, name the Effect schema API and confirm its behavior in the installed version.
+
+The converter or compiler passes the modeled fact to the emitter through a typed contract. A new traversal or annotation needs a specific gap in that contract. The proposal names the missing value, the public APIs already checked, and the result that depends on the value. Extend the existing hook at the point where it sees the modeled value. The same walk in a different file still duplicates the rule.
+
+S3 `GetObject` returns a blob as its HTTP body. Smithy's [`httpPayload` trait](../../refs/smithy/docs/source-2.0/spec/http-bindings.rst#httppayload-trait) marks the body member. [`HttpBindingIndex.getResponseBindings`](../../refs/smithy/smithy-model/src/main/java/software/amazon/smithy/model/knowledge/HttpBindingIndex.java) returns the binding, and the [`streaming` trait](../../refs/smithy/docs/source-2.0/spec/streaming.rst#streaming-trait) tells the client to expose a stream. A string schema alone describes the value type. The body binding says whether the blob goes out as raw bytes or as part of XML. An annotation such as `httpBlob` carries a fact absent from the binding the compiler receives.
+
+The [operation inspection command](../../tools/awsServiceResources/README.md#generate-aws-service-clients) produces the first generated example. Compare its contract with the source and check what the caller receives. Remove any pass that repeats a decision the converter already made. Then regenerate other operations. A reduction report compares line and byte totals for the generator and every emitted file from the same pinned operations.
+
 ## Connect services and manage their lifetimes
 
 Declare services through Context.Service and compose declaration and execution through one application Layer graph. Both operations need the same ResourceModel instance so execution can validate provider values against the schemas registered by the declaration. Output validation fails with ResourceOutputSchemaMissing if a separate instance lacks a schema registered by the declaration.
