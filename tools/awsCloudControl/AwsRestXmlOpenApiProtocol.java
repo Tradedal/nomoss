@@ -14,6 +14,7 @@ import software.amazon.smithy.jsonschema.Schema;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.HttpBinding;
 import software.amazon.smithy.model.knowledge.HttpBindingIndex;
+import software.amazon.smithy.model.knowledge.OperationIndex;
 import software.amazon.smithy.model.node.ArrayNode;
 import software.amazon.smithy.model.node.Node;
 import software.amazon.smithy.model.node.ObjectNode;
@@ -24,6 +25,7 @@ import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.traits.EventPayloadTrait;
 import software.amazon.smithy.model.traits.HttpChecksumRequiredTrait;
+import software.amazon.smithy.model.traits.HttpPayloadTrait;
 import software.amazon.smithy.model.traits.HttpTrait;
 import software.amazon.smithy.model.traits.RequiredTrait;
 import software.amazon.smithy.model.traits.StreamingTrait;
@@ -586,6 +588,22 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
               .withMember("root", xmlName(target).orElse(target.getId().getName()))
               .build());
 
+      // See Smithy streaming.rst (streaming trait). The same blob is bytes
+      // in the HTTP body and Base64 text inside an XML document.
+      var httpBlob = member.getTrait(HttpPayloadTrait.class).filter(trait -> target.isBlobShape())
+          .flatMap(trait -> {
+            var operations = OperationIndex.of(model);
+            var download = !operations.getOutputBindings(member.getContainer()).isEmpty();
+            if (!download && operations.getInputBindings(member.getContainer()).isEmpty()) {
+              return Optional.empty();
+            }
+            return Optional.of(Node.objectNodeBuilder()
+                .withMember("required", member.hasTrait(RequiredTrait.ID))
+                .withOptionalMember("streaming", target.getTrait(StreamingTrait.class)
+                    .map(streaming -> Node.from(download ? "download" : "upload")))
+                .build());
+          });
+
       return Node.objectNodeBuilder()
           .withOptionalMember("name", member.getMemberTrait(model, XmlNameTrait.class))
           .withOptionalMember("attribute", attribute)
@@ -595,6 +613,7 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
           .withOptionalMember("map", mapNames)
           .withOptionalMember("timestampFormat", timestamp)
           .withOptionalMember("eventPayload", eventPayload)
+          .withOptionalMember("httpBlob", httpBlob)
           .build();
     }
 

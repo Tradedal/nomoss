@@ -251,6 +251,14 @@ export const AwsXmlMembers = Schema.Record(
         value: Schema.NonEmptyString,
       }),
     ),
+    // The httpBlob metadata selects a byte codec for a blob that occupies
+    // the HTTP body. Smithy's httpPayload trait leaves blobs inside XML as text.
+    httpBlob: Schema.optionalKey(
+      Schema.Struct({
+        required: Schema.Boolean,
+        streaming: Schema.optionalKey(Schema.Literals(["upload", "download"])),
+      }),
+    ),
     timestampFormat: Schema.optionalKey(
       Schema.Literals(["date-time", "http-date", "epoch-seconds"]),
     ),

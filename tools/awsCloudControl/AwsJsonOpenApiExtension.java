@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -8,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.auth.SigV4Trait;
@@ -40,7 +42,9 @@ import software.amazon.smithy.model.shapes.StructureShape;
 import software.amazon.smithy.model.traits.ErrorTrait;
 import software.amazon.smithy.model.traits.IdempotencyTokenTrait;
 import software.amazon.smithy.model.traits.InputTrait;
+import software.amazon.smithy.model.traits.LengthTrait;
 import software.amazon.smithy.model.traits.PaginatedTrait;
+import software.amazon.smithy.model.traits.PatternTrait;
 import software.amazon.smithy.model.traits.RetryableTrait;
 import software.amazon.smithy.model.traits.TimestampFormatTrait;
 import software.amazon.smithy.model.traits.Trait;
@@ -81,6 +85,7 @@ import software.amazon.smithy.rulesengine.traits.StaticContextParamsTrait;
  * @see Smithy2OpenApiExtension
  */
 public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
+  private final AwsJsonStringChecks stringChecks = new AwsJsonStringChecks();
   /**
    * The NO_ADDITIONAL_PROPERTIES schema gives an empty operation input
    * no valid member values. Effect's JSON Schema importer treats this
@@ -402,14 +407,75 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   /** {@inheritDoc} */
   @Override
   public List<OpenApiMapper> getOpenApiMappers() {
-    return List.of(new AwsServiceMetadata());
+    return List.of(new AwsServiceMetadata(), stringChecks);
   }
 
   /** {@inheritDoc} */
   @Override
   public List<JsonSchemaMapper> getJsonSchemaMappers() {
     return List.of(
-        new AwsEmptyInput(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata());
+        new AwsEmptyInput(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata(), stringChecks);
+  }
+
+  /**
+   * The AwsJsonStringChecks mapper shares string constraints after Smithy has
+   * applied the member's own traits. Separate operation documents can refer
+   * to the same component because its name comes from the schema it validates.
+   *
+   * @see JsonSchemaMapper#updateSchema
+   * @see OpenApiMapper#after
+   */
+  private static final class AwsJsonStringChecks implements JsonSchemaMapper, OpenApiMapper {
+    private final Map<String, Schema> definitions = new TreeMap<>();
+
+    @Override
+    public byte getOrder() {
+      return Byte.MAX_VALUE;
+    }
+
+    @Override
+    public void updateDefaultSettings(Model model, OpenApiConfig config) {
+      definitions.clear();
+    }
+
+    @Override
+    public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
+      var model = context.getModel();
+      var member = context.getShape();
+      var service = model.expectShape(context.getConfig().getService());
+      if (!member.isMemberShape() || !(service.hasTrait(AwsJson1_0Trait.ID) || service.hasTrait(AwsJson1_1Trait.ID))) {
+        return builder;
+      }
+
+      if (member.getMemberTrait(model, LengthTrait.class).isEmpty()
+          && member.getMemberTrait(model, PatternTrait.class).isEmpty()) {
+        return builder;
+      }
+
+      var schema = builder.build();
+      if (schema.getType().filter("string"::equals).isEmpty()) {
+        return builder;
+      }
+
+      var check = schema.toBuilder()
+          .description(null)
+          .defaultValue(schema.getDefaultValue().filter(value -> !value.isNullNode()).orElse(null))
+          .build();
+      var identity = UUID.nameUUIDFromBytes(Node.printJson(check.toNode()).getBytes(StandardCharsets.UTF_8));
+      var name = "_String" + Long.toUnsignedString(identity.getLeastSignificantBits(), 36);
+      definitions.put(name, check);
+
+      return Schema.builder()
+          .ref(context.getConfig().getDefinitionPointer() + "/" + name)
+          .description(schema.getDescription().orElse(null));
+    }
+
+    @Override
+    public OpenApi after(Context<? extends Trait> context, OpenApi openapi) {
+      var components = openapi.getComponents().toBuilder();
+      definitions.forEach(components::putSchema);
+      return openapi.toBuilder().components(components.build()).build();
+    }
   }
 
   /**
