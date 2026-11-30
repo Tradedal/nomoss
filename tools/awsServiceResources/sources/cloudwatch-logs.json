@@ -4,6 +4,16 @@
     "specification": "refs/aws-api-models/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "3bd560d800e8b7e8a59d5fabe7862a1498f76090af5441354fa67aad3e06819b",
-    "serviceId": "com.amazonaws.cloudwatchlogs#Logs_20140328"
+    "serviceId": "com.amazonaws.cloudwatchlogs#Logs_20140328",
+    "corrections": [
+      {
+        "id": "cloudwatch-logs-resource-type-unicode-pattern",
+        "reason": "The resource type permits a literal hyphen. Put it at the end of the character class to keep it separate from the word shorthand.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.cloudwatchlogs#ResourceType", "traits", "smithy.api#pattern"],
+        "expected": "^[\\w-_]*$",
+        "value": "^[\\w_-]*$"
+      }
+    ]
   }
 }

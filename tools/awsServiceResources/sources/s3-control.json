@@ -1,0 +1,100 @@
+{
+  "serviceName": "S3Control",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "0698b93ef8950fe47067b9c20a3ccf34fa41e9ae28d7ef3485cd4694dec5b6d9",
+    "serviceId": "com.amazonaws.s3control#AWSS3ControlServiceV20180820",
+    "corrections": [
+      {
+        "id": "s3-control-general-purpose-bucket-tagging-arn",
+        "reason": "The AWS guide Adding a tag to a bucket uses arn:aws:s3:::example-bucket with the region and account supplied separately. Add the bucket ARN form alongside the modeled regional forms. The bucket name can contain uppercase letters or underscores for older buckets in us-east-1.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#S3ResourceArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:[^:]+:s3(express)?:[^:]",
+        "value": "^arn:(?:[^:]+:s3(express)?:[^:]|[a-z0-9][a-z0-9-]*:s3:::[A-Za-z0-9._-]{3,255}$)"
+      },
+      {
+        "id": "s3-control-access-grant-arn-unicode-pattern",
+        "reason": "The ARN path contains a literal hyphen. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#AccessGrantArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:access\\-grants\\/grant/[a-zA-Z0-9\\-]+$",
+        "value": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:access-grants\\/grant/[a-zA-Z0-9\\-]+$"
+      },
+      {
+        "id": "s3-control-access-grants-instance-arn-unicode-pattern",
+        "reason": "The ARN path contains a literal hyphen. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#AccessGrantsInstanceArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:access\\-grants\\/[a-zA-Z0-9\\-]+$",
+        "value": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:access-grants\\/[a-zA-Z0-9\\-]+$"
+      },
+      {
+        "id": "s3-control-access-grants-location-arn-unicode-pattern",
+        "reason": "The ARN path contains a literal hyphen. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#AccessGrantsLocationArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:access\\-grants\\/location/[a-zA-Z0-9\\-]+$",
+        "value": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:access-grants\\/location/[a-zA-Z0-9\\-]+$"
+      },
+      {
+        "id": "s3-control-storage-lens-arn-unicode-pattern",
+        "reason": "The ARN path contains a literal hyphen. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#StorageLensArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:storage\\-lens\\/",
+        "value": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:storage-lens\\/"
+      },
+      {
+        "id": "s3-control-storage-lens-group-arn-unicode-pattern",
+        "reason": "The ARN path contains a literal hyphen. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#StorageLensGroupArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:storage\\-lens\\-group\\/",
+        "value": "^arn:[a-z\\-]+:s3:[a-z0-9\\-]+:\\d{12}:storage-lens-group\\/"
+      },
+      {
+        "id": "s3-control-config-id-unicode-pattern",
+        "reason": "The identifier permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#ConfigId", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.]+$",
+        "value": "^[a-zA-Z0-9\\-_\\.]+$"
+      },
+      {
+        "id": "s3-control-job-id-unicode-pattern",
+        "reason": "The identifier permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#JobId", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_]+$",
+        "value": "^[a-zA-Z0-9\\-_]+$"
+      },
+      {
+        "id": "s3-control-storage-lens-group-name-unicode-pattern",
+        "reason": "The identifier permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#StorageLensGroupName", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_]+$",
+        "value": "^[a-zA-Z0-9\\-_]+$"
+      },
+      {
+        "id": "s3-control-multi-region-access-point-id-unicode-pattern",
+        "reason": "The access point ID permits a literal colon. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#MultiRegionAccessPointId", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\:.-]{3,200}$",
+        "value": "^[a-zA-Z0-9:.-]{3,200}$"
+      },
+      {
+        "id": "s3-control-string-for-next-token-unicode-pattern",
+        "reason": "These escapes denote literal punctuation. Keep the same punctuation and character ranges in ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3control#StringForNextToken", "traits", "smithy.api#pattern"],
+        "expected": "^[A-Za-z0-9\\+\\:\\/\\=\\?\\#-_]+$",
+        "value": "^[A-Za-z0-9\\+:\\/=\\?#-_]+$"
+      }
+    ],
+    "operations": ["ListTagsForResource", "TagResource", "UntagResource"]
+  }
+}

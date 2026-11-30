@@ -1,0 +1,9 @@
+{
+  "serviceName": "AutoScaling",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/auto-scaling/service/2011-01-01/auto-scaling-2011-01-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "dc8819b8858815569fef167211e09a8b8784c5f46d7d790ae9f24316c46a2b78",
+    "serviceId": "com.amazonaws.autoscaling#AutoScaling_2011_01_01"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "IdentityStore",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/identitystore/service/2020-06-15/identitystore-2020-06-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "8fe2dcf65c6cd6d00127e8a3fdc76f371cb3ac94145b2b407c9211b00a29fc18",
+    "serviceId": "com.amazonaws.identitystore#AWSIdentityStore"
+  }
+}

@@ -4,6 +4,88 @@
     "specification": "refs/aws-api-models/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "827b198895a92c2682123f331b103c0dcc39b491d0cffd9fbf20dfc1d5136360",
-    "serviceId": "com.amazonaws.eventbridge#AWSEvents"
+    "serviceId": "com.amazonaws.eventbridge#AWSEvents",
+    "corrections": [
+      {
+        "id": "eventbridge-api-destination-arn-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#ApiDestinationArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$"
+      },
+      {
+        "id": "eventbridge-archive-arn-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#ArchiveArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/.+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:.+\\/.+$"
+      },
+      {
+        "id": "eventbridge-event-bus-arn-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#EventBusArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/.+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:.+\\/.+$"
+      },
+      {
+        "id": "eventbridge-connection-arn-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#ConnectionArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$"
+      },
+      {
+        "id": "eventbridge-endpoint-arn-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#EndpointArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:endpoint\\/[/\\.\\-_A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:endpoint\\/[/\\.\\-_A-Za-z0-9]+$"
+      },
+      {
+        "id": "eventbridge-health-check-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#HealthCheck", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:route53:::healthcheck/[\\-a-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:route53:::healthcheck/[\\-a-z0-9]+$"
+      },
+      {
+        "id": "eventbridge-redshift-secret-manager-arn-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#RedshiftSecretManagerArn", "traits", "smithy.api#pattern"],
+        "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:[a-z0-9-.]+:.*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        "value": "^(^arn:aws([a-z]|-)*:secretsmanager:[a-z0-9-.]+:.*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$"
+      },
+      {
+        "id": "eventbridge-replay-arn-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#ReplayArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/[\\.\\-_A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:.+\\/[\\.\\-_A-Za-z0-9]+$"
+      },
+      {
+        "id": "eventbridge-secrets-manager-secret-arn-unicode-pattern",
+        "reason": "The ARN permits a literal hyphen in its alternatives. ECMAScript Unicode mode rejects the escape outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#SecretsManagerSecretArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]|\\d|\\-)*:([0-9]{12})?:secret:[\\/_+=\\.@\\-A-Za-z0-9]+$",
+        "value": "^arn:aws([a-z]|-)*:secretsmanager:([a-z]|\\d|-)*:([0-9]{12})?:secret:[\\/_+=\\.@\\-A-Za-z0-9]+$"
+      },
+      {
+        "id": "eventbridge-input-transformer-path-key-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.eventbridge#InputTransformerPathKey", "traits", "smithy.api#pattern"],
+        "expected": "^[A-Za-z0-9\\_\\-]+$",
+        "value": "^[A-Za-z0-9_\\-]+$"
+      }
+    ]
   }
 }

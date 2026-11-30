@@ -4,6 +4,16 @@
     "specification": "refs/aws-api-models/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "a379fa810f1e35678cd4806ef3527888e5f836dfcb383fa6db760c29bd0ebc0b",
-    "serviceId": "com.amazonaws.cognitoidentityprovider#AWSCognitoIdentityProviderService"
+    "serviceId": "com.amazonaws.cognitoidentityprovider#AWSCognitoIdentityProviderService",
+    "corrections": [
+      {
+        "id": "cognito-identity-provider-sms-invite-message-type-unicode-pattern",
+        "reason": "The Java flag affects dot matching. No dot follows the start anchor, so removing the flag keeps the same matches.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.cognitoidentityprovider#SmsInviteMessageType", "traits", "smithy.api#pattern"],
+        "expected": "^(?s)",
+        "value": "^"
+      }
+    ]
   }
 }

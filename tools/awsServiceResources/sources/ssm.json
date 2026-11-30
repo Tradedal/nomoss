@@ -4,6 +4,88 @@
     "specification": "refs/aws-api-models/models/ssm/service/2014-11-06/ssm-2014-11-06.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "5549e422a36d3330bc5fb3177fa2be6b0325376f05b85dfd1ae37d30cb9ba523",
-    "serviceId": "com.amazonaws.ssm#AmazonSSM"
+    "serviceId": "com.amazonaws.ssm#AmazonSSM",
+    "corrections": [
+      {
+        "id": "ssm-account-id-unicode-pattern",
+        "reason": "Java's inline flag makes all case insensitive. The replacement spells out the ASCII case variants and keeps the number alternative.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#AccountId", "traits", "smithy.api#pattern"],
+        "expected": "^(?i)all|[0-9]{12}$",
+        "value": "^[Aa][Ll][Ll]|[0-9]{12}$"
+      },
+      {
+        "id": "ssm-cloud-connector-iam-role-arn-unicode-pattern",
+        "reason": "The role name permits a hyphen. Placing it last in the character class keeps it literal in ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#CloudConnectorIamRoleArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w-\\/.@+=,]{1,1017}$",
+        "value": "^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$"
+      },
+      {
+        "id": "ssm-document-display-name-unicode-pattern",
+        "reason": "A colon is literal in this character class. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#DocumentDisplayName", "traits", "smithy.api#pattern"],
+        "expected": "^[\\w\\.\\-\\:\\/ ]*$",
+        "value": "^[\\w\\.\\-:\\/ ]*$"
+      },
+      {
+        "id": "ssm-maintenance-window-execution-id-unicode-pattern",
+        "reason": "The ID has literal hyphens between groups of hexadecimal digits. ECMAScript Unicode mode accepts these hyphens without escapes.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#MaintenanceWindowExecutionId", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      {
+        "id": "ssm-maintenance-window-execution-task-id-unicode-pattern",
+        "reason": "The ID has literal hyphens between groups of hexadecimal digits. ECMAScript Unicode mode accepts these hyphens without escapes.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#MaintenanceWindowExecutionTaskId", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      {
+        "id": "ssm-maintenance-window-execution-task-invocation-id-unicode-pattern",
+        "reason": "The ID has literal hyphens between groups of hexadecimal digits. ECMAScript Unicode mode accepts these hyphens without escapes.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#MaintenanceWindowExecutionTaskInvocationId", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      {
+        "id": "ssm-maintenance-window-target-id-unicode-pattern",
+        "reason": "The ID has literal hyphens between groups of hexadecimal digits. ECMAScript Unicode mode accepts these hyphens without escapes.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#MaintenanceWindowTargetId", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      {
+        "id": "ssm-maintenance-window-task-id-unicode-pattern",
+        "reason": "The ID has literal hyphens between groups of hexadecimal digits. ECMAScript Unicode mode accepts these hyphens without escapes.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#MaintenanceWindowTaskId", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}$",
+        "value": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      },
+      {
+        "id": "ssm-string-date-time-unicode-pattern",
+        "reason": "The colon between the hour and minute is literal. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#StringDateTime", "traits", "smithy.api#pattern"],
+        "expected": "^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24\\:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
+        "value": "^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$"
+      },
+      {
+        "id": "ssm-target-type-unicode-pattern",
+        "reason": "A colon is literal in this character class. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssm#TargetType", "traits", "smithy.api#pattern"],
+        "expected": "^\\/[\\w\\.\\-\\:\\/]*$",
+        "value": "^\\/[\\w\\.\\-:\\/]*$"
+      }
+    ]
   }
 }

@@ -1,0 +1,9 @@
+{
+  "serviceName": "Shield",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/shield/service/2016-06-02/shield-2016-06-02.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "639fe74bff059d2e4884fc5883e70fbd55ea62c318d0cd746358be355d04342e",
+    "serviceId": "com.amazonaws.shield#AWSShield_20160616"
+  }
+}

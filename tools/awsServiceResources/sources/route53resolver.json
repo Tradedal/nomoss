@@ -1,0 +1,9 @@
+{
+  "serviceName": "Route53Resolver",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/route53resolver/service/2018-04-01/route53resolver-2018-04-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "05351824ddd9fbae80c7a96330439331fd7192b22960d819458aaaa4caeb96f0",
+    "serviceId": "com.amazonaws.route53resolver#Route53Resolver"
+  }
+}

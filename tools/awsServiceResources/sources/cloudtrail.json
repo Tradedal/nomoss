@@ -1,0 +1,19 @@
+{
+  "serviceName": "CloudTrail",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudtrail/service/2013-11-01/cloudtrail-2013-11-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7426b3a1dc3cf4046df7b5797a1350695e82b50fa8e67163781336a60dd08978",
+    "serviceId": "com.amazonaws.cloudtrail#CloudTrail_20131101",
+    "corrections": [
+      {
+        "id": "cloudtrail-query-statement-unicode-pattern",
+        "reason": "The Java flag affects dot matching. No dot follows the start anchor, so removing the flag keeps the same matches.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.cloudtrail#QueryStatement", "traits", "smithy.api#pattern"],
+        "expected": "^(?s)",
+        "value": "^"
+      }
+    ]
+  }
+}

@@ -4,6 +4,48 @@
     "specification": "refs/aws-api-models/models/pipes/service/2015-10-07/pipes-2015-10-07.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "9ab8abf2fa45ef8dd89a0ec37aca1b374a889ba472d2f52e88057f66b79e4f05",
-    "serviceId": "com.amazonaws.pipes#Pipes"
+    "serviceId": "com.amazonaws.pipes#Pipes",
+    "corrections": [
+      {
+        "id": "pipes-cloudwatch-log-group-arn-unicode-pattern",
+        "reason": "The ARN allows a literal hyphen in the partition. ECMAScript Unicode mode rejects an escape before a hyphen outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.pipes#CloudwatchLogGroupArn", "traits", "smithy.api#pattern"],
+        "expected": "^(^arn:aws([a-z]|\\-)*:logs:([a-z]{2,4}((-gov)|(-de)|(-iso([a-z]?)))?-[a-z]+(-\\d{1})?):(\\d{12}):log-group:[\\.\\-_/#A-Za-z0-9]{1,512}(:\\*)?)$",
+        "value": "^(^arn:aws([a-z]|-)*:logs:([a-z]{2,4}((-gov)|(-de)|(-iso([a-z]?)))?-[a-z]+(-\\d{1})?):(\\d{12}):log-group:[\\.\\-_/#A-Za-z0-9]{1,512}(:\\*)?)$"
+      },
+      {
+        "id": "pipes-firehose-arn-unicode-pattern",
+        "reason": "The ARN allows a literal hyphen in the partition. ECMAScript Unicode mode rejects an escape before a hyphen outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.pipes#FirehoseArn", "traits", "smithy.api#pattern"],
+        "expected": "^(^arn:aws([a-z]|\\-)*:firehose:([a-z]{2,4}((-gov)|(-de)|(-iso([a-z]?)))?-[a-z]+(-\\d{1})?):(\\d{12}):deliverystream/[a-zA-Z0-9_.-]{1,64})$",
+        "value": "^(^arn:aws([a-z]|-)*:firehose:([a-z]{2,4}((-gov)|(-de)|(-iso([a-z]?)))?-[a-z]+(-\\d{1})?):(\\d{12}):deliverystream/[a-zA-Z0-9_.-]{1,64})$"
+      },
+      {
+        "id": "pipes-pipe-arn-unicode-pattern",
+        "reason": "The ARN allows literal hyphens in the partition and region. ECMAScript Unicode mode rejects an escape before a hyphen outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.pipes#PipeArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws([a-z]|\\-)*:([a-zA-Z0-9\\-]+):([a-z]|\\d|\\-)*:([0-9]{12})?:(.+)$",
+        "value": "^arn:aws([a-z]|-)*:([a-zA-Z0-9\\-]+):([a-z]|\\d|-)*:([0-9]{12})?:(.+)$"
+      },
+      {
+        "id": "pipes-secret-manager-arn-unicode-pattern",
+        "reason": "The ARN allows a literal hyphen in the partition. ECMAScript Unicode mode rejects an escape before a hyphen outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.pipes#SecretManagerArn", "traits", "smithy.api#pattern"],
+        "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2,4}((-gov)|(-de)|(-iso([a-z]?)))?-[a-z]+(-\\d{1})?):(\\d{12}):secret:.+)$",
+        "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2,4}((-gov)|(-de)|(-iso([a-z]?)))?-[a-z]+(-\\d{1})?):(\\d{12}):secret:.+)$"
+      },
+      {
+        "id": "pipes-secret-manager-arn-or-json-path-unicode-pattern",
+        "reason": "The ARN allows a literal hyphen in the partition. ECMAScript Unicode mode rejects an escape before a hyphen outside a character class.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.pipes#SecretManagerArnOrJsonPath", "traits", "smithy.api#pattern"],
+        "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2,4}((-gov)|(-de)|(-iso([a-z]?)))?-[a-z]+(-\\d{1})?):(\\d{12}):secret:.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2,4}((-gov)|(-de)|(-iso([a-z]?)))?-[a-z]+(-\\d{1})?):(\\d{12}):secret:.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$"
+      }
+    ]
   }
 }

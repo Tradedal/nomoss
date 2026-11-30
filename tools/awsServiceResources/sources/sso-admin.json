@@ -1,0 +1,27 @@
+{
+  "serviceName": "SSOAdmin",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "31a4d4b396f802cee7e1560ce60b542454abf5811c53700ed5c13ab890ed03e8",
+    "serviceId": "com.amazonaws.ssoadmin#SWBExternalService",
+    "corrections": [
+      {
+        "id": "sso-admin-claim-attribute-path-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssoadmin#ClaimAttributePath", "traits", "smithy.api#pattern"],
+        "expected": "^\\p{L}+(?:(\\.|\\_)\\p{L}+){0,2}$",
+        "value": "^\\p{L}+(?:(\\.|_)\\p{L}+){0,2}$"
+      },
+      {
+        "id": "sso-admin-relay-state-unicode-pattern",
+        "reason": "The relay state permits a literal space. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ssoadmin#RelayState", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9&$@#\\\\\\/%?=~\\-_'\"|!:,.;*+\\[\\]\\ \\(\\)\\{\\}]+$",
+        "value": "^[a-zA-Z0-9&$@#\\\\\\/%?=~\\-_'\"|!:,.;*+\\[\\] \\(\\)\\{\\}]+$"
+      }
+    ]
+  }
+}
