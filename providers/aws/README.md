@@ -14,7 +14,7 @@ When a stack needs its AWS account, partition, or region, yield `AwsEnvironment`
 
 ## Change IAM support
 
-To add an IAM API operation, select it in the [IAM Smithy manifest](../../tools/awsServiceResources/sources/iam.json) and regenerate the [IAM client](sdk/generated/clients/iam/index.ts) using the [generation guide](../../tools/awsServiceResources/README.md#select-the-aws-operations).
+To add an IAM API operation, select it in the [IAM Smithy manifest](../../tools/awsServiceResources/sources/iam.json) and regenerate the [IAM client](sdk/generated/clients/iam/client.ts) using the [generation guide](../../tools/awsServiceResources/README.md#select-the-aws-operations).
 
 To change what a stack accepts for an IAM group, start with the [CloudFormation Registry inputs](../../tools/awsServiceResources/sources/resources.json) and the [generated group declaration](generated/resources/iam/group.ts). To change what the stack sends to IAM, edit the [group lifecycle mapping](management/mappings/iam/group.ts). A [group membership mapping](management/mappings/iam/userToGroupAddition.ts) selects the native list, add, and remove operations. The shared lifecycle removes the declared memberships while leaving the group intact.
 

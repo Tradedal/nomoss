@@ -67,7 +67,7 @@ export interface AWSRoleProps {
       }
     | string;
   readonly Description?: string;
-  readonly ManagedPolicyArns?: ReadonlyArray<
+  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "iam";
@@ -84,9 +84,9 @@ export interface AWSRoleProps {
         readonly resource: "managedpolicy";
       }>
     | string;
-  readonly Policies?: ReadonlyArray<Policy>;
+  readonly Policies?: globalThis.ReadonlyArray<Policy>;
   readonly RoleName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
 
 export const AWSRoleResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -237,13 +237,13 @@ export interface AWSRoleRequest {
       }
     | string;
   readonly Description?: string;
-  readonly ManagedPolicyArns?: ReadonlyArray<string>;
+  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<string>;
   readonly MaxSessionDuration?: number;
   readonly Path?: string;
   readonly PermissionsBoundary?: string;
-  readonly Policies?: ReadonlyArray<Policy>;
+  readonly Policies?: globalThis.ReadonlyArray<Policy>;
   readonly RoleName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
 
 export const AWSRoleRequestSchema = Schema.Struct({

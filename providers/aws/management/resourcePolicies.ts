@@ -1,0 +1,67 @@
+import { Effect, Layer, Record, Tuple } from "effect";
+import type {
+  ResourceCommand,
+  ResourceCommandResult,
+} from "../../../src/core/resource/lifecycle.js";
+import type { ResourceSchemaAnnotation } from "../../../src/core/resource/model.js";
+import type { ResourceCommandFailure } from "../../../src/core/resource/resourceCommandPolicy.js";
+import {
+  providerCommandPolicyTag,
+  ResourceCommandPolicyResolver,
+  resourceCommandPolicy,
+} from "../../../src/providers/resourceCommandPolicyLayer.js";
+import { AWSRoleResourceSchema } from "../generated/resources/iam/role.js";
+import { makeIamRoleManagement } from "./iam/role.js";
+
+const register = <
+  InitFailure extends ResourceCommandFailure,
+  Failure extends ResourceCommandFailure,
+  Services,
+>(
+  schema: ResourceSchemaAnnotation,
+  make: Effect.Effect<
+    {
+      readonly execute: (
+        command: ResourceCommand,
+      ) => Effect.Effect<ResourceCommandResult, Failure>;
+    },
+    InitFailure,
+    Services
+  >,
+) =>
+  Tuple.make(
+    providerCommandPolicyTag(schema).key,
+    make.pipe(Effect.map(({ execute }) => resourceCommandPolicy(execute))),
+  );
+
+const definitions = [register(AWSRoleResourceSchema, makeIamRoleManagement)];
+
+/**
+ * The awsResourcePoliciesLayer Layer uses the type on a saved node to find
+ * its policy after the declaration is gone. The first command for that type
+ * initializes its policy with the application's existing services.
+ *
+ * @see ../../../docs/development/effect-native-development.md (Resolve management by resource type)
+ * @see ../../../refs/effect/packages/effect/src/Effect.ts (cached and provideContext)
+ */
+export const awsResourcePoliciesLayer = Layer.effect(
+  ResourceCommandPolicyResolver,
+  Effect.gen(function* () {
+    const context =
+      yield* Effect.context<Effect.Services<(typeof definitions)[number][1]>>();
+    const policies = yield* Effect.forEach(definitions, ([type, make]) =>
+      make.pipe(
+        Effect.provideContext(context),
+        Effect.cached,
+        Effect.map((policy) => Tuple.make(type, policy)),
+      ),
+    ).pipe(Effect.map(Record.fromEntries));
+
+    const resolve = (schema: ResourceSchemaAnnotation) =>
+      Record.get(policies, providerCommandPolicyTag(schema).key).pipe(
+        Effect.transposeOption,
+      );
+
+    return { resolve };
+  }),
+);

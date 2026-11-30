@@ -19,6 +19,7 @@ import {
 } from "projen";
 import packageManifest from "./package.json" with { type: "json" };
 import {
+  awsClientEntryModule,
   awsSdkDirectory,
   awsSdkPackage,
   awsServiceClients,
@@ -130,10 +131,24 @@ const awsSdkEntries = Record.fromEntries([
   ["./model", "client-core/awsClientModel"],
   ["./retry", "client-core/awsRetryPolicy"],
   ["./signer", "client-core/awsRequestSigner"],
-  ...Arr.map(
+  ...Arr.flatMap(
     awsServiceClients,
-    ({ service }) =>
-      [`./${service}`, `generated/clients/${service}/index`] as const,
+    ({ service, separateServiceDefinition }) => [
+      [
+        `./${service}`,
+        `generated/clients/${service}/${awsClientEntryModule}`,
+      ] as const,
+      [`./${service}/schemas`, `generated/clients/${service}/schemas`] as const,
+      ...Option.toArray(
+        Option.liftPredicate(
+          [
+            `./${service}/service`,
+            `generated/clients/${service}/service`,
+          ] as const,
+          () => separateServiceDefinition === true,
+        ),
+      ),
+    ],
   ),
 ]);
 
@@ -193,7 +208,7 @@ new JsonFile(project, `${awsSdkDirectory}/tsconfig.build.json`, {
     include: [
       "client-core/**/*.ts",
       "credentials/*.ts",
-      "generated/clients/*/index.ts",
+      `generated/clients/*/${awsClientEntryModule}.ts`,
     ],
   },
 });
