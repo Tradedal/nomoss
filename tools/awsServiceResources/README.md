@@ -54,6 +54,12 @@ yarn exec tsx tools/compileAwsServiceResources.ts batch tools/awsServiceResource
 
 The generator keeps temporary models, converter files, and unpublished TypeScript under `.nomoss/codegen` and removes them when their scopes close. Validated SDK clients are written to `providers/aws/sdk/generated/clients`.
 
+Regenerate the foundational clients below from the pinned models in their manifests. Make the referenced model files available before running the batch.
+
+```sh
+yarn exec tsx tools/compileAwsServiceResources.ts batch tools/awsServiceResources/sources/{cloudwatch,cognito-identity,dynamodb,ecs,kms,rds,scheduler,sns}.json
+```
+
 Both generation commands export Effect spans through the shared runtime. Follow the [observability procedure](../../docs/operations/observability-sop.md) and inspect `codegen.aws.client` or `codegen.aws.declarations` in Jaeger.
 
 Use the Registry schema for declared properties and the Smithy operation for request and response members. The declaration generator uses Registry output metadata to build schemas and output getters. The client generator reads the converted OpenAPI documents and emits codecs that apply the Smithy wire names.

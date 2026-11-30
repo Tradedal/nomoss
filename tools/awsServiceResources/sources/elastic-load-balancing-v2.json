@@ -1,0 +1,9 @@
+{
+  "serviceName": "ElasticLoadBalancingV2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b8e2667dc02196215c863ecab13f2aecd8d9520262c85de1edbe80fd95e74d2f",
+    "serviceId": "com.amazonaws.elasticloadbalancingv2#ElasticLoadBalancing_v10"
+  }
+}

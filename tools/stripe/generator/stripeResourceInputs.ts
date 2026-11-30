@@ -9,7 +9,6 @@ import {
   Record,
   Schema,
   type SchemaAST,
-  type SchemaRepresentation,
   String as Str,
 } from "effect";
 import {
@@ -413,35 +412,32 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
           ...documentSchemas,
         ];
 
-        const code: SchemaRepresentation.CodeDocument =
-          yield* compilation.compileSchemas(roots, {
-            referencePolicy: ({ ast, identifier, occurrences }) =>
-              Option.fromUndefinedOr(identifier).pipe(
-                Option.orElse(() =>
-                  Match.value(ast).pipe(
-                    Match.tag("Objects", () => Option.some("Properties")),
-                    Match.tag("Arrays", () => Option.some("Items")),
-                    Match.tag("Union", () => Option.some("Alternatives")),
-                    Match.orElse(() => Option.none<string>()),
-                    Option.filter(
-                      () => relationships === "entities" && occurrences > 1,
-                    ),
+        return yield* compilation.compileSchemas(roots, {
+          referencePolicy: ({ ast, identifier, occurrences }) =>
+            Option.fromUndefinedOr(identifier).pipe(
+              Option.orElse(() =>
+                Match.value(ast).pipe(
+                  Match.tag("Objects", () => Option.some("Properties")),
+                  Match.tag("Arrays", () => Option.some("Items")),
+                  Match.tag("Union", () => Option.some("Alternatives")),
+                  Match.orElse(() => Option.none<string>()),
+                  Option.filter(
+                    () => relationships === "entities" && occurrences > 1,
                   ),
                 ),
-                Option.map((name) =>
-                  Match.value(relationships).pipe(
-                    Match.when(
-                      "entities",
-                      () => `StripeResourceEntityInput${name}`,
-                    ),
-                    Match.orElse(() => `StripeResourceInput${name}`),
-                  ),
-                ),
-                Option.getOrUndefined,
               ),
-          });
-
-        return code;
+              Option.map((name) =>
+                Match.value(relationships).pipe(
+                  Match.when(
+                    "entities",
+                    () => `StripeResourceEntityInput${name}`,
+                  ),
+                  Match.orElse(() => `StripeResourceInput${name}`),
+                ),
+              ),
+              Option.getOrUndefined,
+            ),
+        });
       });
 
       /**
@@ -515,10 +511,7 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
         );
         const roots = Arr.appendAll(inputNames, documentNames);
 
-        const shared = Arr.appendAll(
-          Record.keys(code.references.recursives),
-          Arr.map(code.references.nonRecursives, (reference) => reference.$ref),
-        );
+        const shared = Record.keys(code.references);
 
         const names = Arr.dedupe(Arr.appendAll(shared, roots));
 
@@ -534,9 +527,8 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
 
             /**
              * The declaration schemas need Nomoss types and validators to
-             * preserve dependencies in outputs and saved JSON. Effect's
-             * CodeDocument does not supply imports for these custom
-             * representations, so each module must include the ones it uses.
+             * preserve dependencies in outputs and saved JSON. Each module
+             * imports the custom validators referenced by its declarations.
              */
             const identifiers = module.getDescendantsOfKind(
               ts.SyntaxKind.Identifier,
@@ -682,14 +674,7 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
                   Option.getOrUndefined,
                 ),
             });
-            const localNames = [
-              ...Record.keys(code.references.recursives),
-              ...Arr.map(
-                code.references.nonRecursives,
-                (reference) => reference.$ref,
-              ),
-              localName,
-            ];
+            const localNames = [...Record.keys(code.references), localName];
             const local = yield* emitter
               .emitSchemaModule(project, localPath, localNames, code, [
                 localName,

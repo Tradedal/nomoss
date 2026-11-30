@@ -60,6 +60,8 @@ Writing must establish what the subject does and why, and supply the context nee
 
 ## Architecture and design discussions
 
+For a design walkthrough, follow [Design walkthroughs](docs/development/design-walkthroughs.md) from the initial request through the review of the finished example.
+
 When the user asks about architectural direction, design drift, shortcuts, or bypasses, first establish the product's purpose and the application behavior it promises. Read the project overview, active task, and relevant architecture contracts, then follow the affected application workflow through its services. Check which requirements the upstream tools actually supply and which decisions the application must own.
 
 Answer at the level of the requested design decision. Explain how the implementation changes the project's direction, maintenance responsibility, or guarantees to application authors. For example, assess whether one successful integration has become the assumed model for substantially different integrations, whether generation adds behavior the project must maintain, or whether a fallback weakens the promised application workflow. Make each conclusion specific to the checked implementation and distinguish established facts from consequences inferred from them.
@@ -123,6 +125,8 @@ Explain how to use the reusable pattern. Explain code in source comments and API
 Keep each Markdown paragraph or list item on one physical line.
 
 ## Execution and validation
+
+Run commands from inside the current checkout. Every write, including temporary files, must resolve to a repository-defined location inside it. Stop and get the user's explicit approval before running a command or writing files outside the checkout.
 
 Do not create tests or test infrastructure that reproduce implementation details or confirm documented library behavior. Use existing behavior coverage and operational evidence before expanding test code.
 

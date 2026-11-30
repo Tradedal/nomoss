@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudWatchLogs",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "3bd560d800e8b7e8a59d5fabe7862a1498f76090af5441354fa67aad3e06819b",
+    "serviceId": "com.amazonaws.cloudwatchlogs#Logs_20140328"
+  }
+}

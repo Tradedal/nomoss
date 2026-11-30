@@ -1,0 +1,9 @@
+{
+  "serviceName": "SSM",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ssm/service/2014-11-06/ssm-2014-11-06.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5549e422a36d3330bc5fb3177fa2be6b0325376f05b85dfd1ae37d30cb9ba523",
+    "serviceId": "com.amazonaws.ssm#AmazonSSM"
+  }
+}

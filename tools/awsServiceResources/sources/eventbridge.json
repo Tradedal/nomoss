@@ -1,0 +1,9 @@
+{
+  "serviceName": "EventBridge",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "827b198895a92c2682123f331b103c0dcc39b491d0cffd9fbf20dfc1d5136360",
+    "serviceId": "com.amazonaws.eventbridge#AWSEvents"
+  }
+}

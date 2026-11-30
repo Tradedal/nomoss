@@ -31,6 +31,9 @@
     "plugins": [
       {
         "name": "@effect/language-service",
+        "allowedExperimentalApis": [
+          "effect/Codegen"
+        ],
         "diagnosticSeverity": {
           "unstableApiUsage": "off",
           "globalDateInEffect": "error",

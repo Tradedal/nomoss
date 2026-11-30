@@ -1,10 +1,11 @@
 {
+  "serviceName": "StepFunctions",
   "smithy": {
     "specification": "refs/aws-api-models/models/sfn/service/2016-11-23/sfn-2016-11-23.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "38dd64c074f5c05320978970dafa6e0f199ab2e33b6065232002e8a603c5f6ed",
     "serviceId": "com.amazonaws.sfn#AWSStepFunctions",
-    "operations": ["CreateStateMachine", "DescribeStateMachine", "UpdateStateMachine", "DeleteStateMachine"]
+    "operations": ["CreateStateMachine", "DescribeStateMachine", "UpdateStateMachine", "DeleteStateMachine", "StartExecution"]
   },
   "cloudFormation": {
     "region": "us-east-1",

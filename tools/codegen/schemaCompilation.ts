@@ -114,6 +114,8 @@ export class SchemaCompilation extends Context.Service<SchemaCompilation>()(
             ),
           ).pipe(Effect.withSpan("SchemaCompilation.toRepresentations"));
 
+          // CLEANUP_Q [aws-emitter-traversals] Printing and reparsing ties schema compilation to Effect's output syntax.
+          // Register the final export names with Codegen.Module.addSchemas and keep the returned bindings through emission.
           return yield* Effect.try((): CompiledSchemas => {
             const roots = representations.representations;
             const candidates = Arr.makeBy(

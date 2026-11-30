@@ -1,0 +1,9 @@
+{
+  "serviceName": "Pipes",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/pipes/service/2015-10-07/pipes-2015-10-07.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "9ab8abf2fa45ef8dd89a0ec37aca1b374a889ba472d2f52e88057f66b79e4f05",
+    "serviceId": "com.amazonaws.pipes#Pipes"
+  }
+}

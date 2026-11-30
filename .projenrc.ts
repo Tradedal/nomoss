@@ -219,7 +219,8 @@ project.package.addField("packageManager", "yarn@4.17.1");
 
 project.package.addField("scripts", {
   check:
-    "yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "yarn check:aws-client-generator && yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+  "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
   format: "biome check --write",
   "format:staged": "biome check --write --staged --no-errors-on-unmatched",
   "generate:aws-resources":
@@ -291,6 +292,7 @@ new JsonFile(project, "tsconfig.json", {
       plugins: [
         {
           name: "@effect/language-service",
+          allowedExperimentalApis: ["effect/Codegen"],
           diagnosticSeverity: {
             unstableApiUsage: "off",
             globalDateInEffect: "error",

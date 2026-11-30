@@ -1,0 +1,9 @@
+{
+  "serviceName": "CognitoIdentityProvider",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a379fa810f1e35678cd4806ef3527888e5f836dfcb383fa6db760c29bd0ebc0b",
+    "serviceId": "com.amazonaws.cognitoidentityprovider#AWSCognitoIdentityProviderService"
+  }
+}
