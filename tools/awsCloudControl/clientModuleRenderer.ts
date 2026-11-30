@@ -40,14 +40,13 @@ export class AwsClientModuleRenderer extends Context.Service<AwsClientModuleRend
       };
 
       /**
-       * The renderClientModule method gives the publisher the entry source
-       * and the named companion files it imports. Effect registers the
-       * schemas before the operation declarations that evaluate them.
+       * The renderClientModule method preserves the entry filename selected
+       * by the definition so the publisher can write the SDK import target.
        *
        * @see Effect Codegen (Module.print)
        */
       const renderClientModule = (definition: ClientModuleDefinition) => ({
-        source: renderFile(definition.entry).source,
+        entry: renderFile(definition.entry),
         dependencies: Arr.map(definition.dependencies, renderFile),
       });
 

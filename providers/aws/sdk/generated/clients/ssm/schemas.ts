@@ -1,6 +1,5 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-
 import { Schema } from "effect";
 
 export type ResourceTypeForTagging =
@@ -28,84 +27,296 @@ export const ResourceTypeForTagging = Schema.Literals([
   "CloudConnector",
 ]).annotate({ identifier: "ResourceTypeForTagging" });
 
-export type Tag = { readonly Key: string; readonly Value: string };
+export type _String2qejpkgoc2jon = string;
+
+export const _String2qejpkgoc2jon = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+      identifier: "_String2qejpkgoc2jon",
+    }),
+  );
+
+export type _String1yg13l2uke3v5 = string;
+
+export const _String1yg13l2uke3v5 = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+      identifier: "_String1yg13l2uke3v5",
+    }),
+  );
+
+export type Tag = {
+  readonly Key: _String2qejpkgoc2jon;
+  readonly Value: _String1yg13l2uke3v5;
+};
 
 export const Tag = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
-  Value: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  Key: _String2qejpkgoc2jon,
+  Value: _String1yg13l2uke3v5,
 }).annotate({ identifier: "Tag" });
 
+export type _Error2gk8ummlb2853 = { readonly [x: string]: Schema.Json };
+
+export const _Error2gk8ummlb2853 = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({ identifier: "_Error2gk8ummlb2853" });
+
+export type _Error2amntzmcc0nwv = { readonly Message?: string };
+
+export const _Error2amntzmcc0nwv = Schema.Struct({
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2amntzmcc0nwv" });
+
+export type _String245hoi0bkhvct = string;
+
+export const _String245hoi0bkhvct = Schema.String.check(
+  Schema.isPattern(new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u")).annotate({
+    expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
+    identifier: "_String245hoi0bkhvct",
+  }),
+);
+
+export type _Error2l59okj6ys6mj = {
+  readonly ParameterNames?: globalThis.ReadonlyArray<string>;
+  readonly Message?: string;
+};
+
+export const _Error2l59okj6ys6mj = Schema.Struct({
+  ParameterNames: Schema.optionalKey(Schema.Array(Schema.String)),
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2l59okj6ys6mj" });
+
+export type _Error2i7dw1h545em1 = {
+  readonly ResourceTypes?: globalThis.ReadonlyArray<string>;
+  readonly Limit?: number;
+  readonly LimitType?: string;
+  readonly Message?: string;
+};
+
+export const _Error2i7dw1h545em1 = Schema.Struct({
+  ResourceTypes: Schema.optionalKey(Schema.Array(Schema.String)),
+  Limit: Schema.optionalKey(
+    Schema.Number.annotate({ default: 0, format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+  LimitType: Schema.optionalKey(Schema.String),
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2i7dw1h545em1" });
+
+export type _Error2ta5eu6j7p3c3 = {
+  readonly Message?: string;
+  readonly ResourceUri?: string;
+  readonly OpsItemId?: _String245hoi0bkhvct;
+};
+
+export const _Error2ta5eu6j7p3c3 = Schema.Struct({
+  Message: Schema.optionalKey(Schema.String),
+  ResourceUri: Schema.optionalKey(Schema.String),
+  OpsItemId: Schema.optionalKey(_String245hoi0bkhvct),
+}).annotate({ identifier: "_Error2ta5eu6j7p3c3" });
+
+export type _String2j7q505u4whjf = string;
+
+export const _String2j7q505u4whjf = Schema.String.check(
+  Schema.isMinCodePoints(36).annotate({
+    expected: "a string with at least 36 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(36).annotate({
+    expected: "a string with at most 36 code points",
+    identifier: "_String2j7q505u4whjf",
+  }),
+);
+
+export type _String2qkf1jopzhaeg = string;
+
+export const _String2qkf1jopzhaeg = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
+    identifier: "_String2qkf1jopzhaeg",
+  }),
+);
+
+export type _String2io9ojqrfmmzb = string;
+
+export const _String2io9ojqrfmmzb = Schema.String.check(
+  Schema.isMinCodePoints(36).annotate({
+    expected: "a string with at least 36 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(36).annotate({
+      expected: "a string with at most 36 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      identifier: "_String2io9ojqrfmmzb",
+    }),
+  );
+
+export type _String2pox0cge86s9p = string;
+
+export const _String2pox0cge86s9p = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(256).annotate({
+    expected: "a string with at most 256 code points",
+    identifier: "_String2pox0cge86s9p",
+  }),
+);
+
+export type _String261bkc0ducdoz = string;
+
+export const _String261bkc0ducdoz = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(64).annotate({
+    expected: "a string with at most 64 code points",
+    identifier: "_String261bkc0ducdoz",
+  }),
+);
+
+export type _String2945j8q01e6f7 = string;
+
+export const _String2945j8q01e6f7 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
+      expected: "a string matching the RegExp ^(?!\\s*$).+$",
+      identifier: "_String2945j8q01e6f7",
+    }),
+  );
+
+export type _String2i6whvd7h7xz6 = string;
+
+export const _String2i6whvd7h7xz6 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
+      expected: "a string matching the RegExp ^(?!\\s*$).+$",
+      identifier: "_String2i6whvd7h7xz6",
+    }),
+  );
+
 export type RegistrationMetadataItem = {
-  readonly Key: string;
-  readonly Value: string;
+  readonly Key: _String2945j8q01e6f7;
+  readonly Value: _String2i6whvd7h7xz6;
 };
 
 export const RegistrationMetadataItem = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
-  Value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
+  Key: _String2945j8q01e6f7,
+  Value: _String2i6whvd7h7xz6,
 }).annotate({ identifier: "RegistrationMetadataItem" });
+
+export type _String24sjg152j98nf = string;
+
+export const _String24sjg152j98nf = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "u",
+    ),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    identifier: "_String24sjg152j98nf",
+  }),
+);
+
+export type _String2fit1utw01xk7 = string;
+
+export const _String2fit1utw01xk7 = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(250).annotate({
+    expected: "a string with at most 250 code points",
+    identifier: "_String2fit1utw01xk7",
+  }),
+);
+
+export type _String2bkkuw7g7xdsb = string;
+
+export const _String2bkkuw7g7xdsb = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
+    identifier: "_String2bkkuw7g7xdsb",
+  }),
+);
+
+export type _String2bpn2nfi6wjlr = string;
+
+export const _String2bpn2nfi6wjlr = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
+    identifier: "_String2bpn2nfi6wjlr",
+  }),
+);
 
 export type Parameters = {
   readonly [x: string]: globalThis.ReadonlyArray<string>;
@@ -123,35 +334,38 @@ export const Parameters = Schema.Record(
     }),
   );
 
+export type _String27ct35ir5wiy0 = string;
+
+export const _String27ct35ir5wiy0 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(163).annotate({
+      expected: "a string with at most 163 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^[\\p{L}\\p{Z}\\p{N}_.:/=\\-@]*$|resource-groups:ResourceTypeFilters|resource-groups:Name$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=\\-@]*$|resource-groups:ResourceTypeFilters|resource-groups:Name$",
+      identifier: "_String27ct35ir5wiy0",
+    }),
+  );
+
 export type Target = {
-  readonly Key?: string;
+  readonly Key?: _String27ct35ir5wiy0;
   readonly Values?: globalThis.ReadonlyArray<string>;
 };
 
 export const Target = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(163).annotate({
-          expected: "a string with at most 163 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\p{L}\\p{Z}\\p{N}_.:/=\\-@]*$|resource-groups:ResourceTypeFilters|resource-groups:Name$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=\\-@]*$|resource-groups:ResourceTypeFilters|resource-groups:Name$",
-        }),
-      ),
-  ),
+  Key: Schema.optionalKey(_String27ct35ir5wiy0),
   Values: Schema.optionalKey(
     Schema.Array(Schema.String)
       .check(
@@ -167,46 +381,68 @@ export const Target = Schema.Struct({
   ),
 }).annotate({ identifier: "Target" });
 
+export type _String2kf2le5wn1rwd = string;
+
+export const _String2kf2le5wn1rwd = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(256).annotate({
+    expected: "a string with at most 256 code points",
+    identifier: "_String2kf2le5wn1rwd",
+  }),
+);
+
+export type _String266rwvuenay6h = string;
+
+export const _String266rwvuenay6h = Schema.String.check(
+  Schema.isMinCodePoints(3).annotate({
+    expected: "a string with at least 3 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(20).annotate({
+    expected: "a string with at most 20 code points",
+    identifier: "_String266rwvuenay6h",
+  }),
+);
+
+export type _String2leb0usuqq44m = string;
+
+export const _String2leb0usuqq44m = Schema.String.check(
+  Schema.isMinCodePoints(3).annotate({
+    expected: "a string with at least 3 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(63).annotate({
+    expected: "a string with at most 63 code points",
+    identifier: "_String2leb0usuqq44m",
+  }),
+);
+
+export type _String2turubyrqqszd = string;
+
+export const _String2turubyrqqszd = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(500).annotate({
+    expected: "a string with at most 500 code points",
+    identifier: "_String2turubyrqqszd",
+  }),
+);
+
 export type S3OutputLocation = {
-  readonly OutputS3Region?: string;
-  readonly OutputS3BucketName?: string;
-  readonly OutputS3KeyPrefix?: string;
+  readonly OutputS3Region?: _String266rwvuenay6h;
+  readonly OutputS3BucketName?: _String2leb0usuqq44m;
+  readonly OutputS3KeyPrefix?: _String2turubyrqqszd;
 };
 
 export const S3OutputLocation = Schema.Struct({
-  OutputS3Region: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    ),
-  ),
-  OutputS3BucketName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(63).annotate({
-        expected: "a string with at most 63 code points",
-      }),
-    ),
-  ),
-  OutputS3KeyPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(500).annotate({
-        expected: "a string with at most 500 code points",
-      }),
-    ),
-  ),
+  OutputS3Region: Schema.optionalKey(_String266rwvuenay6h),
+  OutputS3BucketName: Schema.optionalKey(_String2leb0usuqq44m),
+  OutputS3KeyPrefix: Schema.optionalKey(_String2turubyrqqszd),
 }).annotate({ identifier: "S3OutputLocation" });
 
 export type InstanceAssociationOutputLocation = {
@@ -216,6 +452,74 @@ export type InstanceAssociationOutputLocation = {
 export const InstanceAssociationOutputLocation = Schema.Struct({
   S3Location: Schema.optionalKey(S3OutputLocation),
 }).annotate({ identifier: "InstanceAssociationOutputLocation" });
+
+export type _String2kvvxonmq9yow = string;
+
+export const _String2kvvxonmq9yow = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
+    identifier: "_String2kvvxonmq9yow",
+  }),
+);
+
+export type _String2ncufe0if9xvw = string;
+
+export const _String2ncufe0if9xvw = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(50).annotate({
+    expected: "a string with at most 50 code points",
+    identifier: "_String2ncufe0if9xvw",
+  }),
+);
+
+export type _String2kg5k1uhty2vw = string;
+
+export const _String2kg5k1uhty2vw = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(7).annotate({
+      expected: "a string with at most 7 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
+      identifier: "_String2kg5k1uhty2vw",
+    }),
+  );
+
+export type _String2chvl61ejrwuc = string;
+
+export const _String2chvl61ejrwuc = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(7).annotate({
+      expected: "a string with at most 7 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
+      identifier: "_String2chvl61ejrwuc",
+    }),
+  );
 
 export type AssociationComplianceSeverity =
   | "CRITICAL"
@@ -239,25 +543,49 @@ export const AssociationSyncCompliance = Schema.Literals([
   "MANUAL",
 ]).annotate({ identifier: "AssociationSyncCompliance" });
 
-export type Alarm = { readonly Name: string };
+export type _String2utryga1xctxd = string;
 
-export const Alarm = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const _String2utryga1xctxd = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(64).annotate({
+      expected: "a string with at most 64 code points",
     }),
   )
-    .check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
-}).annotate({ identifier: "Alarm" });
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@/-]+$", "u")).annotate({
+      expected: "a string matching the RegExp ^[\\w+=,.@/-]+$",
+      identifier: "_String2utryga1xctxd",
+    }),
+  );
+
+export type _String290vo3ektxwo7 = string;
+
+export const _String290vo3ektxwo7 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(255).annotate({
+      expected: "a string with at most 255 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
+      expected: "a string matching the RegExp ^(?!\\s*$).+$",
+      identifier: "_String290vo3ektxwo7",
+    }),
+  );
+
+export type Alarm = { readonly Name: _String290vo3ektxwo7 };
+
+export const Alarm = Schema.Struct({ Name: _String290vo3ektxwo7 }).annotate({
+  identifier: "Alarm",
+});
 
 export type AlarmConfiguration = {
   readonly IgnorePollAlarmFailure?: boolean;
@@ -281,18 +609,43 @@ export const AlarmConfiguration = Schema.Struct({
     ),
 }).annotate({ identifier: "AlarmConfiguration" });
 
+export type _String2mlnjcey042gw = string;
+
+export const _String2mlnjcey042gw = Schema.String.check(
+  Schema.isMinCodePoints(6).annotate({
+    expected: "a string with at least 6 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(68).annotate({
+      expected: "a string with at most 68 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^((ou-[a-z0-9]{4,32}-[a-z0-9]{8,32})|(\\d{12}))$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^((ou-[a-z0-9]{4,32}-[a-z0-9]{8,32})|(\\d{12}))$",
+      identifier: "_String2mlnjcey042gw",
+    }),
+  );
+
 export type TargetLocation = {
   readonly Accounts?: globalThis.ReadonlyArray<string>;
   readonly Regions?: globalThis.ReadonlyArray<string>;
-  readonly TargetLocationMaxConcurrency?: string;
-  readonly TargetLocationMaxErrors?: string;
-  readonly ExecutionRoleName?: string;
+  readonly TargetLocationMaxConcurrency?: _String2chvl61ejrwuc;
+  readonly TargetLocationMaxErrors?: _String2kg5k1uhty2vw;
+  readonly ExecutionRoleName?: _String2utryga1xctxd;
   readonly TargetLocationAlarmConfiguration?: AlarmConfiguration;
   readonly IncludeChildOrganizationUnits?: boolean;
-  readonly ExcludeAccounts?: globalThis.ReadonlyArray<string>;
+  readonly ExcludeAccounts?: globalThis.ReadonlyArray<_String2mlnjcey042gw>;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly TargetsMaxConcurrency?: string;
-  readonly TargetsMaxErrors?: string;
+  readonly TargetsMaxConcurrency?: _String2chvl61ejrwuc;
+  readonly TargetsMaxErrors?: _String2kg5k1uhty2vw;
 };
 
 export const TargetLocation = Schema.Struct({
@@ -322,96 +675,15 @@ export const TargetLocation = Schema.Struct({
         }),
       ),
   ),
-  TargetLocationMaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  TargetLocationMaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
-  ExecutionRoleName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@/-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@/-]+$",
-        }),
-      ),
-  ),
+  TargetLocationMaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  TargetLocationMaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
+  ExecutionRoleName: Schema.optionalKey(_String2utryga1xctxd),
   TargetLocationAlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
   IncludeChildOrganizationUnits: Schema.optionalKey(
     Schema.Boolean.annotate({ default: false }),
   ),
   ExcludeAccounts: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(6).annotate({
-          expected: "a string with at least 6 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(68).annotate({
-            expected: "a string with at most 68 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^((ou-[a-z0-9]{4,32}-[a-z0-9]{8,32})|(\\d{12}))$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^((ou-[a-z0-9]{4,32}-[a-z0-9]{8,32})|(\\d{12}))$",
-          }),
-        ),
-    )
+    Schema.Array(_String2mlnjcey042gw)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -436,68 +708,17 @@ export const TargetLocation = Schema.Struct({
         }),
       ),
   ),
-  TargetsMaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  TargetsMaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  TargetsMaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  TargetsMaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
 }).annotate({ identifier: "TargetLocation" });
 
 export type TargetMap = {
-  readonly [x: string]: globalThis.ReadonlyArray<string>;
+  readonly [x: string]: globalThis.ReadonlyArray<_String2ncufe0if9xvw>;
 };
 
 export const TargetMap = Schema.Record(
   Schema.String,
-  Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  )
+  Schema.Array(_String2ncufe0if9xvw)
     .check(
       Schema.isMinLength(0).annotate({
         expected: "a value with a length of at least 0",
@@ -536,6 +757,39 @@ export const TargetMap = Schema.Record(
     }),
   );
 
+export type _String24yy6zcsa2d46 = string;
+
+export const _String24yy6zcsa2d46 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(512).annotate({
+      expected: "a string with at most 512 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
+      identifier: "_String24yy6zcsa2d46",
+    }),
+  );
+
+export type _String2vm7z6pu1ebfq = string;
+
+export const _String2vm7z6pu1ebfq = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
+    identifier: "_String2vm7z6pu1ebfq",
+  }),
+);
+
 export type AssociationStatusName = "Pending" | "Success" | "Failed";
 
 export const AssociationStatusName = Schema.Literals([
@@ -544,11 +798,37 @@ export const AssociationStatusName = Schema.Literals([
   "Failed",
 ]).annotate({ identifier: "AssociationStatusName" });
 
+export type _String2oj2fnjykfzyz = string;
+
+export const _String2oj2fnjykfzyz = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(1024).annotate({
+    expected: "a string with at most 1024 code points",
+    identifier: "_String2oj2fnjykfzyz",
+  }),
+);
+
+export type _String2j11sd2yfddrc = string;
+
+export const _String2j11sd2yfddrc = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(1024).annotate({
+    expected: "a string with at most 1024 code points",
+    identifier: "_String2j11sd2yfddrc",
+  }),
+);
+
 export type AssociationStatus = {
   readonly Date: number;
   readonly Name: AssociationStatusName;
-  readonly Message: string;
-  readonly AdditionalInfo?: string;
+  readonly Message: _String2oj2fnjykfzyz;
+  readonly AdditionalInfo?: _String2j11sd2yfddrc;
 };
 
 export const AssociationStatus = Schema.Struct({
@@ -556,26 +836,8 @@ export const AssociationStatus = Schema.Struct({
     Schema.isFinite().annotate({ expected: "a finite number" }),
   ),
   Name: AssociationStatusName,
-  Message: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-  ),
-  AdditionalInfo: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  Message: _String2oj2fnjykfzyz,
+  AdditionalInfo: Schema.optionalKey(_String2j11sd2yfddrc),
 }).annotate({ identifier: "AssociationStatus" });
 
 export type AssociationStatusAggregatedCount = { readonly [x: string]: number };
@@ -606,6 +868,21 @@ export const AssociationOverview = Schema.Struct({
   ),
 }).annotate({ identifier: "AssociationOverview" });
 
+export type _String2969i62xvy3tu = string;
+
+export const _String2969i62xvy3tu = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "u",
+    ),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+    identifier: "_String2969i62xvy3tu",
+  }),
+);
+
 export type ExternalAlarmState = "UNKNOWN" | "ALARM";
 
 export const ExternalAlarmState = Schema.Literals([
@@ -614,49 +891,35 @@ export const ExternalAlarmState = Schema.Literals([
 ]).annotate({ identifier: "ExternalAlarmState" });
 
 export type AlarmStateInformation = {
-  readonly Name: string;
+  readonly Name: _String290vo3ektxwo7;
   readonly State: ExternalAlarmState;
 };
 
 export const AlarmStateInformation = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
+  Name: _String290vo3ektxwo7,
   State: ExternalAlarmState,
 }).annotate({ identifier: "AlarmStateInformation" });
 
 export type AssociationDescription = {
-  readonly Name?: string;
-  readonly InstanceId?: string;
-  readonly AssociationVersion?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
   readonly Date?: number;
   readonly LastUpdateAssociationDate?: number;
   readonly Status?: AssociationStatus;
   readonly Overview?: AssociationOverview;
-  readonly DocumentVersion?: string;
-  readonly AutomationTargetParameterName?: string;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly AutomationTargetParameterName?: _String2ncufe0if9xvw;
   readonly Parameters?: Parameters;
-  readonly AssociationId?: string;
+  readonly AssociationId?: _String2969i62xvy3tu;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly ScheduleExpression?: string;
+  readonly ScheduleExpression?: _String2kf2le5wn1rwd;
   readonly OutputLocation?: InstanceAssociationOutputLocation;
   readonly LastExecutionDate?: number;
   readonly LastSuccessfulExecutionDate?: number;
-  readonly AssociationName?: string;
-  readonly MaxErrors?: string;
-  readonly MaxConcurrency?: string;
+  readonly AssociationName?: _String2kvvxonmq9yow;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
   readonly ComplianceSeverity?: AssociationComplianceSeverity;
   readonly SyncCompliance?: AssociationSyncCompliance;
   readonly ApplyOnlyAtCronInterval?: boolean;
@@ -667,38 +930,13 @@ export type AssociationDescription = {
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
   readonly AlarmConfiguration?: AlarmConfiguration;
   readonly TriggeredAlarms?: globalThis.ReadonlyArray<AlarmStateInformation>;
-  readonly AssociationDispatchAssumeRole?: string;
+  readonly AssociationDispatchAssumeRole?: _String24yy6zcsa2d46;
 };
 
 export const AssociationDescription = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
   Date: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -711,41 +949,10 @@ export const AssociationDescription = Schema.Struct({
   ),
   Status: Schema.optionalKey(AssociationStatus),
   Overview: Schema.optionalKey(AssociationOverview),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  AutomationTargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  AutomationTargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
   Parameters: Schema.optionalKey(Parameters),
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -759,17 +966,7 @@ export const AssociationDescription = Schema.Struct({
         }),
       ),
   ),
-  ScheduleExpression: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  ScheduleExpression: Schema.optionalKey(_String2kf2le5wn1rwd),
   OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation),
   LastExecutionDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -781,58 +978,9 @@ export const AssociationDescription = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  AssociationName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
+  AssociationName: Schema.optionalKey(_String2kvvxonmq9yow),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
   ComplianceSeverity: Schema.optionalKey(AssociationComplianceSeverity),
   SyncCompliance: Schema.optionalKey(AssociationSyncCompliance),
   ApplyOnlyAtCronInterval: Schema.optionalKey(
@@ -907,43 +1055,27 @@ export const AssociationDescription = Schema.Struct({
         }),
       ),
   ),
-  AssociationDispatchAssumeRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
+  AssociationDispatchAssumeRole: Schema.optionalKey(_String24yy6zcsa2d46),
 }).annotate({ identifier: "AssociationDescription" });
 
+export type _Error2fx1rtorjqcs0 = { readonly Message?: string };
+
+export const _Error2fx1rtorjqcs0 = Schema.Struct({
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2fx1rtorjqcs0" });
+
 export type CreateAssociationBatchRequestEntry = {
-  readonly Name: string;
-  readonly InstanceId?: string;
+  readonly Name: _String2bkkuw7g7xdsb;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
   readonly Parameters?: Parameters;
-  readonly AutomationTargetParameterName?: string;
-  readonly DocumentVersion?: string;
+  readonly AutomationTargetParameterName?: _String2ncufe0if9xvw;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly ScheduleExpression?: string;
+  readonly ScheduleExpression?: _String2kf2le5wn1rwd;
   readonly OutputLocation?: InstanceAssociationOutputLocation;
-  readonly AssociationName?: string;
-  readonly MaxErrors?: string;
-  readonly MaxConcurrency?: string;
+  readonly AssociationName?: _String2kvvxonmq9yow;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
   readonly ComplianceSeverity?: AssociationComplianceSeverity;
   readonly SyncCompliance?: AssociationSyncCompliance;
   readonly ApplyOnlyAtCronInterval?: boolean;
@@ -956,45 +1088,11 @@ export type CreateAssociationBatchRequestEntry = {
 };
 
 export const CreateAssociationBatchRequestEntry = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
+  Name: _String2bkkuw7g7xdsb,
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
   Parameters: Schema.optionalKey(Parameters),
-  AutomationTargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  AutomationTargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -1008,70 +1106,11 @@ export const CreateAssociationBatchRequestEntry = Schema.Struct({
         }),
       ),
   ),
-  ScheduleExpression: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  ScheduleExpression: Schema.optionalKey(_String2kf2le5wn1rwd),
   OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation),
-  AssociationName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
+  AssociationName: Schema.optionalKey(_String2kvvxonmq9yow),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
   ComplianceSeverity: Schema.optionalKey(AssociationComplianceSeverity),
   SyncCompliance: Schema.optionalKey(AssociationSyncCompliance),
   ApplyOnlyAtCronInterval: Schema.optionalKey(
@@ -1153,53 +1192,152 @@ export const FailedCreateAssociation = Schema.Struct({
   Fault: Schema.optionalKey(Fault),
 }).annotate({ identifier: "FailedCreateAssociation" });
 
+export type _String2uwo0gdzbwdhb = string;
+
+export const _String2uwo0gdzbwdhb = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
+      identifier: "_String2uwo0gdzbwdhb",
+    }),
+  );
+
+export type _String2jc915ag8qu65 = string;
+
+export const _String2jc915ag8qu65 = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$",
+      identifier: "_String2jc915ag8qu65",
+    }),
+  );
+
+export type _String2ha84x7se5f69 = string;
+
+export const _String2ha84x7se5f69 = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(1024).annotate({
+      expected: "a string with at most 1024 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
+      identifier: "_String2ha84x7se5f69",
+    }),
+  );
+
+export type _String2pp1r2ttnfnnc = string;
+
+export const _String2pp1r2ttnfnnc = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      identifier: "_String2pp1r2ttnfnnc",
+    }),
+  );
+
+export type _String2iiatn3xwpmxu = string;
+
+export const _String2iiatn3xwpmxu = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
+      identifier: "_String2iiatn3xwpmxu",
+    }),
+  );
+
+export type _String22ugef22ugagu = string;
+
+export const _String22ugef22ugagu = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
+      identifier: "_String22ugef22ugagu",
+    }),
+  );
+
 export type AzureSubscription = {
-  readonly Id: string;
-  readonly DisplayName?: string;
+  readonly Id: _String2pp1r2ttnfnnc;
+  readonly DisplayName?: _String22ugef22ugagu;
 };
 
 export const AzureSubscription = Schema.Struct({
-  Id: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
+  Id: _String2pp1r2ttnfnnc,
+  DisplayName: Schema.optionalKey(_String22ugef22ugagu),
 }).annotate({ identifier: "AzureSubscription" });
 
 export type ConfigurationTargets = {
@@ -1226,96 +1364,18 @@ export const ConfigurationTargets = Schema.Union(
 ).annotate({ identifier: "ConfigurationTargets" });
 
 export type AzureConfiguration = {
-  readonly TenantId: string;
-  readonly TenantDisplayName?: string;
-  readonly ApplicationId: string;
-  readonly ApplicationDisplayName?: string;
+  readonly TenantId: _String2pp1r2ttnfnnc;
+  readonly TenantDisplayName?: _String2iiatn3xwpmxu;
+  readonly ApplicationId: _String2pp1r2ttnfnnc;
+  readonly ApplicationDisplayName?: _String2iiatn3xwpmxu;
   readonly Targets?: ConfigurationTargets;
 };
 
 export const AzureConfiguration = Schema.Struct({
-  TenantId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  TenantDisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
-  ApplicationId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ApplicationDisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
+  TenantId: _String2pp1r2ttnfnnc,
+  TenantDisplayName: Schema.optionalKey(_String2iiatn3xwpmxu),
+  ApplicationId: _String2pp1r2ttnfnnc,
+  ApplicationDisplayName: Schema.optionalKey(_String2iiatn3xwpmxu),
   Targets: Schema.optionalKey(ConfigurationTargets),
 }).annotate({ identifier: "AzureConfiguration" });
 
@@ -1332,59 +1392,125 @@ export const CloudConnectorConfiguration = Schema.Union(
   { mode: "oneOf" },
 ).annotate({ identifier: "CloudConnectorConfiguration" });
 
+export type _String22wxg9msc2k3t = string;
+
+export const _String22wxg9msc2k3t = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(512).annotate({
+      expected: "a string with at most 512 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:aws(-cn|-us-gov)?:config:([^:]+):\\d{12}:connector\\/.+$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:aws(-cn|-us-gov)?:config:([^:]+):\\d{12}:connector\\/.+$",
+      identifier: "_String22wxg9msc2k3t",
+    }),
+  );
+
+export type _String2goxnq60en505 = string;
+
+export const _String2goxnq60en505 = Schema.String.check(
+  Schema.isMinCodePoints(36).annotate({
+    expected: "a string with at least 36 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(36).annotate({
+      expected: "a string with at most 36 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      identifier: "_String2goxnq60en505",
+    }),
+  );
+
+export type _Error28vrbol0lckpj = {
+  readonly Message: string;
+  readonly ResourceId?: string;
+  readonly ResourceType?: string;
+  readonly QuotaCode: string;
+  readonly ServiceCode: string;
+};
+
+export const _Error28vrbol0lckpj = Schema.Struct({
+  Message: Schema.String,
+  ResourceId: Schema.optionalKey(Schema.String),
+  ResourceType: Schema.optionalKey(Schema.String),
+  QuotaCode: Schema.String,
+  ServiceCode: Schema.String,
+}).annotate({ identifier: "_Error28vrbol0lckpj" });
+
+export type _String28g7bvj0ipi4l = string;
+
+export const _String28g7bvj0ipi4l = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+    identifier: "_String28g7bvj0ipi4l",
+  }),
+);
+
+export type _String2avf9gde333cz = string;
+
+export const _String2avf9gde333cz = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
+      identifier: "_String2avf9gde333cz",
+    }),
+  );
+
+export type _String2kwd02795acby = string;
+
+export const _String2kwd02795acby = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
+    identifier: "_String2kwd02795acby",
+  }),
+);
+
 export type DocumentRequires = {
-  readonly Name: string;
-  readonly Version?: string;
-  readonly RequireType?: string;
-  readonly VersionName?: string;
+  readonly Name: _String2bkkuw7g7xdsb;
+  readonly Version?: _String2bpn2nfi6wjlr;
+  readonly RequireType?: _String2avf9gde333cz;
+  readonly VersionName?: _String2kwd02795acby;
 };
 
 export const DocumentRequires = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  Version: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  RequireType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-        }),
-      ),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
+  Name: _String2bkkuw7g7xdsb,
+  Version: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  RequireType: Schema.optionalKey(_String2avf9gde333cz),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
 }).annotate({ identifier: "DocumentRequires" });
 
 export type AttachmentsSourceKey =
@@ -1400,24 +1526,14 @@ export const AttachmentsSourceKey = Schema.Literals([
 
 export type AttachmentsSource = {
   readonly Key?: AttachmentsSourceKey;
-  readonly Values?: globalThis.ReadonlyArray<string>;
-  readonly Name?: string;
+  readonly Values?: globalThis.ReadonlyArray<_String2oj2fnjykfzyz>;
+  readonly Name?: _String2kvvxonmq9yow;
 };
 
 export const AttachmentsSource = Schema.Struct({
   Key: Schema.optionalKey(AttachmentsSourceKey),
   Values: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2oj2fnjykfzyz)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -1429,16 +1545,29 @@ export const AttachmentsSource = Schema.Struct({
         }),
       ),
   ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2kvvxonmq9yow),
 }).annotate({ identifier: "AttachmentsSource" });
+
+export type _String2vl1u3yzysm0d = string;
+
+export const _String2vl1u3yzysm0d = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(1024).annotate({
+      expected: "a string with at most 1024 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[\\w\\.\\-:\\/ ]*$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^[\\w\\.\\-:\\/ ]*$",
+      identifier: "_String2vl1u3yzysm0d",
+    }),
+  );
 
 export type DocumentType =
   | "Command"
@@ -1486,6 +1615,27 @@ export const DocumentFormat = Schema.Literals([
   "JSON",
   "TEXT",
 ]).annotate({ identifier: "DocumentFormat" });
+
+export type _String2lqoedcn90f86 = string;
+
+export const _String2lqoedcn90f86 = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(200).annotate({
+      expected: "a string with at most 200 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^\\/[\\w\\.\\-:\\/]*$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^\\/[\\w\\.\\-:\\/]*$",
+      identifier: "_String2lqoedcn90f86",
+    }),
+  );
 
 export type DocumentHashType = "Sha256" | "Sha1";
 
@@ -1537,18 +1687,21 @@ export const PlatformType = Schema.Literals([
   "MacOS",
 ]).annotate({ identifier: "PlatformType" });
 
-export type AttachmentInformation = { readonly Name?: string };
+export type _String2aia86mt98f1h = string;
+
+export const _String2aia86mt98f1h = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^([0-9]+)\\.([0-9]+)$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^([0-9]+)\\.([0-9]+)$",
+    identifier: "_String2aia86mt98f1h",
+  }),
+);
+
+export type AttachmentInformation = { readonly Name?: _String2kvvxonmq9yow };
 
 export const AttachmentInformation = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2kvvxonmq9yow),
 }).annotate({ identifier: "AttachmentInformation" });
 
 export type ReviewStatus = "APPROVED" | "NOT_REVIEWED" | "PENDING" | "REJECTED";
@@ -1560,10 +1713,31 @@ export const ReviewStatus = Schema.Literals([
   "REJECTED",
 ]).annotate({ identifier: "ReviewStatus" });
 
+export type _String209x1wc8btphj = string;
+
+export const _String209x1wc8btphj = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(50).annotate({
+      expected: "a string with at most 50 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
+      identifier: "_String209x1wc8btphj",
+    }),
+  );
+
 export type ReviewInformation = {
   readonly ReviewedTime?: number;
   readonly Status?: ReviewStatus;
-  readonly Reviewer?: string;
+  readonly Reviewer?: _String209x1wc8btphj;
 };
 
 export const ReviewInformation = Schema.Struct({
@@ -1573,111 +1747,62 @@ export const ReviewInformation = Schema.Struct({
     ),
   ),
   Status: Schema.optionalKey(ReviewStatus),
-  Reviewer: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-        }),
-      ),
-  ),
+  Reviewer: Schema.optionalKey(_String209x1wc8btphj),
 }).annotate({ identifier: "ReviewInformation" });
+
+export type _String2hxd0o9c7m80u = string;
+
+export const _String2hxd0o9c7m80u = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(128).annotate({
+    expected: "a string with at most 128 code points",
+    identifier: "_String2hxd0o9c7m80u",
+  }),
+);
 
 export type DocumentDescription = {
   readonly Sha1?: string;
-  readonly Hash?: string;
+  readonly Hash?: _String2pox0cge86s9p;
   readonly HashType?: DocumentHashType;
-  readonly Name?: string;
-  readonly DisplayName?: string;
-  readonly VersionName?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
+  readonly DisplayName?: _String2vl1u3yzysm0d;
+  readonly VersionName?: _String2kwd02795acby;
   readonly Owner?: string;
   readonly CreatedDate?: number;
   readonly Status?: DocumentStatus;
   readonly StatusInformation?: string;
-  readonly DocumentVersion?: string;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Description?: string;
   readonly Parameters?: globalThis.ReadonlyArray<DocumentParameter>;
   readonly PlatformTypes?: globalThis.ReadonlyArray<PlatformType>;
   readonly DocumentType?: DocumentType;
-  readonly SchemaVersion?: string;
-  readonly LatestVersion?: string;
-  readonly DefaultVersion?: string;
+  readonly SchemaVersion?: _String2aia86mt98f1h;
+  readonly LatestVersion?: _String2bpn2nfi6wjlr;
+  readonly DefaultVersion?: _String2bpn2nfi6wjlr;
   readonly DocumentFormat?: DocumentFormat;
-  readonly TargetType?: string;
+  readonly TargetType?: _String2lqoedcn90f86;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly AttachmentsInformation?: globalThis.ReadonlyArray<AttachmentInformation>;
   readonly Requires?: globalThis.ReadonlyArray<DocumentRequires>;
   readonly Author?: string;
   readonly ReviewInformation?: globalThis.ReadonlyArray<ReviewInformation>;
-  readonly ApprovedVersion?: string;
-  readonly PendingReviewVersion?: string;
+  readonly ApprovedVersion?: _String2bpn2nfi6wjlr;
+  readonly PendingReviewVersion?: _String2bpn2nfi6wjlr;
   readonly ReviewStatus?: ReviewStatus;
-  readonly Category?: globalThis.ReadonlyArray<string>;
-  readonly CategoryEnum?: globalThis.ReadonlyArray<string>;
+  readonly Category?: globalThis.ReadonlyArray<_String2hxd0o9c7m80u>;
+  readonly CategoryEnum?: globalThis.ReadonlyArray<_String2hxd0o9c7m80u>;
 };
 
 export const DocumentDescription = Schema.Struct({
   Sha1: Schema.optionalKey(Schema.String),
-  Hash: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  Hash: Schema.optionalKey(_String2pox0cge86s9p),
   HashType: Schema.optionalKey(DocumentHashType),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w\\.\\-:\\/ ]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w\\.\\-:\\/ ]*$",
-        }),
-      ),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
+  DisplayName: Schema.optionalKey(_String2vl1u3yzysm0d),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
   Owner: Schema.optionalKey(Schema.String),
   CreatedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -1686,69 +1811,16 @@ export const DocumentDescription = Schema.Struct({
   ),
   Status: Schema.optionalKey(DocumentStatus),
   StatusInformation: Schema.optionalKey(Schema.String),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Description: Schema.optionalKey(Schema.String),
   Parameters: Schema.optionalKey(Schema.Array(DocumentParameter)),
   PlatformTypes: Schema.optionalKey(Schema.Array(PlatformType)),
   DocumentType: Schema.optionalKey(DocumentType),
-  SchemaVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([0-9]+)\\.([0-9]+)$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([0-9]+)\\.([0-9]+)$",
-      }),
-    ),
-  ),
-  LatestVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  DefaultVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  SchemaVersion: Schema.optionalKey(_String2aia86mt98f1h),
+  LatestVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  DefaultVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   DocumentFormat: Schema.optionalKey(DocumentFormat),
-  TargetType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/[\\w\\.\\-:\\/]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/[\\w\\.\\-:\\/]*$",
-        }),
-      ),
-  ),
+  TargetType: Schema.optionalKey(_String2lqoedcn90f86),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -1780,39 +1852,11 @@ export const DocumentDescription = Schema.Struct({
       }),
     ),
   ),
-  ApprovedVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  PendingReviewVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  ApprovedVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  PendingReviewVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   ReviewStatus: Schema.optionalKey(ReviewStatus),
   Category: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2hxd0o9c7m80u)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -1825,17 +1869,7 @@ export const DocumentDescription = Schema.Struct({
       ),
   ),
   CategoryEnum: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2hxd0o9c7m80u)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -1849,6 +1883,114 @@ export const DocumentDescription = Schema.Struct({
   ),
 }).annotate({ identifier: "DocumentDescription" });
 
+export type _Error2l11dmbu3back = { readonly Message?: string };
+
+export const _Error2l11dmbu3back = Schema.Struct({
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2l11dmbu3back" });
+
+export type _String2nx6xg2xzc1zu = string;
+
+export const _String2nx6xg2xzc1zu = Schema.String.check(
+  Schema.isMinCodePoints(3).annotate({
+    expected: "a string with at least 3 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
+      identifier: "_String2nx6xg2xzc1zu",
+    }),
+  );
+
+export type _String20m4c9l9ycc12 = string;
+
+export const _String20m4c9l9ycc12 = Schema.String.annotate({
+  format: "password",
+})
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+      identifier: "_String20m4c9l9ycc12",
+    }),
+  );
+
+export type _String2929ogn0ivgec = string;
+
+export const _String2929ogn0ivgec = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(64).annotate({
+    expected: "a string with at most 64 code points",
+    identifier: "_String2929ogn0ivgec",
+  }),
+);
+
+export type _String2k3qurwjhgove = string;
+
+export const _String2k3qurwjhgove = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(20).annotate({
+      expected: "a string with at most 20 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u")).annotate({
+      expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
+      identifier: "_String2k3qurwjhgove",
+    }),
+  );
+
+export type _String2rfhqxruigftz = string;
+
+export const _String2rfhqxruigftz = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[\\s\\S]*\\S[\\s\\S]*$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^[\\s\\S]*\\S[\\s\\S]*$",
+      identifier: "_String2rfhqxruigftz",
+    }),
+  );
+
+export type _String2lhyat1fsp5a0 = string;
+
+export const _String2lhyat1fsp5a0 = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^[\\s\\S]*\\S[\\s\\S]*$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^[\\s\\S]*\\S[\\s\\S]*$",
+    identifier: "_String2lhyat1fsp5a0",
+  }),
+);
+
 export type OpsItemDataType = "SearchableString" | "String";
 
 export const OpsItemDataType = Schema.Literals([
@@ -1857,20 +1999,12 @@ export const OpsItemDataType = Schema.Literals([
 ]).annotate({ identifier: "OpsItemDataType" });
 
 export type OpsItemDataValue = {
-  readonly Value?: string;
+  readonly Value?: _String2lhyat1fsp5a0;
   readonly Type?: OpsItemDataType;
 };
 
 export const OpsItemDataValue = Schema.Struct({
-  Value: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[\\s\\S]*\\S[\\s\\S]*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[\\s\\S]*\\S[\\s\\S]*$",
-      }),
-    ),
-  ),
+  Value: Schema.optionalKey(_String2lhyat1fsp5a0),
   Type: Schema.optionalKey(OpsItemDataType),
 }).annotate({ identifier: "OpsItemDataValue" });
 
@@ -1914,20 +2048,105 @@ export const RelatedOpsItem = Schema.Struct({
   OpsItemId: Schema.String,
 }).annotate({ identifier: "RelatedOpsItem" });
 
-export type MetadataValue = { readonly Value?: string };
+export type _String1z2imady4srvw = string;
+
+export const _String1z2imady4srvw = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(1024).annotate({
+      expected: "a string with at most 1024 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
+      expected: "a string matching the RegExp ^(?!\\s*$).+$",
+      identifier: "_String1z2imady4srvw",
+    }),
+  );
+
+export type _String2pydog45v88jz = string;
+
+export const _String2pydog45v88jz = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(64).annotate({
+      expected: "a string with at most 64 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
+      expected: "a string matching the RegExp ^(?!\\s*$).+$",
+      identifier: "_String2pydog45v88jz",
+    }),
+  );
+
+export type _String2jphbukvqy1hw = string;
+
+export const _String2jphbukvqy1hw = Schema.String.check(
+  Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")).annotate({
+    expected: "a string matching the RegExp ^[0-9]{12}$",
+    identifier: "_String2jphbukvqy1hw",
+  }),
+);
+
+export type _String1yohnmeuzcop9 = string;
+
+export const _String1yohnmeuzcop9 = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
+      identifier: "_String1yohnmeuzcop9",
+    }),
+  );
+
+export type _Error26tg8ankkf1ay = {
+  readonly Message?: string;
+  readonly OpsItemId?: string;
+};
+
+export const _Error26tg8ankkf1ay = Schema.Struct({
+  Message: Schema.optionalKey(Schema.String),
+  OpsItemId: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error26tg8ankkf1ay" });
+
+export type _String2c6uju5h3pial = string;
+
+export const _String2c6uju5h3pial = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(4096).annotate({
+    expected: "a string with at most 4096 code points",
+    identifier: "_String2c6uju5h3pial",
+  }),
+);
+
+export type MetadataValue = { readonly Value?: _String2c6uju5h3pial };
 
 export const MetadataValue = Schema.Struct({
-  Value: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  ),
+  Value: Schema.optionalKey(_String2c6uju5h3pial),
 }).annotate({ identifier: "MetadataValue" });
 
 export type MetadataMap = { readonly [x: string]: MetadataValue };
@@ -1967,6 +2186,37 @@ export const MetadataMap = Schema.Record(Schema.String, MetadataValue)
       identifier: "MetadataMap",
     }),
   );
+
+export type _String2wxi712w4409b = string;
+
+export const _String2wxi712w4409b = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(1011).annotate({
+      expected: "a string with at most 1011 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
+      identifier: "_String2wxi712w4409b",
+    }),
+  );
+
+export type _Error2ppvw460fl6gx = { readonly message?: string };
+
+export const _Error2ppvw460fl6gx = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2ppvw460fl6gx" });
 
 export type OperatingSystem =
   | "WINDOWS"
@@ -2048,22 +2298,12 @@ export const PatchFilterKey = Schema.Literals([
 
 export type PatchFilter = {
   readonly Key: PatchFilterKey;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<_String2929ogn0ivgec>;
 };
 
 export const PatchFilter = Schema.Struct({
   Key: PatchFilterKey,
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  )
+  Values: Schema.Array(_String2929ogn0ivgec)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -2111,11 +2351,24 @@ export const PatchComplianceLevel = Schema.Literals([
   "UNSPECIFIED",
 ]).annotate({ identifier: "PatchComplianceLevel" });
 
+export type _String250kh7qy31oxs = string;
+
+export const _String250kh7qy31oxs = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(10).annotate({
+    expected: "a string with at most 10 code points",
+    identifier: "_String250kh7qy31oxs",
+  }),
+);
+
 export type PatchRule = {
   readonly PatchFilterGroup: PatchFilterGroup;
   readonly ComplianceLevel?: PatchComplianceLevel;
   readonly ApproveAfterDays?: number;
-  readonly ApproveUntilDate?: string;
+  readonly ApproveUntilDate?: _String250kh7qy31oxs;
   readonly EnableNonSecurity?: boolean;
 };
 
@@ -2136,17 +2389,7 @@ export const PatchRule = Schema.Struct({
         }),
       ),
   ),
-  ApproveUntilDate: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(10).annotate({
-        expected: "a string with at most 10 code points",
-      }),
-    ),
-  ),
+  ApproveUntilDate: Schema.optionalKey(_String250kh7qy31oxs),
   EnableNonSecurity: Schema.optionalKey(Schema.Boolean),
 }).annotate({ identifier: "PatchRule" });
 
@@ -2168,6 +2411,19 @@ export const PatchRuleGroup = Schema.Struct({
     ),
 }).annotate({ identifier: "PatchRuleGroup" });
 
+export type _String2vx6qll5h6avf = string;
+
+export const _String2vx6qll5h6avf = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(100).annotate({
+    expected: "a string with at most 100 code points",
+    identifier: "_String2vx6qll5h6avf",
+  }),
+);
+
 export type PatchAction = "ALLOW_AS_DEPENDENCY" | "BLOCK";
 
 export const PatchAction = Schema.Literals([
@@ -2175,31 +2431,56 @@ export const PatchAction = Schema.Literals([
   "BLOCK",
 ]).annotate({ identifier: "PatchAction" });
 
+export type _String1yinpetc0iqs7 = string;
+
+export const _String1yinpetc0iqs7 = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,50}$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,50}$",
+    identifier: "_String1yinpetc0iqs7",
+  }),
+);
+
+export type _String2b51q9tud948o = string;
+
+export const _String2b51q9tud948o = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(128).annotate({
+    expected: "a string with at most 128 code points",
+    identifier: "_String2b51q9tud948o",
+  }),
+);
+
+export type _String27nq2a7372cnb = string;
+
+export const _String27nq2a7372cnb = Schema.String.annotate({
+  format: "password",
+})
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(1024).annotate({
+      expected: "a string with at most 1024 code points",
+      identifier: "_String27nq2a7372cnb",
+    }),
+  );
+
 export type PatchSource = {
-  readonly Name: string;
-  readonly Products: globalThis.ReadonlyArray<string>;
-  readonly Configuration: string;
+  readonly Name: _String1yinpetc0iqs7;
+  readonly Products: globalThis.ReadonlyArray<_String2b51q9tud948o>;
+  readonly Configuration: _String27nq2a7372cnb;
 };
 
 export const PatchSource = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,50}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,50}$",
-    }),
-  ),
-  Products: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  )
+  Name: _String1yinpetc0iqs7,
+  Products: Schema.Array(_String2b51q9tud948o)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -2210,17 +2491,7 @@ export const PatchSource = Schema.Struct({
         expected: "a value with a length of at most 20",
       }),
     ),
-  Configuration: Schema.String.annotate({ format: "password" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
+  Configuration: _String27nq2a7372cnb,
 }).annotate({ identifier: "PatchSource" });
 
 export type PatchComplianceStatus = "COMPLIANT" | "NON_COMPLIANT";
@@ -2230,134 +2501,130 @@ export const PatchComplianceStatus = Schema.Literals([
   "NON_COMPLIANT",
 ]).annotate({ identifier: "PatchComplianceStatus" });
 
+export type _String2t5qlhd4jl9a4 = string;
+
+export const _String2t5qlhd4jl9a4 = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
+      identifier: "_String2t5qlhd4jl9a4",
+    }),
+  );
+
+export type _String2qo1dm7yw2p9q = string;
+
+export const _String2qo1dm7yw2p9q = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(2048).annotate({
+    expected: "a string with at most 2048 code points",
+    identifier: "_String2qo1dm7yw2p9q",
+  }),
+);
+
 export type ResourceDataSyncS3Format = "JsonSerDe";
 
 export const ResourceDataSyncS3Format = Schema.Literal("JsonSerDe").annotate({
   identifier: "ResourceDataSyncS3Format",
 });
 
+export type _String2ti81dd74idax = string;
+
+export const _String2ti81dd74idax = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(512).annotate({
+      expected: "a string with at most 512 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^arn:", "u")).annotate({
+      expected: "a string matching the RegExp ^arn:",
+      identifier: "_String2ti81dd74idax",
+    }),
+  );
+
 export type ResourceDataSyncDestinationDataSharing = {
-  readonly DestinationDataSharingType?: string;
+  readonly DestinationDataSharingType?: _String2929ogn0ivgec;
 };
 
 export const ResourceDataSyncDestinationDataSharing = Schema.Struct({
-  DestinationDataSharingType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  DestinationDataSharingType: Schema.optionalKey(_String2929ogn0ivgec),
 }).annotate({ identifier: "ResourceDataSyncDestinationDataSharing" });
 
 export type ResourceDataSyncS3Destination = {
-  readonly BucketName: string;
-  readonly Prefix?: string;
+  readonly BucketName: _String2qo1dm7yw2p9q;
+  readonly Prefix?: _String2kf2le5wn1rwd;
   readonly SyncFormat: ResourceDataSyncS3Format;
-  readonly Region: string;
-  readonly AWSKMSKeyARN?: string;
+  readonly Region: _String2929ogn0ivgec;
+  readonly AWSKMSKeyARN?: _String2ti81dd74idax;
   readonly DestinationDataSharing?: ResourceDataSyncDestinationDataSharing;
 };
 
 export const ResourceDataSyncS3Destination = Schema.Struct({
-  BucketName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Prefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  BucketName: _String2qo1dm7yw2p9q,
+  Prefix: Schema.optionalKey(_String2kf2le5wn1rwd),
   SyncFormat: ResourceDataSyncS3Format,
-  Region: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  AWSKMSKeyARN: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^arn:", "u")).annotate({
-          expected: "a string matching the RegExp ^arn:",
-        }),
-      ),
-  ),
+  Region: _String2929ogn0ivgec,
+  AWSKMSKeyARN: Schema.optionalKey(_String2ti81dd74idax),
   DestinationDataSharing: Schema.optionalKey(
     ResourceDataSyncDestinationDataSharing,
   ),
 }).annotate({ identifier: "ResourceDataSyncS3Destination" });
 
+export type _String2e8ciqzzg6t8g = string;
+
+export const _String2e8ciqzzg6t8g = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$",
+      identifier: "_String2e8ciqzzg6t8g",
+    }),
+  );
+
 export type ResourceDataSyncOrganizationalUnit = {
-  readonly OrganizationalUnitId?: string;
+  readonly OrganizationalUnitId?: _String2e8ciqzzg6t8g;
 };
 
 export const ResourceDataSyncOrganizationalUnit = Schema.Struct({
-  OrganizationalUnitId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$",
-        }),
-      ),
-  ),
+  OrganizationalUnitId: Schema.optionalKey(_String2e8ciqzzg6t8g),
 }).annotate({ identifier: "ResourceDataSyncOrganizationalUnit" });
 
 export type ResourceDataSyncAwsOrganizationsSource = {
-  readonly OrganizationSourceType: string;
+  readonly OrganizationSourceType: _String2929ogn0ivgec;
   readonly OrganizationalUnits?: globalThis.ReadonlyArray<ResourceDataSyncOrganizationalUnit>;
 };
 
 export const ResourceDataSyncAwsOrganizationsSource = Schema.Struct({
-  OrganizationSourceType: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
+  OrganizationSourceType: _String2929ogn0ivgec,
   OrganizationalUnits: Schema.optionalKey(
     Schema.Array(ResourceDataSyncOrganizationalUnit)
       .check(
@@ -2374,37 +2641,19 @@ export const ResourceDataSyncAwsOrganizationsSource = Schema.Struct({
 }).annotate({ identifier: "ResourceDataSyncAwsOrganizationsSource" });
 
 export type ResourceDataSyncSource = {
-  readonly SourceType: string;
+  readonly SourceType: _String2929ogn0ivgec;
   readonly AwsOrganizationsSource?: ResourceDataSyncAwsOrganizationsSource;
-  readonly SourceRegions: globalThis.ReadonlyArray<string>;
+  readonly SourceRegions: globalThis.ReadonlyArray<_String2929ogn0ivgec>;
   readonly IncludeFutureRegions?: boolean;
   readonly EnableAllOpsDataSources?: boolean;
 };
 
 export const ResourceDataSyncSource = Schema.Struct({
-  SourceType: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
+  SourceType: _String2929ogn0ivgec,
   AwsOrganizationsSource: Schema.optionalKey(
     ResourceDataSyncAwsOrganizationsSource,
   ),
-  SourceRegions: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SourceRegions: Schema.Array(_String2929ogn0ivgec),
   IncludeFutureRegions: Schema.optionalKey(
     Schema.Boolean.annotate({ default: false }),
   ),
@@ -2413,6 +2662,31 @@ export const ResourceDataSyncSource = Schema.Struct({
   ),
 }).annotate({ identifier: "ResourceDataSyncSource" });
 
+export type _Error2abqldeeuws7w = { readonly SyncName?: _String2929ogn0ivgec };
+
+export const _Error2abqldeeuws7w = Schema.Struct({
+  SyncName: Schema.optionalKey(_String2929ogn0ivgec),
+}).annotate({ identifier: "_Error2abqldeeuws7w" });
+
+export type _String21plaeubeztwq = string;
+
+export const _String21plaeubeztwq = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(100).annotate({
+      expected: "a string with at most 100 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^(AWS|Custom):.*$", "u")).annotate({
+      expected: "a string matching the RegExp ^(AWS|Custom):.*$",
+      identifier: "_String21plaeubeztwq",
+    }),
+  );
+
 export type InventorySchemaDeleteOption = "DisableSchema" | "DeleteSchema";
 
 export const InventorySchemaDeleteOption = Schema.Literals([
@@ -2420,22 +2694,40 @@ export const InventorySchemaDeleteOption = Schema.Literals([
   "DeleteSchema",
 ]).annotate({ identifier: "InventorySchemaDeleteOption" });
 
+export type _String2upskh0vyurbt = string;
+
+export const _String2upskh0vyurbt = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+      "u",
+    ),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+    identifier: "_String2upskh0vyurbt",
+  }),
+);
+
+export type _String2u8l5u4tsvwtj = string;
+
+export const _String2u8l5u4tsvwtj = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^([0-9]{1,6})(\\.[0-9]{1,6})$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^([0-9]{1,6})(\\.[0-9]{1,6})$",
+    identifier: "_String2u8l5u4tsvwtj",
+  }),
+);
+
 export type InventoryDeletionSummaryItem = {
-  readonly Version?: string;
+  readonly Version?: _String2u8l5u4tsvwtj;
   readonly Count?: number;
   readonly RemainingCount?: number;
 };
 
 export const InventoryDeletionSummaryItem = Schema.Struct({
-  Version: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([0-9]{1,6})(\\.[0-9]{1,6})$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([0-9]{1,6})(\\.[0-9]{1,6})$",
-      }),
-    ),
-  ),
+  Version: Schema.optionalKey(_String2u8l5u4tsvwtj),
   Count: Schema.optionalKey(
     Schema.Number.annotate({ default: 0, format: "int32" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
@@ -2468,12 +2760,84 @@ export const InventoryDeletionSummary = Schema.Struct({
   SummaryItems: Schema.optionalKey(Schema.Array(InventoryDeletionSummaryItem)),
 }).annotate({ identifier: "InventoryDeletionSummary" });
 
+export type _Error2s3131nevqg9a = {
+  readonly SyncName?: _String2929ogn0ivgec;
+  readonly SyncType?: _String2929ogn0ivgec;
+  readonly Message?: string;
+};
+
+export const _Error2s3131nevqg9a = Schema.Struct({
+  SyncName: Schema.optionalKey(_String2929ogn0ivgec),
+  SyncType: Schema.optionalKey(_String2929ogn0ivgec),
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2s3131nevqg9a" });
+
+export type _String299ebkphquevw = string;
+
+export const _String299ebkphquevw = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(2048).annotate({
+    expected: "a string with at most 2048 code points",
+    identifier: "_String299ebkphquevw",
+  }),
+);
+
 export type DeletionMode = "RemoveSharing" | "RollbackMigration";
 
 export const DeletionMode = Schema.Literals([
   "RemoveSharing",
   "RollbackMigration",
 ]).annotate({ identifier: "DeletionMode" });
+
+export type _String2ii6ebyw3ek8h = string;
+
+export const _String2ii6ebyw3ek8h = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(124).annotate({
+      expected: "a string with at most 124 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^(^mi-[0-9a-f]{17}$)|(^eks_c:[0-9A-Za-z][A-Za-z0-9\\-_]{0,99}_\\w{17}$)$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^(^mi-[0-9a-f]{17}$)|(^eks_c:[0-9A-Za-z][A-Za-z0-9\\-_]{0,99}_\\w{17}$)$",
+      identifier: "_String2ii6ebyw3ek8h",
+    }),
+  );
+
+export type _String2a386y6djzdd5 = string;
+
+export const _String2a386y6djzdd5 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+      identifier: "_String2a386y6djzdd5",
+    }),
+  );
 
 export type DescribeActivationsFilterKeys =
   | "ActivationIds"
@@ -2497,10 +2861,10 @@ export const DescribeActivationsFilter = Schema.Struct({
 }).annotate({ identifier: "DescribeActivationsFilter" });
 
 export type Activation = {
-  readonly ActivationId?: string;
-  readonly Description?: string;
-  readonly DefaultInstanceName?: string;
-  readonly IamRole?: string;
+  readonly ActivationId?: _String24sjg152j98nf;
+  readonly Description?: _String2pox0cge86s9p;
+  readonly DefaultInstanceName?: _String1yg13l2uke3v5;
+  readonly IamRole?: _String261bkc0ducdoz;
   readonly RegistrationLimit?: number;
   readonly RegistrationsCount?: number;
   readonly ExpirationDate?: number;
@@ -2510,61 +2874,10 @@ export type Activation = {
 };
 
 export const Activation = Schema.Struct({
-  ActivationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  DefaultInstanceName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  ),
-  IamRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  ActivationId: Schema.optionalKey(_String24sjg152j98nf),
+  Description: Schema.optionalKey(_String2pox0cge86s9p),
+  DefaultInstanceName: Schema.optionalKey(_String1yg13l2uke3v5),
+  IamRole: Schema.optionalKey(_String261bkc0ducdoz),
   RegistrationLimit: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -2632,44 +2945,30 @@ export const AssociationExecutionTargetsFilterKey = Schema.Literals([
 
 export type AssociationExecutionTargetsFilter = {
   readonly Key: AssociationExecutionTargetsFilterKey;
-  readonly Value: string;
+  readonly Value: _String28g7bvj0ipi4l;
 };
 
 export const AssociationExecutionTargetsFilter = Schema.Struct({
   Key: AssociationExecutionTargetsFilterKey,
-  Value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
+  Value: _String28g7bvj0ipi4l,
 }).annotate({ identifier: "AssociationExecutionTargetsFilter" });
 
 export type OutputSource = {
-  readonly OutputSourceId?: string;
+  readonly OutputSourceId?: _String2j7q505u4whjf;
   readonly OutputSourceType?: string;
 };
 
 export const OutputSource = Schema.Struct({
-  OutputSourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  OutputSourceId: Schema.optionalKey(_String2j7q505u4whjf),
   OutputSourceType: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "OutputSource" });
 
 export type AssociationExecutionTarget = {
-  readonly AssociationId?: string;
-  readonly AssociationVersion?: string;
-  readonly ExecutionId?: string;
-  readonly ResourceId?: string;
-  readonly ResourceType?: string;
+  readonly AssociationId?: _String2969i62xvy3tu;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
+  readonly ExecutionId?: _String2969i62xvy3tu;
+  readonly ResourceId?: _String2vx6qll5h6avf;
+  readonly ResourceType?: _String2ncufe0if9xvw;
   readonly Status?: string;
   readonly DetailedStatus?: string;
   readonly LastExecutionDate?: number;
@@ -2677,63 +2976,11 @@ export type AssociationExecutionTarget = {
 };
 
 export const AssociationExecutionTarget = Schema.Struct({
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
-  ExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
-  ResourceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
+  ExecutionId: Schema.optionalKey(_String2969i62xvy3tu),
+  ResourceId: Schema.optionalKey(_String2vx6qll5h6avf),
+  ResourceType: Schema.optionalKey(_String2ncufe0if9xvw),
   Status: Schema.optionalKey(Schema.String),
   DetailedStatus: Schema.optionalKey(Schema.String),
   LastExecutionDate: Schema.optionalKey(
@@ -2768,24 +3015,20 @@ export const AssociationFilterOperatorType = Schema.Literals([
 
 export type AssociationExecutionFilter = {
   readonly Key: AssociationExecutionFilterKey;
-  readonly Value: string;
+  readonly Value: _String28g7bvj0ipi4l;
   readonly Type: AssociationFilterOperatorType;
 };
 
 export const AssociationExecutionFilter = Schema.Struct({
   Key: AssociationExecutionFilterKey,
-  Value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
+  Value: _String28g7bvj0ipi4l,
   Type: AssociationFilterOperatorType,
 }).annotate({ identifier: "AssociationExecutionFilter" });
 
 export type AssociationExecution = {
-  readonly AssociationId?: string;
-  readonly AssociationVersion?: string;
-  readonly ExecutionId?: string;
+  readonly AssociationId?: _String2969i62xvy3tu;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
+  readonly ExecutionId?: _String2969i62xvy3tu;
   readonly Status?: string;
   readonly DetailedStatus?: string;
   readonly CreatedTime?: number;
@@ -2796,41 +3039,9 @@ export type AssociationExecution = {
 };
 
 export const AssociationExecution = Schema.Struct({
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
-  ExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
+  ExecutionId: Schema.optionalKey(_String2969i62xvy3tu),
   Status: Schema.optionalKey(Schema.String),
   DetailedStatus: Schema.optionalKey(Schema.String),
   CreatedTime: Schema.optionalKey(
@@ -2889,24 +3100,27 @@ export const AutomationExecutionFilterKey = Schema.Literals([
   "OpsItemId",
 ]).annotate({ identifier: "AutomationExecutionFilterKey" });
 
+export type _String2dtfu58ixpnzi = string;
+
+export const _String2dtfu58ixpnzi = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(150).annotate({
+    expected: "a string with at most 150 code points",
+    identifier: "_String2dtfu58ixpnzi",
+  }),
+);
+
 export type AutomationExecutionFilter = {
   readonly Key: AutomationExecutionFilterKey;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<_String2dtfu58ixpnzi>;
 };
 
 export const AutomationExecutionFilter = Schema.Struct({
   Key: AutomationExecutionFilterKey,
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(150).annotate({
-        expected: "a string with at most 150 code points",
-      }),
-    ),
-  )
+  Values: Schema.Array(_String2dtfu58ixpnzi)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -2962,23 +3176,26 @@ export const AutomationExecutionStatus = Schema.Literals([
   "Exited",
 ]).annotate({ identifier: "AutomationExecutionStatus" });
 
+export type _String20qavqenj0cma = string;
+
+export const _String20qavqenj0cma = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(512).annotate({
+    expected: "a string with at most 512 code points",
+    identifier: "_String20qavqenj0cma",
+  }),
+);
+
 export type AutomationParameterMap = {
-  readonly [x: string]: globalThis.ReadonlyArray<string>;
+  readonly [x: string]: globalThis.ReadonlyArray<_String20qavqenj0cma>;
 };
 
 export const AutomationParameterMap = Schema.Record(
   Schema.String,
-  Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  )
+  Schema.Array(_String20qavqenj0cma)
     .check(
       Schema.isMinLength(0).annotate({
         expected: "a value with a length of at least 0",
@@ -3040,6 +3257,21 @@ export const AutomationType = Schema.Literals([
   "Local",
 ]).annotate({ identifier: "AutomationType" });
 
+export type _String2r0ui6dwb3znm = string;
+
+export const _String2r0ui6dwb3znm = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
+      "u",
+    ),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
+    identifier: "_String2r0ui6dwb3znm",
+  }),
+);
+
 export type AutomationSubtype = "ChangeRequest" | "AccessRequest";
 
 export const AutomationSubtype = Schema.Literals([
@@ -3048,47 +3280,22 @@ export const AutomationSubtype = Schema.Literals([
 ]).annotate({ identifier: "AutomationSubtype" });
 
 export type Runbook = {
-  readonly DocumentName: string;
-  readonly DocumentVersion?: string;
+  readonly DocumentName: _String2bkkuw7g7xdsb;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Parameters?: AutomationParameterMap;
-  readonly TargetParameterName?: string;
+  readonly TargetParameterName?: _String2ncufe0if9xvw;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly TargetLocations?: globalThis.ReadonlyArray<TargetLocation>;
 };
 
 export const Runbook = Schema.Struct({
-  DocumentName: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DocumentName: _String2bkkuw7g7xdsb,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Parameters: Schema.optionalKey(AutomationParameterMap),
-  TargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  TargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -3115,49 +3322,8 @@ export const Runbook = Schema.Struct({
         }),
       ),
   ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   TargetLocations: Schema.optionalKey(
     Schema.Array(TargetLocation)
       .check(
@@ -3174,9 +3340,9 @@ export const Runbook = Schema.Struct({
 }).annotate({ identifier: "Runbook" });
 
 export type AutomationExecutionMetadata = {
-  readonly AutomationExecutionId?: string;
-  readonly DocumentName?: string;
-  readonly DocumentVersion?: string;
+  readonly AutomationExecutionId?: _String2j7q505u4whjf;
+  readonly DocumentName?: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly AutomationExecutionStatus?: AutomationExecutionStatus;
   readonly ExecutionStartTime?: number;
   readonly ExecutionEndTime?: number;
@@ -3184,61 +3350,34 @@ export type AutomationExecutionMetadata = {
   readonly LogFile?: string;
   readonly Outputs?: AutomationParameterMap;
   readonly Mode?: ExecutionMode;
-  readonly ParentAutomationExecutionId?: string;
+  readonly ParentAutomationExecutionId?: _String2j7q505u4whjf;
   readonly CurrentStepName?: string;
   readonly CurrentAction?: string;
   readonly FailureMessage?: string;
   readonly WarningMessage?: string;
-  readonly TargetParameterName?: string;
+  readonly TargetParameterName?: _String2ncufe0if9xvw;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
   readonly ResolvedTargets?: ResolvedTargets;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly Target?: string;
   readonly AutomationType?: AutomationType;
   readonly AlarmConfiguration?: AlarmConfiguration;
   readonly TriggeredAlarms?: globalThis.ReadonlyArray<AlarmStateInformation>;
-  readonly TargetLocationsURL?: string;
+  readonly TargetLocationsURL?: _String2r0ui6dwb3znm;
   readonly AutomationSubtype?: AutomationSubtype;
   readonly ScheduledTime?: number;
   readonly Runbooks?: globalThis.ReadonlyArray<Runbook>;
   readonly OpsItemId?: string;
   readonly AssociationId?: string;
-  readonly ChangeRequestName?: string;
+  readonly ChangeRequestName?: _String2oj2fnjykfzyz;
 };
 
 export const AutomationExecutionMetadata = Schema.Struct({
-  AutomationExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  DocumentName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  AutomationExecutionId: Schema.optionalKey(_String2j7q505u4whjf),
+  DocumentName: Schema.optionalKey(_String2kvvxonmq9yow),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   AutomationExecutionStatus: Schema.optionalKey(AutomationExecutionStatus),
   ExecutionStartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -3254,32 +3393,12 @@ export const AutomationExecutionMetadata = Schema.Struct({
   LogFile: Schema.optionalKey(Schema.String),
   Outputs: Schema.optionalKey(AutomationParameterMap),
   Mode: Schema.optionalKey(ExecutionMode),
-  ParentAutomationExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  ParentAutomationExecutionId: Schema.optionalKey(_String2j7q505u4whjf),
   CurrentStepName: Schema.optionalKey(Schema.String),
   CurrentAction: Schema.optionalKey(Schema.String),
   FailureMessage: Schema.optionalKey(Schema.String),
   WarningMessage: Schema.optionalKey(Schema.String),
-  TargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  TargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -3307,49 +3426,8 @@ export const AutomationExecutionMetadata = Schema.Struct({
       ),
   ),
   ResolvedTargets: Schema.optionalKey(ResolvedTargets),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   Target: Schema.optionalKey(Schema.String),
   AutomationType: Schema.optionalKey(AutomationType),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
@@ -3366,19 +3444,7 @@ export const AutomationExecutionMetadata = Schema.Struct({
         }),
       ),
   ),
-  TargetLocationsURL: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
-      }),
-    ),
-  ),
+  TargetLocationsURL: Schema.optionalKey(_String2r0ui6dwb3znm),
   AutomationSubtype: Schema.optionalKey(AutomationSubtype),
   ScheduledTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -3400,17 +3466,7 @@ export const AutomationExecutionMetadata = Schema.Struct({
   ),
   OpsItemId: Schema.optionalKey(Schema.String),
   AssociationId: Schema.optionalKey(Schema.String),
-  ChangeRequestName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  ChangeRequestName: Schema.optionalKey(_String2oj2fnjykfzyz),
 }).annotate({ identifier: "AutomationExecutionMetadata" });
 
 export type StepExecutionFilterKey =
@@ -3438,22 +3494,12 @@ export const StepExecutionFilterKey = Schema.Literals([
 
 export type StepExecutionFilter = {
   readonly Key: StepExecutionFilterKey;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<_String2dtfu58ixpnzi>;
 };
 
 export const StepExecutionFilter = Schema.Struct({
   Key: StepExecutionFilterKey,
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(150).annotate({
-        expected: "a string with at most 150 code points",
-      }),
-    ),
-  )
+  Values: Schema.Array(_String2dtfu58ixpnzi)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -3465,6 +3511,17 @@ export const StepExecutionFilter = Schema.Struct({
       }),
     ),
 }).annotate({ identifier: "StepExecutionFilter" });
+
+export type _String2vmw4p6ql2yws = string;
+
+export const _String2vmw4p6ql2yws = Schema.String.check(
+  Schema.isPattern(new globalThis.RegExp("^aws:[a-zA-Z]{3,25}$", "u")).annotate(
+    {
+      expected: "a string matching the RegExp ^aws:[a-zA-Z]{3,25}$",
+      identifier: "_String2vmw4p6ql2yws",
+    },
+  ),
+);
 
 export type NormalStringMap = { readonly [x: string]: string };
 
@@ -3490,10 +3547,23 @@ export const FailureDetails = Schema.Struct({
   Details: Schema.optionalKey(AutomationParameterMap),
 }).annotate({ identifier: "FailureDetails" });
 
+export type _String29psscwpjlxus = string;
+
+export const _String29psscwpjlxus = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(65535).annotate({
+    expected: "a string with at most 65535 code points",
+    identifier: "_String29psscwpjlxus",
+  }),
+);
+
 export type ParentStepDetails = {
   readonly StepExecutionId?: string;
   readonly StepName?: string;
-  readonly Action?: string;
+  readonly Action?: _String2vmw4p6ql2yws;
   readonly Iteration?: number;
   readonly IteratorValue?: string;
 };
@@ -3501,15 +3571,7 @@ export type ParentStepDetails = {
 export const ParentStepDetails = Schema.Struct({
   StepExecutionId: Schema.optionalKey(Schema.String),
   StepName: Schema.optionalKey(Schema.String),
-  Action: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^aws:[a-zA-Z]{3,25}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^aws:[a-zA-Z]{3,25}$",
-      }),
-    ),
-  ),
+  Action: Schema.optionalKey(_String2vmw4p6ql2yws),
   Iteration: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
@@ -3520,7 +3582,7 @@ export const ParentStepDetails = Schema.Struct({
 
 export type StepExecution = {
   readonly StepName?: string;
-  readonly Action?: string;
+  readonly Action?: _String2vmw4p6ql2yws;
   readonly TimeoutSeconds?: number;
   readonly OnFailure?: string;
   readonly MaxAttempts?: number;
@@ -3539,7 +3601,7 @@ export type StepExecution = {
   readonly IsEnd?: boolean;
   readonly NextStep?: string;
   readonly IsCritical?: boolean;
-  readonly ValidNextSteps?: globalThis.ReadonlyArray<string>;
+  readonly ValidNextSteps?: globalThis.ReadonlyArray<_String29psscwpjlxus>;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly TargetLocation?: TargetLocation;
   readonly TriggeredAlarms?: globalThis.ReadonlyArray<AlarmStateInformation>;
@@ -3548,15 +3610,7 @@ export type StepExecution = {
 
 export const StepExecution = Schema.Struct({
   StepName: Schema.optionalKey(Schema.String),
-  Action: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^aws:[a-zA-Z]{3,25}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^aws:[a-zA-Z]{3,25}$",
-      }),
-    ),
-  ),
+  Action: Schema.optionalKey(_String2vmw4p6ql2yws),
   TimeoutSeconds: Schema.optionalKey(
     Schema.Number.annotate({ format: "int64" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
@@ -3591,19 +3645,7 @@ export const StepExecution = Schema.Struct({
   IsEnd: Schema.optionalKey(Schema.Boolean),
   NextStep: Schema.optionalKey(Schema.String),
   IsCritical: Schema.optionalKey(Schema.Boolean),
-  ValidNextSteps: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
-    ),
-  ),
+  ValidNextSteps: Schema.optionalKey(Schema.Array(_String29psscwpjlxus)),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -3635,39 +3677,17 @@ export const StepExecution = Schema.Struct({
 }).annotate({ identifier: "StepExecution" });
 
 export type PatchOrchestratorFilter = {
-  readonly Key?: string;
-  readonly Values?: globalThis.ReadonlyArray<string>;
+  readonly Key?: _String2b51q9tud948o;
+  readonly Values?: globalThis.ReadonlyArray<_String2kf2le5wn1rwd>;
 };
 
 export const PatchOrchestratorFilter = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Values: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    ),
-  ),
+  Key: Schema.optionalKey(_String2b51q9tud948o),
+  Values: Schema.optionalKey(Schema.Array(_String2kf2le5wn1rwd)),
 }).annotate({ identifier: "PatchOrchestratorFilter" });
 
 export type Patch = {
-  readonly Id?: string;
+  readonly Id?: _String2vx6qll5h6avf;
   readonly ReleaseDate?: number;
   readonly Title?: string;
   readonly Description?: string;
@@ -3693,17 +3713,7 @@ export type Patch = {
 };
 
 export const Patch = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
+  Id: Schema.optionalKey(_String2vx6qll5h6avf),
   ReleaseDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -3742,90 +3752,60 @@ export const DocumentPermissionType = Schema.Literal("Share").annotate({
   identifier: "DocumentPermissionType",
 });
 
+export type _String2nonmp1ump0tr = string;
+
+export const _String2nonmp1ump0tr = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^[Aa][Ll][Ll]|[0-9]{12}$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^[Aa][Ll][Ll]|[0-9]{12}$",
+    identifier: "_String2nonmp1ump0tr",
+  }),
+);
+
+export type _String2gbm8tqnicu0z = string;
+
+export const _String2gbm8tqnicu0z = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(8).annotate({
+      expected: "a string with at most 8 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|[$]ALL)$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|[$]ALL)$",
+      identifier: "_String2gbm8tqnicu0z",
+    }),
+  );
+
 export type AccountSharingInfo = {
-  readonly AccountId?: string;
-  readonly SharedDocumentVersion?: string;
+  readonly AccountId?: _String2nonmp1ump0tr;
+  readonly SharedDocumentVersion?: _String2gbm8tqnicu0z;
 };
 
 export const AccountSharingInfo = Schema.Struct({
-  AccountId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[Aa][Ll][Ll]|[0-9]{12}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[Aa][Ll][Ll]|[0-9]{12}$",
-      }),
-    ),
-  ),
-  SharedDocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(8).annotate({
-          expected: "a string with at most 8 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|[$]ALL)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|[$]ALL)$",
-        }),
-      ),
-  ),
+  AccountId: Schema.optionalKey(_String2nonmp1ump0tr),
+  SharedDocumentVersion: Schema.optionalKey(_String2gbm8tqnicu0z),
 }).annotate({ identifier: "AccountSharingInfo" });
 
 export type InstanceAssociation = {
-  readonly AssociationId?: string;
-  readonly InstanceId?: string;
-  readonly Content?: string;
-  readonly AssociationVersion?: string;
+  readonly AssociationId?: _String2969i62xvy3tu;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly Content?: _String28g7bvj0ipi4l;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
 };
 
 export const InstanceAssociation = Schema.Struct({
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  Content: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  Content: Schema.optionalKey(_String28g7bvj0ipi4l),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
 }).annotate({ identifier: "InstanceAssociation" });
 
 export type PatchDeploymentStatus =
@@ -3867,6 +3847,19 @@ export const EffectivePatch = Schema.Struct({
   PatchStatus: Schema.optionalKey(PatchStatus),
 }).annotate({ identifier: "EffectivePatch" });
 
+export type _String273x5pwcsl1hn = string;
+
+export const _String273x5pwcsl1hn = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(10).annotate({
+    expected: "a string with at most 10 code points",
+    identifier: "_String273x5pwcsl1hn",
+  }),
+);
+
 export type S3OutputUrl = { readonly OutputUrl?: string };
 
 export const S3OutputUrl = Schema.Struct({
@@ -3882,72 +3875,26 @@ export const InstanceAssociationOutputUrl = Schema.Struct({
 }).annotate({ identifier: "InstanceAssociationOutputUrl" });
 
 export type InstanceAssociationStatusInfo = {
-  readonly AssociationId?: string;
-  readonly Name?: string;
-  readonly DocumentVersion?: string;
-  readonly AssociationVersion?: string;
-  readonly InstanceId?: string;
+  readonly AssociationId?: _String2969i62xvy3tu;
+  readonly Name?: _String2bkkuw7g7xdsb;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
   readonly ExecutionDate?: number;
   readonly Status?: string;
   readonly DetailedStatus?: string;
-  readonly ExecutionSummary?: string;
-  readonly ErrorCode?: string;
+  readonly ExecutionSummary?: _String20qavqenj0cma;
+  readonly ErrorCode?: _String273x5pwcsl1hn;
   readonly OutputUrl?: InstanceAssociationOutputUrl;
-  readonly AssociationName?: string;
+  readonly AssociationName?: _String2kvvxonmq9yow;
 };
 
 export const InstanceAssociationStatusInfo = Schema.Struct({
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
   ExecutionDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -3955,38 +3902,10 @@ export const InstanceAssociationStatusInfo = Schema.Struct({
   ),
   Status: Schema.optionalKey(Schema.String),
   DetailedStatus: Schema.optionalKey(Schema.String),
-  ExecutionSummary: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  ),
-  ErrorCode: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(10).annotate({
-        expected: "a string with at most 10 code points",
-      }),
-    ),
-  ),
+  ExecutionSummary: Schema.optionalKey(_String20qavqenj0cma),
+  ErrorCode: Schema.optionalKey(_String273x5pwcsl1hn),
   OutputUrl: Schema.optionalKey(InstanceAssociationOutputUrl),
-  AssociationName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
+  AssociationName: Schema.optionalKey(_String2kvvxonmq9yow),
 }).annotate({ identifier: "InstanceAssociationStatusInfo" });
 
 export type InstanceInformationFilterKey =
@@ -4012,18 +3931,12 @@ export const InstanceInformationFilterKey = Schema.Literals([
 
 export type InstanceInformationFilter = {
   readonly key: InstanceInformationFilterKey;
-  readonly valueSet: globalThis.ReadonlyArray<string>;
+  readonly valueSet: globalThis.ReadonlyArray<_String28g7bvj0ipi4l>;
 };
 
 export const InstanceInformationFilter = Schema.Struct({
   key: InstanceInformationFilterKey,
-  valueSet: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
+  valueSet: Schema.Array(_String28g7bvj0ipi4l)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -4037,23 +3950,13 @@ export const InstanceInformationFilter = Schema.Struct({
 }).annotate({ identifier: "InstanceInformationFilter" });
 
 export type InstanceInformationStringFilter = {
-  readonly Key: string;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Key: _String28g7bvj0ipi4l;
+  readonly Values: globalThis.ReadonlyArray<_String28g7bvj0ipi4l>;
 };
 
 export const InstanceInformationStringFilter = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
+  Key: _String28g7bvj0ipi4l,
+  Values: Schema.Array(_String28g7bvj0ipi4l)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -4074,12 +3977,53 @@ export const PingStatus = Schema.Literals([
   "Inactive",
 ]).annotate({ identifier: "PingStatus" });
 
+export type _String2c8rb831s421c = string;
+
+export const _String2c8rb831s421c = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp("^[0-9]{1,6}(\\.[0-9]{1,6}){2,3}$", "u"),
+  ).annotate({
+    expected: "a string matching the RegExp ^[0-9]{1,6}(\\.[0-9]{1,6}){2,3}$",
+    identifier: "_String2c8rb831s421c",
+  }),
+);
+
 export type ResourceType = "ManagedInstance" | "EC2Instance";
 
 export const ResourceType = Schema.Literals([
   "ManagedInstance",
   "EC2Instance",
 ]).annotate({ identifier: "ResourceType" });
+
+export type _String2kgec7pz5gtbn = string;
+
+export const _String2kgec7pz5gtbn = Schema.String.annotate({
+  format: "password",
+})
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(46).annotate({
+      expected: "a string with at most 46 code points",
+      identifier: "_String2kgec7pz5gtbn",
+    }),
+  );
+
+export type _String1y7tp8sjujoxk = string;
+
+export const _String1y7tp8sjujoxk = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(255).annotate({
+    expected: "a string with at most 255 code points",
+    identifier: "_String1y7tp8sjujoxk",
+  }),
+);
 
 export type InstanceAssociationStatusAggregatedCount = {
   readonly [x: string]: number;
@@ -4109,6 +4053,25 @@ export const InstanceAggregatedAssociationOverview = Schema.Struct({
   ),
 }).annotate({ identifier: "InstanceAggregatedAssociationOverview" });
 
+export type _String2o6pzobyswbk7 = string;
+
+export const _String2o6pzobyswbk7 = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9:_-]*$", "u")).annotate({
+      expected: "a string matching the RegExp ^[a-zA-Z0-9:_-]*$",
+      identifier: "_String2o6pzobyswbk7",
+    }),
+  );
+
 export type SourceType =
   | "AWS::EC2::Instance"
   | "AWS::IoT::Thing"
@@ -4122,86 +4085,65 @@ export const SourceType = Schema.Literals([
   "Microsoft.Compute/virtualMachines",
 ]).annotate({ identifier: "SourceType" });
 
+export type _String2l0c4zv6o1w37 = string;
+
+export const _String2l0c4zv6o1w37 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^.{1,128}$", "u")).annotate({
+      expected: "a string matching the RegExp ^.{1,128}$",
+      identifier: "_String2l0c4zv6o1w37",
+    }),
+  );
+
 export type InstanceInformation = {
-  readonly InstanceId?: string;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
   readonly PingStatus?: PingStatus;
   readonly LastPingDateTime?: number;
-  readonly AgentVersion?: string;
+  readonly AgentVersion?: _String2c8rb831s421c;
   readonly IsLatestVersion?: boolean;
   readonly PlatformType?: PlatformType;
   readonly PlatformName?: string;
   readonly PlatformVersion?: string;
-  readonly ActivationId?: string;
-  readonly IamRole?: string;
+  readonly ActivationId?: _String24sjg152j98nf;
+  readonly IamRole?: _String261bkc0ducdoz;
   readonly RegistrationDate?: number;
   readonly ResourceType?: ResourceType;
   readonly Name?: string;
-  readonly IPAddress?: string;
-  readonly ComputerName?: string;
+  readonly IPAddress?: _String2kgec7pz5gtbn;
+  readonly ComputerName?: _String1y7tp8sjujoxk;
   readonly AssociationStatus?: string;
   readonly LastAssociationExecutionDate?: number;
   readonly LastSuccessfulAssociationExecutionDate?: number;
   readonly AssociationOverview?: InstanceAggregatedAssociationOverview;
-  readonly SourceId?: string;
+  readonly SourceId?: _String2o6pzobyswbk7;
   readonly SourceType?: SourceType;
-  readonly SourceLocation?: string;
+  readonly SourceLocation?: _String2l0c4zv6o1w37;
 };
 
 export const InstanceInformation = Schema.Struct({
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
   PingStatus: Schema.optionalKey(PingStatus),
   LastPingDateTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  AgentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[0-9]{1,6}(\\.[0-9]{1,6}){2,3}$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9]{1,6}(\\.[0-9]{1,6}){2,3}$",
-      }),
-    ),
-  ),
+  AgentVersion: Schema.optionalKey(_String2c8rb831s421c),
   IsLatestVersion: Schema.optionalKey(Schema.Boolean),
   PlatformType: Schema.optionalKey(PlatformType),
   PlatformName: Schema.optionalKey(Schema.String),
   PlatformVersion: Schema.optionalKey(Schema.String),
-  ActivationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
-  IamRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  ActivationId: Schema.optionalKey(_String24sjg152j98nf),
+  IamRole: Schema.optionalKey(_String261bkc0ducdoz),
   RegistrationDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -4209,30 +4151,8 @@ export const InstanceInformation = Schema.Struct({
   ),
   ResourceType: Schema.optionalKey(ResourceType),
   Name: Schema.optionalKey(Schema.String),
-  IPAddress: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(46).annotate({
-          expected: "a string with at most 46 code points",
-        }),
-      ),
-  ),
-  ComputerName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
+  IPAddress: Schema.optionalKey(_String2kgec7pz5gtbn),
+  ComputerName: Schema.optionalKey(_String1y7tp8sjujoxk),
   AssociationStatus: Schema.optionalKey(Schema.String),
   LastAssociationExecutionDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -4247,44 +4167,35 @@ export const InstanceInformation = Schema.Struct({
   AssociationOverview: Schema.optionalKey(
     InstanceAggregatedAssociationOverview,
   ),
-  SourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:_-]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:_-]*$",
-        }),
-      ),
-  ),
+  SourceId: Schema.optionalKey(_String2o6pzobyswbk7),
   SourceType: Schema.optionalKey(SourceType),
-  SourceLocation: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.{1,128}$", "u")).annotate({
-          expected: "a string matching the RegExp ^.{1,128}$",
-        }),
-      ),
-  ),
+  SourceLocation: Schema.optionalKey(_String2l0c4zv6o1w37),
 }).annotate({ identifier: "InstanceInformation" });
+
+export type _String29olshas47yut = string;
+
+export const _String29olshas47yut = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^https:\\/\\/.+$|^s3:\\/\\/([^/]+)\\/(.*?([^/]+))$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^https:\\/\\/.+$|^s3:\\/\\/([^/]+)\\/(.*?([^/]+))$",
+      identifier: "_String29olshas47yut",
+    }),
+  );
 
 export type PatchOperationType = "Scan" | "Install";
 
@@ -4300,12 +4211,12 @@ export const RebootOption = Schema.Literals([
 ]).annotate({ identifier: "RebootOption" });
 
 export type InstancePatchState = {
-  readonly InstanceId: string;
-  readonly PatchGroup: string;
-  readonly BaselineId: string;
-  readonly SnapshotId?: string;
-  readonly InstallOverrideList?: string;
-  readonly OwnerInformation?: string;
+  readonly InstanceId: _String2qkf1jopzhaeg;
+  readonly PatchGroup: _String2a386y6djzdd5;
+  readonly BaselineId: _String2t5qlhd4jl9a4;
+  readonly SnapshotId?: _String2io9ojqrfmmzb;
+  readonly InstallOverrideList?: _String29olshas47yut;
+  readonly OwnerInformation?: _String20m4c9l9ycc12;
   readonly InstalledCount?: number;
   readonly InstalledOtherCount?: number;
   readonly InstalledPendingRebootCount?: number;
@@ -4326,108 +4237,12 @@ export type InstancePatchState = {
 };
 
 export const InstancePatchState = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
-  PatchGroup: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
-  BaselineId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-      }),
-    ),
-  SnapshotId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  InstallOverrideList: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^https:\\/\\/.+$|^s3:\\/\\/([^/]+)\\/(.*?([^/]+))$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^https:\\/\\/.+$|^s3:\\/\\/([^/]+)\\/(.*?([^/]+))$",
-        }),
-      ),
-  ),
-  OwnerInformation: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  InstanceId: _String2qkf1jopzhaeg,
+  PatchGroup: _String2a386y6djzdd5,
+  BaselineId: _String2t5qlhd4jl9a4,
+  SnapshotId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  InstallOverrideList: Schema.optionalKey(_String29olshas47yut),
+  OwnerInformation: Schema.optionalKey(_String20m4c9l9ycc12),
   InstalledCount: Schema.optionalKey(
     Schema.Number.annotate({ default: 0, format: "int32" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
@@ -4503,6 +4318,19 @@ export const InstancePatchState = Schema.Struct({
   ),
 }).annotate({ identifier: "InstancePatchState" });
 
+export type _String2lvrmlrkcwnge = string;
+
+export const _String2lvrmlrkcwnge = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(200).annotate({
+    expected: "a string with at most 200 code points",
+    identifier: "_String2lvrmlrkcwnge",
+  }),
+);
+
 export type InstancePatchStateOperatorType =
   | "Equal"
   | "NotEqual"
@@ -4517,21 +4345,13 @@ export const InstancePatchStateOperatorType = Schema.Literals([
 ]).annotate({ identifier: "InstancePatchStateOperatorType" });
 
 export type InstancePatchStateFilter = {
-  readonly Key: string;
+  readonly Key: _String2lvrmlrkcwnge;
   readonly Values: globalThis.ReadonlyArray<string>;
   readonly Type: InstancePatchStateOperatorType;
 };
 
 export const InstancePatchStateFilter = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(200).annotate({
-      expected: "a string with at most 200 code points",
-    }),
-  ),
+  Key: _String2lvrmlrkcwnge,
   Values: Schema.Array(Schema.String)
     .check(
       Schema.isMinLength(1).annotate({
@@ -4612,30 +4432,33 @@ export const InstancePropertyFilterKey = Schema.Literals([
   "AssociationStatus",
 ]).annotate({ identifier: "InstancePropertyFilterKey" });
 
+export type _String2wjg3k5b0q08h = string;
+
+export const _String2wjg3k5b0q08h = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(100000).annotate({
+      expected: "a string with at most 100000 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^.{1,100000}$", "u")).annotate({
+      expected: "a string matching the RegExp ^.{1,100000}$",
+      identifier: "_String2wjg3k5b0q08h",
+    }),
+  );
+
 export type InstancePropertyFilter = {
   readonly key: InstancePropertyFilterKey;
-  readonly valueSet: globalThis.ReadonlyArray<string>;
+  readonly valueSet: globalThis.ReadonlyArray<_String2wjg3k5b0q08h>;
 };
 
 export const InstancePropertyFilter = Schema.Struct({
   key: InstancePropertyFilterKey,
-  valueSet: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100000).annotate({
-          expected: "a string with at most 100000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.{1,100000}$", "u")).annotate({
-          expected: "a string matching the RegExp ^.{1,100000}$",
-        }),
-      ),
-  )
+  valueSet: Schema.Array(_String2wjg3k5b0q08h)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -4664,44 +4487,14 @@ export const InstancePropertyFilterOperator = Schema.Literals([
 ]).annotate({ identifier: "InstancePropertyFilterOperator" });
 
 export type InstancePropertyStringFilter = {
-  readonly Key: string;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Key: _String2wjg3k5b0q08h;
+  readonly Values: globalThis.ReadonlyArray<_String2wjg3k5b0q08h>;
   readonly Operator?: InstancePropertyFilterOperator;
 };
 
 export const InstancePropertyStringFilter = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100000).annotate({
-        expected: "a string with at most 100000 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^.{1,100000}$", "u")).annotate({
-        expected: "a string matching the RegExp ^.{1,100000}$",
-      }),
-    ),
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100000).annotate({
-          expected: "a string with at most 100000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.{1,100000}$", "u")).annotate({
-          expected: "a string matching the RegExp ^.{1,100000}$",
-        }),
-      ),
-  )
+  Key: _String2wjg3k5b0q08h,
+  Values: Schema.Array(_String2wjg3k5b0q08h)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -4715,127 +4508,72 @@ export const InstancePropertyStringFilter = Schema.Struct({
   Operator: Schema.optionalKey(InstancePropertyFilterOperator),
 }).annotate({ identifier: "InstancePropertyStringFilter" });
 
+export type _String2gndawza14j3i = string;
+
+export const _String2gndawza14j3i = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(255).annotate({
+    expected: "a string with at most 255 code points",
+    identifier: "_String2gndawza14j3i",
+  }),
+);
+
+export type _String2fbj8qd9h0mdy = string;
+
+export const _String2fbj8qd9h0mdy = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(120).annotate({
+    expected: "a string with at most 120 code points",
+    identifier: "_String2fbj8qd9h0mdy",
+  }),
+);
+
 export type InstanceProperty = {
-  readonly Name?: string;
-  readonly InstanceId?: string;
-  readonly InstanceType?: string;
-  readonly InstanceRole?: string;
-  readonly KeyName?: string;
-  readonly InstanceState?: string;
-  readonly Architecture?: string;
-  readonly IPAddress?: string;
+  readonly Name?: _String2gndawza14j3i;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly InstanceType?: _String2fbj8qd9h0mdy;
+  readonly InstanceRole?: _String2fbj8qd9h0mdy;
+  readonly KeyName?: _String2gndawza14j3i;
+  readonly InstanceState?: _String2fbj8qd9h0mdy;
+  readonly Architecture?: _String2fbj8qd9h0mdy;
+  readonly IPAddress?: _String2kgec7pz5gtbn;
   readonly LaunchTime?: number;
   readonly PingStatus?: PingStatus;
   readonly LastPingDateTime?: number;
-  readonly AgentVersion?: string;
+  readonly AgentVersion?: _String2c8rb831s421c;
   readonly PlatformType?: PlatformType;
-  readonly PlatformName?: string;
-  readonly PlatformVersion?: string;
-  readonly ActivationId?: string;
-  readonly IamRole?: string;
+  readonly PlatformName?: _String2fbj8qd9h0mdy;
+  readonly PlatformVersion?: _String2fbj8qd9h0mdy;
+  readonly ActivationId?: _String24sjg152j98nf;
+  readonly IamRole?: _String261bkc0ducdoz;
   readonly RegistrationDate?: number;
   readonly ResourceType?: string;
-  readonly ComputerName?: string;
+  readonly ComputerName?: _String1y7tp8sjujoxk;
   readonly AssociationStatus?: string;
   readonly LastAssociationExecutionDate?: number;
   readonly LastSuccessfulAssociationExecutionDate?: number;
   readonly AssociationOverview?: InstanceAggregatedAssociationOverview;
-  readonly SourceId?: string;
+  readonly SourceId?: _String2o6pzobyswbk7;
   readonly SourceType?: SourceType;
-  readonly SourceLocation?: string;
-  readonly AvailabilityZone?: string;
+  readonly SourceLocation?: _String2l0c4zv6o1w37;
+  readonly AvailabilityZone?: _String2fbj8qd9h0mdy;
 };
 
 export const InstanceProperty = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  InstanceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
-  InstanceRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
-  KeyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  InstanceState: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
-  Architecture: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
-  IPAddress: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(46).annotate({
-          expected: "a string with at most 46 code points",
-        }),
-      ),
-  ),
+  Name: Schema.optionalKey(_String2gndawza14j3i),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  InstanceType: Schema.optionalKey(_String2fbj8qd9h0mdy),
+  InstanceRole: Schema.optionalKey(_String2fbj8qd9h0mdy),
+  KeyName: Schema.optionalKey(_String2gndawza14j3i),
+  InstanceState: Schema.optionalKey(_String2fbj8qd9h0mdy),
+  Architecture: Schema.optionalKey(_String2fbj8qd9h0mdy),
+  IPAddress: Schema.optionalKey(_String2kgec7pz5gtbn),
   LaunchTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -4847,80 +4585,19 @@ export const InstanceProperty = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  AgentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[0-9]{1,6}(\\.[0-9]{1,6}){2,3}$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9]{1,6}(\\.[0-9]{1,6}){2,3}$",
-      }),
-    ),
-  ),
+  AgentVersion: Schema.optionalKey(_String2c8rb831s421c),
   PlatformType: Schema.optionalKey(PlatformType),
-  PlatformName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
-  PlatformVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
-  ActivationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
-  IamRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  PlatformName: Schema.optionalKey(_String2fbj8qd9h0mdy),
+  PlatformVersion: Schema.optionalKey(_String2fbj8qd9h0mdy),
+  ActivationId: Schema.optionalKey(_String24sjg152j98nf),
+  IamRole: Schema.optionalKey(_String261bkc0ducdoz),
   RegistrationDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
   ResourceType: Schema.optionalKey(Schema.String),
-  ComputerName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
+  ComputerName: Schema.optionalKey(_String1y7tp8sjujoxk),
   AssociationStatus: Schema.optionalKey(Schema.String),
   LastAssociationExecutionDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -4935,54 +4612,10 @@ export const InstanceProperty = Schema.Struct({
   AssociationOverview: Schema.optionalKey(
     InstanceAggregatedAssociationOverview,
   ),
-  SourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:_-]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:_-]*$",
-        }),
-      ),
-  ),
+  SourceId: Schema.optionalKey(_String2o6pzobyswbk7),
   SourceType: Schema.optionalKey(SourceType),
-  SourceLocation: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.{1,128}$", "u")).annotate({
-          expected: "a string matching the RegExp ^.{1,128}$",
-        }),
-      ),
-  ),
-  AvailabilityZone: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
+  SourceLocation: Schema.optionalKey(_String2l0c4zv6o1w37),
+  AvailabilityZone: Schema.optionalKey(_String2fbj8qd9h0mdy),
 }).annotate({ identifier: "InstanceProperty" });
 
 export type InventoryDeletionStatus = "InProgress" | "Complete";
@@ -4993,8 +4626,8 @@ export const InventoryDeletionStatus = Schema.Literals([
 ]).annotate({ identifier: "InventoryDeletionStatus" });
 
 export type InventoryDeletionStatusItem = {
-  readonly DeletionId?: string;
-  readonly TypeName?: string;
+  readonly DeletionId?: _String2upskh0vyurbt;
+  readonly TypeName?: _String21plaeubeztwq;
   readonly DeletionStartTime?: number;
   readonly LastStatus?: InventoryDeletionStatus;
   readonly LastStatusMessage?: string;
@@ -5003,38 +4636,8 @@ export type InventoryDeletionStatusItem = {
 };
 
 export const InventoryDeletionStatusItem = Schema.Struct({
-  DeletionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-      }),
-    ),
-  ),
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-        }),
-      ),
-  ),
+  DeletionId: Schema.optionalKey(_String2upskh0vyurbt),
+  TypeName: Schema.optionalKey(_String21plaeubeztwq),
   DeletionStartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -5051,35 +4654,13 @@ export const InventoryDeletionStatusItem = Schema.Struct({
 }).annotate({ identifier: "InventoryDeletionStatusItem" });
 
 export type MaintenanceWindowFilter = {
-  readonly Key?: string;
-  readonly Values?: globalThis.ReadonlyArray<string>;
+  readonly Key?: _String2b51q9tud948o;
+  readonly Values?: globalThis.ReadonlyArray<_String2kf2le5wn1rwd>;
 };
 
 export const MaintenanceWindowFilter = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Values: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    ),
-  ),
+  Key: Schema.optionalKey(_String2b51q9tud948o),
+  Values: Schema.optionalKey(Schema.Array(_String2kf2le5wn1rwd)),
 }).annotate({ identifier: "MaintenanceWindowFilter" });
 
 export type MaintenanceWindowTaskType =
@@ -5116,108 +4697,58 @@ export const MaintenanceWindowExecutionStatus = Schema.Literals([
   "SKIPPED_OVERLAPPING",
 ]).annotate({ identifier: "MaintenanceWindowExecutionStatus" });
 
+export type _String27rjh8ddym8jr = string;
+
+export const _String27rjh8ddym8jr = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(250).annotate({
+    expected: "a string with at most 250 code points",
+    identifier: "_String27rjh8ddym8jr",
+  }),
+);
+
+export type _String2h8990xeziad3 = string;
+
+export const _String2h8990xeziad3 = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(36).annotate({
+    expected: "a string with at most 36 code points",
+    identifier: "_String2h8990xeziad3",
+  }),
+);
+
 export type MaintenanceWindowExecutionTaskInvocationIdentity = {
-  readonly WindowExecutionId?: string;
-  readonly TaskExecutionId?: string;
-  readonly InvocationId?: string;
+  readonly WindowExecutionId?: _String2io9ojqrfmmzb;
+  readonly TaskExecutionId?: _String2io9ojqrfmmzb;
+  readonly InvocationId?: _String2io9ojqrfmmzb;
   readonly ExecutionId?: string;
   readonly TaskType?: MaintenanceWindowTaskType;
   readonly Parameters?: string;
   readonly Status?: MaintenanceWindowExecutionStatus;
-  readonly StatusDetails?: string;
+  readonly StatusDetails?: _String27rjh8ddym8jr;
   readonly StartTime?: number;
   readonly EndTime?: number;
-  readonly OwnerInformation?: string;
-  readonly WindowTargetId?: string;
+  readonly OwnerInformation?: _String20m4c9l9ycc12;
+  readonly WindowTargetId?: _String2h8990xeziad3;
 };
 
 export const MaintenanceWindowExecutionTaskInvocationIdentity = Schema.Struct({
-  WindowExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  TaskExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  InvocationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  TaskExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  InvocationId: Schema.optionalKey(_String2io9ojqrfmmzb),
   ExecutionId: Schema.optionalKey(Schema.String),
   TaskType: Schema.optionalKey(MaintenanceWindowTaskType),
   Parameters: Schema.optionalKey(
     Schema.String.annotate({ format: "password" }),
   ),
   Status: Schema.optionalKey(MaintenanceWindowExecutionStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(250).annotate({
-        expected: "a string with at most 250 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String27rjh8ddym8jr),
   StartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -5228,104 +4759,41 @@ export const MaintenanceWindowExecutionTaskInvocationIdentity = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  OwnerInformation: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-  WindowTargetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  OwnerInformation: Schema.optionalKey(_String20m4c9l9ycc12),
+  WindowTargetId: Schema.optionalKey(_String2h8990xeziad3),
 }).annotate({ identifier: "MaintenanceWindowExecutionTaskInvocationIdentity" });
 
+export type _String2ko41rhelmhbj = string;
+
+export const _String2ko41rhelmhbj = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(1600).annotate({
+    expected: "a string with at most 1600 code points",
+    identifier: "_String2ko41rhelmhbj",
+  }),
+);
+
 export type MaintenanceWindowExecutionTaskIdentity = {
-  readonly WindowExecutionId?: string;
-  readonly TaskExecutionId?: string;
+  readonly WindowExecutionId?: _String2io9ojqrfmmzb;
+  readonly TaskExecutionId?: _String2io9ojqrfmmzb;
   readonly Status?: MaintenanceWindowExecutionStatus;
-  readonly StatusDetails?: string;
+  readonly StatusDetails?: _String27rjh8ddym8jr;
   readonly StartTime?: number;
   readonly EndTime?: number;
-  readonly TaskArn?: string;
+  readonly TaskArn?: _String2ko41rhelmhbj;
   readonly TaskType?: MaintenanceWindowTaskType;
   readonly AlarmConfiguration?: AlarmConfiguration;
   readonly TriggeredAlarms?: globalThis.ReadonlyArray<AlarmStateInformation>;
 };
 
 export const MaintenanceWindowExecutionTaskIdentity = Schema.Struct({
-  WindowExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  TaskExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  TaskExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
   Status: Schema.optionalKey(MaintenanceWindowExecutionStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(250).annotate({
-        expected: "a string with at most 250 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String27rjh8ddym8jr),
   StartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -5336,17 +4804,7 @@ export const MaintenanceWindowExecutionTaskIdentity = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  TaskArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1600).annotate({
-        expected: "a string with at most 1600 code points",
-      }),
-    ),
-  ),
+  TaskArn: Schema.optionalKey(_String2ko41rhelmhbj),
   TaskType: Schema.optionalKey(MaintenanceWindowTaskType),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
   TriggeredAlarms: Schema.optionalKey(
@@ -5365,69 +4823,19 @@ export const MaintenanceWindowExecutionTaskIdentity = Schema.Struct({
 }).annotate({ identifier: "MaintenanceWindowExecutionTaskIdentity" });
 
 export type MaintenanceWindowExecution = {
-  readonly WindowId?: string;
-  readonly WindowExecutionId?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly WindowExecutionId?: _String2io9ojqrfmmzb;
   readonly Status?: MaintenanceWindowExecutionStatus;
-  readonly StatusDetails?: string;
+  readonly StatusDetails?: _String27rjh8ddym8jr;
   readonly StartTime?: number;
   readonly EndTime?: number;
 };
 
 export const MaintenanceWindowExecution = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  WindowExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  WindowExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
   Status: Schema.optionalKey(MaintenanceWindowExecutionStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(250).annotate({
-        expected: "a string with at most 250 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String27rjh8ddym8jr),
   StartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -5448,106 +4856,30 @@ export const MaintenanceWindowResourceType = Schema.Literals([
 ]).annotate({ identifier: "MaintenanceWindowResourceType" });
 
 export type ScheduledWindowExecution = {
-  readonly WindowId?: string;
-  readonly Name?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly Name?: _String2nx6xg2xzc1zu;
   readonly ExecutionTime?: string;
 };
 
 export const ScheduledWindowExecution = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
   ExecutionTime: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "ScheduledWindowExecution" });
 
 export type MaintenanceWindowTarget = {
-  readonly WindowId?: string;
-  readonly WindowTargetId?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly WindowTargetId?: _String2io9ojqrfmmzb;
   readonly ResourceType?: MaintenanceWindowResourceType;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly OwnerInformation?: string;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly OwnerInformation?: _String20m4c9l9ycc12;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
 };
 
 export const MaintenanceWindowTarget = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  WindowTargetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  WindowTargetId: Schema.optionalKey(_String2io9ojqrfmmzb),
   ResourceType: Schema.optionalKey(MaintenanceWindowResourceType),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
@@ -5562,72 +4894,35 @@ export const MaintenanceWindowTarget = Schema.Struct({
         }),
       ),
   ),
-  OwnerInformation: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  OwnerInformation: Schema.optionalKey(_String20m4c9l9ycc12),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
 }).annotate({ identifier: "MaintenanceWindowTarget" });
 
+export type _String2942xtz1l7gji = string;
+
+export const _String2942xtz1l7gji = Schema.String.annotate({
+  format: "password",
+})
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(255).annotate({
+      expected: "a string with at most 255 code points",
+      identifier: "_String2942xtz1l7gji",
+    }),
+  );
+
 export type MaintenanceWindowTaskParameterValueExpression = {
-  readonly Values?: globalThis.ReadonlyArray<string>;
+  readonly Values?: globalThis.ReadonlyArray<_String2942xtz1l7gji>;
 };
 
 export const MaintenanceWindowTaskParameterValueExpression = Schema.Struct({
   Values: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.annotate({ format: "password" })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(255).annotate({
-            expected: "a string with at most 255 code points",
-          }),
-        ),
-    ).annotate({ format: "password" }),
+    Schema.Array(_String2942xtz1l7gji).annotate({ format: "password" }),
   ),
 }).annotate({
   format: "password",
@@ -5661,41 +4956,15 @@ export const MaintenanceWindowTaskParameters = Schema.Record(
   );
 
 export type LoggingInfo = {
-  readonly S3BucketName: string;
-  readonly S3KeyPrefix?: string;
-  readonly S3Region: string;
+  readonly S3BucketName: _String2leb0usuqq44m;
+  readonly S3KeyPrefix?: _String2turubyrqqszd;
+  readonly S3Region: _String266rwvuenay6h;
 };
 
 export const LoggingInfo = Schema.Struct({
-  S3BucketName: Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(63).annotate({
-      expected: "a string with at most 63 code points",
-    }),
-  ),
-  S3KeyPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(500).annotate({
-        expected: "a string with at most 500 code points",
-      }),
-    ),
-  ),
-  S3Region: Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(20).annotate({
-      expected: "a string with at most 20 code points",
-    }),
-  ),
+  S3BucketName: _String2leb0usuqq44m,
+  S3KeyPrefix: Schema.optionalKey(_String2turubyrqqszd),
+  S3Region: _String266rwvuenay6h,
 }).annotate({ identifier: "LoggingInfo" });
 
 export type MaintenanceWindowTaskCutoffBehavior =
@@ -5708,77 +4977,27 @@ export const MaintenanceWindowTaskCutoffBehavior = Schema.Literals([
 ]).annotate({ identifier: "MaintenanceWindowTaskCutoffBehavior" });
 
 export type MaintenanceWindowTask = {
-  readonly WindowId?: string;
-  readonly WindowTaskId?: string;
-  readonly TaskArn?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly WindowTaskId?: _String2io9ojqrfmmzb;
+  readonly TaskArn?: _String2ko41rhelmhbj;
   readonly Type?: MaintenanceWindowTaskType;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly TaskParameters?: MaintenanceWindowTaskParameters;
   readonly Priority?: number;
   readonly LoggingInfo?: LoggingInfo;
   readonly ServiceRoleArn?: string;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior;
   readonly AlarmConfiguration?: AlarmConfiguration;
 };
 
 export const MaintenanceWindowTask = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  WindowTaskId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  TaskArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1600).annotate({
-        expected: "a string with at most 1600 code points",
-      }),
-    ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  WindowTaskId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  TaskArn: Schema.optionalKey(_String2ko41rhelmhbj),
   Type: Schema.optionalKey(MaintenanceWindowTaskType),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
@@ -5805,93 +5024,22 @@ export const MaintenanceWindowTask = Schema.Struct({
   ),
   LoggingInfo: Schema.optionalKey(LoggingInfo),
   ServiceRoleArn: Schema.optionalKey(Schema.String),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   CutoffBehavior: Schema.optionalKey(MaintenanceWindowTaskCutoffBehavior),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
 }).annotate({ identifier: "MaintenanceWindowTask" });
 
 export type MaintenanceWindowIdentity = {
-  readonly WindowId?: string;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly Enabled?: boolean;
   readonly Duration?: number;
   readonly Cutoff?: number;
-  readonly Schedule?: string;
+  readonly Schedule?: _String2kf2le5wn1rwd;
   readonly ScheduleTimezone?: string;
   readonly ScheduleOffset?: number;
   readonly EndDate?: string;
@@ -5900,57 +5048,9 @@ export type MaintenanceWindowIdentity = {
 };
 
 export const MaintenanceWindowIdentity = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   Enabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Duration: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -5980,17 +5080,7 @@ export const MaintenanceWindowIdentity = Schema.Struct({
         }),
       ),
   ),
-  Schedule: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  Schedule: Schema.optionalKey(_String2kf2le5wn1rwd),
   ScheduleTimezone: Schema.optionalKey(Schema.String),
   ScheduleOffset: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -6012,49 +5102,13 @@ export const MaintenanceWindowIdentity = Schema.Struct({
 }).annotate({ identifier: "MaintenanceWindowIdentity" });
 
 export type MaintenanceWindowIdentityForTarget = {
-  readonly WindowId?: string;
-  readonly Name?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly Name?: _String2nx6xg2xzc1zu;
 };
 
 export const MaintenanceWindowIdentityForTarget = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
 }).annotate({ identifier: "MaintenanceWindowIdentityForTarget" });
 
 export type OpsItemFilterKey =
@@ -6212,13 +5266,13 @@ export type OpsItemSummary = {
   readonly LastModifiedBy?: string;
   readonly LastModifiedTime?: number;
   readonly Priority?: number;
-  readonly Source?: string;
+  readonly Source?: _String2945j8q01e6f7;
   readonly Status?: OpsItemStatus;
-  readonly OpsItemId?: string;
-  readonly Title?: string;
+  readonly OpsItemId?: _String245hoi0bkhvct;
+  readonly Title?: _String1z2imady4srvw;
   readonly OperationalData?: OpsItemOperationalData;
-  readonly Category?: string;
-  readonly Severity?: string;
+  readonly Category?: _String2pydog45v88jz;
+  readonly Severity?: _String2pydog45v88jz;
   readonly OpsItemType?: string;
   readonly ActualStartTime?: number;
   readonly ActualEndTime?: number;
@@ -6253,85 +5307,13 @@ export const OpsItemSummary = Schema.Struct({
         }),
       ),
   ),
-  Source: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  Source: Schema.optionalKey(_String2945j8q01e6f7),
   Status: Schema.optionalKey(OpsItemStatus),
-  OpsItemId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
-  Title: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  OpsItemId: Schema.optionalKey(_String245hoi0bkhvct),
+  Title: Schema.optionalKey(_String1z2imady4srvw),
   OperationalData: Schema.optionalKey(OpsItemOperationalData),
-  Category: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
-  Severity: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  Category: Schema.optionalKey(_String2pydog45v88jz),
+  Severity: Schema.optionalKey(_String2pydog45v88jz),
   OpsItemType: Schema.optionalKey(Schema.String),
   ActualStartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -6365,22 +5347,12 @@ export const ParametersFilterKey = Schema.Literals([
 
 export type ParametersFilter = {
   readonly Key: ParametersFilterKey;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<_String2oj2fnjykfzyz>;
 };
 
 export const ParametersFilter = Schema.Struct({
   Key: ParametersFilterKey,
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  )
+  Values: Schema.Array(_String2oj2fnjykfzyz)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -6393,57 +5365,42 @@ export const ParametersFilter = Schema.Struct({
     ),
 }).annotate({ identifier: "ParametersFilter" });
 
+export type _String2t2koora6djhp = string;
+
+export const _String2t2koora6djhp = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(132).annotate({
+      expected: "a string with at most 132 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^(tag:.+|Name|Type|KeyId|Path|Label|Tier|DataType)$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^(tag:.+|Name|Type|KeyId|Path|Label|Tier|DataType)$",
+      identifier: "_String2t2koora6djhp",
+    }),
+  );
+
 export type ParameterStringFilter = {
-  readonly Key: string;
-  readonly Option?: string;
-  readonly Values?: globalThis.ReadonlyArray<string>;
+  readonly Key: _String2t2koora6djhp;
+  readonly Option?: _String250kh7qy31oxs;
+  readonly Values?: globalThis.ReadonlyArray<_String2oj2fnjykfzyz>;
 };
 
 export const ParameterStringFilter = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(132).annotate({
-        expected: "a string with at most 132 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(tag:.+|Name|Type|KeyId|Path|Label|Tier|DataType)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(tag:.+|Name|Type|KeyId|Path|Label|Tier|DataType)$",
-      }),
-    ),
-  Option: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(10).annotate({
-        expected: "a string with at most 10 code points",
-      }),
-    ),
-  ),
+  Key: _String2t2koora6djhp,
+  Option: Schema.optionalKey(_String250kh7qy31oxs),
   Values: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2oj2fnjykfzyz)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -6464,6 +5421,27 @@ export const ParameterType = Schema.Literals([
   "StringList",
   "SecureString",
 ]).annotate({ identifier: "ParameterType" });
+
+export type _String2q3p81u5vamnp = string;
+
+export const _String2q3p81u5vamnp = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([a-zA-Z0-9:/_-]+)$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^([a-zA-Z0-9:/_-]+)$",
+      identifier: "_String2q3p81u5vamnp",
+    }),
+  );
 
 export type ParameterTier = "Standard" | "Advanced" | "Intelligent-Tiering";
 
@@ -6486,81 +5464,33 @@ export const ParameterInlinePolicy = Schema.Struct({
 }).annotate({ identifier: "ParameterInlinePolicy" });
 
 export type ParameterMetadata = {
-  readonly Name?: string;
+  readonly Name?: _String2qo1dm7yw2p9q;
   readonly ARN?: string;
   readonly Type?: ParameterType;
-  readonly KeyId?: string;
+  readonly KeyId?: _String2q3p81u5vamnp;
   readonly LastModifiedDate?: number;
   readonly LastModifiedUser?: string;
-  readonly Description?: string;
-  readonly AllowedPattern?: string;
+  readonly Description?: _String2j11sd2yfddrc;
+  readonly AllowedPattern?: _String2j11sd2yfddrc;
   readonly Version?: number;
   readonly Tier?: ParameterTier;
   readonly Policies?: globalThis.ReadonlyArray<ParameterInlinePolicy>;
-  readonly DataType?: string;
+  readonly DataType?: _String2hxd0o9c7m80u;
 };
 
 export const ParameterMetadata = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2qo1dm7yw2p9q),
   ARN: Schema.optionalKey(Schema.String),
   Type: Schema.optionalKey(ParameterType),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([a-zA-Z0-9:/_-]+)$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^([a-zA-Z0-9:/_-]+)$",
-        }),
-      ),
-  ),
+  KeyId: Schema.optionalKey(_String2q3p81u5vamnp),
   LastModifiedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
   LastModifiedUser: Schema.optionalKey(Schema.String),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
-  AllowedPattern: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  Description: Schema.optionalKey(_String2j11sd2yfddrc),
+  AllowedPattern: Schema.optionalKey(_String2j11sd2yfddrc),
   Version: Schema.optionalKey(
     Schema.Number.annotate({ default: 0, format: "int64" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
@@ -6568,109 +5498,40 @@ export const ParameterMetadata = Schema.Struct({
   ),
   Tier: Schema.optionalKey(ParameterTier),
   Policies: Schema.optionalKey(Schema.Array(ParameterInlinePolicy)),
-  DataType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
+  DataType: Schema.optionalKey(_String2hxd0o9c7m80u),
 }).annotate({ identifier: "ParameterMetadata" });
 
+export type _Error2g9ah3ue031px = { readonly message?: string };
+
+export const _Error2g9ah3ue031px = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2g9ah3ue031px" });
+
 export type PatchBaselineIdentity = {
-  readonly BaselineId?: string;
-  readonly BaselineName?: string;
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
+  readonly BaselineName?: _String2nx6xg2xzc1zu;
   readonly OperatingSystem?: OperatingSystem;
-  readonly BaselineDescription?: string;
+  readonly BaselineDescription?: _String2oj2fnjykfzyz;
   readonly DefaultBaseline?: boolean;
 };
 
 export const PatchBaselineIdentity = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
-  BaselineName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
+  BaselineName: Schema.optionalKey(_String2nx6xg2xzc1zu),
   OperatingSystem: Schema.optionalKey(OperatingSystem),
-  BaselineDescription: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  BaselineDescription: Schema.optionalKey(_String2oj2fnjykfzyz),
   DefaultBaseline: Schema.optionalKey(
     Schema.Boolean.annotate({ default: false }),
   ),
 }).annotate({ identifier: "PatchBaselineIdentity" });
 
 export type PatchGroupPatchBaselineMapping = {
-  readonly PatchGroup?: string;
+  readonly PatchGroup?: _String2a386y6djzdd5;
   readonly BaselineIdentity?: PatchBaselineIdentity;
 };
 
 export const PatchGroupPatchBaselineMapping = Schema.Struct({
-  PatchGroup: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  ),
+  PatchGroup: Schema.optionalKey(_String2a386y6djzdd5),
   BaselineIdentity: Schema.optionalKey(PatchBaselineIdentity),
 }).annotate({ identifier: "PatchGroupPatchBaselineMapping" });
 
@@ -6697,19 +5558,24 @@ export const PatchSet = Schema.Literals(["OS", "APPLICATION"]).annotate({
   identifier: "PatchSet",
 });
 
-export type PatchPropertyEntry = { readonly [x: string]: string };
+export type _String29vb87ruuj3kf = string;
+
+export const _String29vb87ruuj3kf = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(4096).annotate({
+    expected: "a string with at most 4096 code points",
+    identifier: "_String29vb87ruuj3kf",
+  }),
+);
+
+export type PatchPropertyEntry = { readonly [x: string]: _String29vb87ruuj3kf };
 
 export const PatchPropertyEntry = Schema.Record(
   Schema.String,
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-  ),
+  _String29vb87ruuj3kf,
 ).check(
   Schema.isPropertyNames(
     Schema.String.check(
@@ -6752,23 +5618,41 @@ export const SessionFilterKey = Schema.Literals([
   "AccessType",
 ]).annotate({ identifier: "SessionFilterKey" });
 
+export type _String2vkqz8vaiv2rv = string;
+
+export const _String2vkqz8vaiv2rv = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(400).annotate({
+    expected: "a string with at most 400 code points",
+    identifier: "_String2vkqz8vaiv2rv",
+  }),
+);
+
 export type SessionFilter = {
   readonly key: SessionFilterKey;
-  readonly value: string;
+  readonly value: _String2vkqz8vaiv2rv;
 };
 
 export const SessionFilter = Schema.Struct({
   key: SessionFilterKey,
-  value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(400).annotate({
-      expected: "a string with at most 400 code points",
-    }),
-  ),
+  value: _String2vkqz8vaiv2rv,
 }).annotate({ identifier: "SessionFilter" });
+
+export type _String2dj4zormu7rt1 = string;
+
+export const _String2dj4zormu7rt1 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(96).annotate({
+    expected: "a string with at most 96 code points",
+    identifier: "_String2dj4zormu7rt1",
+  }),
+);
 
 export type SessionStatus =
   | "Connected"
@@ -6787,35 +5671,72 @@ export const SessionStatus = Schema.Literals([
   "Failed",
 ]).annotate({ identifier: "SessionStatus" });
 
+export type _String2h1hskrsw0838 = string;
+
+export const _String2h1hskrsw0838 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^.{1,256}$", "u")).annotate({
+      expected: "a string matching the RegExp ^.{1,256}$",
+      identifier: "_String2h1hskrsw0838",
+    }),
+  );
+
+export type _String2wqw4sq8fkyej = string;
+
+export const _String2wqw4sq8fkyej = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(2083).annotate({
+    expected: "a string with at most 2083 code points",
+    identifier: "_String2wqw4sq8fkyej",
+  }),
+);
+
 export type SessionManagerOutputUrl = {
-  readonly S3OutputUrl?: string;
-  readonly CloudWatchOutputUrl?: string;
+  readonly S3OutputUrl?: _String2wqw4sq8fkyej;
+  readonly CloudWatchOutputUrl?: _String2wqw4sq8fkyej;
 };
 
 export const SessionManagerOutputUrl = Schema.Struct({
-  S3OutputUrl: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2083).annotate({
-        expected: "a string with at most 2083 code points",
-      }),
-    ),
-  ),
-  CloudWatchOutputUrl: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2083).annotate({
-        expected: "a string with at most 2083 code points",
-      }),
-    ),
-  ),
+  S3OutputUrl: Schema.optionalKey(_String2wqw4sq8fkyej),
+  CloudWatchOutputUrl: Schema.optionalKey(_String2wqw4sq8fkyej),
 }).annotate({ identifier: "SessionManagerOutputUrl" });
+
+export type _String2jr6ow0sau7xb = string;
+
+export const _String2jr6ow0sau7xb = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(4).annotate({
+      expected: "a string with at most 4 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|1[0-4][0-3][0-9]|1440)$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|1[0-4][0-3][0-9]|1440)$",
+      identifier: "_String2jr6ow0sau7xb",
+    }),
+  );
 
 export type AccessType = "Standard" | "JustInTime";
 
@@ -6824,43 +5745,23 @@ export const AccessType = Schema.Literals(["Standard", "JustInTime"]).annotate({
 });
 
 export type Session = {
-  readonly SessionId?: string;
-  readonly Target?: string;
+  readonly SessionId?: _String2dj4zormu7rt1;
+  readonly Target?: _String2vkqz8vaiv2rv;
   readonly Status?: SessionStatus;
   readonly StartDate?: number;
   readonly EndDate?: number;
-  readonly DocumentName?: string;
-  readonly Owner?: string;
-  readonly Reason?: string;
-  readonly Details?: string;
+  readonly DocumentName?: _String2kvvxonmq9yow;
+  readonly Owner?: _String2kf2le5wn1rwd;
+  readonly Reason?: _String2h1hskrsw0838;
+  readonly Details?: _String2oj2fnjykfzyz;
   readonly OutputUrl?: SessionManagerOutputUrl;
-  readonly MaxSessionDuration?: string;
+  readonly MaxSessionDuration?: _String2jr6ow0sau7xb;
   readonly AccessType?: AccessType;
 };
 
 export const Session = Schema.Struct({
-  SessionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(96).annotate({
-        expected: "a string with at most 96 code points",
-      }),
-    ),
-  ),
-  Target: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(400).annotate({
-        expected: "a string with at most 400 code points",
-      }),
-    ),
-  ),
+  SessionId: Schema.optionalKey(_String2dj4zormu7rt1),
+  Target: Schema.optionalKey(_String2vkqz8vaiv2rv),
   Status: Schema.optionalKey(SessionStatus),
   StartDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -6872,94 +5773,33 @@ export const Session = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  DocumentName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  Owner: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  Reason: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.{1,256}$", "u")).annotate({
-          expected: "a string matching the RegExp ^.{1,256}$",
-        }),
-      ),
-  ),
-  Details: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  DocumentName: Schema.optionalKey(_String2kvvxonmq9yow),
+  Owner: Schema.optionalKey(_String2kf2le5wn1rwd),
+  Reason: Schema.optionalKey(_String2h1hskrsw0838),
+  Details: Schema.optionalKey(_String2oj2fnjykfzyz),
   OutputUrl: Schema.optionalKey(SessionManagerOutputUrl),
-  MaxSessionDuration: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(4).annotate({
-          expected: "a string with at most 4 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|1[0-4][0-3][0-9]|1440)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|1[0-4][0-3][0-9]|1440)$",
-        }),
-      ),
-  ),
+  MaxSessionDuration: Schema.optionalKey(_String2jr6ow0sau7xb),
   AccessType: Schema.optionalKey(AccessType),
 }).annotate({ identifier: "Session" });
 
+export type _String1ylypuw25loze = string;
+
+export const _String1ylypuw25loze = Schema.String.check(
+  Schema.isPattern(new globalThis.RegExp("^\\w{16,128}$", "u")).annotate({
+    expected: "a string matching the RegExp ^\\w{16,128}$",
+    identifier: "_String1ylypuw25loze",
+  }),
+);
+
 export type Credentials = {
-  readonly AccessKeyId: string;
+  readonly AccessKeyId: _String1ylypuw25loze;
   readonly SecretAccessKey: string;
   readonly SessionToken: string;
   readonly ExpirationTime: number;
 };
 
 export const Credentials = Schema.Struct({
-  AccessKeyId: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^\\w{16,128}$", "u")).annotate({
-      expected: "a string matching the RegExp ^\\w{16,128}$",
-    }),
-  ),
+  AccessKeyId: _String1ylypuw25loze,
   SecretAccessKey: Schema.String.annotate({ format: "password" }),
   SessionToken: Schema.String.annotate({ format: "password" }),
   ExpirationTime: Schema.Number.annotate({ format: "double" }).check(
@@ -6981,6 +5821,34 @@ export const AccessRequestStatus = Schema.Literals([
   "Expired",
   "Pending",
 ]).annotate({ identifier: "AccessRequestStatus" });
+
+export type _Error2pue49jrxxtu3 = { readonly Message: string };
+
+export const _Error2pue49jrxxtu3 = Schema.Struct({
+  Message: Schema.String,
+}).annotate({ identifier: "_Error2pue49jrxxtu3" });
+
+export type _Error2dqkx3hs28uzm = {
+  readonly Message: string;
+  readonly QuotaCode?: string;
+  readonly ServiceCode?: string;
+};
+
+export const _Error2dqkx3hs28uzm = Schema.Struct({
+  Message: Schema.String,
+  QuotaCode: Schema.optionalKey(Schema.String),
+  ServiceCode: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2dqkx3hs28uzm" });
+
+export type _Error2jgqhpyjzcern = {
+  readonly Message?: string;
+  readonly ReasonCode?: string;
+};
+
+export const _Error2jgqhpyjzcern = Schema.Struct({
+  Message: Schema.optionalKey(Schema.String),
+  ReasonCode: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2jgqhpyjzcern" });
 
 export type ProgressCounters = {
   readonly TotalSteps?: number;
@@ -7019,9 +5887,9 @@ export const ProgressCounters = Schema.Struct({
 }).annotate({ identifier: "ProgressCounters" });
 
 export type AutomationExecution = {
-  readonly AutomationExecutionId?: string;
-  readonly DocumentName?: string;
-  readonly DocumentVersion?: string;
+  readonly AutomationExecutionId?: _String2j7q505u4whjf;
+  readonly DocumentName?: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly ExecutionStartTime?: number;
   readonly ExecutionEndTime?: number;
   readonly AutomationExecutionStatus?: AutomationExecutionStatus;
@@ -7032,62 +5900,35 @@ export type AutomationExecution = {
   readonly FailureMessage?: string;
   readonly WarningMessage?: string;
   readonly Mode?: ExecutionMode;
-  readonly ParentAutomationExecutionId?: string;
+  readonly ParentAutomationExecutionId?: _String2j7q505u4whjf;
   readonly ExecutedBy?: string;
   readonly CurrentStepName?: string;
   readonly CurrentAction?: string;
-  readonly TargetParameterName?: string;
+  readonly TargetParameterName?: _String2ncufe0if9xvw;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
   readonly ResolvedTargets?: ResolvedTargets;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly Target?: string;
   readonly TargetLocations?: globalThis.ReadonlyArray<TargetLocation>;
   readonly ProgressCounters?: ProgressCounters;
   readonly AlarmConfiguration?: AlarmConfiguration;
   readonly TriggeredAlarms?: globalThis.ReadonlyArray<AlarmStateInformation>;
-  readonly TargetLocationsURL?: string;
+  readonly TargetLocationsURL?: _String2r0ui6dwb3znm;
   readonly AutomationSubtype?: AutomationSubtype;
   readonly ScheduledTime?: number;
   readonly Runbooks?: globalThis.ReadonlyArray<Runbook>;
   readonly OpsItemId?: string;
   readonly AssociationId?: string;
-  readonly ChangeRequestName?: string;
+  readonly ChangeRequestName?: _String2oj2fnjykfzyz;
   readonly Variables?: AutomationParameterMap;
 };
 
 export const AutomationExecution = Schema.Struct({
-  AutomationExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  DocumentName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  AutomationExecutionId: Schema.optionalKey(_String2j7q505u4whjf),
+  DocumentName: Schema.optionalKey(_String2kvvxonmq9yow),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   ExecutionStartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -7108,31 +5949,11 @@ export const AutomationExecution = Schema.Struct({
   FailureMessage: Schema.optionalKey(Schema.String),
   WarningMessage: Schema.optionalKey(Schema.String),
   Mode: Schema.optionalKey(ExecutionMode),
-  ParentAutomationExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  ParentAutomationExecutionId: Schema.optionalKey(_String2j7q505u4whjf),
   ExecutedBy: Schema.optionalKey(Schema.String),
   CurrentStepName: Schema.optionalKey(Schema.String),
   CurrentAction: Schema.optionalKey(Schema.String),
-  TargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  TargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -7160,49 +5981,8 @@ export const AutomationExecution = Schema.Struct({
       ),
   ),
   ResolvedTargets: Schema.optionalKey(ResolvedTargets),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   Target: Schema.optionalKey(Schema.String),
   TargetLocations: Schema.optionalKey(
     Schema.Array(TargetLocation)
@@ -7232,19 +6012,7 @@ export const AutomationExecution = Schema.Struct({
         }),
       ),
   ),
-  TargetLocationsURL: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
-      }),
-    ),
-  ),
+  TargetLocationsURL: Schema.optionalKey(_String2r0ui6dwb3znm),
   AutomationSubtype: Schema.optionalKey(AutomationSubtype),
   ScheduledTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -7266,17 +6034,7 @@ export const AutomationExecution = Schema.Struct({
   ),
   OpsItemId: Schema.optionalKey(Schema.String),
   AssociationId: Schema.optionalKey(Schema.String),
-  ChangeRequestName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  ChangeRequestName: Schema.optionalKey(_String2oj2fnjykfzyz),
   Variables: Schema.optionalKey(AutomationParameterMap),
 }).annotate({ identifier: "AutomationExecution" });
 
@@ -7285,6 +6043,68 @@ export type CalendarState = "OPEN" | "CLOSED";
 export const CalendarState = Schema.Literals(["OPEN", "CLOSED"]).annotate({
   identifier: "CalendarState",
 });
+
+export type _String20n7mxqrittgk = string;
+
+export const _String20n7mxqrittgk = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:aws(-cn|-us-gov)?:ssm:([^:]+):\\d{12}:cloud-connector\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:aws(-cn|-us-gov)?:ssm:([^:]+):\\d{12}:cloud-connector\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      identifier: "_String20n7mxqrittgk",
+    }),
+  );
+
+export type _String2cxzxew6g8h12 = string;
+
+export const _String2cxzxew6g8h12 = Schema.String.check(
+  Schema.isMinCodePoints(4).annotate({
+    expected: "a string with at least 4 code points",
+    identifier: "_String2cxzxew6g8h12",
+  }),
+);
+
+export type _String21tf3xlqh32dp = string;
+
+export const _String21tf3xlqh32dp = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(100).annotate({
+    expected: "a string with at most 100 code points",
+    identifier: "_String21tf3xlqh32dp",
+  }),
+);
+
+export type _String2ot6wdfkeou52 = string;
+
+export const _String2ot6wdfkeou52 = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
+      "u",
+    ),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
+    identifier: "_String2ot6wdfkeou52",
+  }),
+);
 
 export type CommandInvocationStatus =
   | "Pending"
@@ -7307,23 +6127,39 @@ export const CommandInvocationStatus = Schema.Literals([
   "Cancelling",
 ]).annotate({ identifier: "CommandInvocationStatus" });
 
+export type _String2fb9n64d7uc64 = string;
+
+export const _String2fb9n64d7uc64 = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(24000).annotate({
+    expected: "a string with at most 24000 code points",
+    identifier: "_String2fb9n64d7uc64",
+  }),
+);
+
+export type _String1yc36zjtioxjd = string;
+
+export const _String1yc36zjtioxjd = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(8000).annotate({
+    expected: "a string with at most 8000 code points",
+    identifier: "_String1yc36zjtioxjd",
+  }),
+);
+
 export type CloudWatchOutputConfig = {
-  readonly CloudWatchLogGroupName?: string;
+  readonly CloudWatchLogGroupName?: _String20qavqenj0cma;
   readonly CloudWatchOutputEnabled?: boolean;
 };
 
 export const CloudWatchOutputConfig = Schema.Struct({
-  CloudWatchLogGroupName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  ),
+  CloudWatchLogGroupName: Schema.optionalKey(_String20qavqenj0cma),
   CloudWatchOutputEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({ default: false }),
   ),
@@ -7340,9 +6176,9 @@ export type BaselineOverride = {
   readonly OperatingSystem?: OperatingSystem;
   readonly GlobalFilters?: PatchFilterGroup;
   readonly ApprovalRules?: PatchRuleGroup;
-  readonly ApprovedPatches?: globalThis.ReadonlyArray<string>;
+  readonly ApprovedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly ApprovedPatchesComplianceLevel?: PatchComplianceLevel;
-  readonly RejectedPatches?: globalThis.ReadonlyArray<string>;
+  readonly RejectedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly RejectedPatchesAction?: PatchAction;
   readonly ApprovedPatchesEnableNonSecurity?: boolean;
   readonly Sources?: globalThis.ReadonlyArray<PatchSource>;
@@ -7354,17 +6190,7 @@ export const BaselineOverride = Schema.Struct({
   GlobalFilters: Schema.optionalKey(PatchFilterGroup),
   ApprovalRules: Schema.optionalKey(PatchRuleGroup),
   ApprovedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -7378,17 +6204,7 @@ export const BaselineOverride = Schema.Struct({
   ),
   ApprovedPatchesComplianceLevel: Schema.optionalKey(PatchComplianceLevel),
   RejectedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -7429,42 +6245,49 @@ export const AttachmentHashType = Schema.Literal("Sha256").annotate({
 });
 
 export type AttachmentContent = {
-  readonly Name?: string;
+  readonly Name?: _String2kvvxonmq9yow;
   readonly Size?: number;
-  readonly Hash?: string;
+  readonly Hash?: _String2pox0cge86s9p;
   readonly HashType?: AttachmentHashType;
   readonly Url?: string;
 };
 
 export const AttachmentContent = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2kvvxonmq9yow),
   Size: Schema.optionalKey(
     Schema.Number.annotate({ default: 0, format: "int64" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
     ),
   ),
-  Hash: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  Hash: Schema.optionalKey(_String2pox0cge86s9p),
   HashType: Schema.optionalKey(AttachmentHashType),
   Url: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "AttachmentContent" });
+
+export type _String2gh74hauh1a9l = string;
+
+export const _String2gh74hauh1a9l = Schema.String.check(
+  Schema.isMinCodePoints(36).annotate({
+    expected: "a string with at least 36 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(36).annotate({
+      expected: "a string with at most 36 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
+      identifier: "_String2gh74hauh1a9l",
+    }),
+  );
 
 export type ExecutionPreviewStatus =
   | "Pending"
@@ -7582,21 +6405,13 @@ export const InventoryQueryOperatorType = Schema.Literals([
 ]).annotate({ identifier: "InventoryQueryOperatorType" });
 
 export type InventoryFilter = {
-  readonly Key: string;
+  readonly Key: _String2lvrmlrkcwnge;
   readonly Values: globalThis.ReadonlyArray<string>;
   readonly Type?: InventoryQueryOperatorType;
 };
 
 export const InventoryFilter = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(200).annotate({
-      expected: "a string with at most 200 code points",
-    }),
-  ),
+  Key: _String2lvrmlrkcwnge,
   Values: Schema.Array(Schema.String)
     .check(
       Schema.isMinLength(1).annotate({
@@ -7611,21 +6426,26 @@ export const InventoryFilter = Schema.Struct({
   Type: Schema.optionalKey(InventoryQueryOperatorType),
 }).annotate({ identifier: "InventoryFilter" });
 
+export type _String28fyhemhx23mx = string;
+
+export const _String28fyhemhx23mx = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(1000).annotate({
+    expected: "a string with at most 1000 code points",
+    identifier: "_String28fyhemhx23mx",
+  }),
+);
+
 export type InventoryGroup = {
-  readonly Name: string;
+  readonly Name: _String2lvrmlrkcwnge;
   readonly Filters: globalThis.ReadonlyArray<InventoryFilter>;
 };
 
 export const InventoryGroup = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(200).annotate({
-      expected: "a string with at most 200 code points",
-    }),
-  ),
+  Name: _String2lvrmlrkcwnge,
   Filters: Schema.Array(InventoryFilter)
     .check(
       Schema.isMinLength(1).annotate({
@@ -7640,23 +6460,13 @@ export const InventoryGroup = Schema.Struct({
 }).annotate({ identifier: "InventoryGroup" });
 
 export type InventoryAggregator = {
-  readonly Expression?: string;
+  readonly Expression?: _String28fyhemhx23mx;
   readonly Aggregators?: globalThis.ReadonlyArray<InventoryAggregator>;
   readonly Groups?: globalThis.ReadonlyArray<InventoryGroup>;
 };
 
 export const InventoryAggregator = Schema.Struct({
-  Expression: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1000).annotate({
-        expected: "a string with at most 1000 code points",
-      }),
-    ),
-  ),
+  Expression: Schema.optionalKey(_String28fyhemhx23mx),
   Aggregators: Schema.optionalKey(
     Schema.Array(
       Schema.suspend(
@@ -7689,41 +6499,32 @@ export const InventoryAggregator = Schema.Struct({
   ),
 }).annotate({ identifier: "InventoryAggregator" });
 
-export type ResultAttribute = { readonly TypeName: string };
+export type ResultAttribute = { readonly TypeName: _String21plaeubeztwq };
 
 export const ResultAttribute = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-      }),
-    ),
+  TypeName: _String21plaeubeztwq,
 }).annotate({ identifier: "ResultAttribute" });
 
-export type InventoryItemEntry = { readonly [x: string]: string };
+export type _String27gzj0pbcoagc = string;
+
+export const _String27gzj0pbcoagc = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
+      "u",
+    ),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
+    identifier: "_String27gzj0pbcoagc",
+  }),
+);
+
+export type InventoryItemEntry = { readonly [x: string]: _String29vb87ruuj3kf };
 
 export const InventoryItemEntry = Schema.Record(
   Schema.String,
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-  ),
+  _String29vb87ruuj3kf,
 )
   .check(
     Schema.isMinProperties(0).annotate({
@@ -7753,62 +6554,18 @@ export const InventoryItemEntry = Schema.Record(
   );
 
 export type InventoryResultItem = {
-  readonly TypeName: string;
-  readonly SchemaVersion: string;
-  readonly CaptureTime?: string;
-  readonly ContentHash?: string;
+  readonly TypeName: _String21plaeubeztwq;
+  readonly SchemaVersion: _String2u8l5u4tsvwtj;
+  readonly CaptureTime?: _String27gzj0pbcoagc;
+  readonly ContentHash?: _String2pox0cge86s9p;
   readonly Content: globalThis.ReadonlyArray<InventoryItemEntry>;
 };
 
 export const InventoryResultItem = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-      }),
-    ),
-  SchemaVersion: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^([0-9]{1,6})(\\.[0-9]{1,6})$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^([0-9]{1,6})(\\.[0-9]{1,6})$",
-    }),
-  ),
-  CaptureTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
-      }),
-    ),
-  ),
-  ContentHash: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  TypeName: _String21plaeubeztwq,
+  SchemaVersion: _String2u8l5u4tsvwtj,
+  CaptureTime: Schema.optionalKey(_String27gzj0pbcoagc),
+  ContentHash: Schema.optionalKey(_String2pox0cge86s9p),
   Content: Schema.Array(InventoryItemEntry)
     .check(
       Schema.isMinLength(0).annotate({
@@ -7864,39 +6621,15 @@ export const InventoryItemAttribute = Schema.Struct({
 }).annotate({ identifier: "InventoryItemAttribute" });
 
 export type InventoryItemSchema = {
-  readonly TypeName: string;
-  readonly Version?: string;
+  readonly TypeName: _String21plaeubeztwq;
+  readonly Version?: _String2u8l5u4tsvwtj;
   readonly Attributes: globalThis.ReadonlyArray<InventoryItemAttribute>;
   readonly DisplayName?: string;
 };
 
 export const InventoryItemSchema = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-      }),
-    ),
-  Version: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([0-9]{1,6})(\\.[0-9]{1,6})$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([0-9]{1,6})(\\.[0-9]{1,6})$",
-      }),
-    ),
-  ),
+  TypeName: _String21plaeubeztwq,
+  Version: Schema.optionalKey(_String2u8l5u4tsvwtj),
   Attributes: Schema.Array(InventoryItemAttribute)
     .check(
       Schema.isMinLength(1).annotate({
@@ -7948,77 +6681,28 @@ export const NotificationConfig = Schema.Struct({
 }).annotate({ identifier: "NotificationConfig" });
 
 export type MaintenanceWindowRunCommandParameters = {
-  readonly Comment?: string;
+  readonly Comment?: _String21tf3xlqh32dp;
   readonly CloudWatchOutputConfig?: CloudWatchOutputConfig;
-  readonly DocumentHash?: string;
+  readonly DocumentHash?: _String2pox0cge86s9p;
   readonly DocumentHashType?: DocumentHashType;
-  readonly DocumentVersion?: string;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly NotificationConfig?: NotificationConfig;
-  readonly OutputS3BucketName?: string;
-  readonly OutputS3KeyPrefix?: string;
+  readonly OutputS3BucketName?: _String2leb0usuqq44m;
+  readonly OutputS3KeyPrefix?: _String2turubyrqqszd;
   readonly Parameters?: Parameters;
   readonly ServiceRoleArn?: string;
   readonly TimeoutSeconds?: number;
 };
 
 export const MaintenanceWindowRunCommandParameters = Schema.Struct({
-  Comment: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
+  Comment: Schema.optionalKey(_String21tf3xlqh32dp),
   CloudWatchOutputConfig: Schema.optionalKey(CloudWatchOutputConfig),
-  DocumentHash: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  DocumentHash: Schema.optionalKey(_String2pox0cge86s9p),
   DocumentHashType: Schema.optionalKey(DocumentHashType),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   NotificationConfig: Schema.optionalKey(NotificationConfig),
-  OutputS3BucketName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(63).annotate({
-        expected: "a string with at most 63 code points",
-      }),
-    ),
-  ),
-  OutputS3KeyPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(500).annotate({
-        expected: "a string with at most 500 code points",
-      }),
-    ),
-  ),
+  OutputS3BucketName: Schema.optionalKey(_String2leb0usuqq44m),
+  OutputS3KeyPrefix: Schema.optionalKey(_String2turubyrqqszd),
   Parameters: Schema.optionalKey(Parameters),
   ServiceRoleArn: Schema.optionalKey(Schema.String),
   TimeoutSeconds: Schema.optionalKey(
@@ -8038,98 +6722,95 @@ export const MaintenanceWindowRunCommandParameters = Schema.Struct({
 }).annotate({ identifier: "MaintenanceWindowRunCommandParameters" });
 
 export type MaintenanceWindowAutomationParameters = {
-  readonly DocumentVersion?: string;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Parameters?: AutomationParameterMap;
 };
 
 export const MaintenanceWindowAutomationParameters = Schema.Struct({
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Parameters: Schema.optionalKey(AutomationParameterMap),
 }).annotate({ identifier: "MaintenanceWindowAutomationParameters" });
 
+export type _String2c7ihikmdtfon = string;
+
+export const _String2c7ihikmdtfon = Schema.String.annotate({
+  format: "password",
+})
+  .check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(4096).annotate({
+      expected: "a string with at most 4096 code points",
+      identifier: "_String2c7ihikmdtfon",
+    }),
+  );
+
+export type _String2gwgv7f98smgv = string;
+
+export const _String2gwgv7f98smgv = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(80).annotate({
+    expected: "a string with at most 80 code points",
+    identifier: "_String2gwgv7f98smgv",
+  }),
+);
+
 export type MaintenanceWindowStepFunctionsParameters = {
-  readonly Input?: string;
-  readonly Name?: string;
+  readonly Input?: _String2c7ihikmdtfon;
+  readonly Name?: _String2gwgv7f98smgv;
 };
 
 export const MaintenanceWindowStepFunctionsParameters = Schema.Struct({
-  Input: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(80).annotate({
-        expected: "a string with at most 80 code points",
-      }),
-    ),
-  ),
+  Input: Schema.optionalKey(_String2c7ihikmdtfon),
+  Name: Schema.optionalKey(_String2gwgv7f98smgv),
 }).annotate({ identifier: "MaintenanceWindowStepFunctionsParameters" });
 
+export type _String2d166zuiky0jj = string;
+
+export const _String2d166zuiky0jj = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(8000).annotate({
+    expected: "a string with at most 8000 code points",
+    identifier: "_String2d166zuiky0jj",
+  }),
+);
+
+export type _String27qf7fcd5jt3n = string;
+
+export const _String27qf7fcd5jt3n = Schema.String.annotate({
+  contentEncoding: "byte",
+})
+  .check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(4096).annotate({
+      expected: "a string with at most 4096 code points",
+      identifier: "_String27qf7fcd5jt3n",
+    }),
+  );
+
 export type MaintenanceWindowLambdaParameters = {
-  readonly ClientContext?: string;
-  readonly Qualifier?: string;
-  readonly Payload?: string;
+  readonly ClientContext?: _String2d166zuiky0jj;
+  readonly Qualifier?: _String2b51q9tud948o;
+  readonly Payload?: _String27qf7fcd5jt3n;
 };
 
 export const MaintenanceWindowLambdaParameters = Schema.Struct({
-  ClientContext: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8000).annotate({
-        expected: "a string with at most 8000 code points",
-      }),
-    ),
-  ),
-  Qualifier: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Payload: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(4096).annotate({
-          expected: "a string with at most 4096 code points",
-        }),
-      ),
-  ),
+  ClientContext: Schema.optionalKey(_String2d166zuiky0jj),
+  Qualifier: Schema.optionalKey(_String2b51q9tud948o),
+  Payload: Schema.optionalKey(_String27qf7fcd5jt3n),
 }).annotate({ identifier: "MaintenanceWindowLambdaParameters" });
 
 export type MaintenanceWindowTaskInvocationParameters = {
@@ -8150,25 +6831,25 @@ export type OpsItem = {
   readonly CreatedBy?: string;
   readonly OpsItemType?: string;
   readonly CreatedTime?: number;
-  readonly Description?: string;
+  readonly Description?: _String2rfhqxruigftz;
   readonly LastModifiedBy?: string;
   readonly LastModifiedTime?: number;
   readonly Notifications?: globalThis.ReadonlyArray<OpsItemNotification>;
   readonly Priority?: number;
   readonly RelatedOpsItems?: globalThis.ReadonlyArray<RelatedOpsItem>;
   readonly Status?: OpsItemStatus;
-  readonly OpsItemId?: string;
+  readonly OpsItemId?: _String245hoi0bkhvct;
   readonly Version?: string;
-  readonly Title?: string;
-  readonly Source?: string;
+  readonly Title?: _String1z2imady4srvw;
+  readonly Source?: _String2945j8q01e6f7;
   readonly OperationalData?: OpsItemOperationalData;
-  readonly Category?: string;
-  readonly Severity?: string;
+  readonly Category?: _String2pydog45v88jz;
+  readonly Severity?: _String2pydog45v88jz;
   readonly ActualStartTime?: number;
   readonly ActualEndTime?: number;
   readonly PlannedStartTime?: number;
   readonly PlannedEndTime?: number;
-  readonly OpsItemArn?: string;
+  readonly OpsItemArn?: _String1yohnmeuzcop9;
 };
 
 export const OpsItem = Schema.Struct({
@@ -8179,25 +6860,7 @@ export const OpsItem = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\s\\S]*\\S[\\s\\S]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\s\\S]*\\S[\\s\\S]*$",
-        }),
-      ),
-  ),
+  Description: Schema.optionalKey(_String2rfhqxruigftz),
   LastModifiedBy: Schema.optionalKey(Schema.String),
   LastModifiedTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -8221,85 +6884,13 @@ export const OpsItem = Schema.Struct({
   ),
   RelatedOpsItems: Schema.optionalKey(Schema.Array(RelatedOpsItem)),
   Status: Schema.optionalKey(OpsItemStatus),
-  OpsItemId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
+  OpsItemId: Schema.optionalKey(_String245hoi0bkhvct),
   Version: Schema.optionalKey(Schema.String),
-  Title: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
-  Source: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  Title: Schema.optionalKey(_String1z2imady4srvw),
+  Source: Schema.optionalKey(_String2945j8q01e6f7),
   OperationalData: Schema.optionalKey(OpsItemOperationalData),
-  Category: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
-  Severity: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  Category: Schema.optionalKey(_String2pydog45v88jz),
+  Severity: Schema.optionalKey(_String2pydog45v88jz),
   ActualStartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -8320,29 +6911,7 @@ export const OpsItem = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  OpsItemArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
-        }),
-      ),
-  ),
+  OpsItemArn: Schema.optionalKey(_String1yohnmeuzcop9),
 }).annotate({ identifier: "OpsItem" });
 
 export type OpsFilterOperatorType =
@@ -8363,32 +6932,14 @@ export const OpsFilterOperatorType = Schema.Literals([
 ]).annotate({ identifier: "OpsFilterOperatorType" });
 
 export type OpsFilter = {
-  readonly Key: string;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Key: _String2lvrmlrkcwnge;
+  readonly Values: globalThis.ReadonlyArray<_String2pox0cge86s9p>;
   readonly Type?: OpsFilterOperatorType;
 };
 
 export const OpsFilter = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(200).annotate({
-      expected: "a string with at most 200 code points",
-    }),
-  ),
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  )
+  Key: _String2lvrmlrkcwnge,
+  Values: Schema.Array(_String2pox0cge86s9p)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -8402,19 +6953,47 @@ export const OpsFilter = Schema.Struct({
   Type: Schema.optionalKey(OpsFilterOperatorType),
 }).annotate({ identifier: "OpsFilter" });
 
-export type OpsAggregatorValueMap = { readonly [x: string]: string };
+export type _String27gnzlkja8gka = string;
+
+export const _String27gnzlkja8gka = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(20).annotate({
+      expected: "a string with at most 20 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^(range|count|sum)$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^(range|count|sum)$",
+      identifier: "_String27gnzlkja8gka",
+    }),
+  );
+
+export type _String2ppjpyn5amdds = string;
+
+export const _String2ppjpyn5amdds = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(2048).annotate({
+    expected: "a string with at most 2048 code points",
+    identifier: "_String2ppjpyn5amdds",
+  }),
+);
+
+export type OpsAggregatorValueMap = {
+  readonly [x: string]: _String2ppjpyn5amdds;
+};
 
 export const OpsAggregatorValueMap = Schema.Record(
   Schema.String,
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  _String2ppjpyn5amdds,
 )
   .check(
     Schema.isMinProperties(0).annotate({
@@ -8444,64 +7023,18 @@ export const OpsAggregatorValueMap = Schema.Record(
   );
 
 export type OpsAggregator = {
-  readonly AggregatorType?: string;
-  readonly TypeName?: string;
-  readonly AttributeName?: string;
+  readonly AggregatorType?: _String27gnzlkja8gka;
+  readonly TypeName?: _String21plaeubeztwq;
+  readonly AttributeName?: _String2b51q9tud948o;
   readonly Values?: OpsAggregatorValueMap;
   readonly Filters?: globalThis.ReadonlyArray<OpsFilter>;
   readonly Aggregators?: globalThis.ReadonlyArray<OpsAggregator>;
 };
 
 export const OpsAggregator = Schema.Struct({
-  AggregatorType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(range|count|sum)$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(range|count|sum)$",
-        }),
-      ),
-  ),
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-        }),
-      ),
-  ),
-  AttributeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
+  AggregatorType: Schema.optionalKey(_String27gnzlkja8gka),
+  TypeName: Schema.optionalKey(_String21plaeubeztwq),
+  AttributeName: Schema.optionalKey(_String2b51q9tud948o),
   Values: Schema.optionalKey(OpsAggregatorValueMap),
   Filters: Schema.optionalKey(
     Schema.Array(OpsFilter)
@@ -8533,41 +7066,17 @@ export const OpsAggregator = Schema.Struct({
   ),
 }).annotate({ identifier: "OpsAggregator" });
 
-export type OpsResultAttribute = { readonly TypeName: string };
+export type OpsResultAttribute = { readonly TypeName: _String21plaeubeztwq };
 
 export const OpsResultAttribute = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-      }),
-    ),
+  TypeName: _String21plaeubeztwq,
 }).annotate({ identifier: "OpsResultAttribute" });
 
-export type OpsEntityItemEntry = { readonly [x: string]: string };
+export type OpsEntityItemEntry = { readonly [x: string]: _String29vb87ruuj3kf };
 
 export const OpsEntityItemEntry = Schema.Record(
   Schema.String,
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-  ),
+  _String29vb87ruuj3kf,
 )
   .check(
     Schema.isMinProperties(0).annotate({
@@ -8597,24 +7106,12 @@ export const OpsEntityItemEntry = Schema.Record(
   );
 
 export type OpsEntityItem = {
-  readonly CaptureTime?: string;
+  readonly CaptureTime?: _String27gzj0pbcoagc;
   readonly Content?: globalThis.ReadonlyArray<OpsEntityItemEntry>;
 };
 
 export const OpsEntityItem = Schema.Struct({
-  CaptureTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
-      }),
-    ),
-  ),
+  CaptureTime: Schema.optionalKey(_String27gzj0pbcoagc),
   Content: Schema.optionalKey(
     Schema.Array(OpsEntityItemEntry)
       .check(
@@ -8653,29 +7150,19 @@ export const OpsEntity = Schema.Struct({
 }).annotate({ identifier: "OpsEntity" });
 
 export type Parameter = {
-  readonly Name?: string;
+  readonly Name?: _String2qo1dm7yw2p9q;
   readonly Type?: ParameterType;
   readonly Value?: string;
   readonly Version?: number;
-  readonly Selector?: string;
+  readonly Selector?: _String2hxd0o9c7m80u;
   readonly SourceResult?: string;
   readonly LastModifiedDate?: number;
   readonly ARN?: string;
-  readonly DataType?: string;
+  readonly DataType?: _String2hxd0o9c7m80u;
 };
 
 export const Parameter = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2qo1dm7yw2p9q),
   Type: Schema.optionalKey(ParameterType),
   Value: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
   Version: Schema.optionalKey(
@@ -8683,17 +7170,7 @@ export const Parameter = Schema.Struct({
       Schema.isInt().annotate({ expected: "an integer" }),
     ),
   ),
-  Selector: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
+  Selector: Schema.optionalKey(_String2hxd0o9c7m80u),
   SourceResult: Schema.optionalKey(Schema.String),
   LastModifiedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
@@ -8701,113 +7178,45 @@ export const Parameter = Schema.Struct({
     ),
   ),
   ARN: Schema.optionalKey(Schema.String),
-  DataType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
+  DataType: Schema.optionalKey(_String2hxd0o9c7m80u),
 }).annotate({ identifier: "Parameter" });
 
 export type ParameterHistory = {
-  readonly Name?: string;
+  readonly Name?: _String2qo1dm7yw2p9q;
   readonly Type?: ParameterType;
-  readonly KeyId?: string;
+  readonly KeyId?: _String2q3p81u5vamnp;
   readonly LastModifiedDate?: number;
   readonly LastModifiedUser?: string;
-  readonly Description?: string;
+  readonly Description?: _String2j11sd2yfddrc;
   readonly Value?: string;
-  readonly AllowedPattern?: string;
+  readonly AllowedPattern?: _String2j11sd2yfddrc;
   readonly Version?: number;
-  readonly Labels?: globalThis.ReadonlyArray<string>;
+  readonly Labels?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly Tier?: ParameterTier;
   readonly Policies?: globalThis.ReadonlyArray<ParameterInlinePolicy>;
-  readonly DataType?: string;
+  readonly DataType?: _String2hxd0o9c7m80u;
 };
 
 export const ParameterHistory = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2qo1dm7yw2p9q),
   Type: Schema.optionalKey(ParameterType),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([a-zA-Z0-9:/_-]+)$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^([a-zA-Z0-9:/_-]+)$",
-        }),
-      ),
-  ),
+  KeyId: Schema.optionalKey(_String2q3p81u5vamnp),
   LastModifiedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
   LastModifiedUser: Schema.optionalKey(Schema.String),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  Description: Schema.optionalKey(_String2j11sd2yfddrc),
   Value: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
-  AllowedPattern: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  AllowedPattern: Schema.optionalKey(_String2j11sd2yfddrc),
   Version: Schema.optionalKey(
     Schema.Number.annotate({ default: 0, format: "int64" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
     ),
   ),
   Labels: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -8821,40 +7230,33 @@ export const ParameterHistory = Schema.Struct({
   ),
   Tier: Schema.optionalKey(ParameterTier),
   Policies: Schema.optionalKey(Schema.Array(ParameterInlinePolicy)),
-  DataType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
+  DataType: Schema.optionalKey(_String2hxd0o9c7m80u),
 }).annotate({ identifier: "ParameterHistory" });
+
+export type _String25xufqztx5cx2 = string;
+
+export const _String25xufqztx5cx2 = Schema.String.check(
+  Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
+    expected: "a string matching the RegExp ^(?!\\s*$).+$",
+    identifier: "_String25xufqztx5cx2",
+  }),
+);
 
 export type GetResourcePoliciesResponseEntry = {
   readonly PolicyId?: string;
   readonly PolicyHash?: string;
-  readonly Policy?: string;
+  readonly Policy?: _String25xufqztx5cx2;
 };
 
 export const GetResourcePoliciesResponseEntry = Schema.Struct({
   PolicyId: Schema.optionalKey(Schema.String),
   PolicyHash: Schema.optionalKey(Schema.String),
-  Policy: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
-  ),
+  Policy: Schema.optionalKey(_String25xufqztx5cx2),
 }).annotate({ identifier: "GetResourcePoliciesResponseEntry" });
 
 export type ServiceSetting = {
-  readonly SettingId?: string;
-  readonly SettingValue?: string;
+  readonly SettingId?: _String28fyhemhx23mx;
+  readonly SettingValue?: _String2c6uju5h3pial;
   readonly LastModifiedDate?: number;
   readonly LastModifiedUser?: string;
   readonly ARN?: string;
@@ -8862,28 +7264,8 @@ export type ServiceSetting = {
 };
 
 export const ServiceSetting = Schema.Struct({
-  SettingId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1000).annotate({
-        expected: "a string with at most 1000 code points",
-      }),
-    ),
-  ),
-  SettingValue: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  ),
+  SettingId: Schema.optionalKey(_String28fyhemhx23mx),
+  SettingValue: Schema.optionalKey(_String2c6uju5h3pial),
   LastModifiedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -8895,18 +7277,18 @@ export const ServiceSetting = Schema.Struct({
 }).annotate({ identifier: "ServiceSetting" });
 
 export type AssociationVersionInfo = {
-  readonly AssociationId?: string;
-  readonly AssociationVersion?: string;
+  readonly AssociationId?: _String2969i62xvy3tu;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
   readonly CreatedDate?: number;
-  readonly Name?: string;
-  readonly DocumentVersion?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Parameters?: Parameters;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly ScheduleExpression?: string;
+  readonly ScheduleExpression?: _String2kf2le5wn1rwd;
   readonly OutputLocation?: InstanceAssociationOutputLocation;
-  readonly AssociationName?: string;
-  readonly MaxErrors?: string;
-  readonly MaxConcurrency?: string;
+  readonly AssociationName?: _String2kvvxonmq9yow;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
   readonly ComplianceSeverity?: AssociationComplianceSeverity;
   readonly SyncCompliance?: AssociationSyncCompliance;
   readonly ApplyOnlyAtCronInterval?: boolean;
@@ -8915,56 +7297,19 @@ export type AssociationVersionInfo = {
   readonly ScheduleOffset?: number;
   readonly Duration?: number;
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
-  readonly AssociationDispatchAssumeRole?: string;
+  readonly AssociationDispatchAssumeRole?: _String24yy6zcsa2d46;
 };
 
 export const AssociationVersionInfo = Schema.Struct({
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
   CreatedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Parameters: Schema.optionalKey(Parameters),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
@@ -8979,70 +7324,11 @@ export const AssociationVersionInfo = Schema.Struct({
         }),
       ),
   ),
-  ScheduleExpression: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  ScheduleExpression: Schema.optionalKey(_String2kf2le5wn1rwd),
   OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation),
-  AssociationName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
+  AssociationName: Schema.optionalKey(_String2kvvxonmq9yow),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
   ComplianceSeverity: Schema.optionalKey(AssociationComplianceSeverity),
   SyncCompliance: Schema.optionalKey(AssociationSyncCompliance),
   ApplyOnlyAtCronInterval: Schema.optionalKey(
@@ -9103,29 +7389,7 @@ export const AssociationVersionInfo = Schema.Struct({
         }),
       ),
   ),
-  AssociationDispatchAssumeRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
+  AssociationDispatchAssumeRole: Schema.optionalKey(_String24yy6zcsa2d46),
 }).annotate({ identifier: "AssociationVersionInfo" });
 
 export type AssociationFilterKey =
@@ -9153,86 +7417,36 @@ export const AssociationFilterKey = Schema.Literals([
 
 export type AssociationFilter = {
   readonly key: AssociationFilterKey;
-  readonly value: string;
+  readonly value: _String28g7bvj0ipi4l;
 };
 
 export const AssociationFilter = Schema.Struct({
   key: AssociationFilterKey,
-  value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
+  value: _String28g7bvj0ipi4l,
 }).annotate({ identifier: "AssociationFilter" });
 
 export type Association = {
-  readonly Name?: string;
-  readonly InstanceId?: string;
-  readonly AssociationId?: string;
-  readonly AssociationVersion?: string;
-  readonly DocumentVersion?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly AssociationId?: _String2969i62xvy3tu;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly LastExecutionDate?: number;
   readonly Overview?: AssociationOverview;
-  readonly ScheduleExpression?: string;
-  readonly AssociationName?: string;
+  readonly ScheduleExpression?: _String2kf2le5wn1rwd;
+  readonly AssociationName?: _String2kvvxonmq9yow;
   readonly ScheduleOffset?: number;
   readonly Duration?: number;
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
 };
 
 export const Association = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -9252,26 +7466,8 @@ export const Association = Schema.Struct({
     ),
   ),
   Overview: Schema.optionalKey(AssociationOverview),
-  ScheduleExpression: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  AssociationName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
+  ScheduleExpression: Schema.optionalKey(_String2kf2le5wn1rwd),
+  AssociationName: Schema.optionalKey(_String2kvvxonmq9yow),
   ScheduleOffset: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -9324,23 +7520,13 @@ export const CloudConnectorFilterKey = Schema.Literals([
 
 export type CloudConnectorFilter = {
   readonly FilterKey?: CloudConnectorFilterKey;
-  readonly FilterValues?: globalThis.ReadonlyArray<string>;
+  readonly FilterValues?: globalThis.ReadonlyArray<_String2kf2le5wn1rwd>;
 };
 
 export const CloudConnectorFilter = Schema.Struct({
   FilterKey: Schema.optionalKey(CloudConnectorFilterKey),
   FilterValues: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2kf2le5wn1rwd)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -9355,101 +7541,19 @@ export const CloudConnectorFilter = Schema.Struct({
 }).annotate({ identifier: "CloudConnectorFilter" });
 
 export type CloudConnectorSummary = {
-  readonly CloudConnectorId?: string;
-  readonly DisplayName?: string;
-  readonly Description?: string;
-  readonly RoleArn?: string;
+  readonly CloudConnectorId?: _String2goxnq60en505;
+  readonly DisplayName?: _String2uwo0gdzbwdhb;
+  readonly Description?: _String2ha84x7se5f69;
+  readonly RoleArn?: _String2jc915ag8qu65;
   readonly CreatedAt?: number;
   readonly UpdatedAt?: number;
 };
 
 export const CloudConnectorSummary = Schema.Struct({
-  CloudConnectorId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-        }),
-      ),
-  ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$",
-        }),
-      ),
-  ),
+  CloudConnectorId: Schema.optionalKey(_String2goxnq60en505),
+  DisplayName: Schema.optionalKey(_String2uwo0gdzbwdhb),
+  Description: Schema.optionalKey(_String2ha84x7se5f69),
+  RoleArn: Schema.optionalKey(_String2jc915ag8qu65),
   CreatedAt: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -9479,21 +7583,26 @@ export const CommandFilterKey = Schema.Literals([
 
 export type CommandFilter = {
   readonly key: CommandFilterKey;
-  readonly value: string;
+  readonly value: _String2b51q9tud948o;
 };
 
 export const CommandFilter = Schema.Struct({
   key: CommandFilterKey,
-  value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  ),
+  value: _String2b51q9tud948o,
 }).annotate({ identifier: "CommandFilter" });
+
+export type _String2uc1jaocw4reo = string;
+
+export const _String2uc1jaocw4reo = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(2500).annotate({
+    expected: "a string with at most 2500 code points",
+    identifier: "_String2uc1jaocw4reo",
+  }),
+);
 
 export type CommandPluginStatus =
   | "Pending"
@@ -9513,40 +7622,24 @@ export const CommandPluginStatus = Schema.Literals([
 ]).annotate({ identifier: "CommandPluginStatus" });
 
 export type CommandPlugin = {
-  readonly Name?: string;
+  readonly Name?: _String2cxzxew6g8h12;
   readonly Status?: CommandPluginStatus;
-  readonly StatusDetails?: string;
+  readonly StatusDetails?: _String21tf3xlqh32dp;
   readonly ResponseCode?: number;
   readonly ResponseStartDateTime?: number;
   readonly ResponseFinishDateTime?: number;
-  readonly Output?: string;
+  readonly Output?: _String2uc1jaocw4reo;
   readonly StandardOutputUrl?: string;
   readonly StandardErrorUrl?: string;
-  readonly OutputS3Region?: string;
-  readonly OutputS3BucketName?: string;
-  readonly OutputS3KeyPrefix?: string;
+  readonly OutputS3Region?: _String266rwvuenay6h;
+  readonly OutputS3BucketName?: _String2leb0usuqq44m;
+  readonly OutputS3KeyPrefix?: _String2turubyrqqszd;
 };
 
 export const CommandPlugin = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(4).annotate({
-        expected: "a string with at least 4 code points",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2cxzxew6g8h12),
   Status: Schema.optionalKey(CommandPluginStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String21tf3xlqh32dp),
   ResponseCode: Schema.optionalKey(
     Schema.Number.annotate({ default: 0, format: "int32" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
@@ -9562,65 +7655,25 @@ export const CommandPlugin = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  Output: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2500).annotate({
-        expected: "a string with at most 2500 code points",
-      }),
-    ),
-  ),
+  Output: Schema.optionalKey(_String2uc1jaocw4reo),
   StandardOutputUrl: Schema.optionalKey(Schema.String),
   StandardErrorUrl: Schema.optionalKey(Schema.String),
-  OutputS3Region: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    ),
-  ),
-  OutputS3BucketName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(63).annotate({
-        expected: "a string with at most 63 code points",
-      }),
-    ),
-  ),
-  OutputS3KeyPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(500).annotate({
-        expected: "a string with at most 500 code points",
-      }),
-    ),
-  ),
+  OutputS3Region: Schema.optionalKey(_String266rwvuenay6h),
+  OutputS3BucketName: Schema.optionalKey(_String2leb0usuqq44m),
+  OutputS3KeyPrefix: Schema.optionalKey(_String2turubyrqqszd),
 }).annotate({ identifier: "CommandPlugin" });
 
 export type CommandInvocation = {
-  readonly CommandId?: string;
-  readonly InstanceId?: string;
-  readonly InstanceName?: string;
-  readonly Comment?: string;
-  readonly DocumentName?: string;
-  readonly DocumentVersion?: string;
+  readonly CommandId?: _String2j7q505u4whjf;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly InstanceName?: _String2gndawza14j3i;
+  readonly Comment?: _String21tf3xlqh32dp;
+  readonly DocumentName?: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly RequestedDateTime?: number;
   readonly Status?: CommandInvocationStatus;
-  readonly StatusDetails?: string;
-  readonly TraceOutput?: string;
+  readonly StatusDetails?: _String21tf3xlqh32dp;
+  readonly TraceOutput?: _String2uc1jaocw4reo;
   readonly StandardOutputUrl?: string;
   readonly StandardErrorUrl?: string;
   readonly CommandPlugins?: globalThis.ReadonlyArray<CommandPlugin>;
@@ -9630,96 +7683,20 @@ export type CommandInvocation = {
 };
 
 export const CommandInvocation = Schema.Struct({
-  CommandId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  InstanceName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  Comment: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
-  DocumentName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  CommandId: Schema.optionalKey(_String2j7q505u4whjf),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  InstanceName: Schema.optionalKey(_String2gndawza14j3i),
+  Comment: Schema.optionalKey(_String21tf3xlqh32dp),
+  DocumentName: Schema.optionalKey(_String2kvvxonmq9yow),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   RequestedDateTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
   Status: Schema.optionalKey(CommandInvocationStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
-  TraceOutput: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2500).annotate({
-        expected: "a string with at most 2500 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String21tf3xlqh32dp),
+  TraceOutput: Schema.optionalKey(_String2uc1jaocw4reo),
   StandardOutputUrl: Schema.optionalKey(Schema.String),
   StandardErrorUrl: Schema.optionalKey(Schema.String),
   CommandPlugins: Schema.optionalKey(Schema.Array(CommandPlugin)),
@@ -9748,22 +7725,22 @@ export const CommandStatus = Schema.Literals([
 ]).annotate({ identifier: "CommandStatus" });
 
 export type Command = {
-  readonly CommandId?: string;
-  readonly DocumentName?: string;
-  readonly DocumentVersion?: string;
-  readonly Comment?: string;
+  readonly CommandId?: _String2j7q505u4whjf;
+  readonly DocumentName?: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly Comment?: _String21tf3xlqh32dp;
   readonly ExpiresAfter?: number;
   readonly Parameters?: Parameters;
-  readonly InstanceIds?: globalThis.ReadonlyArray<string>;
+  readonly InstanceIds?: globalThis.ReadonlyArray<_String2qkf1jopzhaeg>;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly RequestedDateTime?: number;
   readonly Status?: CommandStatus;
-  readonly StatusDetails?: string;
-  readonly OutputS3Region?: string;
-  readonly OutputS3BucketName?: string;
-  readonly OutputS3KeyPrefix?: string;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly StatusDetails?: _String21tf3xlqh32dp;
+  readonly OutputS3Region?: _String266rwvuenay6h;
+  readonly OutputS3BucketName?: _String2leb0usuqq44m;
+  readonly OutputS3KeyPrefix?: _String2turubyrqqszd;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly TargetCount?: number;
   readonly CompletedCount?: number;
   readonly ErrorCount?: number;
@@ -9777,47 +7754,10 @@ export type Command = {
 };
 
 export const Command = Schema.Struct({
-  CommandId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  DocumentName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  Comment: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
+  CommandId: Schema.optionalKey(_String2j7q505u4whjf),
+  DocumentName: Schema.optionalKey(_String2kvvxonmq9yow),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  Comment: Schema.optionalKey(_String21tf3xlqh32dp),
   ExpiresAfter: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -9825,16 +7765,7 @@ export const Command = Schema.Struct({
   ),
   Parameters: Schema.optionalKey(Parameters),
   InstanceIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-        }),
-      ),
-    )
+    Schema.Array(_String2qkf1jopzhaeg)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -9865,93 +7796,12 @@ export const Command = Schema.Struct({
     ),
   ),
   Status: Schema.optionalKey(CommandStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
-  OutputS3Region: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    ),
-  ),
-  OutputS3BucketName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(63).annotate({
-        expected: "a string with at most 63 code points",
-      }),
-    ),
-  ),
-  OutputS3KeyPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(500).annotate({
-        expected: "a string with at most 500 code points",
-      }),
-    ),
-  ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  StatusDetails: Schema.optionalKey(_String21tf3xlqh32dp),
+  OutputS3Region: Schema.optionalKey(_String266rwvuenay6h),
+  OutputS3BucketName: Schema.optionalKey(_String2leb0usuqq44m),
+  OutputS3KeyPrefix: Schema.optionalKey(_String2turubyrqqszd),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   TargetCount: Schema.optionalKey(
     Schema.Number.annotate({ default: 0, format: "int32" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
@@ -10021,23 +7871,13 @@ export const ComplianceQueryOperatorType = Schema.Literals([
 ]).annotate({ identifier: "ComplianceQueryOperatorType" });
 
 export type ComplianceStringFilter = {
-  readonly Key?: string;
+  readonly Key?: _String2lvrmlrkcwnge;
   readonly Values?: globalThis.ReadonlyArray<string>;
   readonly Type?: ComplianceQueryOperatorType;
 };
 
 export const ComplianceStringFilter = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    ),
-  ),
+  Key: Schema.optionalKey(_String2lvrmlrkcwnge),
   Values: Schema.optionalKey(
     Schema.Array(Schema.String)
       .check(
@@ -10053,6 +7893,31 @@ export const ComplianceStringFilter = Schema.Struct({
   ),
   Type: Schema.optionalKey(ComplianceQueryOperatorType),
 }).annotate({ identifier: "ComplianceStringFilter" });
+
+export type _String2qcdh8qhpq26y = string;
+
+export const _String2qcdh8qhpq26y = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(100).annotate({
+      expected: "a string with at most 100 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
+      identifier: "_String2qcdh8qhpq26y",
+    }),
+  );
 
 export type ComplianceStatus = "COMPLIANT" | "NON_COMPLIANT";
 
@@ -10078,53 +7943,40 @@ export const ComplianceSeverity = Schema.Literals([
   "UNSPECIFIED",
 ]).annotate({ identifier: "ComplianceSeverity" });
 
+export type _String2q1vb73jchsd3 = string;
+
+export const _String2q1vb73jchsd3 = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(50).annotate({
+    expected: "a string with at most 50 code points",
+    identifier: "_String2q1vb73jchsd3",
+  }),
+);
+
 export type ComplianceExecutionSummary = {
   readonly ExecutionTime: number;
-  readonly ExecutionId?: string;
-  readonly ExecutionType?: string;
+  readonly ExecutionId?: _String21tf3xlqh32dp;
+  readonly ExecutionType?: _String2q1vb73jchsd3;
 };
 
 export const ComplianceExecutionSummary = Schema.Struct({
   ExecutionTime: Schema.Number.annotate({ format: "double" }).check(
     Schema.isFinite().annotate({ expected: "a finite number" }),
   ),
-  ExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
-  ExecutionType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  ExecutionId: Schema.optionalKey(_String21tf3xlqh32dp),
+  ExecutionType: Schema.optionalKey(_String2q1vb73jchsd3),
 }).annotate({ identifier: "ComplianceExecutionSummary" });
 
-export type ComplianceItemDetails = { readonly [x: string]: string };
+export type ComplianceItemDetails = {
+  readonly [x: string]: _String29vb87ruuj3kf;
+};
 
 export const ComplianceItemDetails = Schema.Record(
   Schema.String,
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-  ),
+  _String29vb87ruuj3kf,
 ).check(
   Schema.isPropertyNames(
     Schema.String.check(
@@ -10143,11 +7995,11 @@ export const ComplianceItemDetails = Schema.Record(
 );
 
 export type ComplianceItem = {
-  readonly ComplianceType?: string;
-  readonly ResourceType?: string;
-  readonly ResourceId?: string;
+  readonly ComplianceType?: _String2qcdh8qhpq26y;
+  readonly ResourceType?: _String2ncufe0if9xvw;
+  readonly ResourceId?: _String2vx6qll5h6avf;
   readonly Id?: string;
-  readonly Title?: string;
+  readonly Title?: _String2turubyrqqszd;
   readonly Status?: ComplianceStatus;
   readonly Severity?: ComplianceSeverity;
   readonly ExecutionSummary?: ComplianceExecutionSummary;
@@ -10155,63 +8007,11 @@ export type ComplianceItem = {
 };
 
 export const ComplianceItem = Schema.Struct({
-  ComplianceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
-        }),
-      ),
-  ),
-  ResourceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
+  ComplianceType: Schema.optionalKey(_String2qcdh8qhpq26y),
+  ResourceType: Schema.optionalKey(_String2ncufe0if9xvw),
+  ResourceId: Schema.optionalKey(_String2vx6qll5h6avf),
   Id: Schema.optionalKey(Schema.String),
-  Title: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(500).annotate({
-        expected: "a string with at most 500 code points",
-      }),
-    ),
-  ),
+  Title: Schema.optionalKey(_String2turubyrqqszd),
   Status: Schema.optionalKey(ComplianceStatus),
   Severity: Schema.optionalKey(ComplianceSeverity),
   ExecutionSummary: Schema.optionalKey(ComplianceExecutionSummary),
@@ -10289,35 +8089,13 @@ export const NonCompliantSummary = Schema.Struct({
 }).annotate({ identifier: "NonCompliantSummary" });
 
 export type ComplianceSummaryItem = {
-  readonly ComplianceType?: string;
+  readonly ComplianceType?: _String2qcdh8qhpq26y;
   readonly CompliantSummary?: CompliantSummary;
   readonly NonCompliantSummary?: NonCompliantSummary;
 };
 
 export const ComplianceSummaryItem = Schema.Struct({
-  ComplianceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
-        }),
-      ),
-  ),
+  ComplianceType: Schema.optionalKey(_String2qcdh8qhpq26y),
   CompliantSummary: Schema.optionalKey(CompliantSummary),
   NonCompliantSummary: Schema.optionalKey(NonCompliantSummary),
 }).annotate({ identifier: "ComplianceSummaryItem" });
@@ -10336,28 +8114,12 @@ export const DocumentReviewCommentType = Schema.Literal("Comment").annotate({
 
 export type DocumentReviewCommentSource = {
   readonly Type?: DocumentReviewCommentType;
-  readonly Content?: string;
+  readonly Content?: _String1z2imady4srvw;
 };
 
 export const DocumentReviewCommentSource = Schema.Struct({
   Type: Schema.optionalKey(DocumentReviewCommentType),
-  Content: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  Content: Schema.optionalKey(_String1z2imady4srvw),
 }).annotate({ identifier: "DocumentReviewCommentSource" });
 
 export type DocumentReviewerResponseSource = {
@@ -10365,7 +8127,7 @@ export type DocumentReviewerResponseSource = {
   readonly UpdatedTime?: number;
   readonly ReviewStatus?: ReviewStatus;
   readonly Comment?: globalThis.ReadonlyArray<DocumentReviewCommentSource>;
-  readonly Reviewer?: string;
+  readonly Reviewer?: _String209x1wc8btphj;
 };
 
 export const DocumentReviewerResponseSource = Schema.Struct({
@@ -10393,25 +8155,7 @@ export const DocumentReviewerResponseSource = Schema.Struct({
         }),
       ),
   ),
-  Reviewer: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-        }),
-      ),
-  ),
+  Reviewer: Schema.optionalKey(_String209x1wc8btphj),
 }).annotate({ identifier: "DocumentReviewerResponseSource" });
 
 export type DocumentMetadataResponseInfo = {
@@ -10425,10 +8169,10 @@ export const DocumentMetadataResponseInfo = Schema.Struct({
 }).annotate({ identifier: "DocumentMetadataResponseInfo" });
 
 export type DocumentVersionInfo = {
-  readonly Name?: string;
-  readonly DisplayName?: string;
-  readonly DocumentVersion?: string;
-  readonly VersionName?: string;
+  readonly Name?: _String2kvvxonmq9yow;
+  readonly DisplayName?: _String2vl1u3yzysm0d;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly VersionName?: _String2kwd02795acby;
   readonly CreatedDate?: number;
   readonly IsDefaultVersion?: boolean;
   readonly DocumentFormat?: DocumentFormat;
@@ -10438,53 +8182,10 @@ export type DocumentVersionInfo = {
 };
 
 export const DocumentVersionInfo = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w\\.\\-:\\/ ]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w\\.\\-:\\/ ]*$",
-        }),
-      ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2kvvxonmq9yow),
+  DisplayName: Schema.optionalKey(_String2vl1u3yzysm0d),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
   CreatedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -10514,62 +8215,36 @@ export const DocumentFilterKey = Schema.Literals([
 
 export type DocumentFilter = {
   readonly key: DocumentFilterKey;
-  readonly value: string;
+  readonly value: _String28g7bvj0ipi4l;
 };
 
 export const DocumentFilter = Schema.Struct({
   key: DocumentFilterKey,
-  value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
+  value: _String28g7bvj0ipi4l,
 }).annotate({ identifier: "DocumentFilter" });
 
 export type DocumentKeyValuesFilter = {
-  readonly Key?: string;
-  readonly Values?: globalThis.ReadonlyArray<string>;
+  readonly Key?: _String2b51q9tud948o;
+  readonly Values?: globalThis.ReadonlyArray<_String2kf2le5wn1rwd>;
 };
 
 export const DocumentKeyValuesFilter = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Values: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    ),
-  ),
+  Key: Schema.optionalKey(_String2b51q9tud948o),
+  Values: Schema.optionalKey(Schema.Array(_String2kf2le5wn1rwd)),
 }).annotate({ identifier: "DocumentKeyValuesFilter" });
 
 export type DocumentIdentifier = {
-  readonly Name?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
   readonly CreatedDate?: number;
-  readonly DisplayName?: string;
+  readonly DisplayName?: _String2vl1u3yzysm0d;
   readonly Owner?: string;
-  readonly VersionName?: string;
+  readonly VersionName?: _String2kwd02795acby;
   readonly PlatformTypes?: globalThis.ReadonlyArray<PlatformType>;
-  readonly DocumentVersion?: string;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly DocumentType?: DocumentType;
-  readonly SchemaVersion?: string;
+  readonly SchemaVersion?: _String2aia86mt98f1h;
   readonly DocumentFormat?: DocumentFormat;
-  readonly TargetType?: string;
+  readonly TargetType?: _String2lqoedcn90f86;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly Requires?: globalThis.ReadonlyArray<DocumentRequires>;
   readonly ReviewStatus?: ReviewStatus;
@@ -10577,90 +8252,21 @@ export type DocumentIdentifier = {
 };
 
 export const DocumentIdentifier = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
   CreatedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w\\.\\-:\\/ ]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w\\.\\-:\\/ ]*$",
-        }),
-      ),
-  ),
+  DisplayName: Schema.optionalKey(_String2vl1u3yzysm0d),
   Owner: Schema.optionalKey(Schema.String),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
   PlatformTypes: Schema.optionalKey(Schema.Array(PlatformType)),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   DocumentType: Schema.optionalKey(DocumentType),
-  SchemaVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([0-9]+)\\.([0-9]+)$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([0-9]+)\\.([0-9]+)$",
-      }),
-    ),
-  ),
+  SchemaVersion: Schema.optionalKey(_String2aia86mt98f1h),
   DocumentFormat: Schema.optionalKey(DocumentFormat),
-  TargetType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/[\\w\\.\\-:\\/]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/[\\w\\.\\-:\\/]*$",
-        }),
-      ),
-  ),
+  TargetType: Schema.optionalKey(_String2lqoedcn90f86),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -10730,6 +8336,28 @@ export const NodeFilterKey = Schema.Literals([
   "AvailabilityZoneId",
 ]).annotate({ identifier: "NodeFilterKey" });
 
+export type _String2obttmooz2pu8 = string;
+
+export const _String2obttmooz2pu8 = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(512).annotate({
+      expected: "a string with at most 512 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+      identifier: "_String2obttmooz2pu8",
+    }),
+  );
+
 export type NodeFilterOperatorType = "Equal" | "NotEqual" | "BeginWith";
 
 export const NodeFilterOperatorType = Schema.Literals([
@@ -10740,32 +8368,13 @@ export const NodeFilterOperatorType = Schema.Literals([
 
 export type NodeFilter = {
   readonly Key: NodeFilterKey;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<_String2obttmooz2pu8>;
   readonly Type?: NodeFilterOperatorType;
 };
 
 export const NodeFilter = Schema.Struct({
   Key: NodeFilterKey,
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  )
+  Values: Schema.Array(_String2obttmooz2pu8)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -10779,51 +8388,38 @@ export const NodeFilter = Schema.Struct({
   Type: Schema.optionalKey(NodeFilterOperatorType),
 }).annotate({ identifier: "NodeFilter" });
 
+export type _String25132bcc6mfju = string;
+
+export const _String25132bcc6mfju = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(68).annotate({
+      expected: "a string with at most 68 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$",
+      identifier: "_String25132bcc6mfju",
+    }),
+  );
+
 export type NodeOwnerInfo = {
-  readonly AccountId?: string;
-  readonly OrganizationalUnitId?: string;
-  readonly OrganizationalUnitPath?: string;
+  readonly AccountId?: _String2jphbukvqy1hw;
+  readonly OrganizationalUnitId?: _String25132bcc6mfju;
+  readonly OrganizationalUnitPath?: _String20qavqenj0cma;
 };
 
 export const NodeOwnerInfo = Schema.Struct({
-  AccountId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")).annotate({
-        expected: "a string matching the RegExp ^[0-9]{12}$",
-      }),
-    ),
-  ),
-  OrganizationalUnitId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(68).annotate({
-          expected: "a string with at most 68 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$",
-        }),
-      ),
-  ),
-  OrganizationalUnitPath: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  ),
+  AccountId: Schema.optionalKey(_String2jphbukvqy1hw),
+  OrganizationalUnitId: Schema.optionalKey(_String25132bcc6mfju),
+  OrganizationalUnitPath: Schema.optionalKey(_String20qavqenj0cma),
 }).annotate({ identifier: "NodeOwnerInfo" });
 
 export type ManagedStatus = "All" | "Managed" | "Unmanaged";
@@ -10835,185 +8431,41 @@ export const ManagedStatus = Schema.Literals([
 ]).annotate({ identifier: "ManagedStatus" });
 
 export type InstanceInfo = {
-  readonly AgentType?: string;
-  readonly AgentVersion?: string;
-  readonly ComputerName?: string;
-  readonly InstanceStatus?: string;
-  readonly IpAddress?: string;
+  readonly AgentType?: _String1y7tp8sjujoxk;
+  readonly AgentVersion?: _String2c8rb831s421c;
+  readonly ComputerName?: _String1y7tp8sjujoxk;
+  readonly InstanceStatus?: _String1y7tp8sjujoxk;
+  readonly IpAddress?: _String2kgec7pz5gtbn;
   readonly ManagedStatus?: ManagedStatus;
-  readonly Name?: string;
+  readonly Name?: _String1yg13l2uke3v5;
   readonly PlatformType?: PlatformType;
-  readonly PlatformName?: string;
-  readonly PlatformVersion?: string;
+  readonly PlatformName?: _String2fbj8qd9h0mdy;
+  readonly PlatformVersion?: _String2fbj8qd9h0mdy;
   readonly ResourceType?: ResourceType;
   readonly SourceType?: SourceType;
-  readonly SourceId?: string;
-  readonly SourceLocation?: string;
-  readonly AvailabilityZone?: string;
-  readonly AvailabilityZoneId?: string;
+  readonly SourceId?: _String2o6pzobyswbk7;
+  readonly SourceLocation?: _String2l0c4zv6o1w37;
+  readonly AvailabilityZone?: _String2fbj8qd9h0mdy;
+  readonly AvailabilityZoneId?: _String2q1vb73jchsd3;
 };
 
 export const InstanceInfo = Schema.Struct({
-  AgentType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  AgentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[0-9]{1,6}(\\.[0-9]{1,6}){2,3}$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9]{1,6}(\\.[0-9]{1,6}){2,3}$",
-      }),
-    ),
-  ),
-  ComputerName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  InstanceStatus: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  IpAddress: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(46).annotate({
-          expected: "a string with at most 46 code points",
-        }),
-      ),
-  ),
+  AgentType: Schema.optionalKey(_String1y7tp8sjujoxk),
+  AgentVersion: Schema.optionalKey(_String2c8rb831s421c),
+  ComputerName: Schema.optionalKey(_String1y7tp8sjujoxk),
+  InstanceStatus: Schema.optionalKey(_String1y7tp8sjujoxk),
+  IpAddress: Schema.optionalKey(_String2kgec7pz5gtbn),
   ManagedStatus: Schema.optionalKey(ManagedStatus),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  ),
+  Name: Schema.optionalKey(_String1yg13l2uke3v5),
   PlatformType: Schema.optionalKey(PlatformType),
-  PlatformName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
-  PlatformVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
+  PlatformName: Schema.optionalKey(_String2fbj8qd9h0mdy),
+  PlatformVersion: Schema.optionalKey(_String2fbj8qd9h0mdy),
   ResourceType: Schema.optionalKey(ResourceType),
   SourceType: Schema.optionalKey(SourceType),
-  SourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:_-]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:_-]*$",
-        }),
-      ),
-  ),
-  SourceLocation: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.{1,128}$", "u")).annotate({
-          expected: "a string matching the RegExp ^.{1,128}$",
-        }),
-      ),
-  ),
-  AvailabilityZone: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(120).annotate({
-        expected: "a string with at most 120 code points",
-      }),
-    ),
-  ),
-  AvailabilityZoneId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  SourceId: Schema.optionalKey(_String2o6pzobyswbk7),
+  SourceLocation: Schema.optionalKey(_String2l0c4zv6o1w37),
+  AvailabilityZone: Schema.optionalKey(_String2fbj8qd9h0mdy),
+  AvailabilityZoneId: Schema.optionalKey(_String2q1vb73jchsd3),
 }).annotate({ identifier: "InstanceInfo" });
 
 export type NodeType = { readonly Instance: InstanceInfo };
@@ -11025,9 +8477,9 @@ export const NodeType = Schema.Union(
 
 export type Node = {
   readonly CaptureTime?: number;
-  readonly Id?: string;
+  readonly Id?: _String2qkf1jopzhaeg;
   readonly Owner?: NodeOwnerInfo;
-  readonly Region?: string;
+  readonly Region?: _String2929ogn0ivgec;
   readonly NodeType?: NodeType;
 };
 
@@ -11037,28 +8489,9 @@ export const Node = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  Id: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
+  Id: Schema.optionalKey(_String2qkf1jopzhaeg),
   Owner: Schema.optionalKey(NodeOwnerInfo),
-  Region: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  Region: Schema.optionalKey(_String2929ogn0ivgec),
   NodeType: Schema.optionalKey(NodeType),
 }).annotate({ identifier: "Node" });
 
@@ -11123,20 +8556,9 @@ export const NodeAggregator = Schema.Struct({
   ),
 }).annotate({ identifier: "NodeAggregator" });
 
-export type NodeSummary = { readonly [x: string]: string };
+export type NodeSummary = { readonly [x: string]: _String29vb87ruuj3kf };
 
-export const NodeSummary = Schema.Record(
-  Schema.String,
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-  ),
-)
+export const NodeSummary = Schema.Record(Schema.String, _String29vb87ruuj3kf)
   .check(
     Schema.isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
@@ -11170,6 +8592,27 @@ export const OpsItemEventFilterKey = Schema.Literal("OpsItemId").annotate({
   identifier: "OpsItemEventFilterKey",
 });
 
+export type _String23ce6qx0yoe2l = string;
+
+export const _String23ce6qx0yoe2l = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(15).annotate({
+      expected: "a string with at most 15 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
+      identifier: "_String23ce6qx0yoe2l",
+    }),
+  );
+
 export type OpsItemEventFilterOperator = "Equal";
 
 export const OpsItemEventFilterOperator = Schema.Literal("Equal").annotate({
@@ -11178,31 +8621,13 @@ export const OpsItemEventFilterOperator = Schema.Literal("Equal").annotate({
 
 export type OpsItemEventFilter = {
   readonly Key: OpsItemEventFilterKey;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<_String23ce6qx0yoe2l>;
   readonly Operator: OpsItemEventFilterOperator;
 };
 
 export const OpsItemEventFilter = Schema.Struct({
   Key: OpsItemEventFilterKey,
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(15).annotate({
-          expected: "a string with at most 15 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-        }),
-      ),
-  ),
+  Values: Schema.Array(_String23ce6qx0yoe2l),
   Operator: OpsItemEventFilterOperator,
 }).annotate({ identifier: "OpsItemEventFilter" });
 
@@ -11266,7 +8691,7 @@ export const OpsItemRelatedItemsFilter = Schema.Struct({
 }).annotate({ identifier: "OpsItemRelatedItemsFilter" });
 
 export type OpsItemRelatedItemSummary = {
-  readonly OpsItemId?: string;
+  readonly OpsItemId?: _String245hoi0bkhvct;
   readonly AssociationId?: string;
   readonly ResourceType?: string;
   readonly AssociationType?: string;
@@ -11278,15 +8703,7 @@ export type OpsItemRelatedItemSummary = {
 };
 
 export const OpsItemRelatedItemSummary = Schema.Struct({
-  OpsItemId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
+  OpsItemId: Schema.optionalKey(_String245hoi0bkhvct),
   AssociationId: Schema.optionalKey(Schema.String),
   ResourceType: Schema.optionalKey(Schema.String),
   AssociationType: Schema.optionalKey(Schema.String),
@@ -11306,37 +8723,13 @@ export const OpsItemRelatedItemSummary = Schema.Struct({
 }).annotate({ identifier: "OpsItemRelatedItemSummary" });
 
 export type OpsMetadataFilter = {
-  readonly Key: string;
-  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Key: _String2945j8q01e6f7;
+  readonly Values: globalThis.ReadonlyArray<_String2oj2fnjykfzyz>;
 };
 
 export const OpsMetadataFilter = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
-  Values: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  )
+  Key: _String2945j8q01e6f7,
+  Values: Schema.Array(_String2oj2fnjykfzyz)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -11350,54 +8743,16 @@ export const OpsMetadataFilter = Schema.Struct({
 }).annotate({ identifier: "OpsMetadataFilter" });
 
 export type OpsMetadata = {
-  readonly ResourceId?: string;
-  readonly OpsMetadataArn?: string;
+  readonly ResourceId?: _String1z2imady4srvw;
+  readonly OpsMetadataArn?: _String2wxi712w4409b;
   readonly LastModifiedDate?: number;
   readonly LastModifiedUser?: string;
   readonly CreationDate?: number;
 };
 
 export const OpsMetadata = Schema.Struct({
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
-  OpsMetadataArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1011).annotate({
-          expected: "a string with at most 1011 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-        }),
-      ),
-  ),
+  ResourceId: Schema.optionalKey(_String1z2imady4srvw),
+  OpsMetadataArn: Schema.optionalKey(_String2wxi712w4409b),
   LastModifiedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -11412,9 +8767,9 @@ export const OpsMetadata = Schema.Struct({
 }).annotate({ identifier: "OpsMetadata" });
 
 export type ResourceComplianceSummaryItem = {
-  readonly ComplianceType?: string;
-  readonly ResourceType?: string;
-  readonly ResourceId?: string;
+  readonly ComplianceType?: _String2qcdh8qhpq26y;
+  readonly ResourceType?: _String2ncufe0if9xvw;
+  readonly ResourceId?: _String2vx6qll5h6avf;
   readonly Status?: ComplianceStatus;
   readonly OverallSeverity?: ComplianceSeverity;
   readonly ExecutionSummary?: ComplianceExecutionSummary;
@@ -11423,51 +8778,9 @@ export type ResourceComplianceSummaryItem = {
 };
 
 export const ResourceComplianceSummaryItem = Schema.Struct({
-  ComplianceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
-        }),
-      ),
-  ),
-  ResourceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
+  ComplianceType: Schema.optionalKey(_String2qcdh8qhpq26y),
+  ResourceType: Schema.optionalKey(_String2ncufe0if9xvw),
+  ResourceId: Schema.optionalKey(_String2vx6qll5h6avf),
   Status: Schema.optionalKey(ComplianceStatus),
   OverallSeverity: Schema.optionalKey(ComplianceSeverity),
   ExecutionSummary: Schema.optionalKey(ComplianceExecutionSummary),
@@ -11476,56 +8789,24 @@ export const ResourceComplianceSummaryItem = Schema.Struct({
 }).annotate({ identifier: "ResourceComplianceSummaryItem" });
 
 export type ResourceDataSyncSourceWithState = {
-  readonly SourceType?: string;
+  readonly SourceType?: _String2929ogn0ivgec;
   readonly AwsOrganizationsSource?: ResourceDataSyncAwsOrganizationsSource;
-  readonly SourceRegions?: globalThis.ReadonlyArray<string>;
+  readonly SourceRegions?: globalThis.ReadonlyArray<_String2929ogn0ivgec>;
   readonly IncludeFutureRegions?: boolean;
-  readonly State?: string;
+  readonly State?: _String2929ogn0ivgec;
   readonly EnableAllOpsDataSources?: boolean;
 };
 
 export const ResourceDataSyncSourceWithState = Schema.Struct({
-  SourceType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SourceType: Schema.optionalKey(_String2929ogn0ivgec),
   AwsOrganizationsSource: Schema.optionalKey(
     ResourceDataSyncAwsOrganizationsSource,
   ),
-  SourceRegions: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      ),
-    ),
-  ),
+  SourceRegions: Schema.optionalKey(Schema.Array(_String2929ogn0ivgec)),
   IncludeFutureRegions: Schema.optionalKey(
     Schema.Boolean.annotate({ default: false }),
   ),
-  State: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  State: Schema.optionalKey(_String2929ogn0ivgec),
   EnableAllOpsDataSources: Schema.optionalKey(
     Schema.Boolean.annotate({ default: false }),
   ),
@@ -11540,8 +8821,8 @@ export const LastResourceDataSyncStatus = Schema.Literals([
 ]).annotate({ identifier: "LastResourceDataSyncStatus" });
 
 export type ResourceDataSyncItem = {
-  readonly SyncName?: string;
-  readonly SyncType?: string;
+  readonly SyncName?: _String2929ogn0ivgec;
+  readonly SyncType?: _String2929ogn0ivgec;
   readonly SyncSource?: ResourceDataSyncSourceWithState;
   readonly S3Destination?: ResourceDataSyncS3Destination;
   readonly LastSyncTime?: number;
@@ -11553,28 +8834,8 @@ export type ResourceDataSyncItem = {
 };
 
 export const ResourceDataSyncItem = Schema.Struct({
-  SyncName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  SyncType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SyncName: Schema.optionalKey(_String2929ogn0ivgec),
+  SyncType: Schema.optionalKey(_String2929ogn0ivgec),
   SyncSource: Schema.optionalKey(ResourceDataSyncSourceWithState),
   S3Destination: Schema.optionalKey(ResourceDataSyncS3Destination),
   LastSyncTime: Schema.optionalKey(
@@ -11603,7 +8864,7 @@ export const ResourceDataSyncItem = Schema.Struct({
 
 export type ComplianceItemEntry = {
   readonly Id?: string;
-  readonly Title?: string;
+  readonly Title?: _String2turubyrqqszd;
   readonly Severity: ComplianceSeverity;
   readonly Status: ComplianceStatus;
   readonly Details?: ComplianceItemDetails;
@@ -11611,17 +8872,7 @@ export type ComplianceItemEntry = {
 
 export const ComplianceItemEntry = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
-  Title: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(500).annotate({
-        expected: "a string with at most 500 code points",
-      }),
-    ),
-  ),
+  Title: Schema.optionalKey(_String2turubyrqqszd),
   Severity: ComplianceSeverity,
   Status: ComplianceStatus,
   Details: Schema.optionalKey(ComplianceItemDetails),
@@ -11634,19 +8885,23 @@ export const ComplianceUploadType = Schema.Literals([
   "PARTIAL",
 ]).annotate({ identifier: "ComplianceUploadType" });
 
-export type InventoryItemContentContext = { readonly [x: string]: string };
+export type _Error2qr6eskiw7og9 = {
+  readonly TypeName?: _String21plaeubeztwq;
+  readonly Message?: string;
+};
+
+export const _Error2qr6eskiw7og9 = Schema.Struct({
+  TypeName: Schema.optionalKey(_String21plaeubeztwq),
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2qr6eskiw7og9" });
+
+export type InventoryItemContentContext = {
+  readonly [x: string]: _String29vb87ruuj3kf;
+};
 
 export const InventoryItemContentContext = Schema.Record(
   Schema.String,
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-  ),
+  _String29vb87ruuj3kf,
 )
   .check(
     Schema.isMinProperties(0).annotate({
@@ -11676,61 +8931,19 @@ export const InventoryItemContentContext = Schema.Record(
   );
 
 export type InventoryItem = {
-  readonly TypeName: string;
-  readonly SchemaVersion: string;
-  readonly CaptureTime: string;
-  readonly ContentHash?: string;
+  readonly TypeName: _String21plaeubeztwq;
+  readonly SchemaVersion: _String2u8l5u4tsvwtj;
+  readonly CaptureTime: _String27gzj0pbcoagc;
+  readonly ContentHash?: _String2pox0cge86s9p;
   readonly Content?: globalThis.ReadonlyArray<InventoryItemEntry>;
   readonly Context?: InventoryItemContentContext;
 };
 
 export const InventoryItem = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-      }),
-    ),
-  SchemaVersion: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^([0-9]{1,6})(\\.[0-9]{1,6})$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^([0-9]{1,6})(\\.[0-9]{1,6})$",
-    }),
-  ),
-  CaptureTime: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
-    }),
-  ),
-  ContentHash: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  TypeName: _String21plaeubeztwq,
+  SchemaVersion: _String2u8l5u4tsvwtj,
+  CaptureTime: _String27gzj0pbcoagc,
+  ContentHash: Schema.optionalKey(_String2pox0cge86s9p),
   Content: Schema.optionalKey(
     Schema.Array(InventoryItemEntry)
       .check(
@@ -11746,6 +8959,59 @@ export const InventoryItem = Schema.Struct({
   ),
   Context: Schema.optionalKey(InventoryItemContentContext),
 }).annotate({ identifier: "InventoryItem" });
+
+export type _Error2326ufphxtpzu = { readonly message?: string };
+
+export const _Error2326ufphxtpzu = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2326ufphxtpzu" });
+
+export type _Error2cvag9ooe29lf = { readonly message?: string };
+
+export const _Error2cvag9ooe29lf = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2cvag9ooe29lf" });
+
+export type _Error2e36sj60qlpl0 = { readonly message?: string };
+
+export const _Error2e36sj60qlpl0 = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2e36sj60qlpl0" });
+
+export type _Error2oitio49s0uxx = { readonly message?: string };
+
+export const _Error2oitio49s0uxx = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2oitio49s0uxx" });
+
+export type _Error2uh489woguwdf = {
+  readonly Limit?: number;
+  readonly LimitType?: string;
+  readonly Message?: string;
+};
+
+export const _Error2uh489woguwdf = Schema.Struct({
+  Limit: Schema.optionalKey(
+    Schema.Number.annotate({ default: 0, format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+  LimitType: Schema.optionalKey(Schema.String),
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2uh489woguwdf" });
+
+export type _String21w8wva2ti4ag = string;
+
+export const _String21w8wva2ti4ag = Schema.String.check(
+  Schema.isMinCodePoints(0).annotate({
+    expected: "a string with at least 0 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(300).annotate({
+    expected: "a string with at most 300 code points",
+    identifier: "_String21w8wva2ti4ag",
+  }),
+);
 
 export type SignalType =
   | "Approve"
@@ -11764,28 +9030,31 @@ export const SignalType = Schema.Literals([
   "Revoke",
 ]).annotate({ identifier: "SignalType" });
 
+export type _String2l4y0037i5tqq = string;
+
+export const _String2l4y0037i5tqq = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(32768).annotate({
+    expected: "a string with at most 32768 code points",
+    identifier: "_String2l4y0037i5tqq",
+  }),
+);
+
 export type AutomationExecutionInputs = {
   readonly Parameters?: AutomationParameterMap;
-  readonly TargetParameterName?: string;
+  readonly TargetParameterName?: _String2ncufe0if9xvw;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
   readonly TargetLocations?: globalThis.ReadonlyArray<TargetLocation>;
-  readonly TargetLocationsURL?: string;
+  readonly TargetLocationsURL?: _String2r0ui6dwb3znm;
 };
 
 export const AutomationExecutionInputs = Schema.Struct({
   Parameters: Schema.optionalKey(AutomationParameterMap),
-  TargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  TargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -11825,19 +9094,7 @@ export const AutomationExecutionInputs = Schema.Struct({
         }),
       ),
   ),
-  TargetLocationsURL: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
-      }),
-    ),
-  ),
+  TargetLocationsURL: Schema.optionalKey(_String2r0ui6dwb3znm),
 }).annotate({ identifier: "AutomationExecutionInputs" });
 
 export type ExecutionInputs = {
@@ -11854,22 +9111,12 @@ export const ExecutionInputs = Schema.Union(
 ).annotate({ identifier: "ExecutionInputs" });
 
 export type SessionManagerParameters = {
-  readonly [x: string]: globalThis.ReadonlyArray<string>;
+  readonly [x: string]: globalThis.ReadonlyArray<_String29psscwpjlxus>;
 };
 
 export const SessionManagerParameters = Schema.Record(
   Schema.String,
-  Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(65535).annotate({
-        expected: "a string with at most 65535 code points",
-      }),
-    ),
-  ),
+  Schema.Array(_String29psscwpjlxus),
 ).check(
   Schema.isPropertyNames(
     Schema.String.check(
@@ -11893,41 +9140,25 @@ export const StopType = Schema.Literals(["Complete", "Cancel"]).annotate({
   identifier: "StopType",
 });
 
+export type _String2ogrlp79lwtxx = string;
+
+export const _String2ogrlp79lwtxx = Schema.String.check(
+  Schema.isPattern(new globalThis.RegExp("^(^[1-9][0-9]*$)$", "u")).annotate({
+    expected: "a string matching the RegExp ^(^[1-9][0-9]*$)$",
+    identifier: "_String2ogrlp79lwtxx",
+  }),
+);
+
 export type DocumentDefaultVersionDescription = {
-  readonly Name?: string;
-  readonly DefaultVersion?: string;
-  readonly DefaultVersionName?: string;
+  readonly Name?: _String2kvvxonmq9yow;
+  readonly DefaultVersion?: _String2bpn2nfi6wjlr;
+  readonly DefaultVersionName?: _String2kwd02795acby;
 };
 
 export const DocumentDefaultVersionDescription = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  DefaultVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  DefaultVersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2kvvxonmq9yow),
+  DefaultVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  DefaultVersionName: Schema.optionalKey(_String2kwd02795acby),
 }).annotate({ identifier: "DocumentDefaultVersionDescription" });
 
 export type DocumentReviewAction =
@@ -11964,6 +9195,25 @@ export const DocumentReviews = Schema.Struct({
       ),
   ),
 }).annotate({ identifier: "DocumentReviews" });
+
+export type _String2hjz8uoeipv6b = string;
+
+export const _String2hjz8uoeipv6b = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
+      expected: "a string matching the RegExp ^(?!\\s*$).+$",
+      identifier: "_String2hjz8uoeipv6b",
+    }),
+  );
 
 export type ValidationFindingType = "INFO" | "WARN" | "ERROR";
 
@@ -12051,54 +9301,35 @@ export const AddTagsToResourceRequest = Schema.Struct({
     ),
 });
 
-export type InvalidResourceId = { readonly [x: string]: Schema.Json };
+export type InvalidResourceId = _Error2gk8ummlb2853;
 
-export const InvalidResourceId = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const InvalidResourceId = _Error2gk8ummlb2853;
 
-export type InvalidResourceType = { readonly [x: string]: Schema.Json };
+export type InvalidResourceType = _Error2gk8ummlb2853;
 
-export const InvalidResourceType = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const InvalidResourceType = _Error2gk8ummlb2853;
 
-export type TooManyTagsError = { readonly [x: string]: Schema.Json };
+export type TooManyTagsError = _Error2gk8ummlb2853;
 
-export const TooManyTagsError = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const TooManyTagsError = _Error2gk8ummlb2853;
 
-export type TooManyUpdates = { readonly Message?: string };
+export type TooManyUpdates = _Error2amntzmcc0nwv;
 
-export const TooManyUpdates = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const TooManyUpdates = _Error2amntzmcc0nwv;
 
-export type InternalServerError = { readonly Message?: string };
+export type InternalServerError = _Error2amntzmcc0nwv;
 
-export const InternalServerError = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InternalServerError = _Error2amntzmcc0nwv;
 
 export type AssociateOpsItemRelatedItemRequest = {
-  readonly OpsItemId: string;
+  readonly OpsItemId: _String245hoi0bkhvct;
   readonly AssociationType: string;
   readonly ResourceType: string;
   readonly ResourceUri: string;
 };
 
 export const AssociateOpsItemRelatedItemRequest = Schema.Struct({
-  OpsItemId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-    }),
-  ),
+  OpsItemId: _String245hoi0bkhvct,
   AssociationType: Schema.String,
   ResourceType: Schema.String,
   ResourceUri: Schema.String,
@@ -12112,92 +9343,35 @@ export const AssociateOpsItemRelatedItemResponse = Schema.Struct({
   AssociationId: Schema.optionalKey(Schema.String),
 });
 
-export type OpsItemConflictException = { readonly Message?: string };
+export type OpsItemConflictException = _Error2amntzmcc0nwv;
 
-export const OpsItemConflictException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const OpsItemConflictException = _Error2amntzmcc0nwv;
 
-export type OpsItemInvalidParameterException = {
-  readonly ParameterNames?: globalThis.ReadonlyArray<string>;
-  readonly Message?: string;
-};
+export type OpsItemInvalidParameterException = _Error2l59okj6ys6mj;
 
-export const OpsItemInvalidParameterException = Schema.Struct({
-  ParameterNames: Schema.optionalKey(Schema.Array(Schema.String)),
-  Message: Schema.optionalKey(Schema.String),
-});
+export const OpsItemInvalidParameterException = _Error2l59okj6ys6mj;
 
-export type OpsItemLimitExceededException = {
-  readonly ResourceTypes?: globalThis.ReadonlyArray<string>;
-  readonly Limit?: number;
-  readonly LimitType?: string;
-  readonly Message?: string;
-};
+export type OpsItemLimitExceededException = _Error2i7dw1h545em1;
 
-export const OpsItemLimitExceededException = Schema.Struct({
-  ResourceTypes: Schema.optionalKey(Schema.Array(Schema.String)),
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  LimitType: Schema.optionalKey(Schema.String),
-  Message: Schema.optionalKey(Schema.String),
-});
+export const OpsItemLimitExceededException = _Error2i7dw1h545em1;
 
-export type OpsItemNotFoundException = { readonly Message?: string };
+export type OpsItemNotFoundException = _Error2amntzmcc0nwv;
 
-export const OpsItemNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const OpsItemNotFoundException = _Error2amntzmcc0nwv;
 
-export type OpsItemRelatedItemAlreadyExistsException = {
-  readonly Message?: string;
-  readonly ResourceUri?: string;
-  readonly OpsItemId?: string;
-};
+export type OpsItemRelatedItemAlreadyExistsException = _Error2ta5eu6j7p3c3;
 
-export const OpsItemRelatedItemAlreadyExistsException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-  ResourceUri: Schema.optionalKey(Schema.String),
-  OpsItemId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
-});
+export const OpsItemRelatedItemAlreadyExistsException = _Error2ta5eu6j7p3c3;
 
 export type CancelCommandRequest = {
-  readonly CommandId: string;
-  readonly InstanceIds?: globalThis.ReadonlyArray<string>;
+  readonly CommandId: _String2j7q505u4whjf;
+  readonly InstanceIds?: globalThis.ReadonlyArray<_String2qkf1jopzhaeg>;
 };
 
 export const CancelCommandRequest = Schema.Struct({
-  CommandId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
-  ),
+  CommandId: _String2j7q505u4whjf,
   InstanceIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-        }),
-      ),
-    )
+    Schema.Array(_String2qkf1jopzhaeg)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -12211,94 +9385,42 @@ export const CancelCommandRequest = Schema.Struct({
   ),
 });
 
-export type DuplicateInstanceId = { readonly [x: string]: Schema.Json };
+export type DuplicateInstanceId = _Error2gk8ummlb2853;
 
-export const DuplicateInstanceId = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const DuplicateInstanceId = _Error2gk8ummlb2853;
 
-export type InvalidCommandId = { readonly [x: string]: Schema.Json };
+export type InvalidCommandId = _Error2gk8ummlb2853;
 
-export const InvalidCommandId = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const InvalidCommandId = _Error2gk8ummlb2853;
 
-export type InvalidInstanceId = { readonly Message?: string };
+export type InvalidInstanceId = _Error2amntzmcc0nwv;
 
-export const InvalidInstanceId = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidInstanceId = _Error2amntzmcc0nwv;
 
 export type CancelMaintenanceWindowExecutionRequest = {
-  readonly WindowExecutionId: string;
+  readonly WindowExecutionId: _String2io9ojqrfmmzb;
 };
 
 export const CancelMaintenanceWindowExecutionRequest = Schema.Struct({
-  WindowExecutionId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowExecutionId: _String2io9ojqrfmmzb,
 });
 
 export type CancelMaintenanceWindowExecutionResult = {
-  readonly WindowExecutionId?: string;
+  readonly WindowExecutionId?: _String2io9ojqrfmmzb;
 };
 
 export const CancelMaintenanceWindowExecutionResult = Schema.Struct({
-  WindowExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
 });
 
-export type DoesNotExistException = { readonly Message?: string };
+export type DoesNotExistException = _Error2amntzmcc0nwv;
 
-export const DoesNotExistException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const DoesNotExistException = _Error2amntzmcc0nwv;
 
 export type CreateActivationRequest = {
-  readonly Description?: string;
-  readonly DefaultInstanceName?: string;
-  readonly IamRole: string;
+  readonly Description?: _String2pox0cge86s9p;
+  readonly DefaultInstanceName?: _String1yg13l2uke3v5;
+  readonly IamRole: _String261bkc0ducdoz;
   readonly RegistrationLimit?: number;
   readonly ExpirationDate?: number;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
@@ -12306,46 +9428,9 @@ export type CreateActivationRequest = {
 };
 
 export const CreateActivationRequest = Schema.Struct({
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  DefaultInstanceName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  ),
-  IamRole: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
+  Description: Schema.optionalKey(_String2pox0cge86s9p),
+  DefaultInstanceName: Schema.optionalKey(_String1yg13l2uke3v5),
+  IamRole: _String261bkc0ducdoz,
   RegistrationLimit: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -12384,55 +9469,31 @@ export const CreateActivationRequest = Schema.Struct({
 });
 
 export type CreateActivationResult = {
-  readonly ActivationId?: string;
-  readonly ActivationCode?: string;
+  readonly ActivationId?: _String24sjg152j98nf;
+  readonly ActivationCode?: _String2fit1utw01xk7;
 };
 
 export const CreateActivationResult = Schema.Struct({
-  ActivationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
-  ActivationCode: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(250).annotate({
-        expected: "a string with at most 250 code points",
-      }),
-    ),
-  ),
+  ActivationId: Schema.optionalKey(_String24sjg152j98nf),
+  ActivationCode: Schema.optionalKey(_String2fit1utw01xk7),
 });
 
-export type InvalidParameters = { readonly Message?: string };
+export type InvalidParameters = _Error2amntzmcc0nwv;
 
-export const InvalidParameters = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidParameters = _Error2amntzmcc0nwv;
 
 export type CreateAssociationRequest = {
-  readonly Name: string;
-  readonly DocumentVersion?: string;
-  readonly InstanceId?: string;
+  readonly Name: _String2bkkuw7g7xdsb;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
   readonly Parameters?: Parameters;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly ScheduleExpression?: string;
+  readonly ScheduleExpression?: _String2kf2le5wn1rwd;
   readonly OutputLocation?: InstanceAssociationOutputLocation;
-  readonly AssociationName?: string;
-  readonly AutomationTargetParameterName?: string;
-  readonly MaxErrors?: string;
-  readonly MaxConcurrency?: string;
+  readonly AssociationName?: _String2kvvxonmq9yow;
+  readonly AutomationTargetParameterName?: _String2ncufe0if9xvw;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
   readonly ComplianceSeverity?: AssociationComplianceSeverity;
   readonly SyncCompliance?: AssociationSyncCompliance;
   readonly ApplyOnlyAtCronInterval?: boolean;
@@ -12443,37 +9504,13 @@ export type CreateAssociationRequest = {
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly AlarmConfiguration?: AlarmConfiguration;
-  readonly AssociationDispatchAssumeRole?: string;
+  readonly AssociationDispatchAssumeRole?: _String24yy6zcsa2d46;
 };
 
 export const CreateAssociationRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
+  Name: _String2bkkuw7g7xdsb,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
   Parameters: Schema.optionalKey(Parameters),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
@@ -12488,81 +9525,12 @@ export const CreateAssociationRequest = Schema.Struct({
         }),
       ),
   ),
-  ScheduleExpression: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  ScheduleExpression: Schema.optionalKey(_String2kf2le5wn1rwd),
   OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation),
-  AssociationName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  AutomationTargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
+  AssociationName: Schema.optionalKey(_String2kvvxonmq9yow),
+  AutomationTargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
   ComplianceSeverity: Schema.optionalKey(AssociationComplianceSeverity),
   SyncCompliance: Schema.optionalKey(AssociationSyncCompliance),
   ApplyOnlyAtCronInterval: Schema.optionalKey(
@@ -12637,29 +9605,7 @@ export const CreateAssociationRequest = Schema.Struct({
       ),
   ),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
-  AssociationDispatchAssumeRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
+  AssociationDispatchAssumeRole: Schema.optionalKey(_String24yy6zcsa2d46),
 });
 
 export type CreateAssociationResult = {
@@ -12670,72 +9616,49 @@ export const CreateAssociationResult = Schema.Struct({
   AssociationDescription: Schema.optionalKey(AssociationDescription),
 });
 
-export type AssociationAlreadyExists = { readonly [x: string]: Schema.Json };
+export type AssociationAlreadyExists = _Error2gk8ummlb2853;
 
-export const AssociationAlreadyExists = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const AssociationAlreadyExists = _Error2gk8ummlb2853;
 
-export type AssociationLimitExceeded = { readonly [x: string]: Schema.Json };
+export type AssociationLimitExceeded = _Error2gk8ummlb2853;
 
-export const AssociationLimitExceeded = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const AssociationLimitExceeded = _Error2gk8ummlb2853;
 
-export type InvalidDocument = { readonly Message?: string };
+export type InvalidDocument = _Error2fx1rtorjqcs0;
 
-export const InvalidDocument = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidDocument = _Error2fx1rtorjqcs0;
 
-export type InvalidDocumentVersion = { readonly Message?: string };
+export type InvalidDocumentVersion = _Error2amntzmcc0nwv;
 
-export const InvalidDocumentVersion = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidDocumentVersion = _Error2amntzmcc0nwv;
 
-export type InvalidOutputLocation = { readonly [x: string]: Schema.Json };
+export type InvalidOutputLocation = _Error2gk8ummlb2853;
 
-export const InvalidOutputLocation = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const InvalidOutputLocation = _Error2gk8ummlb2853;
 
-export type InvalidSchedule = { readonly Message?: string };
+export type InvalidSchedule = _Error2amntzmcc0nwv;
 
-export const InvalidSchedule = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidSchedule = _Error2amntzmcc0nwv;
 
-export type InvalidTag = { readonly Message?: string };
+export type InvalidTag = _Error2amntzmcc0nwv;
 
-export const InvalidTag = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidTag = _Error2amntzmcc0nwv;
 
-export type InvalidTarget = { readonly Message?: string };
+export type InvalidTarget = _Error2amntzmcc0nwv;
 
-export const InvalidTarget = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidTarget = _Error2amntzmcc0nwv;
 
-export type InvalidTargetMaps = { readonly Message?: string };
+export type InvalidTargetMaps = _Error2amntzmcc0nwv;
 
-export const InvalidTargetMaps = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidTargetMaps = _Error2amntzmcc0nwv;
 
-export type UnsupportedPlatformType = { readonly Message?: string };
+export type UnsupportedPlatformType = _Error2amntzmcc0nwv;
 
-export const UnsupportedPlatformType = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const UnsupportedPlatformType = _Error2amntzmcc0nwv;
 
 export type CreateAssociationBatchRequest = {
   readonly Entries: globalThis.ReadonlyArray<CreateAssociationBatchRequestEntry>;
-  readonly AssociationDispatchAssumeRole?: string;
+  readonly AssociationDispatchAssumeRole?: _String24yy6zcsa2d46;
 };
 
 export const CreateAssociationBatchRequest = Schema.Struct({
@@ -12744,29 +9667,7 @@ export const CreateAssociationBatchRequest = Schema.Struct({
       expected: "a value with a length of at least 1",
     }),
   ),
-  AssociationDispatchAssumeRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
+  AssociationDispatchAssumeRole: Schema.optionalKey(_String24yy6zcsa2d46),
 });
 
 export type CreateAssociationBatchResult = {
@@ -12780,96 +9681,20 @@ export const CreateAssociationBatchResult = Schema.Struct({
 });
 
 export type CreateCloudConnectorRequest = {
-  readonly DisplayName: string;
-  readonly RoleArn: string;
-  readonly Description?: string;
+  readonly DisplayName: _String2uwo0gdzbwdhb;
+  readonly RoleArn: _String2jc915ag8qu65;
+  readonly Description?: _String2ha84x7se5f69;
   readonly Configuration: CloudConnectorConfiguration;
-  readonly ConfigConnectorArn: string;
+  readonly ConfigConnectorArn: _String22wxg9msc2k3t;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const CreateCloudConnectorRequest = Schema.Struct({
-  DisplayName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-      }),
-    ),
-  RoleArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$",
-      }),
-    ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
+  DisplayName: _String2uwo0gdzbwdhb,
+  RoleArn: _String2jc915ag8qu65,
+  Description: Schema.optionalKey(_String2ha84x7se5f69),
   Configuration: CloudConnectorConfiguration,
-  ConfigConnectorArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws(-cn|-us-gov)?:config:([^:]+):\\d{12}:connector\\/.+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws(-cn|-us-gov)?:config:([^:]+):\\d{12}:connector\\/.+$",
-      }),
-    ),
+  ConfigConnectorArn: _String22wxg9msc2k3t,
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -12885,75 +9710,37 @@ export const CreateCloudConnectorRequest = Schema.Struct({
   ),
 });
 
-export type CreateCloudConnectorResult = { readonly CloudConnectorId?: string };
-
-export const CreateCloudConnectorResult = Schema.Struct({
-  CloudConnectorId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-        }),
-      ),
-  ),
-});
-
-export type ConflictException = { readonly Message?: string };
-
-export const ConflictException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ServiceQuotaExceededException = {
-  readonly Message: string;
-  readonly ResourceId?: string;
-  readonly ResourceType?: string;
-  readonly QuotaCode: string;
-  readonly ServiceCode: string;
+export type CreateCloudConnectorResult = {
+  readonly CloudConnectorId?: _String2goxnq60en505;
 };
 
-export const ServiceQuotaExceededException = Schema.Struct({
-  Message: Schema.String,
-  ResourceId: Schema.optionalKey(Schema.String),
-  ResourceType: Schema.optionalKey(Schema.String),
-  QuotaCode: Schema.String,
-  ServiceCode: Schema.String,
+export const CreateCloudConnectorResult = Schema.Struct({
+  CloudConnectorId: Schema.optionalKey(_String2goxnq60en505),
 });
 
+export type ConflictException = _Error2amntzmcc0nwv;
+
+export const ConflictException = _Error2amntzmcc0nwv;
+
+export type ServiceQuotaExceededException = _Error28vrbol0lckpj;
+
+export const ServiceQuotaExceededException = _Error28vrbol0lckpj;
+
 export type CreateDocumentRequest = {
-  readonly Content: string;
+  readonly Content: _String28g7bvj0ipi4l;
   readonly Requires?: globalThis.ReadonlyArray<DocumentRequires>;
   readonly Attachments?: globalThis.ReadonlyArray<AttachmentsSource>;
-  readonly Name: string;
-  readonly DisplayName?: string;
-  readonly VersionName?: string;
+  readonly Name: _String2kvvxonmq9yow;
+  readonly DisplayName?: _String2vl1u3yzysm0d;
+  readonly VersionName?: _String2kwd02795acby;
   readonly DocumentType?: DocumentType;
   readonly DocumentFormat?: DocumentFormat;
-  readonly TargetType?: string;
+  readonly TargetType?: _String2lqoedcn90f86;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const CreateDocumentRequest = Schema.Struct({
-  Content: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
+  Content: _String28g7bvj0ipi4l,
   Requires: Schema.optionalKey(
     Schema.Array(DocumentRequires).check(
       Schema.isMinLength(1).annotate({
@@ -12974,62 +9761,12 @@ export const CreateDocumentRequest = Schema.Struct({
         }),
       ),
   ),
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w\\.\\-:\\/ ]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w\\.\\-:\\/ ]*$",
-        }),
-      ),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
+  Name: _String2kvvxonmq9yow,
+  DisplayName: Schema.optionalKey(_String2vl1u3yzysm0d),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
   DocumentType: Schema.optionalKey(DocumentType),
   DocumentFormat: Schema.optionalKey(DocumentFormat),
-  TargetType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/[\\w\\.\\-:\\/]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/[\\w\\.\\-:\\/]*$",
-        }),
-      ),
-  ),
+  TargetType: Schema.optionalKey(_String2lqoedcn90f86),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -13053,99 +9790,51 @@ export const CreateDocumentResult = Schema.Struct({
   DocumentDescription: Schema.optionalKey(DocumentDescription),
 });
 
-export type DocumentAlreadyExists = { readonly Message?: string };
+export type DocumentAlreadyExists = _Error2amntzmcc0nwv;
 
-export const DocumentAlreadyExists = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const DocumentAlreadyExists = _Error2amntzmcc0nwv;
 
-export type DocumentLimitExceeded = { readonly Message?: string };
+export type DocumentLimitExceeded = _Error2amntzmcc0nwv;
 
-export const DocumentLimitExceeded = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const DocumentLimitExceeded = _Error2amntzmcc0nwv;
 
-export type InvalidDocumentContent = { readonly Message?: string };
+export type InvalidDocumentContent = _Error2l11dmbu3back;
 
-export const InvalidDocumentContent = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidDocumentContent = _Error2l11dmbu3back;
 
-export type InvalidDocumentSchemaVersion = { readonly Message?: string };
+export type InvalidDocumentSchemaVersion = _Error2amntzmcc0nwv;
 
-export const InvalidDocumentSchemaVersion = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidDocumentSchemaVersion = _Error2amntzmcc0nwv;
 
-export type MaxDocumentSizeExceeded = { readonly Message?: string };
+export type MaxDocumentSizeExceeded = _Error2amntzmcc0nwv;
 
-export const MaxDocumentSizeExceeded = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const MaxDocumentSizeExceeded = _Error2amntzmcc0nwv;
 
-export type NoLongerSupportedException = { readonly Message?: string };
+export type NoLongerSupportedException = _Error2amntzmcc0nwv;
 
-export const NoLongerSupportedException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const NoLongerSupportedException = _Error2amntzmcc0nwv;
 
 export type CreateMaintenanceWindowRequest = {
-  readonly Name: string;
-  readonly Description?: string;
+  readonly Name: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly StartDate?: string;
   readonly EndDate?: string;
-  readonly Schedule: string;
+  readonly Schedule: _String2kf2le5wn1rwd;
   readonly ScheduleTimezone?: string;
   readonly ScheduleOffset?: number;
   readonly Duration: number;
   readonly Cutoff: number;
   readonly AllowUnassociatedTargets: boolean;
-  readonly ClientToken?: string;
+  readonly ClientToken?: _String2929ogn0ivgec;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const CreateMaintenanceWindowRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  Name: _String2nx6xg2xzc1zu,
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   StartDate: Schema.optionalKey(Schema.String),
   EndDate: Schema.optionalKey(Schema.String),
-  Schedule: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
+  Schedule: _String2kf2le5wn1rwd,
   ScheduleTimezone: Schema.optionalKey(Schema.String),
   ScheduleOffset: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -13186,17 +9875,7 @@ export const CreateMaintenanceWindowRequest = Schema.Struct({
       }),
     ),
   AllowUnassociatedTargets: Schema.Boolean.annotate({ default: false }),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  ClientToken: Schema.optionalKey(_String2929ogn0ivgec),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -13212,79 +9891,43 @@ export const CreateMaintenanceWindowRequest = Schema.Struct({
   ),
 });
 
-export type CreateMaintenanceWindowResult = { readonly WindowId?: string };
+export type CreateMaintenanceWindowResult = {
+  readonly WindowId?: _String2k3qurwjhgove;
+};
 
 export const CreateMaintenanceWindowResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
 });
 
-export type IdempotentParameterMismatch = { readonly Message?: string };
+export type IdempotentParameterMismatch = _Error2amntzmcc0nwv;
 
-export const IdempotentParameterMismatch = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const IdempotentParameterMismatch = _Error2amntzmcc0nwv;
 
-export type ResourceLimitExceededException = { readonly Message?: string };
+export type ResourceLimitExceededException = _Error2amntzmcc0nwv;
 
-export const ResourceLimitExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ResourceLimitExceededException = _Error2amntzmcc0nwv;
 
 export type CreateOpsItemRequest = {
-  readonly Description: string;
+  readonly Description: _String2rfhqxruigftz;
   readonly OpsItemType?: string;
   readonly OperationalData?: OpsItemOperationalData;
   readonly Notifications?: globalThis.ReadonlyArray<OpsItemNotification>;
   readonly Priority?: number;
   readonly RelatedOpsItems?: globalThis.ReadonlyArray<RelatedOpsItem>;
-  readonly Source: string;
-  readonly Title: string;
+  readonly Source: _String2945j8q01e6f7;
+  readonly Title: _String1z2imady4srvw;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly Category?: string;
-  readonly Severity?: string;
+  readonly Category?: _String2pydog45v88jz;
+  readonly Severity?: _String2pydog45v88jz;
   readonly ActualStartTime?: number;
   readonly ActualEndTime?: number;
   readonly PlannedStartTime?: number;
   readonly PlannedEndTime?: number;
-  readonly AccountId?: string;
+  readonly AccountId?: _String2jphbukvqy1hw;
 };
 
 export const CreateOpsItemRequest = Schema.Struct({
-  Description: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[\\s\\S]*\\S[\\s\\S]*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[\\s\\S]*\\S[\\s\\S]*$",
-      }),
-    ),
+  Description: _String2rfhqxruigftz,
   OpsItemType: Schema.optionalKey(Schema.String),
   OperationalData: Schema.optionalKey(OpsItemOperationalData),
   Notifications: Schema.optionalKey(Schema.Array(OpsItemNotification)),
@@ -13303,36 +9946,8 @@ export const CreateOpsItemRequest = Schema.Struct({
       ),
   ),
   RelatedOpsItems: Schema.optionalKey(Schema.Array(RelatedOpsItem)),
-  Source: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
-  Title: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
+  Source: _String2945j8q01e6f7,
+  Title: _String1z2imady4srvw,
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -13346,40 +9961,8 @@ export const CreateOpsItemRequest = Schema.Struct({
         }),
       ),
   ),
-  Category: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
-  Severity: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  Category: Schema.optionalKey(_String2pydog45v88jz),
+  Severity: Schema.optionalKey(_String2pydog45v88jz),
   ActualStartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -13400,85 +9983,35 @@ export const CreateOpsItemRequest = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  AccountId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")).annotate({
-        expected: "a string matching the RegExp ^[0-9]{12}$",
-      }),
-    ),
-  ),
+  AccountId: Schema.optionalKey(_String2jphbukvqy1hw),
 });
 
 export type CreateOpsItemResponse = {
   readonly OpsItemId?: string;
-  readonly OpsItemArn?: string;
+  readonly OpsItemArn?: _String1yohnmeuzcop9;
 };
 
 export const CreateOpsItemResponse = Schema.Struct({
   OpsItemId: Schema.optionalKey(Schema.String),
-  OpsItemArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
-        }),
-      ),
-  ),
+  OpsItemArn: Schema.optionalKey(_String1yohnmeuzcop9),
 });
 
-export type OpsItemAccessDeniedException = { readonly Message?: string };
+export type OpsItemAccessDeniedException = _Error2amntzmcc0nwv;
 
-export const OpsItemAccessDeniedException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const OpsItemAccessDeniedException = _Error2amntzmcc0nwv;
 
-export type OpsItemAlreadyExistsException = {
-  readonly Message?: string;
-  readonly OpsItemId?: string;
-};
+export type OpsItemAlreadyExistsException = _Error26tg8ankkf1ay;
 
-export const OpsItemAlreadyExistsException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-  OpsItemId: Schema.optionalKey(Schema.String),
-});
+export const OpsItemAlreadyExistsException = _Error26tg8ankkf1ay;
 
 export type CreateOpsMetadataRequest = {
-  readonly ResourceId: string;
+  readonly ResourceId: _String1z2imady4srvw;
   readonly Metadata?: MetadataMap;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const CreateOpsMetadataRequest = Schema.Struct({
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-        expected: "a string matching the RegExp ^(?!\\s*$).+$",
-      }),
-    ),
+  ResourceId: _String1z2imady4srvw,
   Metadata: Schema.optionalKey(MetadataMap),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
@@ -13495,108 +10028,54 @@ export const CreateOpsMetadataRequest = Schema.Struct({
   ),
 });
 
-export type CreateOpsMetadataResult = { readonly OpsMetadataArn?: string };
+export type CreateOpsMetadataResult = {
+  readonly OpsMetadataArn?: _String2wxi712w4409b;
+};
 
 export const CreateOpsMetadataResult = Schema.Struct({
-  OpsMetadataArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1011).annotate({
-          expected: "a string with at most 1011 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-        }),
-      ),
-  ),
+  OpsMetadataArn: Schema.optionalKey(_String2wxi712w4409b),
 });
 
-export type OpsMetadataAlreadyExistsException = { readonly message?: string };
+export type OpsMetadataAlreadyExistsException = _Error2ppvw460fl6gx;
 
-export const OpsMetadataAlreadyExistsException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const OpsMetadataAlreadyExistsException = _Error2ppvw460fl6gx;
 
-export type OpsMetadataInvalidArgumentException = { readonly message?: string };
+export type OpsMetadataInvalidArgumentException = _Error2ppvw460fl6gx;
 
-export const OpsMetadataInvalidArgumentException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const OpsMetadataInvalidArgumentException = _Error2ppvw460fl6gx;
 
-export type OpsMetadataLimitExceededException = { readonly message?: string };
+export type OpsMetadataLimitExceededException = _Error2ppvw460fl6gx;
 
-export const OpsMetadataLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const OpsMetadataLimitExceededException = _Error2ppvw460fl6gx;
 
-export type OpsMetadataTooManyUpdatesException = { readonly message?: string };
+export type OpsMetadataTooManyUpdatesException = _Error2ppvw460fl6gx;
 
-export const OpsMetadataTooManyUpdatesException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const OpsMetadataTooManyUpdatesException = _Error2ppvw460fl6gx;
 
 export type CreatePatchBaselineRequest = {
   readonly OperatingSystem?: OperatingSystem;
-  readonly Name: string;
+  readonly Name: _String2nx6xg2xzc1zu;
   readonly GlobalFilters?: PatchFilterGroup;
   readonly ApprovalRules?: PatchRuleGroup;
-  readonly ApprovedPatches?: globalThis.ReadonlyArray<string>;
+  readonly ApprovedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly ApprovedPatchesComplianceLevel?: PatchComplianceLevel;
   readonly ApprovedPatchesEnableNonSecurity?: boolean;
-  readonly RejectedPatches?: globalThis.ReadonlyArray<string>;
+  readonly RejectedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly RejectedPatchesAction?: PatchAction;
-  readonly Description?: string;
+  readonly Description?: _String2oj2fnjykfzyz;
   readonly Sources?: globalThis.ReadonlyArray<PatchSource>;
   readonly AvailableSecurityUpdatesComplianceStatus?: PatchComplianceStatus;
-  readonly ClientToken?: string;
+  readonly ClientToken?: _String2929ogn0ivgec;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const CreatePatchBaselineRequest = Schema.Struct({
   OperatingSystem: Schema.optionalKey(OperatingSystem),
-  Name: Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
+  Name: _String2nx6xg2xzc1zu,
   GlobalFilters: Schema.optionalKey(PatchFilterGroup),
   ApprovalRules: Schema.optionalKey(PatchRuleGroup),
   ApprovedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -13611,17 +10090,7 @@ export const CreatePatchBaselineRequest = Schema.Struct({
   ApprovedPatchesComplianceLevel: Schema.optionalKey(PatchComplianceLevel),
   ApprovedPatchesEnableNonSecurity: Schema.optionalKey(Schema.Boolean),
   RejectedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -13634,17 +10103,7 @@ export const CreatePatchBaselineRequest = Schema.Struct({
       ),
   ),
   RejectedPatchesAction: Schema.optionalKey(PatchAction),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  Description: Schema.optionalKey(_String2oj2fnjykfzyz),
   Sources: Schema.optionalKey(
     Schema.Array(PatchSource)
       .check(
@@ -13661,17 +10120,7 @@ export const CreatePatchBaselineRequest = Schema.Struct({
   AvailableSecurityUpdatesComplianceStatus: Schema.optionalKey(
     PatchComplianceStatus,
   ),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  ClientToken: Schema.optionalKey(_String2929ogn0ivgec),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -13687,517 +10136,207 @@ export const CreatePatchBaselineRequest = Schema.Struct({
   ),
 });
 
-export type CreatePatchBaselineResult = { readonly BaselineId?: string };
+export type CreatePatchBaselineResult = {
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
+};
 
 export const CreatePatchBaselineResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
 });
 
 export type CreateResourceDataSyncRequest = {
-  readonly SyncName: string;
+  readonly SyncName: _String2929ogn0ivgec;
   readonly S3Destination?: ResourceDataSyncS3Destination;
-  readonly SyncType?: string;
+  readonly SyncType?: _String2929ogn0ivgec;
   readonly SyncSource?: ResourceDataSyncSource;
 };
 
 export const CreateResourceDataSyncRequest = Schema.Struct({
-  SyncName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
+  SyncName: _String2929ogn0ivgec,
   S3Destination: Schema.optionalKey(ResourceDataSyncS3Destination),
-  SyncType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SyncType: Schema.optionalKey(_String2929ogn0ivgec),
   SyncSource: Schema.optionalKey(ResourceDataSyncSource),
 });
 
-export type ResourceDataSyncAlreadyExistsException = {
-  readonly SyncName?: string;
+export type ResourceDataSyncAlreadyExistsException = _Error2abqldeeuws7w;
+
+export const ResourceDataSyncAlreadyExistsException = _Error2abqldeeuws7w;
+
+export type ResourceDataSyncCountExceededException = _Error2amntzmcc0nwv;
+
+export const ResourceDataSyncCountExceededException = _Error2amntzmcc0nwv;
+
+export type ResourceDataSyncInvalidConfigurationException = _Error2amntzmcc0nwv;
+
+export const ResourceDataSyncInvalidConfigurationException =
+  _Error2amntzmcc0nwv;
+
+export type DeleteActivationRequest = {
+  readonly ActivationId: _String24sjg152j98nf;
 };
-
-export const ResourceDataSyncAlreadyExistsException = Schema.Struct({
-  SyncName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-});
-
-export type ResourceDataSyncCountExceededException = {
-  readonly Message?: string;
-};
-
-export const ResourceDataSyncCountExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ResourceDataSyncInvalidConfigurationException = {
-  readonly Message?: string;
-};
-
-export const ResourceDataSyncInvalidConfigurationException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type DeleteActivationRequest = { readonly ActivationId: string };
 
 export const DeleteActivationRequest = Schema.Struct({
-  ActivationId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-    }),
-  ),
+  ActivationId: _String24sjg152j98nf,
 });
 
-export type InvalidActivation = { readonly Message?: string };
+export type InvalidActivation = _Error2amntzmcc0nwv;
 
-export const InvalidActivation = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidActivation = _Error2amntzmcc0nwv;
 
-export type InvalidActivationId = { readonly Message?: string };
+export type InvalidActivationId = _Error2amntzmcc0nwv;
 
-export const InvalidActivationId = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidActivationId = _Error2amntzmcc0nwv;
 
 export type DeleteAssociationRequest = {
-  readonly Name?: string;
-  readonly InstanceId?: string;
-  readonly AssociationId?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly AssociationId?: _String2969i62xvy3tu;
 };
 
 export const DeleteAssociationRequest = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
 });
 
-export type AssociationDoesNotExist = { readonly Message?: string };
+export type AssociationDoesNotExist = _Error2amntzmcc0nwv;
 
-export const AssociationDoesNotExist = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AssociationDoesNotExist = _Error2amntzmcc0nwv;
 
-export type DeleteCloudConnectorRequest = { readonly CloudConnectorId: string };
+export type DeleteCloudConnectorRequest = {
+  readonly CloudConnectorId: _String2goxnq60en505;
+};
 
 export const DeleteCloudConnectorRequest = Schema.Struct({
-  CloudConnectorId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      }),
-    ),
+  CloudConnectorId: _String2goxnq60en505,
 });
 
-export type DeleteCloudConnectorResult = { readonly CloudConnectorId?: string };
+export type DeleteCloudConnectorResult = {
+  readonly CloudConnectorId?: _String2goxnq60en505;
+};
 
 export const DeleteCloudConnectorResult = Schema.Struct({
-  CloudConnectorId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-        }),
-      ),
-  ),
+  CloudConnectorId: Schema.optionalKey(_String2goxnq60en505),
 });
 
-export type ResourceNotFoundException = { readonly Message?: string };
+export type ResourceNotFoundException = _Error2amntzmcc0nwv;
 
-export const ResourceNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ResourceNotFoundException = _Error2amntzmcc0nwv;
 
 export type DeleteDocumentRequest = {
-  readonly Name: string;
-  readonly DocumentVersion?: string;
-  readonly VersionName?: string;
+  readonly Name: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly VersionName?: _String2kwd02795acby;
   readonly Force?: boolean;
 };
 
 export const DeleteDocumentRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
+  Name: _String2kvvxonmq9yow,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
   Force: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
 });
 
-export type AssociatedInstances = { readonly [x: string]: Schema.Json };
+export type AssociatedInstances = _Error2gk8ummlb2853;
 
-export const AssociatedInstances = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const AssociatedInstances = _Error2gk8ummlb2853;
 
-export type InvalidDocumentOperation = { readonly Message?: string };
+export type InvalidDocumentOperation = _Error2amntzmcc0nwv;
 
-export const InvalidDocumentOperation = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidDocumentOperation = _Error2amntzmcc0nwv;
 
 export type DeleteInventoryRequest = {
-  readonly TypeName: string;
+  readonly TypeName: _String21plaeubeztwq;
   readonly SchemaDeleteOption?: InventorySchemaDeleteOption;
   readonly DryRun?: boolean;
-  readonly ClientToken?: string;
+  readonly ClientToken?: _String2upskh0vyurbt;
 };
 
 export const DeleteInventoryRequest = Schema.Struct({
-  TypeName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-      }),
-    ),
+  TypeName: _String21plaeubeztwq,
   SchemaDeleteOption: Schema.optionalKey(InventorySchemaDeleteOption),
   DryRun: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-      }),
-    ),
-  ),
+  ClientToken: Schema.optionalKey(_String2upskh0vyurbt),
 });
 
 export type DeleteInventoryResult = {
-  readonly DeletionId?: string;
-  readonly TypeName?: string;
+  readonly DeletionId?: _String2upskh0vyurbt;
+  readonly TypeName?: _String21plaeubeztwq;
   readonly DeletionSummary?: InventoryDeletionSummary;
 };
 
 export const DeleteInventoryResult = Schema.Struct({
-  DeletionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-      }),
-    ),
-  ),
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-        }),
-      ),
-  ),
+  DeletionId: Schema.optionalKey(_String2upskh0vyurbt),
+  TypeName: Schema.optionalKey(_String21plaeubeztwq),
   DeletionSummary: Schema.optionalKey(InventoryDeletionSummary),
 });
 
-export type InvalidDeleteInventoryParametersException = {
-  readonly Message?: string;
+export type InvalidDeleteInventoryParametersException = _Error2amntzmcc0nwv;
+
+export const InvalidDeleteInventoryParametersException = _Error2amntzmcc0nwv;
+
+export type InvalidInventoryRequestException = _Error2amntzmcc0nwv;
+
+export const InvalidInventoryRequestException = _Error2amntzmcc0nwv;
+
+export type InvalidOptionException = _Error2amntzmcc0nwv;
+
+export const InvalidOptionException = _Error2amntzmcc0nwv;
+
+export type InvalidTypeNameException = _Error2amntzmcc0nwv;
+
+export const InvalidTypeNameException = _Error2amntzmcc0nwv;
+
+export type DeleteMaintenanceWindowRequest = {
+  readonly WindowId: _String2k3qurwjhgove;
 };
 
-export const InvalidDeleteInventoryParametersException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidInventoryRequestException = { readonly Message?: string };
-
-export const InvalidInventoryRequestException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidOptionException = { readonly Message?: string };
-
-export const InvalidOptionException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidTypeNameException = { readonly Message?: string };
-
-export const InvalidTypeNameException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type DeleteMaintenanceWindowRequest = { readonly WindowId: string };
-
 export const DeleteMaintenanceWindowRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
 });
 
-export type DeleteMaintenanceWindowResult = { readonly WindowId?: string };
+export type DeleteMaintenanceWindowResult = {
+  readonly WindowId?: _String2k3qurwjhgove;
+};
 
 export const DeleteMaintenanceWindowResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
 });
 
-export type DeleteOpsItemRequest = { readonly OpsItemId: string };
+export type DeleteOpsItemRequest = { readonly OpsItemId: _String245hoi0bkhvct };
 
 export const DeleteOpsItemRequest = Schema.Struct({
-  OpsItemId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-    }),
-  ),
+  OpsItemId: _String245hoi0bkhvct,
 });
 
-export type DeleteOpsMetadataRequest = { readonly OpsMetadataArn: string };
+export type DeleteOpsMetadataRequest = {
+  readonly OpsMetadataArn: _String2wxi712w4409b;
+};
 
 export const DeleteOpsMetadataRequest = Schema.Struct({
-  OpsMetadataArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1011).annotate({
-        expected: "a string with at most 1011 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-      }),
-    ),
+  OpsMetadataArn: _String2wxi712w4409b,
 });
 
-export type OpsMetadataNotFoundException = { readonly message?: string };
+export type OpsMetadataNotFoundException = _Error2ppvw460fl6gx;
 
-export const OpsMetadataNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const OpsMetadataNotFoundException = _Error2ppvw460fl6gx;
 
-export type DeleteParameterRequest = { readonly Name: string };
+export type DeleteParameterRequest = { readonly Name: _String2qo1dm7yw2p9q };
 
 export const DeleteParameterRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  Name: _String2qo1dm7yw2p9q,
 });
 
-export type ParameterNotFound = { readonly message?: string };
+export type ParameterNotFound = _Error2ppvw460fl6gx;
 
-export const ParameterNotFound = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ParameterNotFound = _Error2ppvw460fl6gx;
 
 export type DeleteParametersRequest = {
-  readonly Names: globalThis.ReadonlyArray<string>;
+  readonly Names: globalThis.ReadonlyArray<_String2qo1dm7yw2p9q>;
 };
 
 export const DeleteParametersRequest = Schema.Struct({
-  Names: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  )
+  Names: Schema.Array(_String2qo1dm7yw2p9q)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -14211,23 +10350,13 @@ export const DeleteParametersRequest = Schema.Struct({
 });
 
 export type DeleteParametersResult = {
-  readonly DeletedParameters?: globalThis.ReadonlyArray<string>;
-  readonly InvalidParameters?: globalThis.ReadonlyArray<string>;
+  readonly DeletedParameters?: globalThis.ReadonlyArray<_String2qo1dm7yw2p9q>;
+  readonly InvalidParameters?: globalThis.ReadonlyArray<_String2qo1dm7yw2p9q>;
 };
 
 export const DeleteParametersResult = Schema.Struct({
   DeletedParameters: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2qo1dm7yw2p9q)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -14240,17 +10369,7 @@ export const DeleteParametersResult = Schema.Struct({
       ),
   ),
   InvalidParameters: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2qo1dm7yw2p9q)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -14264,484 +10383,142 @@ export const DeleteParametersResult = Schema.Struct({
   ),
 });
 
-export type DeletePatchBaselineRequest = { readonly BaselineId: string };
+export type DeletePatchBaselineRequest = {
+  readonly BaselineId: _String2t5qlhd4jl9a4;
+};
 
 export const DeletePatchBaselineRequest = Schema.Struct({
-  BaselineId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-      }),
-    ),
+  BaselineId: _String2t5qlhd4jl9a4,
 });
 
-export type DeletePatchBaselineResult = { readonly BaselineId?: string };
+export type DeletePatchBaselineResult = {
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
+};
 
 export const DeletePatchBaselineResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
 });
 
-export type ResourceInUseException = { readonly Message?: string };
+export type ResourceInUseException = _Error2amntzmcc0nwv;
 
-export const ResourceInUseException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ResourceInUseException = _Error2amntzmcc0nwv;
 
 export type DeleteResourceDataSyncRequest = {
-  readonly SyncName: string;
-  readonly SyncType?: string;
+  readonly SyncName: _String2929ogn0ivgec;
+  readonly SyncType?: _String2929ogn0ivgec;
 };
 
 export const DeleteResourceDataSyncRequest = Schema.Struct({
-  SyncName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  SyncType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SyncName: _String2929ogn0ivgec,
+  SyncType: Schema.optionalKey(_String2929ogn0ivgec),
 });
 
-export type ResourceDataSyncNotFoundException = {
-  readonly SyncName?: string;
-  readonly SyncType?: string;
-  readonly Message?: string;
-};
+export type ResourceDataSyncNotFoundException = _Error2s3131nevqg9a;
 
-export const ResourceDataSyncNotFoundException = Schema.Struct({
-  SyncName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  SyncType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ResourceDataSyncNotFoundException = _Error2s3131nevqg9a;
 
 export type DeleteResourcePolicyRequest = {
-  readonly ResourceArn: string;
+  readonly ResourceArn: _String299ebkphquevw;
   readonly PolicyId: string;
   readonly PolicyHash: string;
   readonly DeletionMode?: DeletionMode;
 };
 
 export const DeleteResourcePolicyRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  ResourceArn: _String299ebkphquevw,
   PolicyId: Schema.String,
   PolicyHash: Schema.String,
   DeletionMode: Schema.optionalKey(DeletionMode),
 });
 
-export type MalformedResourcePolicyDocumentException = {
-  readonly Message?: string;
+export type MalformedResourcePolicyDocumentException = _Error2amntzmcc0nwv;
+
+export const MalformedResourcePolicyDocumentException = _Error2amntzmcc0nwv;
+
+export type ResourcePolicyConflictException = _Error2amntzmcc0nwv;
+
+export const ResourcePolicyConflictException = _Error2amntzmcc0nwv;
+
+export type ResourcePolicyInvalidParameterException = _Error2l59okj6ys6mj;
+
+export const ResourcePolicyInvalidParameterException = _Error2l59okj6ys6mj;
+
+export type ResourcePolicyNotFoundException = _Error2amntzmcc0nwv;
+
+export const ResourcePolicyNotFoundException = _Error2amntzmcc0nwv;
+
+export type DeregisterManagedInstanceRequest = {
+  readonly InstanceId: _String2ii6ebyw3ek8h;
 };
-
-export const MalformedResourcePolicyDocumentException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ResourcePolicyConflictException = { readonly Message?: string };
-
-export const ResourcePolicyConflictException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ResourcePolicyInvalidParameterException = {
-  readonly ParameterNames?: globalThis.ReadonlyArray<string>;
-  readonly Message?: string;
-};
-
-export const ResourcePolicyInvalidParameterException = Schema.Struct({
-  ParameterNames: Schema.optionalKey(Schema.Array(Schema.String)),
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ResourcePolicyNotFoundException = { readonly Message?: string };
-
-export const ResourcePolicyNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type DeregisterManagedInstanceRequest = { readonly InstanceId: string };
 
 export const DeregisterManagedInstanceRequest = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(124).annotate({
-        expected: "a string with at most 124 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(^mi-[0-9a-f]{17}$)|(^eks_c:[0-9A-Za-z][A-Za-z0-9\\-_]{0,99}_\\w{17}$)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^mi-[0-9a-f]{17}$)|(^eks_c:[0-9A-Za-z][A-Za-z0-9\\-_]{0,99}_\\w{17}$)$",
-      }),
-    ),
+  InstanceId: _String2ii6ebyw3ek8h,
 });
 
 export type DeregisterPatchBaselineForPatchGroupRequest = {
-  readonly BaselineId: string;
-  readonly PatchGroup: string;
+  readonly BaselineId: _String2t5qlhd4jl9a4;
+  readonly PatchGroup: _String2a386y6djzdd5;
 };
 
 export const DeregisterPatchBaselineForPatchGroupRequest = Schema.Struct({
-  BaselineId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-      }),
-    ),
-  PatchGroup: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  BaselineId: _String2t5qlhd4jl9a4,
+  PatchGroup: _String2a386y6djzdd5,
 });
 
 export type DeregisterPatchBaselineForPatchGroupResult = {
-  readonly BaselineId?: string;
-  readonly PatchGroup?: string;
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
+  readonly PatchGroup?: _String2a386y6djzdd5;
 };
 
 export const DeregisterPatchBaselineForPatchGroupResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
-  PatchGroup: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
+  PatchGroup: Schema.optionalKey(_String2a386y6djzdd5),
 });
 
 export type DeregisterTargetFromMaintenanceWindowRequest = {
-  readonly WindowId: string;
-  readonly WindowTargetId: string;
+  readonly WindowId: _String2k3qurwjhgove;
+  readonly WindowTargetId: _String2io9ojqrfmmzb;
   readonly Safe?: boolean;
 };
 
 export const DeregisterTargetFromMaintenanceWindowRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
-  WindowTargetId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
+  WindowTargetId: _String2io9ojqrfmmzb,
   Safe: Schema.optionalKey(Schema.Boolean),
 });
 
 export type DeregisterTargetFromMaintenanceWindowResult = {
-  readonly WindowId?: string;
-  readonly WindowTargetId?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly WindowTargetId?: _String2io9ojqrfmmzb;
 };
 
 export const DeregisterTargetFromMaintenanceWindowResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  WindowTargetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  WindowTargetId: Schema.optionalKey(_String2io9ojqrfmmzb),
 });
 
-export type TargetInUseException = { readonly Message?: string };
+export type TargetInUseException = _Error2amntzmcc0nwv;
 
-export const TargetInUseException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const TargetInUseException = _Error2amntzmcc0nwv;
 
 export type DeregisterTaskFromMaintenanceWindowRequest = {
-  readonly WindowId: string;
-  readonly WindowTaskId: string;
+  readonly WindowId: _String2k3qurwjhgove;
+  readonly WindowTaskId: _String2io9ojqrfmmzb;
 };
 
 export const DeregisterTaskFromMaintenanceWindowRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
-  WindowTaskId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
+  WindowTaskId: _String2io9ojqrfmmzb,
 });
 
 export type DeregisterTaskFromMaintenanceWindowResult = {
-  readonly WindowId?: string;
-  readonly WindowTaskId?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly WindowTaskId?: _String2io9ojqrfmmzb;
 };
 
 export const DeregisterTaskFromMaintenanceWindowResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  WindowTaskId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  WindowTaskId: Schema.optionalKey(_String2io9ojqrfmmzb),
 });
 
 export type DescribeActivationsRequest = {
@@ -14779,67 +10556,26 @@ export const DescribeActivationsResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidFilter = { readonly Message?: string };
+export type InvalidFilter = _Error2amntzmcc0nwv;
 
-export const InvalidFilter = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidFilter = _Error2amntzmcc0nwv;
 
-export type InvalidNextToken = { readonly Message?: string };
+export type InvalidNextToken = _Error2amntzmcc0nwv;
 
-export const InvalidNextToken = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidNextToken = _Error2amntzmcc0nwv;
 
 export type DescribeAssociationRequest = {
-  readonly Name?: string;
-  readonly InstanceId?: string;
-  readonly AssociationId?: string;
-  readonly AssociationVersion?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly AssociationId?: _String2969i62xvy3tu;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
 };
 
 export const DescribeAssociationRequest = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  AssociationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  AssociationId: Schema.optionalKey(_String2969i62xvy3tu),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
 });
 
 export type DescribeAssociationResult = {
@@ -14850,43 +10586,21 @@ export const DescribeAssociationResult = Schema.Struct({
   AssociationDescription: Schema.optionalKey(AssociationDescription),
 });
 
-export type InvalidAssociationVersion = { readonly Message?: string };
+export type InvalidAssociationVersion = _Error2amntzmcc0nwv;
 
-export const InvalidAssociationVersion = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidAssociationVersion = _Error2amntzmcc0nwv;
 
 export type DescribeAssociationExecutionTargetsRequest = {
-  readonly AssociationId: string;
-  readonly ExecutionId: string;
+  readonly AssociationId: _String2969i62xvy3tu;
+  readonly ExecutionId: _String2969i62xvy3tu;
   readonly Filters?: globalThis.ReadonlyArray<AssociationExecutionTargetsFilter>;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeAssociationExecutionTargetsRequest = Schema.Struct({
-  AssociationId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-    }),
-  ),
-  ExecutionId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-    }),
-  ),
+  AssociationId: _String2969i62xvy3tu,
+  ExecutionId: _String2969i62xvy3tu,
   Filters: Schema.optionalKey(
     Schema.Array(AssociationExecutionTargetsFilter).check(
       Schema.isMinLength(1).annotate({
@@ -14923,31 +10637,19 @@ export const DescribeAssociationExecutionTargetsResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type AssociationExecutionDoesNotExist = { readonly Message?: string };
+export type AssociationExecutionDoesNotExist = _Error2amntzmcc0nwv;
 
-export const AssociationExecutionDoesNotExist = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AssociationExecutionDoesNotExist = _Error2amntzmcc0nwv;
 
 export type DescribeAssociationExecutionsRequest = {
-  readonly AssociationId: string;
+  readonly AssociationId: _String2969i62xvy3tu;
   readonly Filters?: globalThis.ReadonlyArray<AssociationExecutionFilter>;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeAssociationExecutionsRequest = Schema.Struct({
-  AssociationId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-    }),
-  ),
+  AssociationId: _String2969i62xvy3tu,
   Filters: Schema.optionalKey(
     Schema.Array(AssociationExecutionFilter).check(
       Schema.isMinLength(1).annotate({
@@ -15031,21 +10733,16 @@ export const DescribeAutomationExecutionsResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidFilterKey = { readonly [x: string]: Schema.Json };
+export type InvalidFilterKey = _Error2gk8ummlb2853;
 
-export const InvalidFilterKey = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const InvalidFilterKey = _Error2gk8ummlb2853;
 
-export type InvalidFilterValue = { readonly Message?: string };
+export type InvalidFilterValue = _Error2amntzmcc0nwv;
 
-export const InvalidFilterValue = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidFilterValue = _Error2amntzmcc0nwv;
 
 export type DescribeAutomationStepExecutionsRequest = {
-  readonly AutomationExecutionId: string;
+  readonly AutomationExecutionId: _String2j7q505u4whjf;
   readonly Filters?: globalThis.ReadonlyArray<StepExecutionFilter>;
   readonly NextToken?: string;
   readonly MaxResults?: number;
@@ -15053,15 +10750,7 @@ export type DescribeAutomationStepExecutionsRequest = {
 };
 
 export const DescribeAutomationStepExecutionsRequest = Schema.Struct({
-  AutomationExecutionId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
-  ),
+  AutomationExecutionId: _String2j7q505u4whjf,
   Filters: Schema.optionalKey(
     Schema.Array(StepExecutionFilter)
       .check(
@@ -15103,13 +10792,9 @@ export const DescribeAutomationStepExecutionsResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type AutomationExecutionNotFoundException = {
-  readonly Message?: string;
-};
+export type AutomationExecutionNotFoundException = _Error2amntzmcc0nwv;
 
-export const AutomationExecutionNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AutomationExecutionNotFoundException = _Error2amntzmcc0nwv;
 
 export type DescribeAvailablePatchesRequest = {
   readonly Filters?: globalThis.ReadonlyArray<PatchOrchestratorFilter>;
@@ -15159,38 +10844,15 @@ export const DescribeAvailablePatchesResult = Schema.Struct({
 });
 
 export type DescribeDocumentRequest = {
-  readonly Name: string;
-  readonly DocumentVersion?: string;
-  readonly VersionName?: string;
+  readonly Name: _String2bkkuw7g7xdsb;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly VersionName?: _String2kwd02795acby;
 };
 
 export const DescribeDocumentRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
+  Name: _String2bkkuw7g7xdsb,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
 });
 
 export type DescribeDocumentResult = {
@@ -15202,20 +10864,14 @@ export const DescribeDocumentResult = Schema.Struct({
 });
 
 export type DescribeDocumentPermissionRequest = {
-  readonly Name: string;
+  readonly Name: _String2kvvxonmq9yow;
   readonly PermissionType: DocumentPermissionType;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeDocumentPermissionRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
+  Name: _String2kvvxonmq9yow,
   PermissionType: DocumentPermissionType,
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -15235,22 +10891,14 @@ export const DescribeDocumentPermissionRequest = Schema.Struct({
 });
 
 export type DescribeDocumentPermissionResponse = {
-  readonly AccountIds?: globalThis.ReadonlyArray<string>;
+  readonly AccountIds?: globalThis.ReadonlyArray<_String2nonmp1ump0tr>;
   readonly AccountSharingInfoList?: globalThis.ReadonlyArray<AccountSharingInfo>;
   readonly NextToken?: string;
 };
 
 export const DescribeDocumentPermissionResponse = Schema.Struct({
   AccountIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[Aa][Ll][Ll]|[0-9]{12}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[Aa][Ll][Ll]|[0-9]{12}$",
-        }),
-      ),
-    )
+    Schema.Array(_String2nonmp1ump0tr)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -15266,27 +10914,18 @@ export const DescribeDocumentPermissionResponse = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidPermissionType = { readonly Message?: string };
+export type InvalidPermissionType = _Error2amntzmcc0nwv;
 
-export const InvalidPermissionType = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidPermissionType = _Error2amntzmcc0nwv;
 
 export type DescribeEffectiveInstanceAssociationsRequest = {
-  readonly InstanceId: string;
+  readonly InstanceId: _String2qkf1jopzhaeg;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeEffectiveInstanceAssociationsRequest = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
+  InstanceId: _String2qkf1jopzhaeg,
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -15315,29 +10954,13 @@ export const DescribeEffectiveInstanceAssociationsResult = Schema.Struct({
 });
 
 export type DescribeEffectivePatchesForPatchBaselineRequest = {
-  readonly BaselineId: string;
+  readonly BaselineId: _String2t5qlhd4jl9a4;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeEffectivePatchesForPatchBaselineRequest = Schema.Struct({
-  BaselineId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-      }),
-    ),
+  BaselineId: _String2t5qlhd4jl9a4,
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -15365,27 +10988,18 @@ export const DescribeEffectivePatchesForPatchBaselineResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type UnsupportedOperatingSystem = { readonly Message?: string };
+export type UnsupportedOperatingSystem = _Error2amntzmcc0nwv;
 
-export const UnsupportedOperatingSystem = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const UnsupportedOperatingSystem = _Error2amntzmcc0nwv;
 
 export type DescribeInstanceAssociationsStatusRequest = {
-  readonly InstanceId: string;
+  readonly InstanceId: _String2qkf1jopzhaeg;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeInstanceAssociationsStatusRequest = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
+  InstanceId: _String2qkf1jopzhaeg,
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -15466,31 +11080,18 @@ export const DescribeInstanceInformationResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidInstanceInformationFilterValue = {
-  readonly message?: string;
-};
+export type InvalidInstanceInformationFilterValue = _Error2ppvw460fl6gx;
 
-export const InvalidInstanceInformationFilterValue = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidInstanceInformationFilterValue = _Error2ppvw460fl6gx;
 
 export type DescribeInstancePatchStatesRequest = {
-  readonly InstanceIds: globalThis.ReadonlyArray<string>;
+  readonly InstanceIds: globalThis.ReadonlyArray<_String2qkf1jopzhaeg>;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const DescribeInstancePatchStatesRequest = Schema.Struct({
-  InstanceIds: Schema.Array(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  )
+  InstanceIds: Schema.Array(_String2qkf1jopzhaeg)
     .check(
       Schema.isMinLength(0).annotate({
         expected: "a value with a length of at least 0",
@@ -15529,31 +11130,14 @@ export const DescribeInstancePatchStatesResult = Schema.Struct({
 });
 
 export type DescribeInstancePatchStatesForPatchGroupRequest = {
-  readonly PatchGroup: string;
+  readonly PatchGroup: _String2a386y6djzdd5;
   readonly Filters?: globalThis.ReadonlyArray<InstancePatchStateFilter>;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const DescribeInstancePatchStatesForPatchGroupRequest = Schema.Struct({
-  PatchGroup: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  PatchGroup: _String2a386y6djzdd5,
   Filters: Schema.optionalKey(
     Schema.Array(InstancePatchStateFilter)
       .check(
@@ -15607,21 +11191,14 @@ export const DescribeInstancePatchStatesForPatchGroupResult = Schema.Struct({
 });
 
 export type DescribeInstancePatchesRequest = {
-  readonly InstanceId: string;
+  readonly InstanceId: _String2qkf1jopzhaeg;
   readonly Filters?: globalThis.ReadonlyArray<PatchOrchestratorFilter>;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const DescribeInstancePatchesRequest = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
+  InstanceId: _String2qkf1jopzhaeg,
   Filters: Schema.optionalKey(
     Schema.Array(PatchOrchestratorFilter)
       .check(
@@ -15723,32 +11300,18 @@ export const DescribeInstancePropertiesResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidInstancePropertyFilterValue = { readonly message?: string };
+export type InvalidInstancePropertyFilterValue = _Error2ppvw460fl6gx;
 
-export const InvalidInstancePropertyFilterValue = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidInstancePropertyFilterValue = _Error2ppvw460fl6gx;
 
 export type DescribeInventoryDeletionsRequest = {
-  readonly DeletionId?: string;
+  readonly DeletionId?: _String2upskh0vyurbt;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const DescribeInventoryDeletionsRequest = Schema.Struct({
-  DeletionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
-      }),
-    ),
-  ),
+  DeletionId: Schema.optionalKey(_String2upskh0vyurbt),
   NextToken: Schema.optionalKey(Schema.String),
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -15778,15 +11341,13 @@ export const DescribeInventoryDeletionsResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidDeletionIdException = { readonly Message?: string };
+export type InvalidDeletionIdException = _Error2amntzmcc0nwv;
 
-export const InvalidDeletionIdException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidDeletionIdException = _Error2amntzmcc0nwv;
 
 export type DescribeMaintenanceWindowExecutionTaskInvocationsRequest = {
-  readonly WindowExecutionId: string;
-  readonly TaskId: string;
+  readonly WindowExecutionId: _String2io9ojqrfmmzb;
+  readonly TaskId: _String2io9ojqrfmmzb;
   readonly Filters?: globalThis.ReadonlyArray<MaintenanceWindowFilter>;
   readonly MaxResults?: number;
   readonly NextToken?: string;
@@ -15794,48 +11355,8 @@ export type DescribeMaintenanceWindowExecutionTaskInvocationsRequest = {
 
 export const DescribeMaintenanceWindowExecutionTaskInvocationsRequest =
   Schema.Struct({
-    WindowExecutionId: Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-    TaskId: Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
+    WindowExecutionId: _String2io9ojqrfmmzb,
+    TaskId: _String2io9ojqrfmmzb,
     Filters: Schema.optionalKey(
       Schema.Array(MaintenanceWindowFilter)
         .check(
@@ -15880,34 +11401,14 @@ export const DescribeMaintenanceWindowExecutionTaskInvocationsResult =
   });
 
 export type DescribeMaintenanceWindowExecutionTasksRequest = {
-  readonly WindowExecutionId: string;
+  readonly WindowExecutionId: _String2io9ojqrfmmzb;
   readonly Filters?: globalThis.ReadonlyArray<MaintenanceWindowFilter>;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeMaintenanceWindowExecutionTasksRequest = Schema.Struct({
-  WindowExecutionId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowExecutionId: _String2io9ojqrfmmzb,
   Filters: Schema.optionalKey(
     Schema.Array(MaintenanceWindowFilter)
       .check(
@@ -15951,30 +11452,14 @@ export const DescribeMaintenanceWindowExecutionTasksResult = Schema.Struct({
 });
 
 export type DescribeMaintenanceWindowExecutionsRequest = {
-  readonly WindowId: string;
+  readonly WindowId: _String2k3qurwjhgove;
   readonly Filters?: globalThis.ReadonlyArray<MaintenanceWindowFilter>;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeMaintenanceWindowExecutionsRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
   Filters: Schema.optionalKey(
     Schema.Array(MaintenanceWindowFilter)
       .check(
@@ -16018,7 +11503,7 @@ export const DescribeMaintenanceWindowExecutionsResult = Schema.Struct({
 });
 
 export type DescribeMaintenanceWindowScheduleRequest = {
-  readonly WindowId?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly ResourceType?: MaintenanceWindowResourceType;
   readonly Filters?: globalThis.ReadonlyArray<PatchOrchestratorFilter>;
@@ -16027,25 +11512,7 @@ export type DescribeMaintenanceWindowScheduleRequest = {
 };
 
 export const DescribeMaintenanceWindowScheduleRequest = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -16098,30 +11565,14 @@ export const DescribeMaintenanceWindowScheduleResult = Schema.Struct({
 });
 
 export type DescribeMaintenanceWindowTargetsRequest = {
-  readonly WindowId: string;
+  readonly WindowId: _String2k3qurwjhgove;
   readonly Filters?: globalThis.ReadonlyArray<MaintenanceWindowFilter>;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeMaintenanceWindowTargetsRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
   Filters: Schema.optionalKey(
     Schema.Array(MaintenanceWindowFilter)
       .check(
@@ -16163,30 +11614,14 @@ export const DescribeMaintenanceWindowTargetsResult = Schema.Struct({
 });
 
 export type DescribeMaintenanceWindowTasksRequest = {
-  readonly WindowId: string;
+  readonly WindowId: _String2k3qurwjhgove;
   readonly Filters?: globalThis.ReadonlyArray<MaintenanceWindowFilter>;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const DescribeMaintenanceWindowTasksRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
   Filters: Schema.optionalKey(
     Schema.Array(MaintenanceWindowFilter)
       .check(
@@ -16392,11 +11827,9 @@ export const DescribeParametersResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidFilterOption = { readonly message?: string };
+export type InvalidFilterOption = _Error2g9ah3ue031px;
 
-export const InvalidFilterOption = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidFilterOption = _Error2g9ah3ue031px;
 
 export type DescribePatchBaselinesRequest = {
   readonly Filters?: globalThis.ReadonlyArray<PatchOrchestratorFilter>;
@@ -16445,27 +11878,12 @@ export const DescribePatchBaselinesResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type DescribePatchGroupStateRequest = { readonly PatchGroup: string };
+export type DescribePatchGroupStateRequest = {
+  readonly PatchGroup: _String2a386y6djzdd5;
+};
 
 export const DescribePatchGroupStateRequest = Schema.Struct({
-  PatchGroup: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  PatchGroup: _String2a386y6djzdd5,
 });
 
 export type DescribePatchGroupStateResult = {
@@ -16688,39 +12106,27 @@ export const DescribeSessionsResponse = Schema.Struct({
 });
 
 export type DisassociateOpsItemRelatedItemRequest = {
-  readonly OpsItemId: string;
+  readonly OpsItemId: _String245hoi0bkhvct;
   readonly AssociationId: string;
 };
 
 export const DisassociateOpsItemRelatedItemRequest = Schema.Struct({
-  OpsItemId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-    }),
-  ),
+  OpsItemId: _String245hoi0bkhvct,
   AssociationId: Schema.String,
 });
 
-export type OpsItemRelatedItemAssociationNotFoundException = {
-  readonly Message?: string;
+export type OpsItemRelatedItemAssociationNotFoundException =
+  _Error2amntzmcc0nwv;
+
+export const OpsItemRelatedItemAssociationNotFoundException =
+  _Error2amntzmcc0nwv;
+
+export type GetAccessTokenRequest = {
+  readonly AccessRequestId: _String245hoi0bkhvct;
 };
 
-export const OpsItemRelatedItemAssociationNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type GetAccessTokenRequest = { readonly AccessRequestId: string };
-
 export const GetAccessTokenRequest = Schema.Struct({
-  AccessRequestId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-    }),
-  ),
+  AccessRequestId: _String245hoi0bkhvct,
 });
 
 export type GetAccessTokenResponse = {
@@ -16733,46 +12139,24 @@ export const GetAccessTokenResponse = Schema.Struct({
   AccessRequestStatus: Schema.optionalKey(AccessRequestStatus),
 });
 
-export type AccessDeniedException = { readonly Message: string };
+export type AccessDeniedException = _Error2pue49jrxxtu3;
 
-export const AccessDeniedException = Schema.Struct({ Message: Schema.String });
+export const AccessDeniedException = _Error2pue49jrxxtu3;
 
-export type ThrottlingException = {
-  readonly Message: string;
-  readonly QuotaCode?: string;
-  readonly ServiceCode?: string;
-};
+export type ThrottlingException = _Error2dqkx3hs28uzm;
 
-export const ThrottlingException = Schema.Struct({
-  Message: Schema.String,
-  QuotaCode: Schema.optionalKey(Schema.String),
-  ServiceCode: Schema.optionalKey(Schema.String),
-});
+export const ThrottlingException = _Error2dqkx3hs28uzm;
 
-export type ValidationException = {
-  readonly Message?: string;
-  readonly ReasonCode?: string;
-};
+export type ValidationException = _Error2jgqhpyjzcern;
 
-export const ValidationException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-  ReasonCode: Schema.optionalKey(Schema.String),
-});
+export const ValidationException = _Error2jgqhpyjzcern;
 
 export type GetAutomationExecutionRequest = {
-  readonly AutomationExecutionId: string;
+  readonly AutomationExecutionId: _String2j7q505u4whjf;
 };
 
 export const GetAutomationExecutionRequest = Schema.Struct({
-  AutomationExecutionId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
-  ),
+  AutomationExecutionId: _String2j7q505u4whjf,
 });
 
 export type GetAutomationExecutionResult = {
@@ -16805,166 +12189,40 @@ export const GetCalendarStateResponse = Schema.Struct({
   NextTransitionTime: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidDocumentType = { readonly Message?: string };
+export type InvalidDocumentType = _Error2amntzmcc0nwv;
 
-export const InvalidDocumentType = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidDocumentType = _Error2amntzmcc0nwv;
 
-export type UnsupportedCalendarException = { readonly Message?: string };
+export type UnsupportedCalendarException = _Error2amntzmcc0nwv;
 
-export const UnsupportedCalendarException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const UnsupportedCalendarException = _Error2amntzmcc0nwv;
 
-export type GetCloudConnectorRequest = { readonly CloudConnectorId: string };
+export type GetCloudConnectorRequest = {
+  readonly CloudConnectorId: _String2goxnq60en505;
+};
 
 export const GetCloudConnectorRequest = Schema.Struct({
-  CloudConnectorId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      }),
-    ),
+  CloudConnectorId: _String2goxnq60en505,
 });
 
 export type GetCloudConnectorResult = {
-  readonly CloudConnectorArn?: string;
-  readonly DisplayName?: string;
-  readonly Description?: string;
-  readonly RoleArn?: string;
+  readonly CloudConnectorArn?: _String20n7mxqrittgk;
+  readonly DisplayName?: _String2uwo0gdzbwdhb;
+  readonly Description?: _String2ha84x7se5f69;
+  readonly RoleArn?: _String2jc915ag8qu65;
   readonly Configuration?: CloudConnectorConfiguration;
-  readonly ConfigConnectorArn?: string;
+  readonly ConfigConnectorArn?: _String22wxg9msc2k3t;
   readonly CreatedAt?: number;
   readonly UpdatedAt?: number;
 };
 
 export const GetCloudConnectorResult = Schema.Struct({
-  CloudConnectorArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws(-cn|-us-gov)?:ssm:([^:]+):\\d{12}:cloud-connector\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws(-cn|-us-gov)?:ssm:([^:]+):\\d{12}:cloud-connector\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-        }),
-      ),
-  ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w\\/.@+=,-]{1,1017}$",
-        }),
-      ),
-  ),
+  CloudConnectorArn: Schema.optionalKey(_String20n7mxqrittgk),
+  DisplayName: Schema.optionalKey(_String2uwo0gdzbwdhb),
+  Description: Schema.optionalKey(_String2ha84x7se5f69),
+  RoleArn: Schema.optionalKey(_String2jc915ag8qu65),
   Configuration: Schema.optionalKey(CloudConnectorConfiguration),
-  ConfigConnectorArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws(-cn|-us-gov)?:config:([^:]+):\\d{12}:connector\\/.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws(-cn|-us-gov)?:config:([^:]+):\\d{12}:connector\\/.+$",
-        }),
-      ),
-  ),
+  ConfigConnectorArn: Schema.optionalKey(_String22wxg9msc2k3t),
   CreatedAt: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -16978,245 +12236,84 @@ export const GetCloudConnectorResult = Schema.Struct({
 });
 
 export type GetCommandInvocationRequest = {
-  readonly CommandId: string;
-  readonly InstanceId: string;
-  readonly PluginName?: string;
+  readonly CommandId: _String2j7q505u4whjf;
+  readonly InstanceId: _String2qkf1jopzhaeg;
+  readonly PluginName?: _String2cxzxew6g8h12;
 };
 
 export const GetCommandInvocationRequest = Schema.Struct({
-  CommandId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
-  ),
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
-  PluginName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(4).annotate({
-        expected: "a string with at least 4 code points",
-      }),
-    ),
-  ),
+  CommandId: _String2j7q505u4whjf,
+  InstanceId: _String2qkf1jopzhaeg,
+  PluginName: Schema.optionalKey(_String2cxzxew6g8h12),
 });
 
 export type GetCommandInvocationResult = {
-  readonly CommandId?: string;
-  readonly InstanceId?: string;
-  readonly Comment?: string;
-  readonly DocumentName?: string;
-  readonly DocumentVersion?: string;
-  readonly PluginName?: string;
+  readonly CommandId?: _String2j7q505u4whjf;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly Comment?: _String21tf3xlqh32dp;
+  readonly DocumentName?: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly PluginName?: _String2cxzxew6g8h12;
   readonly ResponseCode?: number;
-  readonly ExecutionStartDateTime?: string;
-  readonly ExecutionElapsedTime?: string;
-  readonly ExecutionEndDateTime?: string;
+  readonly ExecutionStartDateTime?: _String2ot6wdfkeou52;
+  readonly ExecutionElapsedTime?: _String2ot6wdfkeou52;
+  readonly ExecutionEndDateTime?: _String2ot6wdfkeou52;
   readonly Status?: CommandInvocationStatus;
-  readonly StatusDetails?: string;
-  readonly StandardOutputContent?: string;
+  readonly StatusDetails?: _String21tf3xlqh32dp;
+  readonly StandardOutputContent?: _String2fb9n64d7uc64;
   readonly StandardOutputUrl?: string;
-  readonly StandardErrorContent?: string;
+  readonly StandardErrorContent?: _String1yc36zjtioxjd;
   readonly StandardErrorUrl?: string;
   readonly CloudWatchOutputConfig?: CloudWatchOutputConfig;
 };
 
 export const GetCommandInvocationResult = Schema.Struct({
-  CommandId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  Comment: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
-  DocumentName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  PluginName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(4).annotate({
-        expected: "a string with at least 4 code points",
-      }),
-    ),
-  ),
+  CommandId: Schema.optionalKey(_String2j7q505u4whjf),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  Comment: Schema.optionalKey(_String21tf3xlqh32dp),
+  DocumentName: Schema.optionalKey(_String2kvvxonmq9yow),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  PluginName: Schema.optionalKey(_String2cxzxew6g8h12),
   ResponseCode: Schema.optionalKey(
     Schema.Number.annotate({ default: 0, format: "int32" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
     ),
   ),
-  ExecutionStartDateTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
-      }),
-    ),
-  ),
-  ExecutionElapsedTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
-      }),
-    ),
-  ),
-  ExecutionEndDateTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d(?!:))?)?(\\17[0-5]\\d([\\.,]\\d)?)?([zZ]|([\\-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
-      }),
-    ),
-  ),
+  ExecutionStartDateTime: Schema.optionalKey(_String2ot6wdfkeou52),
+  ExecutionElapsedTime: Schema.optionalKey(_String2ot6wdfkeou52),
+  ExecutionEndDateTime: Schema.optionalKey(_String2ot6wdfkeou52),
   Status: Schema.optionalKey(CommandInvocationStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
-  StandardOutputContent: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(24000).annotate({
-        expected: "a string with at most 24000 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String21tf3xlqh32dp),
+  StandardOutputContent: Schema.optionalKey(_String2fb9n64d7uc64),
   StandardOutputUrl: Schema.optionalKey(Schema.String),
-  StandardErrorContent: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8000).annotate({
-        expected: "a string with at most 8000 code points",
-      }),
-    ),
-  ),
+  StandardErrorContent: Schema.optionalKey(_String1yc36zjtioxjd),
   StandardErrorUrl: Schema.optionalKey(Schema.String),
   CloudWatchOutputConfig: Schema.optionalKey(CloudWatchOutputConfig),
 });
 
-export type InvalidPluginName = { readonly [x: string]: Schema.Json };
+export type InvalidPluginName = _Error2gk8ummlb2853;
 
-export const InvalidPluginName = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const InvalidPluginName = _Error2gk8ummlb2853;
 
-export type InvocationDoesNotExist = { readonly [x: string]: Schema.Json };
+export type InvocationDoesNotExist = _Error2gk8ummlb2853;
 
-export const InvocationDoesNotExist = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const InvocationDoesNotExist = _Error2gk8ummlb2853;
 
-export type GetConnectionStatusRequest = { readonly Target: string };
+export type GetConnectionStatusRequest = {
+  readonly Target: _String2vkqz8vaiv2rv;
+};
 
 export const GetConnectionStatusRequest = Schema.Struct({
-  Target: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(400).annotate({
-      expected: "a string with at most 400 code points",
-    }),
-  ),
+  Target: _String2vkqz8vaiv2rv,
 });
 
 export type GetConnectionStatusResponse = {
-  readonly Target?: string;
+  readonly Target?: _String2vkqz8vaiv2rv;
   readonly Status?: ConnectionStatus;
 };
 
 export const GetConnectionStatusResponse = Schema.Struct({
-  Target: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(400).annotate({
-        expected: "a string with at most 400 code points",
-      }),
-    ),
-  ),
+  Target: Schema.optionalKey(_String2vkqz8vaiv2rv),
   Status: Schema.optionalKey(ConnectionStatus),
 });
 
@@ -17229,70 +12326,25 @@ export const GetDefaultPatchBaselineRequest = Schema.Struct({
 });
 
 export type GetDefaultPatchBaselineResult = {
-  readonly BaselineId?: string;
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
   readonly OperatingSystem?: OperatingSystem;
 };
 
 export const GetDefaultPatchBaselineResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
   OperatingSystem: Schema.optionalKey(OperatingSystem),
 });
 
 export type GetDeployablePatchSnapshotForInstanceRequest = {
-  readonly InstanceId: string;
-  readonly SnapshotId: string;
+  readonly InstanceId: _String2qkf1jopzhaeg;
+  readonly SnapshotId: _String2io9ojqrfmmzb;
   readonly BaselineOverride?: BaselineOverride;
   readonly UseS3DualStackEndpoint?: boolean;
 };
 
 export const GetDeployablePatchSnapshotForInstanceRequest = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
-  SnapshotId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  InstanceId: _String2qkf1jopzhaeg,
+  SnapshotId: _String2io9ojqrfmmzb,
   BaselineOverride: Schema.optionalKey(BaselineOverride),
   UseS3DualStackEndpoint: Schema.optionalKey(
     Schema.Boolean.annotate({ default: false }),
@@ -17300,102 +12352,46 @@ export const GetDeployablePatchSnapshotForInstanceRequest = Schema.Struct({
 });
 
 export type GetDeployablePatchSnapshotForInstanceResult = {
-  readonly InstanceId?: string;
-  readonly SnapshotId?: string;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly SnapshotId?: _String2io9ojqrfmmzb;
   readonly SnapshotDownloadUrl?: string;
   readonly Product?: string;
 };
 
 export const GetDeployablePatchSnapshotForInstanceResult = Schema.Struct({
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  SnapshotId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  SnapshotId: Schema.optionalKey(_String2io9ojqrfmmzb),
   SnapshotDownloadUrl: Schema.optionalKey(Schema.String),
   Product: Schema.optionalKey(Schema.String),
 });
 
-export type UnsupportedFeatureRequiredException = { readonly Message?: string };
+export type UnsupportedFeatureRequiredException = _Error2amntzmcc0nwv;
 
-export const UnsupportedFeatureRequiredException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const UnsupportedFeatureRequiredException = _Error2amntzmcc0nwv;
 
 export type GetDocumentRequest = {
-  readonly Name: string;
-  readonly VersionName?: string;
-  readonly DocumentVersion?: string;
+  readonly Name: _String2bkkuw7g7xdsb;
+  readonly VersionName?: _String2kwd02795acby;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly DocumentFormat?: DocumentFormat;
 };
 
 export const GetDocumentRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  Name: _String2bkkuw7g7xdsb,
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   DocumentFormat: Schema.optionalKey(DocumentFormat),
 });
 
 export type GetDocumentResult = {
-  readonly Name?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
   readonly CreatedDate?: number;
-  readonly DisplayName?: string;
-  readonly VersionName?: string;
-  readonly DocumentVersion?: string;
+  readonly DisplayName?: _String2vl1u3yzysm0d;
+  readonly VersionName?: _String2kwd02795acby;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Status?: DocumentStatus;
   readonly StatusInformation?: string;
-  readonly Content?: string;
+  readonly Content?: _String28g7bvj0ipi4l;
   readonly DocumentType?: DocumentType;
   readonly DocumentFormat?: DocumentFormat;
   readonly Requires?: globalThis.ReadonlyArray<DocumentRequires>;
@@ -17404,67 +12400,18 @@ export type GetDocumentResult = {
 };
 
 export const GetDocumentResult = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
   CreatedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w\\.\\-:\\/ ]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w\\.\\-:\\/ ]*$",
-        }),
-      ),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DisplayName: Schema.optionalKey(_String2vl1u3yzysm0d),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Status: Schema.optionalKey(DocumentStatus),
   StatusInformation: Schema.optionalKey(Schema.String),
-  Content: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
+  Content: Schema.optionalKey(_String28g7bvj0ipi4l),
   DocumentType: Schema.optionalKey(DocumentType),
   DocumentFormat: Schema.optionalKey(DocumentFormat),
   Requires: Schema.optionalKey(
@@ -17479,35 +12426,15 @@ export const GetDocumentResult = Schema.Struct({
 });
 
 export type GetExecutionPreviewRequest = {
-  readonly ExecutionPreviewId: string;
+  readonly ExecutionPreviewId: _String2gh74hauh1a9l;
 };
 
 export const GetExecutionPreviewRequest = Schema.Struct({
-  ExecutionPreviewId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-      }),
-    ),
+  ExecutionPreviewId: _String2gh74hauh1a9l,
 });
 
 export type GetExecutionPreviewResponse = {
-  readonly ExecutionPreviewId?: string;
+  readonly ExecutionPreviewId?: _String2gh74hauh1a9l;
   readonly EndedAt?: number;
   readonly Status?: ExecutionPreviewStatus;
   readonly StatusMessage?: string;
@@ -17515,29 +12442,7 @@ export type GetExecutionPreviewResponse = {
 };
 
 export const GetExecutionPreviewResponse = Schema.Struct({
-  ExecutionPreviewId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-        }),
-      ),
-  ),
+  ExecutionPreviewId: Schema.optionalKey(_String2gh74hauh1a9l),
   EndedAt: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -17623,26 +12528,20 @@ export const GetInventoryResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type InvalidAggregatorException = { readonly Message?: string };
+export type InvalidAggregatorException = _Error2amntzmcc0nwv;
 
-export const InvalidAggregatorException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidAggregatorException = _Error2amntzmcc0nwv;
 
-export type InvalidInventoryGroupException = { readonly Message?: string };
+export type InvalidInventoryGroupException = _Error2amntzmcc0nwv;
 
-export const InvalidInventoryGroupException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidInventoryGroupException = _Error2amntzmcc0nwv;
 
-export type InvalidResultAttributeException = { readonly Message?: string };
+export type InvalidResultAttributeException = _Error2amntzmcc0nwv;
 
-export const InvalidResultAttributeException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidResultAttributeException = _Error2amntzmcc0nwv;
 
 export type GetInventorySchemaRequest = {
-  readonly TypeName?: string;
+  readonly TypeName?: _String21tf3xlqh32dp;
   readonly NextToken?: string;
   readonly MaxResults?: number;
   readonly Aggregator?: boolean;
@@ -17650,17 +12549,7 @@ export type GetInventorySchemaRequest = {
 };
 
 export const GetInventorySchemaRequest = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
+  TypeName: Schema.optionalKey(_String21tf3xlqh32dp),
   NextToken: Schema.optionalKey(Schema.String),
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -17690,35 +12579,21 @@ export const GetInventorySchemaResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type GetMaintenanceWindowRequest = { readonly WindowId: string };
+export type GetMaintenanceWindowRequest = {
+  readonly WindowId: _String2k3qurwjhgove;
+};
 
 export const GetMaintenanceWindowRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
 });
 
 export type GetMaintenanceWindowResult = {
-  readonly WindowId?: string;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly StartDate?: string;
   readonly EndDate?: string;
-  readonly Schedule?: string;
+  readonly Schedule?: _String2kf2le5wn1rwd;
   readonly ScheduleTimezone?: string;
   readonly ScheduleOffset?: number;
   readonly NextExecutionTime?: string;
@@ -17731,70 +12606,12 @@ export type GetMaintenanceWindowResult = {
 };
 
 export const GetMaintenanceWindowResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   StartDate: Schema.optionalKey(Schema.String),
   EndDate: Schema.optionalKey(Schema.String),
-  Schedule: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  Schedule: Schema.optionalKey(_String2kf2le5wn1rwd),
   ScheduleTimezone: Schema.optionalKey(Schema.String),
   ScheduleOffset: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -17856,103 +12673,27 @@ export const GetMaintenanceWindowResult = Schema.Struct({
 });
 
 export type GetMaintenanceWindowExecutionRequest = {
-  readonly WindowExecutionId: string;
+  readonly WindowExecutionId: _String2io9ojqrfmmzb;
 };
 
 export const GetMaintenanceWindowExecutionRequest = Schema.Struct({
-  WindowExecutionId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowExecutionId: _String2io9ojqrfmmzb,
 });
 
 export type GetMaintenanceWindowExecutionResult = {
-  readonly WindowExecutionId?: string;
-  readonly TaskIds?: globalThis.ReadonlyArray<string>;
+  readonly WindowExecutionId?: _String2io9ojqrfmmzb;
+  readonly TaskIds?: globalThis.ReadonlyArray<_String2io9ojqrfmmzb>;
   readonly Status?: MaintenanceWindowExecutionStatus;
-  readonly StatusDetails?: string;
+  readonly StatusDetails?: _String27rjh8ddym8jr;
   readonly StartTime?: number;
   readonly EndTime?: number;
 };
 
 export const GetMaintenanceWindowExecutionResult = Schema.Struct({
-  WindowExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  TaskIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(36).annotate({
-          expected: "a string with at least 36 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(36).annotate({
-            expected: "a string with at most 36 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          }),
-        ),
-    ),
-  ),
+  WindowExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  TaskIds: Schema.optionalKey(Schema.Array(_String2io9ojqrfmmzb)),
   Status: Schema.optionalKey(MaintenanceWindowExecutionStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(250).annotate({
-        expected: "a string with at most 250 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String27rjh8ddym8jr),
   StartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -17966,67 +12707,27 @@ export const GetMaintenanceWindowExecutionResult = Schema.Struct({
 });
 
 export type GetMaintenanceWindowExecutionTaskRequest = {
-  readonly WindowExecutionId: string;
-  readonly TaskId: string;
+  readonly WindowExecutionId: _String2io9ojqrfmmzb;
+  readonly TaskId: _String2io9ojqrfmmzb;
 };
 
 export const GetMaintenanceWindowExecutionTaskRequest = Schema.Struct({
-  WindowExecutionId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  TaskId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowExecutionId: _String2io9ojqrfmmzb,
+  TaskId: _String2io9ojqrfmmzb,
 });
 
 export type GetMaintenanceWindowExecutionTaskResult = {
-  readonly WindowExecutionId?: string;
-  readonly TaskExecutionId?: string;
-  readonly TaskArn?: string;
+  readonly WindowExecutionId?: _String2io9ojqrfmmzb;
+  readonly TaskExecutionId?: _String2io9ojqrfmmzb;
+  readonly TaskArn?: _String2ko41rhelmhbj;
   readonly ServiceRole?: string;
   readonly Type?: MaintenanceWindowTaskType;
   readonly TaskParameters?: globalThis.ReadonlyArray<MaintenanceWindowTaskParameters>;
   readonly Priority?: number;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly Status?: MaintenanceWindowExecutionStatus;
-  readonly StatusDetails?: string;
+  readonly StatusDetails?: _String27rjh8ddym8jr;
   readonly StartTime?: number;
   readonly EndTime?: number;
   readonly AlarmConfiguration?: AlarmConfiguration;
@@ -18034,63 +12735,9 @@ export type GetMaintenanceWindowExecutionTaskResult = {
 };
 
 export const GetMaintenanceWindowExecutionTaskResult = Schema.Struct({
-  WindowExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  TaskExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  TaskArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1600).annotate({
-        expected: "a string with at most 1600 code points",
-      }),
-    ),
-  ),
+  WindowExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  TaskExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  TaskArn: Schema.optionalKey(_String2ko41rhelmhbj),
   ServiceRole: Schema.optionalKey(Schema.String),
   Type: Schema.optionalKey(MaintenanceWindowTaskType),
   TaskParameters: Schema.optionalKey(
@@ -18107,61 +12754,10 @@ export const GetMaintenanceWindowExecutionTaskResult = Schema.Struct({
         }),
       ),
   ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   Status: Schema.optionalKey(MaintenanceWindowExecutionStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(250).annotate({
-        expected: "a string with at most 250 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String27rjh8ddym8jr),
   StartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -18189,181 +12785,45 @@ export const GetMaintenanceWindowExecutionTaskResult = Schema.Struct({
 });
 
 export type GetMaintenanceWindowExecutionTaskInvocationRequest = {
-  readonly WindowExecutionId: string;
-  readonly TaskId: string;
-  readonly InvocationId: string;
+  readonly WindowExecutionId: _String2io9ojqrfmmzb;
+  readonly TaskId: _String2io9ojqrfmmzb;
+  readonly InvocationId: _String2io9ojqrfmmzb;
 };
 
 export const GetMaintenanceWindowExecutionTaskInvocationRequest = Schema.Struct(
   {
-    WindowExecutionId: Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-    TaskId: Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-    InvocationId: Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
+    WindowExecutionId: _String2io9ojqrfmmzb,
+    TaskId: _String2io9ojqrfmmzb,
+    InvocationId: _String2io9ojqrfmmzb,
   },
 );
 
 export type GetMaintenanceWindowExecutionTaskInvocationResult = {
-  readonly WindowExecutionId?: string;
-  readonly TaskExecutionId?: string;
-  readonly InvocationId?: string;
+  readonly WindowExecutionId?: _String2io9ojqrfmmzb;
+  readonly TaskExecutionId?: _String2io9ojqrfmmzb;
+  readonly InvocationId?: _String2io9ojqrfmmzb;
   readonly ExecutionId?: string;
   readonly TaskType?: MaintenanceWindowTaskType;
   readonly Parameters?: string;
   readonly Status?: MaintenanceWindowExecutionStatus;
-  readonly StatusDetails?: string;
+  readonly StatusDetails?: _String27rjh8ddym8jr;
   readonly StartTime?: number;
   readonly EndTime?: number;
-  readonly OwnerInformation?: string;
-  readonly WindowTargetId?: string;
+  readonly OwnerInformation?: _String20m4c9l9ycc12;
+  readonly WindowTargetId?: _String2h8990xeziad3;
 };
 
 export const GetMaintenanceWindowExecutionTaskInvocationResult = Schema.Struct({
-  WindowExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  TaskExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
-  InvocationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  TaskExecutionId: Schema.optionalKey(_String2io9ojqrfmmzb),
+  InvocationId: Schema.optionalKey(_String2io9ojqrfmmzb),
   ExecutionId: Schema.optionalKey(Schema.String),
   TaskType: Schema.optionalKey(MaintenanceWindowTaskType),
   Parameters: Schema.optionalKey(
     Schema.String.annotate({ format: "password" }),
   ),
   Status: Schema.optionalKey(MaintenanceWindowExecutionStatus),
-  StatusDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(250).annotate({
-        expected: "a string with at most 250 code points",
-      }),
-    ),
-  ),
+  StatusDetails: Schema.optionalKey(_String27rjh8ddym8jr),
   StartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -18374,140 +12834,42 @@ export const GetMaintenanceWindowExecutionTaskInvocationResult = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  OwnerInformation: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-  WindowTargetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  OwnerInformation: Schema.optionalKey(_String20m4c9l9ycc12),
+  WindowTargetId: Schema.optionalKey(_String2h8990xeziad3),
 });
 
 export type GetMaintenanceWindowTaskRequest = {
-  readonly WindowId: string;
-  readonly WindowTaskId: string;
+  readonly WindowId: _String2k3qurwjhgove;
+  readonly WindowTaskId: _String2io9ojqrfmmzb;
 };
 
 export const GetMaintenanceWindowTaskRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
-  WindowTaskId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
+  WindowTaskId: _String2io9ojqrfmmzb,
 });
 
 export type GetMaintenanceWindowTaskResult = {
-  readonly WindowId?: string;
-  readonly WindowTaskId?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly WindowTaskId?: _String2io9ojqrfmmzb;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly TaskArn?: string;
+  readonly TaskArn?: _String2ko41rhelmhbj;
   readonly ServiceRoleArn?: string;
   readonly TaskType?: MaintenanceWindowTaskType;
   readonly TaskParameters?: MaintenanceWindowTaskParameters;
   readonly TaskInvocationParameters?: MaintenanceWindowTaskInvocationParameters;
   readonly Priority?: number;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly LoggingInfo?: LoggingInfo;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior;
   readonly AlarmConfiguration?: AlarmConfiguration;
 };
 
 export const GetMaintenanceWindowTaskResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  WindowTaskId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  WindowTaskId: Schema.optionalKey(_String2io9ojqrfmmzb),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -18521,17 +12883,7 @@ export const GetMaintenanceWindowTaskResult = Schema.Struct({
         }),
       ),
   ),
-  TaskArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1600).annotate({
-        expected: "a string with at most 1600 code points",
-      }),
-    ),
-  ),
+  TaskArn: Schema.optionalKey(_String2ko41rhelmhbj),
   ServiceRoleArn: Schema.optionalKey(Schema.String),
   TaskType: Schema.optionalKey(MaintenanceWindowTaskType),
   TaskParameters: Schema.optionalKey(MaintenanceWindowTaskParameters),
@@ -18547,122 +12899,23 @@ export const GetMaintenanceWindowTaskResult = Schema.Struct({
         }),
       ),
   ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   LoggingInfo: Schema.optionalKey(LoggingInfo),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   CutoffBehavior: Schema.optionalKey(MaintenanceWindowTaskCutoffBehavior),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
 });
 
 export type GetOpsItemRequest = {
-  readonly OpsItemId: string;
-  readonly OpsItemArn?: string;
+  readonly OpsItemId: _String245hoi0bkhvct;
+  readonly OpsItemArn?: _String1yohnmeuzcop9;
 };
 
 export const GetOpsItemRequest = Schema.Struct({
-  OpsItemId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-    }),
-  ),
-  OpsItemArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
-        }),
-      ),
-  ),
+  OpsItemId: _String245hoi0bkhvct,
+  OpsItemArn: Schema.optionalKey(_String1yohnmeuzcop9),
 });
 
 export type GetOpsItemResponse = { readonly OpsItem?: OpsItem };
@@ -18672,33 +12925,13 @@ export const GetOpsItemResponse = Schema.Struct({
 });
 
 export type GetOpsMetadataRequest = {
-  readonly OpsMetadataArn: string;
+  readonly OpsMetadataArn: _String2wxi712w4409b;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const GetOpsMetadataRequest = Schema.Struct({
-  OpsMetadataArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1011).annotate({
-        expected: "a string with at most 1011 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-      }),
-    ),
+  OpsMetadataArn: _String2wxi712w4409b,
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -18717,35 +12950,19 @@ export const GetOpsMetadataRequest = Schema.Struct({
 });
 
 export type GetOpsMetadataResult = {
-  readonly ResourceId?: string;
+  readonly ResourceId?: _String1z2imady4srvw;
   readonly Metadata?: MetadataMap;
   readonly NextToken?: string;
 };
 
 export const GetOpsMetadataResult = Schema.Struct({
-  ResourceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  ResourceId: Schema.optionalKey(_String1z2imady4srvw),
   Metadata: Schema.optionalKey(MetadataMap),
   NextToken: Schema.optionalKey(Schema.String),
 });
 
 export type GetOpsSummaryRequest = {
-  readonly SyncName?: string;
+  readonly SyncName?: _String2929ogn0ivgec;
   readonly Filters?: globalThis.ReadonlyArray<OpsFilter>;
   readonly Aggregators?: globalThis.ReadonlyArray<OpsAggregator>;
   readonly ResultAttributes?: globalThis.ReadonlyArray<OpsResultAttribute>;
@@ -18754,17 +12971,7 @@ export type GetOpsSummaryRequest = {
 };
 
 export const GetOpsSummaryRequest = Schema.Struct({
-  SyncName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SyncName: Schema.optionalKey(_String2929ogn0ivgec),
   Filters: Schema.optionalKey(
     Schema.Array(OpsFilter)
       .check(
@@ -18826,20 +13033,12 @@ export const GetOpsSummaryResult = Schema.Struct({
 });
 
 export type GetParameterRequest = {
-  readonly Name: string;
+  readonly Name: _String2qo1dm7yw2p9q;
   readonly WithDecryption?: boolean;
 };
 
 export const GetParameterRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  Name: _String2qo1dm7yw2p9q,
   WithDecryption: Schema.optionalKey(Schema.Boolean),
 });
 
@@ -18849,35 +13048,23 @@ export const GetParameterResult = Schema.Struct({
   Parameter: Schema.optionalKey(Parameter),
 });
 
-export type InvalidKeyId = { readonly message?: string };
+export type InvalidKeyId = _Error2ppvw460fl6gx;
 
-export const InvalidKeyId = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidKeyId = _Error2ppvw460fl6gx;
 
-export type ParameterVersionNotFound = { readonly message?: string };
+export type ParameterVersionNotFound = _Error2ppvw460fl6gx;
 
-export const ParameterVersionNotFound = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ParameterVersionNotFound = _Error2ppvw460fl6gx;
 
 export type GetParameterHistoryRequest = {
-  readonly Name: string;
+  readonly Name: _String2qo1dm7yw2p9q;
   readonly WithDecryption?: boolean;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const GetParameterHistoryRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  Name: _String2qo1dm7yw2p9q,
   WithDecryption: Schema.optionalKey(Schema.Boolean),
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -18907,22 +13094,12 @@ export const GetParameterHistoryResult = Schema.Struct({
 });
 
 export type GetParametersRequest = {
-  readonly Names: globalThis.ReadonlyArray<string>;
+  readonly Names: globalThis.ReadonlyArray<_String2qo1dm7yw2p9q>;
   readonly WithDecryption?: boolean;
 };
 
 export const GetParametersRequest = Schema.Struct({
-  Names: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  )
+  Names: Schema.Array(_String2qo1dm7yw2p9q)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -18938,23 +13115,13 @@ export const GetParametersRequest = Schema.Struct({
 
 export type GetParametersResult = {
   readonly Parameters?: globalThis.ReadonlyArray<Parameter>;
-  readonly InvalidParameters?: globalThis.ReadonlyArray<string>;
+  readonly InvalidParameters?: globalThis.ReadonlyArray<_String2qo1dm7yw2p9q>;
 };
 
 export const GetParametersResult = Schema.Struct({
   Parameters: Schema.optionalKey(Schema.Array(Parameter)),
   InvalidParameters: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2qo1dm7yw2p9q)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -18969,7 +13136,7 @@ export const GetParametersResult = Schema.Struct({
 });
 
 export type GetParametersByPathRequest = {
-  readonly Path: string;
+  readonly Path: _String2qo1dm7yw2p9q;
   readonly Recursive?: boolean;
   readonly ParameterFilters?: globalThis.ReadonlyArray<ParameterStringFilter>;
   readonly WithDecryption?: boolean;
@@ -18978,15 +13145,7 @@ export type GetParametersByPathRequest = {
 };
 
 export const GetParametersByPathRequest = Schema.Struct({
-  Path: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  Path: _String2qo1dm7yw2p9q,
   Recursive: Schema.optionalKey(Schema.Boolean),
   ParameterFilters: Schema.optionalKey(Schema.Array(ParameterStringFilter)),
   WithDecryption: Schema.optionalKey(Schema.Boolean),
@@ -19017,101 +13176,41 @@ export const GetParametersByPathResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type GetPatchBaselineRequest = { readonly BaselineId: string };
+export type GetPatchBaselineRequest = {
+  readonly BaselineId: _String2t5qlhd4jl9a4;
+};
 
 export const GetPatchBaselineRequest = Schema.Struct({
-  BaselineId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-      }),
-    ),
+  BaselineId: _String2t5qlhd4jl9a4,
 });
 
 export type GetPatchBaselineResult = {
-  readonly BaselineId?: string;
-  readonly Name?: string;
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
+  readonly Name?: _String2nx6xg2xzc1zu;
   readonly OperatingSystem?: OperatingSystem;
   readonly GlobalFilters?: PatchFilterGroup;
   readonly ApprovalRules?: PatchRuleGroup;
-  readonly ApprovedPatches?: globalThis.ReadonlyArray<string>;
+  readonly ApprovedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly ApprovedPatchesComplianceLevel?: PatchComplianceLevel;
   readonly ApprovedPatchesEnableNonSecurity?: boolean;
-  readonly RejectedPatches?: globalThis.ReadonlyArray<string>;
+  readonly RejectedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly RejectedPatchesAction?: PatchAction;
-  readonly PatchGroups?: globalThis.ReadonlyArray<string>;
+  readonly PatchGroups?: globalThis.ReadonlyArray<_String2a386y6djzdd5>;
   readonly CreatedDate?: number;
   readonly ModifiedDate?: number;
-  readonly Description?: string;
+  readonly Description?: _String2oj2fnjykfzyz;
   readonly Sources?: globalThis.ReadonlyArray<PatchSource>;
   readonly AvailableSecurityUpdatesComplianceStatus?: PatchComplianceStatus;
 };
 
 export const GetPatchBaselineResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
   OperatingSystem: Schema.optionalKey(OperatingSystem),
   GlobalFilters: Schema.optionalKey(PatchFilterGroup),
   ApprovalRules: Schema.optionalKey(PatchRuleGroup),
   ApprovedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -19126,17 +13225,7 @@ export const GetPatchBaselineResult = Schema.Struct({
   ApprovedPatchesComplianceLevel: Schema.optionalKey(PatchComplianceLevel),
   ApprovedPatchesEnableNonSecurity: Schema.optionalKey(Schema.Boolean),
   RejectedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -19149,28 +13238,7 @@ export const GetPatchBaselineResult = Schema.Struct({
       ),
   ),
   RejectedPatchesAction: Schema.optionalKey(PatchAction),
-  PatchGroups: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-          }),
-        ),
-    ),
-  ),
+  PatchGroups: Schema.optionalKey(Schema.Array(_String2a386y6djzdd5)),
   CreatedDate: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -19181,17 +13249,7 @@ export const GetPatchBaselineResult = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  Description: Schema.optionalKey(_String2oj2fnjykfzyz),
   Sources: Schema.optionalKey(
     Schema.Array(PatchSource)
       .check(
@@ -19211,97 +13269,35 @@ export const GetPatchBaselineResult = Schema.Struct({
 });
 
 export type GetPatchBaselineForPatchGroupRequest = {
-  readonly PatchGroup: string;
+  readonly PatchGroup: _String2a386y6djzdd5;
   readonly OperatingSystem?: OperatingSystem;
 };
 
 export const GetPatchBaselineForPatchGroupRequest = Schema.Struct({
-  PatchGroup: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  PatchGroup: _String2a386y6djzdd5,
   OperatingSystem: Schema.optionalKey(OperatingSystem),
 });
 
 export type GetPatchBaselineForPatchGroupResult = {
-  readonly BaselineId?: string;
-  readonly PatchGroup?: string;
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
+  readonly PatchGroup?: _String2a386y6djzdd5;
   readonly OperatingSystem?: OperatingSystem;
 };
 
 export const GetPatchBaselineForPatchGroupResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
-  PatchGroup: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
+  PatchGroup: Schema.optionalKey(_String2a386y6djzdd5),
   OperatingSystem: Schema.optionalKey(OperatingSystem),
 });
 
 export type GetResourcePoliciesRequest = {
-  readonly ResourceArn: string;
+  readonly ResourceArn: _String299ebkphquevw;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const GetResourcePoliciesRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  ResourceArn: _String299ebkphquevw,
   NextToken: Schema.optionalKey(Schema.String),
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -19329,18 +13325,12 @@ export const GetResourcePoliciesResponse = Schema.Struct({
   Policies: Schema.optionalKey(Schema.Array(GetResourcePoliciesResponseEntry)),
 });
 
-export type GetServiceSettingRequest = { readonly SettingId: string };
+export type GetServiceSettingRequest = {
+  readonly SettingId: _String28fyhemhx23mx;
+};
 
 export const GetServiceSettingRequest = Schema.Struct({
-  SettingId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1000).annotate({
-      expected: "a string with at most 1000 code points",
-    }),
-  ),
+  SettingId: _String28fyhemhx23mx,
 });
 
 export type GetServiceSettingResult = {
@@ -19351,44 +13341,24 @@ export const GetServiceSettingResult = Schema.Struct({
   ServiceSetting: Schema.optionalKey(ServiceSetting),
 });
 
-export type ServiceSettingNotFound = { readonly Message?: string };
+export type ServiceSettingNotFound = _Error2amntzmcc0nwv;
 
-export const ServiceSettingNotFound = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ServiceSettingNotFound = _Error2amntzmcc0nwv;
 
 export type LabelParameterVersionRequest = {
-  readonly Name: string;
+  readonly Name: _String2qo1dm7yw2p9q;
   readonly ParameterVersion?: number;
-  readonly Labels: globalThis.ReadonlyArray<string>;
+  readonly Labels: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
 };
 
 export const LabelParameterVersionRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  Name: _String2qo1dm7yw2p9q,
   ParameterVersion: Schema.optionalKey(
     Schema.Number.annotate({ format: "int64" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
     ),
   ),
-  Labels: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  )
+  Labels: Schema.Array(_String2vx6qll5h6avf)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -19402,23 +13372,13 @@ export const LabelParameterVersionRequest = Schema.Struct({
 });
 
 export type LabelParameterVersionResult = {
-  readonly InvalidLabels?: globalThis.ReadonlyArray<string>;
+  readonly InvalidLabels?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly ParameterVersion?: number;
 };
 
 export const LabelParameterVersionResult = Schema.Struct({
   InvalidLabels: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -19437,30 +13397,18 @@ export const LabelParameterVersionResult = Schema.Struct({
   ),
 });
 
-export type ParameterVersionLabelLimitExceeded = { readonly message?: string };
+export type ParameterVersionLabelLimitExceeded = _Error2ppvw460fl6gx;
 
-export const ParameterVersionLabelLimitExceeded = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ParameterVersionLabelLimitExceeded = _Error2ppvw460fl6gx;
 
 export type ListAssociationVersionsRequest = {
-  readonly AssociationId: string;
+  readonly AssociationId: _String2969i62xvy3tu;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const ListAssociationVersionsRequest = Schema.Struct({
-  AssociationId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-    }),
-  ),
+  AssociationId: _String2969i62xvy3tu,
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -19583,8 +13531,8 @@ export const ListCloudConnectorsResult = Schema.Struct({
 });
 
 export type ListCommandInvocationsRequest = {
-  readonly CommandId?: string;
-  readonly InstanceId?: string;
+  readonly CommandId?: _String2j7q505u4whjf;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
   readonly MaxResults?: number;
   readonly NextToken?: string;
   readonly Filters?: globalThis.ReadonlyArray<CommandFilter>;
@@ -19592,27 +13540,8 @@ export type ListCommandInvocationsRequest = {
 };
 
 export const ListCommandInvocationsRequest = Schema.Struct({
-  CommandId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
+  CommandId: Schema.optionalKey(_String2j7q505u4whjf),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -19655,35 +13584,16 @@ export const ListCommandInvocationsResult = Schema.Struct({
 });
 
 export type ListCommandsRequest = {
-  readonly CommandId?: string;
-  readonly InstanceId?: string;
+  readonly CommandId?: _String2j7q505u4whjf;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
   readonly MaxResults?: number;
   readonly NextToken?: string;
   readonly Filters?: globalThis.ReadonlyArray<CommandFilter>;
 };
 
 export const ListCommandsRequest = Schema.Struct({
-  CommandId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
+  CommandId: Schema.optionalKey(_String2j7q505u4whjf),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -19726,8 +13636,8 @@ export const ListCommandsResult = Schema.Struct({
 
 export type ListComplianceItemsRequest = {
   readonly Filters?: globalThis.ReadonlyArray<ComplianceStringFilter>;
-  readonly ResourceIds?: globalThis.ReadonlyArray<string>;
-  readonly ResourceTypes?: globalThis.ReadonlyArray<string>;
+  readonly ResourceIds?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
+  readonly ResourceTypes?: globalThis.ReadonlyArray<_String2ncufe0if9xvw>;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
@@ -19735,34 +13645,14 @@ export type ListComplianceItemsRequest = {
 export const ListComplianceItemsRequest = Schema.Struct({
   Filters: Schema.optionalKey(Schema.Array(ComplianceStringFilter)),
   ResourceIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    ).check(
+    Schema.Array(_String2vx6qll5h6avf).check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
     ),
   ),
   ResourceTypes: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
-      ),
-    ).check(
+    Schema.Array(_String2ncufe0if9xvw).check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
@@ -19833,31 +13723,16 @@ export const ListComplianceSummariesResult = Schema.Struct({
 });
 
 export type ListDocumentMetadataHistoryRequest = {
-  readonly Name: string;
-  readonly DocumentVersion?: string;
+  readonly Name: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Metadata: DocumentMetadataEnum;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const ListDocumentMetadataHistoryRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  Name: _String2kvvxonmq9yow,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Metadata: DocumentMetadataEnum,
   NextToken: Schema.optionalKey(Schema.String),
   MaxResults: Schema.optionalKey(
@@ -19877,52 +13752,29 @@ export const ListDocumentMetadataHistoryRequest = Schema.Struct({
 });
 
 export type ListDocumentMetadataHistoryResponse = {
-  readonly Name?: string;
-  readonly DocumentVersion?: string;
+  readonly Name?: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Author?: string;
   readonly Metadata?: DocumentMetadataResponseInfo;
   readonly NextToken?: string;
 };
 
 export const ListDocumentMetadataHistoryResponse = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2kvvxonmq9yow),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Author: Schema.optionalKey(Schema.String),
   Metadata: Schema.optionalKey(DocumentMetadataResponseInfo),
   NextToken: Schema.optionalKey(Schema.String),
 });
 
 export type ListDocumentVersionsRequest = {
-  readonly Name: string;
+  readonly Name: _String2bkkuw7g7xdsb;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const ListDocumentVersionsRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
+  Name: _String2bkkuw7g7xdsb,
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -20012,39 +13864,16 @@ export const ListDocumentsResult = Schema.Struct({
 });
 
 export type ListInventoryEntriesRequest = {
-  readonly InstanceId: string;
-  readonly TypeName: string;
+  readonly InstanceId: _String2qkf1jopzhaeg;
+  readonly TypeName: _String21plaeubeztwq;
   readonly Filters?: globalThis.ReadonlyArray<InventoryFilter>;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const ListInventoryEntriesRequest = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
-  TypeName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-      }),
-    ),
+  InstanceId: _String2qkf1jopzhaeg,
+  TypeName: _String21plaeubeztwq,
   Filters: Schema.optionalKey(
     Schema.Array(InventoryFilter)
       .check(
@@ -20076,66 +13905,19 @@ export const ListInventoryEntriesRequest = Schema.Struct({
 });
 
 export type ListInventoryEntriesResult = {
-  readonly TypeName?: string;
-  readonly InstanceId?: string;
-  readonly SchemaVersion?: string;
-  readonly CaptureTime?: string;
+  readonly TypeName?: _String21plaeubeztwq;
+  readonly InstanceId?: _String2qkf1jopzhaeg;
+  readonly SchemaVersion?: _String2u8l5u4tsvwtj;
+  readonly CaptureTime?: _String27gzj0pbcoagc;
   readonly Entries?: globalThis.ReadonlyArray<InventoryItemEntry>;
   readonly NextToken?: string;
 };
 
 export const ListInventoryEntriesResult = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-        }),
-      ),
-  ),
-  InstanceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-      }),
-    ),
-  ),
-  SchemaVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([0-9]{1,6})(\\.[0-9]{1,6})$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([0-9]{1,6})(\\.[0-9]{1,6})$",
-      }),
-    ),
-  ),
-  CaptureTime: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$",
-      }),
-    ),
-  ),
+  TypeName: Schema.optionalKey(_String21plaeubeztwq),
+  InstanceId: Schema.optionalKey(_String2qkf1jopzhaeg),
+  SchemaVersion: Schema.optionalKey(_String2u8l5u4tsvwtj),
+  CaptureTime: Schema.optionalKey(_String27gzj0pbcoagc),
   Entries: Schema.optionalKey(
     Schema.Array(InventoryItemEntry)
       .check(
@@ -20153,24 +13935,14 @@ export const ListInventoryEntriesResult = Schema.Struct({
 });
 
 export type ListNodesRequest = {
-  readonly SyncName?: string;
+  readonly SyncName?: _String2929ogn0ivgec;
   readonly Filters?: globalThis.ReadonlyArray<NodeFilter>;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const ListNodesRequest = Schema.Struct({
-  SyncName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SyncName: Schema.optionalKey(_String2929ogn0ivgec),
   Filters: Schema.optionalKey(
     Schema.Array(NodeFilter)
       .check(
@@ -20223,14 +13995,12 @@ export const ListNodesResult = Schema.Struct({
   NextToken: Schema.optionalKey(Schema.String),
 });
 
-export type UnsupportedOperationException = { readonly Message?: string };
+export type UnsupportedOperationException = _Error2amntzmcc0nwv;
 
-export const UnsupportedOperationException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const UnsupportedOperationException = _Error2amntzmcc0nwv;
 
 export type ListNodesSummaryRequest = {
-  readonly SyncName?: string;
+  readonly SyncName?: _String2929ogn0ivgec;
   readonly Filters?: globalThis.ReadonlyArray<NodeFilter>;
   readonly Aggregators: globalThis.ReadonlyArray<NodeAggregator>;
   readonly NextToken?: string;
@@ -20238,17 +14008,7 @@ export type ListNodesSummaryRequest = {
 };
 
 export const ListNodesSummaryRequest = Schema.Struct({
-  SyncName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SyncName: Schema.optionalKey(_String2929ogn0ivgec),
   Filters: Schema.optionalKey(
     Schema.Array(NodeFilter)
       .check(
@@ -20348,22 +14108,14 @@ export const ListOpsItemEventsResponse = Schema.Struct({
 });
 
 export type ListOpsItemRelatedItemsRequest = {
-  readonly OpsItemId?: string;
+  readonly OpsItemId?: _String245hoi0bkhvct;
   readonly Filters?: globalThis.ReadonlyArray<OpsItemRelatedItemsFilter>;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const ListOpsItemRelatedItemsRequest = Schema.Struct({
-  OpsItemId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
+  OpsItemId: Schema.optionalKey(_String245hoi0bkhvct),
   Filters: Schema.optionalKey(Schema.Array(OpsItemRelatedItemsFilter)),
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -20489,23 +14241,13 @@ export const ListResourceComplianceSummariesResult = Schema.Struct({
 });
 
 export type ListResourceDataSyncRequest = {
-  readonly SyncType?: string;
+  readonly SyncType?: _String2929ogn0ivgec;
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
 export const ListResourceDataSyncRequest = Schema.Struct({
-  SyncType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  SyncType: Schema.optionalKey(_String2929ogn0ivgec),
   NextToken: Schema.optionalKey(Schema.String),
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -20564,32 +14306,18 @@ export const ListTagsForResourceResult = Schema.Struct({
 });
 
 export type ModifyDocumentPermissionRequest = {
-  readonly Name: string;
+  readonly Name: _String2kvvxonmq9yow;
   readonly PermissionType: DocumentPermissionType;
-  readonly AccountIdsToAdd?: globalThis.ReadonlyArray<string>;
-  readonly AccountIdsToRemove?: globalThis.ReadonlyArray<string>;
-  readonly SharedDocumentVersion?: string;
+  readonly AccountIdsToAdd?: globalThis.ReadonlyArray<_String2nonmp1ump0tr>;
+  readonly AccountIdsToRemove?: globalThis.ReadonlyArray<_String2nonmp1ump0tr>;
+  readonly SharedDocumentVersion?: _String2gbm8tqnicu0z;
 };
 
 export const ModifyDocumentPermissionRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
+  Name: _String2kvvxonmq9yow,
   PermissionType: DocumentPermissionType,
   AccountIdsToAdd: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[Aa][Ll][Ll]|[0-9]{12}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[Aa][Ll][Ll]|[0-9]{12}$",
-        }),
-      ),
-    )
+    Schema.Array(_String2nonmp1ump0tr)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -20602,15 +14330,7 @@ export const ModifyDocumentPermissionRequest = Schema.Struct({
       ),
   ),
   AccountIdsToRemove: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[Aa][Ll][Ll]|[0-9]{12}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[Aa][Ll][Ll]|[0-9]{12}$",
-        }),
-      ),
-    )
+    Schema.Array(_String2nonmp1ump0tr)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -20622,84 +14342,27 @@ export const ModifyDocumentPermissionRequest = Schema.Struct({
         }),
       ),
   ),
-  SharedDocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(8).annotate({
-          expected: "a string with at most 8 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|[$]ALL)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|[$]ALL)$",
-        }),
-      ),
-  ),
+  SharedDocumentVersion: Schema.optionalKey(_String2gbm8tqnicu0z),
 });
 
-export type DocumentPermissionLimit = { readonly Message?: string };
+export type DocumentPermissionLimit = _Error2amntzmcc0nwv;
 
-export const DocumentPermissionLimit = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const DocumentPermissionLimit = _Error2amntzmcc0nwv;
 
 export type PutComplianceItemsRequest = {
-  readonly ResourceId: string;
-  readonly ResourceType: string;
-  readonly ComplianceType: string;
+  readonly ResourceId: _String2vx6qll5h6avf;
+  readonly ResourceType: _String2ncufe0if9xvw;
+  readonly ComplianceType: _String2qcdh8qhpq26y;
   readonly ExecutionSummary: ComplianceExecutionSummary;
   readonly Items: globalThis.ReadonlyArray<ComplianceItemEntry>;
-  readonly ItemContentHash?: string;
+  readonly ItemContentHash?: _String2pox0cge86s9p;
   readonly UploadType?: ComplianceUploadType;
 };
 
 export const PutComplianceItemsRequest = Schema.Struct({
-  ResourceId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(100).annotate({
-      expected: "a string with at most 100 code points",
-    }),
-  ),
-  ResourceType: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(50).annotate({
-      expected: "a string with at most 50 code points",
-    }),
-  ),
-  ComplianceType: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+)$",
-      }),
-    ),
+  ResourceId: _String2vx6qll5h6avf,
+  ResourceType: _String2ncufe0if9xvw,
+  ComplianceType: _String2qcdh8qhpq26y,
   ExecutionSummary: ComplianceExecutionSummary,
   Items: Schema.Array(ComplianceItemEntry)
     .check(
@@ -20712,104 +14375,33 @@ export const PutComplianceItemsRequest = Schema.Struct({
         expected: "a value with a length of at most 10000",
       }),
     ),
-  ItemContentHash: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  ItemContentHash: Schema.optionalKey(_String2pox0cge86s9p),
   UploadType: Schema.optionalKey(ComplianceUploadType),
 });
 
-export type ComplianceTypeCountLimitExceededException = {
-  readonly Message?: string;
-};
+export type ComplianceTypeCountLimitExceededException = _Error2amntzmcc0nwv;
 
-export const ComplianceTypeCountLimitExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ComplianceTypeCountLimitExceededException = _Error2amntzmcc0nwv;
 
-export type InvalidItemContentException = {
-  readonly TypeName?: string;
-  readonly Message?: string;
-};
+export type InvalidItemContentException = _Error2qr6eskiw7og9;
 
-export const InvalidItemContentException = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-        }),
-      ),
-  ),
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidItemContentException = _Error2qr6eskiw7og9;
 
-export type ItemSizeLimitExceededException = {
-  readonly TypeName?: string;
-  readonly Message?: string;
-};
+export type ItemSizeLimitExceededException = _Error2qr6eskiw7og9;
 
-export const ItemSizeLimitExceededException = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-        }),
-      ),
-  ),
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ItemSizeLimitExceededException = _Error2qr6eskiw7og9;
 
-export type TotalSizeLimitExceededException = { readonly Message?: string };
+export type TotalSizeLimitExceededException = _Error2amntzmcc0nwv;
 
-export const TotalSizeLimitExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const TotalSizeLimitExceededException = _Error2amntzmcc0nwv;
 
 export type PutInventoryRequest = {
-  readonly InstanceId: string;
+  readonly InstanceId: _String2qkf1jopzhaeg;
   readonly Items: globalThis.ReadonlyArray<InventoryItem>;
 };
 
 export const PutInventoryRequest = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
+  InstanceId: _String2qkf1jopzhaeg,
   Items: Schema.Array(InventoryItem)
     .check(
       Schema.isMinLength(1).annotate({
@@ -20829,160 +14421,52 @@ export const PutInventoryResult = Schema.Struct({
   Message: Schema.optionalKey(Schema.String),
 });
 
-export type CustomSchemaCountLimitExceededException = {
-  readonly Message?: string;
-};
+export type CustomSchemaCountLimitExceededException = _Error2amntzmcc0nwv;
 
-export const CustomSchemaCountLimitExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const CustomSchemaCountLimitExceededException = _Error2amntzmcc0nwv;
 
-export type InvalidInventoryItemContextException = {
-  readonly Message?: string;
-};
+export type InvalidInventoryItemContextException = _Error2amntzmcc0nwv;
 
-export const InvalidInventoryItemContextException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidInventoryItemContextException = _Error2amntzmcc0nwv;
 
-export type ItemContentMismatchException = {
-  readonly TypeName?: string;
-  readonly Message?: string;
-};
+export type ItemContentMismatchException = _Error2qr6eskiw7og9;
 
-export const ItemContentMismatchException = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-        }),
-      ),
-  ),
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ItemContentMismatchException = _Error2qr6eskiw7og9;
 
-export type SubTypeCountLimitExceededException = { readonly Message?: string };
+export type SubTypeCountLimitExceededException = _Error2amntzmcc0nwv;
 
-export const SubTypeCountLimitExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const SubTypeCountLimitExceededException = _Error2amntzmcc0nwv;
 
-export type UnsupportedInventoryItemContextException = {
-  readonly TypeName?: string;
-  readonly Message?: string;
-};
+export type UnsupportedInventoryItemContextException = _Error2qr6eskiw7og9;
 
-export const UnsupportedInventoryItemContextException = Schema.Struct({
-  TypeName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(AWS|Custom):.*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(AWS|Custom):.*$",
-        }),
-      ),
-  ),
-  Message: Schema.optionalKey(Schema.String),
-});
+export const UnsupportedInventoryItemContextException = _Error2qr6eskiw7og9;
 
-export type UnsupportedInventorySchemaVersionException = {
-  readonly Message?: string;
-};
+export type UnsupportedInventorySchemaVersionException = _Error2amntzmcc0nwv;
 
-export const UnsupportedInventorySchemaVersionException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const UnsupportedInventorySchemaVersionException = _Error2amntzmcc0nwv;
 
 export type PutParameterRequest = {
-  readonly Name: string;
-  readonly Description?: string;
+  readonly Name: _String2qo1dm7yw2p9q;
+  readonly Description?: _String2j11sd2yfddrc;
   readonly Value: string;
   readonly Type?: ParameterType;
-  readonly KeyId?: string;
+  readonly KeyId?: _String2q3p81u5vamnp;
   readonly Overwrite?: boolean;
-  readonly AllowedPattern?: string;
+  readonly AllowedPattern?: _String2j11sd2yfddrc;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly Tier?: ParameterTier;
-  readonly Policies?: string;
-  readonly DataType?: string;
+  readonly Policies?: _String2c6uju5h3pial;
+  readonly DataType?: _String2hxd0o9c7m80u;
 };
 
 export const PutParameterRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  Name: _String2qo1dm7yw2p9q,
+  Description: Schema.optionalKey(_String2j11sd2yfddrc),
   Value: Schema.String.annotate({ format: "password" }),
   Type: Schema.optionalKey(ParameterType),
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([a-zA-Z0-9:/_-]+)$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^([a-zA-Z0-9:/_-]+)$",
-        }),
-      ),
-  ),
+  KeyId: Schema.optionalKey(_String2q3p81u5vamnp),
   Overwrite: Schema.optionalKey(Schema.Boolean),
-  AllowedPattern: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  AllowedPattern: Schema.optionalKey(_String2j11sd2yfddrc),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -20997,28 +14481,8 @@ export const PutParameterRequest = Schema.Struct({
       ),
   ),
   Tier: Schema.optionalKey(ParameterTier),
-  Policies: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(4096).annotate({
-        expected: "a string with at most 4096 code points",
-      }),
-    ),
-  ),
-  DataType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
+  Policies: Schema.optionalKey(_String2c6uju5h3pial),
+  DataType: Schema.optionalKey(_String2hxd0o9c7m80u),
 });
 
 export type PutParameterResult = {
@@ -21035,102 +14499,64 @@ export const PutParameterResult = Schema.Struct({
   Tier: Schema.optionalKey(ParameterTier),
 });
 
-export type HierarchyLevelLimitExceededException = {
-  readonly message?: string;
-};
+export type HierarchyLevelLimitExceededException = _Error2326ufphxtpzu;
 
-export const HierarchyLevelLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const HierarchyLevelLimitExceededException = _Error2326ufphxtpzu;
 
-export type HierarchyTypeMismatchException = { readonly message?: string };
+export type HierarchyTypeMismatchException = _Error2cvag9ooe29lf;
 
-export const HierarchyTypeMismatchException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const HierarchyTypeMismatchException = _Error2cvag9ooe29lf;
 
-export type IncompatiblePolicyException = { readonly message?: string };
+export type IncompatiblePolicyException = _Error2ppvw460fl6gx;
 
-export const IncompatiblePolicyException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const IncompatiblePolicyException = _Error2ppvw460fl6gx;
 
-export type InvalidAllowedPatternException = { readonly message?: string };
+export type InvalidAllowedPatternException = _Error2e36sj60qlpl0;
 
-export const InvalidAllowedPatternException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidAllowedPatternException = _Error2e36sj60qlpl0;
 
-export type InvalidPolicyAttributeException = { readonly message?: string };
+export type InvalidPolicyAttributeException = _Error2ppvw460fl6gx;
 
-export const InvalidPolicyAttributeException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidPolicyAttributeException = _Error2ppvw460fl6gx;
 
-export type InvalidPolicyTypeException = { readonly message?: string };
+export type InvalidPolicyTypeException = _Error2ppvw460fl6gx;
 
-export const InvalidPolicyTypeException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidPolicyTypeException = _Error2ppvw460fl6gx;
 
-export type ParameterAlreadyExists = { readonly message?: string };
+export type ParameterAlreadyExists = _Error2ppvw460fl6gx;
 
-export const ParameterAlreadyExists = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ParameterAlreadyExists = _Error2ppvw460fl6gx;
 
-export type ParameterLimitExceeded = { readonly message?: string };
+export type ParameterLimitExceeded = _Error2ppvw460fl6gx;
 
-export const ParameterLimitExceeded = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ParameterLimitExceeded = _Error2ppvw460fl6gx;
 
-export type ParameterMaxVersionLimitExceeded = { readonly message?: string };
+export type ParameterMaxVersionLimitExceeded = _Error2ppvw460fl6gx;
 
-export const ParameterMaxVersionLimitExceeded = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ParameterMaxVersionLimitExceeded = _Error2ppvw460fl6gx;
 
-export type ParameterPatternMismatchException = { readonly message?: string };
+export type ParameterPatternMismatchException = _Error2oitio49s0uxx;
 
-export const ParameterPatternMismatchException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ParameterPatternMismatchException = _Error2oitio49s0uxx;
 
-export type PoliciesLimitExceededException = { readonly message?: string };
+export type PoliciesLimitExceededException = _Error2ppvw460fl6gx;
 
-export const PoliciesLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const PoliciesLimitExceededException = _Error2ppvw460fl6gx;
 
-export type UnsupportedParameterType = { readonly message?: string };
+export type UnsupportedParameterType = _Error2ppvw460fl6gx;
 
-export const UnsupportedParameterType = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const UnsupportedParameterType = _Error2ppvw460fl6gx;
 
 export type PutResourcePolicyRequest = {
-  readonly ResourceArn: string;
-  readonly Policy: string;
+  readonly ResourceArn: _String299ebkphquevw;
+  readonly Policy: _String25xufqztx5cx2;
   readonly PolicyId?: string;
   readonly PolicyHash?: string;
 };
 
 export const PutResourcePolicyRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  Policy: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-      expected: "a string matching the RegExp ^(?!\\s*$).+$",
-    }),
-  ),
+  ResourceArn: _String299ebkphquevw,
+  Policy: _String25xufqztx5cx2,
   PolicyId: Schema.optionalKey(Schema.String),
   PolicyHash: Schema.optionalKey(Schema.String),
 });
@@ -21145,196 +14571,62 @@ export const PutResourcePolicyResponse = Schema.Struct({
   PolicyHash: Schema.optionalKey(Schema.String),
 });
 
-export type ResourcePolicyLimitExceededException = {
-  readonly Limit?: number;
-  readonly LimitType?: string;
-  readonly Message?: string;
-};
+export type ResourcePolicyLimitExceededException = _Error2uh489woguwdf;
 
-export const ResourcePolicyLimitExceededException = Schema.Struct({
-  Limit: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  LimitType: Schema.optionalKey(Schema.String),
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ResourcePolicyLimitExceededException = _Error2uh489woguwdf;
 
 export type RegisterDefaultPatchBaselineRequest = {
-  readonly BaselineId: string;
+  readonly BaselineId: _String2t5qlhd4jl9a4;
 };
 
 export const RegisterDefaultPatchBaselineRequest = Schema.Struct({
-  BaselineId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-      }),
-    ),
+  BaselineId: _String2t5qlhd4jl9a4,
 });
 
 export type RegisterDefaultPatchBaselineResult = {
-  readonly BaselineId?: string;
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
 };
 
 export const RegisterDefaultPatchBaselineResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
 });
 
 export type RegisterPatchBaselineForPatchGroupRequest = {
-  readonly BaselineId: string;
-  readonly PatchGroup: string;
+  readonly BaselineId: _String2t5qlhd4jl9a4;
+  readonly PatchGroup: _String2a386y6djzdd5;
 };
 
 export const RegisterPatchBaselineForPatchGroupRequest = Schema.Struct({
-  BaselineId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-      }),
-    ),
-  PatchGroup: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
+  BaselineId: _String2t5qlhd4jl9a4,
+  PatchGroup: _String2a386y6djzdd5,
 });
 
 export type RegisterPatchBaselineForPatchGroupResult = {
-  readonly BaselineId?: string;
-  readonly PatchGroup?: string;
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
+  readonly PatchGroup?: _String2a386y6djzdd5;
 };
 
 export const RegisterPatchBaselineForPatchGroupResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
-  PatchGroup: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
+  PatchGroup: Schema.optionalKey(_String2a386y6djzdd5),
 });
 
-export type AlreadyExistsException = { readonly Message?: string };
+export type AlreadyExistsException = _Error2amntzmcc0nwv;
 
-export const AlreadyExistsException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AlreadyExistsException = _Error2amntzmcc0nwv;
 
 export type RegisterTargetWithMaintenanceWindowRequest = {
-  readonly WindowId: string;
+  readonly WindowId: _String2k3qurwjhgove;
   readonly ResourceType: MaintenanceWindowResourceType;
   readonly Targets: globalThis.ReadonlyArray<Target>;
-  readonly OwnerInformation?: string;
-  readonly Name?: string;
-  readonly Description?: string;
-  readonly ClientToken?: string;
+  readonly OwnerInformation?: _String20m4c9l9ycc12;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
+  readonly ClientToken?: _String2929ogn0ivgec;
 };
 
 export const RegisterTargetWithMaintenanceWindowRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
   ResourceType: MaintenanceWindowResourceType,
   Targets: Schema.Array(Target)
     .check(
@@ -21347,131 +14639,41 @@ export const RegisterTargetWithMaintenanceWindowRequest = Schema.Struct({
         expected: "a value with a length of at most 5",
       }),
     ),
-  OwnerInformation: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  OwnerInformation: Schema.optionalKey(_String20m4c9l9ycc12),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
+  ClientToken: Schema.optionalKey(_String2929ogn0ivgec),
 });
 
 export type RegisterTargetWithMaintenanceWindowResult = {
-  readonly WindowTargetId?: string;
+  readonly WindowTargetId?: _String2io9ojqrfmmzb;
 };
 
 export const RegisterTargetWithMaintenanceWindowResult = Schema.Struct({
-  WindowTargetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowTargetId: Schema.optionalKey(_String2io9ojqrfmmzb),
 });
 
 export type RegisterTaskWithMaintenanceWindowRequest = {
-  readonly WindowId: string;
+  readonly WindowId: _String2k3qurwjhgove;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly TaskArn: string;
+  readonly TaskArn: _String2ko41rhelmhbj;
   readonly ServiceRoleArn?: string;
   readonly TaskType: MaintenanceWindowTaskType;
   readonly TaskParameters?: MaintenanceWindowTaskParameters;
   readonly TaskInvocationParameters?: MaintenanceWindowTaskInvocationParameters;
   readonly Priority?: number;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly LoggingInfo?: LoggingInfo;
-  readonly Name?: string;
-  readonly Description?: string;
-  readonly ClientToken?: string;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
+  readonly ClientToken?: _String2929ogn0ivgec;
   readonly CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior;
   readonly AlarmConfiguration?: AlarmConfiguration;
 };
 
 export const RegisterTaskWithMaintenanceWindowRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -21485,15 +14687,7 @@ export const RegisterTaskWithMaintenanceWindowRequest = Schema.Struct({
         }),
       ),
   ),
-  TaskArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1600).annotate({
-      expected: "a string with at most 1600 code points",
-    }),
-  ),
+  TaskArn: _String2ko41rhelmhbj,
   ServiceRoleArn: Schema.optionalKey(Schema.String),
   TaskType: MaintenanceWindowTaskType,
   TaskParameters: Schema.optionalKey(MaintenanceWindowTaskParameters),
@@ -21509,176 +14703,46 @@ export const RegisterTaskWithMaintenanceWindowRequest = Schema.Struct({
         }),
       ),
   ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   LoggingInfo: Schema.optionalKey(LoggingInfo),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
+  ClientToken: Schema.optionalKey(_String2929ogn0ivgec),
   CutoffBehavior: Schema.optionalKey(MaintenanceWindowTaskCutoffBehavior),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
 });
 
 export type RegisterTaskWithMaintenanceWindowResult = {
-  readonly WindowTaskId?: string;
+  readonly WindowTaskId?: _String2io9ojqrfmmzb;
 };
 
 export const RegisterTaskWithMaintenanceWindowResult = Schema.Struct({
-  WindowTaskId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowTaskId: Schema.optionalKey(_String2io9ojqrfmmzb),
 });
 
-export type FeatureNotAvailableException = { readonly Message?: string };
+export type FeatureNotAvailableException = _Error2amntzmcc0nwv;
 
-export const FeatureNotAvailableException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const FeatureNotAvailableException = _Error2amntzmcc0nwv;
 
 export type RemoveTagsFromResourceRequest = {
   readonly ResourceType: ResourceTypeForTagging;
   readonly ResourceId: string;
-  readonly TagKeys: globalThis.ReadonlyArray<string>;
+  readonly TagKeys: globalThis.ReadonlyArray<_String2qejpkgoc2jon>;
 };
 
 export const RemoveTagsFromResourceRequest = Schema.Struct({
   ResourceType: ResourceTypeForTagging,
   ResourceId: Schema.String,
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  ),
+  TagKeys: Schema.Array(_String2qejpkgoc2jon),
 });
 
-export type ResetServiceSettingRequest = { readonly SettingId: string };
+export type ResetServiceSettingRequest = {
+  readonly SettingId: _String28fyhemhx23mx;
+};
 
 export const ResetServiceSettingRequest = Schema.Struct({
-  SettingId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1000).annotate({
-      expected: "a string with at most 1000 code points",
-    }),
-  ),
+  SettingId: _String28fyhemhx23mx,
 });
 
 export type ResetServiceSettingResult = {
@@ -21689,99 +14753,59 @@ export const ResetServiceSettingResult = Schema.Struct({
   ServiceSetting: Schema.optionalKey(ServiceSetting),
 });
 
-export type ResumeSessionRequest = { readonly SessionId: string };
+export type ResumeSessionRequest = { readonly SessionId: _String2dj4zormu7rt1 };
 
 export const ResumeSessionRequest = Schema.Struct({
-  SessionId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(96).annotate({
-      expected: "a string with at most 96 code points",
-    }),
-  ),
+  SessionId: _String2dj4zormu7rt1,
 });
 
 export type ResumeSessionResponse = {
-  readonly SessionId?: string;
-  readonly TokenValue?: string;
+  readonly SessionId?: _String2dj4zormu7rt1;
+  readonly TokenValue?: _String21w8wva2ti4ag;
   readonly StreamUrl?: string;
 };
 
 export const ResumeSessionResponse = Schema.Struct({
-  SessionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(96).annotate({
-        expected: "a string with at most 96 code points",
-      }),
-    ),
-  ),
-  TokenValue: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(300).annotate({
-        expected: "a string with at most 300 code points",
-      }),
-    ),
-  ),
+  SessionId: Schema.optionalKey(_String2dj4zormu7rt1),
+  TokenValue: Schema.optionalKey(_String21w8wva2ti4ag),
   StreamUrl: Schema.optionalKey(Schema.String),
 });
 
 export type SendAutomationSignalRequest = {
-  readonly AutomationExecutionId: string;
+  readonly AutomationExecutionId: _String2j7q505u4whjf;
   readonly SignalType: SignalType;
   readonly Payload?: AutomationParameterMap;
 };
 
 export const SendAutomationSignalRequest = Schema.Struct({
-  AutomationExecutionId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
-  ),
+  AutomationExecutionId: _String2j7q505u4whjf,
   SignalType: SignalType,
   Payload: Schema.optionalKey(AutomationParameterMap),
 });
 
-export type AutomationStepNotFoundException = { readonly Message?: string };
+export type AutomationStepNotFoundException = _Error2amntzmcc0nwv;
 
-export const AutomationStepNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AutomationStepNotFoundException = _Error2amntzmcc0nwv;
 
-export type InvalidAutomationSignalException = { readonly Message?: string };
+export type InvalidAutomationSignalException = _Error2amntzmcc0nwv;
 
-export const InvalidAutomationSignalException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidAutomationSignalException = _Error2amntzmcc0nwv;
 
 export type SendCommandRequest = {
-  readonly InstanceIds?: globalThis.ReadonlyArray<string>;
+  readonly InstanceIds?: globalThis.ReadonlyArray<_String2qkf1jopzhaeg>;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly DocumentName: string;
-  readonly DocumentVersion?: string;
-  readonly DocumentHash?: string;
+  readonly DocumentName: _String2bkkuw7g7xdsb;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly DocumentHash?: _String2pox0cge86s9p;
   readonly DocumentHashType?: DocumentHashType;
   readonly TimeoutSeconds?: number;
-  readonly Comment?: string;
+  readonly Comment?: _String21tf3xlqh32dp;
   readonly Parameters?: Parameters;
-  readonly OutputS3Region?: string;
-  readonly OutputS3BucketName?: string;
-  readonly OutputS3KeyPrefix?: string;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly OutputS3Region?: _String266rwvuenay6h;
+  readonly OutputS3BucketName?: _String2leb0usuqq44m;
+  readonly OutputS3KeyPrefix?: _String2turubyrqqszd;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly ServiceRoleArn?: string;
   readonly NotificationConfig?: NotificationConfig;
   readonly CloudWatchOutputConfig?: CloudWatchOutputConfig;
@@ -21790,16 +14814,7 @@ export type SendCommandRequest = {
 
 export const SendCommandRequest = Schema.Struct({
   InstanceIds: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-        }),
-      ),
-    )
+    Schema.Array(_String2qkf1jopzhaeg)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -21824,34 +14839,9 @@ export const SendCommandRequest = Schema.Struct({
         }),
       ),
   ),
-  DocumentName: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  DocumentHash: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  DocumentName: _String2bkkuw7g7xdsb,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  DocumentHash: Schema.optionalKey(_String2pox0cge86s9p),
   DocumentHashType: Schema.optionalKey(DocumentHashType),
   TimeoutSeconds: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -21867,94 +14857,13 @@ export const SendCommandRequest = Schema.Struct({
         }),
       ),
   ),
-  Comment: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
+  Comment: Schema.optionalKey(_String21tf3xlqh32dp),
   Parameters: Schema.optionalKey(Parameters),
-  OutputS3Region: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    ),
-  ),
-  OutputS3BucketName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(63).annotate({
-        expected: "a string with at most 63 code points",
-      }),
-    ),
-  ),
-  OutputS3KeyPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(500).annotate({
-        expected: "a string with at most 500 code points",
-      }),
-    ),
-  ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  OutputS3Region: Schema.optionalKey(_String266rwvuenay6h),
+  OutputS3BucketName: Schema.optionalKey(_String2leb0usuqq44m),
+  OutputS3KeyPrefix: Schema.optionalKey(_String2turubyrqqszd),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   ServiceRoleArn: Schema.optionalKey(Schema.String),
   NotificationConfig: Schema.optionalKey(NotificationConfig),
   CloudWatchOutputConfig: Schema.optionalKey(CloudWatchOutputConfig),
@@ -21967,41 +14876,26 @@ export const SendCommandResult = Schema.Struct({
   Command: Schema.optionalKey(Command),
 });
 
-export type InvalidNotificationConfig = { readonly Message?: string };
+export type InvalidNotificationConfig = _Error2amntzmcc0nwv;
 
-export const InvalidNotificationConfig = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidNotificationConfig = _Error2amntzmcc0nwv;
 
-export type InvalidOutputFolder = { readonly [x: string]: Schema.Json };
+export type InvalidOutputFolder = _Error2gk8ummlb2853;
 
-export const InvalidOutputFolder = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const InvalidOutputFolder = _Error2gk8ummlb2853;
 
-export type InvalidRole = { readonly Message?: string };
+export type InvalidRole = _Error2amntzmcc0nwv;
 
-export const InvalidRole = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidRole = _Error2amntzmcc0nwv;
 
 export type StartAccessRequestRequest = {
-  readonly Reason: string;
+  readonly Reason: _String2kf2le5wn1rwd;
   readonly Targets: globalThis.ReadonlyArray<Target>;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const StartAccessRequestRequest = Schema.Struct({
-  Reason: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
+  Reason: _String2kf2le5wn1rwd,
   Targets: Schema.Array(Target)
     .check(
       Schema.isMinLength(0).annotate({
@@ -22028,38 +14922,20 @@ export const StartAccessRequestRequest = Schema.Struct({
   ),
 });
 
-export type StartAccessRequestResponse = { readonly AccessRequestId?: string };
+export type StartAccessRequestResponse = {
+  readonly AccessRequestId?: _String245hoi0bkhvct;
+};
 
 export const StartAccessRequestResponse = Schema.Struct({
-  AccessRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-      }),
-    ),
-  ),
+  AccessRequestId: Schema.optionalKey(_String245hoi0bkhvct),
 });
 
 export type StartAssociationsOnceRequest = {
-  readonly AssociationIds: globalThis.ReadonlyArray<string>;
+  readonly AssociationIds: globalThis.ReadonlyArray<_String2969i62xvy3tu>;
 };
 
 export const StartAssociationsOnceRequest = Schema.Struct({
-  AssociationIds: Schema.Array(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
-  )
+  AssociationIds: Schema.Array(_String2969i62xvy3tu)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -22072,83 +14948,34 @@ export const StartAssociationsOnceRequest = Schema.Struct({
     ),
 });
 
-export type InvalidAssociation = { readonly Message?: string };
+export type InvalidAssociation = _Error2amntzmcc0nwv;
 
-export const InvalidAssociation = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidAssociation = _Error2amntzmcc0nwv;
 
 export type StartAutomationExecutionRequest = {
-  readonly DocumentName: string;
-  readonly DocumentVersion?: string;
+  readonly DocumentName: _String2bkkuw7g7xdsb;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Parameters?: AutomationParameterMap;
-  readonly ClientToken?: string;
+  readonly ClientToken?: _String2gh74hauh1a9l;
   readonly Mode?: ExecutionMode;
-  readonly TargetParameterName?: string;
+  readonly TargetParameterName?: _String2ncufe0if9xvw;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly TargetLocations?: globalThis.ReadonlyArray<TargetLocation>;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly AlarmConfiguration?: AlarmConfiguration;
-  readonly TargetLocationsURL?: string;
+  readonly TargetLocationsURL?: _String2r0ui6dwb3znm;
 };
 
 export const StartAutomationExecutionRequest = Schema.Struct({
-  DocumentName: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DocumentName: _String2bkkuw7g7xdsb,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Parameters: Schema.optionalKey(AutomationParameterMap),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-        }),
-      ),
-  ),
+  ClientToken: Schema.optionalKey(_String2gh74hauh1a9l),
   Mode: Schema.optionalKey(ExecutionMode),
-  TargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
+  TargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -22175,49 +15002,8 @@ export const StartAutomationExecutionRequest = Schema.Struct({
         }),
       ),
   ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   TargetLocations: Schema.optionalKey(
     Schema.Array(TargetLocation)
       .check(
@@ -22245,83 +15031,46 @@ export const StartAutomationExecutionRequest = Schema.Struct({
       ),
   ),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
-  TargetLocationsURL: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^https:\\/\\/[-a-zA-Z0-9@:%._\\+~#=]{1,253}\\.s3(\\.[a-z\\d-]{9,16})?\\.amazonaws\\.com\\/.{1,2000}$",
-      }),
-    ),
-  ),
+  TargetLocationsURL: Schema.optionalKey(_String2r0ui6dwb3znm),
 });
 
 export type StartAutomationExecutionResult = {
-  readonly AutomationExecutionId?: string;
+  readonly AutomationExecutionId?: _String2j7q505u4whjf;
 };
 
 export const StartAutomationExecutionResult = Schema.Struct({
-  AutomationExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  AutomationExecutionId: Schema.optionalKey(_String2j7q505u4whjf),
 });
 
-export type AutomationDefinitionNotFoundException = {
-  readonly Message?: string;
-};
+export type AutomationDefinitionNotFoundException = _Error2amntzmcc0nwv;
 
-export const AutomationDefinitionNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AutomationDefinitionNotFoundException = _Error2amntzmcc0nwv;
 
-export type AutomationDefinitionVersionNotFoundException = {
-  readonly Message?: string;
-};
+export type AutomationDefinitionVersionNotFoundException = _Error2amntzmcc0nwv;
 
-export const AutomationDefinitionVersionNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AutomationDefinitionVersionNotFoundException = _Error2amntzmcc0nwv;
 
-export type AutomationExecutionLimitExceededException = {
-  readonly Message?: string;
-};
+export type AutomationExecutionLimitExceededException = _Error2amntzmcc0nwv;
 
-export const AutomationExecutionLimitExceededException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AutomationExecutionLimitExceededException = _Error2amntzmcc0nwv;
 
-export type InvalidAutomationExecutionParametersException = {
-  readonly Message?: string;
-};
+export type InvalidAutomationExecutionParametersException = _Error2amntzmcc0nwv;
 
-export const InvalidAutomationExecutionParametersException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidAutomationExecutionParametersException =
+  _Error2amntzmcc0nwv;
 
 export type StartChangeRequestExecutionRequest = {
   readonly ScheduledTime?: number;
-  readonly DocumentName: string;
-  readonly DocumentVersion?: string;
+  readonly DocumentName: _String2bkkuw7g7xdsb;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly Parameters?: AutomationParameterMap;
-  readonly ChangeRequestName?: string;
-  readonly ClientToken?: string;
+  readonly ChangeRequestName?: _String2oj2fnjykfzyz;
+  readonly ClientToken?: _String2gh74hauh1a9l;
   readonly AutoApprove?: boolean;
   readonly Runbooks: globalThis.ReadonlyArray<Runbook>;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly ScheduledEndTime?: number;
-  readonly ChangeDetails?: string;
+  readonly ChangeDetails?: _String2l4y0037i5tqq;
 };
 
 export const StartChangeRequestExecutionRequest = Schema.Struct({
@@ -22330,58 +15079,11 @@ export const StartChangeRequestExecutionRequest = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  DocumentName: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DocumentName: _String2bkkuw7g7xdsb,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   Parameters: Schema.optionalKey(AutomationParameterMap),
-  ChangeRequestName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
-  ClientToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-        }),
-      ),
-  ),
+  ChangeRequestName: Schema.optionalKey(_String2oj2fnjykfzyz),
+  ClientToken: Schema.optionalKey(_String2gh74hauh1a9l),
   AutoApprove: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Runbooks: Schema.Array(Runbook)
     .check(
@@ -22412,272 +15114,113 @@ export const StartChangeRequestExecutionRequest = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  ChangeDetails: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(32768).annotate({
-        expected: "a string with at most 32768 code points",
-      }),
-    ),
-  ),
+  ChangeDetails: Schema.optionalKey(_String2l4y0037i5tqq),
 });
 
 export type StartChangeRequestExecutionResult = {
-  readonly AutomationExecutionId?: string;
+  readonly AutomationExecutionId?: _String2j7q505u4whjf;
 };
 
 export const StartChangeRequestExecutionResult = Schema.Struct({
-  AutomationExecutionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  AutomationExecutionId: Schema.optionalKey(_String2j7q505u4whjf),
 });
 
-export type AutomationDefinitionNotApprovedException = {
-  readonly Message?: string;
-};
+export type AutomationDefinitionNotApprovedException = _Error2amntzmcc0nwv;
 
-export const AutomationDefinitionNotApprovedException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AutomationDefinitionNotApprovedException = _Error2amntzmcc0nwv;
 
 export type StartExecutionPreviewRequest = {
-  readonly DocumentName: string;
-  readonly DocumentVersion?: string;
+  readonly DocumentName: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly ExecutionInputs?: ExecutionInputs;
 };
 
 export const StartExecutionPreviewRequest = Schema.Struct({
-  DocumentName: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  DocumentName: _String2kvvxonmq9yow,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   ExecutionInputs: Schema.optionalKey(ExecutionInputs),
 });
 
 export type StartExecutionPreviewResponse = {
-  readonly ExecutionPreviewId?: string;
+  readonly ExecutionPreviewId?: _String2gh74hauh1a9l;
 };
 
 export const StartExecutionPreviewResponse = Schema.Struct({
-  ExecutionPreviewId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-        }),
-      ),
-  ),
+  ExecutionPreviewId: Schema.optionalKey(_String2gh74hauh1a9l),
 });
 
 export type StartSessionRequest = {
-  readonly Target: string;
-  readonly DocumentName?: string;
-  readonly Reason?: string;
+  readonly Target: _String2vkqz8vaiv2rv;
+  readonly DocumentName?: _String2bkkuw7g7xdsb;
+  readonly Reason?: _String2h1hskrsw0838;
   readonly Parameters?: SessionManagerParameters;
 };
 
 export const StartSessionRequest = Schema.Struct({
-  Target: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(400).annotate({
-      expected: "a string with at most 400 code points",
-    }),
-  ),
-  DocumentName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
-  Reason: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^.{1,256}$", "u")).annotate({
-          expected: "a string matching the RegExp ^.{1,256}$",
-        }),
-      ),
-  ),
+  Target: _String2vkqz8vaiv2rv,
+  DocumentName: Schema.optionalKey(_String2bkkuw7g7xdsb),
+  Reason: Schema.optionalKey(_String2h1hskrsw0838),
   Parameters: Schema.optionalKey(SessionManagerParameters),
 });
 
 export type StartSessionResponse = {
-  readonly SessionId?: string;
-  readonly TokenValue?: string;
+  readonly SessionId?: _String2dj4zormu7rt1;
+  readonly TokenValue?: _String21w8wva2ti4ag;
   readonly StreamUrl?: string;
 };
 
 export const StartSessionResponse = Schema.Struct({
-  SessionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(96).annotate({
-        expected: "a string with at most 96 code points",
-      }),
-    ),
-  ),
-  TokenValue: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(300).annotate({
-        expected: "a string with at most 300 code points",
-      }),
-    ),
-  ),
+  SessionId: Schema.optionalKey(_String2dj4zormu7rt1),
+  TokenValue: Schema.optionalKey(_String21w8wva2ti4ag),
   StreamUrl: Schema.optionalKey(Schema.String),
 });
 
-export type TargetNotConnected = { readonly Message?: string };
+export type TargetNotConnected = _Error2amntzmcc0nwv;
 
-export const TargetNotConnected = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const TargetNotConnected = _Error2amntzmcc0nwv;
 
 export type StopAutomationExecutionRequest = {
-  readonly AutomationExecutionId: string;
+  readonly AutomationExecutionId: _String2j7q505u4whjf;
   readonly Type?: StopType;
 };
 
 export const StopAutomationExecutionRequest = Schema.Struct({
-  AutomationExecutionId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
-  ),
+  AutomationExecutionId: _String2j7q505u4whjf,
   Type: Schema.optionalKey(StopType),
 });
 
-export type InvalidAutomationStatusUpdateException = {
-  readonly Message?: string;
+export type InvalidAutomationStatusUpdateException = _Error2amntzmcc0nwv;
+
+export const InvalidAutomationStatusUpdateException = _Error2amntzmcc0nwv;
+
+export type TerminateSessionRequest = {
+  readonly SessionId: _String2dj4zormu7rt1;
 };
 
-export const InvalidAutomationStatusUpdateException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type TerminateSessionRequest = { readonly SessionId: string };
-
 export const TerminateSessionRequest = Schema.Struct({
-  SessionId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(96).annotate({
-      expected: "a string with at most 96 code points",
-    }),
-  ),
+  SessionId: _String2dj4zormu7rt1,
 });
 
-export type TerminateSessionResponse = { readonly SessionId?: string };
+export type TerminateSessionResponse = {
+  readonly SessionId?: _String2dj4zormu7rt1;
+};
 
 export const TerminateSessionResponse = Schema.Struct({
-  SessionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(96).annotate({
-        expected: "a string with at most 96 code points",
-      }),
-    ),
-  ),
+  SessionId: Schema.optionalKey(_String2dj4zormu7rt1),
 });
 
 export type UnlabelParameterVersionRequest = {
-  readonly Name: string;
+  readonly Name: _String2qo1dm7yw2p9q;
   readonly ParameterVersion: number;
-  readonly Labels: globalThis.ReadonlyArray<string>;
+  readonly Labels: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
 };
 
 export const UnlabelParameterVersionRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
+  Name: _String2qo1dm7yw2p9q,
   ParameterVersion: Schema.Number.annotate({ format: "int64" }).check(
     Schema.isInt().annotate({ expected: "an integer" }),
   ),
-  Labels: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  )
+  Labels: Schema.Array(_String2vx6qll5h6avf)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -22691,23 +15234,13 @@ export const UnlabelParameterVersionRequest = Schema.Struct({
 });
 
 export type UnlabelParameterVersionResult = {
-  readonly RemovedLabels?: globalThis.ReadonlyArray<string>;
-  readonly InvalidLabels?: globalThis.ReadonlyArray<string>;
+  readonly RemovedLabels?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
+  readonly InvalidLabels?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
 };
 
 export const UnlabelParameterVersionResult = Schema.Struct({
   RemovedLabels: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -22720,17 +15253,7 @@ export const UnlabelParameterVersionResult = Schema.Struct({
       ),
   ),
   InvalidLabels: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -22745,18 +15268,18 @@ export const UnlabelParameterVersionResult = Schema.Struct({
 });
 
 export type UpdateAssociationRequest = {
-  readonly AssociationId: string;
+  readonly AssociationId: _String2969i62xvy3tu;
   readonly Parameters?: Parameters;
-  readonly DocumentVersion?: string;
-  readonly ScheduleExpression?: string;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
+  readonly ScheduleExpression?: _String2kf2le5wn1rwd;
   readonly OutputLocation?: InstanceAssociationOutputLocation;
-  readonly Name?: string;
+  readonly Name?: _String2bkkuw7g7xdsb;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly AssociationName?: string;
-  readonly AssociationVersion?: string;
-  readonly AutomationTargetParameterName?: string;
-  readonly MaxErrors?: string;
-  readonly MaxConcurrency?: string;
+  readonly AssociationName?: _String2kvvxonmq9yow;
+  readonly AssociationVersion?: _String2vm7z6pu1ebfq;
+  readonly AutomationTargetParameterName?: _String2ncufe0if9xvw;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
   readonly ComplianceSeverity?: AssociationComplianceSeverity;
   readonly SyncCompliance?: AssociationSyncCompliance;
   readonly ApplyOnlyAtCronInterval?: boolean;
@@ -22766,53 +15289,16 @@ export type UpdateAssociationRequest = {
   readonly Duration?: number;
   readonly TargetMaps?: globalThis.ReadonlyArray<TargetMap>;
   readonly AlarmConfiguration?: AlarmConfiguration;
-  readonly AssociationDispatchAssumeRole?: string;
+  readonly AssociationDispatchAssumeRole?: _String24yy6zcsa2d46;
 };
 
 export const UpdateAssociationRequest = Schema.Struct({
-  AssociationId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        "u",
-      ),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-    }),
-  ),
+  AssociationId: _String2969i62xvy3tu,
   Parameters: Schema.optionalKey(Parameters),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
-  ScheduleExpression: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
+  ScheduleExpression: Schema.optionalKey(_String2kf2le5wn1rwd),
   OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-      }),
-    ),
-  ),
+  Name: Schema.optionalKey(_String2bkkuw7g7xdsb),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -22826,78 +15312,11 @@ export const UpdateAssociationRequest = Schema.Struct({
         }),
       ),
   ),
-  AssociationName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-      }),
-    ),
-  ),
-  AssociationVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(([$]LATEST)|([1-9][0-9]*))$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(([$]LATEST)|([1-9][0-9]*))$",
-      }),
-    ),
-  ),
-  AutomationTargetParameterName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
+  AssociationName: Schema.optionalKey(_String2kvvxonmq9yow),
+  AssociationVersion: Schema.optionalKey(_String2vm7z6pu1ebfq),
+  AutomationTargetParameterName: Schema.optionalKey(_String2ncufe0if9xvw),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
   ComplianceSeverity: Schema.optionalKey(AssociationComplianceSeverity),
   SyncCompliance: Schema.optionalKey(AssociationSyncCompliance),
   ApplyOnlyAtCronInterval: Schema.optionalKey(
@@ -22959,29 +15378,7 @@ export const UpdateAssociationRequest = Schema.Struct({
       ),
   ),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
-  AssociationDispatchAssumeRole: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
+  AssociationDispatchAssumeRole: Schema.optionalKey(_String24yy6zcsa2d46),
 });
 
 export type UpdateAssociationResult = {
@@ -22992,40 +15389,23 @@ export const UpdateAssociationResult = Schema.Struct({
   AssociationDescription: Schema.optionalKey(AssociationDescription),
 });
 
-export type AssociationVersionLimitExceeded = { readonly Message?: string };
+export type AssociationVersionLimitExceeded = _Error2amntzmcc0nwv;
 
-export const AssociationVersionLimitExceeded = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AssociationVersionLimitExceeded = _Error2amntzmcc0nwv;
 
-export type InvalidUpdate = { readonly Message?: string };
+export type InvalidUpdate = _Error2amntzmcc0nwv;
 
-export const InvalidUpdate = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const InvalidUpdate = _Error2amntzmcc0nwv;
 
 export type UpdateAssociationStatusRequest = {
-  readonly Name: string;
-  readonly InstanceId: string;
+  readonly Name: _String2bkkuw7g7xdsb;
+  readonly InstanceId: _String2qkf1jopzhaeg;
   readonly AssociationStatus: AssociationStatus;
 };
 
 export const UpdateAssociationStatusRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.:/]{3,128}$",
-    }),
-  ),
-  InstanceId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$", "u"),
-    ).annotate({
-      expected:
-        "a string matching the RegExp ^(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)$",
-    }),
-  ),
+  Name: _String2bkkuw7g7xdsb,
+  InstanceId: _String2qkf1jopzhaeg,
   AssociationStatus: AssociationStatus,
 });
 
@@ -23037,130 +15417,45 @@ export const UpdateAssociationStatusResult = Schema.Struct({
   AssociationDescription: Schema.optionalKey(AssociationDescription),
 });
 
-export type StatusUnchanged = { readonly [x: string]: Schema.Json };
+export type StatusUnchanged = _Error2gk8ummlb2853;
 
-export const StatusUnchanged = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
+export const StatusUnchanged = _Error2gk8ummlb2853;
 
 export type UpdateCloudConnectorRequest = {
-  readonly CloudConnectorId: string;
-  readonly DisplayName?: string;
+  readonly CloudConnectorId: _String2goxnq60en505;
+  readonly DisplayName?: _String2uwo0gdzbwdhb;
   readonly Configuration?: CloudConnectorConfiguration;
-  readonly Description?: string;
+  readonly Description?: _String2ha84x7se5f69;
 };
 
 export const UpdateCloudConnectorRequest = Schema.Struct({
-  CloudConnectorId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      }),
-    ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
+  CloudConnectorId: _String2goxnq60en505,
+  DisplayName: Schema.optionalKey(_String2uwo0gdzbwdhb),
   Configuration: Schema.optionalKey(CloudConnectorConfiguration),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$",
-        }),
-      ),
-  ),
+  Description: Schema.optionalKey(_String2ha84x7se5f69),
 });
 
-export type UpdateCloudConnectorResult = { readonly CloudConnectorId?: string };
+export type UpdateCloudConnectorResult = {
+  readonly CloudConnectorId?: _String2goxnq60en505;
+};
 
 export const UpdateCloudConnectorResult = Schema.Struct({
-  CloudConnectorId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-        }),
-      ),
-  ),
+  CloudConnectorId: Schema.optionalKey(_String2goxnq60en505),
 });
 
 export type UpdateDocumentRequest = {
-  readonly Content: string;
+  readonly Content: _String28g7bvj0ipi4l;
   readonly Attachments?: globalThis.ReadonlyArray<AttachmentsSource>;
-  readonly Name: string;
-  readonly DisplayName?: string;
-  readonly VersionName?: string;
-  readonly DocumentVersion?: string;
+  readonly Name: _String2kvvxonmq9yow;
+  readonly DisplayName?: _String2vl1u3yzysm0d;
+  readonly VersionName?: _String2kwd02795acby;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly DocumentFormat?: DocumentFormat;
-  readonly TargetType?: string;
+  readonly TargetType?: _String2lqoedcn90f86;
 };
 
 export const UpdateDocumentRequest = Schema.Struct({
-  Content: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
+  Content: _String28g7bvj0ipi4l,
   Attachments: Schema.optionalKey(
     Schema.Array(AttachmentsSource)
       .check(
@@ -23174,71 +15469,12 @@ export const UpdateDocumentRequest = Schema.Struct({
         }),
       ),
   ),
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
-  DisplayName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w\\.\\-:\\/ ]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w\\.\\-:\\/ ]*$",
-        }),
-      ),
-  ),
-  VersionName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{1,128}$",
-      }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  Name: _String2kvvxonmq9yow,
+  DisplayName: Schema.optionalKey(_String2vl1u3yzysm0d),
+  VersionName: Schema.optionalKey(_String2kwd02795acby),
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   DocumentFormat: Schema.optionalKey(DocumentFormat),
-  TargetType: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\/[\\w\\.\\-:\\/]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\/[\\w\\.\\-:\\/]*$",
-        }),
-      ),
-  ),
+  TargetType: Schema.optionalKey(_String2lqoedcn90f86),
 });
 
 export type UpdateDocumentResult = {
@@ -23249,42 +15485,26 @@ export const UpdateDocumentResult = Schema.Struct({
   DocumentDescription: Schema.optionalKey(DocumentDescription),
 });
 
-export type DocumentVersionLimitExceeded = { readonly Message?: string };
+export type DocumentVersionLimitExceeded = _Error2amntzmcc0nwv;
 
-export const DocumentVersionLimitExceeded = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const DocumentVersionLimitExceeded = _Error2amntzmcc0nwv;
 
-export type DuplicateDocumentContent = { readonly Message?: string };
+export type DuplicateDocumentContent = _Error2amntzmcc0nwv;
 
-export const DuplicateDocumentContent = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const DuplicateDocumentContent = _Error2amntzmcc0nwv;
 
-export type DuplicateDocumentVersionName = { readonly Message?: string };
+export type DuplicateDocumentVersionName = _Error2amntzmcc0nwv;
 
-export const DuplicateDocumentVersionName = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const DuplicateDocumentVersionName = _Error2amntzmcc0nwv;
 
 export type UpdateDocumentDefaultVersionRequest = {
-  readonly Name: string;
-  readonly DocumentVersion: string;
+  readonly Name: _String2kvvxonmq9yow;
+  readonly DocumentVersion: _String2ogrlp79lwtxx;
 };
 
 export const UpdateDocumentDefaultVersionRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^(^[1-9][0-9]*$)$", "u")).annotate({
-      expected: "a string matching the RegExp ^(^[1-9][0-9]*$)$",
-    }),
-  ),
+  Name: _String2kvvxonmq9yow,
+  DocumentVersion: _String2ogrlp79lwtxx,
 });
 
 export type UpdateDocumentDefaultVersionResult = {
@@ -23296,39 +15516,24 @@ export const UpdateDocumentDefaultVersionResult = Schema.Struct({
 });
 
 export type UpdateDocumentMetadataRequest = {
-  readonly Name: string;
-  readonly DocumentVersion?: string;
+  readonly Name: _String2kvvxonmq9yow;
+  readonly DocumentVersion?: _String2bpn2nfi6wjlr;
   readonly DocumentReviews: DocumentReviews;
 };
 
 export const UpdateDocumentMetadataRequest = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-    }),
-  ),
-  DocumentVersion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$",
-      }),
-    ),
-  ),
+  Name: _String2kvvxonmq9yow,
+  DocumentVersion: Schema.optionalKey(_String2bpn2nfi6wjlr),
   DocumentReviews: DocumentReviews,
 });
 
 export type UpdateMaintenanceWindowRequest = {
-  readonly WindowId: string;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly WindowId: _String2k3qurwjhgove;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly StartDate?: string;
   readonly EndDate?: string;
-  readonly Schedule?: string;
+  readonly Schedule?: _String2kf2le5wn1rwd;
   readonly ScheduleTimezone?: string;
   readonly ScheduleOffset?: number;
   readonly Duration?: number;
@@ -23339,68 +15544,12 @@ export type UpdateMaintenanceWindowRequest = {
 };
 
 export const UpdateMaintenanceWindowRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  WindowId: _String2k3qurwjhgove,
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   StartDate: Schema.optionalKey(Schema.String),
   EndDate: Schema.optionalKey(Schema.String),
-  Schedule: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  Schedule: Schema.optionalKey(_String2kf2le5wn1rwd),
   ScheduleTimezone: Schema.optionalKey(Schema.String),
   ScheduleOffset: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -23450,12 +15599,12 @@ export const UpdateMaintenanceWindowRequest = Schema.Struct({
 });
 
 export type UpdateMaintenanceWindowResult = {
-  readonly WindowId?: string;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly StartDate?: string;
   readonly EndDate?: string;
-  readonly Schedule?: string;
+  readonly Schedule?: _String2kf2le5wn1rwd;
   readonly ScheduleTimezone?: string;
   readonly ScheduleOffset?: number;
   readonly Duration?: number;
@@ -23465,70 +15614,12 @@ export type UpdateMaintenanceWindowResult = {
 };
 
 export const UpdateMaintenanceWindowResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   StartDate: Schema.optionalKey(Schema.String),
   EndDate: Schema.optionalKey(Schema.String),
-  Schedule: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
+  Schedule: Schema.optionalKey(_String2kf2le5wn1rwd),
   ScheduleTimezone: Schema.optionalKey(Schema.String),
   ScheduleOffset: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
@@ -23579,54 +15670,18 @@ export const UpdateMaintenanceWindowResult = Schema.Struct({
 });
 
 export type UpdateMaintenanceWindowTargetRequest = {
-  readonly WindowId: string;
-  readonly WindowTargetId: string;
+  readonly WindowId: _String2k3qurwjhgove;
+  readonly WindowTargetId: _String2io9ojqrfmmzb;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly OwnerInformation?: string;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly OwnerInformation?: _String20m4c9l9ycc12;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly Replace?: boolean;
 };
 
 export const UpdateMaintenanceWindowTargetRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
-  WindowTargetId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
+  WindowTargetId: _String2io9ojqrfmmzb,
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -23640,106 +15695,24 @@ export const UpdateMaintenanceWindowTargetRequest = Schema.Struct({
         }),
       ),
   ),
-  OwnerInformation: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  OwnerInformation: Schema.optionalKey(_String20m4c9l9ycc12),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   Replace: Schema.optionalKey(Schema.Boolean),
 });
 
 export type UpdateMaintenanceWindowTargetResult = {
-  readonly WindowId?: string;
-  readonly WindowTargetId?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly WindowTargetId?: _String2io9ojqrfmmzb;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly OwnerInformation?: string;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly OwnerInformation?: _String20m4c9l9ycc12;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
 };
 
 export const UpdateMaintenanceWindowTargetResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  WindowTargetId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  WindowTargetId: Schema.optionalKey(_String2io9ojqrfmmzb),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -23753,111 +15726,33 @@ export const UpdateMaintenanceWindowTargetResult = Schema.Struct({
         }),
       ),
   ),
-  OwnerInformation: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  OwnerInformation: Schema.optionalKey(_String20m4c9l9ycc12),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
 });
 
 export type UpdateMaintenanceWindowTaskRequest = {
-  readonly WindowId: string;
-  readonly WindowTaskId: string;
+  readonly WindowId: _String2k3qurwjhgove;
+  readonly WindowTaskId: _String2io9ojqrfmmzb;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly TaskArn?: string;
+  readonly TaskArn?: _String2ko41rhelmhbj;
   readonly ServiceRoleArn?: string;
   readonly TaskParameters?: MaintenanceWindowTaskParameters;
   readonly TaskInvocationParameters?: MaintenanceWindowTaskInvocationParameters;
   readonly Priority?: number;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly LoggingInfo?: LoggingInfo;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly Replace?: boolean;
   readonly CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior;
   readonly AlarmConfiguration?: AlarmConfiguration;
 };
 
 export const UpdateMaintenanceWindowTaskRequest = Schema.Struct({
-  WindowId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-      }),
-    ),
-  WindowTaskId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-      }),
-    ),
+  WindowId: _String2k3qurwjhgove,
+  WindowTaskId: _String2io9ojqrfmmzb,
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -23871,17 +15766,7 @@ export const UpdateMaintenanceWindowTaskRequest = Schema.Struct({
         }),
       ),
   ),
-  TaskArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1600).annotate({
-        expected: "a string with at most 1600 code points",
-      }),
-    ),
-  ),
+  TaskArn: Schema.optionalKey(_String2ko41rhelmhbj),
   ServiceRoleArn: Schema.optionalKey(Schema.String),
   TaskParameters: Schema.optionalKey(MaintenanceWindowTaskParameters),
   TaskInvocationParameters: Schema.optionalKey(
@@ -23896,148 +15781,37 @@ export const UpdateMaintenanceWindowTaskRequest = Schema.Struct({
         }),
       ),
   ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   LoggingInfo: Schema.optionalKey(LoggingInfo),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   Replace: Schema.optionalKey(Schema.Boolean),
   CutoffBehavior: Schema.optionalKey(MaintenanceWindowTaskCutoffBehavior),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
 });
 
 export type UpdateMaintenanceWindowTaskResult = {
-  readonly WindowId?: string;
-  readonly WindowTaskId?: string;
+  readonly WindowId?: _String2k3qurwjhgove;
+  readonly WindowTaskId?: _String2io9ojqrfmmzb;
   readonly Targets?: globalThis.ReadonlyArray<Target>;
-  readonly TaskArn?: string;
+  readonly TaskArn?: _String2ko41rhelmhbj;
   readonly ServiceRoleArn?: string;
   readonly TaskParameters?: MaintenanceWindowTaskParameters;
   readonly TaskInvocationParameters?: MaintenanceWindowTaskInvocationParameters;
   readonly Priority?: number;
-  readonly MaxConcurrency?: string;
-  readonly MaxErrors?: string;
+  readonly MaxConcurrency?: _String2chvl61ejrwuc;
+  readonly MaxErrors?: _String2kg5k1uhty2vw;
   readonly LoggingInfo?: LoggingInfo;
-  readonly Name?: string;
-  readonly Description?: string;
+  readonly Name?: _String2nx6xg2xzc1zu;
+  readonly Description?: _String20m4c9l9ycc12;
   readonly CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior;
   readonly AlarmConfiguration?: AlarmConfiguration;
 };
 
 export const UpdateMaintenanceWindowTaskResult = Schema.Struct({
-  WindowId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^mw-[0-9a-f]{17}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^mw-[0-9a-f]{17}$",
-        }),
-      ),
-  ),
-  WindowTaskId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        }),
-      ),
-  ),
+  WindowId: Schema.optionalKey(_String2k3qurwjhgove),
+  WindowTaskId: Schema.optionalKey(_String2io9ojqrfmmzb),
   Targets: Schema.optionalKey(
     Schema.Array(Target)
       .check(
@@ -24051,17 +15825,7 @@ export const UpdateMaintenanceWindowTaskResult = Schema.Struct({
         }),
       ),
   ),
-  TaskArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1600).annotate({
-        expected: "a string with at most 1600 code points",
-      }),
-    ),
-  ),
+  TaskArn: Schema.optionalKey(_String2ko41rhelmhbj),
   ServiceRoleArn: Schema.optionalKey(Schema.String),
   TaskParameters: Schema.optionalKey(MaintenanceWindowTaskParameters),
   TaskInvocationParameters: Schema.optionalKey(
@@ -24076,163 +15840,46 @@ export const UpdateMaintenanceWindowTaskResult = Schema.Struct({
         }),
       ),
   ),
-  MaxConcurrency: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$",
-        }),
-      ),
-  ),
-  MaxErrors: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(7).annotate({
-          expected: "a string with at most 7 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$",
-        }),
-      ),
-  ),
+  MaxConcurrency: Schema.optionalKey(_String2chvl61ejrwuc),
+  MaxErrors: Schema.optionalKey(_String2kg5k1uhty2vw),
   LoggingInfo: Schema.optionalKey(LoggingInfo),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
+  Description: Schema.optionalKey(_String20m4c9l9ycc12),
   CutoffBehavior: Schema.optionalKey(MaintenanceWindowTaskCutoffBehavior),
   AlarmConfiguration: Schema.optionalKey(AlarmConfiguration),
 });
 
 export type UpdateManagedInstanceRoleRequest = {
-  readonly InstanceId: string;
-  readonly IamRole: string;
+  readonly InstanceId: _String2ii6ebyw3ek8h;
+  readonly IamRole: _String261bkc0ducdoz;
 };
 
 export const UpdateManagedInstanceRoleRequest = Schema.Struct({
-  InstanceId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(124).annotate({
-        expected: "a string with at most 124 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(^mi-[0-9a-f]{17}$)|(^eks_c:[0-9A-Za-z][A-Za-z0-9\\-_]{0,99}_\\w{17}$)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(^mi-[0-9a-f]{17}$)|(^eks_c:[0-9A-Za-z][A-Za-z0-9\\-_]{0,99}_\\w{17}$)$",
-      }),
-    ),
-  IamRole: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
+  InstanceId: _String2ii6ebyw3ek8h,
+  IamRole: _String261bkc0ducdoz,
 });
 
 export type UpdateOpsItemRequest = {
-  readonly Description?: string;
+  readonly Description?: _String2rfhqxruigftz;
   readonly OperationalData?: OpsItemOperationalData;
   readonly OperationalDataToDelete?: globalThis.ReadonlyArray<string>;
   readonly Notifications?: globalThis.ReadonlyArray<OpsItemNotification>;
   readonly Priority?: number;
   readonly RelatedOpsItems?: globalThis.ReadonlyArray<RelatedOpsItem>;
   readonly Status?: OpsItemStatus;
-  readonly OpsItemId: string;
-  readonly Title?: string;
-  readonly Category?: string;
-  readonly Severity?: string;
+  readonly OpsItemId: _String245hoi0bkhvct;
+  readonly Title?: _String1z2imady4srvw;
+  readonly Category?: _String2pydog45v88jz;
+  readonly Severity?: _String2pydog45v88jz;
   readonly ActualStartTime?: number;
   readonly ActualEndTime?: number;
   readonly PlannedStartTime?: number;
   readonly PlannedEndTime?: number;
-  readonly OpsItemArn?: string;
+  readonly OpsItemArn?: _String1yohnmeuzcop9;
 };
 
 export const UpdateOpsItemRequest = Schema.Struct({
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\s\\S]*\\S[\\s\\S]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\s\\S]*\\S[\\s\\S]*$",
-        }),
-      ),
-  ),
+  Description: Schema.optionalKey(_String2rfhqxruigftz),
   OperationalData: Schema.optionalKey(OpsItemOperationalData),
   OperationalDataToDelete: Schema.optionalKey(Schema.Array(Schema.String)),
   Notifications: Schema.optionalKey(Schema.Array(OpsItemNotification)),
@@ -24252,64 +15899,10 @@ export const UpdateOpsItemRequest = Schema.Struct({
   ),
   RelatedOpsItems: Schema.optionalKey(Schema.Array(RelatedOpsItem)),
   Status: Schema.optionalKey(OpsItemStatus),
-  OpsItemId: Schema.String.check(
-    Schema.isPattern(
-      new globalThis.RegExp("^(oi)-[0-9a-f]{12}$", "u"),
-    ).annotate({
-      expected: "a string matching the RegExp ^(oi)-[0-9a-f]{12}$",
-    }),
-  ),
-  Title: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
-  Category: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
-  Severity: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ),
+  OpsItemId: _String245hoi0bkhvct,
+  Title: Schema.optionalKey(_String1z2imady4srvw),
+  Category: Schema.optionalKey(_String2pydog45v88jz),
+  Severity: Schema.optionalKey(_String2pydog45v88jz),
   ActualStartTime: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -24330,80 +15923,20 @@ export const UpdateOpsItemRequest = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  OpsItemArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[0-9]{12}:opsitem",
-        }),
-      ),
-  ),
+  OpsItemArn: Schema.optionalKey(_String1yohnmeuzcop9),
 });
 
 export type UpdateOpsMetadataRequest = {
-  readonly OpsMetadataArn: string;
+  readonly OpsMetadataArn: _String2wxi712w4409b;
   readonly MetadataToUpdate?: MetadataMap;
-  readonly KeysToDelete?: globalThis.ReadonlyArray<string>;
+  readonly KeysToDelete?: globalThis.ReadonlyArray<_String2hjz8uoeipv6b>;
 };
 
 export const UpdateOpsMetadataRequest = Schema.Struct({
-  OpsMetadataArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1011).annotate({
-        expected: "a string with at most 1011 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-      }),
-    ),
+  OpsMetadataArn: _String2wxi712w4409b,
   MetadataToUpdate: Schema.optionalKey(MetadataMap),
   KeysToDelete: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^(?!\\s*$).+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^(?!\\s*$).+$",
-          }),
-        ),
-    )
+    Schema.Array(_String2hjz8uoeipv6b)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -24417,109 +15950,41 @@ export const UpdateOpsMetadataRequest = Schema.Struct({
   ),
 });
 
-export type UpdateOpsMetadataResult = { readonly OpsMetadataArn?: string };
-
-export const UpdateOpsMetadataResult = Schema.Struct({
-  OpsMetadataArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1011).annotate({
-          expected: "a string with at most 1011 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:ssm:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:opsmetadata\\/([a-zA-Z0-9-_\\.\\/]*)$",
-        }),
-      ),
-  ),
-});
-
-export type OpsMetadataKeyLimitExceededException = {
-  readonly message?: string;
+export type UpdateOpsMetadataResult = {
+  readonly OpsMetadataArn?: _String2wxi712w4409b;
 };
 
-export const OpsMetadataKeyLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
+export const UpdateOpsMetadataResult = Schema.Struct({
+  OpsMetadataArn: Schema.optionalKey(_String2wxi712w4409b),
 });
 
+export type OpsMetadataKeyLimitExceededException = _Error2ppvw460fl6gx;
+
+export const OpsMetadataKeyLimitExceededException = _Error2ppvw460fl6gx;
+
 export type UpdatePatchBaselineRequest = {
-  readonly BaselineId: string;
-  readonly Name?: string;
+  readonly BaselineId: _String2t5qlhd4jl9a4;
+  readonly Name?: _String2nx6xg2xzc1zu;
   readonly GlobalFilters?: PatchFilterGroup;
   readonly ApprovalRules?: PatchRuleGroup;
-  readonly ApprovedPatches?: globalThis.ReadonlyArray<string>;
+  readonly ApprovedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly ApprovedPatchesComplianceLevel?: PatchComplianceLevel;
   readonly ApprovedPatchesEnableNonSecurity?: boolean;
-  readonly RejectedPatches?: globalThis.ReadonlyArray<string>;
+  readonly RejectedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly RejectedPatchesAction?: PatchAction;
-  readonly Description?: string;
+  readonly Description?: _String2oj2fnjykfzyz;
   readonly Sources?: globalThis.ReadonlyArray<PatchSource>;
   readonly AvailableSecurityUpdatesComplianceStatus?: PatchComplianceStatus;
   readonly Replace?: boolean;
 };
 
 export const UpdatePatchBaselineRequest = Schema.Struct({
-  BaselineId: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-      }),
-    ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
+  BaselineId: _String2t5qlhd4jl9a4,
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
   GlobalFilters: Schema.optionalKey(PatchFilterGroup),
   ApprovalRules: Schema.optionalKey(PatchRuleGroup),
   ApprovedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -24534,17 +15999,7 @@ export const UpdatePatchBaselineRequest = Schema.Struct({
   ApprovedPatchesComplianceLevel: Schema.optionalKey(PatchComplianceLevel),
   ApprovedPatchesEnableNonSecurity: Schema.optionalKey(Schema.Boolean),
   RejectedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -24557,17 +16012,7 @@ export const UpdatePatchBaselineRequest = Schema.Struct({
       ),
   ),
   RejectedPatchesAction: Schema.optionalKey(PatchAction),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  Description: Schema.optionalKey(_String2oj2fnjykfzyz),
   Sources: Schema.optionalKey(
     Schema.Array(PatchSource)
       .check(
@@ -24588,77 +16033,31 @@ export const UpdatePatchBaselineRequest = Schema.Struct({
 });
 
 export type UpdatePatchBaselineResult = {
-  readonly BaselineId?: string;
-  readonly Name?: string;
+  readonly BaselineId?: _String2t5qlhd4jl9a4;
+  readonly Name?: _String2nx6xg2xzc1zu;
   readonly OperatingSystem?: OperatingSystem;
   readonly GlobalFilters?: PatchFilterGroup;
   readonly ApprovalRules?: PatchRuleGroup;
-  readonly ApprovedPatches?: globalThis.ReadonlyArray<string>;
+  readonly ApprovedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly ApprovedPatchesComplianceLevel?: PatchComplianceLevel;
   readonly ApprovedPatchesEnableNonSecurity?: boolean;
-  readonly RejectedPatches?: globalThis.ReadonlyArray<string>;
+  readonly RejectedPatches?: globalThis.ReadonlyArray<_String2vx6qll5h6avf>;
   readonly RejectedPatchesAction?: PatchAction;
   readonly CreatedDate?: number;
   readonly ModifiedDate?: number;
-  readonly Description?: string;
+  readonly Description?: _String2oj2fnjykfzyz;
   readonly Sources?: globalThis.ReadonlyArray<PatchSource>;
   readonly AvailableSecurityUpdatesComplianceStatus?: PatchComplianceStatus;
 };
 
 export const UpdatePatchBaselineResult = Schema.Struct({
-  BaselineId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-:/]{20,128}$",
-        }),
-      ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-.]{3,128}$",
-        }),
-      ),
-  ),
+  BaselineId: Schema.optionalKey(_String2t5qlhd4jl9a4),
+  Name: Schema.optionalKey(_String2nx6xg2xzc1zu),
   OperatingSystem: Schema.optionalKey(OperatingSystem),
   GlobalFilters: Schema.optionalKey(PatchFilterGroup),
   ApprovalRules: Schema.optionalKey(PatchRuleGroup),
   ApprovedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -24673,17 +16072,7 @@ export const UpdatePatchBaselineResult = Schema.Struct({
   ApprovedPatchesComplianceLevel: Schema.optionalKey(PatchComplianceLevel),
   ApprovedPatchesEnableNonSecurity: Schema.optionalKey(Schema.Boolean),
   RejectedPatches: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(100).annotate({
-          expected: "a string with at most 100 code points",
-        }),
-      ),
-    )
+    Schema.Array(_String2vx6qll5h6avf)
       .check(
         Schema.isMinLength(0).annotate({
           expected: "a value with a length of at least 0",
@@ -24706,17 +16095,7 @@ export const UpdatePatchBaselineResult = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
+  Description: Schema.optionalKey(_String2oj2fnjykfzyz),
   Sources: Schema.optionalKey(
     Schema.Array(PatchSource)
       .check(
@@ -24736,93 +16115,39 @@ export const UpdatePatchBaselineResult = Schema.Struct({
 });
 
 export type UpdateResourceDataSyncRequest = {
-  readonly SyncName: string;
-  readonly SyncType: string;
+  readonly SyncName: _String2929ogn0ivgec;
+  readonly SyncType: _String2929ogn0ivgec;
   readonly SyncSource: ResourceDataSyncSource;
 };
 
 export const UpdateResourceDataSyncRequest = Schema.Struct({
-  SyncName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
-  SyncType: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-  ),
+  SyncName: _String2929ogn0ivgec,
+  SyncType: _String2929ogn0ivgec,
   SyncSource: ResourceDataSyncSource,
 });
 
-export type ResourceDataSyncConflictException = { readonly Message?: string };
+export type ResourceDataSyncConflictException = _Error2amntzmcc0nwv;
 
-export const ResourceDataSyncConflictException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const ResourceDataSyncConflictException = _Error2amntzmcc0nwv;
 
 export type UpdateServiceSettingRequest = {
-  readonly SettingId: string;
-  readonly SettingValue: string;
+  readonly SettingId: _String28fyhemhx23mx;
+  readonly SettingValue: _String2c6uju5h3pial;
 };
 
 export const UpdateServiceSettingRequest = Schema.Struct({
-  SettingId: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1000).annotate({
-      expected: "a string with at most 1000 code points",
-    }),
-  ),
-  SettingValue: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
-  ),
+  SettingId: _String28fyhemhx23mx,
+  SettingValue: _String2c6uju5h3pial,
 });
 
 export type ValidateCloudConnectorRequest = {
-  readonly CloudConnectorId: string;
+  readonly CloudConnectorId: _String2goxnq60en505;
   readonly MaxResults?: number;
   readonly NextToken?: string;
 };
 
 export const ValidateCloudConnectorRequest = Schema.Struct({
-  CloudConnectorId: Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-      }),
-    ),
+  CloudConnectorId: _String2goxnq60en505,
   MaxResults: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))

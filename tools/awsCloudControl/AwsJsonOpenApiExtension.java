@@ -20,6 +20,7 @@ import software.amazon.smithy.aws.traits.protocols.AwsQueryErrorTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
 import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
+import software.amazon.smithy.jsonschema.JsonSchemaConfig;
 import software.amazon.smithy.jsonschema.JsonSchemaConverter;
 import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
@@ -85,7 +86,7 @@ import software.amazon.smithy.rulesengine.traits.StaticContextParamsTrait;
  * @see Smithy2OpenApiExtension
  */
 public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
-  private final AwsJsonStringChecks stringChecks = new AwsJsonStringChecks();
+  private final AwsJsonValidators validators = new AwsJsonValidators();
   /**
    * The NO_ADDITIONAL_PROPERTIES schema gives an empty operation input
    * no valid member values. Effect's JSON Schema importer treats this
@@ -407,25 +408,25 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   /** {@inheritDoc} */
   @Override
   public List<OpenApiMapper> getOpenApiMappers() {
-    return List.of(new AwsServiceMetadata(), stringChecks);
+    return List.of(new AwsServiceMetadata(), validators);
   }
 
   /** {@inheritDoc} */
   @Override
   public List<JsonSchemaMapper> getJsonSchemaMappers() {
     return List.of(
-        new AwsEmptyInput(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata(), stringChecks);
+        new AwsEmptyInput(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata(), validators);
   }
 
   /**
-   * The AwsJsonStringChecks mapper shares string constraints after Smithy has
-   * applied the member's own traits. Separate operation documents can refer
-   * to the same component because its name comes from the schema it validates.
+   * The AwsJsonValidators mapper lets separate operation documents refer to
+   * the same validator after Smithy has applied the shape and member traits.
+   * Each error component retains its own code and retry policy for error dispatch.
    *
    * @see JsonSchemaMapper#updateSchema
    * @see OpenApiMapper#after
    */
-  private static final class AwsJsonStringChecks implements JsonSchemaMapper, OpenApiMapper {
+  private static final class AwsJsonValidators implements JsonSchemaMapper, OpenApiMapper {
     private final Map<String, Schema> definitions = new TreeMap<>();
 
     @Override
@@ -441,14 +442,25 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     @Override
     public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
       var model = context.getModel();
-      var member = context.getShape();
-      var service = model.expectShape(context.getConfig().getService());
-      if (!member.isMemberShape() || !(service.hasTrait(AwsJson1_0Trait.ID) || service.hasTrait(AwsJson1_1Trait.ID))) {
+      var shape = context.getShape();
+      var config = context.getConfig();
+      var service = model.expectShape(config.getService());
+      if (!(service.hasTrait(AwsJson1_0Trait.ID) || service.hasTrait(AwsJson1_1Trait.ID))) {
         return builder;
       }
 
-      if (member.getMemberTrait(model, LengthTrait.class).isEmpty()
-          && member.getMemberTrait(model, PatternTrait.class).isEmpty()) {
+      if (shape.hasTrait(ErrorTrait.ID)) {
+        var schema = builder.build();
+        var check = schema.toBuilder().description(null).removeExtension("x-aws-error").build();
+        return Schema.builder()
+            .ref(sharedReference(config, "_Error", check))
+            .description(schema.getDescription().orElse(null))
+            .putExtension("x-aws-error", schema.getExtension("x-aws-error").orElseThrow());
+      }
+
+      if (!shape.isMemberShape()
+          || (shape.getMemberTrait(model, LengthTrait.class).isEmpty()
+              && shape.getMemberTrait(model, PatternTrait.class).isEmpty())) {
         return builder;
       }
 
@@ -461,13 +473,17 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           .description(null)
           .defaultValue(schema.getDefaultValue().filter(value -> !value.isNullNode()).orElse(null))
           .build();
+      return Schema.builder()
+          .ref(sharedReference(config, "_String", check))
+          .description(schema.getDescription().orElse(null));
+    }
+
+    private String sharedReference(JsonSchemaConfig config, String prefix, Schema check) {
       var identity = UUID.nameUUIDFromBytes(Node.printJson(check.toNode()).getBytes(StandardCharsets.UTF_8));
-      var name = "_String" + Long.toUnsignedString(identity.getLeastSignificantBits(), 36);
+      var name = prefix + Long.toUnsignedString(identity.getLeastSignificantBits(), 36);
       definitions.put(name, check);
 
-      return Schema.builder()
-          .ref(context.getConfig().getDefinitionPointer() + "/" + name)
-          .description(schema.getDescription().orElse(null));
+      return config.getDefinitionPointer() + "/" + name;
     }
 
     @Override
