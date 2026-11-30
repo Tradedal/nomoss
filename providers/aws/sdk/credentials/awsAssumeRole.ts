@@ -6,7 +6,8 @@ import {
   AwsSessionToken,
 } from "@nomoss/aws/config";
 import { AwsArn, AwsRegionName } from "@nomoss/aws/model";
-import { type AssumeRoleRequest, makeSTSClient } from "@nomoss/aws/sts";
+import { makeSTSClient } from "@nomoss/aws/sts";
+import type { AssumeRoleRequest } from "@nomoss/aws/sts/schemas";
 import { Clock, Effect, Exit, Layer, Option, Schema } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { awsCredentialExchangeClientLayer } from "./awsCredentialExchange.js";

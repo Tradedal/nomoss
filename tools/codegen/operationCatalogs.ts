@@ -362,6 +362,7 @@ export class OperationCatalogs extends Context.Service<OperationCatalogs>()(
                 path,
                 parameters,
                 responses: Record.fromEntries(responses),
+                security: value.security,
                 extensions,
               };
 

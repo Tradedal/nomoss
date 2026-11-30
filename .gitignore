@@ -48,6 +48,7 @@ jspm_packages/
 !/providers/aws/sdk/package.json
 !/providers/aws/sdk/tsconfig.build.json
 .nomoss/
+/.vscode/
 refs/
 /providers/aws/sdk/dist/
 !/tsconfig.json

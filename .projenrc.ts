@@ -257,6 +257,7 @@ project.package.addField("scripts", {
 });
 
 project.gitignore.addPatterns(".nomoss/");
+project.gitignore.addPatterns("/.vscode/");
 project.gitignore.addPatterns("refs/");
 project.gitignore.addPatterns(`/${awsSdkDirectory}/dist/`);
 project.npmignore?.addPatterns("/refs/");
