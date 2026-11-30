@@ -1,7 +1,14 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
-import { AwsDownloadBody, AwsUploadBody } from "@nomoss/aws/http-operation";
+import { AwsDownloadBody, AwsUploadBody } from "@nomoss/aws/model";
+
+import {
+  awsXmlList,
+  awsXmlMap,
+  awsXmlNamespace,
+  awsXmlStruct,
+} from "@nomoss/aws/rest-xml-codecs";
 import { Schema } from "effect";
 
 export type RequestPayer = "requester";
@@ -31,28 +38,35 @@ export type CompletedPart = {
   readonly PartNumber?: number;
 };
 
-export const CompletedPart = Schema.Struct({
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  PartNumber: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "CompletedPart" });
+export const CompletedPart = awsXmlStruct(
+  Schema.Struct({
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    PartNumber: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "CompletedPart" }),
+);
 
 export type CompletedMultipartUpload = {
   readonly Parts?: globalThis.ReadonlyArray<CompletedPart>;
 };
 
-export const CompletedMultipartUpload = Schema.Struct({
-  Parts: Schema.optionalKey(Schema.Array(CompletedPart)),
-}).annotate({ identifier: "CompletedMultipartUpload" });
+export const CompletedMultipartUpload = awsXmlStruct(
+  Schema.Struct({
+    Parts: Schema.optionalKey(awsXmlList(Schema.Array(CompletedPart))),
+  }).annotate({ identifier: "CompletedMultipartUpload" }),
+  {
+    Parts: "Part",
+  },
+);
 
 export type ChecksumType = "COMPOSITE" | "FULL_OBJECT";
 
@@ -219,23 +233,25 @@ export type CopyObjectResult = {
   readonly ChecksumXXHASH128?: string;
 };
 
-export const CopyObjectResult = Schema.Struct({
-  ETag: Schema.optionalKey(Schema.String),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "CopyObjectResult" });
+export const CopyObjectResult = awsXmlStruct(
+  Schema.Struct({
+    ETag: Schema.optionalKey(Schema.String),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "CopyObjectResult" }),
+);
 
 export type BucketCannedACL =
   | "private"
@@ -343,10 +359,12 @@ export type LocationInfo = {
   readonly Name?: string;
 };
 
-export const LocationInfo = Schema.Struct({
-  Type: Schema.optionalKey(LocationType),
-  Name: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "LocationInfo" });
+export const LocationInfo = awsXmlStruct(
+  Schema.Struct({
+    Type: Schema.optionalKey(LocationType),
+    Name: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "LocationInfo" }),
+);
 
 export type DataRedundancy = "SingleAvailabilityZone" | "SingleLocalZone";
 
@@ -366,10 +384,12 @@ export type BucketInfo = {
   readonly Type?: BucketType;
 };
 
-export const BucketInfo = Schema.Struct({
-  DataRedundancy: Schema.optionalKey(DataRedundancy),
-  Type: Schema.optionalKey(BucketType),
-}).annotate({ identifier: "BucketInfo" });
+export const BucketInfo = awsXmlStruct(
+  Schema.Struct({
+    DataRedundancy: Schema.optionalKey(DataRedundancy),
+    Type: Schema.optionalKey(BucketType),
+  }).annotate({ identifier: "BucketInfo" }),
+);
 
 export type Tag = { readonly Key: string; readonly Value: string };
 
@@ -389,12 +409,14 @@ export type CreateBucketConfiguration = {
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const CreateBucketConfiguration = Schema.Struct({
-  LocationConstraint: Schema.optionalKey(BucketLocationConstraint),
-  Location: Schema.optionalKey(LocationInfo),
-  Bucket: Schema.optionalKey(BucketInfo),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-}).annotate({ identifier: "CreateBucketConfiguration" });
+export const CreateBucketConfiguration = awsXmlStruct(
+  Schema.Struct({
+    LocationConstraint: Schema.optionalKey(BucketLocationConstraint),
+    Location: Schema.optionalKey(LocationInfo),
+    Bucket: Schema.optionalKey(BucketInfo),
+    Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "Tag")),
+  }).annotate({ identifier: "CreateBucketConfiguration" }),
+);
 
 export type ObjectOwnership =
   | "BucketOwnerPreferred"
@@ -577,10 +599,15 @@ export type Delete = {
   readonly Quiet?: boolean;
 };
 
-export const Delete = Schema.Struct({
-  Objects: Schema.Array(ObjectIdentifier),
-  Quiet: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "Delete" });
+export const Delete = awsXmlStruct(
+  Schema.Struct({
+    Objects: awsXmlList(Schema.Array(ObjectIdentifier)),
+    Quiet: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "Delete" }),
+  {
+    Objects: "Object",
+  },
+);
 
 export type DeletedObject = {
   readonly Key?: string;
@@ -589,18 +616,20 @@ export type DeletedObject = {
   readonly DeleteMarkerVersionId?: string;
 };
 
-export const DeletedObject = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const DeletedObject = awsXmlStruct(
+  Schema.Struct({
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
     ),
-  ),
-  VersionId: Schema.optionalKey(Schema.String),
-  DeleteMarker: Schema.optionalKey(Schema.Boolean),
-  DeleteMarkerVersionId: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "DeletedObject" });
+    VersionId: Schema.optionalKey(Schema.String),
+    DeleteMarker: Schema.optionalKey(Schema.Boolean),
+    DeleteMarkerVersionId: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "DeletedObject" }),
+);
 
 export type ErrorShape = {
   readonly Key?: string;
@@ -609,18 +638,20 @@ export type ErrorShape = {
   readonly Message?: string;
 };
 
-export const ErrorShape = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const ErrorShape = awsXmlStruct(
+  Schema.Struct({
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
     ),
-  ),
-  VersionId: Schema.optionalKey(Schema.String),
-  Code: Schema.optionalKey(Schema.String),
-  Message: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ErrorShape" });
+    VersionId: Schema.optionalKey(Schema.String),
+    Code: Schema.optionalKey(Schema.String),
+    Message: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ErrorShape" }),
+);
 
 export type BucketAbacStatus = "Enabled" | "Disabled";
 
@@ -631,9 +662,11 @@ export const BucketAbacStatus = Schema.Literals([
 
 export type AbacStatus = { readonly Status?: BucketAbacStatus };
 
-export const AbacStatus = Schema.Struct({
-  Status: Schema.optionalKey(BucketAbacStatus),
-}).annotate({ identifier: "AbacStatus" });
+export const AbacStatus = awsXmlStruct(
+  Schema.Struct({ Status: Schema.optionalKey(BucketAbacStatus) }).annotate({
+    identifier: "AbacStatus",
+  }),
+);
 
 export type BucketAccelerateStatus = "Enabled" | "Suspended";
 
@@ -644,10 +677,12 @@ export const BucketAccelerateStatus = Schema.Literals([
 
 export type Owner = { readonly DisplayName?: string; readonly ID?: string };
 
-export const Owner = Schema.Struct({
-  DisplayName: Schema.optionalKey(Schema.String),
-  ID: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "Owner" });
+export const Owner = awsXmlStruct(
+  Schema.Struct({
+    DisplayName: Schema.optionalKey(Schema.String),
+    ID: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "Owner" }),
+);
 
 export type Type = "CanonicalUser" | "AmazonCustomerByEmail" | "Group";
 
@@ -665,13 +700,18 @@ export type Grantee = {
   readonly Type: Type;
 };
 
-export const Grantee = Schema.Struct({
-  DisplayName: Schema.optionalKey(Schema.String),
-  EmailAddress: Schema.optionalKey(Schema.String),
-  ID: Schema.optionalKey(Schema.String),
-  URI: Schema.optionalKey(Schema.String),
-  Type: Type,
-}).annotate({ identifier: "Grantee" });
+export const Grantee = awsXmlStruct(
+  Schema.Struct({
+    DisplayName: Schema.optionalKey(Schema.String),
+    EmailAddress: Schema.optionalKey(Schema.String),
+    ID: Schema.optionalKey(Schema.String),
+    URI: Schema.optionalKey(Schema.String),
+    Type: Type,
+  }).annotate({ identifier: "Grantee" }),
+  {
+    Type: "@_xsi:type",
+  },
+);
 
 export type Permission =
   | "FULL_CONTROL"
@@ -693,20 +733,32 @@ export type Grant = {
   readonly Permission?: Permission;
 };
 
-export const Grant = Schema.Struct({
-  Grantee: Schema.optionalKey(Grantee),
-  Permission: Schema.optionalKey(Permission),
-}).annotate({ identifier: "Grant" });
+export const Grant = awsXmlStruct(
+  Schema.Struct({
+    Grantee: Schema.optionalKey(
+      awsXmlNamespace(Grantee, {
+        uri: "http://www.w3.org/2001/XMLSchema-instance",
+        prefix: "xsi",
+      }),
+    ),
+    Permission: Schema.optionalKey(Permission),
+  }).annotate({ identifier: "Grant" }),
+);
 
 export type AnalyticsAndOperator = {
   readonly Prefix?: string;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const AnalyticsAndOperator = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-}).annotate({ identifier: "AnalyticsAndOperator" });
+export const AnalyticsAndOperator = awsXmlStruct(
+  Schema.Struct({
+    Prefix: Schema.optionalKey(Schema.String),
+    Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag))),
+  }).annotate({ identifier: "AnalyticsAndOperator" }),
+  {
+    Tags: "Tag",
+  },
+);
 
 export type AnalyticsFilter =
   | { readonly Prefix: string }
@@ -770,9 +822,11 @@ export type StorageClassAnalysis = {
   readonly DataExport?: StorageClassAnalysisDataExport;
 };
 
-export const StorageClassAnalysis = Schema.Struct({
-  DataExport: Schema.optionalKey(StorageClassAnalysisDataExport),
-}).annotate({ identifier: "StorageClassAnalysis" });
+export const StorageClassAnalysis = awsXmlStruct(
+  Schema.Struct({
+    DataExport: Schema.optionalKey(StorageClassAnalysisDataExport),
+  }).annotate({ identifier: "StorageClassAnalysis" }),
+);
 
 export type AnalyticsConfiguration = {
   readonly Id: string;
@@ -795,14 +849,22 @@ export type CORSRule = {
   readonly MaxAgeSeconds?: number;
 };
 
-export const CORSRule = Schema.Struct({
-  ID: Schema.optionalKey(Schema.String),
-  AllowedHeaders: Schema.optionalKey(Schema.Array(Schema.String)),
-  AllowedMethods: Schema.Array(Schema.String),
-  AllowedOrigins: Schema.Array(Schema.String),
-  ExposeHeaders: Schema.optionalKey(Schema.Array(Schema.String)),
-  MaxAgeSeconds: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "CORSRule" });
+export const CORSRule = awsXmlStruct(
+  Schema.Struct({
+    ID: Schema.optionalKey(Schema.String),
+    AllowedHeaders: Schema.optionalKey(awsXmlList(Schema.Array(Schema.String))),
+    AllowedMethods: awsXmlList(Schema.Array(Schema.String)),
+    AllowedOrigins: awsXmlList(Schema.Array(Schema.String)),
+    ExposeHeaders: Schema.optionalKey(awsXmlList(Schema.Array(Schema.String))),
+    MaxAgeSeconds: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "CORSRule" }),
+  {
+    AllowedHeaders: "AllowedHeader",
+    AllowedMethods: "AllowedMethod",
+    AllowedOrigins: "AllowedOrigin",
+    ExposeHeaders: "ExposeHeader",
+  },
+);
 
 export type ServerSideEncryptionByDefault = {
   readonly SSEAlgorithm: ServerSideEncryption;
@@ -826,9 +888,13 @@ export type BlockedEncryptionTypes = {
   readonly EncryptionType?: globalThis.ReadonlyArray<EncryptionType>;
 };
 
-export const BlockedEncryptionTypes = Schema.Struct({
-  EncryptionType: Schema.optionalKey(Schema.Array(EncryptionType)),
-}).annotate({ identifier: "BlockedEncryptionTypes" });
+export const BlockedEncryptionTypes = awsXmlStruct(
+  Schema.Struct({
+    EncryptionType: Schema.optionalKey(
+      awsXmlList(Schema.Array(EncryptionType)),
+    ),
+  }).annotate({ identifier: "BlockedEncryptionTypes" }),
+);
 
 export type ServerSideEncryptionRule = {
   readonly ApplyServerSideEncryptionByDefault?: ServerSideEncryptionByDefault;
@@ -836,31 +902,43 @@ export type ServerSideEncryptionRule = {
   readonly BlockedEncryptionTypes?: BlockedEncryptionTypes;
 };
 
-export const ServerSideEncryptionRule = Schema.Struct({
-  ApplyServerSideEncryptionByDefault: Schema.optionalKey(
-    ServerSideEncryptionByDefault,
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  BlockedEncryptionTypes: Schema.optionalKey(BlockedEncryptionTypes),
-}).annotate({ identifier: "ServerSideEncryptionRule" });
+export const ServerSideEncryptionRule = awsXmlStruct(
+  Schema.Struct({
+    ApplyServerSideEncryptionByDefault: Schema.optionalKey(
+      ServerSideEncryptionByDefault,
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    BlockedEncryptionTypes: Schema.optionalKey(BlockedEncryptionTypes),
+  }).annotate({ identifier: "ServerSideEncryptionRule" }),
+);
 
 export type ServerSideEncryptionConfiguration = {
   readonly Rules: globalThis.ReadonlyArray<ServerSideEncryptionRule>;
 };
 
-export const ServerSideEncryptionConfiguration = Schema.Struct({
-  Rules: Schema.Array(ServerSideEncryptionRule),
-}).annotate({ identifier: "ServerSideEncryptionConfiguration" });
+export const ServerSideEncryptionConfiguration = awsXmlStruct(
+  Schema.Struct({
+    Rules: awsXmlList(Schema.Array(ServerSideEncryptionRule)),
+  }).annotate({ identifier: "ServerSideEncryptionConfiguration" }),
+  {
+    Rules: "Rule",
+  },
+);
 
 export type IntelligentTieringAndOperator = {
   readonly Prefix?: string;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const IntelligentTieringAndOperator = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-}).annotate({ identifier: "IntelligentTieringAndOperator" });
+export const IntelligentTieringAndOperator = awsXmlStruct(
+  Schema.Struct({
+    Prefix: Schema.optionalKey(Schema.String),
+    Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag))),
+  }).annotate({ identifier: "IntelligentTieringAndOperator" }),
+  {
+    Tags: "Tag",
+  },
+);
 
 export type IntelligentTieringFilter = {
   readonly Prefix?: string;
@@ -868,11 +946,13 @@ export type IntelligentTieringFilter = {
   readonly And?: IntelligentTieringAndOperator;
 };
 
-export const IntelligentTieringFilter = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-  Tag: Schema.optionalKey(Tag),
-  And: Schema.optionalKey(IntelligentTieringAndOperator),
-}).annotate({ identifier: "IntelligentTieringFilter" });
+export const IntelligentTieringFilter = awsXmlStruct(
+  Schema.Struct({
+    Prefix: Schema.optionalKey(Schema.String),
+    Tag: Schema.optionalKey(Tag),
+    And: Schema.optionalKey(IntelligentTieringAndOperator),
+  }).annotate({ identifier: "IntelligentTieringFilter" }),
+);
 
 export type IntelligentTieringStatus = "Enabled" | "Disabled";
 
@@ -907,12 +987,17 @@ export type IntelligentTieringConfiguration = {
   readonly Tierings: globalThis.ReadonlyArray<Tiering>;
 };
 
-export const IntelligentTieringConfiguration = Schema.Struct({
-  Id: Schema.String,
-  Filter: Schema.optionalKey(IntelligentTieringFilter),
-  Status: IntelligentTieringStatus,
-  Tierings: Schema.Array(Tiering),
-}).annotate({ identifier: "IntelligentTieringConfiguration" });
+export const IntelligentTieringConfiguration = awsXmlStruct(
+  Schema.Struct({
+    Id: Schema.String,
+    Filter: Schema.optionalKey(IntelligentTieringFilter),
+    Status: IntelligentTieringStatus,
+    Tierings: awsXmlList(Schema.Array(Tiering)),
+  }).annotate({ identifier: "IntelligentTieringConfiguration" }),
+  {
+    Tierings: "Tiering",
+  },
+);
 
 export type InventoryFormat = "CSV" | "ORC" | "Parquet";
 
@@ -940,10 +1025,16 @@ export type InventoryEncryption = {
   readonly SSEKMS?: SSEKMS;
 };
 
-export const InventoryEncryption = Schema.Struct({
-  SSES3: Schema.optionalKey(SSES3),
-  SSEKMS: Schema.optionalKey(SSEKMS),
-}).annotate({ identifier: "InventoryEncryption" });
+export const InventoryEncryption = awsXmlStruct(
+  Schema.Struct({
+    SSES3: Schema.optionalKey(SSES3),
+    SSEKMS: Schema.optionalKey(SSEKMS),
+  }).annotate({ identifier: "InventoryEncryption" }),
+  {
+    SSES3: "SSE-S3",
+    SSEKMS: "SSE-KMS",
+  },
+);
 
 export type InventoryS3BucketDestination = {
   readonly AccountId?: string;
@@ -1053,7 +1144,9 @@ export const InventoryConfiguration = Schema.Struct({
   Filter: Schema.optionalKey(InventoryFilter),
   Id: Schema.String,
   IncludedObjectVersions: InventoryIncludedObjectVersions,
-  OptionalFields: Schema.optionalKey(Schema.Array(InventoryOptionalField)),
+  OptionalFields: Schema.optionalKey(
+    awsXmlList(Schema.Array(InventoryOptionalField), "Field"),
+  ),
   Schedule: InventorySchedule,
 }).annotate({ identifier: "InventoryConfiguration" });
 
@@ -1063,11 +1156,13 @@ export type LifecycleExpiration = {
   readonly ExpiredObjectDeleteMarker?: boolean;
 };
 
-export const LifecycleExpiration = Schema.Struct({
-  Date: Schema.optionalKey(Schema.String.annotate({ format: "date-time" })),
-  Days: Schema.optionalKey(Schema.Finite),
-  ExpiredObjectDeleteMarker: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "LifecycleExpiration" });
+export const LifecycleExpiration = awsXmlStruct(
+  Schema.Struct({
+    Date: Schema.optionalKey(Schema.String.annotate({ format: "date-time" })),
+    Days: Schema.optionalKey(Schema.Finite),
+    ExpiredObjectDeleteMarker: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "LifecycleExpiration" }),
+);
 
 export type LifecycleRuleAndOperator = {
   readonly Prefix?: string;
@@ -1076,12 +1171,17 @@ export type LifecycleRuleAndOperator = {
   readonly ObjectSizeLessThan?: number;
 };
 
-export const LifecycleRuleAndOperator = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-  ObjectSizeGreaterThan: Schema.optionalKey(Schema.Finite),
-  ObjectSizeLessThan: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "LifecycleRuleAndOperator" });
+export const LifecycleRuleAndOperator = awsXmlStruct(
+  Schema.Struct({
+    Prefix: Schema.optionalKey(Schema.String),
+    Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag))),
+    ObjectSizeGreaterThan: Schema.optionalKey(Schema.Finite),
+    ObjectSizeLessThan: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "LifecycleRuleAndOperator" }),
+  {
+    Tags: "Tag",
+  },
+);
 
 export type LifecycleRuleFilter = {
   readonly Prefix?: string;
@@ -1091,13 +1191,15 @@ export type LifecycleRuleFilter = {
   readonly And?: LifecycleRuleAndOperator;
 };
 
-export const LifecycleRuleFilter = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-  Tag: Schema.optionalKey(Tag),
-  ObjectSizeGreaterThan: Schema.optionalKey(Schema.Finite),
-  ObjectSizeLessThan: Schema.optionalKey(Schema.Finite),
-  And: Schema.optionalKey(LifecycleRuleAndOperator),
-}).annotate({ identifier: "LifecycleRuleFilter" });
+export const LifecycleRuleFilter = awsXmlStruct(
+  Schema.Struct({
+    Prefix: Schema.optionalKey(Schema.String),
+    Tag: Schema.optionalKey(Tag),
+    ObjectSizeGreaterThan: Schema.optionalKey(Schema.Finite),
+    ObjectSizeLessThan: Schema.optionalKey(Schema.Finite),
+    And: Schema.optionalKey(LifecycleRuleAndOperator),
+  }).annotate({ identifier: "LifecycleRuleFilter" }),
+);
 
 export type ExpirationStatus = "Enabled" | "Disabled";
 
@@ -1129,11 +1231,13 @@ export type Transition = {
   readonly StorageClass?: TransitionStorageClass;
 };
 
-export const Transition = Schema.Struct({
-  Date: Schema.optionalKey(Schema.String.annotate({ format: "date-time" })),
-  Days: Schema.optionalKey(Schema.Finite),
-  StorageClass: Schema.optionalKey(TransitionStorageClass),
-}).annotate({ identifier: "Transition" });
+export const Transition = awsXmlStruct(
+  Schema.Struct({
+    Date: Schema.optionalKey(Schema.String.annotate({ format: "date-time" })),
+    Days: Schema.optionalKey(Schema.Finite),
+    StorageClass: Schema.optionalKey(TransitionStorageClass),
+  }).annotate({ identifier: "Transition" }),
+);
 
 export type NoncurrentVersionTransition = {
   readonly NoncurrentDays?: number;
@@ -1141,29 +1245,35 @@ export type NoncurrentVersionTransition = {
   readonly NewerNoncurrentVersions?: number;
 };
 
-export const NoncurrentVersionTransition = Schema.Struct({
-  NoncurrentDays: Schema.optionalKey(Schema.Finite),
-  StorageClass: Schema.optionalKey(TransitionStorageClass),
-  NewerNoncurrentVersions: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "NoncurrentVersionTransition" });
+export const NoncurrentVersionTransition = awsXmlStruct(
+  Schema.Struct({
+    NoncurrentDays: Schema.optionalKey(Schema.Finite),
+    StorageClass: Schema.optionalKey(TransitionStorageClass),
+    NewerNoncurrentVersions: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "NoncurrentVersionTransition" }),
+);
 
 export type NoncurrentVersionExpiration = {
   readonly NoncurrentDays?: number;
   readonly NewerNoncurrentVersions?: number;
 };
 
-export const NoncurrentVersionExpiration = Schema.Struct({
-  NoncurrentDays: Schema.optionalKey(Schema.Finite),
-  NewerNoncurrentVersions: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "NoncurrentVersionExpiration" });
+export const NoncurrentVersionExpiration = awsXmlStruct(
+  Schema.Struct({
+    NoncurrentDays: Schema.optionalKey(Schema.Finite),
+    NewerNoncurrentVersions: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "NoncurrentVersionExpiration" }),
+);
 
 export type AbortIncompleteMultipartUpload = {
   readonly DaysAfterInitiation?: number;
 };
 
-export const AbortIncompleteMultipartUpload = Schema.Struct({
-  DaysAfterInitiation: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "AbortIncompleteMultipartUpload" });
+export const AbortIncompleteMultipartUpload = awsXmlStruct(
+  Schema.Struct({
+    DaysAfterInitiation: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "AbortIncompleteMultipartUpload" }),
+);
 
 export type LifecycleRule = {
   readonly Expiration?: LifecycleExpiration;
@@ -1177,21 +1287,29 @@ export type LifecycleRule = {
   readonly AbortIncompleteMultipartUpload?: AbortIncompleteMultipartUpload;
 };
 
-export const LifecycleRule = Schema.Struct({
-  Expiration: Schema.optionalKey(LifecycleExpiration),
-  ID: Schema.optionalKey(Schema.String),
-  Prefix: Schema.optionalKey(Schema.String),
-  Filter: Schema.optionalKey(LifecycleRuleFilter),
-  Status: ExpirationStatus,
-  Transitions: Schema.optionalKey(Schema.Array(Transition)),
-  NoncurrentVersionTransitions: Schema.optionalKey(
-    Schema.Array(NoncurrentVersionTransition),
-  ),
-  NoncurrentVersionExpiration: Schema.optionalKey(NoncurrentVersionExpiration),
-  AbortIncompleteMultipartUpload: Schema.optionalKey(
-    AbortIncompleteMultipartUpload,
-  ),
-}).annotate({ identifier: "LifecycleRule" });
+export const LifecycleRule = awsXmlStruct(
+  Schema.Struct({
+    Expiration: Schema.optionalKey(LifecycleExpiration),
+    ID: Schema.optionalKey(Schema.String),
+    Prefix: Schema.optionalKey(Schema.String),
+    Filter: Schema.optionalKey(LifecycleRuleFilter),
+    Status: ExpirationStatus,
+    Transitions: Schema.optionalKey(awsXmlList(Schema.Array(Transition))),
+    NoncurrentVersionTransitions: Schema.optionalKey(
+      awsXmlList(Schema.Array(NoncurrentVersionTransition)),
+    ),
+    NoncurrentVersionExpiration: Schema.optionalKey(
+      NoncurrentVersionExpiration,
+    ),
+    AbortIncompleteMultipartUpload: Schema.optionalKey(
+      AbortIncompleteMultipartUpload,
+    ),
+  }).annotate({ identifier: "LifecycleRule" }),
+  {
+    Transitions: "Transition",
+    NoncurrentVersionTransitions: "NoncurrentVersionTransition",
+  },
+);
 
 export type TransitionDefaultMinimumObjectSize =
   | "varies_by_storage_class"
@@ -1215,10 +1333,17 @@ export type TargetGrant = {
   readonly Permission?: BucketLogsPermission;
 };
 
-export const TargetGrant = Schema.Struct({
-  Grantee: Schema.optionalKey(Grantee),
-  Permission: Schema.optionalKey(BucketLogsPermission),
-}).annotate({ identifier: "TargetGrant" });
+export const TargetGrant = awsXmlStruct(
+  Schema.Struct({
+    Grantee: Schema.optionalKey(
+      awsXmlNamespace(Grantee, {
+        uri: "http://www.w3.org/2001/XMLSchema-instance",
+        prefix: "xsi",
+      }),
+    ),
+    Permission: Schema.optionalKey(BucketLogsPermission),
+  }).annotate({ identifier: "TargetGrant" }),
+);
 
 export type SimplePrefix = { readonly [x: string]: Schema.Json };
 
@@ -1238,19 +1363,23 @@ export type PartitionedPrefix = {
   readonly PartitionDateSource?: PartitionDateSource;
 };
 
-export const PartitionedPrefix = Schema.Struct({
-  PartitionDateSource: Schema.optionalKey(PartitionDateSource),
-}).annotate({ identifier: "PartitionedPrefix" });
+export const PartitionedPrefix = awsXmlStruct(
+  Schema.Struct({
+    PartitionDateSource: Schema.optionalKey(PartitionDateSource),
+  }).annotate({ identifier: "PartitionedPrefix" }),
+);
 
 export type TargetObjectKeyFormat = {
   readonly SimplePrefix?: SimplePrefix;
   readonly PartitionedPrefix?: PartitionedPrefix;
 };
 
-export const TargetObjectKeyFormat = Schema.Struct({
-  SimplePrefix: Schema.optionalKey(SimplePrefix),
-  PartitionedPrefix: Schema.optionalKey(PartitionedPrefix),
-}).annotate({ identifier: "TargetObjectKeyFormat" });
+export const TargetObjectKeyFormat = awsXmlStruct(
+  Schema.Struct({
+    SimplePrefix: Schema.optionalKey(SimplePrefix),
+    PartitionedPrefix: Schema.optionalKey(PartitionedPrefix),
+  }).annotate({ identifier: "TargetObjectKeyFormat" }),
+);
 
 export type LoggingEnabled = {
   readonly TargetBucket: string;
@@ -1261,7 +1390,9 @@ export type LoggingEnabled = {
 
 export const LoggingEnabled = Schema.Struct({
   TargetBucket: Schema.String,
-  TargetGrants: Schema.optionalKey(Schema.Array(TargetGrant)),
+  TargetGrants: Schema.optionalKey(
+    awsXmlList(Schema.Array(TargetGrant), "Grant"),
+  ),
   TargetPrefix: Schema.String,
   TargetObjectKeyFormat: Schema.optionalKey(TargetObjectKeyFormat),
 }).annotate({ identifier: "LoggingEnabled" });
@@ -1278,21 +1409,25 @@ export type DestinationResult = {
   readonly TableNamespace?: string;
 };
 
-export const DestinationResult = Schema.Struct({
-  TableBucketType: Schema.optionalKey(S3TablesBucketType),
-  TableBucketArn: Schema.optionalKey(Schema.String),
-  TableNamespace: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "DestinationResult" });
+export const DestinationResult = awsXmlStruct(
+  Schema.Struct({
+    TableBucketType: Schema.optionalKey(S3TablesBucketType),
+    TableBucketArn: Schema.optionalKey(Schema.String),
+    TableNamespace: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "DestinationResult" }),
+);
 
 export type ErrorDetails = {
   readonly ErrorCode?: string;
   readonly ErrorMessage?: string;
 };
 
-export const ErrorDetails = Schema.Struct({
-  ErrorCode: Schema.optionalKey(Schema.String),
-  ErrorMessage: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ErrorDetails" });
+export const ErrorDetails = awsXmlStruct(
+  Schema.Struct({
+    ErrorCode: Schema.optionalKey(Schema.String),
+    ErrorMessage: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ErrorDetails" }),
+);
 
 export type JournalTableConfigurationResult = {
   readonly TableStatus: string;
@@ -1412,11 +1547,16 @@ export type MetricsAndOperator = {
   readonly AccessPointArn?: string;
 };
 
-export const MetricsAndOperator = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-  AccessPointArn: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "MetricsAndOperator" });
+export const MetricsAndOperator = awsXmlStruct(
+  Schema.Struct({
+    Prefix: Schema.optionalKey(Schema.String),
+    Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag))),
+    AccessPointArn: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "MetricsAndOperator" }),
+  {
+    Tags: "Tag",
+  },
+);
 
 export type MetricsFilter =
   | { readonly Prefix: string }
@@ -1524,24 +1664,36 @@ export type FilterRule = {
   readonly Value?: string;
 };
 
-export const FilterRule = Schema.Struct({
-  Name: Schema.optionalKey(FilterRuleName),
-  Value: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "FilterRule" });
+export const FilterRule = awsXmlStruct(
+  Schema.Struct({
+    Name: Schema.optionalKey(FilterRuleName),
+    Value: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "FilterRule" }),
+);
 
 export type S3KeyFilter = {
   readonly FilterRules?: globalThis.ReadonlyArray<FilterRule>;
 };
 
-export const S3KeyFilter = Schema.Struct({
-  FilterRules: Schema.optionalKey(Schema.Array(FilterRule)),
-}).annotate({ identifier: "S3KeyFilter" });
+export const S3KeyFilter = awsXmlStruct(
+  Schema.Struct({
+    FilterRules: Schema.optionalKey(awsXmlList(Schema.Array(FilterRule))),
+  }).annotate({ identifier: "S3KeyFilter" }),
+  {
+    FilterRules: "FilterRule",
+  },
+);
 
 export type NotificationConfigurationFilter = { readonly Key?: S3KeyFilter };
 
-export const NotificationConfigurationFilter = Schema.Struct({
-  Key: Schema.optionalKey(S3KeyFilter),
-}).annotate({ identifier: "NotificationConfigurationFilter" });
+export const NotificationConfigurationFilter = awsXmlStruct(
+  Schema.Struct({ Key: Schema.optionalKey(S3KeyFilter) }).annotate({
+    identifier: "NotificationConfigurationFilter",
+  }),
+  {
+    Key: "S3Key",
+  },
+);
 
 export type TopicConfiguration = {
   readonly Id?: string;
@@ -1550,12 +1702,18 @@ export type TopicConfiguration = {
   readonly Filter?: NotificationConfigurationFilter;
 };
 
-export const TopicConfiguration = Schema.Struct({
-  Id: Schema.optionalKey(Schema.String),
-  TopicArn: Schema.String,
-  Events: Schema.Array(Event),
-  Filter: Schema.optionalKey(NotificationConfigurationFilter),
-}).annotate({ identifier: "TopicConfiguration" });
+export const TopicConfiguration = awsXmlStruct(
+  Schema.Struct({
+    Id: Schema.optionalKey(Schema.String),
+    TopicArn: Schema.String,
+    Events: awsXmlList(Schema.Array(Event)),
+    Filter: Schema.optionalKey(NotificationConfigurationFilter),
+  }).annotate({ identifier: "TopicConfiguration" }),
+  {
+    TopicArn: "Topic",
+    Events: "Event",
+  },
+);
 
 export type QueueConfiguration = {
   readonly Id?: string;
@@ -1564,12 +1722,18 @@ export type QueueConfiguration = {
   readonly Filter?: NotificationConfigurationFilter;
 };
 
-export const QueueConfiguration = Schema.Struct({
-  Id: Schema.optionalKey(Schema.String),
-  QueueArn: Schema.String,
-  Events: Schema.Array(Event),
-  Filter: Schema.optionalKey(NotificationConfigurationFilter),
-}).annotate({ identifier: "QueueConfiguration" });
+export const QueueConfiguration = awsXmlStruct(
+  Schema.Struct({
+    Id: Schema.optionalKey(Schema.String),
+    QueueArn: Schema.String,
+    Events: awsXmlList(Schema.Array(Event)),
+    Filter: Schema.optionalKey(NotificationConfigurationFilter),
+  }).annotate({ identifier: "QueueConfiguration" }),
+  {
+    QueueArn: "Queue",
+    Events: "Event",
+  },
+);
 
 export type LambdaFunctionConfiguration = {
   readonly Id?: string;
@@ -1578,12 +1742,18 @@ export type LambdaFunctionConfiguration = {
   readonly Filter?: NotificationConfigurationFilter;
 };
 
-export const LambdaFunctionConfiguration = Schema.Struct({
-  Id: Schema.optionalKey(Schema.String),
-  LambdaFunctionArn: Schema.String,
-  Events: Schema.Array(Event),
-  Filter: Schema.optionalKey(NotificationConfigurationFilter),
-}).annotate({ identifier: "LambdaFunctionConfiguration" });
+export const LambdaFunctionConfiguration = awsXmlStruct(
+  Schema.Struct({
+    Id: Schema.optionalKey(Schema.String),
+    LambdaFunctionArn: Schema.String,
+    Events: awsXmlList(Schema.Array(Event)),
+    Filter: Schema.optionalKey(NotificationConfigurationFilter),
+  }).annotate({ identifier: "LambdaFunctionConfiguration" }),
+  {
+    LambdaFunctionArn: "CloudFunction",
+    Events: "Event",
+  },
+);
 
 export type EventBridgeConfiguration = { readonly [x: string]: Schema.Json };
 
@@ -1604,25 +1774,37 @@ export type OwnershipControls = {
   readonly Rules: globalThis.ReadonlyArray<OwnershipControlsRule>;
 };
 
-export const OwnershipControls = Schema.Struct({
-  Rules: Schema.Array(OwnershipControlsRule),
-}).annotate({ identifier: "OwnershipControls" });
+export const OwnershipControls = awsXmlStruct(
+  Schema.Struct({
+    Rules: awsXmlList(Schema.Array(OwnershipControlsRule)),
+  }).annotate({ identifier: "OwnershipControls" }),
+  {
+    Rules: "Rule",
+  },
+);
 
 export type PolicyStatus = { readonly IsPublic?: boolean };
 
-export const PolicyStatus = Schema.Struct({
-  IsPublic: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "PolicyStatus" });
+export const PolicyStatus = awsXmlStruct(
+  Schema.Struct({ IsPublic: Schema.optionalKey(Schema.Boolean) }).annotate({
+    identifier: "PolicyStatus",
+  }),
+);
 
 export type ReplicationRuleAndOperator = {
   readonly Prefix?: string;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const ReplicationRuleAndOperator = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-}).annotate({ identifier: "ReplicationRuleAndOperator" });
+export const ReplicationRuleAndOperator = awsXmlStruct(
+  Schema.Struct({
+    Prefix: Schema.optionalKey(Schema.String),
+    Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag))),
+  }).annotate({ identifier: "ReplicationRuleAndOperator" }),
+  {
+    Tags: "Tag",
+  },
+);
 
 export type ReplicationRuleFilter = {
   readonly Prefix?: string;
@@ -1630,11 +1812,13 @@ export type ReplicationRuleFilter = {
   readonly And?: ReplicationRuleAndOperator;
 };
 
-export const ReplicationRuleFilter = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-  Tag: Schema.optionalKey(Tag),
-  And: Schema.optionalKey(ReplicationRuleAndOperator),
-}).annotate({ identifier: "ReplicationRuleFilter" });
+export const ReplicationRuleFilter = awsXmlStruct(
+  Schema.Struct({
+    Prefix: Schema.optionalKey(Schema.String),
+    Tag: Schema.optionalKey(Tag),
+    And: Schema.optionalKey(ReplicationRuleAndOperator),
+  }).annotate({ identifier: "ReplicationRuleFilter" }),
+);
 
 export type ReplicationRuleStatus = "Enabled" | "Disabled";
 
@@ -1678,10 +1862,12 @@ export type SourceSelectionCriteria = {
   readonly ReplicaModifications?: ReplicaModifications;
 };
 
-export const SourceSelectionCriteria = Schema.Struct({
-  SseKmsEncryptedObjects: Schema.optionalKey(SseKmsEncryptedObjects),
-  ReplicaModifications: Schema.optionalKey(ReplicaModifications),
-}).annotate({ identifier: "SourceSelectionCriteria" });
+export const SourceSelectionCriteria = awsXmlStruct(
+  Schema.Struct({
+    SseKmsEncryptedObjects: Schema.optionalKey(SseKmsEncryptedObjects),
+    ReplicaModifications: Schema.optionalKey(ReplicaModifications),
+  }).annotate({ identifier: "SourceSelectionCriteria" }),
+);
 
 export type ExistingObjectReplicationStatus = "Enabled" | "Disabled";
 
@@ -1712,9 +1898,11 @@ export const AccessControlTranslation = Schema.Struct({
 
 export type EncryptionConfiguration = { readonly ReplicaKmsKeyID?: string };
 
-export const EncryptionConfiguration = Schema.Struct({
-  ReplicaKmsKeyID: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "EncryptionConfiguration" });
+export const EncryptionConfiguration = awsXmlStruct(
+  Schema.Struct({
+    ReplicaKmsKeyID: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "EncryptionConfiguration" }),
+);
 
 export type ReplicationTimeStatus = "Enabled" | "Disabled";
 
@@ -1725,9 +1913,11 @@ export const ReplicationTimeStatus = Schema.Literals([
 
 export type ReplicationTimeValue = { readonly Minutes?: number };
 
-export const ReplicationTimeValue = Schema.Struct({
-  Minutes: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "ReplicationTimeValue" });
+export const ReplicationTimeValue = awsXmlStruct(
+  Schema.Struct({ Minutes: Schema.optionalKey(Schema.Finite) }).annotate({
+    identifier: "ReplicationTimeValue",
+  }),
+);
 
 export type ReplicationTime = {
   readonly Status: ReplicationTimeStatus;
@@ -1786,9 +1976,11 @@ export type DeleteMarkerReplication = {
   readonly Status?: DeleteMarkerReplicationStatus;
 };
 
-export const DeleteMarkerReplication = Schema.Struct({
-  Status: Schema.optionalKey(DeleteMarkerReplicationStatus),
-}).annotate({ identifier: "DeleteMarkerReplication" });
+export const DeleteMarkerReplication = awsXmlStruct(
+  Schema.Struct({
+    Status: Schema.optionalKey(DeleteMarkerReplicationStatus),
+  }).annotate({ identifier: "DeleteMarkerReplication" }),
+);
 
 export type ReplicationRule = {
   readonly ID?: string;
@@ -1819,10 +2011,15 @@ export type ReplicationConfiguration = {
   readonly Rules: globalThis.ReadonlyArray<ReplicationRule>;
 };
 
-export const ReplicationConfiguration = Schema.Struct({
-  Role: Schema.String,
-  Rules: Schema.Array(ReplicationRule),
-}).annotate({ identifier: "ReplicationConfiguration" });
+export const ReplicationConfiguration = awsXmlStruct(
+  Schema.Struct({
+    Role: Schema.String,
+    Rules: awsXmlList(Schema.Array(ReplicationRule)),
+  }).annotate({ identifier: "ReplicationConfiguration" }),
+  {
+    Rules: "Rule",
+  },
+);
 
 export type Payer = "Requester" | "BucketOwner";
 
@@ -1881,10 +2078,12 @@ export type Condition = {
   readonly KeyPrefixEquals?: string;
 };
 
-export const Condition = Schema.Struct({
-  HttpErrorCodeReturnedEquals: Schema.optionalKey(Schema.String),
-  KeyPrefixEquals: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "Condition" });
+export const Condition = awsXmlStruct(
+  Schema.Struct({
+    HttpErrorCodeReturnedEquals: Schema.optionalKey(Schema.String),
+    KeyPrefixEquals: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "Condition" }),
+);
 
 export type Redirect = {
   readonly HostName?: string;
@@ -1894,13 +2093,15 @@ export type Redirect = {
   readonly ReplaceKeyWith?: string;
 };
 
-export const Redirect = Schema.Struct({
-  HostName: Schema.optionalKey(Schema.String),
-  HttpRedirectCode: Schema.optionalKey(Schema.String),
-  Protocol: Schema.optionalKey(Protocol),
-  ReplaceKeyPrefixWith: Schema.optionalKey(Schema.String),
-  ReplaceKeyWith: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "Redirect" });
+export const Redirect = awsXmlStruct(
+  Schema.Struct({
+    HostName: Schema.optionalKey(Schema.String),
+    HttpRedirectCode: Schema.optionalKey(Schema.String),
+    Protocol: Schema.optionalKey(Protocol),
+    ReplaceKeyPrefixWith: Schema.optionalKey(Schema.String),
+    ReplaceKeyWith: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "Redirect" }),
+);
 
 export type RoutingRule = {
   readonly Condition?: Condition;
@@ -1962,19 +2163,21 @@ export type Checksum = {
   readonly ChecksumType?: ChecksumType;
 };
 
-export const Checksum = Schema.Struct({
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-}).annotate({ identifier: "Checksum" });
+export const Checksum = awsXmlStruct(
+  Schema.Struct({
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+  }).annotate({ identifier: "Checksum" }),
+);
 
 export type ObjectPart = {
   readonly PartNumber?: number;
@@ -1991,20 +2194,22 @@ export type ObjectPart = {
   readonly ChecksumXXHASH128?: string;
 };
 
-export const ObjectPart = Schema.Struct({
-  PartNumber: Schema.optionalKey(Schema.Finite),
-  Size: Schema.optionalKey(Schema.Finite),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "ObjectPart" });
+export const ObjectPart = awsXmlStruct(
+  Schema.Struct({
+    PartNumber: Schema.optionalKey(Schema.Finite),
+    Size: Schema.optionalKey(Schema.Finite),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "ObjectPart" }),
+);
 
 export type GetObjectAttributesParts = {
   readonly TotalPartsCount?: number;
@@ -2015,22 +2220,30 @@ export type GetObjectAttributesParts = {
   readonly Parts?: globalThis.ReadonlyArray<ObjectPart>;
 };
 
-export const GetObjectAttributesParts = Schema.Struct({
-  TotalPartsCount: Schema.optionalKey(Schema.Finite),
-  PartNumberMarker: Schema.optionalKey(Schema.String),
-  NextPartNumberMarker: Schema.optionalKey(Schema.String),
-  MaxParts: Schema.optionalKey(Schema.Finite),
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  Parts: Schema.optionalKey(Schema.Array(ObjectPart)),
-}).annotate({ identifier: "GetObjectAttributesParts" });
+export const GetObjectAttributesParts = awsXmlStruct(
+  Schema.Struct({
+    TotalPartsCount: Schema.optionalKey(Schema.Finite),
+    PartNumberMarker: Schema.optionalKey(Schema.String),
+    NextPartNumberMarker: Schema.optionalKey(Schema.String),
+    MaxParts: Schema.optionalKey(Schema.Finite),
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    Parts: Schema.optionalKey(awsXmlList(Schema.Array(ObjectPart))),
+  }).annotate({ identifier: "GetObjectAttributesParts" }),
+  {
+    TotalPartsCount: "PartsCount",
+    Parts: "Part",
+  },
+);
 
 export type ObjectLockLegalHold = {
   readonly Status?: ObjectLockLegalHoldStatus;
 };
 
-export const ObjectLockLegalHold = Schema.Struct({
-  Status: Schema.optionalKey(ObjectLockLegalHoldStatus),
-}).annotate({ identifier: "ObjectLockLegalHold" });
+export const ObjectLockLegalHold = awsXmlStruct(
+  Schema.Struct({
+    Status: Schema.optionalKey(ObjectLockLegalHoldStatus),
+  }).annotate({ identifier: "ObjectLockLegalHold" }),
+);
 
 export type ObjectLockEnabled = "Enabled";
 
@@ -2050,10 +2263,12 @@ export type EventHoldDuration = {
   readonly Years?: number;
 };
 
-export const EventHoldDuration = Schema.Struct({
-  Days: Schema.optionalKey(Schema.Finite),
-  Years: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "EventHoldDuration" });
+export const EventHoldDuration = awsXmlStruct(
+  Schema.Struct({
+    Days: Schema.optionalKey(Schema.Finite),
+    Years: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "EventHoldDuration" }),
+);
 
 export type DefaultRetention = {
   readonly Mode?: ObjectLockRetentionMode;
@@ -2062,28 +2277,34 @@ export type DefaultRetention = {
   readonly DefaultEventHold?: EventHoldDuration;
 };
 
-export const DefaultRetention = Schema.Struct({
-  Mode: Schema.optionalKey(ObjectLockRetentionMode),
-  Days: Schema.optionalKey(Schema.Finite),
-  Years: Schema.optionalKey(Schema.Finite),
-  DefaultEventHold: Schema.optionalKey(EventHoldDuration),
-}).annotate({ identifier: "DefaultRetention" });
+export const DefaultRetention = awsXmlStruct(
+  Schema.Struct({
+    Mode: Schema.optionalKey(ObjectLockRetentionMode),
+    Days: Schema.optionalKey(Schema.Finite),
+    Years: Schema.optionalKey(Schema.Finite),
+    DefaultEventHold: Schema.optionalKey(EventHoldDuration),
+  }).annotate({ identifier: "DefaultRetention" }),
+);
 
 export type ObjectLockRule = { readonly DefaultRetention?: DefaultRetention };
 
-export const ObjectLockRule = Schema.Struct({
-  DefaultRetention: Schema.optionalKey(DefaultRetention),
-}).annotate({ identifier: "ObjectLockRule" });
+export const ObjectLockRule = awsXmlStruct(
+  Schema.Struct({
+    DefaultRetention: Schema.optionalKey(DefaultRetention),
+  }).annotate({ identifier: "ObjectLockRule" }),
+);
 
 export type ObjectLockConfiguration = {
   readonly ObjectLockEnabled?: ObjectLockEnabled;
   readonly Rule?: ObjectLockRule;
 };
 
-export const ObjectLockConfiguration = Schema.Struct({
-  ObjectLockEnabled: Schema.optionalKey(ObjectLockEnabled),
-  Rule: Schema.optionalKey(ObjectLockRule),
-}).annotate({ identifier: "ObjectLockConfiguration" });
+export const ObjectLockConfiguration = awsXmlStruct(
+  Schema.Struct({
+    ObjectLockEnabled: Schema.optionalKey(ObjectLockEnabled),
+    Rule: Schema.optionalKey(ObjectLockRule),
+  }).annotate({ identifier: "ObjectLockConfiguration" }),
+);
 
 export type ObjectLockRetention = {
   readonly Mode?: ObjectLockRetentionMode;
@@ -2092,14 +2313,16 @@ export type ObjectLockRetention = {
   readonly EventHoldDuration?: EventHoldDuration;
 };
 
-export const ObjectLockRetention = Schema.Struct({
-  Mode: Schema.optionalKey(ObjectLockRetentionMode),
-  RetainUntilDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  EventHold: Schema.optionalKey(ObjectLockEventHold),
-  EventHoldDuration: Schema.optionalKey(EventHoldDuration),
-}).annotate({ identifier: "ObjectLockRetention" });
+export const ObjectLockRetention = awsXmlStruct(
+  Schema.Struct({
+    Mode: Schema.optionalKey(ObjectLockRetentionMode),
+    RetainUntilDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    EventHold: Schema.optionalKey(ObjectLockEventHold),
+    EventHoldDuration: Schema.optionalKey(EventHoldDuration),
+  }).annotate({ identifier: "ObjectLockRetention" }),
+);
 
 export type PublicAccessBlockConfiguration = {
   readonly BlockPublicAcls?: boolean;
@@ -2108,12 +2331,14 @@ export type PublicAccessBlockConfiguration = {
   readonly RestrictPublicBuckets?: boolean;
 };
 
-export const PublicAccessBlockConfiguration = Schema.Struct({
-  BlockPublicAcls: Schema.optionalKey(Schema.Boolean),
-  IgnorePublicAcls: Schema.optionalKey(Schema.Boolean),
-  BlockPublicPolicy: Schema.optionalKey(Schema.Boolean),
-  RestrictPublicBuckets: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "PublicAccessBlockConfiguration" });
+export const PublicAccessBlockConfiguration = awsXmlStruct(
+  Schema.Struct({
+    BlockPublicAcls: Schema.optionalKey(Schema.Boolean),
+    IgnorePublicAcls: Schema.optionalKey(Schema.Boolean),
+    BlockPublicPolicy: Schema.optionalKey(Schema.Boolean),
+    RestrictPublicBuckets: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "PublicAccessBlockConfiguration" }),
+);
 
 export type ArchiveStatus = "ARCHIVE_ACCESS" | "DEEP_ARCHIVE_ACCESS";
 
@@ -2129,32 +2354,34 @@ export type Bucket = {
   readonly BucketArn?: string;
 };
 
-export const Bucket = Schema.Struct({
-  Name: Schema.optionalKey(Schema.String),
-  CreationDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  BucketRegion: Schema.optionalKey(Schema.String),
-  BucketArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const Bucket = awsXmlStruct(
+  Schema.Struct({
+    Name: Schema.optionalKey(Schema.String),
+    CreationDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    BucketRegion: Schema.optionalKey(Schema.String),
+    BucketArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:[^:]+:(s3|s3express):", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^arn:[^:]+:(s3|s3express):",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "Bucket" });
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^arn:[^:]+:(s3|s3express):", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^arn:[^:]+:(s3|s3express):",
+          }),
+        ),
+    ),
+  }).annotate({ identifier: "Bucket" }),
+);
 
 export type EncodingType = "url";
 
@@ -2164,10 +2391,12 @@ export const EncodingType = Schema.Literal("url").annotate({
 
 export type Initiator = { readonly ID?: string; readonly DisplayName?: string };
 
-export const Initiator = Schema.Struct({
-  ID: Schema.optionalKey(Schema.String),
-  DisplayName: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "Initiator" });
+export const Initiator = awsXmlStruct(
+  Schema.Struct({
+    ID: Schema.optionalKey(Schema.String),
+    DisplayName: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "Initiator" }),
+);
 
 export type MultipartUpload = {
   readonly UploadId?: string;
@@ -2180,30 +2409,34 @@ export type MultipartUpload = {
   readonly ChecksumType?: ChecksumType;
 };
 
-export const MultipartUpload = Schema.Struct({
-  UploadId: Schema.optionalKey(Schema.String),
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const MultipartUpload = awsXmlStruct(
+  Schema.Struct({
+    UploadId: Schema.optionalKey(Schema.String),
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
     ),
-  ),
-  Initiated: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  StorageClass: Schema.optionalKey(StorageClass),
-  Owner: Schema.optionalKey(Owner),
-  Initiator: Schema.optionalKey(Initiator),
-  ChecksumAlgorithm: Schema.optionalKey(ChecksumAlgorithm),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-}).annotate({ identifier: "MultipartUpload" });
+    Initiated: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    StorageClass: Schema.optionalKey(StorageClass),
+    Owner: Schema.optionalKey(Owner),
+    Initiator: Schema.optionalKey(Initiator),
+    ChecksumAlgorithm: Schema.optionalKey(ChecksumAlgorithm),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+  }).annotate({ identifier: "MultipartUpload" }),
+);
 
 export type CommonPrefix = { readonly Prefix?: string };
 
-export const CommonPrefix = Schema.Struct({
-  Prefix: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "CommonPrefix" });
+export const CommonPrefix = awsXmlStruct(
+  Schema.Struct({ Prefix: Schema.optionalKey(Schema.String) }).annotate({
+    identifier: "CommonPrefix",
+  }),
+);
 
 export type AnnotationEntry = {
   readonly AnnotationName: string;
@@ -2218,7 +2451,9 @@ export const AnnotationEntry = Schema.Struct({
   AnnotationName: Schema.String,
   LastModified: Schema.String.annotate({ format: "date-time" }),
   ETag: Schema.optionalKey(Schema.String),
-  ChecksumAlgorithm: Schema.optionalKey(Schema.Array(ChecksumAlgorithm)),
+  ChecksumAlgorithm: Schema.optionalKey(
+    awsXmlList(Schema.Array(ChecksumAlgorithm)),
+  ),
   Size: Schema.Finite,
   ReplicationStatus: Schema.optionalKey(ReplicationStatus),
 }).annotate({ identifier: "AnnotationEntry" });
@@ -2240,12 +2475,14 @@ export type RestoreStatus = {
   readonly RestoreExpiryDate?: string;
 };
 
-export const RestoreStatus = Schema.Struct({
-  IsRestoreInProgress: Schema.optionalKey(Schema.Boolean),
-  RestoreExpiryDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "RestoreStatus" });
+export const RestoreStatus = awsXmlStruct(
+  Schema.Struct({
+    IsRestoreInProgress: Schema.optionalKey(Schema.Boolean),
+    RestoreExpiryDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }).annotate({ identifier: "RestoreStatus" }),
+);
 
 export type ObjectVersion = {
   readonly ETag?: string;
@@ -2261,27 +2498,31 @@ export type ObjectVersion = {
   readonly RestoreStatus?: RestoreStatus;
 };
 
-export const ObjectVersion = Schema.Struct({
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumAlgorithm: Schema.optionalKey(Schema.Array(ChecksumAlgorithm)),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  Size: Schema.optionalKey(Schema.Finite),
-  StorageClass: Schema.optionalKey(ObjectVersionStorageClass),
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const ObjectVersion = awsXmlStruct(
+  Schema.Struct({
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumAlgorithm: Schema.optionalKey(
+      awsXmlList(Schema.Array(ChecksumAlgorithm)),
     ),
-  ),
-  VersionId: Schema.optionalKey(Schema.String),
-  IsLatest: Schema.optionalKey(Schema.Boolean),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  Owner: Schema.optionalKey(Owner),
-  RestoreStatus: Schema.optionalKey(RestoreStatus),
-}).annotate({ identifier: "ObjectVersion" });
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    Size: Schema.optionalKey(Schema.Finite),
+    StorageClass: Schema.optionalKey(ObjectVersionStorageClass),
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
+    ),
+    VersionId: Schema.optionalKey(Schema.String),
+    IsLatest: Schema.optionalKey(Schema.Boolean),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    Owner: Schema.optionalKey(Owner),
+    RestoreStatus: Schema.optionalKey(RestoreStatus),
+  }).annotate({ identifier: "ObjectVersion" }),
+);
 
 export type DeleteMarkerEntry = {
   readonly Owner?: Owner;
@@ -2291,21 +2532,23 @@ export type DeleteMarkerEntry = {
   readonly LastModified?: string;
 };
 
-export const DeleteMarkerEntry = Schema.Struct({
-  Owner: Schema.optionalKey(Owner),
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const DeleteMarkerEntry = awsXmlStruct(
+  Schema.Struct({
+    Owner: Schema.optionalKey(Owner),
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
     ),
-  ),
-  VersionId: Schema.optionalKey(Schema.String),
-  IsLatest: Schema.optionalKey(Schema.Boolean),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "DeleteMarkerEntry" });
+    VersionId: Schema.optionalKey(Schema.String),
+    IsLatest: Schema.optionalKey(Schema.Boolean),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }).annotate({ identifier: "DeleteMarkerEntry" }),
+);
 
 export type ObjectStorageClass =
   | "STANDARD"
@@ -2354,25 +2597,29 @@ export type ObjectShape = {
   readonly RestoreStatus?: RestoreStatus;
 };
 
-export const ObjectShape = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const ObjectShape = awsXmlStruct(
+  Schema.Struct({
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
     ),
-  ),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumAlgorithm: Schema.optionalKey(Schema.Array(ChecksumAlgorithm)),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  Size: Schema.optionalKey(Schema.Finite),
-  StorageClass: Schema.optionalKey(ObjectStorageClass),
-  Owner: Schema.optionalKey(Owner),
-  RestoreStatus: Schema.optionalKey(RestoreStatus),
-}).annotate({ identifier: "ObjectShape" });
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumAlgorithm: Schema.optionalKey(
+      awsXmlList(Schema.Array(ChecksumAlgorithm)),
+    ),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    Size: Schema.optionalKey(Schema.Finite),
+    StorageClass: Schema.optionalKey(ObjectStorageClass),
+    Owner: Schema.optionalKey(Owner),
+    RestoreStatus: Schema.optionalKey(RestoreStatus),
+  }).annotate({ identifier: "ObjectShape" }),
+);
 
 export type Part = {
   readonly PartNumber?: number;
@@ -2391,64 +2638,85 @@ export type Part = {
   readonly ChecksumXXHASH128?: string;
 };
 
-export const Part = Schema.Struct({
-  PartNumber: Schema.optionalKey(Schema.Finite),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ETag: Schema.optionalKey(Schema.String),
-  Size: Schema.optionalKey(Schema.Finite),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "Part" });
+export const Part = awsXmlStruct(
+  Schema.Struct({
+    PartNumber: Schema.optionalKey(Schema.Finite),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ETag: Schema.optionalKey(Schema.String),
+    Size: Schema.optionalKey(Schema.Finite),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "Part" }),
+);
 
 export type AccelerateConfiguration = {
   readonly Status?: BucketAccelerateStatus;
 };
 
-export const AccelerateConfiguration = Schema.Struct({
-  Status: Schema.optionalKey(BucketAccelerateStatus),
-}).annotate({ identifier: "AccelerateConfiguration" });
+export const AccelerateConfiguration = awsXmlStruct(
+  Schema.Struct({
+    Status: Schema.optionalKey(BucketAccelerateStatus),
+  }).annotate({ identifier: "AccelerateConfiguration" }),
+);
 
 export type AccessControlPolicy = {
   readonly Grants?: globalThis.ReadonlyArray<Grant>;
   readonly Owner?: Owner;
 };
 
-export const AccessControlPolicy = Schema.Struct({
-  Grants: Schema.optionalKey(Schema.Array(Grant)),
-  Owner: Schema.optionalKey(Owner),
-}).annotate({ identifier: "AccessControlPolicy" });
+export const AccessControlPolicy = awsXmlStruct(
+  Schema.Struct({
+    Grants: Schema.optionalKey(awsXmlList(Schema.Array(Grant), "Grant")),
+    Owner: Schema.optionalKey(Owner),
+  }).annotate({ identifier: "AccessControlPolicy" }),
+  {
+    Grants: "AccessControlList",
+  },
+);
 
 export type CORSConfiguration = {
   readonly CORSRules: globalThis.ReadonlyArray<CORSRule>;
 };
 
-export const CORSConfiguration = Schema.Struct({
-  CORSRules: Schema.Array(CORSRule),
-}).annotate({ identifier: "CORSConfiguration" });
+export const CORSConfiguration = awsXmlStruct(
+  Schema.Struct({ CORSRules: awsXmlList(Schema.Array(CORSRule)) }).annotate({
+    identifier: "CORSConfiguration",
+  }),
+  {
+    CORSRules: "CORSRule",
+  },
+);
 
 export type BucketLifecycleConfiguration = {
   readonly Rules: globalThis.ReadonlyArray<LifecycleRule>;
 };
 
-export const BucketLifecycleConfiguration = Schema.Struct({
-  Rules: Schema.Array(LifecycleRule),
-}).annotate({ identifier: "BucketLifecycleConfiguration" });
+export const BucketLifecycleConfiguration = awsXmlStruct(
+  Schema.Struct({ Rules: awsXmlList(Schema.Array(LifecycleRule)) }).annotate({
+    identifier: "BucketLifecycleConfiguration",
+  }),
+  {
+    Rules: "Rule",
+  },
+);
 
 export type BucketLoggingStatus = { readonly LoggingEnabled?: LoggingEnabled };
 
-export const BucketLoggingStatus = Schema.Struct({
-  LoggingEnabled: Schema.optionalKey(LoggingEnabled),
-}).annotate({ identifier: "BucketLoggingStatus" });
+export const BucketLoggingStatus = awsXmlStruct(
+  Schema.Struct({
+    LoggingEnabled: Schema.optionalKey(LoggingEnabled),
+  }).annotate({ identifier: "BucketLoggingStatus" }),
+);
 
 export type NotificationConfiguration = {
   readonly TopicConfigurations?: globalThis.ReadonlyArray<TopicConfiguration>;
@@ -2457,14 +2725,25 @@ export type NotificationConfiguration = {
   readonly EventBridgeConfiguration?: EventBridgeConfiguration;
 };
 
-export const NotificationConfiguration = Schema.Struct({
-  TopicConfigurations: Schema.optionalKey(Schema.Array(TopicConfiguration)),
-  QueueConfigurations: Schema.optionalKey(Schema.Array(QueueConfiguration)),
-  LambdaFunctionConfigurations: Schema.optionalKey(
-    Schema.Array(LambdaFunctionConfiguration),
-  ),
-  EventBridgeConfiguration: Schema.optionalKey(EventBridgeConfiguration),
-}).annotate({ identifier: "NotificationConfiguration" });
+export const NotificationConfiguration = awsXmlStruct(
+  Schema.Struct({
+    TopicConfigurations: Schema.optionalKey(
+      awsXmlList(Schema.Array(TopicConfiguration)),
+    ),
+    QueueConfigurations: Schema.optionalKey(
+      awsXmlList(Schema.Array(QueueConfiguration)),
+    ),
+    LambdaFunctionConfigurations: Schema.optionalKey(
+      awsXmlList(Schema.Array(LambdaFunctionConfiguration)),
+    ),
+    EventBridgeConfiguration: Schema.optionalKey(EventBridgeConfiguration),
+  }).annotate({ identifier: "NotificationConfiguration" }),
+  {
+    TopicConfigurations: "TopicConfiguration",
+    QueueConfigurations: "QueueConfiguration",
+    LambdaFunctionConfigurations: "CloudFunctionConfiguration",
+  },
+);
 
 export type RequestPaymentConfiguration = { readonly Payer: Payer };
 
@@ -2474,9 +2753,9 @@ export const RequestPaymentConfiguration = Schema.Struct({
 
 export type Tagging = { readonly TagSet: globalThis.ReadonlyArray<Tag> };
 
-export const Tagging = Schema.Struct({ TagSet: Schema.Array(Tag) }).annotate({
-  identifier: "Tagging",
-});
+export const Tagging = Schema.Struct({
+  TagSet: awsXmlList(Schema.Array(Tag), "Tag"),
+}).annotate({ identifier: "Tagging" });
 
 export type MFADelete = "Enabled" | "Disabled";
 
@@ -2489,10 +2768,15 @@ export type VersioningConfiguration = {
   readonly Status?: BucketVersioningStatus;
 };
 
-export const VersioningConfiguration = Schema.Struct({
-  MFADelete: Schema.optionalKey(MFADelete),
-  Status: Schema.optionalKey(BucketVersioningStatus),
-}).annotate({ identifier: "VersioningConfiguration" });
+export const VersioningConfiguration = awsXmlStruct(
+  Schema.Struct({
+    MFADelete: Schema.optionalKey(MFADelete),
+    Status: Schema.optionalKey(BucketVersioningStatus),
+  }).annotate({ identifier: "VersioningConfiguration" }),
+  {
+    MFADelete: "MfaDelete",
+  },
+);
 
 export type WebsiteConfiguration = {
   readonly ErrorDocument?: ErrorDocument;
@@ -2501,12 +2785,16 @@ export type WebsiteConfiguration = {
   readonly RoutingRules?: globalThis.ReadonlyArray<RoutingRule>;
 };
 
-export const WebsiteConfiguration = Schema.Struct({
-  ErrorDocument: Schema.optionalKey(ErrorDocument),
-  IndexDocument: Schema.optionalKey(IndexDocument),
-  RedirectAllRequestsTo: Schema.optionalKey(RedirectAllRequestsTo),
-  RoutingRules: Schema.optionalKey(Schema.Array(RoutingRule)),
-}).annotate({ identifier: "WebsiteConfiguration" });
+export const WebsiteConfiguration = awsXmlStruct(
+  Schema.Struct({
+    ErrorDocument: Schema.optionalKey(ErrorDocument),
+    IndexDocument: Schema.optionalKey(IndexDocument),
+    RedirectAllRequestsTo: Schema.optionalKey(RedirectAllRequestsTo),
+    RoutingRules: Schema.optionalKey(
+      awsXmlList(Schema.Array(RoutingRule), "RoutingRule"),
+    ),
+  }).annotate({ identifier: "WebsiteConfiguration" }),
+);
 
 export type Tier = "Standard" | "Bulk" | "Expedited";
 
@@ -2544,15 +2832,17 @@ export type CSVInput = {
   readonly AllowQuotedRecordDelimiter?: boolean;
 };
 
-export const CSVInput = Schema.Struct({
-  FileHeaderInfo: Schema.optionalKey(FileHeaderInfo),
-  Comments: Schema.optionalKey(Schema.String),
-  QuoteEscapeCharacter: Schema.optionalKey(Schema.String),
-  RecordDelimiter: Schema.optionalKey(Schema.String),
-  FieldDelimiter: Schema.optionalKey(Schema.String),
-  QuoteCharacter: Schema.optionalKey(Schema.String),
-  AllowQuotedRecordDelimiter: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "CSVInput" });
+export const CSVInput = awsXmlStruct(
+  Schema.Struct({
+    FileHeaderInfo: Schema.optionalKey(FileHeaderInfo),
+    Comments: Schema.optionalKey(Schema.String),
+    QuoteEscapeCharacter: Schema.optionalKey(Schema.String),
+    RecordDelimiter: Schema.optionalKey(Schema.String),
+    FieldDelimiter: Schema.optionalKey(Schema.String),
+    QuoteCharacter: Schema.optionalKey(Schema.String),
+    AllowQuotedRecordDelimiter: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "CSVInput" }),
+);
 
 export type CompressionType = "NONE" | "GZIP" | "BZIP2";
 
@@ -2570,9 +2860,11 @@ export const JSONType = Schema.Literals(["DOCUMENT", "LINES"]).annotate({
 
 export type JSONInput = { readonly Type?: JSONType };
 
-export const JSONInput = Schema.Struct({
-  Type: Schema.optionalKey(JSONType),
-}).annotate({ identifier: "JSONInput" });
+export const JSONInput = awsXmlStruct(
+  Schema.Struct({ Type: Schema.optionalKey(JSONType) }).annotate({
+    identifier: "JSONInput",
+  }),
+);
 
 export type ParquetInput = { readonly [x: string]: Schema.Json };
 
@@ -2588,12 +2880,14 @@ export type InputSerialization = {
   readonly Parquet?: ParquetInput;
 };
 
-export const InputSerialization = Schema.Struct({
-  CSV: Schema.optionalKey(CSVInput),
-  CompressionType: Schema.optionalKey(CompressionType),
-  JSON: Schema.optionalKey(JSONInput),
-  Parquet: Schema.optionalKey(ParquetInput),
-}).annotate({ identifier: "InputSerialization" });
+export const InputSerialization = awsXmlStruct(
+  Schema.Struct({
+    CSV: Schema.optionalKey(CSVInput),
+    CompressionType: Schema.optionalKey(CompressionType),
+    JSON: Schema.optionalKey(JSONInput),
+    Parquet: Schema.optionalKey(ParquetInput),
+  }).annotate({ identifier: "InputSerialization" }),
+);
 
 export type ExpressionType = "SQL";
 
@@ -2615,29 +2909,35 @@ export type CSVOutput = {
   readonly QuoteCharacter?: string;
 };
 
-export const CSVOutput = Schema.Struct({
-  QuoteFields: Schema.optionalKey(QuoteFields),
-  QuoteEscapeCharacter: Schema.optionalKey(Schema.String),
-  RecordDelimiter: Schema.optionalKey(Schema.String),
-  FieldDelimiter: Schema.optionalKey(Schema.String),
-  QuoteCharacter: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "CSVOutput" });
+export const CSVOutput = awsXmlStruct(
+  Schema.Struct({
+    QuoteFields: Schema.optionalKey(QuoteFields),
+    QuoteEscapeCharacter: Schema.optionalKey(Schema.String),
+    RecordDelimiter: Schema.optionalKey(Schema.String),
+    FieldDelimiter: Schema.optionalKey(Schema.String),
+    QuoteCharacter: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "CSVOutput" }),
+);
 
 export type JSONOutput = { readonly RecordDelimiter?: string };
 
-export const JSONOutput = Schema.Struct({
-  RecordDelimiter: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "JSONOutput" });
+export const JSONOutput = awsXmlStruct(
+  Schema.Struct({
+    RecordDelimiter: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "JSONOutput" }),
+);
 
 export type OutputSerialization = {
   readonly CSV?: CSVOutput;
   readonly JSON?: JSONOutput;
 };
 
-export const OutputSerialization = Schema.Struct({
-  CSV: Schema.optionalKey(CSVOutput),
-  JSON: Schema.optionalKey(JSONOutput),
-}).annotate({ identifier: "OutputSerialization" });
+export const OutputSerialization = awsXmlStruct(
+  Schema.Struct({
+    CSV: Schema.optionalKey(CSVOutput),
+    JSON: Schema.optionalKey(JSONOutput),
+  }).annotate({ identifier: "OutputSerialization" }),
+);
 
 export type SelectParameters = {
   readonly InputSerialization: InputSerialization;
@@ -2667,10 +2967,12 @@ export const Encryption = Schema.Struct({
 
 export type MetadataEntry = { readonly Name?: string; readonly Value?: string };
 
-export const MetadataEntry = Schema.Struct({
-  Name: Schema.optionalKey(Schema.String),
-  Value: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "MetadataEntry" });
+export const MetadataEntry = awsXmlStruct(
+  Schema.Struct({
+    Name: Schema.optionalKey(Schema.String),
+    Value: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "MetadataEntry" }),
+);
 
 export type S3Location = {
   readonly BucketName: string;
@@ -2688,17 +2990,23 @@ export const S3Location = Schema.Struct({
   Prefix: Schema.String,
   Encryption: Schema.optionalKey(Encryption),
   CannedACL: Schema.optionalKey(ObjectCannedACL),
-  AccessControlList: Schema.optionalKey(Schema.Array(Grant)),
+  AccessControlList: Schema.optionalKey(
+    awsXmlList(Schema.Array(Grant), "Grant"),
+  ),
   Tagging: Schema.optionalKey(Tagging),
-  UserMetadata: Schema.optionalKey(Schema.Array(MetadataEntry)),
+  UserMetadata: Schema.optionalKey(
+    awsXmlList(Schema.Array(MetadataEntry), "MetadataEntry"),
+  ),
   StorageClass: Schema.optionalKey(StorageClass),
 }).annotate({ identifier: "S3Location" });
 
 export type OutputLocation = { readonly S3?: S3Location };
 
-export const OutputLocation = Schema.Struct({
-  S3: Schema.optionalKey(S3Location),
-}).annotate({ identifier: "OutputLocation" });
+export const OutputLocation = awsXmlStruct(
+  Schema.Struct({ S3: Schema.optionalKey(S3Location) }).annotate({
+    identifier: "OutputLocation",
+  }),
+);
 
 export type RestoreRequest = {
   readonly Days?: number;
@@ -2710,36 +3018,44 @@ export type RestoreRequest = {
   readonly OutputLocation?: OutputLocation;
 };
 
-export const RestoreRequest = Schema.Struct({
-  Days: Schema.optionalKey(Schema.Finite),
-  GlacierJobParameters: Schema.optionalKey(GlacierJobParameters),
-  Type: Schema.optionalKey(RestoreRequestType),
-  Tier: Schema.optionalKey(Tier),
-  Description: Schema.optionalKey(Schema.String),
-  SelectParameters: Schema.optionalKey(SelectParameters),
-  OutputLocation: Schema.optionalKey(OutputLocation),
-}).annotate({ identifier: "RestoreRequest" });
+export const RestoreRequest = awsXmlStruct(
+  Schema.Struct({
+    Days: Schema.optionalKey(Schema.Finite),
+    GlacierJobParameters: Schema.optionalKey(GlacierJobParameters),
+    Type: Schema.optionalKey(RestoreRequestType),
+    Tier: Schema.optionalKey(Tier),
+    Description: Schema.optionalKey(Schema.String),
+    SelectParameters: Schema.optionalKey(SelectParameters),
+    OutputLocation: Schema.optionalKey(OutputLocation),
+  }).annotate({ identifier: "RestoreRequest" }),
+);
 
 export type RequestProgress = { readonly Enabled?: boolean };
 
-export const RequestProgress = Schema.Struct({
-  Enabled: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "RequestProgress" });
+export const RequestProgress = awsXmlStruct(
+  Schema.Struct({ Enabled: Schema.optionalKey(Schema.Boolean) }).annotate({
+    identifier: "RequestProgress",
+  }),
+);
 
 export type ScanRange = { readonly Start?: number; readonly End?: number };
 
-export const ScanRange = Schema.Struct({
-  Start: Schema.optionalKey(Schema.Finite),
-  End: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "ScanRange" });
+export const ScanRange = awsXmlStruct(
+  Schema.Struct({
+    Start: Schema.optionalKey(Schema.Finite),
+    End: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "ScanRange" }),
+);
 
 export type RecordsEvent = { readonly Payload?: globalThis.Uint8Array };
 
-export const RecordsEvent = Schema.Struct({
-  Payload: Schema.optionalKey(
-    Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
-  ),
-}).annotate({ identifier: "RecordsEvent" });
+export const RecordsEvent = awsXmlStruct(
+  Schema.Struct({
+    Payload: Schema.optionalKey(
+      Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
+    ),
+  }).annotate({ identifier: "RecordsEvent" }),
+);
 
 export type Stats = {
   readonly BytesScanned?: number;
@@ -2747,17 +3063,21 @@ export type Stats = {
   readonly BytesReturned?: number;
 };
 
-export const Stats = Schema.Struct({
-  BytesScanned: Schema.optionalKey(Schema.Finite),
-  BytesProcessed: Schema.optionalKey(Schema.Finite),
-  BytesReturned: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "Stats" });
+export const Stats = awsXmlStruct(
+  Schema.Struct({
+    BytesScanned: Schema.optionalKey(Schema.Finite),
+    BytesProcessed: Schema.optionalKey(Schema.Finite),
+    BytesReturned: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "Stats" }),
+);
 
 export type StatsEvent = { readonly Details?: Stats };
 
-export const StatsEvent = Schema.Struct({
-  Details: Schema.optionalKey(Stats),
-}).annotate({ identifier: "StatsEvent" });
+export const StatsEvent = awsXmlStruct(
+  Schema.Struct({ Details: Schema.optionalKey(Stats) }).annotate({
+    identifier: "StatsEvent",
+  }),
+);
 
 export type Progress = {
   readonly BytesScanned?: number;
@@ -2765,17 +3085,21 @@ export type Progress = {
   readonly BytesReturned?: number;
 };
 
-export const Progress = Schema.Struct({
-  BytesScanned: Schema.optionalKey(Schema.Finite),
-  BytesProcessed: Schema.optionalKey(Schema.Finite),
-  BytesReturned: Schema.optionalKey(Schema.Finite),
-}).annotate({ identifier: "Progress" });
+export const Progress = awsXmlStruct(
+  Schema.Struct({
+    BytesScanned: Schema.optionalKey(Schema.Finite),
+    BytesProcessed: Schema.optionalKey(Schema.Finite),
+    BytesReturned: Schema.optionalKey(Schema.Finite),
+  }).annotate({ identifier: "Progress" }),
+);
 
 export type ProgressEvent = { readonly Details?: Progress };
 
-export const ProgressEvent = Schema.Struct({
-  Details: Schema.optionalKey(Progress),
-}).annotate({ identifier: "ProgressEvent" });
+export const ProgressEvent = awsXmlStruct(
+  Schema.Struct({ Details: Schema.optionalKey(Progress) }).annotate({
+    identifier: "ProgressEvent",
+  }),
+);
 
 export type ContinuationEvent = { readonly [x: string]: Schema.Json };
 
@@ -2877,7 +3201,14 @@ export const SSEKMSEncryption = Schema.Struct({
 export type ObjectEncryption = { readonly SSEKMS: SSEKMSEncryption };
 
 export const ObjectEncryption = Schema.Union(
-  [Schema.Struct({ SSEKMS: SSEKMSEncryption }).annotate({ title: "SSEKMS" })],
+  [
+    awsXmlStruct(
+      Schema.Struct({ SSEKMS: SSEKMSEncryption }).annotate({ title: "SSEKMS" }),
+      {
+        SSEKMS: "SSE-KMS",
+      },
+    ),
+  ],
   { mode: "oneOf" },
 ).annotate({ identifier: "ObjectEncryption" });
 
@@ -2896,22 +3227,24 @@ export type CopyPartResult = {
   readonly ChecksumXXHASH128?: string;
 };
 
-export const CopyPartResult = Schema.Struct({
-  ETag: Schema.optionalKey(Schema.String),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "CopyPartResult" });
+export const CopyPartResult = awsXmlStruct(
+  Schema.Struct({
+    ETag: Schema.optionalKey(Schema.String),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "CopyPartResult" }),
+);
 
 export type AbortMultipartUploadRequest = {
   readonly Bucket: string;
@@ -2939,9 +3272,9 @@ export type AbortMultipartUploadOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const AbortMultipartUploadOutput = Schema.Struct({
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const AbortMultipartUploadOutput = awsXmlStruct(
+  Schema.Struct({ RequestCharged: Schema.optionalKey(RequestCharged) }),
+);
 
 export type NoSuchUpload = { readonly [x: string]: Schema.Json };
 
@@ -2976,37 +3309,42 @@ export type CompleteMultipartUploadRequest = {
   readonly SSECustomerKeyMD5?: string;
 };
 
-export const CompleteMultipartUploadRequest = Schema.Struct({
-  Bucket: Schema.String,
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  MultipartUpload: Schema.optionalKey(CompletedMultipartUpload),
-  UploadId: Schema.String,
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  MpuObjectSize: Schema.optionalKey(Schema.Finite),
-  RequestPayer: Schema.optionalKey(RequestPayer),
-  ExpectedBucketOwner: Schema.optionalKey(Schema.String),
-  IfMatch: Schema.optionalKey(Schema.String),
-  IfNoneMatch: Schema.optionalKey(Schema.String),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKey: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-});
+export const CompleteMultipartUploadRequest = awsXmlStruct(
+  Schema.Struct({
+    Bucket: Schema.String,
+    Key: Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ),
+    MultipartUpload: Schema.optionalKey(CompletedMultipartUpload),
+    UploadId: Schema.String,
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    MpuObjectSize: Schema.optionalKey(Schema.Finite),
+    RequestPayer: Schema.optionalKey(RequestPayer),
+    ExpectedBucketOwner: Schema.optionalKey(Schema.String),
+    IfMatch: Schema.optionalKey(Schema.String),
+    IfNoneMatch: Schema.optionalKey(Schema.String),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKey: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+  }),
+  {
+    MultipartUpload: "CompleteMultipartUpload",
+  },
+);
 
 export type CompleteMultipartUploadOutput = {
   readonly Location?: string;
@@ -3032,37 +3370,39 @@ export type CompleteMultipartUploadOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const CompleteMultipartUploadOutput = Schema.Struct({
-  Location: Schema.optionalKey(Schema.String),
-  Bucket: Schema.optionalKey(Schema.String),
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const CompleteMultipartUploadOutput = awsXmlStruct(
+  Schema.Struct({
+    Location: Schema.optionalKey(Schema.String),
+    Bucket: Schema.optionalKey(Schema.String),
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
     ),
-  ),
-  Expiration: Schema.optionalKey(Schema.String),
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  VersionId: Schema.optionalKey(Schema.String),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+    Expiration: Schema.optionalKey(Schema.String),
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    VersionId: Schema.optionalKey(Schema.String),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type CopyObjectRequest = {
   readonly ACL?: ObjectCannedACL;
@@ -3148,7 +3488,7 @@ export const CopyObjectRequest = Schema.Struct({
       expected: "a value with a length of at least 1",
     }),
   ),
-  Metadata: Schema.optionalKey(Metadata),
+  Metadata: Schema.optionalKey(awsXmlMap(Metadata, "key", "value", false)),
   MetadataDirective: Schema.optionalKey(MetadataDirective),
   TaggingDirective: Schema.optionalKey(TaggingDirective),
   AnnotationDirective: Schema.optionalKey(AnnotationDirective),
@@ -3200,23 +3540,25 @@ export type CopyObjectOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const CopyObjectOutput = Schema.Struct({
-  CopyObjectResult: Schema.optionalKey(CopyObjectResult),
-  Expiration: Schema.optionalKey(Schema.String),
-  CopySourceVersionId: Schema.optionalKey(Schema.String),
-  VersionId: Schema.optionalKey(Schema.String),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  SSEKMSEncryptionContext: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const CopyObjectOutput = awsXmlStruct(
+  Schema.Struct({
+    CopyObjectResult: Schema.optionalKey(CopyObjectResult),
+    Expiration: Schema.optionalKey(Schema.String),
+    CopySourceVersionId: Schema.optionalKey(Schema.String),
+    VersionId: Schema.optionalKey(Schema.String),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    SSEKMSEncryptionContext: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type ObjectNotInActiveTierError = { readonly [x: string]: Schema.Json };
 
@@ -3258,28 +3600,30 @@ export type CreateBucketOutput = {
   readonly BucketArn?: string;
 };
 
-export const CreateBucketOutput = Schema.Struct({
-  Location: Schema.optionalKey(Schema.String),
-  BucketArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const CreateBucketOutput = awsXmlStruct(
+  Schema.Struct({
+    Location: Schema.optionalKey(Schema.String),
+    BucketArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:[^:]+:(s3|s3express):", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^arn:[^:]+:(s3|s3express):",
-        }),
-      ),
-  ),
-});
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^arn:[^:]+:(s3|s3express):", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^arn:[^:]+:(s3|s3express):",
+          }),
+        ),
+    ),
+  }),
+);
 
 export type BucketAlreadyExists = { readonly [x: string]: Schema.Json };
 
@@ -3382,7 +3726,7 @@ export const CreateMultipartUploadRequest = Schema.Struct({
       expected: "a value with a length of at least 1",
     }),
   ),
-  Metadata: Schema.optionalKey(Metadata),
+  Metadata: Schema.optionalKey(awsXmlMap(Metadata, "key", "value", false)),
   ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
   StorageClass: Schema.optionalKey(StorageClass),
   WebsiteRedirectLocation: Schema.optionalKey(Schema.String),
@@ -3430,34 +3774,36 @@ export type CreateMultipartUploadOutput = {
   readonly ChecksumType?: ChecksumType;
 };
 
-export const CreateMultipartUploadOutput = Schema.Struct({
-  AbortDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  AbortRuleId: Schema.optionalKey(Schema.String),
-  Bucket: Schema.optionalKey(Schema.String),
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const CreateMultipartUploadOutput = awsXmlStruct(
+  Schema.Struct({
+    AbortDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
     ),
-  ),
-  UploadId: Schema.optionalKey(Schema.String),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  SSEKMSEncryptionContext: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-  ChecksumAlgorithm: Schema.optionalKey(ChecksumAlgorithm),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-});
+    AbortRuleId: Schema.optionalKey(Schema.String),
+    Bucket: Schema.optionalKey(Schema.String),
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
+    ),
+    UploadId: Schema.optionalKey(Schema.String),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    SSEKMSEncryptionContext: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+    ChecksumAlgorithm: Schema.optionalKey(ChecksumAlgorithm),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+  }),
+);
 
 export type CreateSessionRequest = {
   readonly SessionMode?: SessionMode;
@@ -3489,17 +3835,19 @@ export type CreateSessionOutput = {
   readonly Credentials: SessionCredentials;
 };
 
-export const CreateSessionOutput = Schema.Struct({
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  SSEKMSEncryptionContext: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  Credentials: SessionCredentials,
-});
+export const CreateSessionOutput = awsXmlStruct(
+  Schema.Struct({
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    SSEKMSEncryptionContext: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    Credentials: SessionCredentials,
+  }),
+);
 
 export type NoSuchBucket = { readonly [x: string]: Schema.Json };
 
@@ -3704,11 +4052,13 @@ export type DeleteObjectOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const DeleteObjectOutput = Schema.Struct({
-  DeleteMarker: Schema.optionalKey(Schema.Boolean),
-  VersionId: Schema.optionalKey(Schema.String),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const DeleteObjectOutput = awsXmlStruct(
+  Schema.Struct({
+    DeleteMarker: Schema.optionalKey(Schema.Boolean),
+    VersionId: Schema.optionalKey(Schema.String),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type DeleteObjectAnnotationRequest = {
   readonly Bucket: string;
@@ -3739,10 +4089,12 @@ export type DeleteObjectAnnotationOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const DeleteObjectAnnotationOutput = Schema.Struct({
-  ObjectVersionId: Schema.optionalKey(Schema.String),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const DeleteObjectAnnotationOutput = awsXmlStruct(
+  Schema.Struct({
+    ObjectVersionId: Schema.optionalKey(Schema.String),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type NoSuchKey = { readonly [x: string]: Schema.Json };
 
@@ -3771,9 +4123,9 @@ export const DeleteObjectTaggingRequest = Schema.Struct({
 
 export type DeleteObjectTaggingOutput = { readonly VersionId?: string };
 
-export const DeleteObjectTaggingOutput = Schema.Struct({
-  VersionId: Schema.optionalKey(Schema.String),
-});
+export const DeleteObjectTaggingOutput = awsXmlStruct(
+  Schema.Struct({ VersionId: Schema.optionalKey(Schema.String) }),
+);
 
 export type DeleteObjectsRequest = {
   readonly Bucket: string;
@@ -3801,11 +4153,16 @@ export type DeleteObjectsOutput = {
   readonly Errors?: globalThis.ReadonlyArray<ErrorShape>;
 };
 
-export const DeleteObjectsOutput = Schema.Struct({
-  Deleted: Schema.optionalKey(Schema.Array(DeletedObject)),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-  Errors: Schema.optionalKey(Schema.Array(ErrorShape)),
-});
+export const DeleteObjectsOutput = awsXmlStruct(
+  Schema.Struct({
+    Deleted: Schema.optionalKey(awsXmlList(Schema.Array(DeletedObject))),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+    Errors: Schema.optionalKey(awsXmlList(Schema.Array(ErrorShape))),
+  }),
+  {
+    Errors: "Error",
+  },
+);
 
 export type DeletePublicAccessBlockRequest = {
   readonly Bucket: string;
@@ -3829,9 +4186,9 @@ export const GetBucketAbacRequest = Schema.Struct({
 
 export type GetBucketAbacOutput = { readonly AbacStatus?: AbacStatus };
 
-export const GetBucketAbacOutput = Schema.Struct({
-  AbacStatus: Schema.optionalKey(AbacStatus),
-});
+export const GetBucketAbacOutput = awsXmlStruct(
+  Schema.Struct({ AbacStatus: Schema.optionalKey(AbacStatus) }),
+);
 
 export type GetBucketAccelerateConfigurationRequest = {
   readonly Bucket: string;
@@ -3850,10 +4207,12 @@ export type GetBucketAccelerateConfigurationOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const GetBucketAccelerateConfigurationOutput = Schema.Struct({
-  Status: Schema.optionalKey(BucketAccelerateStatus),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const GetBucketAccelerateConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    Status: Schema.optionalKey(BucketAccelerateStatus),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type GetBucketAclRequest = {
   readonly Bucket: string;
@@ -3870,10 +4229,15 @@ export type GetBucketAclOutput = {
   readonly Grants?: globalThis.ReadonlyArray<Grant>;
 };
 
-export const GetBucketAclOutput = Schema.Struct({
-  Owner: Schema.optionalKey(Owner),
-  Grants: Schema.optionalKey(Schema.Array(Grant)),
-});
+export const GetBucketAclOutput = awsXmlStruct(
+  Schema.Struct({
+    Owner: Schema.optionalKey(Owner),
+    Grants: Schema.optionalKey(awsXmlList(Schema.Array(Grant), "Grant")),
+  }),
+  {
+    Grants: "AccessControlList",
+  },
+);
 
 export type GetBucketAnalyticsConfigurationRequest = {
   readonly Bucket: string;
@@ -3891,9 +4255,11 @@ export type GetBucketAnalyticsConfigurationOutput = {
   readonly AnalyticsConfiguration?: AnalyticsConfiguration;
 };
 
-export const GetBucketAnalyticsConfigurationOutput = Schema.Struct({
-  AnalyticsConfiguration: Schema.optionalKey(AnalyticsConfiguration),
-});
+export const GetBucketAnalyticsConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    AnalyticsConfiguration: Schema.optionalKey(AnalyticsConfiguration),
+  }),
+);
 
 export type GetBucketCorsRequest = {
   readonly Bucket: string;
@@ -3909,9 +4275,14 @@ export type GetBucketCorsOutput = {
   readonly CORSRules?: globalThis.ReadonlyArray<CORSRule>;
 };
 
-export const GetBucketCorsOutput = Schema.Struct({
-  CORSRules: Schema.optionalKey(Schema.Array(CORSRule)),
-});
+export const GetBucketCorsOutput = awsXmlStruct(
+  Schema.Struct({
+    CORSRules: Schema.optionalKey(awsXmlList(Schema.Array(CORSRule))),
+  }),
+  {
+    CORSRules: "CORSRule",
+  },
+);
 
 export type GetBucketEncryptionRequest = {
   readonly Bucket: string;
@@ -3927,11 +4298,13 @@ export type GetBucketEncryptionOutput = {
   readonly ServerSideEncryptionConfiguration?: ServerSideEncryptionConfiguration;
 };
 
-export const GetBucketEncryptionOutput = Schema.Struct({
-  ServerSideEncryptionConfiguration: Schema.optionalKey(
-    ServerSideEncryptionConfiguration,
-  ),
-});
+export const GetBucketEncryptionOutput = awsXmlStruct(
+  Schema.Struct({
+    ServerSideEncryptionConfiguration: Schema.optionalKey(
+      ServerSideEncryptionConfiguration,
+    ),
+  }),
+);
 
 export type GetBucketIntelligentTieringConfigurationRequest = {
   readonly Bucket: string;
@@ -3949,11 +4322,13 @@ export type GetBucketIntelligentTieringConfigurationOutput = {
   readonly IntelligentTieringConfiguration?: IntelligentTieringConfiguration;
 };
 
-export const GetBucketIntelligentTieringConfigurationOutput = Schema.Struct({
-  IntelligentTieringConfiguration: Schema.optionalKey(
-    IntelligentTieringConfiguration,
-  ),
-});
+export const GetBucketIntelligentTieringConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    IntelligentTieringConfiguration: Schema.optionalKey(
+      IntelligentTieringConfiguration,
+    ),
+  }),
+);
 
 export type GetBucketInventoryConfigurationRequest = {
   readonly Bucket: string;
@@ -3971,9 +4346,11 @@ export type GetBucketInventoryConfigurationOutput = {
   readonly InventoryConfiguration?: InventoryConfiguration;
 };
 
-export const GetBucketInventoryConfigurationOutput = Schema.Struct({
-  InventoryConfiguration: Schema.optionalKey(InventoryConfiguration),
-});
+export const GetBucketInventoryConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    InventoryConfiguration: Schema.optionalKey(InventoryConfiguration),
+  }),
+);
 
 export type GetBucketLifecycleConfigurationRequest = {
   readonly Bucket: string;
@@ -3990,12 +4367,17 @@ export type GetBucketLifecycleConfigurationOutput = {
   readonly TransitionDefaultMinimumObjectSize?: TransitionDefaultMinimumObjectSize;
 };
 
-export const GetBucketLifecycleConfigurationOutput = Schema.Struct({
-  Rules: Schema.optionalKey(Schema.Array(LifecycleRule)),
-  TransitionDefaultMinimumObjectSize: Schema.optionalKey(
-    TransitionDefaultMinimumObjectSize,
-  ),
-});
+export const GetBucketLifecycleConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    Rules: Schema.optionalKey(awsXmlList(Schema.Array(LifecycleRule))),
+    TransitionDefaultMinimumObjectSize: Schema.optionalKey(
+      TransitionDefaultMinimumObjectSize,
+    ),
+  }),
+  {
+    Rules: "Rule",
+  },
+);
 
 export type GetBucketLocationRequest = {
   readonly Bucket: string;
@@ -4011,9 +4393,11 @@ export type GetBucketLocationOutput = {
   readonly LocationConstraint?: BucketLocationConstraint;
 };
 
-export const GetBucketLocationOutput = Schema.Struct({
-  LocationConstraint: Schema.optionalKey(BucketLocationConstraint),
-});
+export const GetBucketLocationOutput = awsXmlStruct(
+  Schema.Struct({
+    LocationConstraint: Schema.optionalKey(BucketLocationConstraint),
+  }),
+);
 
 export type GetBucketLoggingRequest = {
   readonly Bucket: string;
@@ -4029,9 +4413,9 @@ export type GetBucketLoggingOutput = {
   readonly LoggingEnabled?: LoggingEnabled;
 };
 
-export const GetBucketLoggingOutput = Schema.Struct({
-  LoggingEnabled: Schema.optionalKey(LoggingEnabled),
-});
+export const GetBucketLoggingOutput = awsXmlStruct(
+  Schema.Struct({ LoggingEnabled: Schema.optionalKey(LoggingEnabled) }),
+);
 
 export type GetBucketMetadataConfigurationRequest = {
   readonly Bucket: string;
@@ -4047,11 +4431,13 @@ export type GetBucketMetadataConfigurationOutput = {
   readonly GetBucketMetadataConfigurationResult?: GetBucketMetadataConfigurationResult;
 };
 
-export const GetBucketMetadataConfigurationOutput = Schema.Struct({
-  GetBucketMetadataConfigurationResult: Schema.optionalKey(
-    GetBucketMetadataConfigurationResult,
-  ),
-});
+export const GetBucketMetadataConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    GetBucketMetadataConfigurationResult: Schema.optionalKey(
+      GetBucketMetadataConfigurationResult,
+    ),
+  }),
+);
 
 export type GetBucketMetadataTableConfigurationRequest = {
   readonly Bucket: string;
@@ -4067,11 +4453,13 @@ export type GetBucketMetadataTableConfigurationOutput = {
   readonly GetBucketMetadataTableConfigurationResult?: GetBucketMetadataTableConfigurationResult;
 };
 
-export const GetBucketMetadataTableConfigurationOutput = Schema.Struct({
-  GetBucketMetadataTableConfigurationResult: Schema.optionalKey(
-    GetBucketMetadataTableConfigurationResult,
-  ),
-});
+export const GetBucketMetadataTableConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    GetBucketMetadataTableConfigurationResult: Schema.optionalKey(
+      GetBucketMetadataTableConfigurationResult,
+    ),
+  }),
+);
 
 export type GetBucketMetricsConfigurationRequest = {
   readonly Bucket: string;
@@ -4089,9 +4477,11 @@ export type GetBucketMetricsConfigurationOutput = {
   readonly MetricsConfiguration?: MetricsConfiguration;
 };
 
-export const GetBucketMetricsConfigurationOutput = Schema.Struct({
-  MetricsConfiguration: Schema.optionalKey(MetricsConfiguration),
-});
+export const GetBucketMetricsConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    MetricsConfiguration: Schema.optionalKey(MetricsConfiguration),
+  }),
+);
 
 export type GetBucketNotificationConfigurationRequest = {
   readonly Bucket: string;
@@ -4110,14 +4500,25 @@ export type NotificationConfiguration1 = {
   readonly EventBridgeConfiguration?: EventBridgeConfiguration;
 };
 
-export const NotificationConfiguration1 = Schema.Struct({
-  TopicConfigurations: Schema.optionalKey(Schema.Array(TopicConfiguration)),
-  QueueConfigurations: Schema.optionalKey(Schema.Array(QueueConfiguration)),
-  LambdaFunctionConfigurations: Schema.optionalKey(
-    Schema.Array(LambdaFunctionConfiguration),
-  ),
-  EventBridgeConfiguration: Schema.optionalKey(EventBridgeConfiguration),
-});
+export const NotificationConfiguration1 = awsXmlStruct(
+  Schema.Struct({
+    TopicConfigurations: Schema.optionalKey(
+      awsXmlList(Schema.Array(TopicConfiguration)),
+    ),
+    QueueConfigurations: Schema.optionalKey(
+      awsXmlList(Schema.Array(QueueConfiguration)),
+    ),
+    LambdaFunctionConfigurations: Schema.optionalKey(
+      awsXmlList(Schema.Array(LambdaFunctionConfiguration)),
+    ),
+    EventBridgeConfiguration: Schema.optionalKey(EventBridgeConfiguration),
+  }),
+  {
+    TopicConfigurations: "TopicConfiguration",
+    QueueConfigurations: "QueueConfiguration",
+    LambdaFunctionConfigurations: "CloudFunctionConfiguration",
+  },
+);
 
 export type GetBucketOwnershipControlsRequest = {
   readonly Bucket: string;
@@ -4133,9 +4534,9 @@ export type GetBucketOwnershipControlsOutput = {
   readonly OwnershipControls?: OwnershipControls;
 };
 
-export const GetBucketOwnershipControlsOutput = Schema.Struct({
-  OwnershipControls: Schema.optionalKey(OwnershipControls),
-});
+export const GetBucketOwnershipControlsOutput = awsXmlStruct(
+  Schema.Struct({ OwnershipControls: Schema.optionalKey(OwnershipControls) }),
+);
 
 export type GetBucketPolicyRequest = {
   readonly Bucket: string;
@@ -4149,9 +4550,9 @@ export const GetBucketPolicyRequest = Schema.Struct({
 
 export type GetBucketPolicyOutput = { readonly Policy?: string };
 
-export const GetBucketPolicyOutput = Schema.Struct({
-  Policy: Schema.optionalKey(Schema.String),
-});
+export const GetBucketPolicyOutput = awsXmlStruct(
+  Schema.Struct({ Policy: Schema.optionalKey(Schema.String) }),
+);
 
 export type GetBucketPolicyStatusRequest = {
   readonly Bucket: string;
@@ -4167,9 +4568,9 @@ export type GetBucketPolicyStatusOutput = {
   readonly PolicyStatus?: PolicyStatus;
 };
 
-export const GetBucketPolicyStatusOutput = Schema.Struct({
-  PolicyStatus: Schema.optionalKey(PolicyStatus),
-});
+export const GetBucketPolicyStatusOutput = awsXmlStruct(
+  Schema.Struct({ PolicyStatus: Schema.optionalKey(PolicyStatus) }),
+);
 
 export type GetBucketReplicationRequest = {
   readonly Bucket: string;
@@ -4185,9 +4586,11 @@ export type GetBucketReplicationOutput = {
   readonly ReplicationConfiguration?: ReplicationConfiguration;
 };
 
-export const GetBucketReplicationOutput = Schema.Struct({
-  ReplicationConfiguration: Schema.optionalKey(ReplicationConfiguration),
-});
+export const GetBucketReplicationOutput = awsXmlStruct(
+  Schema.Struct({
+    ReplicationConfiguration: Schema.optionalKey(ReplicationConfiguration),
+  }),
+);
 
 export type GetBucketRequestPaymentRequest = {
   readonly Bucket: string;
@@ -4201,9 +4604,9 @@ export const GetBucketRequestPaymentRequest = Schema.Struct({
 
 export type GetBucketRequestPaymentOutput = { readonly Payer?: Payer };
 
-export const GetBucketRequestPaymentOutput = Schema.Struct({
-  Payer: Schema.optionalKey(Payer),
-});
+export const GetBucketRequestPaymentOutput = awsXmlStruct(
+  Schema.Struct({ Payer: Schema.optionalKey(Payer) }),
+);
 
 export type GetBucketTaggingRequest = {
   readonly Bucket: string;
@@ -4220,7 +4623,7 @@ export type GetBucketTaggingOutput = {
 };
 
 export const GetBucketTaggingOutput = Schema.Struct({
-  TagSet: Schema.Array(Tag),
+  TagSet: awsXmlList(Schema.Array(Tag), "Tag"),
 });
 
 export type GetBucketVersioningRequest = {
@@ -4238,10 +4641,15 @@ export type GetBucketVersioningOutput = {
   readonly MFADelete?: MFADeleteStatus;
 };
 
-export const GetBucketVersioningOutput = Schema.Struct({
-  Status: Schema.optionalKey(BucketVersioningStatus),
-  MFADelete: Schema.optionalKey(MFADeleteStatus),
-});
+export const GetBucketVersioningOutput = awsXmlStruct(
+  Schema.Struct({
+    Status: Schema.optionalKey(BucketVersioningStatus),
+    MFADelete: Schema.optionalKey(MFADeleteStatus),
+  }),
+  {
+    MFADelete: "MfaDelete",
+  },
+);
 
 export type GetBucketWebsiteRequest = {
   readonly Bucket: string;
@@ -4260,12 +4668,16 @@ export type GetBucketWebsiteOutput = {
   readonly RoutingRules?: globalThis.ReadonlyArray<RoutingRule>;
 };
 
-export const GetBucketWebsiteOutput = Schema.Struct({
-  RedirectAllRequestsTo: Schema.optionalKey(RedirectAllRequestsTo),
-  IndexDocument: Schema.optionalKey(IndexDocument),
-  ErrorDocument: Schema.optionalKey(ErrorDocument),
-  RoutingRules: Schema.optionalKey(Schema.Array(RoutingRule)),
-});
+export const GetBucketWebsiteOutput = awsXmlStruct(
+  Schema.Struct({
+    RedirectAllRequestsTo: Schema.optionalKey(RedirectAllRequestsTo),
+    IndexDocument: Schema.optionalKey(IndexDocument),
+    ErrorDocument: Schema.optionalKey(ErrorDocument),
+    RoutingRules: Schema.optionalKey(
+      awsXmlList(Schema.Array(RoutingRule), "RoutingRule"),
+    ),
+  }),
+);
 
 export type GetObjectRequest = {
   readonly Bucket: string;
@@ -4374,70 +4786,74 @@ export type GetObjectOutput = {
   readonly ObjectLockEventHoldDurationYears?: number;
 };
 
-export const GetObjectOutput = Schema.Struct({
-  Body: Schema.optionalKey(AwsDownloadBody),
-  DeleteMarker: Schema.optionalKey(Schema.Boolean),
-  AcceptRanges: Schema.optionalKey(Schema.String),
-  Expiration: Schema.optionalKey(Schema.String),
-  Restore: Schema.optionalKey(Schema.String),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ContentLength: Schema.optionalKey(Schema.Finite),
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  MissingMeta: Schema.optionalKey(Schema.Finite),
-  VersionId: Schema.optionalKey(Schema.String),
-  CacheControl: Schema.optionalKey(Schema.String),
-  ContentDisposition: Schema.optionalKey(Schema.String),
-  ContentEncoding: Schema.optionalKey(Schema.String),
-  ContentLanguage: Schema.optionalKey(Schema.String),
-  ContentRange: Schema.optionalKey(Schema.String),
-  ContentType: Schema.optionalKey(Schema.String),
-  Expires: Schema.optionalKey(Schema.String),
-  WebsiteRedirectLocation: Schema.optionalKey(Schema.String),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  Metadata: Schema.optionalKey(Metadata),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  StorageClass: Schema.optionalKey(StorageClass),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-  ReplicationStatus: Schema.optionalKey(ReplicationStatus),
-  PartsCount: Schema.optionalKey(Schema.Finite),
-  TagCount: Schema.optionalKey(Schema.Finite),
-  ObjectLockMode: Schema.optionalKey(ObjectLockMode),
-  ObjectLockRetainUntilDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ObjectLockLegalHoldStatus: Schema.optionalKey(ObjectLockLegalHoldStatus),
-  ObjectLockEventHold: Schema.optionalKey(ObjectLockEventHold),
-  ObjectLockEventHoldDurationDays: Schema.optionalKey(Schema.Finite),
-  ObjectLockEventHoldDurationYears: Schema.optionalKey(Schema.Finite),
-});
+export const GetObjectOutput = awsXmlStruct(
+  Schema.Struct({
+    Body: Schema.optionalKey(AwsDownloadBody),
+    DeleteMarker: Schema.optionalKey(Schema.Boolean),
+    AcceptRanges: Schema.optionalKey(Schema.String),
+    Expiration: Schema.optionalKey(Schema.String),
+    Restore: Schema.optionalKey(Schema.String),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ContentLength: Schema.optionalKey(Schema.Finite),
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    MissingMeta: Schema.optionalKey(Schema.Finite),
+    VersionId: Schema.optionalKey(Schema.String),
+    CacheControl: Schema.optionalKey(Schema.String),
+    ContentDisposition: Schema.optionalKey(Schema.String),
+    ContentEncoding: Schema.optionalKey(Schema.String),
+    ContentLanguage: Schema.optionalKey(Schema.String),
+    ContentRange: Schema.optionalKey(Schema.String),
+    ContentType: Schema.optionalKey(Schema.String),
+    Expires: Schema.optionalKey(Schema.String),
+    WebsiteRedirectLocation: Schema.optionalKey(Schema.String),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    Metadata: Schema.optionalKey(awsXmlMap(Metadata, "key", "value", false)),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    StorageClass: Schema.optionalKey(StorageClass),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+    ReplicationStatus: Schema.optionalKey(ReplicationStatus),
+    PartsCount: Schema.optionalKey(Schema.Finite),
+    TagCount: Schema.optionalKey(Schema.Finite),
+    ObjectLockMode: Schema.optionalKey(ObjectLockMode),
+    ObjectLockRetainUntilDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ObjectLockLegalHoldStatus: Schema.optionalKey(ObjectLockLegalHoldStatus),
+    ObjectLockEventHold: Schema.optionalKey(ObjectLockEventHold),
+    ObjectLockEventHoldDurationDays: Schema.optionalKey(Schema.Finite),
+    ObjectLockEventHoldDurationYears: Schema.optionalKey(Schema.Finite),
+  }),
+);
 
 export type InvalidObjectState = {
   readonly StorageClass?: StorageClass;
   readonly AccessTier?: IntelligentTieringAccessTier;
 };
 
-export const InvalidObjectState = Schema.Struct({
-  StorageClass: Schema.optionalKey(StorageClass),
-  AccessTier: Schema.optionalKey(IntelligentTieringAccessTier),
-});
+export const InvalidObjectState = awsXmlStruct(
+  Schema.Struct({
+    StorageClass: Schema.optionalKey(StorageClass),
+    AccessTier: Schema.optionalKey(IntelligentTieringAccessTier),
+  }),
+);
 
 export type GetObjectAclRequest = {
   readonly Bucket: string;
@@ -4465,11 +4881,16 @@ export type GetObjectAclOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const GetObjectAclOutput = Schema.Struct({
-  Owner: Schema.optionalKey(Owner),
-  Grants: Schema.optionalKey(Schema.Array(Grant)),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const GetObjectAclOutput = awsXmlStruct(
+  Schema.Struct({
+    Owner: Schema.optionalKey(Owner),
+    Grants: Schema.optionalKey(awsXmlList(Schema.Array(Grant), "Grant")),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+  {
+    Grants: "AccessControlList",
+  },
+);
 
 export type GetObjectAnnotationRequest = {
   readonly Bucket: string;
@@ -4517,29 +4938,31 @@ export type GetObjectAnnotationOutput = {
   readonly ReplicationStatus?: ReplicationStatus;
 };
 
-export const GetObjectAnnotationOutput = Schema.Struct({
-  AnnotationPayload: Schema.optionalKey(AwsDownloadBody),
-  ObjectVersionId: Schema.optionalKey(Schema.String),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ContentLength: Schema.optionalKey(Schema.Finite),
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-  ReplicationStatus: Schema.optionalKey(ReplicationStatus),
-});
+export const GetObjectAnnotationOutput = awsXmlStruct(
+  Schema.Struct({
+    AnnotationPayload: Schema.optionalKey(AwsDownloadBody),
+    ObjectVersionId: Schema.optionalKey(Schema.String),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ContentLength: Schema.optionalKey(Schema.Finite),
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+    ReplicationStatus: Schema.optionalKey(ReplicationStatus),
+  }),
+);
 
 export type NoSuchAnnotation = { readonly [x: string]: Schema.Json };
 
@@ -4579,7 +5002,7 @@ export const GetObjectAttributesRequest = Schema.Struct({
   SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
   RequestPayer: Schema.optionalKey(RequestPayer),
   ExpectedBucketOwner: Schema.optionalKey(Schema.String),
-  ObjectAttributes: Schema.Array(ObjectAttributes),
+  ObjectAttributes: awsXmlList(Schema.Array(ObjectAttributes), "member"),
 });
 
 export type GetObjectAttributesOutput = {
@@ -4594,19 +5017,21 @@ export type GetObjectAttributesOutput = {
   readonly ObjectSize?: number;
 };
 
-export const GetObjectAttributesOutput = Schema.Struct({
-  DeleteMarker: Schema.optionalKey(Schema.Boolean),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  VersionId: Schema.optionalKey(Schema.String),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-  ETag: Schema.optionalKey(Schema.String),
-  Checksum: Schema.optionalKey(Checksum),
-  ObjectParts: Schema.optionalKey(GetObjectAttributesParts),
-  StorageClass: Schema.optionalKey(StorageClass),
-  ObjectSize: Schema.optionalKey(Schema.Finite),
-});
+export const GetObjectAttributesOutput = awsXmlStruct(
+  Schema.Struct({
+    DeleteMarker: Schema.optionalKey(Schema.Boolean),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    VersionId: Schema.optionalKey(Schema.String),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+    ETag: Schema.optionalKey(Schema.String),
+    Checksum: Schema.optionalKey(Checksum),
+    ObjectParts: Schema.optionalKey(GetObjectAttributesParts),
+    StorageClass: Schema.optionalKey(StorageClass),
+    ObjectSize: Schema.optionalKey(Schema.Finite),
+  }),
+);
 
 export type GetObjectLegalHoldRequest = {
   readonly Bucket: string;
@@ -4632,9 +5057,9 @@ export type GetObjectLegalHoldOutput = {
   readonly LegalHold?: ObjectLockLegalHold;
 };
 
-export const GetObjectLegalHoldOutput = Schema.Struct({
-  LegalHold: Schema.optionalKey(ObjectLockLegalHold),
-});
+export const GetObjectLegalHoldOutput = awsXmlStruct(
+  Schema.Struct({ LegalHold: Schema.optionalKey(ObjectLockLegalHold) }),
+);
 
 export type GetObjectLockConfigurationRequest = {
   readonly Bucket: string;
@@ -4650,9 +5075,11 @@ export type GetObjectLockConfigurationOutput = {
   readonly ObjectLockConfiguration?: ObjectLockConfiguration;
 };
 
-export const GetObjectLockConfigurationOutput = Schema.Struct({
-  ObjectLockConfiguration: Schema.optionalKey(ObjectLockConfiguration),
-});
+export const GetObjectLockConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    ObjectLockConfiguration: Schema.optionalKey(ObjectLockConfiguration),
+  }),
+);
 
 export type GetObjectRetentionRequest = {
   readonly Bucket: string;
@@ -4678,9 +5105,9 @@ export type GetObjectRetentionOutput = {
   readonly Retention?: ObjectLockRetention;
 };
 
-export const GetObjectRetentionOutput = Schema.Struct({
-  Retention: Schema.optionalKey(ObjectLockRetention),
-});
+export const GetObjectRetentionOutput = awsXmlStruct(
+  Schema.Struct({ Retention: Schema.optionalKey(ObjectLockRetention) }),
+);
 
 export type GetObjectTaggingRequest = {
   readonly Bucket: string;
@@ -4707,10 +5134,12 @@ export type GetObjectTaggingOutput = {
   readonly TagSet: globalThis.ReadonlyArray<Tag>;
 };
 
-export const GetObjectTaggingOutput = Schema.Struct({
-  VersionId: Schema.optionalKey(Schema.String),
-  TagSet: Schema.Array(Tag),
-});
+export const GetObjectTaggingOutput = awsXmlStruct(
+  Schema.Struct({
+    VersionId: Schema.optionalKey(Schema.String),
+    TagSet: awsXmlList(Schema.Array(Tag), "Tag"),
+  }),
+);
 
 export type GetObjectTorrentRequest = {
   readonly Bucket: string;
@@ -4735,10 +5164,12 @@ export type GetObjectTorrentOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const GetObjectTorrentOutput = Schema.Struct({
-  Body: Schema.optionalKey(AwsDownloadBody),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const GetObjectTorrentOutput = awsXmlStruct(
+  Schema.Struct({
+    Body: Schema.optionalKey(AwsDownloadBody),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type GetPublicAccessBlockRequest = {
   readonly Bucket: string;
@@ -4754,11 +5185,13 @@ export type GetPublicAccessBlockOutput = {
   readonly PublicAccessBlockConfiguration?: PublicAccessBlockConfiguration;
 };
 
-export const GetPublicAccessBlockOutput = Schema.Struct({
-  PublicAccessBlockConfiguration: Schema.optionalKey(
-    PublicAccessBlockConfiguration,
-  ),
-});
+export const GetPublicAccessBlockOutput = awsXmlStruct(
+  Schema.Struct({
+    PublicAccessBlockConfiguration: Schema.optionalKey(
+      PublicAccessBlockConfiguration,
+    ),
+  }),
+);
 
 export type HeadBucketRequest = {
   readonly Bucket: string;
@@ -4778,41 +5211,43 @@ export type HeadBucketOutput = {
   readonly AccessPointAlias?: boolean;
 };
 
-export const HeadBucketOutput = Schema.Struct({
-  BucketArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const HeadBucketOutput = awsXmlStruct(
+  Schema.Struct({
+    BucketArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^arn:[^:]+:(s3|s3express):", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^arn:[^:]+:(s3|s3express):",
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^arn:[^:]+:(s3|s3express):", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^arn:[^:]+:(s3|s3express):",
+          }),
+        ),
+    ),
+    BucketLocationType: Schema.optionalKey(LocationType),
+    BucketLocationName: Schema.optionalKey(Schema.String),
+    BucketRegion: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(20).annotate({
+          expected: "a string with at most 20 code points",
         }),
       ),
-  ),
-  BucketLocationType: Schema.optionalKey(LocationType),
-  BucketLocationName: Schema.optionalKey(Schema.String),
-  BucketRegion: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
     ),
-  ),
-  AccessPointAlias: Schema.optionalKey(Schema.Boolean),
-});
+    AccessPointAlias: Schema.optionalKey(Schema.Boolean),
+  }),
+);
 
 export type NotFound = { readonly [x: string]: Schema.Json };
 
@@ -4928,60 +5363,62 @@ export type HeadObjectOutput = {
   readonly ObjectLockEventHoldDurationYears?: number;
 };
 
-export const HeadObjectOutput = Schema.Struct({
-  DeleteMarker: Schema.optionalKey(Schema.Boolean),
-  AcceptRanges: Schema.optionalKey(Schema.String),
-  Expiration: Schema.optionalKey(Schema.String),
-  Restore: Schema.optionalKey(Schema.String),
-  ArchiveStatus: Schema.optionalKey(ArchiveStatus),
-  LastModified: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ContentLength: Schema.optionalKey(Schema.Finite),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  ETag: Schema.optionalKey(Schema.String),
-  MissingMeta: Schema.optionalKey(Schema.Finite),
-  VersionId: Schema.optionalKey(Schema.String),
-  CacheControl: Schema.optionalKey(Schema.String),
-  ContentDisposition: Schema.optionalKey(Schema.String),
-  ContentEncoding: Schema.optionalKey(Schema.String),
-  ContentLanguage: Schema.optionalKey(Schema.String),
-  ContentType: Schema.optionalKey(Schema.String),
-  ContentRange: Schema.optionalKey(Schema.String),
-  Expires: Schema.optionalKey(Schema.String),
-  WebsiteRedirectLocation: Schema.optionalKey(Schema.String),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  Metadata: Schema.optionalKey(Metadata),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  StorageClass: Schema.optionalKey(StorageClass),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-  ReplicationStatus: Schema.optionalKey(ReplicationStatus),
-  PartsCount: Schema.optionalKey(Schema.Finite),
-  TagCount: Schema.optionalKey(Schema.Finite),
-  ObjectLockMode: Schema.optionalKey(ObjectLockMode),
-  ObjectLockRetainUntilDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ObjectLockLegalHoldStatus: Schema.optionalKey(ObjectLockLegalHoldStatus),
-  ObjectLockEventHold: Schema.optionalKey(ObjectLockEventHold),
-  ObjectLockEventHoldDurationDays: Schema.optionalKey(Schema.Finite),
-  ObjectLockEventHoldDurationYears: Schema.optionalKey(Schema.Finite),
-});
+export const HeadObjectOutput = awsXmlStruct(
+  Schema.Struct({
+    DeleteMarker: Schema.optionalKey(Schema.Boolean),
+    AcceptRanges: Schema.optionalKey(Schema.String),
+    Expiration: Schema.optionalKey(Schema.String),
+    Restore: Schema.optionalKey(Schema.String),
+    ArchiveStatus: Schema.optionalKey(ArchiveStatus),
+    LastModified: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ContentLength: Schema.optionalKey(Schema.Finite),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    ETag: Schema.optionalKey(Schema.String),
+    MissingMeta: Schema.optionalKey(Schema.Finite),
+    VersionId: Schema.optionalKey(Schema.String),
+    CacheControl: Schema.optionalKey(Schema.String),
+    ContentDisposition: Schema.optionalKey(Schema.String),
+    ContentEncoding: Schema.optionalKey(Schema.String),
+    ContentLanguage: Schema.optionalKey(Schema.String),
+    ContentType: Schema.optionalKey(Schema.String),
+    ContentRange: Schema.optionalKey(Schema.String),
+    Expires: Schema.optionalKey(Schema.String),
+    WebsiteRedirectLocation: Schema.optionalKey(Schema.String),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    Metadata: Schema.optionalKey(awsXmlMap(Metadata, "key", "value", false)),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    StorageClass: Schema.optionalKey(StorageClass),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+    ReplicationStatus: Schema.optionalKey(ReplicationStatus),
+    PartsCount: Schema.optionalKey(Schema.Finite),
+    TagCount: Schema.optionalKey(Schema.Finite),
+    ObjectLockMode: Schema.optionalKey(ObjectLockMode),
+    ObjectLockRetainUntilDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ObjectLockLegalHoldStatus: Schema.optionalKey(ObjectLockLegalHoldStatus),
+    ObjectLockEventHold: Schema.optionalKey(ObjectLockEventHold),
+    ObjectLockEventHoldDurationDays: Schema.optionalKey(Schema.Finite),
+    ObjectLockEventHoldDurationYears: Schema.optionalKey(Schema.Finite),
+  }),
+);
 
 export type ListBucketAnalyticsConfigurationsRequest = {
   readonly Bucket: string;
@@ -5002,14 +5439,19 @@ export type ListBucketAnalyticsConfigurationsOutput = {
   readonly AnalyticsConfigurationList?: globalThis.ReadonlyArray<AnalyticsConfiguration>;
 };
 
-export const ListBucketAnalyticsConfigurationsOutput = Schema.Struct({
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  ContinuationToken: Schema.optionalKey(Schema.String),
-  NextContinuationToken: Schema.optionalKey(Schema.String),
-  AnalyticsConfigurationList: Schema.optionalKey(
-    Schema.Array(AnalyticsConfiguration),
-  ),
-});
+export const ListBucketAnalyticsConfigurationsOutput = awsXmlStruct(
+  Schema.Struct({
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    ContinuationToken: Schema.optionalKey(Schema.String),
+    NextContinuationToken: Schema.optionalKey(Schema.String),
+    AnalyticsConfigurationList: Schema.optionalKey(
+      awsXmlList(Schema.Array(AnalyticsConfiguration)),
+    ),
+  }),
+  {
+    AnalyticsConfigurationList: "AnalyticsConfiguration",
+  },
+);
 
 export type ListBucketIntelligentTieringConfigurationsRequest = {
   readonly Bucket: string;
@@ -5030,14 +5472,19 @@ export type ListBucketIntelligentTieringConfigurationsOutput = {
   readonly IntelligentTieringConfigurationList?: globalThis.ReadonlyArray<IntelligentTieringConfiguration>;
 };
 
-export const ListBucketIntelligentTieringConfigurationsOutput = Schema.Struct({
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  ContinuationToken: Schema.optionalKey(Schema.String),
-  NextContinuationToken: Schema.optionalKey(Schema.String),
-  IntelligentTieringConfigurationList: Schema.optionalKey(
-    Schema.Array(IntelligentTieringConfiguration),
-  ),
-});
+export const ListBucketIntelligentTieringConfigurationsOutput = awsXmlStruct(
+  Schema.Struct({
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    ContinuationToken: Schema.optionalKey(Schema.String),
+    NextContinuationToken: Schema.optionalKey(Schema.String),
+    IntelligentTieringConfigurationList: Schema.optionalKey(
+      awsXmlList(Schema.Array(IntelligentTieringConfiguration)),
+    ),
+  }),
+  {
+    IntelligentTieringConfigurationList: "IntelligentTieringConfiguration",
+  },
+);
 
 export type ListBucketInventoryConfigurationsRequest = {
   readonly Bucket: string;
@@ -5058,14 +5505,19 @@ export type ListBucketInventoryConfigurationsOutput = {
   readonly NextContinuationToken?: string;
 };
 
-export const ListBucketInventoryConfigurationsOutput = Schema.Struct({
-  ContinuationToken: Schema.optionalKey(Schema.String),
-  InventoryConfigurationList: Schema.optionalKey(
-    Schema.Array(InventoryConfiguration),
-  ),
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  NextContinuationToken: Schema.optionalKey(Schema.String),
-});
+export const ListBucketInventoryConfigurationsOutput = awsXmlStruct(
+  Schema.Struct({
+    ContinuationToken: Schema.optionalKey(Schema.String),
+    InventoryConfigurationList: Schema.optionalKey(
+      awsXmlList(Schema.Array(InventoryConfiguration)),
+    ),
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    NextContinuationToken: Schema.optionalKey(Schema.String),
+  }),
+  {
+    InventoryConfigurationList: "InventoryConfiguration",
+  },
+);
 
 export type ListBucketMetricsConfigurationsRequest = {
   readonly Bucket: string;
@@ -5086,14 +5538,19 @@ export type ListBucketMetricsConfigurationsOutput = {
   readonly MetricsConfigurationList?: globalThis.ReadonlyArray<MetricsConfiguration>;
 };
 
-export const ListBucketMetricsConfigurationsOutput = Schema.Struct({
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  ContinuationToken: Schema.optionalKey(Schema.String),
-  NextContinuationToken: Schema.optionalKey(Schema.String),
-  MetricsConfigurationList: Schema.optionalKey(
-    Schema.Array(MetricsConfiguration),
-  ),
-});
+export const ListBucketMetricsConfigurationsOutput = awsXmlStruct(
+  Schema.Struct({
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    ContinuationToken: Schema.optionalKey(Schema.String),
+    NextContinuationToken: Schema.optionalKey(Schema.String),
+    MetricsConfigurationList: Schema.optionalKey(
+      awsXmlList(Schema.Array(MetricsConfiguration)),
+    ),
+  }),
+  {
+    MetricsConfigurationList: "MetricsConfiguration",
+  },
+);
 
 export type ListBucketsRequest = {
   readonly MaxBuckets?: number;
@@ -5102,22 +5559,24 @@ export type ListBucketsRequest = {
   readonly BucketRegion?: string;
 };
 
-export const ListBucketsRequest = Schema.Struct({
-  MaxBuckets: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
+export const ListBucketsRequest = awsXmlStruct(
+  Schema.Struct({
+    MaxBuckets: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(10000).annotate({
+          expected: "a value less than or equal to 10000",
+        }),
+      ),
     ),
-  ),
-  ContinuationToken: Schema.optionalKey(Schema.String),
-  Prefix: Schema.optionalKey(Schema.String),
-  BucketRegion: Schema.optionalKey(Schema.String),
-});
+    ContinuationToken: Schema.optionalKey(Schema.String),
+    Prefix: Schema.optionalKey(Schema.String),
+    BucketRegion: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListBucketsOutput = {
   readonly Buckets?: globalThis.ReadonlyArray<Bucket>;
@@ -5126,62 +5585,68 @@ export type ListBucketsOutput = {
   readonly Prefix?: string;
 };
 
-export const ListBucketsOutput = Schema.Struct({
-  Buckets: Schema.optionalKey(Schema.Array(Bucket)),
-  Owner: Schema.optionalKey(Owner),
-  ContinuationToken: Schema.optionalKey(Schema.String),
-  Prefix: Schema.optionalKey(Schema.String),
-});
+export const ListBucketsOutput = awsXmlStruct(
+  Schema.Struct({
+    Buckets: Schema.optionalKey(awsXmlList(Schema.Array(Bucket), "Bucket")),
+    Owner: Schema.optionalKey(Owner),
+    ContinuationToken: Schema.optionalKey(Schema.String),
+    Prefix: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListDirectoryBucketsRequest = {
   readonly ContinuationToken?: string;
   readonly MaxDirectoryBuckets?: number;
 };
 
-export const ListDirectoryBucketsRequest = Schema.Struct({
-  ContinuationToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
+export const ListDirectoryBucketsRequest = awsXmlStruct(
+  Schema.Struct({
+    ContinuationToken: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(1024).annotate({
+          expected: "a string with at most 1024 code points",
+        }),
+      ),
     ),
-  ),
-  MaxDirectoryBuckets: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+    MaxDirectoryBuckets: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
     ),
-  ),
-});
+  }),
+);
 
 export type ListDirectoryBucketsOutput = {
   readonly Buckets?: globalThis.ReadonlyArray<Bucket>;
   readonly ContinuationToken?: string;
 };
 
-export const ListDirectoryBucketsOutput = Schema.Struct({
-  Buckets: Schema.optionalKey(Schema.Array(Bucket)),
-  ContinuationToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
+export const ListDirectoryBucketsOutput = awsXmlStruct(
+  Schema.Struct({
+    Buckets: Schema.optionalKey(awsXmlList(Schema.Array(Bucket), "Bucket")),
+    ContinuationToken: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(1024).annotate({
+          expected: "a string with at most 1024 code points",
+        }),
+      ),
     ),
-  ),
-});
+  }),
+);
 
 export type ListMultipartUploadsRequest = {
   readonly Bucket: string;
@@ -5223,21 +5688,26 @@ export type ListMultipartUploadsOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const ListMultipartUploadsOutput = Schema.Struct({
-  Bucket: Schema.optionalKey(Schema.String),
-  KeyMarker: Schema.optionalKey(Schema.String),
-  UploadIdMarker: Schema.optionalKey(Schema.String),
-  NextKeyMarker: Schema.optionalKey(Schema.String),
-  Prefix: Schema.optionalKey(Schema.String),
-  Delimiter: Schema.optionalKey(Schema.String),
-  NextUploadIdMarker: Schema.optionalKey(Schema.String),
-  MaxUploads: Schema.optionalKey(Schema.Finite),
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  Uploads: Schema.optionalKey(Schema.Array(MultipartUpload)),
-  CommonPrefixes: Schema.optionalKey(Schema.Array(CommonPrefix)),
-  EncodingType: Schema.optionalKey(EncodingType),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const ListMultipartUploadsOutput = awsXmlStruct(
+  Schema.Struct({
+    Bucket: Schema.optionalKey(Schema.String),
+    KeyMarker: Schema.optionalKey(Schema.String),
+    UploadIdMarker: Schema.optionalKey(Schema.String),
+    NextKeyMarker: Schema.optionalKey(Schema.String),
+    Prefix: Schema.optionalKey(Schema.String),
+    Delimiter: Schema.optionalKey(Schema.String),
+    NextUploadIdMarker: Schema.optionalKey(Schema.String),
+    MaxUploads: Schema.optionalKey(Schema.Finite),
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    Uploads: Schema.optionalKey(awsXmlList(Schema.Array(MultipartUpload))),
+    CommonPrefixes: Schema.optionalKey(awsXmlList(Schema.Array(CommonPrefix))),
+    EncodingType: Schema.optionalKey(EncodingType),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+  {
+    Uploads: "Upload",
+  },
+);
 
 export type ListObjectAnnotationsRequest = {
   readonly Bucket: string;
@@ -5288,34 +5758,38 @@ export type ListObjectAnnotationsOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const ListObjectAnnotationsOutput = Schema.Struct({
-  Annotations: Schema.optionalKey(Schema.Array(AnnotationEntry)),
-  Bucket: Schema.optionalKey(Schema.String),
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const ListObjectAnnotationsOutput = awsXmlStruct(
+  Schema.Struct({
+    Annotations: Schema.optionalKey(
+      awsXmlList(Schema.Array(AnnotationEntry), "AnnotationEntry"),
     ),
-  ),
-  ObjectVersionId: Schema.optionalKey(Schema.String),
-  AnnotationPrefix: Schema.optionalKey(Schema.String),
-  MaxAnnotationResults: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+    Bucket: Schema.optionalKey(Schema.String),
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
     ),
-  ),
-  AnnotationCount: Schema.optionalKey(Schema.Finite),
-  ContinuationToken: Schema.optionalKey(Schema.String),
-  NextContinuationToken: Schema.optionalKey(Schema.String),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+    ObjectVersionId: Schema.optionalKey(Schema.String),
+    AnnotationPrefix: Schema.optionalKey(Schema.String),
+    MaxAnnotationResults: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    AnnotationCount: Schema.optionalKey(Schema.Finite),
+    ContinuationToken: Schema.optionalKey(Schema.String),
+    NextContinuationToken: Schema.optionalKey(Schema.String),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type InvalidPrefix = { readonly [x: string]: Schema.Json };
 
@@ -5348,7 +5822,7 @@ export const ListObjectVersionsRequest = Schema.Struct({
   ExpectedBucketOwner: Schema.optionalKey(Schema.String),
   RequestPayer: Schema.optionalKey(RequestPayer),
   OptionalObjectAttributes: Schema.optionalKey(
-    Schema.Array(OptionalObjectAttributes),
+    awsXmlList(Schema.Array(OptionalObjectAttributes), "member"),
   ),
 });
 
@@ -5369,22 +5843,30 @@ export type ListObjectVersionsOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const ListObjectVersionsOutput = Schema.Struct({
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  KeyMarker: Schema.optionalKey(Schema.String),
-  VersionIdMarker: Schema.optionalKey(Schema.String),
-  NextKeyMarker: Schema.optionalKey(Schema.String),
-  NextVersionIdMarker: Schema.optionalKey(Schema.String),
-  Versions: Schema.optionalKey(Schema.Array(ObjectVersion)),
-  DeleteMarkers: Schema.optionalKey(Schema.Array(DeleteMarkerEntry)),
-  Name: Schema.optionalKey(Schema.String),
-  Prefix: Schema.optionalKey(Schema.String),
-  Delimiter: Schema.optionalKey(Schema.String),
-  MaxKeys: Schema.optionalKey(Schema.Finite),
-  CommonPrefixes: Schema.optionalKey(Schema.Array(CommonPrefix)),
-  EncodingType: Schema.optionalKey(EncodingType),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const ListObjectVersionsOutput = awsXmlStruct(
+  Schema.Struct({
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    KeyMarker: Schema.optionalKey(Schema.String),
+    VersionIdMarker: Schema.optionalKey(Schema.String),
+    NextKeyMarker: Schema.optionalKey(Schema.String),
+    NextVersionIdMarker: Schema.optionalKey(Schema.String),
+    Versions: Schema.optionalKey(awsXmlList(Schema.Array(ObjectVersion))),
+    DeleteMarkers: Schema.optionalKey(
+      awsXmlList(Schema.Array(DeleteMarkerEntry)),
+    ),
+    Name: Schema.optionalKey(Schema.String),
+    Prefix: Schema.optionalKey(Schema.String),
+    Delimiter: Schema.optionalKey(Schema.String),
+    MaxKeys: Schema.optionalKey(Schema.Finite),
+    CommonPrefixes: Schema.optionalKey(awsXmlList(Schema.Array(CommonPrefix))),
+    EncodingType: Schema.optionalKey(EncodingType),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+  {
+    Versions: "Version",
+    DeleteMarkers: "DeleteMarker",
+  },
+);
 
 export type ListObjectsRequest = {
   readonly Bucket: string;
@@ -5408,7 +5890,7 @@ export const ListObjectsRequest = Schema.Struct({
   RequestPayer: Schema.optionalKey(RequestPayer),
   ExpectedBucketOwner: Schema.optionalKey(Schema.String),
   OptionalObjectAttributes: Schema.optionalKey(
-    Schema.Array(OptionalObjectAttributes),
+    awsXmlList(Schema.Array(OptionalObjectAttributes), "member"),
   ),
 });
 
@@ -5426,19 +5908,21 @@ export type ListObjectsOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const ListObjectsOutput = Schema.Struct({
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  Marker: Schema.optionalKey(Schema.String),
-  NextMarker: Schema.optionalKey(Schema.String),
-  Contents: Schema.optionalKey(Schema.Array(ObjectShape)),
-  Name: Schema.optionalKey(Schema.String),
-  Prefix: Schema.optionalKey(Schema.String),
-  Delimiter: Schema.optionalKey(Schema.String),
-  MaxKeys: Schema.optionalKey(Schema.Finite),
-  CommonPrefixes: Schema.optionalKey(Schema.Array(CommonPrefix)),
-  EncodingType: Schema.optionalKey(EncodingType),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const ListObjectsOutput = awsXmlStruct(
+  Schema.Struct({
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    Marker: Schema.optionalKey(Schema.String),
+    NextMarker: Schema.optionalKey(Schema.String),
+    Contents: Schema.optionalKey(awsXmlList(Schema.Array(ObjectShape))),
+    Name: Schema.optionalKey(Schema.String),
+    Prefix: Schema.optionalKey(Schema.String),
+    Delimiter: Schema.optionalKey(Schema.String),
+    MaxKeys: Schema.optionalKey(Schema.Finite),
+    CommonPrefixes: Schema.optionalKey(awsXmlList(Schema.Array(CommonPrefix))),
+    EncodingType: Schema.optionalKey(EncodingType),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type ListObjectsV2Request = {
   readonly Bucket: string;
@@ -5466,7 +5950,7 @@ export const ListObjectsV2Request = Schema.Struct({
   RequestPayer: Schema.optionalKey(RequestPayer),
   ExpectedBucketOwner: Schema.optionalKey(Schema.String),
   OptionalObjectAttributes: Schema.optionalKey(
-    Schema.Array(OptionalObjectAttributes),
+    awsXmlList(Schema.Array(OptionalObjectAttributes), "member"),
   ),
 });
 
@@ -5486,21 +5970,23 @@ export type ListObjectsV2Output = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const ListObjectsV2Output = Schema.Struct({
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  Contents: Schema.optionalKey(Schema.Array(ObjectShape)),
-  Name: Schema.optionalKey(Schema.String),
-  Prefix: Schema.optionalKey(Schema.String),
-  Delimiter: Schema.optionalKey(Schema.String),
-  MaxKeys: Schema.optionalKey(Schema.Finite),
-  CommonPrefixes: Schema.optionalKey(Schema.Array(CommonPrefix)),
-  EncodingType: Schema.optionalKey(EncodingType),
-  KeyCount: Schema.optionalKey(Schema.Finite),
-  ContinuationToken: Schema.optionalKey(Schema.String),
-  NextContinuationToken: Schema.optionalKey(Schema.String),
-  StartAfter: Schema.optionalKey(Schema.String),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const ListObjectsV2Output = awsXmlStruct(
+  Schema.Struct({
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    Contents: Schema.optionalKey(awsXmlList(Schema.Array(ObjectShape))),
+    Name: Schema.optionalKey(Schema.String),
+    Prefix: Schema.optionalKey(Schema.String),
+    Delimiter: Schema.optionalKey(Schema.String),
+    MaxKeys: Schema.optionalKey(Schema.Finite),
+    CommonPrefixes: Schema.optionalKey(awsXmlList(Schema.Array(CommonPrefix))),
+    EncodingType: Schema.optionalKey(EncodingType),
+    KeyCount: Schema.optionalKey(Schema.Finite),
+    ContinuationToken: Schema.optionalKey(Schema.String),
+    NextContinuationToken: Schema.optionalKey(Schema.String),
+    StartAfter: Schema.optionalKey(Schema.String),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type ListPartsRequest = {
   readonly Bucket: string;
@@ -5553,32 +6039,37 @@ export type ListPartsOutput = {
   readonly ChecksumType?: ChecksumType;
 };
 
-export const ListPartsOutput = Schema.Struct({
-  AbortDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  AbortRuleId: Schema.optionalKey(Schema.String),
-  Bucket: Schema.optionalKey(Schema.String),
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const ListPartsOutput = awsXmlStruct(
+  Schema.Struct({
+    AbortDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
     ),
-  ),
-  UploadId: Schema.optionalKey(Schema.String),
-  PartNumberMarker: Schema.optionalKey(Schema.String),
-  NextPartNumberMarker: Schema.optionalKey(Schema.String),
-  MaxParts: Schema.optionalKey(Schema.Finite),
-  IsTruncated: Schema.optionalKey(Schema.Boolean),
-  Parts: Schema.optionalKey(Schema.Array(Part)),
-  Initiator: Schema.optionalKey(Initiator),
-  Owner: Schema.optionalKey(Owner),
-  StorageClass: Schema.optionalKey(StorageClass),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-  ChecksumAlgorithm: Schema.optionalKey(ChecksumAlgorithm),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-});
+    AbortRuleId: Schema.optionalKey(Schema.String),
+    Bucket: Schema.optionalKey(Schema.String),
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
+    ),
+    UploadId: Schema.optionalKey(Schema.String),
+    PartNumberMarker: Schema.optionalKey(Schema.String),
+    NextPartNumberMarker: Schema.optionalKey(Schema.String),
+    MaxParts: Schema.optionalKey(Schema.Finite),
+    IsTruncated: Schema.optionalKey(Schema.Boolean),
+    Parts: Schema.optionalKey(awsXmlList(Schema.Array(Part))),
+    Initiator: Schema.optionalKey(Initiator),
+    Owner: Schema.optionalKey(Owner),
+    StorageClass: Schema.optionalKey(StorageClass),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+    ChecksumAlgorithm: Schema.optionalKey(ChecksumAlgorithm),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+  }),
+  {
+    Parts: "Part",
+  },
+);
 
 export type PutBucketAbacRequest = {
   readonly Bucket: string;
@@ -5734,11 +6225,13 @@ export type PutBucketLifecycleConfigurationOutput = {
   readonly TransitionDefaultMinimumObjectSize?: TransitionDefaultMinimumObjectSize;
 };
 
-export const PutBucketLifecycleConfigurationOutput = Schema.Struct({
-  TransitionDefaultMinimumObjectSize: Schema.optionalKey(
-    TransitionDefaultMinimumObjectSize,
-  ),
-});
+export const PutBucketLifecycleConfigurationOutput = awsXmlStruct(
+  Schema.Struct({
+    TransitionDefaultMinimumObjectSize: Schema.optionalKey(
+      TransitionDefaultMinimumObjectSize,
+    ),
+  }),
+);
 
 export type PutBucketLoggingRequest = {
   readonly Bucket: string;
@@ -5989,7 +6482,7 @@ export const PutObjectRequest = Schema.Struct({
     }),
   ),
   WriteOffsetBytes: Schema.optionalKey(Schema.Finite),
-  Metadata: Schema.optionalKey(Metadata),
+  Metadata: Schema.optionalKey(awsXmlMap(Metadata, "key", "value", false)),
   ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
   StorageClass: Schema.optionalKey(StorageClass),
   WebsiteRedirectLocation: Schema.optionalKey(Schema.String),
@@ -6043,34 +6536,36 @@ export type PutObjectOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const PutObjectOutput = Schema.Struct({
-  Expiration: Schema.optionalKey(Schema.String),
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  VersionId: Schema.optionalKey(Schema.String),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  SSEKMSEncryptionContext: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  Size: Schema.optionalKey(Schema.Finite),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const PutObjectOutput = awsXmlStruct(
+  Schema.Struct({
+    Expiration: Schema.optionalKey(Schema.String),
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    VersionId: Schema.optionalKey(Schema.String),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    SSEKMSEncryptionContext: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    Size: Schema.optionalKey(Schema.Finite),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type EncryptionTypeMismatch = { readonly [x: string]: Schema.Json };
 
@@ -6140,9 +6635,9 @@ export const PutObjectAclRequest = Schema.Struct({
 
 export type PutObjectAclOutput = { readonly RequestCharged?: RequestCharged };
 
-export const PutObjectAclOutput = Schema.Struct({
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const PutObjectAclOutput = awsXmlStruct(
+  Schema.Struct({ RequestCharged: Schema.optionalKey(RequestCharged) }),
+);
 
 export type PutObjectAnnotationRequest = {
   readonly Bucket: string;
@@ -6214,31 +6709,33 @@ export type PutObjectAnnotationOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const PutObjectAnnotationOutput = Schema.Struct({
-  Key: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+export const PutObjectAnnotationOutput = awsXmlStruct(
+  Schema.Struct({
+    Key: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ),
     ),
-  ),
-  AnnotationName: Schema.optionalKey(Schema.String),
-  ObjectVersionId: Schema.optionalKey(Schema.String),
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  ChecksumType: Schema.optionalKey(ChecksumType),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+    AnnotationName: Schema.optionalKey(Schema.String),
+    ObjectVersionId: Schema.optionalKey(Schema.String),
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    ChecksumType: Schema.optionalKey(ChecksumType),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type AnnotationLimitExceeded = { readonly [x: string]: Schema.Json };
 
@@ -6298,9 +6795,9 @@ export type PutObjectLegalHoldOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const PutObjectLegalHoldOutput = Schema.Struct({
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const PutObjectLegalHoldOutput = awsXmlStruct(
+  Schema.Struct({ RequestCharged: Schema.optionalKey(RequestCharged) }),
+);
 
 export type PutObjectLockConfigurationRequest = {
   readonly Bucket: string;
@@ -6326,9 +6823,9 @@ export type PutObjectLockConfigurationOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const PutObjectLockConfigurationOutput = Schema.Struct({
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const PutObjectLockConfigurationOutput = awsXmlStruct(
+  Schema.Struct({ RequestCharged: Schema.optionalKey(RequestCharged) }),
+);
 
 export type PutObjectRetentionRequest = {
   readonly Bucket: string;
@@ -6362,9 +6859,9 @@ export type PutObjectRetentionOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const PutObjectRetentionOutput = Schema.Struct({
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const PutObjectRetentionOutput = awsXmlStruct(
+  Schema.Struct({ RequestCharged: Schema.optionalKey(RequestCharged) }),
+);
 
 export type PutObjectTaggingRequest = {
   readonly Bucket: string;
@@ -6394,9 +6891,9 @@ export const PutObjectTaggingRequest = Schema.Struct({
 
 export type PutObjectTaggingOutput = { readonly VersionId?: string };
 
-export const PutObjectTaggingOutput = Schema.Struct({
-  VersionId: Schema.optionalKey(Schema.String),
-});
+export const PutObjectTaggingOutput = awsXmlStruct(
+  Schema.Struct({ VersionId: Schema.optionalKey(Schema.String) }),
+);
 
 export type PutPublicAccessBlockRequest = {
   readonly Bucket: string;
@@ -6501,10 +6998,12 @@ export type RestoreObjectOutput = {
   readonly RestoreOutputPath?: string;
 };
 
-export const RestoreObjectOutput = Schema.Struct({
-  RequestCharged: Schema.optionalKey(RequestCharged),
-  RestoreOutputPath: Schema.optionalKey(Schema.String),
-});
+export const RestoreObjectOutput = awsXmlStruct(
+  Schema.Struct({
+    RequestCharged: Schema.optionalKey(RequestCharged),
+    RestoreOutputPath: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ObjectAlreadyInActiveTierError = {
   readonly [x: string]: Schema.Json;
@@ -6530,34 +7029,38 @@ export type SelectObjectContentRequest = {
   readonly ExpectedBucketOwner?: string;
 };
 
-export const SelectObjectContentRequest = Schema.Struct({
-  Bucket: Schema.String,
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKey: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-  Expression: Schema.String,
-  ExpressionType: ExpressionType,
-  RequestProgress: Schema.optionalKey(RequestProgress),
-  InputSerialization: InputSerialization,
-  OutputSerialization: OutputSerialization,
-  ScanRange: Schema.optionalKey(ScanRange),
-  ExpectedBucketOwner: Schema.optionalKey(Schema.String),
-});
+export const SelectObjectContentRequest = awsXmlStruct(
+  Schema.Struct({
+    Bucket: Schema.String,
+    Key: Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKey: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+    Expression: Schema.String,
+    ExpressionType: ExpressionType,
+    RequestProgress: Schema.optionalKey(RequestProgress),
+    InputSerialization: InputSerialization,
+    OutputSerialization: OutputSerialization,
+    ScanRange: Schema.optionalKey(ScanRange),
+    ExpectedBucketOwner: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type SelectObjectContentOutput = {
   readonly Payload?: SelectObjectContentEventStream;
 };
 
-export const SelectObjectContentOutput = Schema.Struct({
-  Payload: Schema.optionalKey(SelectObjectContentEventStream),
-});
+export const SelectObjectContentOutput = awsXmlStruct(
+  Schema.Struct({
+    Payload: Schema.optionalKey(SelectObjectContentEventStream),
+  }),
+);
 
 export type UpdateBucketMetadataAnnotationTableConfigurationRequest = {
   readonly Bucket: string;
@@ -6640,9 +7143,9 @@ export type UpdateObjectEncryptionResponse = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const UpdateObjectEncryptionResponse = Schema.Struct({
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const UpdateObjectEncryptionResponse = awsXmlStruct(
+  Schema.Struct({ RequestCharged: Schema.optionalKey(RequestCharged) }),
+);
 
 export type AccessDenied = { readonly [x: string]: Schema.Json };
 
@@ -6729,27 +7232,29 @@ export type UploadPartOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const UploadPartOutput = Schema.Struct({
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  ETag: Schema.optionalKey(Schema.String),
-  ChecksumCRC32: Schema.optionalKey(Schema.String),
-  ChecksumCRC32C: Schema.optionalKey(Schema.String),
-  ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
-  ChecksumSHA1: Schema.optionalKey(Schema.String),
-  ChecksumSHA256: Schema.optionalKey(Schema.String),
-  ChecksumSHA512: Schema.optionalKey(Schema.String),
-  ChecksumMD5: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH64: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH3: Schema.optionalKey(Schema.String),
-  ChecksumXXHASH128: Schema.optionalKey(Schema.String),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const UploadPartOutput = awsXmlStruct(
+  Schema.Struct({
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    ETag: Schema.optionalKey(Schema.String),
+    ChecksumCRC32: Schema.optionalKey(Schema.String),
+    ChecksumCRC32C: Schema.optionalKey(Schema.String),
+    ChecksumCRC64NVME: Schema.optionalKey(Schema.String),
+    ChecksumSHA1: Schema.optionalKey(Schema.String),
+    ChecksumSHA256: Schema.optionalKey(Schema.String),
+    ChecksumSHA512: Schema.optionalKey(Schema.String),
+    ChecksumMD5: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH64: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH3: Schema.optionalKey(Schema.String),
+    ChecksumXXHASH128: Schema.optionalKey(Schema.String),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type UploadPartCopyRequest = {
   readonly Bucket: string;
@@ -6822,18 +7327,20 @@ export type UploadPartCopyOutput = {
   readonly RequestCharged?: RequestCharged;
 };
 
-export const UploadPartCopyOutput = Schema.Struct({
-  CopySourceVersionId: Schema.optionalKey(Schema.String),
-  CopyPartResult: Schema.optionalKey(CopyPartResult),
-  ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
-  SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
-  SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
-  SSEKMSKeyId: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
-  RequestCharged: Schema.optionalKey(RequestCharged),
-});
+export const UploadPartCopyOutput = awsXmlStruct(
+  Schema.Struct({
+    CopySourceVersionId: Schema.optionalKey(Schema.String),
+    CopyPartResult: Schema.optionalKey(CopyPartResult),
+    ServerSideEncryption: Schema.optionalKey(ServerSideEncryption),
+    SSECustomerAlgorithm: Schema.optionalKey(Schema.String),
+    SSECustomerKeyMD5: Schema.optionalKey(Schema.String),
+    SSEKMSKeyId: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    BucketKeyEnabled: Schema.optionalKey(Schema.Boolean),
+    RequestCharged: Schema.optionalKey(RequestCharged),
+  }),
+);
 
 export type WriteGetObjectResponseRequest = {
   readonly RequestRoute: string;
@@ -6917,7 +7424,7 @@ export const WriteGetObjectResponseRequest = Schema.Struct({
     Schema.String.annotate({ format: "date-time" }),
   ),
   MissingMeta: Schema.optionalKey(Schema.Finite),
-  Metadata: Schema.optionalKey(Metadata),
+  Metadata: Schema.optionalKey(awsXmlMap(Metadata, "key", "value", false)),
   ObjectLockMode: Schema.optionalKey(ObjectLockMode),
   ObjectLockLegalHoldStatus: Schema.optionalKey(ObjectLockLegalHoldStatus),
   ObjectLockRetainUntilDate: Schema.optionalKey(

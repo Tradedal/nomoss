@@ -12,7 +12,7 @@ import {
 } from "effect";
 import { HttpApiSchema } from "effect/http-api";
 import type { AwsQueryShapes } from "./awsClientModel.js";
-import { AwsXmlParser } from "./awsXmlParser.js";
+import { AwsXmlDocument } from "./awsRestXmlCodecs.js";
 
 /**
  * The AwsXmlCodec service applies modeled XML names before Effect checks
@@ -24,15 +24,7 @@ import { AwsXmlParser } from "./awsXmlParser.js";
 export class AwsXmlCodec extends Context.Service<AwsXmlCodec>()(
   "@nomoss/aws/client-core/awsXmlCodec",
   {
-    make: Effect.gen(function* () {
-      const parser = yield* AwsXmlParser;
-      const document = Schema.String.pipe(
-        Schema.decodeTo(Schema.Unknown, {
-          decode: SchemaGetter.transformEffect(parser.parse),
-          encode: SchemaGetter.forbiddenEncoding,
-        }),
-      );
-
+    make: Effect.sync(() => {
       const empty = Schema.Trim.check(Schema.isMaxLength(0));
       const text = Schema.Union([
         Schema.String,
@@ -211,7 +203,7 @@ export class AwsXmlCodec extends Context.Service<AwsXmlCodec>()(
           },
         });
 
-        return document.pipe(
+        return AwsXmlDocument.pipe(
           Schema.decodeTo(envelope),
           Schema.decodeTo(model),
           Schema.decodeTo(Schema.toCodecStringTree(output)),
@@ -223,7 +215,5 @@ export class AwsXmlCodec extends Context.Service<AwsXmlCodec>()(
     }),
   },
 ) {
-  static readonly layer = Layer.effect(AwsXmlCodec, AwsXmlCodec.make).pipe(
-    Layer.provide(AwsXmlParser.layer),
-  );
+  static readonly layer = Layer.effect(AwsXmlCodec, AwsXmlCodec.make);
 }

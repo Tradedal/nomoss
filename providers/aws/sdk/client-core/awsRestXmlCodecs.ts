@@ -1,19 +1,43 @@
-import { Effect, Schema, SchemaGetter, SchemaIssue } from "effect";
+import {
+  Array as Arr,
+  Effect,
+  Match,
+  Option,
+  Record,
+  Schema,
+  SchemaAST,
+  SchemaGetter,
+  SchemaIssue,
+  SchemaParser,
+  SchemaTransformation,
+  String as Str,
+  Struct,
+} from "effect";
 import { HttpApiSchema } from "effect/http-api";
+import XMLBuilder from "fast-xml-builder";
 import { XMLParser } from "fast-xml-parser";
 
+const xmlParser = new XMLParser({
+  attributeNamePrefix: "@_",
+  ignoreAttributes: false,
+  parseTagValue: false,
+  removeNSPrefix: true,
+  trimValues: false,
+});
+
 /**
- * The AwsXmlDocument codec preserves element text for modeled success and
- * error schemas. A value such as "001" keeps its leading zeros, and malformed
- * XML fails before a caller interprets the document's shape.
+ * Query and REST XML codecs need the original text to distinguish a string
+ * such as "001" from an integer. Malformed XML fails before either protocol
+ * selects elements from the response.
  *
- * @see AWS REST XML, "XML shape serialization"; fast-xml-parser XMLParser.parse.
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (XML shape serialization)
+ * @see ../../../../node_modules/fast-xml-parser/src/fxp.d.ts (XMLParser.parse)
  */
 export const AwsXmlDocument = Schema.String.pipe(
   Schema.decodeTo(Schema.Unknown, {
     decode: SchemaGetter.transformEffect((text, options) =>
       Effect.try({
-        try: (): unknown => parseDocument(text),
+        try: (): unknown => xmlParser.parse(text, true),
         catch: () =>
           new SchemaIssue.InvalidValue(
             { message: "Invalid AWS XML response" },
@@ -26,21 +50,372 @@ export const AwsXmlDocument = Schema.String.pipe(
   }),
 );
 
+const emptyXmlList = Schema.Trim.check(Schema.isMaxLength(0)).pipe(
+  Schema.decodeTo(
+    Schema.Tuple([]),
+    SchemaTransformation.transform({
+      decode: () => [] as const,
+      encode: () => "",
+    }),
+  ),
+);
+
 /**
- * The parseDocument function asks XMLParser.parse to validate the text and
- * remove namespace prefixes so Smithy element names match the generated schema.
+ * The awsXmlElement factory requires the modeled XML element and returns its
+ * content. The element can have a wire name that differs from the schema name.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlName)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (Record and decodeTo)
  */
-function parseDocument(text: string): unknown {
-  const parser = new XMLParser({
-    parseTagValue: false,
-    ignoreAttributes: false,
-    attributeNamePrefix: "@_",
-    trimValues: false,
-    removeNSPrefix: true,
+export const awsXmlElement = <
+  const Name extends string,
+  L extends Schema.Constraint,
+  E,
+  RD,
+  RE,
+>(
+  name: Name,
+  field: Schema.ConstraintCodec<NoInfer<L["Encoded"]>, E, RD, RE>,
+  logical: L,
+) =>
+  Schema.Record(Schema.Literal(name), field).pipe(
+    Schema.decodeTo(logical, {
+      decode: SchemaGetter.transform((node) => node[name]),
+      encode: SchemaGetter.transform((value) => Record.singleton(name, value)),
+    }),
+  );
+
+/**
+ * The AwsEventPayloadText codec reads UTF-8 text from a complete event.
+ * A malformed byte sequence fails before a caller interprets its contents.
+ *
+ * @see Smithy Amazon Event Stream, "Message Events".
+ * @see Effect Schema (decodeTo) and SchemaGetter (transformEffect).
+ */
+export const AwsEventPayloadText = Schema.Uint8Array.pipe(
+  Schema.decodeTo(Schema.String, {
+    decode: SchemaGetter.transformEffect((bytes, options) =>
+      Effect.try({
+        try: () => new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+        catch: () =>
+          new SchemaIssue.InvalidValue(
+            { message: "Invalid UTF-8 in an AWS event payload" },
+            bytes,
+            options,
+          ),
+      }),
+    ),
+    encode: SchemaGetter.forbiddenEncoding,
+  }),
+);
+
+/**
+ * The awsRestXmlEventPayload factory decodes a structured event payload
+ * through the same XML parser as an HTTP body. The selected event's schema
+ * still decides which fields the caller receives.
+ *
+ * @see Smithy IDL, Streaming (eventPayload trait).
+ * @see Effect Schema (decodeTo).
+ */
+export const awsRestXmlEventPayload = <S extends Schema.Decoder<unknown>>(
+  payload: S,
+) =>
+  AwsEventPayloadText.pipe(
+    Schema.decodeTo(AwsXmlDocument),
+    Schema.decodeTo(payload),
+  );
+
+const xmlFields = Schema.Record(Schema.String, Schema.Unknown);
+
+const xmlStructure = Schema.Union([
+  Schema.Literal("").pipe(
+    Schema.decodeTo(xmlFields, {
+      decode: SchemaGetter.transform(() => ({})),
+      encode: SchemaGetter.forbiddenEncoding,
+    }),
+  ),
+  xmlFields,
+]);
+
+// The canonical schema still validates application values. A suspended XML
+// link lets Effect retain optional keys when it derives the wire codec.
+// See node_modules/effect/src/Schema.ts (declareConstructor and toCodecStringTree).
+const xmlEncoded = <S extends Schema.Constraint>(
+  logical: S,
+  wire: () => Schema.Constraint,
+) =>
+  Schema.declareConstructor<S["Type"]>()(
+    [Schema.toType(logical)],
+    ([type]) =>
+      (input, _declaration, options) =>
+        SchemaParser.decodeUnknownEffect(type)(input, options),
+    {
+      toCodecStringTree: () =>
+        new SchemaAST.Link(
+          Schema.suspend(wire).ast,
+          SchemaTransformation.passthrough(),
+        ),
+    },
+  );
+
+/**
+ * A list wrapper can contain one child, several children, or no children.
+ * A flattened list uses the surrounding member element for every child.
+ * The list schema still checks the resulting collection.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (List serialization)
+ * @see ../../../../node_modules/effect/src/Schema.ts (ArrayEnsure)
+ */
+export const awsXmlList = <Item extends Schema.Constraint>(
+  list: Schema.$Array<Item>,
+  item?: string,
+) => {
+  const rows = Schema.ArrayEnsure(Schema.toCodecStringTree(list.value));
+  const wire = Option.match(Option.fromUndefinedOr(item), {
+    onNone: () => rows,
+    onSome: (item) =>
+      Schema.Union([
+        emptyXmlList,
+        awsXmlElement(item, rows, Schema.toType(rows)),
+      ]),
   });
 
-  return parser.parse(text, true);
+  return xmlEncoded(list, () => wire);
+};
+
+/**
+ * Map entry names belong to the Smithy member that declares the map.
+ * Each decoded value uses the same value schema as the logical record.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (Map serialization)
+ * @see ../../../../node_modules/effect/src/Schema.ts (encodeKeys and decodeTo)
+ */
+export const awsXmlMap = <Value extends Schema.Constraint>(
+  map: Schema.$Record<Schema.String, Value>,
+  key: string,
+  value: string,
+  flattened: boolean,
+) => {
+  const entry = Schema.Struct({
+    key: Schema.String,
+    value: Schema.toCodecStringTree(map.value).pipe(
+      Schema.decodeTo(Schema.Unknown),
+    ),
+  }).pipe(Schema.encodeKeys({ key, value }));
+  const rows = Schema.ArrayEnsure(entry);
+  const entries = Match.value(flattened).pipe(
+    Match.when(true, () => rows),
+    Match.orElse(() =>
+      Schema.Union([
+        emptyXmlList,
+        awsXmlElement("entry", rows, Schema.toType(rows)),
+      ]),
+    ),
+  );
+  const wire = entries.pipe(
+    Schema.decodeTo(Schema.Record(Schema.String, Schema.Unknown), {
+      decode: SchemaGetter.transform((rows) =>
+        Record.fromEntries(
+          Arr.map(rows, ({ key, value }) => [key, value] as const),
+        ),
+      ),
+      encode: SchemaGetter.transform((record) =>
+        Record.collect(record, (key, value) => ({ key, value })),
+      ),
+    }),
+  );
+
+  return xmlEncoded(map, () => wire);
+};
+
+const xmlWriter = new XMLBuilder({
+  ignoreAttributes: false,
+  attributeNamePrefix: "@_",
+});
+
+interface XmlNamespace {
+  readonly prefix?: string | undefined;
+  readonly uri: string;
 }
+
+const xmlns = ({ prefix, uri }: XmlNamespace) => {
+  const name = Option.fromUndefinedOr(prefix).pipe(
+    Option.map((prefix) => `@_xmlns:${prefix}`),
+    Option.getOrElse(() => "@_xmlns"),
+  );
+
+  return Record.singleton(name, uri);
+};
+
+/**
+ * Namespace declarations apply to the member element that owns the Smithy
+ * trait. The XML builder can then emit qualified attribute names on it.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlNamespace)
+ * @see ../../../../node_modules/effect/src/Schema.ts (decodeTo)
+ */
+export const awsXmlNamespace = <S extends Schema.Constraint>(
+  schema: S,
+  namespace: XmlNamespace,
+) => {
+  const namespaced = xmlFields.pipe(
+    Schema.decodeTo(xmlFields, {
+      decode: SchemaGetter.passthrough(),
+      encode: SchemaGetter.transform((fields) =>
+        Struct.assign(xmlns(namespace), fields),
+      ),
+    }),
+  );
+
+  return xmlEncoded(schema, () =>
+    namespaced.pipe(Schema.decodeTo(Schema.toCodecStringTree(schema))),
+  );
+};
+
+/**
+ * A modeled XML body contains only its selected request members. An absent
+ * optional payload sends no body. The root namespace applies to emitted XML.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (XML namespaces)
+ * @see ../../../../node_modules/effect/src/Schema.ts (toCodecStringTree and encodeTo)
+ */
+export const awsRestXmlRequest = <
+  Input extends Schema.Encoder<unknown>,
+  Body extends Schema.Encoder<unknown>,
+>(
+  input: Input,
+  body: Body,
+  root: {
+    readonly name: string;
+    readonly namespace?: XmlNamespace | undefined;
+  },
+  contentType: string,
+  select?: (value: Input["Type"]) => unknown,
+) => {
+  const encode = SchemaParser.encodeUnknownEffect(
+    Schema.toCodecStringTree(body),
+  );
+  const readFields = SchemaParser.decodeUnknownEffect(xmlFields);
+  const name = Option.fromUndefinedOr(root.namespace?.prefix).pipe(
+    Option.map((prefix) => `${prefix}:${root.name}`),
+    Option.getOrElse(() => root.name),
+  );
+
+  return Schema.toType(input).pipe(
+    Schema.encodeTo(Schema.String, {
+      encode: SchemaGetter.transformEffect((value, options) => {
+        const body = Option.match(Option.fromUndefinedOr(select), {
+          onNone: () => value,
+          onSome: (select) => select(value),
+        });
+
+        return Option.fromUndefinedOr(body).pipe(
+          Effect.fromOption,
+          Effect.flatMap((body) => encode(body, options)),
+          Effect.flatMap((encoded) => readFields(encoded, options)),
+          Effect.map((fields) =>
+            Option.match(Option.fromUndefinedOr(root.namespace), {
+              onNone: () => fields,
+              onSome: (namespace) => Struct.assign(xmlns(namespace), fields),
+            }),
+          ),
+          Effect.map((fields) =>
+            xmlWriter.build(Record.singleton(name, fields)),
+          ),
+          Effect.catchTag("NoSuchElementError", () => Effect.succeed("")),
+        );
+      }),
+      decode: SchemaGetter.forbiddenEncoding,
+    }),
+    HttpApiSchema.asText({ contentType }),
+  );
+};
+
+/**
+ * A shape's encoded names apply only to the XML body. HTTP bindings can
+ * select fields from the struct and apply their own names for headers.
+ * An empty XML element still has to satisfy the shape's required fields.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlName and xmlAttribute)
+ * @see ../../../../node_modules/effect/src/Schema.ts (encodeKeys and Struct.mapFields)
+ */
+export const awsXmlStruct = <Fields extends Schema.Struct.Fields>(
+  struct: Schema.Struct<Fields>,
+  names: Readonly<Record<string, string>> = {},
+) => {
+  const prefixed = Record.fromEntries(
+    Arr.getSomes(
+      Arr.map(Record.values(names), (wire) => {
+        const separator = wire.indexOf(":");
+
+        return Option.liftPredicate(
+          separator,
+          (separator) => separator >= 0,
+        ).pipe(
+          Option.map((separator) => {
+            const name = wire.substring(separator + 1);
+            const unprefixed = Match.value(Str.startsWith("@_")(wire)).pipe(
+              Match.when(true, () => `@_${name}`),
+              Match.orElse(() => name),
+            );
+
+            return [unprefixed, wire] as const;
+          }),
+        );
+      }),
+    ),
+  );
+
+  const structure = Match.value(Record.isEmptyRecord(prefixed)).pipe(
+    Match.when(true, () => xmlStructure),
+    Match.orElse(() =>
+      xmlStructure.pipe(
+        Schema.decodeTo(xmlFields, {
+          decode: SchemaGetter.transform(Struct.renameKeys(prefixed)),
+          encode: SchemaGetter.passthrough(),
+        }),
+      ),
+    ),
+  );
+
+  const encoded = <F extends Schema.Struct.Fields>(schema: Schema.Struct<F>) =>
+    xmlEncoded(schema, () =>
+      structure.pipe(
+        Schema.decodeTo(
+          Match.value(Record.isEmptyRecord(names)).pipe(
+            Match.when(true, () => Schema.toCodecStringTree(schema)),
+            Match.orElse(() =>
+              schema.pipe(Schema.encodeKeys(names), Schema.toCodecStringTree),
+            ),
+          ),
+        ),
+      ),
+    );
+
+  return Object.assign(encoded(struct), {
+    fields: struct.fields,
+    mapFields: struct.mapFields.bind(struct),
+    xmlFields: <K extends keyof Fields>(members: ReadonlyArray<K>) =>
+      encoded(struct.mapFields(Struct.pick(members))),
+  });
+};
+
+/**
+ * The awsRestXmlStructuredEvent factory requires the modeled payload root.
+ * The payload schema still checks required fields when the element is empty.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/streaming.rst (eventPayload trait)
+ * @see ../../../../node_modules/effect/src/Schema.ts (toCodecStringTree)
+ */
+export const awsRestXmlStructuredEvent = <S extends Schema.Decoder<unknown>>(
+  root: string,
+  payload: S,
+) =>
+  awsRestXmlEventPayload(
+    awsXmlElement(root, xmlStructure, Schema.Unknown).pipe(
+      Schema.decodeTo(Schema.toCodecStringTree(payload)),
+    ),
+  );
 
 /**
  * The awsRestXmlOutput codec factory lets HttpApiClient select an XML
@@ -55,3 +430,50 @@ export const awsRestXmlOutput = <S extends Schema.Decoder<unknown>>(
     Schema.decodeTo(output),
     HttpApiSchema.asText({ contentType: "application/xml" }),
   );
+
+/**
+ * A REST XML reply has a modeled root outside the output fields. A different
+ * root fails before the output schema interprets the members.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-restxml-protocol.rst (XML shape serialization)
+ * @see ../../../../node_modules/effect/src/Schema.ts (toCodecStringTree)
+ */
+export const awsRestXmlDocument = <S extends Schema.Decoder<unknown>>(
+  root: string,
+  output: S,
+) =>
+  awsRestXmlOutput(
+    awsXmlElement(root, Schema.Unknown, Schema.Unknown).pipe(
+      Schema.decodeTo(Schema.toCodecStringTree(output)),
+    ),
+  );
+
+/**
+ * The XML root is the payload value itself. An empty S3 location element
+ * represents an omitted location when the output member is optional.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)
+ * @see ../../../../node_modules/effect/src/Schema.ts (decodeTo)
+ */
+export const awsRestXmlPayload = <S extends Schema.Decoder<unknown>>(
+  root: string,
+  member: string,
+  output: S,
+  omitEmpty: boolean,
+) => {
+  const value = awsXmlElement(root, Schema.Unknown, Schema.Unknown).pipe(
+    Schema.decodeTo(Schema.Unknown, {
+      decode: SchemaGetter.transform((value) =>
+        Match.value(omitEmpty && value === "").pipe(
+          Match.when(true, () => Record.empty()),
+          Match.orElse(() => Record.singleton(member, value)),
+        ),
+      ),
+      encode: SchemaGetter.forbiddenEncoding,
+    }),
+  );
+
+  return awsRestXmlOutput(
+    value.pipe(Schema.decodeTo(Schema.toCodecStringTree(output))),
+  );
+};

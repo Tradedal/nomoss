@@ -800,6 +800,7 @@ __metadata:
     "@effect/platform-node-shared": "npm:4.1.7"
     "@smithy/core": "npm:3.38.1"
     effect: "npm:4.1.7"
+    fast-xml-builder: "npm:1.3.0"
     fast-xml-parser: "npm:5.10.1"
     typescript: "npm:7.0.2"
   peerDependencies:
@@ -2294,7 +2295,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-xml-builder@npm:^1.2.0":
+"fast-xml-builder@npm:1.3.0, fast-xml-builder@npm:^1.2.0":
   version: 1.3.0
   resolution: "fast-xml-builder@npm:1.3.0"
   dependencies:

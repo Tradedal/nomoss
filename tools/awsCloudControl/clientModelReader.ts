@@ -1,8 +1,10 @@
+import type { AwsXmlMembers } from "@nomoss/aws/model";
 import {
   Array as Arr,
   Context,
   Data,
   Effect,
+  HashSet,
   type JsonSchema,
   Match,
   MutableHashMap,
@@ -17,10 +19,13 @@ import {
 import type { OpenApiSpecification } from "../codegen/catalogSchemas.js";
 import { OperationCatalogs } from "../codegen/operationCatalogs.js";
 import { SchemaCompilation } from "../codegen/schemaCompilation.js";
+import { jsonExpression } from "../codegen/typeScriptJson.js";
+import { print } from "../codegen/typeScriptNodes.js";
 import {
   AwsOpenApiDocument,
   type AwsOpenApiInvocation,
   AwsOpenApiService,
+  OpenApiComponentName,
 } from "./model.js";
 import { AwsOpenApi } from "./openApi.js";
 import { AwsRestXmlModelReader } from "./restXmlModelReader.js";
@@ -59,6 +64,7 @@ const decodeSmithyStringEnum = Schema.decodeUnknownOption(SmithyStringEnum, {
 });
 
 const streamingBody = { upload: "AwsUploadBody", download: "AwsDownloadBody" };
+type XmlMembers = typeof AwsXmlMembers.Type;
 
 /**
  * The AwsClientModelReader service accepts a modeled shape name from multiple
@@ -106,7 +112,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   runtime: `optionalRestJsonMember(${child.runtime})`,
                   Type: child.Type,
                   importDeclarations: [
-                    'import { optionalRestJsonMember } from "@nomoss/aws/http-operation"',
+                    'import { optionalRestJsonMember } from "@nomoss/aws/json-codecs"',
                   ],
                 }),
               },
@@ -208,7 +214,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   runtime: name,
                   Type: `typeof ${name}.Type`,
                   importDeclarations: [
-                    `import { ${name} } from "@nomoss/aws/http-operation"`,
+                    `import { ${name} } from "@nomoss/aws/model"`,
                   ],
                 }),
               },
@@ -242,6 +248,126 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
         );
       };
 
+      // Effect's declaration callback receives the existing compiled schema.
+      // Only the member traits absent from that schema enter the XML codec.
+      // See node_modules/effect/src/SchemaRepresentation.ts (Generation.Declaration)
+      // and refs/smithy/docs/source-2.0/spec/protocol-traits.rst (XML bindings).
+      const xmlCodec = (
+        schema: SchemaRepresentation.Representation,
+        codec: string,
+        parameters: ReadonlyArray<Schema.Json>,
+      ): SchemaRepresentation.Declaration => ({
+        _tag: "Declaration",
+        checks: [],
+        typeParameters: [schema],
+        annotations: {
+          toCode: ({
+            typeParameters: [child],
+          }: SchemaRepresentation.Generation.DeclarationInput) => ({
+            runtime: `${codec}(${Arr.prepend(
+              Arr.map(parameters, (parameter) =>
+                print(jsonExpression(parameter)),
+              ),
+              child.runtime,
+            ).join(", ")})`,
+            Type: child.Type,
+            importDeclarations: [
+              `import { ${codec} } from "@nomoss/aws/rest-xml-codecs"`,
+            ],
+          }),
+        },
+      });
+
+      const xmlStructure = (
+        schema: SchemaRepresentation.Representation,
+        members: XmlMembers,
+        project: boolean,
+      ): SchemaRepresentation.Representation =>
+        Match.value(schema).pipe(
+          Match.when(
+            { _tag: "Objects", indexSignatures: Arr.isReadonlyArrayEmpty },
+            (object) => {
+              const names = Record.filter(
+                Record.map(members, ({ name, attribute }, field) => {
+                  const element = name ?? field;
+
+                  return Match.value(attribute).pipe(
+                    Match.when(true, () => `@_${element}`),
+                    Match.orElse(() => element),
+                  );
+                }),
+                (wire, field) => wire !== field,
+              );
+              const propertySignatures = Arr.map(
+                object.propertySignatures,
+                (field) => {
+                  const member = members[String(field.name)];
+
+                  const type = Match.value(member).pipe(
+                    Match.when({ item: Match.string }, ({ item, flattened }) =>
+                      xmlCodec(
+                        field.type,
+                        "awsXmlList",
+                        Option.toArray(
+                          Option.liftPredicate(item, () => flattened !== true),
+                        ),
+                      ),
+                    ),
+                    Match.when({ map: Match.defined }, ({ map, flattened }) =>
+                      xmlCodec(field.type, "awsXmlMap", [
+                        map.key,
+                        map.value,
+                        flattened === true,
+                      ]),
+                    ),
+                    Match.orElse(() => field.type),
+                  );
+
+                  const namespaced = Option.fromUndefinedOr(
+                    member?.namespace,
+                  ).pipe(
+                    Option.map(({ uri, prefix }) =>
+                      xmlCodec(type, "awsXmlNamespace", [
+                        Struct.assign(
+                          { uri },
+                          Option.match(Option.fromUndefinedOr(prefix), {
+                            onNone: () => ({}),
+                            onSome: (prefix) => ({ prefix }),
+                          }),
+                        ),
+                      ]),
+                    ),
+                    Option.getOrElse(() => type),
+                  );
+
+                  return Struct.assign(field, { type: namespaced });
+                },
+              );
+
+              const struct = Struct.assign(object, { propertySignatures });
+              const renamed = !Record.isEmptyRecord(names);
+              const acceptsEmptyElement = Arr.every(
+                propertySignatures,
+                ({ isOptional }) => isOptional,
+              );
+
+              return Match.value(
+                project || renamed || acceptsEmptyElement,
+              ).pipe(
+                Match.when(true, () =>
+                  xmlCodec(
+                    struct,
+                    "awsXmlStruct",
+                    Option.toArray(Option.liftPredicate(names, () => renamed)),
+                  ),
+                ),
+                Match.orElse(() => struct),
+              );
+            },
+          ),
+          Match.orElse(() => schema),
+        );
+
       /**
        * The readSchemas method lets the emitter resolve an operation's input,
        * output, and rejections by their OpenAPI component names. The REST XML
@@ -255,19 +381,60 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           operations: ReadonlyArray<AwsOpenApiInvocation>,
           memberTraits: ReturnType<typeof xml.memberTraitsReader>,
         ) {
+          const events = Arr.flatMap(operations, ({ restXml }) =>
+            Record.values(restXml?.outputEvents ?? {}),
+          );
+          const eventNames = HashSet.fromIterable(events);
+          const xmlProjections = HashSet.fromIterable(
+            Arr.flatMap(
+              operations,
+              ({
+                restXml,
+                input,
+                output,
+                requestMediaType,
+                successMediaTypes,
+              }) =>
+                Arr.getSomes([
+                  Option.liftPredicate(
+                    input,
+                    () =>
+                      requestMediaType === "application/xml" &&
+                      Record.some(
+                        restXml?.request ?? {},
+                        ({ location }) => location === "DOCUMENT",
+                      ),
+                  ),
+                  Option.fromNullOr(output).pipe(
+                    Option.filter(
+                      () =>
+                        Arr.contains(successMediaTypes, "application/xml") &&
+                        Record.some(
+                          restXml?.response ?? {},
+                          ({ location }) => location === "HEADER",
+                        ),
+                    ),
+                  ),
+                ]),
+            ),
+          );
+          const componentReference = Schema.encodeSync(OpenApiComponentName);
           const names = Arr.dedupe(
-            Arr.flatMap(operations, ({ input, output, errors }) =>
-              Arr.flatten([
-                [input],
-                Option.toArray(Option.fromNullOr(output)),
-                Arr.map(errors, (error) => error.name),
-              ]),
+            Arr.appendAll(
+              Arr.flatMap(operations, ({ input, output, errors }) =>
+                Arr.flatten([
+                  [input],
+                  Option.toArray(Option.fromNullOr(output)),
+                  Arr.map(errors, (error) => error.name),
+                ]),
+              ),
+              events,
             ),
           );
 
-          // A generated call needs a declaration for every named component,
-          // including errors used only on failed requests. Report a missing
-          // component by name before the emitter creates imports for it.
+          // Effect Codegen.Module.addSchemas shares the event component with
+          // the output union when the root uses a same-named reference. Both
+          // callers then use the same payload validator.
           const schemas = yield* Effect.forEach(names, (name) =>
             Effect.fromOption(
               Record.get(definitions, name),
@@ -275,6 +442,13 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                 new AwsClientModelReaderError({
                   message: `Missing OpenAPI component ${name}`,
                 }),
+            ).pipe(
+              Effect.map((schema) =>
+                Match.value(HashSet.has(eventNames, name)).pipe(
+                  Match.when(true, () => componentReference(name)),
+                  Match.orElse(() => schema),
+                ),
+              ),
             ),
           );
 
@@ -355,12 +529,14 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             const prepare = (
               schema: SchemaRepresentation.Representation,
               name: string,
-            ) =>
-              Match.value(protocol === "restJson1").pipe(
-                Match.when(true, () => restJsonRepresentation(schema)),
-                Match.when(false, () =>
+            ) => {
+              const traits = memberTraits(name) ?? {};
+
+              return Match.value(protocol).pipe(
+                Match.when("restJson1", () => restJsonRepresentation(schema)),
+                Match.when("restXml", () =>
                   Arr.findFirst(
-                    Record.toEntries(memberTraits(name) ?? {}),
+                    Record.toEntries(traits),
                     ([key, { httpBlob, eventPayload }]) =>
                       Option.fromUndefinedOr(httpBlob).pipe(
                         Option.map((blob) => Struct.assign(blob, { key })),
@@ -376,10 +552,28 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   ).pipe(
                     Option.map((payload) => binarySchema(schema, payload)),
                     Option.getOrElse(() => schema),
+                    (shape) =>
+                      Match.value(shape).pipe(
+                        Match.tag("Union", (union) =>
+                          Struct.assign(union, {
+                            types: Arr.map(union.types, (variant) =>
+                              xmlStructure(variant, traits, false),
+                            ),
+                          }),
+                        ),
+                        Match.orElse(() =>
+                          xmlStructure(
+                            shape,
+                            traits,
+                            HashSet.has(xmlProjections, name),
+                          ),
+                        ),
+                      ),
                   ),
                 ),
-                Match.exhaustive,
+                Match.orElse(() => schema),
               );
+            };
 
             return {
               roots: Record.map(

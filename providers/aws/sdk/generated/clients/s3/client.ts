@@ -1,401 +1,142 @@
 import { AwsClient } from "@nomoss/aws";
-import {
-  awsRestXmlEventPayload,
-  awsRestXmlOutput,
-} from "@nomoss/aws/http-operation";
+import * as AwsXml from "@nomoss/aws/rest-xml-codecs";
 import * as Fx from "effect";
-import { Schema } from "effect";
 import { HttpApiSchema } from "effect/http-api";
-import { XMLBuilder } from "fast-xml-parser";
-import {
-  AbortMultipartUploadOutput,
-  AbortMultipartUploadRequest,
-  AccessDenied,
-  AnnotationLimitExceeded,
-  AnnotationNameTooLong,
-  BucketAlreadyExists,
-  BucketAlreadyOwnedByYou,
-  CompleteMultipartUploadOutput,
-  CompleteMultipartUploadRequest,
-  CopyObjectOutput,
-  CopyObjectRequest,
-  CreateBucketMetadataConfigurationRequest,
-  CreateBucketMetadataTableConfigurationRequest,
-  CreateBucketOutput,
-  CreateBucketRequest,
-  CreateMultipartUploadOutput,
-  CreateMultipartUploadRequest,
-  CreateSessionOutput,
-  CreateSessionRequest,
-  DeleteBucketAnalyticsConfigurationRequest,
-  DeleteBucketCorsRequest,
-  DeleteBucketEncryptionRequest,
-  DeleteBucketIntelligentTieringConfigurationRequest,
-  DeleteBucketInventoryConfigurationRequest,
-  DeleteBucketLifecycleRequest,
-  DeleteBucketMetadataConfigurationRequest,
-  DeleteBucketMetadataTableConfigurationRequest,
-  DeleteBucketMetricsConfigurationRequest,
-  DeleteBucketOwnershipControlsRequest,
-  DeleteBucketPolicyRequest,
-  DeleteBucketReplicationRequest,
-  DeleteBucketRequest,
-  DeleteBucketTaggingRequest,
-  DeleteBucketWebsiteRequest,
-  DeleteObjectAnnotationOutput,
-  DeleteObjectAnnotationRequest,
-  DeleteObjectOutput,
-  DeleteObjectRequest,
-  DeleteObjectsOutput,
-  DeleteObjectsRequest,
-  DeleteObjectTaggingOutput,
-  DeleteObjectTaggingRequest,
-  DeletePublicAccessBlockRequest,
-  EncryptionTypeMismatch,
-  GetBucketAbacOutput,
-  GetBucketAbacRequest,
-  GetBucketAccelerateConfigurationOutput,
-  GetBucketAccelerateConfigurationRequest,
-  GetBucketAclOutput,
-  GetBucketAclRequest,
-  GetBucketAnalyticsConfigurationOutput,
-  GetBucketAnalyticsConfigurationRequest,
-  GetBucketCorsOutput,
-  GetBucketCorsRequest,
-  GetBucketEncryptionOutput,
-  GetBucketEncryptionRequest,
-  GetBucketIntelligentTieringConfigurationOutput,
-  GetBucketIntelligentTieringConfigurationRequest,
-  GetBucketInventoryConfigurationOutput,
-  GetBucketInventoryConfigurationRequest,
-  GetBucketLifecycleConfigurationOutput,
-  GetBucketLifecycleConfigurationRequest,
-  GetBucketLocationOutput,
-  GetBucketLocationRequest,
-  GetBucketLoggingOutput,
-  GetBucketLoggingRequest,
-  GetBucketMetadataConfigurationOutput,
-  GetBucketMetadataConfigurationRequest,
-  GetBucketMetadataTableConfigurationOutput,
-  GetBucketMetadataTableConfigurationRequest,
-  GetBucketMetricsConfigurationOutput,
-  GetBucketMetricsConfigurationRequest,
-  GetBucketNotificationConfigurationRequest,
-  GetBucketOwnershipControlsOutput,
-  GetBucketOwnershipControlsRequest,
-  GetBucketPolicyOutput,
-  GetBucketPolicyRequest,
-  GetBucketPolicyStatusOutput,
-  GetBucketPolicyStatusRequest,
-  GetBucketReplicationOutput,
-  GetBucketReplicationRequest,
-  GetBucketRequestPaymentOutput,
-  GetBucketRequestPaymentRequest,
-  GetBucketTaggingOutput,
-  GetBucketTaggingRequest,
-  GetBucketVersioningOutput,
-  GetBucketVersioningRequest,
-  GetBucketWebsiteOutput,
-  GetBucketWebsiteRequest,
-  GetObjectAclOutput,
-  GetObjectAclRequest,
-  GetObjectAnnotationOutput,
-  GetObjectAnnotationRequest,
-  GetObjectAttributesOutput,
-  GetObjectAttributesRequest,
-  GetObjectLegalHoldOutput,
-  GetObjectLegalHoldRequest,
-  GetObjectLockConfigurationOutput,
-  GetObjectLockConfigurationRequest,
-  GetObjectOutput,
-  GetObjectRequest,
-  GetObjectRetentionOutput,
-  GetObjectRetentionRequest,
-  GetObjectTaggingOutput,
-  GetObjectTaggingRequest,
-  GetObjectTorrentOutput,
-  GetObjectTorrentRequest,
-  GetPublicAccessBlockOutput,
-  GetPublicAccessBlockRequest,
-  HeadBucketOutput,
-  HeadBucketRequest,
-  HeadObjectOutput,
-  HeadObjectRequest,
-  IdempotencyParameterMismatch,
-  InvalidAnnotationName,
-  InvalidObjectState,
-  InvalidPrefix,
-  InvalidRequest,
-  InvalidWriteOffset,
-  ListBucketAnalyticsConfigurationsOutput,
-  ListBucketAnalyticsConfigurationsRequest,
-  ListBucketIntelligentTieringConfigurationsOutput,
-  ListBucketIntelligentTieringConfigurationsRequest,
-  ListBucketInventoryConfigurationsOutput,
-  ListBucketInventoryConfigurationsRequest,
-  ListBucketMetricsConfigurationsOutput,
-  ListBucketMetricsConfigurationsRequest,
-  ListBucketsOutput,
-  ListBucketsRequest,
-  ListDirectoryBucketsOutput,
-  ListDirectoryBucketsRequest,
-  ListMultipartUploadsOutput,
-  ListMultipartUploadsRequest,
-  ListObjectAnnotationsOutput,
-  ListObjectAnnotationsRequest,
-  ListObjectsOutput,
-  ListObjectsRequest,
-  ListObjectsV2Output,
-  ListObjectsV2Request,
-  ListObjectVersionsOutput,
-  ListObjectVersionsRequest,
-  ListPartsOutput,
-  ListPartsRequest,
-  NoSuchAnnotation,
-  NoSuchBucket,
-  NoSuchKey,
-  NoSuchUpload,
-  NotFound,
-  NotificationConfiguration1,
-  ObjectAlreadyInActiveTierError,
-  ObjectNotInActiveTierError,
-  PutBucketAbacRequest,
-  PutBucketAccelerateConfigurationRequest,
-  PutBucketAclRequest,
-  PutBucketAnalyticsConfigurationRequest,
-  PutBucketCorsRequest,
-  PutBucketEncryptionRequest,
-  PutBucketIntelligentTieringConfigurationRequest,
-  PutBucketInventoryConfigurationRequest,
-  PutBucketLifecycleConfigurationOutput,
-  PutBucketLifecycleConfigurationRequest,
-  PutBucketLoggingRequest,
-  PutBucketMetricsConfigurationRequest,
-  PutBucketNotificationConfigurationRequest,
-  PutBucketOwnershipControlsRequest,
-  PutBucketPolicyRequest,
-  PutBucketReplicationRequest,
-  PutBucketRequestPaymentRequest,
-  PutBucketTaggingRequest,
-  PutBucketVersioningRequest,
-  PutBucketWebsiteRequest,
-  PutObjectAclOutput,
-  PutObjectAclRequest,
-  PutObjectAnnotationOutput,
-  PutObjectAnnotationRequest,
-  PutObjectLegalHoldOutput,
-  PutObjectLegalHoldRequest,
-  PutObjectLockConfigurationOutput,
-  PutObjectLockConfigurationRequest,
-  PutObjectOutput,
-  PutObjectRequest,
-  PutObjectRetentionOutput,
-  PutObjectRetentionRequest,
-  PutObjectTaggingOutput,
-  PutObjectTaggingRequest,
-  PutPublicAccessBlockRequest,
-  RenameObjectRequest,
-  RestoreObjectOutput,
-  RestoreObjectRequest,
-  SelectObjectContentOutput,
-  SelectObjectContentRequest,
-  TooManyParts,
-  UnsupportedMediaType,
-  UpdateBucketMetadataAnnotationTableConfigurationRequest,
-  UpdateBucketMetadataInventoryTableConfigurationRequest,
-  UpdateBucketMetadataJournalTableConfigurationRequest,
-  UpdateObjectEncryptionRequest,
-  UpdateObjectEncryptionResponse,
-  UploadPartCopyOutput,
-  UploadPartCopyRequest,
-  UploadPartOutput,
-  UploadPartRequest,
-  WriteGetObjectResponseRequest,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 import { s3Service } from "./service.js";
 
 const s3Errors = {
   NoSuchUpload: {
     name: "NoSuchUpload",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchUpload,
+    schema: Schemas.NoSuchUpload,
   },
   ObjectNotInActiveTierError: {
     name: "ObjectNotInActiveTierError",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: ObjectNotInActiveTierError,
+    schema: Schemas.ObjectNotInActiveTierError,
   },
   BucketAlreadyExists: {
     name: "BucketAlreadyExists",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: BucketAlreadyExists,
+    schema: Schemas.BucketAlreadyExists,
   },
   BucketAlreadyOwnedByYou: {
     name: "BucketAlreadyOwnedByYou",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: BucketAlreadyOwnedByYou,
+    schema: Schemas.BucketAlreadyOwnedByYou,
   },
   NoSuchBucket: {
     name: "NoSuchBucket",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchBucket,
+    schema: Schemas.NoSuchBucket,
   },
   NoSuchKey: {
     name: "NoSuchKey",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchKey,
+    schema: Schemas.NoSuchKey,
   },
   InvalidObjectState: {
     name: "InvalidObjectState",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: InvalidObjectState,
+    schema: Schemas.InvalidObjectState,
   },
   NoSuchAnnotation: {
     name: "NoSuchAnnotation",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchAnnotation,
+    schema: Schemas.NoSuchAnnotation,
   },
   NotFound: {
     name: "NotFound",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: NotFound,
+    schema: Schemas.NotFound,
   },
   InvalidPrefix: {
     name: "InvalidPrefix",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidPrefix,
+    schema: Schemas.InvalidPrefix,
   },
   EncryptionTypeMismatch: {
     name: "EncryptionTypeMismatch",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EncryptionTypeMismatch,
+    schema: Schemas.EncryptionTypeMismatch,
   },
   InvalidRequest: {
     name: "InvalidRequest",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidRequest,
+    schema: Schemas.InvalidRequest,
   },
   InvalidWriteOffset: {
     name: "InvalidWriteOffset",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidWriteOffset,
+    schema: Schemas.InvalidWriteOffset,
   },
   TooManyParts: {
     name: "TooManyParts",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyParts,
+    schema: Schemas.TooManyParts,
   },
   AnnotationLimitExceeded: {
     name: "AnnotationLimitExceeded",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AnnotationLimitExceeded,
+    schema: Schemas.AnnotationLimitExceeded,
   },
   AnnotationNameTooLong: {
     name: "AnnotationNameTooLong",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AnnotationNameTooLong,
+    schema: Schemas.AnnotationNameTooLong,
   },
   InvalidAnnotationName: {
     name: "InvalidAnnotationName",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidAnnotationName,
+    schema: Schemas.InvalidAnnotationName,
   },
   UnsupportedMediaType: {
     name: "UnsupportedMediaType",
-    fault: "client",
-    httpStatus: 415,
     retryable: null,
-    schema: UnsupportedMediaType,
+    schema: Schemas.UnsupportedMediaType,
   },
   IdempotencyParameterMismatch: {
     name: "IdempotencyParameterMismatch",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: IdempotencyParameterMismatch,
+    schema: Schemas.IdempotencyParameterMismatch,
   },
   ObjectAlreadyInActiveTierError: {
     name: "ObjectAlreadyInActiveTierError",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: ObjectAlreadyInActiveTierError,
+    schema: Schemas.ObjectAlreadyInActiveTierError,
   },
   AccessDenied: {
     name: "AccessDenied",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: AccessDenied,
+    schema: Schemas.AccessDenied,
   },
 };
-
-const xmlRequestWriter = new XMLBuilder({
-  ignoreAttributes: false,
-  attributeNamePrefix: "@_",
-});
 
 const abortMultipartUploadOperation = {
   name: "AbortMultipartUpload",
   greedyLabelIndex: 1,
   method: "DELETE",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: AbortMultipartUploadRequest.mapFields(
+    params: Schemas.AbortMultipartUploadRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: AbortMultipartUploadRequest.mapFields(
+    query: Schemas.AbortMultipartUploadRequest.mapFields(
       Fx.Struct.pick(["UploadId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         UploadId: "uploadId",
       }),
     ),
-    headers: AbortMultipartUploadRequest.mapFields(
+    headers: Schemas.AbortMultipartUploadRequest.mapFields(
       Fx.Struct.pick([
         "IfMatchInitiatedTime",
         "RequestPayer",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         IfMatchInitiatedTime: "x-amz-if-match-initiated-time",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -408,23 +149,22 @@ const abortMultipartUploadOperation = {
     },
     successBody: "headers",
     status: 204,
-    body: false,
   },
-  input: AbortMultipartUploadRequest,
-  output: Schema.Struct({
+  input: Schemas.AbortMultipartUploadRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(204),
-    headers: Schema.toCodecStringTree(
-      AbortMultipartUploadOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.AbortMultipartUploadOutput.mapFields(
         Fx.Struct.pick(["RequestCharged"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(AbortMultipartUploadOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.AbortMultipartUploadOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -439,21 +179,18 @@ const completeMultipartUploadOperation = {
   greedyLabelIndex: 1,
   method: "POST",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: CompleteMultipartUploadRequest.mapFields(
+    params: Schemas.CompleteMultipartUploadRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: CompleteMultipartUploadRequest.mapFields(
+    query: Schemas.CompleteMultipartUploadRequest.mapFields(
       Fx.Struct.pick(["UploadId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         UploadId: "uploadId",
       }),
     ),
-    headers: CompleteMultipartUploadRequest.mapFields(
+    headers: Schemas.CompleteMultipartUploadRequest.mapFields(
       Fx.Struct.pick([
         "ChecksumSHA1",
         "ChecksumSHA512",
@@ -476,7 +213,7 @@ const completeMultipartUploadOperation = {
         "ChecksumXXHASH64",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ChecksumSHA1: "x-amz-checksum-sha1",
         ChecksumSHA512: "x-amz-checksum-sha512",
         ChecksumXXHASH3: "x-amz-checksum-xxhash3",
@@ -498,229 +235,70 @@ const completeMultipartUploadOperation = {
         ChecksumXXHASH64: "x-amz-checksum-xxhash64",
       }),
     ),
-    payload: CompleteMultipartUploadRequest.mapFields(
-      Fx.Struct.pick(["MultipartUpload"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(Fx.Option.fromUndefinedOr(value.MultipartUpload), {
-              onNone: () => "",
-              onSome: (payload) =>
-                xmlRequestWriter.build({
-                  CompleteMultipartUpload: {
-                    "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                    Part: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.Parts),
-                        (_field) =>
-                          Fx.Array.map(_field, (item) => ({
-                            ETag: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.ETag),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumCRC32: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.ChecksumCRC32),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumCRC32C: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.ChecksumCRC32C),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumCRC64NVME: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  item.ChecksumCRC64NVME,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumSHA1: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.ChecksumSHA1),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumSHA256: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.ChecksumSHA256),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumSHA512: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.ChecksumSHA512),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumMD5: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.ChecksumMD5),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumXXHASH64: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  item.ChecksumXXHASH64,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumXXHASH3: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.ChecksumXXHASH3),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ChecksumXXHASH128: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  item.ChecksumXXHASH128,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                            PartNumber: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(item.PartNumber),
-                                (_field) => _field,
-                              ),
-                            ),
-                          })),
-                      ),
-                    ),
-                  },
-                }),
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CompleteMultipartUploadRequest.mapFields(
+        Fx.Struct.pick(["MultipartUpload"]),
       ),
+      Schemas.CompleteMultipartUploadRequest.fields.MultipartUpload,
+      {
+        name: "CompleteMultipartUpload",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.MultipartUpload,
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: CompleteMultipartUploadRequest,
-  output: CompleteMultipartUploadOutput.pipe(
+  input: Schemas.CompleteMultipartUploadRequest,
+  output: Schemas.CompleteMultipartUploadOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CompleteMultipartUploadResult: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    CompleteMultipartUploadOutput.mapFields(
-                      Fx.Struct.pick([
-                        "ChecksumSHA1",
-                        "ChecksumSHA512",
-                        "ChecksumXXHASH3",
-                        "ChecksumType",
-                        "ChecksumSHA256",
-                        "ChecksumXXHASH128",
-                        "ChecksumCRC64NVME",
-                        "Bucket",
-                        "ETag",
-                        "ChecksumCRC32C",
-                        "ChecksumCRC32",
-                        "ChecksumMD5",
-                        "Key",
-                        "Location",
-                        "ChecksumXXHASH64",
-                      ]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              CompleteMultipartUploadOutput.mapFields(
-                Fx.Struct.pick([
-                  "ChecksumSHA1",
-                  "ChecksumSHA512",
-                  "ChecksumXXHASH3",
-                  "ChecksumType",
-                  "ChecksumSHA256",
-                  "ChecksumXXHASH128",
-                  "ChecksumCRC64NVME",
-                  "Bucket",
-                  "ETag",
-                  "ChecksumCRC32C",
-                  "ChecksumCRC32",
-                  "ChecksumMD5",
-                  "Key",
-                  "Location",
-                  "ChecksumXXHASH64",
-                ]),
-              ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              CompleteMultipartUploadOutput.mapFields(
-                Fx.Struct.pick([
-                  "ChecksumSHA1",
-                  "ChecksumSHA512",
-                  "ChecksumXXHASH3",
-                  "ChecksumType",
-                  "ChecksumSHA256",
-                  "ChecksumXXHASH128",
-                  "ChecksumCRC64NVME",
-                  "Bucket",
-                  "ETag",
-                  "ChecksumCRC32C",
-                  "ChecksumCRC32",
-                  "ChecksumMD5",
-                  "Key",
-                  "Location",
-                  "ChecksumXXHASH64",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CompleteMultipartUploadResult: content }) => content,
-                encode: (content) => ({
-                  CompleteMultipartUploadResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CompleteMultipartUploadResult",
+          Schemas.CompleteMultipartUploadOutput.xmlFields([
+            "ChecksumSHA1",
+            "ChecksumSHA512",
+            "ChecksumXXHASH3",
+            "ChecksumType",
+            "ChecksumSHA256",
+            "ChecksumXXHASH128",
+            "ChecksumCRC64NVME",
+            "Bucket",
+            "ETag",
+            "ChecksumCRC32C",
+            "ChecksumCRC32",
+            "ChecksumMD5",
+            "Key",
+            "Location",
+            "ChecksumXXHASH64",
+          ]),
         ),
         headers: {
-          "x-amz-version-id": Schema.toCodecStringTree(
-            CompleteMultipartUploadOutput.fields.VersionId,
+          "x-amz-version-id": Fx.Schema.toCodecStringTree(
+            Schemas.CompleteMultipartUploadOutput.fields.VersionId,
           ),
-          "x-amz-expiration": Schema.toCodecStringTree(
-            CompleteMultipartUploadOutput.fields.Expiration,
+          "x-amz-expiration": Fx.Schema.toCodecStringTree(
+            Schemas.CompleteMultipartUploadOutput.fields.Expiration,
           ),
           "x-amz-server-side-encryption-bucket-key-enabled":
-            Schema.toCodecStringTree(
-              CompleteMultipartUploadOutput.fields.BucketKeyEnabled,
+            Fx.Schema.toCodecStringTree(
+              Schemas.CompleteMultipartUploadOutput.fields.BucketKeyEnabled,
             ),
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            CompleteMultipartUploadOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.CompleteMultipartUploadOutput.fields.RequestCharged,
           ),
-          "x-amz-server-side-encryption": Schema.toCodecStringTree(
-            CompleteMultipartUploadOutput.fields.ServerSideEncryption,
+          "x-amz-server-side-encryption": Fx.Schema.toCodecStringTree(
+            Schemas.CompleteMultipartUploadOutput.fields.ServerSideEncryption,
           ),
           "x-amz-server-side-encryption-aws-kms-key-id":
-            Schema.toCodecStringTree(
-              CompleteMultipartUploadOutput.fields.SSEKMSKeyId,
+            Fx.Schema.toCodecStringTree(
+              Schemas.CompleteMultipartUploadOutput.fields.SSEKMSKeyId,
             ),
         },
       },
@@ -775,12 +353,9 @@ const createBucketOperation = {
   name: "CreateBucket",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: CreateBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: CreateBucketRequest.mapFields(
+    params: Schemas.CreateBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.CreateBucketRequest.mapFields(
       Fx.Struct.pick([
         "BucketNamespace",
         "GrantReadACP",
@@ -793,7 +368,7 @@ const createBucketOperation = {
         "GrantWriteACP",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         BucketNamespace: "x-amz-bucket-namespace",
         GrantReadACP: "x-amz-grant-read-acp",
         GrantFullControl: "x-amz-grant-full-control",
@@ -805,113 +380,42 @@ const createBucketOperation = {
         GrantWriteACP: "x-amz-grant-write-acp",
       }),
     ),
-    payload: CreateBucketRequest.mapFields(
-      Fx.Struct.pick(["CreateBucketConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(
-              Fx.Option.fromUndefinedOr(value.CreateBucketConfiguration),
-              {
-                onNone: () => "",
-                onSome: (payload) =>
-                  xmlRequestWriter.build({
-                    CreateBucketConfiguration: {
-                      "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                      LocationConstraint: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.LocationConstraint),
-                          (_field) => _field,
-                        ),
-                      ),
-                      Location: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Location),
-                          (_field) => ({
-                            Type: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.Type),
-                                (_field) => _field,
-                              ),
-                            ),
-                            Name: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.Name),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      Bucket: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Bucket),
-                          (_field) => ({
-                            DataRedundancy: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.DataRedundancy,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                            Type: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.Type),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      Tags: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Tags),
-                          (_field) => ({
-                            Tag: Fx.Array.map(_field, (item) => ({
-                              Key: item.Key,
-                              Value: item.Value,
-                            })),
-                          }),
-                        ),
-                      ),
-                    },
-                  }),
-              },
-            ),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateBucketRequest.mapFields(
+        Fx.Struct.pick(["CreateBucketConfiguration"]),
       ),
+      Schemas.CreateBucketRequest.fields.CreateBucketConfiguration,
+      {
+        name: "CreateBucketConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.CreateBucketConfiguration,
+    ),
   },
   restXml: {
     query: {},
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: CreateBucketRequest,
-  output: Schema.Struct({
+  input: Schemas.CreateBucketRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      CreateBucketOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.CreateBucketOutput.mapFields(
         Fx.Struct.pick(["BucketArn", "Location"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           BucketArn: "x-amz-bucket-arn",
           Location: "location",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(CreateBucketOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.CreateBucketOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -925,140 +429,41 @@ const createBucketMetadataConfigurationOperation = {
   name: "CreateBucketMetadataConfiguration",
   method: "POST",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: CreateBucketMetadataConfigurationRequest.mapFields(
+    params: Schemas.CreateBucketMetadataConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: CreateBucketMetadataConfigurationRequest.mapFields(
+    headers: Schemas.CreateBucketMetadataConfigurationRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: CreateBucketMetadataConfigurationRequest.mapFields(
-      Fx.Struct.pick(["MetadataConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              MetadataConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                JournalTableConfiguration: {
-                  RecordExpiration: {
-                    Expiration:
-                      value.MetadataConfiguration.JournalTableConfiguration
-                        .RecordExpiration.Expiration,
-                    Days: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.MetadataConfiguration.JournalTableConfiguration
-                            .RecordExpiration.Days,
-                        ),
-                        (_field) => _field,
-                      ),
-                    ),
-                  },
-                  EncryptionConfiguration: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.MetadataConfiguration.JournalTableConfiguration
-                          .EncryptionConfiguration,
-                      ),
-                      (_field) => ({
-                        SseAlgorithm: _field.SseAlgorithm,
-                        KmsKeyArn: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.KmsKeyArn),
-                            (_field) => _field,
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                },
-                InventoryTableConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.MetadataConfiguration.InventoryTableConfiguration,
-                    ),
-                    (_field) => ({
-                      ConfigurationState: _field.ConfigurationState,
-                      EncryptionConfiguration: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            _field.EncryptionConfiguration,
-                          ),
-                          (_field) => ({
-                            SseAlgorithm: _field.SseAlgorithm,
-                            KmsKeyArn: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.KmsKeyArn),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                AnnotationTableConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.MetadataConfiguration.AnnotationTableConfiguration,
-                    ),
-                    (_field) => ({
-                      ConfigurationState: _field.ConfigurationState,
-                      EncryptionConfiguration: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            _field.EncryptionConfiguration,
-                          ),
-                          (_field) => ({
-                            SseAlgorithm: _field.SseAlgorithm,
-                            KmsKeyArn: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.KmsKeyArn),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      Role: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Role),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateBucketMetadataConfigurationRequest.mapFields(
+        Fx.Struct.pick(["MetadataConfiguration"]),
       ),
+      Schemas.CreateBucketMetadataConfigurationRequest.fields
+        .MetadataConfiguration,
+      {
+        name: "MetadataConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.MetadataConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -1066,9 +471,8 @@ const createBucketMetadataConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: CreateBucketMetadataConfigurationRequest,
+  input: Schemas.CreateBucketMetadataConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -1077,57 +481,41 @@ const createBucketMetadataTableConfigurationOperation = {
   name: "CreateBucketMetadataTableConfiguration",
   method: "POST",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: CreateBucketMetadataTableConfigurationRequest.mapFields(
+    params: Schemas.CreateBucketMetadataTableConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: CreateBucketMetadataTableConfigurationRequest.mapFields(
+    headers: Schemas.CreateBucketMetadataTableConfigurationRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: CreateBucketMetadataTableConfigurationRequest.mapFields(
-      Fx.Struct.pick(["MetadataTableConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              MetadataTableConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                S3TablesDestination: {
-                  TableBucketArn:
-                    value.MetadataTableConfiguration.S3TablesDestination
-                      .TableBucketArn,
-                  TableName:
-                    value.MetadataTableConfiguration.S3TablesDestination
-                      .TableName,
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateBucketMetadataTableConfigurationRequest.mapFields(
+        Fx.Struct.pick(["MetadataTableConfiguration"]),
       ),
+      Schemas.CreateBucketMetadataTableConfigurationRequest.fields
+        .MetadataTableConfiguration,
+      {
+        name: "MetadataTableConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.MetadataTableConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -1135,9 +523,8 @@ const createBucketMetadataTableConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: CreateBucketMetadataTableConfigurationRequest,
+  input: Schemas.CreateBucketMetadataTableConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -1146,12 +533,9 @@ const createSessionOperation = {
   name: "CreateSession",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: CreateSessionRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: CreateSessionRequest.mapFields(
+    params: Schemas.CreateSessionRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.CreateSessionRequest.mapFields(
       Fx.Struct.pick([
         "BucketKeyEnabled",
         "SessionMode",
@@ -1160,7 +544,7 @@ const createSessionOperation = {
         "SSEKMSKeyId",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         BucketKeyEnabled: "x-amz-server-side-encryption-bucket-key-enabled",
         SessionMode: "x-amz-create-session-mode",
         SSEKMSEncryptionContext: "x-amz-server-side-encryption-context",
@@ -1175,42 +559,30 @@ const createSessionOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: CreateSessionRequest,
-  output: CreateSessionOutput.pipe(
+  input: Schemas.CreateSessionRequest,
+  output: Schemas.CreateSessionOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateSessionResult: CreateSessionOutput.mapFields(
-              Fx.Struct.pick(["Credentials"]),
-            ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateSessionOutput.mapFields(Fx.Struct.pick(["Credentials"])),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateSessionResult: content }) => content,
-                encode: (content) => ({
-                  CreateSessionResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateSessionResult",
+          Schemas.CreateSessionOutput.xmlFields(["Credentials"]),
         ),
         headers: {
           "x-amz-server-side-encryption-bucket-key-enabled":
-            Schema.toCodecStringTree(
-              CreateSessionOutput.fields.BucketKeyEnabled,
+            Fx.Schema.toCodecStringTree(
+              Schemas.CreateSessionOutput.fields.BucketKeyEnabled,
             ),
-          "x-amz-server-side-encryption-context": Schema.toCodecStringTree(
-            CreateSessionOutput.fields.SSEKMSEncryptionContext,
+          "x-amz-server-side-encryption-context": Fx.Schema.toCodecStringTree(
+            Schemas.CreateSessionOutput.fields.SSEKMSEncryptionContext,
           ),
-          "x-amz-server-side-encryption": Schema.toCodecStringTree(
-            CreateSessionOutput.fields.ServerSideEncryption,
+          "x-amz-server-side-encryption": Fx.Schema.toCodecStringTree(
+            Schemas.CreateSessionOutput.fields.ServerSideEncryption,
           ),
           "x-amz-server-side-encryption-aws-kms-key-id":
-            Schema.toCodecStringTree(CreateSessionOutput.fields.SSEKMSKeyId),
+            Fx.Schema.toCodecStringTree(
+              Schemas.CreateSessionOutput.fields.SSEKMSKeyId,
+            ),
         },
       },
       {
@@ -1244,15 +616,12 @@ const deleteBucketOperation = {
   name: "DeleteBucket",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketRequest.mapFields(
+    params: Schemas.DeleteBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.DeleteBucketRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1261,9 +630,8 @@ const deleteBucketOperation = {
     query: {},
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketRequest,
+  input: Schemas.DeleteBucketRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1272,24 +640,21 @@ const deleteBucketAnalyticsConfigurationOperation = {
   name: "DeleteBucketAnalyticsConfiguration",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketAnalyticsConfigurationRequest.mapFields(
+    params: Schemas.DeleteBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: DeleteBucketAnalyticsConfigurationRequest.mapFields(
+    query: Schemas.DeleteBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: DeleteBucketAnalyticsConfigurationRequest.mapFields(
+    headers: Schemas.DeleteBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1300,9 +665,8 @@ const deleteBucketAnalyticsConfigurationOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketAnalyticsConfigurationRequest,
+  input: Schemas.DeleteBucketAnalyticsConfigurationRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1311,15 +675,14 @@ const deleteBucketCorsOperation = {
   name: "DeleteBucketCors",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketCorsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketCorsRequest.mapFields(
+    params: Schemas.DeleteBucketCorsRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.DeleteBucketCorsRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1330,9 +693,8 @@ const deleteBucketCorsOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketCorsRequest,
+  input: Schemas.DeleteBucketCorsRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1341,15 +703,14 @@ const deleteBucketEncryptionOperation = {
   name: "DeleteBucketEncryption",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketEncryptionRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketEncryptionRequest.mapFields(
+    params: Schemas.DeleteBucketEncryptionRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.DeleteBucketEncryptionRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1360,9 +721,8 @@ const deleteBucketEncryptionOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketEncryptionRequest,
+  input: Schemas.DeleteBucketEncryptionRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1371,27 +731,26 @@ const deleteBucketIntelligentTieringConfigurationOperation = {
   name: "DeleteBucketIntelligentTieringConfiguration",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
-      Fx.Struct.pick(["Bucket"]),
-    ),
-    query: DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
+    params:
+      Schemas.DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
+        Fx.Struct.pick(["Bucket"]),
+      ),
+    query: Schemas.DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
-      Fx.Struct.pick(["ExpectedBucketOwner"]),
-    ).pipe(
-      Schema.encodeKeys({
-        ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-      }),
-    ),
+    headers:
+      Schemas.DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
+        Fx.Struct.pick(["ExpectedBucketOwner"]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
   },
   restXml: {
     query: {
@@ -1399,9 +758,8 @@ const deleteBucketIntelligentTieringConfigurationOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketIntelligentTieringConfigurationRequest,
+  input: Schemas.DeleteBucketIntelligentTieringConfigurationRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1410,24 +768,21 @@ const deleteBucketInventoryConfigurationOperation = {
   name: "DeleteBucketInventoryConfiguration",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketInventoryConfigurationRequest.mapFields(
+    params: Schemas.DeleteBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: DeleteBucketInventoryConfigurationRequest.mapFields(
+    query: Schemas.DeleteBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: DeleteBucketInventoryConfigurationRequest.mapFields(
+    headers: Schemas.DeleteBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1438,9 +793,8 @@ const deleteBucketInventoryConfigurationOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketInventoryConfigurationRequest,
+  input: Schemas.DeleteBucketInventoryConfigurationRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1449,15 +803,14 @@ const deleteBucketLifecycleOperation = {
   name: "DeleteBucketLifecycle",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketLifecycleRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketLifecycleRequest.mapFields(
+    params: Schemas.DeleteBucketLifecycleRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.DeleteBucketLifecycleRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1468,9 +821,8 @@ const deleteBucketLifecycleOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketLifecycleRequest,
+  input: Schemas.DeleteBucketLifecycleRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1479,17 +831,14 @@ const deleteBucketMetadataConfigurationOperation = {
   name: "DeleteBucketMetadataConfiguration",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketMetadataConfigurationRequest.mapFields(
+    params: Schemas.DeleteBucketMetadataConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: DeleteBucketMetadataConfigurationRequest.mapFields(
+    headers: Schemas.DeleteBucketMetadataConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1500,9 +849,8 @@ const deleteBucketMetadataConfigurationOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketMetadataConfigurationRequest,
+  input: Schemas.DeleteBucketMetadataConfigurationRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1511,17 +859,14 @@ const deleteBucketMetadataTableConfigurationOperation = {
   name: "DeleteBucketMetadataTableConfiguration",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketMetadataTableConfigurationRequest.mapFields(
+    params: Schemas.DeleteBucketMetadataTableConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: DeleteBucketMetadataTableConfigurationRequest.mapFields(
+    headers: Schemas.DeleteBucketMetadataTableConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1532,9 +877,8 @@ const deleteBucketMetadataTableConfigurationOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketMetadataTableConfigurationRequest,
+  input: Schemas.DeleteBucketMetadataTableConfigurationRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1543,24 +887,21 @@ const deleteBucketMetricsConfigurationOperation = {
   name: "DeleteBucketMetricsConfiguration",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketMetricsConfigurationRequest.mapFields(
+    params: Schemas.DeleteBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: DeleteBucketMetricsConfigurationRequest.mapFields(
+    query: Schemas.DeleteBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: DeleteBucketMetricsConfigurationRequest.mapFields(
+    headers: Schemas.DeleteBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1571,9 +912,8 @@ const deleteBucketMetricsConfigurationOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketMetricsConfigurationRequest,
+  input: Schemas.DeleteBucketMetricsConfigurationRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1582,17 +922,14 @@ const deleteBucketOwnershipControlsOperation = {
   name: "DeleteBucketOwnershipControls",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketOwnershipControlsRequest.mapFields(
+    params: Schemas.DeleteBucketOwnershipControlsRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: DeleteBucketOwnershipControlsRequest.mapFields(
+    headers: Schemas.DeleteBucketOwnershipControlsRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1603,9 +940,8 @@ const deleteBucketOwnershipControlsOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketOwnershipControlsRequest,
+  input: Schemas.DeleteBucketOwnershipControlsRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1614,15 +950,14 @@ const deleteBucketPolicyOperation = {
   name: "DeleteBucketPolicy",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketPolicyRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketPolicyRequest.mapFields(
+    params: Schemas.DeleteBucketPolicyRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.DeleteBucketPolicyRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1633,9 +968,8 @@ const deleteBucketPolicyOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketPolicyRequest,
+  input: Schemas.DeleteBucketPolicyRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1644,17 +978,14 @@ const deleteBucketReplicationOperation = {
   name: "DeleteBucketReplication",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketReplicationRequest.mapFields(
+    params: Schemas.DeleteBucketReplicationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: DeleteBucketReplicationRequest.mapFields(
+    headers: Schemas.DeleteBucketReplicationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1665,9 +996,8 @@ const deleteBucketReplicationOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketReplicationRequest,
+  input: Schemas.DeleteBucketReplicationRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1676,15 +1006,14 @@ const deleteBucketTaggingOperation = {
   name: "DeleteBucketTagging",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketTaggingRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketTaggingRequest.mapFields(
+    params: Schemas.DeleteBucketTaggingRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.DeleteBucketTaggingRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1695,9 +1024,8 @@ const deleteBucketTaggingOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketTaggingRequest,
+  input: Schemas.DeleteBucketTaggingRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1706,15 +1034,14 @@ const deleteBucketWebsiteOperation = {
   name: "DeleteBucketWebsite",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteBucketWebsiteRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketWebsiteRequest.mapFields(
+    params: Schemas.DeleteBucketWebsiteRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.DeleteBucketWebsiteRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1725,9 +1052,8 @@ const deleteBucketWebsiteOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeleteBucketWebsiteRequest,
+  input: Schemas.DeleteBucketWebsiteRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -1737,17 +1063,18 @@ const deleteObjectOperation = {
   greedyLabelIndex: 1,
   method: "DELETE",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteObjectRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-    query: DeleteObjectRequest.mapFields(Fx.Struct.pick(["VersionId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.DeleteObjectRequest.mapFields(
+      Fx.Struct.pick(["Bucket", "Key"]),
+    ),
+    query: Schemas.DeleteObjectRequest.mapFields(
+      Fx.Struct.pick(["VersionId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: DeleteObjectRequest.mapFields(
+    headers: Schemas.DeleteObjectRequest.mapFields(
       Fx.Struct.pick([
         "IfMatchLastModifiedTime",
         "IfMatch",
@@ -1758,7 +1085,7 @@ const deleteObjectOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         IfMatchLastModifiedTime: "x-amz-if-match-last-modified-time",
         IfMatch: "If-Match",
         MFA: "x-amz-mfa",
@@ -1775,16 +1102,15 @@ const deleteObjectOperation = {
     },
     successBody: "headers",
     status: 204,
-    body: false,
   },
-  input: DeleteObjectRequest,
-  output: Schema.Struct({
+  input: Schemas.DeleteObjectRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(204),
-    headers: Schema.toCodecStringTree(
-      DeleteObjectOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.DeleteObjectOutput.mapFields(
         Fx.Struct.pick(["DeleteMarker", "VersionId", "RequestCharged"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           DeleteMarker: "x-amz-delete-marker",
           VersionId: "x-amz-version-id",
           RequestCharged: "x-amz-request-charged",
@@ -1792,8 +1118,8 @@ const deleteObjectOperation = {
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(DeleteObjectOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.DeleteObjectOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -1808,25 +1134,22 @@ const deleteObjectAnnotationOperation = {
   greedyLabelIndex: 1,
   method: "DELETE",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteObjectAnnotationRequest.mapFields(
+    params: Schemas.DeleteObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: DeleteObjectAnnotationRequest.mapFields(
+    query: Schemas.DeleteObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["VersionId", "AnnotationName"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
         AnnotationName: "annotationName",
       }),
     ),
-    headers: DeleteObjectAnnotationRequest.mapFields(
+    headers: Schemas.DeleteObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["ObjectIfMatch", "RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ObjectIfMatch: "x-amz-object-if-match",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -1839,24 +1162,23 @@ const deleteObjectAnnotationOperation = {
     },
     successBody: "headers",
     status: 204,
-    body: false,
   },
-  input: DeleteObjectAnnotationRequest,
-  output: Schema.Struct({
+  input: Schemas.DeleteObjectAnnotationRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(204),
-    headers: Schema.toCodecStringTree(
-      DeleteObjectAnnotationOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.DeleteObjectAnnotationOutput.mapFields(
         Fx.Struct.pick(["RequestCharged", "ObjectVersionId"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
           ObjectVersionId: "x-amz-object-version-id",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(DeleteObjectAnnotationOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.DeleteObjectAnnotationOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -1871,24 +1193,21 @@ const deleteObjectTaggingOperation = {
   greedyLabelIndex: 1,
   method: "DELETE",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteObjectTaggingRequest.mapFields(
+    params: Schemas.DeleteObjectTaggingRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: DeleteObjectTaggingRequest.mapFields(
+    query: Schemas.DeleteObjectTaggingRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: DeleteObjectTaggingRequest.mapFields(
+    headers: Schemas.DeleteObjectTaggingRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -1899,21 +1218,22 @@ const deleteObjectTaggingOperation = {
     },
     successBody: "headers",
     status: 204,
-    body: false,
   },
-  input: DeleteObjectTaggingRequest,
-  output: Schema.Struct({
+  input: Schemas.DeleteObjectTaggingRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(204),
-    headers: Schema.toCodecStringTree(
-      DeleteObjectTaggingOutput.mapFields(Fx.Struct.pick(["VersionId"])).pipe(
-        Schema.encodeKeys({
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.DeleteObjectTaggingOutput.mapFields(
+        Fx.Struct.pick(["VersionId"]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
           VersionId: "x-amz-version-id",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(DeleteObjectTaggingOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.DeleteObjectTaggingOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -1927,15 +1247,12 @@ const deleteObjectsOperation = {
   name: "DeleteObjects",
   method: "POST",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteObjectsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteObjectsRequest.mapFields(
+    params: Schemas.DeleteObjectsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.DeleteObjectsRequest.mapFields(
       Fx.Struct.pick([
         "ChecksumAlgorithm",
         "MFA",
@@ -1944,7 +1261,7 @@ const deleteObjectsOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         MFA: "x-amz-mfa",
         BypassGovernanceRetention: "x-amz-bypass-governance-retention",
@@ -1952,57 +1269,18 @@ const deleteObjectsOperation = {
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: DeleteObjectsRequest.mapFields(Fx.Struct.pick(["Delete"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              Delete: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Object: Fx.Array.map(value.Delete.Objects, (item) => ({
-                  Key: item.Key,
-                  VersionId: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(item.VersionId),
-                      (_field) => _field,
-                    ),
-                  ),
-                  ETag: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(item.ETag),
-                      (_field) => _field,
-                    ),
-                  ),
-                  LastModifiedTime: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(item.LastModifiedTime),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Size: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(item.Size),
-                      (_field) => _field,
-                    ),
-                  ),
-                })),
-                Quiet: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Delete.Quiet),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.DeleteObjectsRequest.mapFields(Fx.Struct.pick(["Delete"])),
+      Schemas.DeleteObjectsRequest.fields.Delete,
+      {
+        name: "Delete",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.Delete,
+    ),
   },
   restXml: {
     query: {
@@ -2010,99 +1288,18 @@ const deleteObjectsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: DeleteObjectsRequest,
-  output: DeleteObjectsOutput.pipe(
+  input: Schemas.DeleteObjectsRequest,
+  output: Schemas.DeleteObjectsOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            DeleteResult: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    DeleteObjectsOutput.mapFields(
-                      Fx.Struct.pick(["Errors", "Deleted"]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              DeleteObjectsOutput.mapFields(
-                Fx.Struct.pick(["Errors", "Deleted"]),
-              )
-                .mapFields(
-                  Fx.Struct.evolve({
-                    Deleted: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema.value),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.value.mapFields(
-                              Fx.Struct.evolve({
-                                DeleteMarker: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ),
-                    Errors: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema.value),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.value,
-                          ]),
-                        ),
-                      ),
-                  }),
-                )
-                .pipe(
-                  Schema.encodeKeys({
-                    Errors: "Error",
-                  }),
-                ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              DeleteObjectsOutput.mapFields(
-                Fx.Struct.pick(["Errors", "Deleted"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ DeleteResult: content }) => content,
-                encode: (content) => ({
-                  DeleteResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "DeleteResult",
+          Schemas.DeleteObjectsOutput.xmlFields(["Errors", "Deleted"]),
         ),
         headers: {
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            DeleteObjectsOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.DeleteObjectsOutput.fields.RequestCharged,
           ),
         },
       },
@@ -2130,17 +1327,14 @@ const deletePublicAccessBlockOperation = {
   name: "DeletePublicAccessBlock",
   method: "DELETE",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeletePublicAccessBlockRequest.mapFields(
+    params: Schemas.DeletePublicAccessBlockRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: DeletePublicAccessBlockRequest.mapFields(
+    headers: Schemas.DeletePublicAccessBlockRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2151,9 +1345,8 @@ const deletePublicAccessBlockOperation = {
     },
     successBody: "empty",
     status: 204,
-    body: false,
   },
-  input: DeletePublicAccessBlockRequest,
+  input: Schemas.DeletePublicAccessBlockRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -2162,15 +1355,12 @@ const getBucketAbacOperation = {
   name: "GetBucketAbac",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketAbacRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketAbacRequest.mapFields(
+    params: Schemas.GetBucketAbacRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.GetBucketAbacRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2181,29 +1371,13 @@ const getBucketAbacOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketAbacRequest,
-  output: awsRestXmlOutput(
-    GetBucketAbacOutput.mapFields(
-      Fx.Struct.evolve({
-        AbacStatus: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.schema,
-            ]),
-          ),
-      }),
-    ),
+  input: Schemas.GetBucketAbacRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "AbacStatus",
+    "AbacStatus",
+    Schemas.GetBucketAbacOutput.mapFields(Fx.Struct.pick(["AbacStatus"])),
+    false,
   ),
   errors: [],
 } as const;
@@ -2212,17 +1386,14 @@ const getBucketAccelerateConfigurationOperation = {
   name: "GetBucketAccelerateConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketAccelerateConfigurationRequest.mapFields(
+    params: Schemas.GetBucketAccelerateConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetBucketAccelerateConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketAccelerateConfigurationRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
@@ -2234,49 +1405,19 @@ const getBucketAccelerateConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketAccelerateConfigurationRequest,
-  output: GetBucketAccelerateConfigurationOutput.pipe(
+  input: Schemas.GetBucketAccelerateConfigurationRequest,
+  output: Schemas.GetBucketAccelerateConfigurationOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            AccelerateConfiguration: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    GetBucketAccelerateConfigurationOutput.mapFields(
-                      Fx.Struct.pick(["Status"]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              GetBucketAccelerateConfigurationOutput.mapFields(
-                Fx.Struct.pick(["Status"]),
-              ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              GetBucketAccelerateConfigurationOutput.mapFields(
-                Fx.Struct.pick(["Status"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ AccelerateConfiguration: content }) => content,
-                encode: (content) => ({
-                  AccelerateConfiguration: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "AccelerateConfiguration",
+          Schemas.GetBucketAccelerateConfigurationOutput.xmlFields(["Status"]),
         ),
         headers: {
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            GetBucketAccelerateConfigurationOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.GetBucketAccelerateConfigurationOutput.fields
+              .RequestCharged,
           ),
         },
       },
@@ -2304,15 +1445,12 @@ const getBucketAclOperation = {
   name: "GetBucketAcl",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketAclRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketAclRequest.mapFields(
+    params: Schemas.GetBucketAclRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.GetBucketAclRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2323,107 +1461,11 @@ const getBucketAclOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketAclRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      AccessControlPolicy: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketAclOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketAclOutput.mapFields(
-          Fx.Struct.evolve({
-            Owner: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-            Grants: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    Grant: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value.mapFields(
-                          Fx.Struct.evolve({
-                            Grantee: (field) =>
-                              Schema.optionalKey(
-                                field.schema.pipe(
-                                  Schema.encodeKeys({
-                                    Type: "@_type",
-                                  }),
-                                ),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ Grant: content }) => content,
-                        encode: (content) => ({
-                          Grant: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            Grants: "AccessControlList",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketAclOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ AccessControlPolicy: content }) => content,
-          encode: (content) => ({
-            AccessControlPolicy: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketAclRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "AccessControlPolicy",
+    Schemas.GetBucketAclOutput,
   ),
   errors: [],
 } as const;
@@ -2432,24 +1474,21 @@ const getBucketAnalyticsConfigurationOperation = {
   name: "GetBucketAnalyticsConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketAnalyticsConfigurationRequest.mapFields(
+    params: Schemas.GetBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: GetBucketAnalyticsConfigurationRequest.mapFields(
+    query: Schemas.GetBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: GetBucketAnalyticsConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2461,71 +1500,15 @@ const getBucketAnalyticsConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketAnalyticsConfigurationRequest,
-  output: awsRestXmlOutput(
-    GetBucketAnalyticsConfigurationOutput.mapFields(
-      Fx.Struct.evolve({
-        AnalyticsConfiguration: (field) =>
-          Schema.optionalKey(
-            field.schema.mapFields(
-              Fx.Struct.evolve({
-                Filter: (field) =>
-                  Schema.optionalKey(
-                    field.schema.mapMembers((members) => [
-                      members[0],
-                      members[1],
-                      members[2].mapFields(
-                        Fx.Struct.evolve({
-                          And: (field) =>
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field
-                                .mapFields(
-                                  Fx.Struct.evolve({
-                                    Tags: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.ArrayEnsure(field.schema.value),
-                                      ),
-                                  }),
-                                )
-                                .pipe(
-                                  Schema.encodeKeys({
-                                    Tags: "Tag",
-                                  }),
-                                ),
-                            ]),
-                        }),
-                      ),
-                    ]),
-                  ),
-                StorageClassAnalysis: (field) =>
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field,
-                  ]),
-              }),
-            ),
-          ),
-      }),
+  input: Schemas.GetBucketAnalyticsConfigurationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "AnalyticsConfiguration",
+    "AnalyticsConfiguration",
+    Schemas.GetBucketAnalyticsConfigurationOutput.mapFields(
+      Fx.Struct.pick(["AnalyticsConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -2534,15 +1517,12 @@ const getBucketCorsOperation = {
   name: "GetBucketCors",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketCorsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketCorsRequest.mapFields(
+    params: Schemas.GetBucketCorsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.GetBucketCorsRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2553,75 +1533,11 @@ const getBucketCorsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketCorsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CORSConfiguration: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketCorsOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketCorsOutput.mapFields(
-          Fx.Struct.evolve({
-            CORSRules: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value
-                    .mapFields(
-                      Fx.Struct.evolve({
-                        AllowedHeaders: (field) =>
-                          Schema.optionalKey(
-                            Schema.ArrayEnsure(field.schema.value),
-                          ),
-                        AllowedMethods: (field) =>
-                          Schema.ArrayEnsure(field.value),
-                        AllowedOrigins: (field) =>
-                          Schema.ArrayEnsure(field.value),
-                        ExposeHeaders: (field) =>
-                          Schema.optionalKey(
-                            Schema.ArrayEnsure(field.schema.value),
-                          ),
-                        MaxAgeSeconds: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                      }),
-                    )
-                    .pipe(
-                      Schema.encodeKeys({
-                        AllowedHeaders: "AllowedHeader",
-                        AllowedMethods: "AllowedMethod",
-                        AllowedOrigins: "AllowedOrigin",
-                        ExposeHeaders: "ExposeHeader",
-                      }),
-                    ),
-                ),
-              ),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            CORSRules: "CORSRule",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketCorsOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CORSConfiguration: content }) => content,
-          encode: (content) => ({
-            CORSConfiguration: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketCorsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "CORSConfiguration",
+    Schemas.GetBucketCorsOutput,
   ),
   errors: [],
 } as const;
@@ -2630,15 +1546,14 @@ const getBucketEncryptionOperation = {
   name: "GetBucketEncryption",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketEncryptionRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketEncryptionRequest.mapFields(
+    params: Schemas.GetBucketEncryptionRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketEncryptionRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2649,73 +1564,15 @@ const getBucketEncryptionOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketEncryptionRequest,
-  output: awsRestXmlOutput(
-    GetBucketEncryptionOutput.mapFields(
-      Fx.Struct.evolve({
-        ServerSideEncryptionConfiguration: (field) =>
-          Schema.optionalKey(
-            field.schema
-              .mapFields(
-                Fx.Struct.evolve({
-                  Rules: (field) =>
-                    Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.value.mapFields(
-                          Fx.Struct.evolve({
-                            BucketKeyEnabled: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            BlockedEncryptionTypes: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema.mapFields(
-                                    Fx.Struct.evolve({
-                                      EncryptionType: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.ArrayEnsure(
-                                            field.schema.value,
-                                          ),
-                                        ),
-                                    }),
-                                  ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                }),
-              )
-              .pipe(
-                Schema.encodeKeys({
-                  Rules: "Rule",
-                }),
-              ),
-          ),
-      }),
+  input: Schemas.GetBucketEncryptionRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "ServerSideEncryptionConfiguration",
+    "ServerSideEncryptionConfiguration",
+    Schemas.GetBucketEncryptionOutput.mapFields(
+      Fx.Struct.pick(["ServerSideEncryptionConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -2724,24 +1581,21 @@ const getBucketIntelligentTieringConfigurationOperation = {
   name: "GetBucketIntelligentTieringConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketIntelligentTieringConfigurationRequest.mapFields(
+    params: Schemas.GetBucketIntelligentTieringConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: GetBucketIntelligentTieringConfigurationRequest.mapFields(
+    query: Schemas.GetBucketIntelligentTieringConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: GetBucketIntelligentTieringConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketIntelligentTieringConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2753,83 +1607,15 @@ const getBucketIntelligentTieringConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketIntelligentTieringConfigurationRequest,
-  output: awsRestXmlOutput(
-    GetBucketIntelligentTieringConfigurationOutput.mapFields(
-      Fx.Struct.evolve({
-        IntelligentTieringConfiguration: (field) =>
-          Schema.optionalKey(
-            field.schema
-              .mapFields(
-                Fx.Struct.evolve({
-                  Filter: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.mapFields(
-                          Fx.Struct.evolve({
-                            And: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema
-                                    .mapFields(
-                                      Fx.Struct.evolve({
-                                        Tags: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.ArrayEnsure(
-                                              field.schema.value,
-                                            ),
-                                          ),
-                                      }),
-                                    )
-                                    .pipe(
-                                      Schema.encodeKeys({
-                                        Tags: "Tag",
-                                      }),
-                                    ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                  Tierings: (field) =>
-                    Schema.ArrayEnsure(
-                      field.value.mapFields(
-                        Fx.Struct.evolve({
-                          Days: (field) => Schema.toCodecStringTree(field),
-                        }),
-                      ),
-                    ),
-                }),
-              )
-              .pipe(
-                Schema.encodeKeys({
-                  Tierings: "Tiering",
-                }),
-              ),
-          ),
-      }),
+  input: Schemas.GetBucketIntelligentTieringConfigurationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "IntelligentTieringConfiguration",
+    "IntelligentTieringConfiguration",
+    Schemas.GetBucketIntelligentTieringConfigurationOutput.mapFields(
+      Fx.Struct.pick(["IntelligentTieringConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -2838,24 +1624,21 @@ const getBucketInventoryConfigurationOperation = {
   name: "GetBucketInventoryConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketInventoryConfigurationRequest.mapFields(
+    params: Schemas.GetBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: GetBucketInventoryConfigurationRequest.mapFields(
+    query: Schemas.GetBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: GetBucketInventoryConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2867,101 +1650,15 @@ const getBucketInventoryConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketInventoryConfigurationRequest,
-  output: awsRestXmlOutput(
-    GetBucketInventoryConfigurationOutput.mapFields(
-      Fx.Struct.evolve({
-        InventoryConfiguration: (field) =>
-          Schema.optionalKey(
-            field.schema.mapFields(
-              Fx.Struct.evolve({
-                Destination: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      S3BucketDestination: (field) =>
-                        field.mapFields(
-                          Fx.Struct.evolve({
-                            Encryption: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema
-                                    .mapFields(
-                                      Fx.Struct.evolve({
-                                        SSES3: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.Union([
-                                              Schema.Literal("").pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: () => ({}),
-                                                      encode: () => "",
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                              field.schema,
-                                            ]),
-                                          ),
-                                      }),
-                                    )
-                                    .pipe(
-                                      Schema.encodeKeys({
-                                        SSES3: "SSE-S3",
-                                        SSEKMS: "SSE-KMS",
-                                      }),
-                                    ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                    }),
-                  ),
-                IsEnabled: (field) => Schema.toCodecStringTree(field),
-                OptionalFields: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Struct({
-                        Field: Schema.ArrayEnsure(field.schema.value),
-                      }).pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: ({ Field: content }) => content,
-                            encode: (content) => ({
-                              Field: content,
-                            }),
-                          }),
-                        ),
-                      ),
-                      Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                        Schema.decodeTo(
-                          Schema.Tuple([]),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => [] as const,
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                    ]),
-                  ),
-              }),
-            ),
-          ),
-      }),
+  input: Schemas.GetBucketInventoryConfigurationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "InventoryConfiguration",
+    "InventoryConfiguration",
+    Schemas.GetBucketInventoryConfigurationOutput.mapFields(
+      Fx.Struct.pick(["InventoryConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -2970,17 +1667,14 @@ const getBucketLifecycleConfigurationOperation = {
   name: "GetBucketLifecycleConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketLifecycleConfigurationRequest.mapFields(
+    params: Schemas.GetBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetBucketLifecycleConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -2991,296 +1685,19 @@ const getBucketLifecycleConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketLifecycleConfigurationRequest,
-  output: GetBucketLifecycleConfigurationOutput.pipe(
+  input: Schemas.GetBucketLifecycleConfigurationRequest,
+  output: Schemas.GetBucketLifecycleConfigurationOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            LifecycleConfiguration: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    GetBucketLifecycleConfigurationOutput.mapFields(
-                      Fx.Struct.pick(["Rules"]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              GetBucketLifecycleConfigurationOutput.mapFields(
-                Fx.Struct.pick(["Rules"]),
-              )
-                .mapFields(
-                  Fx.Struct.evolve({
-                    Rules: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          field.schema.value
-                            .mapFields(
-                              Fx.Struct.evolve({
-                                Expiration: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          Days: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                          ExpiredObjectDeleteMarker: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                Filter: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          ObjectSizeGreaterThan: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                          ObjectSizeLessThan: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                          And: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Literal("").pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () => ({}),
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                field.schema
-                                                  .mapFields(
-                                                    Fx.Struct.evolve({
-                                                      Tags: (field) =>
-                                                        Schema.optionalKey(
-                                                          Schema.ArrayEnsure(
-                                                            field.schema.value,
-                                                          ),
-                                                        ),
-                                                      ObjectSizeGreaterThan: (
-                                                        field,
-                                                      ) =>
-                                                        Schema.optionalKey(
-                                                          Schema.toCodecStringTree(
-                                                            field.schema,
-                                                          ),
-                                                        ),
-                                                      ObjectSizeLessThan: (
-                                                        field,
-                                                      ) =>
-                                                        Schema.optionalKey(
-                                                          Schema.toCodecStringTree(
-                                                            field.schema,
-                                                          ),
-                                                        ),
-                                                    }),
-                                                  )
-                                                  .pipe(
-                                                    Schema.encodeKeys({
-                                                      Tags: "Tag",
-                                                    }),
-                                                  ),
-                                              ]),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                Transitions: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.ArrayEnsure(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema.value),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema.value.mapFields(
-                                          Fx.Struct.evolve({
-                                            Days: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                          }),
-                                        ),
-                                      ]),
-                                    ),
-                                  ),
-                                NoncurrentVersionTransitions: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.ArrayEnsure(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema.value),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema.value.mapFields(
-                                          Fx.Struct.evolve({
-                                            NoncurrentDays: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                            NewerNoncurrentVersions: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                          }),
-                                        ),
-                                      ]),
-                                    ),
-                                  ),
-                                NoncurrentVersionExpiration: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          NoncurrentDays: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                          NewerNoncurrentVersions: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                AbortIncompleteMultipartUpload: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          DaysAfterInitiation: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                              }),
-                            )
-                            .pipe(
-                              Schema.encodeKeys({
-                                Transitions: "Transition",
-                                NoncurrentVersionTransitions:
-                                  "NoncurrentVersionTransition",
-                              }),
-                            ),
-                        ),
-                      ),
-                  }),
-                )
-                .pipe(
-                  Schema.encodeKeys({
-                    Rules: "Rule",
-                  }),
-                ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              GetBucketLifecycleConfigurationOutput.mapFields(
-                Fx.Struct.pick(["Rules"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ LifecycleConfiguration: content }) => content,
-                encode: (content) => ({
-                  LifecycleConfiguration: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "LifecycleConfiguration",
+          Schemas.GetBucketLifecycleConfigurationOutput.xmlFields(["Rules"]),
         ),
         headers: {
           "x-amz-transition-default-minimum-object-size":
-            Schema.toCodecStringTree(
-              GetBucketLifecycleConfigurationOutput.fields
+            Fx.Schema.toCodecStringTree(
+              Schemas.GetBucketLifecycleConfigurationOutput.fields
                 .TransitionDefaultMinimumObjectSize,
             ),
         },
@@ -3311,15 +1728,14 @@ const getBucketLocationOperation = {
   name: "GetBucketLocation",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketLocationRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketLocationRequest.mapFields(
+    params: Schemas.GetBucketLocationRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketLocationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -3330,22 +1746,15 @@ const getBucketLocationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketLocationRequest,
-  output: awsRestXmlOutput(
-    Schema.Union([
-      Schema.Struct({ LocationConstraint: Schema.Literal("") }).pipe(
-        Schema.decodeTo(
-          Schema.toType(GetBucketLocationOutput),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => ({ LocationConstraint: "" }),
-          }),
-        ),
-      ),
-      GetBucketLocationOutput,
-    ]),
+  input: Schemas.GetBucketLocationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "LocationConstraint",
+    "LocationConstraint",
+    Schemas.GetBucketLocationOutput.mapFields(
+      Fx.Struct.pick(["LocationConstraint"]),
+    ),
+    true,
   ),
   errors: [],
 } as const;
@@ -3354,15 +1763,14 @@ const getBucketLoggingOperation = {
   name: "GetBucketLogging",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketLoggingRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketLoggingRequest.mapFields(
+    params: Schemas.GetBucketLoggingRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketLoggingRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -3373,143 +1781,11 @@ const getBucketLoggingOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketLoggingRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      BucketLoggingStatus: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketLoggingOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketLoggingOutput.mapFields(
-          Fx.Struct.evolve({
-            LoggingEnabled: (field) =>
-              Schema.optionalKey(
-                field.schema.mapFields(
-                  Fx.Struct.evolve({
-                    TargetGrants: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            Grant: Schema.ArrayEnsure(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema.value),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.value.mapFields(
-                                  Fx.Struct.evolve({
-                                    Grantee: (field) =>
-                                      Schema.optionalKey(
-                                        field.schema.pipe(
-                                          Schema.encodeKeys({
-                                            Type: "@_type",
-                                          }),
-                                        ),
-                                      ),
-                                  }),
-                                ),
-                              ]),
-                            ),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ Grant: content }) => content,
-                                encode: (content) => ({
-                                  Grant: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                    TargetObjectKeyFormat: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              SimplePrefix: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema,
-                                  ]),
-                                ),
-                              PartitionedPrefix: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema,
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketLoggingOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ BucketLoggingStatus: content }) => content,
-          encode: (content) => ({
-            BucketLoggingStatus: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketLoggingRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "BucketLoggingStatus",
+    Schemas.GetBucketLoggingOutput,
   ),
   errors: [],
 } as const;
@@ -3518,17 +1794,14 @@ const getBucketMetadataConfigurationOperation = {
   name: "GetBucketMetadataConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketMetadataConfigurationRequest.mapFields(
+    params: Schemas.GetBucketMetadataConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetBucketMetadataConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketMetadataConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -3539,114 +1812,15 @@ const getBucketMetadataConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketMetadataConfigurationRequest,
-  output: awsRestXmlOutput(
-    GetBucketMetadataConfigurationOutput.mapFields(
-      Fx.Struct.evolve({
-        GetBucketMetadataConfigurationResult: (field) =>
-          Schema.optionalKey(
-            field.schema.mapFields(
-              Fx.Struct.evolve({
-                MetadataConfigurationResult: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      DestinationResult: (field) =>
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field,
-                        ]),
-                      JournalTableConfigurationResult: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              Error: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema,
-                                  ]),
-                                ),
-                              RecordExpiration: (field) =>
-                                field.mapFields(
-                                  Fx.Struct.evolve({
-                                    Days: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.toCodecStringTree(field.schema),
-                                      ),
-                                  }),
-                                ),
-                            }),
-                          ),
-                        ),
-                      InventoryTableConfigurationResult: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              Error: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema,
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ),
-                      AnnotationTableConfigurationResult: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              Error: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema,
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ),
-                    }),
-                  ),
-              }),
-            ),
-          ),
-      }),
+  input: Schemas.GetBucketMetadataConfigurationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "GetBucketMetadataConfigurationResult",
+    "GetBucketMetadataConfigurationResult",
+    Schemas.GetBucketMetadataConfigurationOutput.mapFields(
+      Fx.Struct.pick(["GetBucketMetadataConfigurationResult"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -3655,17 +1829,14 @@ const getBucketMetadataTableConfigurationOperation = {
   name: "GetBucketMetadataTableConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketMetadataTableConfigurationRequest.mapFields(
+    params: Schemas.GetBucketMetadataTableConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetBucketMetadataTableConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketMetadataTableConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -3676,36 +1847,15 @@ const getBucketMetadataTableConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketMetadataTableConfigurationRequest,
-  output: awsRestXmlOutput(
-    GetBucketMetadataTableConfigurationOutput.mapFields(
-      Fx.Struct.evolve({
-        GetBucketMetadataTableConfigurationResult: (field) =>
-          Schema.optionalKey(
-            field.schema.mapFields(
-              Fx.Struct.evolve({
-                Error: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema,
-                    ]),
-                  ),
-              }),
-            ),
-          ),
-      }),
+  input: Schemas.GetBucketMetadataTableConfigurationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "GetBucketMetadataTableConfigurationResult",
+    "GetBucketMetadataTableConfigurationResult",
+    Schemas.GetBucketMetadataTableConfigurationOutput.mapFields(
+      Fx.Struct.pick(["GetBucketMetadataTableConfigurationResult"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -3714,24 +1864,21 @@ const getBucketMetricsConfigurationOperation = {
   name: "GetBucketMetricsConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketMetricsConfigurationRequest.mapFields(
+    params: Schemas.GetBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: GetBucketMetricsConfigurationRequest.mapFields(
+    query: Schemas.GetBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: GetBucketMetricsConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -3743,59 +1890,15 @@ const getBucketMetricsConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketMetricsConfigurationRequest,
-  output: awsRestXmlOutput(
-    GetBucketMetricsConfigurationOutput.mapFields(
-      Fx.Struct.evolve({
-        MetricsConfiguration: (field) =>
-          Schema.optionalKey(
-            field.schema.mapFields(
-              Fx.Struct.evolve({
-                Filter: (field) =>
-                  Schema.optionalKey(
-                    field.schema.mapMembers((members) => [
-                      members[0],
-                      members[1],
-                      members[2],
-                      members[3].mapFields(
-                        Fx.Struct.evolve({
-                          And: (field) =>
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field
-                                .mapFields(
-                                  Fx.Struct.evolve({
-                                    Tags: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.ArrayEnsure(field.schema.value),
-                                      ),
-                                  }),
-                                )
-                                .pipe(
-                                  Schema.encodeKeys({
-                                    Tags: "Tag",
-                                  }),
-                                ),
-                            ]),
-                        }),
-                      ),
-                    ]),
-                  ),
-              }),
-            ),
-          ),
-      }),
+  input: Schemas.GetBucketMetricsConfigurationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "MetricsConfiguration",
+    "MetricsConfiguration",
+    Schemas.GetBucketMetricsConfigurationOutput.mapFields(
+      Fx.Struct.pick(["MetricsConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -3804,17 +1907,14 @@ const getBucketNotificationConfigurationOperation = {
   name: "GetBucketNotificationConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketNotificationConfigurationRequest.mapFields(
+    params: Schemas.GetBucketNotificationConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetBucketNotificationConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketNotificationConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -3825,331 +1925,11 @@ const getBucketNotificationConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketNotificationConfigurationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      NotificationConfiguration: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(NotificationConfiguration1),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        NotificationConfiguration1.mapFields(
-          Fx.Struct.evolve({
-            TopicConfigurations: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value
-                    .mapFields(
-                      Fx.Struct.evolve({
-                        Events: (field) => Schema.ArrayEnsure(field.value),
-                        Filter: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema
-                                .mapFields(
-                                  Fx.Struct.evolve({
-                                    Key: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.Union([
-                                          Schema.Literal("").pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => ({}),
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          field.schema
-                                            .mapFields(
-                                              Fx.Struct.evolve({
-                                                FilterRules: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.ArrayEnsure(
-                                                      Schema.Union([
-                                                        Schema.Literal("").pipe(
-                                                          Schema.decodeTo(
-                                                            Schema.toType(
-                                                              field.schema
-                                                                .value,
-                                                            ),
-                                                            Fx.SchemaTransformation.transform(
-                                                              {
-                                                                decode:
-                                                                  () => ({}),
-                                                                encode: () =>
-                                                                  "",
-                                                              },
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        field.schema.value,
-                                                      ]),
-                                                    ),
-                                                  ),
-                                              }),
-                                            )
-                                            .pipe(
-                                              Schema.encodeKeys({
-                                                FilterRules: "FilterRule",
-                                              }),
-                                            ),
-                                        ]),
-                                      ),
-                                  }),
-                                )
-                                .pipe(
-                                  Schema.encodeKeys({
-                                    Key: "S3Key",
-                                  }),
-                                ),
-                            ]),
-                          ),
-                      }),
-                    )
-                    .pipe(
-                      Schema.encodeKeys({
-                        TopicArn: "Topic",
-                        Events: "Event",
-                      }),
-                    ),
-                ),
-              ),
-            QueueConfigurations: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value
-                    .mapFields(
-                      Fx.Struct.evolve({
-                        Events: (field) => Schema.ArrayEnsure(field.value),
-                        Filter: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema
-                                .mapFields(
-                                  Fx.Struct.evolve({
-                                    Key: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.Union([
-                                          Schema.Literal("").pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => ({}),
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          field.schema
-                                            .mapFields(
-                                              Fx.Struct.evolve({
-                                                FilterRules: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.ArrayEnsure(
-                                                      Schema.Union([
-                                                        Schema.Literal("").pipe(
-                                                          Schema.decodeTo(
-                                                            Schema.toType(
-                                                              field.schema
-                                                                .value,
-                                                            ),
-                                                            Fx.SchemaTransformation.transform(
-                                                              {
-                                                                decode:
-                                                                  () => ({}),
-                                                                encode: () =>
-                                                                  "",
-                                                              },
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        field.schema.value,
-                                                      ]),
-                                                    ),
-                                                  ),
-                                              }),
-                                            )
-                                            .pipe(
-                                              Schema.encodeKeys({
-                                                FilterRules: "FilterRule",
-                                              }),
-                                            ),
-                                        ]),
-                                      ),
-                                  }),
-                                )
-                                .pipe(
-                                  Schema.encodeKeys({
-                                    Key: "S3Key",
-                                  }),
-                                ),
-                            ]),
-                          ),
-                      }),
-                    )
-                    .pipe(
-                      Schema.encodeKeys({
-                        QueueArn: "Queue",
-                        Events: "Event",
-                      }),
-                    ),
-                ),
-              ),
-            LambdaFunctionConfigurations: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value
-                    .mapFields(
-                      Fx.Struct.evolve({
-                        Events: (field) => Schema.ArrayEnsure(field.value),
-                        Filter: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema
-                                .mapFields(
-                                  Fx.Struct.evolve({
-                                    Key: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.Union([
-                                          Schema.Literal("").pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => ({}),
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          field.schema
-                                            .mapFields(
-                                              Fx.Struct.evolve({
-                                                FilterRules: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.ArrayEnsure(
-                                                      Schema.Union([
-                                                        Schema.Literal("").pipe(
-                                                          Schema.decodeTo(
-                                                            Schema.toType(
-                                                              field.schema
-                                                                .value,
-                                                            ),
-                                                            Fx.SchemaTransformation.transform(
-                                                              {
-                                                                decode:
-                                                                  () => ({}),
-                                                                encode: () =>
-                                                                  "",
-                                                              },
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        field.schema.value,
-                                                      ]),
-                                                    ),
-                                                  ),
-                                              }),
-                                            )
-                                            .pipe(
-                                              Schema.encodeKeys({
-                                                FilterRules: "FilterRule",
-                                              }),
-                                            ),
-                                        ]),
-                                      ),
-                                  }),
-                                )
-                                .pipe(
-                                  Schema.encodeKeys({
-                                    Key: "S3Key",
-                                  }),
-                                ),
-                            ]),
-                          ),
-                      }),
-                    )
-                    .pipe(
-                      Schema.encodeKeys({
-                        LambdaFunctionArn: "CloudFunction",
-                        Events: "Event",
-                      }),
-                    ),
-                ),
-              ),
-            EventBridgeConfiguration: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            TopicConfigurations: "TopicConfiguration",
-            QueueConfigurations: "QueueConfiguration",
-            LambdaFunctionConfigurations: "CloudFunctionConfiguration",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        NotificationConfiguration1,
-        Fx.SchemaTransformation.transform({
-          decode: ({ NotificationConfiguration: content }) => content,
-          encode: (content) => ({
-            NotificationConfiguration: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketNotificationConfigurationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "NotificationConfiguration",
+    Schemas.NotificationConfiguration1,
   ),
   errors: [],
 } as const;
@@ -4158,17 +1938,14 @@ const getBucketOwnershipControlsOperation = {
   name: "GetBucketOwnershipControls",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketOwnershipControlsRequest.mapFields(
+    params: Schemas.GetBucketOwnershipControlsRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetBucketOwnershipControlsRequest.mapFields(
+    headers: Schemas.GetBucketOwnershipControlsRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -4179,28 +1956,15 @@ const getBucketOwnershipControlsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketOwnershipControlsRequest,
-  output: awsRestXmlOutput(
-    GetBucketOwnershipControlsOutput.mapFields(
-      Fx.Struct.evolve({
-        OwnershipControls: (field) =>
-          Schema.optionalKey(
-            field.schema
-              .mapFields(
-                Fx.Struct.evolve({
-                  Rules: (field) => Schema.ArrayEnsure(field.value),
-                }),
-              )
-              .pipe(
-                Schema.encodeKeys({
-                  Rules: "Rule",
-                }),
-              ),
-          ),
-      }),
+  input: Schemas.GetBucketOwnershipControlsRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "OwnershipControls",
+    "OwnershipControls",
+    Schemas.GetBucketOwnershipControlsOutput.mapFields(
+      Fx.Struct.pick(["OwnershipControls"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -4209,15 +1973,14 @@ const getBucketPolicyOperation = {
   name: "GetBucketPolicy",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketPolicyRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketPolicyRequest.mapFields(
+    params: Schemas.GetBucketPolicyRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketPolicyRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -4226,20 +1989,21 @@ const getBucketPolicyOperation = {
     query: {
       policy: "",
     },
-    successBody: "text/plain",
+    successBody: "payload",
     status: 200,
-    body: false,
   },
-  input: GetBucketPolicyRequest,
-  output: Schema.String.pipe(
-    Schema.decodeTo(
-      GetBucketPolicyOutput.mapFields(Fx.Struct.pick(["Policy"])),
+  input: Schemas.GetBucketPolicyRequest,
+  output: Fx.Schema.String.pipe(
+    Fx.Schema.decodeTo(
+      Schemas.GetBucketPolicyOutput.mapFields(Fx.Struct.pick(["Policy"])),
       {
-        decode: Fx.SchemaGetter.transform((text) => ({ Policy: text })),
+        decode: Fx.SchemaGetter.transform((body) => ({ Policy: body })),
         encode: Fx.SchemaGetter.forbiddenEncoding,
       },
     ),
-    HttpApiSchema.asText(),
+    HttpApiSchema.asText({
+      contentType: "text/plain",
+    }),
   ),
   errors: [],
 } as const;
@@ -4248,15 +2012,14 @@ const getBucketPolicyStatusOperation = {
   name: "GetBucketPolicyStatus",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketPolicyStatusRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketPolicyStatusRequest.mapFields(
+    params: Schemas.GetBucketPolicyStatusRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketPolicyStatusRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -4267,34 +2030,15 @@ const getBucketPolicyStatusOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketPolicyStatusRequest,
-  output: awsRestXmlOutput(
-    GetBucketPolicyStatusOutput.mapFields(
-      Fx.Struct.evolve({
-        PolicyStatus: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  IsPublic: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                }),
-              ),
-            ]),
-          ),
-      }),
+  input: Schemas.GetBucketPolicyStatusRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "PolicyStatus",
+    "PolicyStatus",
+    Schemas.GetBucketPolicyStatusOutput.mapFields(
+      Fx.Struct.pick(["PolicyStatus"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -4303,15 +2047,14 @@ const getBucketReplicationOperation = {
   name: "GetBucketReplication",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketReplicationRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketReplicationRequest.mapFields(
+    params: Schemas.GetBucketReplicationRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketReplicationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -4322,202 +2065,15 @@ const getBucketReplicationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketReplicationRequest,
-  output: awsRestXmlOutput(
-    GetBucketReplicationOutput.mapFields(
-      Fx.Struct.evolve({
-        ReplicationConfiguration: (field) =>
-          Schema.optionalKey(
-            field.schema
-              .mapFields(
-                Fx.Struct.evolve({
-                  Rules: (field) =>
-                    Schema.ArrayEnsure(
-                      field.value.mapFields(
-                        Fx.Struct.evolve({
-                          Priority: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          Filter: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.mapFields(
-                                  Fx.Struct.evolve({
-                                    And: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.Union([
-                                          Schema.Literal("").pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => ({}),
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          field.schema
-                                            .mapFields(
-                                              Fx.Struct.evolve({
-                                                Tags: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.ArrayEnsure(
-                                                      field.schema.value,
-                                                    ),
-                                                  ),
-                                              }),
-                                            )
-                                            .pipe(
-                                              Schema.encodeKeys({
-                                                Tags: "Tag",
-                                              }),
-                                            ),
-                                        ]),
-                                      ),
-                                  }),
-                                ),
-                              ]),
-                            ),
-                          SourceSelectionCriteria: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                          Destination: (field) =>
-                            field.mapFields(
-                              Fx.Struct.evolve({
-                                EncryptionConfiguration: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                ReplicationTime: (field) =>
-                                  Schema.optionalKey(
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        Time: (field) =>
-                                          Schema.Union([
-                                            Schema.Literal("").pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => ({}),
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            field.mapFields(
-                                              Fx.Struct.evolve({
-                                                Minutes: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                              }),
-                                            ),
-                                          ]),
-                                      }),
-                                    ),
-                                  ),
-                                Metrics: (field) =>
-                                  Schema.optionalKey(
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        EventThreshold: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.Union([
-                                              Schema.Literal("").pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: () => ({}),
-                                                      encode: () => "",
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                              field.schema.mapFields(
-                                                Fx.Struct.evolve({
-                                                  Minutes: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                }),
-                                              ),
-                                            ]),
-                                          ),
-                                      }),
-                                    ),
-                                  ),
-                              }),
-                            ),
-                          DeleteMarkerReplication: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ),
-                }),
-              )
-              .pipe(
-                Schema.encodeKeys({
-                  Rules: "Rule",
-                }),
-              ),
-          ),
-      }),
+  input: Schemas.GetBucketReplicationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "ReplicationConfiguration",
+    "ReplicationConfiguration",
+    Schemas.GetBucketReplicationOutput.mapFields(
+      Fx.Struct.pick(["ReplicationConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -4526,17 +2082,14 @@ const getBucketRequestPaymentOperation = {
   name: "GetBucketRequestPayment",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketRequestPaymentRequest.mapFields(
+    params: Schemas.GetBucketRequestPaymentRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetBucketRequestPaymentRequest.mapFields(
+    headers: Schemas.GetBucketRequestPaymentRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -4547,34 +2100,11 @@ const getBucketRequestPaymentOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketRequestPaymentRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      RequestPaymentConfiguration: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketRequestPaymentOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketRequestPaymentOutput,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketRequestPaymentOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ RequestPaymentConfiguration: content }) => content,
-          encode: (content) => ({
-            RequestPaymentConfiguration: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketRequestPaymentRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "RequestPaymentConfiguration",
+    Schemas.GetBucketRequestPaymentOutput,
   ),
   errors: [],
 } as const;
@@ -4583,15 +2113,14 @@ const getBucketTaggingOperation = {
   name: "GetBucketTagging",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketTaggingRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketTaggingRequest.mapFields(
+    params: Schemas.GetBucketTaggingRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketTaggingRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -4602,52 +2131,9 @@ const getBucketTaggingOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketTaggingRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      Tagging: GetBucketTaggingOutput.mapFields(
-        Fx.Struct.evolve({
-          TagSet: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                Tag: Schema.ArrayEnsure(field.value),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ Tag: content }) => content,
-                    encode: (content) => ({
-                      Tag: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketTaggingOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ Tagging: content }) => content,
-          encode: (content) => ({
-            Tagging: content,
-          }),
-        }),
-      ),
-    ),
-  ),
+  input: Schemas.GetBucketTaggingRequest,
+  output: AwsXml.awsRestXmlDocument("Tagging", Schemas.GetBucketTaggingOutput),
   errors: [],
 } as const;
 
@@ -4655,15 +2141,14 @@ const getBucketVersioningOperation = {
   name: "GetBucketVersioning",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketVersioningRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketVersioningRequest.mapFields(
+    params: Schemas.GetBucketVersioningRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketVersioningRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -4674,38 +2159,11 @@ const getBucketVersioningOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketVersioningRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      VersioningConfiguration: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketVersioningOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketVersioningOutput.pipe(
-          Schema.encodeKeys({
-            MFADelete: "MfaDelete",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketVersioningOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ VersioningConfiguration: content }) => content,
-          encode: (content) => ({
-            VersioningConfiguration: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketVersioningRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "VersioningConfiguration",
+    Schemas.GetBucketVersioningOutput,
   ),
   errors: [],
 } as const;
@@ -4714,15 +2172,14 @@ const getBucketWebsiteOperation = {
   name: "GetBucketWebsite",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetBucketWebsiteRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketWebsiteRequest.mapFields(
+    params: Schemas.GetBucketWebsiteRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketWebsiteRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -4733,97 +2190,11 @@ const getBucketWebsiteOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetBucketWebsiteRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      WebsiteConfiguration: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketWebsiteOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketWebsiteOutput.mapFields(
-          Fx.Struct.evolve({
-            RoutingRules: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    RoutingRule: Schema.ArrayEnsure(
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          Condition: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                          Redirect: (field) =>
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field,
-                            ]),
-                        }),
-                      ),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ RoutingRule: content }) => content,
-                        encode: (content) => ({
-                          RoutingRule: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketWebsiteOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ WebsiteConfiguration: content }) => content,
-          encode: (content) => ({
-            WebsiteConfiguration: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketWebsiteRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "WebsiteConfiguration",
+    Schemas.GetBucketWebsiteOutput,
   ),
   errors: [],
 } as const;
@@ -4833,20 +2204,21 @@ const getObjectAclOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetObjectAclRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-    query: GetObjectAclRequest.mapFields(Fx.Struct.pick(["VersionId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.GetObjectAclRequest.mapFields(
+      Fx.Struct.pick(["Bucket", "Key"]),
+    ),
+    query: Schemas.GetObjectAclRequest.mapFields(
+      Fx.Struct.pick(["VersionId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: GetObjectAclRequest.mapFields(
+    headers: Schemas.GetObjectAclRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
@@ -4858,120 +2230,18 @@ const getObjectAclOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetObjectAclRequest,
-  output: GetObjectAclOutput.pipe(
+  input: Schemas.GetObjectAclRequest,
+  output: Schemas.GetObjectAclOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            AccessControlPolicy: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    GetObjectAclOutput.mapFields(
-                      Fx.Struct.pick(["Owner", "Grants"]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              GetObjectAclOutput.mapFields(Fx.Struct.pick(["Owner", "Grants"]))
-                .mapFields(
-                  Fx.Struct.evolve({
-                    Owner: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema,
-                        ]),
-                      ),
-                    Grants: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            Grant: Schema.ArrayEnsure(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema.value),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.value.mapFields(
-                                  Fx.Struct.evolve({
-                                    Grantee: (field) =>
-                                      Schema.optionalKey(
-                                        field.schema.pipe(
-                                          Schema.encodeKeys({
-                                            Type: "@_type",
-                                          }),
-                                        ),
-                                      ),
-                                  }),
-                                ),
-                              ]),
-                            ),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ Grant: content }) => content,
-                                encode: (content) => ({
-                                  Grant: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                )
-                .pipe(
-                  Schema.encodeKeys({
-                    Grants: "AccessControlList",
-                  }),
-                ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              GetObjectAclOutput.mapFields(Fx.Struct.pick(["Owner", "Grants"])),
-              Fx.SchemaTransformation.transform({
-                decode: ({ AccessControlPolicy: content }) => content,
-                encode: (content) => ({
-                  AccessControlPolicy: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "AccessControlPolicy",
+          Schemas.GetObjectAclOutput.xmlFields(["Owner", "Grants"]),
         ),
         headers: {
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            GetObjectAclOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.GetObjectAclOutput.fields.RequestCharged,
           ),
         },
       },
@@ -5000,25 +2270,22 @@ const getObjectAnnotationOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetObjectAnnotationRequest.mapFields(
+    params: Schemas.GetObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: GetObjectAnnotationRequest.mapFields(
+    query: Schemas.GetObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["VersionId", "AnnotationName"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
         AnnotationName: "annotationName",
       }),
     ),
-    headers: GetObjectAnnotationRequest.mapFields(
+    headers: Schemas.GetObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ChecksumMode", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ChecksumMode: "x-amz-checksum-mode",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -5032,13 +2299,12 @@ const getObjectAnnotationOperation = {
     },
     successBody: "stream",
     status: 200,
-    body: false,
   },
-  input: GetObjectAnnotationRequest,
+  input: Schemas.GetObjectAnnotationRequest,
   output: HttpApiSchema.WithHeaders(
     HttpApiSchema.StreamUint8Array(),
-    Schema.toCodecStringTree(
-      GetObjectAnnotationOutput.mapFields(
+    Fx.Schema.toCodecStringTree(
+      Schemas.GetObjectAnnotationOutput.mapFields(
         Fx.Struct.pick([
           "ReplicationStatus",
           "ChecksumSHA1",
@@ -5060,7 +2326,7 @@ const getObjectAnnotationOperation = {
           "ChecksumXXHASH64",
         ]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           ReplicationStatus: "x-amz-replication-status",
           ChecksumSHA1: "x-amz-checksum-sha1",
           ChecksumSHA512: "x-amz-checksum-sha512",
@@ -5095,21 +2361,18 @@ const getObjectAttributesOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetObjectAttributesRequest.mapFields(
+    params: Schemas.GetObjectAttributesRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: GetObjectAttributesRequest.mapFields(
+    query: Schemas.GetObjectAttributesRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: GetObjectAttributesRequest.mapFields(
+    headers: Schemas.GetObjectAttributesRequest.mapFields(
       Fx.Struct.pick([
         "SSECustomerAlgorithm",
         "PartNumberMarker",
@@ -5121,7 +2384,7 @@ const getObjectAttributesOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         SSECustomerAlgorithm: "x-amz-server-side-encryption-customer-algorithm",
         PartNumberMarker: "x-amz-part-number-marker",
         SSECustomerKey: "x-amz-server-side-encryption-customer-key",
@@ -5139,165 +2402,33 @@ const getObjectAttributesOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetObjectAttributesRequest,
-  output: GetObjectAttributesOutput.pipe(
+  input: Schemas.GetObjectAttributesRequest,
+  output: Schemas.GetObjectAttributesOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            GetObjectAttributesResponse: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    GetObjectAttributesOutput.mapFields(
-                      Fx.Struct.pick([
-                        "ETag",
-                        "Checksum",
-                        "StorageClass",
-                        "ObjectSize",
-                        "ObjectParts",
-                      ]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              GetObjectAttributesOutput.mapFields(
-                Fx.Struct.pick([
-                  "ETag",
-                  "Checksum",
-                  "StorageClass",
-                  "ObjectSize",
-                  "ObjectParts",
-                ]),
-              ).mapFields(
-                Fx.Struct.evolve({
-                  Checksum: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema,
-                      ]),
-                    ),
-                  ObjectParts: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema
-                          .mapFields(
-                            Fx.Struct.evolve({
-                              TotalPartsCount: (field) =>
-                                Schema.optionalKey(
-                                  Schema.toCodecStringTree(field.schema),
-                                ),
-                              MaxParts: (field) =>
-                                Schema.optionalKey(
-                                  Schema.toCodecStringTree(field.schema),
-                                ),
-                              IsTruncated: (field) =>
-                                Schema.optionalKey(
-                                  Schema.toCodecStringTree(field.schema),
-                                ),
-                              Parts: (field) =>
-                                Schema.optionalKey(
-                                  Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value.mapFields(
-                                        Fx.Struct.evolve({
-                                          PartNumber: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                          Size: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                ),
-                            }),
-                          )
-                          .pipe(
-                            Schema.encodeKeys({
-                              TotalPartsCount: "PartsCount",
-                              Parts: "Part",
-                            }),
-                          ),
-                      ]),
-                    ),
-                  ObjectSize: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                }),
-              ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              GetObjectAttributesOutput.mapFields(
-                Fx.Struct.pick([
-                  "ETag",
-                  "Checksum",
-                  "StorageClass",
-                  "ObjectSize",
-                  "ObjectParts",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ GetObjectAttributesResponse: content }) => content,
-                encode: (content) => ({
-                  GetObjectAttributesResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "GetObjectAttributesResponse",
+          Schemas.GetObjectAttributesOutput.xmlFields([
+            "ETag",
+            "Checksum",
+            "StorageClass",
+            "ObjectSize",
+            "ObjectParts",
+          ]),
         ),
         headers: {
-          "x-amz-delete-marker": Schema.toCodecStringTree(
-            GetObjectAttributesOutput.fields.DeleteMarker,
+          "x-amz-delete-marker": Fx.Schema.toCodecStringTree(
+            Schemas.GetObjectAttributesOutput.fields.DeleteMarker,
           ),
-          "last-modified": Schema.toCodecStringTree(
-            GetObjectAttributesOutput.fields.LastModified,
+          "last-modified": Fx.Schema.toCodecStringTree(
+            Schemas.GetObjectAttributesOutput.fields.LastModified,
           ),
-          "x-amz-version-id": Schema.toCodecStringTree(
-            GetObjectAttributesOutput.fields.VersionId,
+          "x-amz-version-id": Fx.Schema.toCodecStringTree(
+            Schemas.GetObjectAttributesOutput.fields.VersionId,
           ),
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            GetObjectAttributesOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.GetObjectAttributesOutput.fields.RequestCharged,
           ),
         },
       },
@@ -5338,24 +2469,21 @@ const getObjectLegalHoldOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetObjectLegalHoldRequest.mapFields(
+    params: Schemas.GetObjectLegalHoldRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: GetObjectLegalHoldRequest.mapFields(
+    query: Schemas.GetObjectLegalHoldRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: GetObjectLegalHoldRequest.mapFields(
+    headers: Schemas.GetObjectLegalHoldRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
@@ -5367,29 +2495,13 @@ const getObjectLegalHoldOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetObjectLegalHoldRequest,
-  output: awsRestXmlOutput(
-    GetObjectLegalHoldOutput.mapFields(
-      Fx.Struct.evolve({
-        LegalHold: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.schema,
-            ]),
-          ),
-      }),
-    ),
+  input: Schemas.GetObjectLegalHoldRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "LegalHold",
+    "LegalHold",
+    Schemas.GetObjectLegalHoldOutput.mapFields(Fx.Struct.pick(["LegalHold"])),
+    false,
   ),
   errors: [],
 } as const;
@@ -5398,17 +2510,14 @@ const getObjectLockConfigurationOperation = {
   name: "GetObjectLockConfiguration",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetObjectLockConfigurationRequest.mapFields(
+    params: Schemas.GetObjectLockConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetObjectLockConfigurationRequest.mapFields(
+    headers: Schemas.GetObjectLockConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -5419,112 +2528,15 @@ const getObjectLockConfigurationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetObjectLockConfigurationRequest,
-  output: awsRestXmlOutput(
-    GetObjectLockConfigurationOutput.mapFields(
-      Fx.Struct.evolve({
-        ObjectLockConfiguration: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  Rule: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.mapFields(
-                          Fx.Struct.evolve({
-                            DefaultRetention: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema.mapFields(
-                                    Fx.Struct.evolve({
-                                      Days: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                      Years: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                      DefaultEventHold: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Literal("").pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => ({}),
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            field.schema.mapFields(
-                                              Fx.Struct.evolve({
-                                                Days: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                                Years: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                              }),
-                                            ),
-                                          ]),
-                                        ),
-                                    }),
-                                  ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                }),
-              ),
-            ]),
-          ),
-      }),
+  input: Schemas.GetObjectLockConfigurationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "ObjectLockConfiguration",
+    "ObjectLockConfiguration",
+    Schemas.GetObjectLockConfigurationOutput.mapFields(
+      Fx.Struct.pick(["ObjectLockConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -5534,24 +2546,21 @@ const getObjectRetentionOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetObjectRetentionRequest.mapFields(
+    params: Schemas.GetObjectRetentionRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: GetObjectRetentionRequest.mapFields(
+    query: Schemas.GetObjectRetentionRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: GetObjectRetentionRequest.mapFields(
+    headers: Schemas.GetObjectRetentionRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
@@ -5563,58 +2572,13 @@ const getObjectRetentionOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetObjectRetentionRequest,
-  output: awsRestXmlOutput(
-    GetObjectRetentionOutput.mapFields(
-      Fx.Struct.evolve({
-        Retention: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  EventHoldDuration: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.mapFields(
-                          Fx.Struct.evolve({
-                            Days: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            Years: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                }),
-              ),
-            ]),
-          ),
-      }),
-    ),
+  input: Schemas.GetObjectRetentionRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "Retention",
+    "Retention",
+    Schemas.GetObjectRetentionOutput.mapFields(Fx.Struct.pick(["Retention"])),
+    false,
   ),
   errors: [],
 } as const;
@@ -5624,24 +2588,21 @@ const getObjectTaggingOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetObjectTaggingRequest.mapFields(
+    params: Schemas.GetObjectTaggingRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: GetObjectTaggingRequest.mapFields(
+    query: Schemas.GetObjectTaggingRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: GetObjectTaggingRequest.mapFields(
+    headers: Schemas.GetObjectTaggingRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
@@ -5653,60 +2614,18 @@ const getObjectTaggingOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetObjectTaggingRequest,
-  output: GetObjectTaggingOutput.pipe(
+  input: Schemas.GetObjectTaggingRequest,
+  output: Schemas.GetObjectTaggingOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            Tagging: GetObjectTaggingOutput.mapFields(
-              Fx.Struct.pick(["TagSet"]),
-            ).mapFields(
-              Fx.Struct.evolve({
-                TagSet: (field) =>
-                  Schema.Union([
-                    Schema.Struct({
-                      Tag: Schema.ArrayEnsure(field.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ Tag: content }) => content,
-                          encode: (content) => ({
-                            Tag: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-              }),
-            ),
-          }).pipe(
-            Schema.decodeTo(
-              GetObjectTaggingOutput.mapFields(Fx.Struct.pick(["TagSet"])),
-              Fx.SchemaTransformation.transform({
-                decode: ({ Tagging: content }) => content,
-                encode: (content) => ({
-                  Tagging: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "Tagging",
+          Schemas.GetObjectTaggingOutput.xmlFields(["TagSet"]),
         ),
         headers: {
-          "x-amz-version-id": Schema.toCodecStringTree(
-            GetObjectTaggingOutput.fields.VersionId,
+          "x-amz-version-id": Fx.Schema.toCodecStringTree(
+            Schemas.GetObjectTaggingOutput.fields.VersionId,
           ),
         },
       },
@@ -5735,17 +2654,14 @@ const getObjectTorrentOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetObjectTorrentRequest.mapFields(
+    params: Schemas.GetObjectTorrentRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    headers: GetObjectTorrentRequest.mapFields(
+    headers: Schemas.GetObjectTorrentRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
@@ -5757,14 +2673,15 @@ const getObjectTorrentOperation = {
     },
     successBody: "stream",
     status: 200,
-    body: false,
   },
-  input: GetObjectTorrentRequest,
+  input: Schemas.GetObjectTorrentRequest,
   output: HttpApiSchema.WithHeaders(
     HttpApiSchema.StreamUint8Array(),
-    Schema.toCodecStringTree(
-      GetObjectTorrentOutput.mapFields(Fx.Struct.pick(["RequestCharged"])).pipe(
-        Schema.encodeKeys({
+    Fx.Schema.toCodecStringTree(
+      Schemas.GetObjectTorrentOutput.mapFields(
+        Fx.Struct.pick(["RequestCharged"]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
         }),
       ),
@@ -5777,15 +2694,14 @@ const getPublicAccessBlockOperation = {
   name: "GetPublicAccessBlock",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetPublicAccessBlockRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetPublicAccessBlockRequest.mapFields(
+    params: Schemas.GetPublicAccessBlockRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetPublicAccessBlockRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -5796,40 +2712,15 @@ const getPublicAccessBlockOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetPublicAccessBlockRequest,
-  output: awsRestXmlOutput(
-    GetPublicAccessBlockOutput.mapFields(
-      Fx.Struct.evolve({
-        PublicAccessBlockConfiguration: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  BlockPublicAcls: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  IgnorePublicAcls: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  BlockPublicPolicy: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  RestrictPublicBuckets: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                }),
-              ),
-            ]),
-          ),
-      }),
+  input: Schemas.GetPublicAccessBlockRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "PublicAccessBlockConfiguration",
+    "PublicAccessBlockConfiguration",
+    Schemas.GetPublicAccessBlockOutput.mapFields(
+      Fx.Struct.pick(["PublicAccessBlockConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -5838,15 +2729,12 @@ const headBucketOperation = {
   name: "HeadBucket",
   method: "HEAD",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: HeadBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: HeadBucketRequest.mapFields(
+    params: Schemas.HeadBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.HeadBucketRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -5855,13 +2743,12 @@ const headBucketOperation = {
     query: {},
     successBody: "headers",
     status: 200,
-    body: false,
   },
-  input: HeadBucketRequest,
-  output: Schema.Struct({
+  input: Schemas.HeadBucketRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      HeadBucketOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.HeadBucketOutput.mapFields(
         Fx.Struct.pick([
           "AccessPointAlias",
           "BucketArn",
@@ -5870,7 +2757,7 @@ const headBucketOperation = {
           "BucketLocationType",
         ]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           AccessPointAlias: "x-amz-access-point-alias",
           BucketArn: "x-amz-bucket-arn",
           BucketLocationName: "x-amz-bucket-location-name",
@@ -5880,8 +2767,8 @@ const headBucketOperation = {
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(HeadBucketOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.HeadBucketOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -5895,24 +2782,21 @@ const listBucketAnalyticsConfigurationsOperation = {
   name: "ListBucketAnalyticsConfigurations",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListBucketAnalyticsConfigurationsRequest.mapFields(
+    params: Schemas.ListBucketAnalyticsConfigurationsRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: ListBucketAnalyticsConfigurationsRequest.mapFields(
+    query: Schemas.ListBucketAnalyticsConfigurationsRequest.mapFields(
       Fx.Struct.pick(["ContinuationToken"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContinuationToken: "continuation-token",
       }),
     ),
-    headers: ListBucketAnalyticsConfigurationsRequest.mapFields(
+    headers: Schemas.ListBucketAnalyticsConfigurationsRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -5924,105 +2808,11 @@ const listBucketAnalyticsConfigurationsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListBucketAnalyticsConfigurationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListBucketAnalyticsConfigurationResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListBucketAnalyticsConfigurationsOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListBucketAnalyticsConfigurationsOutput.mapFields(
-          Fx.Struct.evolve({
-            IsTruncated: (field) =>
-              Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-            AnalyticsConfigurationList: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value.mapFields(
-                    Fx.Struct.evolve({
-                      Filter: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapMembers((members) => [
-                            members[0],
-                            members[1],
-                            members[2].mapFields(
-                              Fx.Struct.evolve({
-                                And: (field) =>
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field
-                                      .mapFields(
-                                        Fx.Struct.evolve({
-                                          Tags: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.ArrayEnsure(
-                                                field.schema.value,
-                                              ),
-                                            ),
-                                        }),
-                                      )
-                                      .pipe(
-                                        Schema.encodeKeys({
-                                          Tags: "Tag",
-                                        }),
-                                      ),
-                                  ]),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      StorageClassAnalysis: (field) =>
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field,
-                        ]),
-                    }),
-                  ),
-                ),
-              ),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            AnalyticsConfigurationList: "AnalyticsConfiguration",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListBucketAnalyticsConfigurationsOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListBucketAnalyticsConfigurationResult: content }) =>
-            content,
-          encode: (content) => ({
-            ListBucketAnalyticsConfigurationResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListBucketAnalyticsConfigurationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListBucketAnalyticsConfigurationResult",
+    Schemas.ListBucketAnalyticsConfigurationsOutput,
   ),
   errors: [],
 } as const;
@@ -6031,27 +2821,25 @@ const listBucketIntelligentTieringConfigurationsOperation = {
   name: "ListBucketIntelligentTieringConfigurations",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListBucketIntelligentTieringConfigurationsRequest.mapFields(
+    params: Schemas.ListBucketIntelligentTieringConfigurationsRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: ListBucketIntelligentTieringConfigurationsRequest.mapFields(
+    query: Schemas.ListBucketIntelligentTieringConfigurationsRequest.mapFields(
       Fx.Struct.pick(["ContinuationToken"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContinuationToken: "continuation-token",
       }),
     ),
-    headers: ListBucketIntelligentTieringConfigurationsRequest.mapFields(
-      Fx.Struct.pick(["ExpectedBucketOwner"]),
-    ).pipe(
-      Schema.encodeKeys({
-        ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-      }),
-    ),
+    headers:
+      Schemas.ListBucketIntelligentTieringConfigurationsRequest.mapFields(
+        Fx.Struct.pick(["ExpectedBucketOwner"]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
   },
   restXml: {
     query: {
@@ -6060,118 +2848,11 @@ const listBucketIntelligentTieringConfigurationsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListBucketIntelligentTieringConfigurationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListBucketIntelligentTieringConfigurationsOutput: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListBucketIntelligentTieringConfigurationsOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListBucketIntelligentTieringConfigurationsOutput.mapFields(
-          Fx.Struct.evolve({
-            IsTruncated: (field) =>
-              Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-            IntelligentTieringConfigurationList: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value
-                    .mapFields(
-                      Fx.Struct.evolve({
-                        Filter: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  And: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema
-                                          .mapFields(
-                                            Fx.Struct.evolve({
-                                              Tags: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.ArrayEnsure(
-                                                    field.schema.value,
-                                                  ),
-                                                ),
-                                            }),
-                                          )
-                                          .pipe(
-                                            Schema.encodeKeys({
-                                              Tags: "Tag",
-                                            }),
-                                          ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        Tierings: (field) =>
-                          Schema.ArrayEnsure(
-                            field.value.mapFields(
-                              Fx.Struct.evolve({
-                                Days: (field) =>
-                                  Schema.toCodecStringTree(field),
-                              }),
-                            ),
-                          ),
-                      }),
-                    )
-                    .pipe(
-                      Schema.encodeKeys({
-                        Tierings: "Tiering",
-                      }),
-                    ),
-                ),
-              ),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            IntelligentTieringConfigurationList:
-              "IntelligentTieringConfiguration",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListBucketIntelligentTieringConfigurationsOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({
-            ListBucketIntelligentTieringConfigurationsOutput: content,
-          }) => content,
-          encode: (content) => ({
-            ListBucketIntelligentTieringConfigurationsOutput: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListBucketIntelligentTieringConfigurationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListBucketIntelligentTieringConfigurationsOutput",
+    Schemas.ListBucketIntelligentTieringConfigurationsOutput,
   ),
   errors: [],
 } as const;
@@ -6180,24 +2861,21 @@ const listBucketInventoryConfigurationsOperation = {
   name: "ListBucketInventoryConfigurations",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListBucketInventoryConfigurationsRequest.mapFields(
+    params: Schemas.ListBucketInventoryConfigurationsRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: ListBucketInventoryConfigurationsRequest.mapFields(
+    query: Schemas.ListBucketInventoryConfigurationsRequest.mapFields(
       Fx.Struct.pick(["ContinuationToken"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContinuationToken: "continuation-token",
       }),
     ),
-    headers: ListBucketInventoryConfigurationsRequest.mapFields(
+    headers: Schemas.ListBucketInventoryConfigurationsRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -6209,134 +2887,11 @@ const listBucketInventoryConfigurationsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListBucketInventoryConfigurationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListInventoryConfigurationsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListBucketInventoryConfigurationsOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListBucketInventoryConfigurationsOutput.mapFields(
-          Fx.Struct.evolve({
-            InventoryConfigurationList: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value.mapFields(
-                    Fx.Struct.evolve({
-                      Destination: (field) =>
-                        field.mapFields(
-                          Fx.Struct.evolve({
-                            S3BucketDestination: (field) =>
-                              field.mapFields(
-                                Fx.Struct.evolve({
-                                  Encryption: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema
-                                          .mapFields(
-                                            Fx.Struct.evolve({
-                                              SSES3: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Literal("").pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () => ({}),
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    field.schema,
-                                                  ]),
-                                                ),
-                                            }),
-                                          )
-                                          .pipe(
-                                            Schema.encodeKeys({
-                                              SSES3: "SSE-S3",
-                                              SSEKMS: "SSE-KMS",
-                                            }),
-                                          ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                          }),
-                        ),
-                      IsEnabled: (field) => Schema.toCodecStringTree(field),
-                      OptionalFields: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              Field: Schema.ArrayEnsure(field.schema.value),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ Field: content }) => content,
-                                  encode: (content) => ({
-                                    Field: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ),
-              ),
-            IsTruncated: (field) =>
-              Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            InventoryConfigurationList: "InventoryConfiguration",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListBucketInventoryConfigurationsOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListInventoryConfigurationsResult: content }) => content,
-          encode: (content) => ({
-            ListInventoryConfigurationsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListBucketInventoryConfigurationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListInventoryConfigurationsResult",
+    Schemas.ListBucketInventoryConfigurationsOutput,
   ),
   errors: [],
 } as const;
@@ -6345,24 +2900,21 @@ const listBucketMetricsConfigurationsOperation = {
   name: "ListBucketMetricsConfigurations",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListBucketMetricsConfigurationsRequest.mapFields(
+    params: Schemas.ListBucketMetricsConfigurationsRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: ListBucketMetricsConfigurationsRequest.mapFields(
+    query: Schemas.ListBucketMetricsConfigurationsRequest.mapFields(
       Fx.Struct.pick(["ContinuationToken"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContinuationToken: "continuation-token",
       }),
     ),
-    headers: ListBucketMetricsConfigurationsRequest.mapFields(
+    headers: Schemas.ListBucketMetricsConfigurationsRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
@@ -6374,92 +2926,11 @@ const listBucketMetricsConfigurationsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListBucketMetricsConfigurationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListMetricsConfigurationsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListBucketMetricsConfigurationsOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListBucketMetricsConfigurationsOutput.mapFields(
-          Fx.Struct.evolve({
-            IsTruncated: (field) =>
-              Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-            MetricsConfigurationList: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value.mapFields(
-                    Fx.Struct.evolve({
-                      Filter: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapMembers((members) => [
-                            members[0],
-                            members[1],
-                            members[2],
-                            members[3].mapFields(
-                              Fx.Struct.evolve({
-                                And: (field) =>
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field
-                                      .mapFields(
-                                        Fx.Struct.evolve({
-                                          Tags: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.ArrayEnsure(
-                                                field.schema.value,
-                                              ),
-                                            ),
-                                        }),
-                                      )
-                                      .pipe(
-                                        Schema.encodeKeys({
-                                          Tags: "Tag",
-                                        }),
-                                      ),
-                                  ]),
-                              }),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ),
-              ),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            MetricsConfigurationList: "MetricsConfiguration",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListBucketMetricsConfigurationsOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListMetricsConfigurationsResult: content }) => content,
-          encode: (content) => ({
-            ListMetricsConfigurationsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListBucketMetricsConfigurationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListMetricsConfigurationsResult",
+    Schemas.ListBucketMetricsConfigurationsOutput,
   ),
   errors: [],
 } as const;
@@ -6468,16 +2939,12 @@ const listBucketsOperation = {
   name: "ListBuckets",
   method: "GET",
   path: "/",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "ContinuationToken",
     outputToken: "ContinuationToken",
-    items: "Buckets",
-    pageSize: "MaxBuckets",
   },
   requestFields: {
-    query: ListBucketsRequest.mapFields(
+    query: Schemas.ListBucketsRequest.mapFields(
       Fx.Struct.pick([
         "ContinuationToken",
         "BucketRegion",
@@ -6485,7 +2952,7 @@ const listBucketsOperation = {
         "MaxBuckets",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContinuationToken: "continuation-token",
         BucketRegion: "bucket-region",
         Prefix: "prefix",
@@ -6499,92 +2966,11 @@ const listBucketsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListBucketsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListAllMyBucketsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListBucketsOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListBucketsOutput.mapFields(
-          Fx.Struct.evolve({
-            Buckets: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    Bucket: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value,
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ Bucket: content }) => content,
-                        encode: (content) => ({
-                          Bucket: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-            Owner: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListBucketsOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListAllMyBucketsResult: content }) => content,
-          encode: (content) => ({
-            ListAllMyBucketsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListBucketsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListAllMyBucketsResult",
+    Schemas.ListBucketsOutput,
   ),
   errors: [],
 } as const;
@@ -6593,19 +2979,15 @@ const listDirectoryBucketsOperation = {
   name: "ListDirectoryBuckets",
   method: "GET",
   path: "/",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "ContinuationToken",
     outputToken: "ContinuationToken",
-    items: "Buckets",
-    pageSize: "MaxDirectoryBuckets",
   },
   requestFields: {
-    query: ListDirectoryBucketsRequest.mapFields(
+    query: Schemas.ListDirectoryBucketsRequest.mapFields(
       Fx.Struct.pick(["ContinuationToken", "MaxDirectoryBuckets"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContinuationToken: "continuation-token",
         MaxDirectoryBuckets: "max-directory-buckets",
       }),
@@ -6617,77 +2999,11 @@ const listDirectoryBucketsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListDirectoryBucketsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListAllMyDirectoryBucketsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListDirectoryBucketsOutput),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListDirectoryBucketsOutput.mapFields(
-          Fx.Struct.evolve({
-            Buckets: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    Bucket: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value,
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ Bucket: content }) => content,
-                        encode: (content) => ({
-                          Bucket: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListDirectoryBucketsOutput,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListAllMyDirectoryBucketsResult: content }) => content,
-          encode: (content) => ({
-            ListAllMyDirectoryBucketsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListDirectoryBucketsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListAllMyDirectoryBucketsResult",
+    Schemas.ListDirectoryBucketsOutput,
   ),
   errors: [],
 } as const;
@@ -6696,12 +3012,11 @@ const listMultipartUploadsOperation = {
   name: "ListMultipartUploads",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListMultipartUploadsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    query: ListMultipartUploadsRequest.mapFields(
+    params: Schemas.ListMultipartUploadsRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    query: Schemas.ListMultipartUploadsRequest.mapFields(
       Fx.Struct.pick([
         "UploadIdMarker",
         "Delimiter",
@@ -6711,7 +3026,7 @@ const listMultipartUploadsOperation = {
         "KeyMarker",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         UploadIdMarker: "upload-id-marker",
         Delimiter: "delimiter",
         MaxUploads: "max-uploads",
@@ -6720,10 +3035,10 @@ const listMultipartUploadsOperation = {
         KeyMarker: "key-marker",
       }),
     ),
-    headers: ListMultipartUploadsRequest.mapFields(
+    headers: Schemas.ListMultipartUploadsRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
@@ -6735,172 +3050,31 @@ const listMultipartUploadsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListMultipartUploadsRequest,
-  output: ListMultipartUploadsOutput.pipe(
+  input: Schemas.ListMultipartUploadsRequest,
+  output: Schemas.ListMultipartUploadsOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            ListMultipartUploadsResult: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    ListMultipartUploadsOutput.mapFields(
-                      Fx.Struct.pick([
-                        "CommonPrefixes",
-                        "UploadIdMarker",
-                        "NextKeyMarker",
-                        "Delimiter",
-                        "Uploads",
-                        "MaxUploads",
-                        "EncodingType",
-                        "IsTruncated",
-                        "Prefix",
-                        "NextUploadIdMarker",
-                        "Bucket",
-                        "KeyMarker",
-                      ]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              ListMultipartUploadsOutput.mapFields(
-                Fx.Struct.pick([
-                  "CommonPrefixes",
-                  "UploadIdMarker",
-                  "NextKeyMarker",
-                  "Delimiter",
-                  "Uploads",
-                  "MaxUploads",
-                  "EncodingType",
-                  "IsTruncated",
-                  "Prefix",
-                  "NextUploadIdMarker",
-                  "Bucket",
-                  "KeyMarker",
-                ]),
-              )
-                .mapFields(
-                  Fx.Struct.evolve({
-                    MaxUploads: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    IsTruncated: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    Uploads: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema.value),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.value.mapFields(
-                              Fx.Struct.evolve({
-                                Owner: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                Initiator: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ),
-                    CommonPrefixes: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema.value),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.value,
-                          ]),
-                        ),
-                      ),
-                  }),
-                )
-                .pipe(
-                  Schema.encodeKeys({
-                    Uploads: "Upload",
-                  }),
-                ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              ListMultipartUploadsOutput.mapFields(
-                Fx.Struct.pick([
-                  "CommonPrefixes",
-                  "UploadIdMarker",
-                  "NextKeyMarker",
-                  "Delimiter",
-                  "Uploads",
-                  "MaxUploads",
-                  "EncodingType",
-                  "IsTruncated",
-                  "Prefix",
-                  "NextUploadIdMarker",
-                  "Bucket",
-                  "KeyMarker",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ ListMultipartUploadsResult: content }) => content,
-                encode: (content) => ({
-                  ListMultipartUploadsResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "ListMultipartUploadsResult",
+          Schemas.ListMultipartUploadsOutput.xmlFields([
+            "CommonPrefixes",
+            "UploadIdMarker",
+            "NextKeyMarker",
+            "Delimiter",
+            "Uploads",
+            "MaxUploads",
+            "EncodingType",
+            "IsTruncated",
+            "Prefix",
+            "NextUploadIdMarker",
+            "Bucket",
+            "KeyMarker",
+          ]),
         ),
         headers: {
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            ListMultipartUploadsOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.ListMultipartUploadsOutput.fields.RequestCharged,
           ),
         },
       },
@@ -6942,19 +3116,15 @@ const listObjectAnnotationsOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "ContinuationToken",
     outputToken: "NextContinuationToken",
-    items: "Annotations",
-    pageSize: "MaxAnnotationResults",
   },
   requestFields: {
-    params: ListObjectAnnotationsRequest.mapFields(
+    params: Schemas.ListObjectAnnotationsRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: ListObjectAnnotationsRequest.mapFields(
+    query: Schemas.ListObjectAnnotationsRequest.mapFields(
       Fx.Struct.pick([
         "VersionId",
         "ContinuationToken",
@@ -6962,17 +3132,17 @@ const listObjectAnnotationsOperation = {
         "MaxAnnotationResults",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
         ContinuationToken: "continuation-token",
         AnnotationPrefix: "annotation-prefix",
         MaxAnnotationResults: "max-annotation-results",
       }),
     ),
-    headers: ListObjectAnnotationsRequest.mapFields(
+    headers: Schemas.ListObjectAnnotationsRequest.mapFields(
       Fx.Struct.pick(["RequestPayer", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
@@ -6985,124 +3155,30 @@ const listObjectAnnotationsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListObjectAnnotationsRequest,
-  output: ListObjectAnnotationsOutput.pipe(
+  input: Schemas.ListObjectAnnotationsRequest,
+  output: Schemas.ListObjectAnnotationsOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            ListObjectAnnotationsOutput: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    ListObjectAnnotationsOutput.mapFields(
-                      Fx.Struct.pick([
-                        "NextContinuationToken",
-                        "Annotations",
-                        "ContinuationToken",
-                        "Bucket",
-                        "AnnotationCount",
-                        "AnnotationPrefix",
-                        "MaxAnnotationResults",
-                        "Key",
-                      ]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              ListObjectAnnotationsOutput.mapFields(
-                Fx.Struct.pick([
-                  "NextContinuationToken",
-                  "Annotations",
-                  "ContinuationToken",
-                  "Bucket",
-                  "AnnotationCount",
-                  "AnnotationPrefix",
-                  "MaxAnnotationResults",
-                  "Key",
-                ]),
-              ).mapFields(
-                Fx.Struct.evolve({
-                  Annotations: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Struct({
-                          AnnotationEntry: Schema.ArrayEnsure(
-                            field.schema.value.mapFields(
-                              Fx.Struct.evolve({
-                                ChecksumAlgorithm: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.ArrayEnsure(field.schema.value),
-                                  ),
-                                Size: (field) =>
-                                  Schema.toCodecStringTree(field),
-                              }),
-                            ),
-                          ),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ AnnotationEntry: content }) => content,
-                              encode: (content) => ({
-                                AnnotationEntry: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                    ),
-                  MaxAnnotationResults: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  AnnotationCount: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                }),
-              ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              ListObjectAnnotationsOutput.mapFields(
-                Fx.Struct.pick([
-                  "NextContinuationToken",
-                  "Annotations",
-                  "ContinuationToken",
-                  "Bucket",
-                  "AnnotationCount",
-                  "AnnotationPrefix",
-                  "MaxAnnotationResults",
-                  "Key",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ ListObjectAnnotationsOutput: content }) => content,
-                encode: (content) => ({
-                  ListObjectAnnotationsOutput: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "ListObjectAnnotationsOutput",
+          Schemas.ListObjectAnnotationsOutput.xmlFields([
+            "NextContinuationToken",
+            "Annotations",
+            "ContinuationToken",
+            "Bucket",
+            "AnnotationCount",
+            "AnnotationPrefix",
+            "MaxAnnotationResults",
+            "Key",
+          ]),
         ),
         headers: {
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            ListObjectAnnotationsOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.ListObjectAnnotationsOutput.fields.RequestCharged,
           ),
-          "x-amz-object-version-id": Schema.toCodecStringTree(
-            ListObjectAnnotationsOutput.fields.ObjectVersionId,
+          "x-amz-object-version-id": Fx.Schema.toCodecStringTree(
+            Schemas.ListObjectAnnotationsOutput.fields.ObjectVersionId,
           ),
         },
       },
@@ -7141,12 +3217,11 @@ const listObjectVersionsOperation = {
   name: "ListObjectVersions",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListObjectVersionsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    query: ListObjectVersionsRequest.mapFields(
+    params: Schemas.ListObjectVersionsRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    query: Schemas.ListObjectVersionsRequest.mapFields(
       Fx.Struct.pick([
         "VersionIdMarker",
         "Delimiter",
@@ -7156,7 +3231,7 @@ const listObjectVersionsOperation = {
         "KeyMarker",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionIdMarker: "version-id-marker",
         Delimiter: "delimiter",
         EncodingType: "encoding-type",
@@ -7165,14 +3240,14 @@ const listObjectVersionsOperation = {
         KeyMarker: "key-marker",
       }),
     ),
-    headers: ListObjectVersionsRequest.mapFields(
+    headers: Schemas.ListObjectVersionsRequest.mapFields(
       Fx.Struct.pick([
         "OptionalObjectAttributes",
         "RequestPayer",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         OptionalObjectAttributes: "x-amz-optional-object-attributes",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -7185,236 +3260,32 @@ const listObjectVersionsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListObjectVersionsRequest,
-  output: ListObjectVersionsOutput.pipe(
+  input: Schemas.ListObjectVersionsRequest,
+  output: Schemas.ListObjectVersionsOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            ListVersionsResult: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    ListObjectVersionsOutput.mapFields(
-                      Fx.Struct.pick([
-                        "CommonPrefixes",
-                        "NextKeyMarker",
-                        "Delimiter",
-                        "EncodingType",
-                        "IsTruncated",
-                        "NextVersionIdMarker",
-                        "Prefix",
-                        "Name",
-                        "VersionIdMarker",
-                        "Versions",
-                        "MaxKeys",
-                        "DeleteMarkers",
-                        "KeyMarker",
-                      ]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              ListObjectVersionsOutput.mapFields(
-                Fx.Struct.pick([
-                  "CommonPrefixes",
-                  "NextKeyMarker",
-                  "Delimiter",
-                  "EncodingType",
-                  "IsTruncated",
-                  "NextVersionIdMarker",
-                  "Prefix",
-                  "Name",
-                  "VersionIdMarker",
-                  "Versions",
-                  "MaxKeys",
-                  "DeleteMarkers",
-                  "KeyMarker",
-                ]),
-              )
-                .mapFields(
-                  Fx.Struct.evolve({
-                    IsTruncated: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    Versions: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema.value),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.value.mapFields(
-                              Fx.Struct.evolve({
-                                ChecksumAlgorithm: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.ArrayEnsure(field.schema.value),
-                                  ),
-                                Size: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                IsLatest: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                Owner: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                RestoreStatus: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          IsRestoreInProgress: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ),
-                    DeleteMarkers: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema.value),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.value.mapFields(
-                              Fx.Struct.evolve({
-                                Owner: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                IsLatest: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ),
-                    MaxKeys: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    CommonPrefixes: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema.value),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.value,
-                          ]),
-                        ),
-                      ),
-                  }),
-                )
-                .pipe(
-                  Schema.encodeKeys({
-                    Versions: "Version",
-                    DeleteMarkers: "DeleteMarker",
-                  }),
-                ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              ListObjectVersionsOutput.mapFields(
-                Fx.Struct.pick([
-                  "CommonPrefixes",
-                  "NextKeyMarker",
-                  "Delimiter",
-                  "EncodingType",
-                  "IsTruncated",
-                  "NextVersionIdMarker",
-                  "Prefix",
-                  "Name",
-                  "VersionIdMarker",
-                  "Versions",
-                  "MaxKeys",
-                  "DeleteMarkers",
-                  "KeyMarker",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ ListVersionsResult: content }) => content,
-                encode: (content) => ({
-                  ListVersionsResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "ListVersionsResult",
+          Schemas.ListObjectVersionsOutput.xmlFields([
+            "CommonPrefixes",
+            "NextKeyMarker",
+            "Delimiter",
+            "EncodingType",
+            "IsTruncated",
+            "NextVersionIdMarker",
+            "Prefix",
+            "Name",
+            "VersionIdMarker",
+            "Versions",
+            "MaxKeys",
+            "DeleteMarkers",
+            "KeyMarker",
+          ]),
         ),
         headers: {
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            ListObjectVersionsOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.ListObjectVersionsOutput.fields.RequestCharged,
           ),
         },
       },
@@ -7456,12 +3327,9 @@ const listObjectsOperation = {
   name: "ListObjects",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListObjectsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    query: ListObjectsRequest.mapFields(
+    params: Schemas.ListObjectsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    query: Schemas.ListObjectsRequest.mapFields(
       Fx.Struct.pick([
         "Delimiter",
         "EncodingType",
@@ -7470,7 +3338,7 @@ const listObjectsOperation = {
         "MaxKeys",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Delimiter: "delimiter",
         EncodingType: "encoding-type",
         Marker: "marker",
@@ -7478,14 +3346,14 @@ const listObjectsOperation = {
         MaxKeys: "max-keys",
       }),
     ),
-    headers: ListObjectsRequest.mapFields(
+    headers: Schemas.ListObjectsRequest.mapFields(
       Fx.Struct.pick([
         "OptionalObjectAttributes",
         "RequestPayer",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         OptionalObjectAttributes: "x-amz-optional-object-attributes",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -7496,173 +3364,29 @@ const listObjectsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListObjectsRequest,
-  output: ListObjectsOutput.pipe(
+  input: Schemas.ListObjectsRequest,
+  output: Schemas.ListObjectsOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            ListBucketResult: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    ListObjectsOutput.mapFields(
-                      Fx.Struct.pick([
-                        "CommonPrefixes",
-                        "Contents",
-                        "Delimiter",
-                        "EncodingType",
-                        "IsTruncated",
-                        "Marker",
-                        "Prefix",
-                        "NextMarker",
-                        "MaxKeys",
-                        "Name",
-                      ]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              ListObjectsOutput.mapFields(
-                Fx.Struct.pick([
-                  "CommonPrefixes",
-                  "Contents",
-                  "Delimiter",
-                  "EncodingType",
-                  "IsTruncated",
-                  "Marker",
-                  "Prefix",
-                  "NextMarker",
-                  "MaxKeys",
-                  "Name",
-                ]),
-              ).mapFields(
-                Fx.Struct.evolve({
-                  IsTruncated: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  Contents: (field) =>
-                    Schema.optionalKey(
-                      Schema.ArrayEnsure(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema.value),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema.value.mapFields(
-                            Fx.Struct.evolve({
-                              ChecksumAlgorithm: (field) =>
-                                Schema.optionalKey(
-                                  Schema.ArrayEnsure(field.schema.value),
-                                ),
-                              Size: (field) =>
-                                Schema.optionalKey(
-                                  Schema.toCodecStringTree(field.schema),
-                                ),
-                              Owner: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema,
-                                  ]),
-                                ),
-                              RestoreStatus: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        IsRestoreInProgress: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.toCodecStringTree(
-                                              field.schema,
-                                            ),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ]),
-                      ),
-                    ),
-                  MaxKeys: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  CommonPrefixes: (field) =>
-                    Schema.optionalKey(
-                      Schema.ArrayEnsure(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema.value),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema.value,
-                        ]),
-                      ),
-                    ),
-                }),
-              ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              ListObjectsOutput.mapFields(
-                Fx.Struct.pick([
-                  "CommonPrefixes",
-                  "Contents",
-                  "Delimiter",
-                  "EncodingType",
-                  "IsTruncated",
-                  "Marker",
-                  "Prefix",
-                  "NextMarker",
-                  "MaxKeys",
-                  "Name",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ ListBucketResult: content }) => content,
-                encode: (content) => ({
-                  ListBucketResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "ListBucketResult",
+          Schemas.ListObjectsOutput.xmlFields([
+            "CommonPrefixes",
+            "Contents",
+            "Delimiter",
+            "EncodingType",
+            "IsTruncated",
+            "Marker",
+            "Prefix",
+            "NextMarker",
+            "MaxKeys",
+            "Name",
+          ]),
         ),
         headers: {
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            ListObjectsOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.ListObjectsOutput.fields.RequestCharged,
           ),
         },
       },
@@ -7701,16 +3425,13 @@ const listObjectsV2Operation = {
   name: "ListObjectsV2",
   method: "GET",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "ContinuationToken",
     outputToken: "NextContinuationToken",
-    pageSize: "MaxKeys",
   },
   requestFields: {
-    params: ListObjectsV2Request.mapFields(Fx.Struct.pick(["Bucket"])),
-    query: ListObjectsV2Request.mapFields(
+    params: Schemas.ListObjectsV2Request.mapFields(Fx.Struct.pick(["Bucket"])),
+    query: Schemas.ListObjectsV2Request.mapFields(
       Fx.Struct.pick([
         "ContinuationToken",
         "Delimiter",
@@ -7721,7 +3442,7 @@ const listObjectsV2Operation = {
         "MaxKeys",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContinuationToken: "continuation-token",
         Delimiter: "delimiter",
         FetchOwner: "fetch-owner",
@@ -7731,14 +3452,14 @@ const listObjectsV2Operation = {
         MaxKeys: "max-keys",
       }),
     ),
-    headers: ListObjectsV2Request.mapFields(
+    headers: Schemas.ListObjectsV2Request.mapFields(
       Fx.Struct.pick([
         "OptionalObjectAttributes",
         "RequestPayer",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         OptionalObjectAttributes: "x-amz-optional-object-attributes",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -7751,181 +3472,31 @@ const listObjectsV2Operation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListObjectsV2Request,
-  output: ListObjectsV2Output.pipe(
+  input: Schemas.ListObjectsV2Request,
+  output: Schemas.ListObjectsV2Output.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            ListBucketResult: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    ListObjectsV2Output.mapFields(
-                      Fx.Struct.pick([
-                        "CommonPrefixes",
-                        "NextContinuationToken",
-                        "ContinuationToken",
-                        "Delimiter",
-                        "EncodingType",
-                        "IsTruncated",
-                        "Prefix",
-                        "Name",
-                        "Contents",
-                        "StartAfter",
-                        "MaxKeys",
-                        "KeyCount",
-                      ]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              ListObjectsV2Output.mapFields(
-                Fx.Struct.pick([
-                  "CommonPrefixes",
-                  "NextContinuationToken",
-                  "ContinuationToken",
-                  "Delimiter",
-                  "EncodingType",
-                  "IsTruncated",
-                  "Prefix",
-                  "Name",
-                  "Contents",
-                  "StartAfter",
-                  "MaxKeys",
-                  "KeyCount",
-                ]),
-              ).mapFields(
-                Fx.Struct.evolve({
-                  IsTruncated: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  Contents: (field) =>
-                    Schema.optionalKey(
-                      Schema.ArrayEnsure(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema.value),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema.value.mapFields(
-                            Fx.Struct.evolve({
-                              ChecksumAlgorithm: (field) =>
-                                Schema.optionalKey(
-                                  Schema.ArrayEnsure(field.schema.value),
-                                ),
-                              Size: (field) =>
-                                Schema.optionalKey(
-                                  Schema.toCodecStringTree(field.schema),
-                                ),
-                              Owner: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema,
-                                  ]),
-                                ),
-                              RestoreStatus: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        IsRestoreInProgress: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.toCodecStringTree(
-                                              field.schema,
-                                            ),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ]),
-                      ),
-                    ),
-                  MaxKeys: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  CommonPrefixes: (field) =>
-                    Schema.optionalKey(
-                      Schema.ArrayEnsure(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema.value),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema.value,
-                        ]),
-                      ),
-                    ),
-                  KeyCount: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                }),
-              ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              ListObjectsV2Output.mapFields(
-                Fx.Struct.pick([
-                  "CommonPrefixes",
-                  "NextContinuationToken",
-                  "ContinuationToken",
-                  "Delimiter",
-                  "EncodingType",
-                  "IsTruncated",
-                  "Prefix",
-                  "Name",
-                  "Contents",
-                  "StartAfter",
-                  "MaxKeys",
-                  "KeyCount",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ ListBucketResult: content }) => content,
-                encode: (content) => ({
-                  ListBucketResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "ListBucketResult",
+          Schemas.ListObjectsV2Output.xmlFields([
+            "CommonPrefixes",
+            "NextContinuationToken",
+            "ContinuationToken",
+            "Delimiter",
+            "EncodingType",
+            "IsTruncated",
+            "Prefix",
+            "Name",
+            "Contents",
+            "StartAfter",
+            "MaxKeys",
+            "KeyCount",
+          ]),
         ),
         headers: {
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            ListObjectsV2Output.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.ListObjectsV2Output.fields.RequestCharged,
           ),
         },
       },
@@ -7967,26 +3538,24 @@ const listPartsOperation = {
   greedyLabelIndex: 1,
   method: "GET",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "PartNumberMarker",
     outputToken: "NextPartNumberMarker",
-    items: "Parts",
-    pageSize: "MaxParts",
   },
   requestFields: {
-    params: ListPartsRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-    query: ListPartsRequest.mapFields(
+    params: Schemas.ListPartsRequest.mapFields(
+      Fx.Struct.pick(["Bucket", "Key"]),
+    ),
+    query: Schemas.ListPartsRequest.mapFields(
       Fx.Struct.pick(["PartNumberMarker", "MaxParts", "UploadId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         PartNumberMarker: "part-number-marker",
         MaxParts: "max-parts",
         UploadId: "uploadId",
       }),
     ),
-    headers: ListPartsRequest.mapFields(
+    headers: Schemas.ListPartsRequest.mapFields(
       Fx.Struct.pick([
         "SSECustomerAlgorithm",
         "SSECustomerKey",
@@ -7995,7 +3564,7 @@ const listPartsOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         SSECustomerAlgorithm: "x-amz-server-side-encryption-customer-algorithm",
         SSECustomerKey: "x-amz-server-side-encryption-customer-key",
         SSECustomerKeyMD5: "x-amz-server-side-encryption-customer-key-MD5",
@@ -8010,172 +3579,38 @@ const listPartsOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListPartsRequest,
-  output: ListPartsOutput.pipe(
+  input: Schemas.ListPartsRequest,
+  output: Schemas.ListPartsOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            ListPartsResult: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    ListPartsOutput.mapFields(
-                      Fx.Struct.pick([
-                        "Owner",
-                        "NextPartNumberMarker",
-                        "StorageClass",
-                        "ChecksumAlgorithm",
-                        "IsTruncated",
-                        "MaxParts",
-                        "ChecksumType",
-                        "UploadId",
-                        "PartNumberMarker",
-                        "Bucket",
-                        "Parts",
-                        "Initiator",
-                        "Key",
-                      ]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              ListPartsOutput.mapFields(
-                Fx.Struct.pick([
-                  "Owner",
-                  "NextPartNumberMarker",
-                  "StorageClass",
-                  "ChecksumAlgorithm",
-                  "IsTruncated",
-                  "MaxParts",
-                  "ChecksumType",
-                  "UploadId",
-                  "PartNumberMarker",
-                  "Bucket",
-                  "Parts",
-                  "Initiator",
-                  "Key",
-                ]),
-              )
-                .mapFields(
-                  Fx.Struct.evolve({
-                    MaxParts: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    IsTruncated: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    Parts: (field) =>
-                      Schema.optionalKey(
-                        Schema.ArrayEnsure(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema.value),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.value.mapFields(
-                              Fx.Struct.evolve({
-                                PartNumber: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                Size: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ),
-                    Initiator: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema,
-                        ]),
-                      ),
-                    Owner: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema,
-                        ]),
-                      ),
-                  }),
-                )
-                .pipe(
-                  Schema.encodeKeys({
-                    Parts: "Part",
-                  }),
-                ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              ListPartsOutput.mapFields(
-                Fx.Struct.pick([
-                  "Owner",
-                  "NextPartNumberMarker",
-                  "StorageClass",
-                  "ChecksumAlgorithm",
-                  "IsTruncated",
-                  "MaxParts",
-                  "ChecksumType",
-                  "UploadId",
-                  "PartNumberMarker",
-                  "Bucket",
-                  "Parts",
-                  "Initiator",
-                  "Key",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ ListPartsResult: content }) => content,
-                encode: (content) => ({
-                  ListPartsResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "ListPartsResult",
+          Schemas.ListPartsOutput.xmlFields([
+            "Owner",
+            "NextPartNumberMarker",
+            "StorageClass",
+            "ChecksumAlgorithm",
+            "IsTruncated",
+            "MaxParts",
+            "ChecksumType",
+            "UploadId",
+            "PartNumberMarker",
+            "Bucket",
+            "Parts",
+            "Initiator",
+            "Key",
+          ]),
         ),
         headers: {
-          "x-amz-abort-rule-id": Schema.toCodecStringTree(
-            ListPartsOutput.fields.AbortRuleId,
+          "x-amz-abort-rule-id": Fx.Schema.toCodecStringTree(
+            Schemas.ListPartsOutput.fields.AbortRuleId,
           ),
-          "x-amz-abort-date": Schema.toCodecStringTree(
-            ListPartsOutput.fields.AbortDate,
+          "x-amz-abort-date": Fx.Schema.toCodecStringTree(
+            Schemas.ListPartsOutput.fields.AbortDate,
           ),
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            ListPartsOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.ListPartsOutput.fields.RequestCharged,
           ),
         },
       },
@@ -8221,48 +3656,33 @@ const putBucketAbacOperation = {
   name: "PutBucketAbac",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketAbacRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketAbacRequest.mapFields(
+    params: Schemas.PutBucketAbacRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.PutBucketAbacRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketAbacRequest.mapFields(Fx.Struct.pick(["AbacStatus"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              AbacStatus: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Status: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.AbacStatus.Status),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketAbacRequest.mapFields(Fx.Struct.pick(["AbacStatus"])),
+      Schemas.PutBucketAbacRequest.fields.AbacStatus,
+      {
+        name: "AbacStatus",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.AbacStatus,
+    ),
   },
   restXml: {
     query: {
@@ -8270,9 +3690,8 @@ const putBucketAbacOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketAbacRequest,
+  input: Schemas.PutBucketAbacRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -8281,49 +3700,33 @@ const putBucketAccelerateConfigurationOperation = {
   name: "PutBucketAccelerateConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketAccelerateConfigurationRequest.mapFields(
+    params: Schemas.PutBucketAccelerateConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: PutBucketAccelerateConfigurationRequest.mapFields(
+    headers: Schemas.PutBucketAccelerateConfigurationRequest.mapFields(
       Fx.Struct.pick(["ChecksumAlgorithm", "ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketAccelerateConfigurationRequest.mapFields(
-      Fx.Struct.pick(["AccelerateConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              AccelerateConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Status: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.AccelerateConfiguration.Status,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketAccelerateConfigurationRequest.mapFields(
+        Fx.Struct.pick(["AccelerateConfiguration"]),
       ),
+      Schemas.PutBucketAccelerateConfigurationRequest.fields
+        .AccelerateConfiguration,
+      {
+        name: "AccelerateConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.AccelerateConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -8331,9 +3734,8 @@ const putBucketAccelerateConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketAccelerateConfigurationRequest,
+  input: Schemas.PutBucketAccelerateConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -8342,15 +3744,12 @@ const putBucketAclOperation = {
   name: "PutBucketAcl",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketAclRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketAclRequest.mapFields(
+    params: Schemas.PutBucketAclRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.PutBucketAclRequest.mapFields(
       Fx.Struct.pick([
         "GrantReadACP",
         "ContentMD5",
@@ -8363,7 +3762,7 @@ const putBucketAclOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         GrantReadACP: "x-amz-grant-read-acp",
         ContentMD5: "Content-MD5",
         GrantFullControl: "x-amz-grant-full-control",
@@ -8375,105 +3774,20 @@ const putBucketAclOperation = {
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketAclRequest.mapFields(
-      Fx.Struct.pick(["AccessControlPolicy"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(
-              Fx.Option.fromUndefinedOr(value.AccessControlPolicy),
-              {
-                onNone: () => "",
-                onSome: (payload) =>
-                  xmlRequestWriter.build({
-                    AccessControlPolicy: {
-                      "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                      AccessControlList: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Grants),
-                          (_field) => ({
-                            Grant: Fx.Array.map(_field, (item) => ({
-                              Grantee: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Grantee),
-                                  (_field) => ({
-                                    "@_xmlns:xsi":
-                                      "http://www.w3.org/2001/XMLSchema-instance",
-                                    DisplayName: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.DisplayName,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    EmailAddress: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.EmailAddress,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    ID: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.ID),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    URI: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.URI),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    "@_xsi:type": _field.Type,
-                                  }),
-                                ),
-                              ),
-                              Permission: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Permission),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            })),
-                          }),
-                        ),
-                      ),
-                      Owner: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Owner),
-                          (_field) => ({
-                            DisplayName: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.DisplayName),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ID: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.ID),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    },
-                  }),
-              },
-            ),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketAclRequest.mapFields(
+        Fx.Struct.pick(["AccessControlPolicy"]),
       ),
+      Schemas.PutBucketAclRequest.fields.AccessControlPolicy,
+      {
+        name: "AccessControlPolicy",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.AccessControlPolicy,
+    ),
   },
   restXml: {
     query: {
@@ -8481,9 +3795,8 @@ const putBucketAclOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketAclRequest,
+  input: Schemas.PutBucketAclRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -8492,126 +3805,39 @@ const putBucketAnalyticsConfigurationOperation = {
   name: "PutBucketAnalyticsConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketAnalyticsConfigurationRequest.mapFields(
+    params: Schemas.PutBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: PutBucketAnalyticsConfigurationRequest.mapFields(
+    query: Schemas.PutBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: PutBucketAnalyticsConfigurationRequest.mapFields(
+    headers: Schemas.PutBucketAnalyticsConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketAnalyticsConfigurationRequest.mapFields(
-      Fx.Struct.pick(["AnalyticsConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              AnalyticsConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Id: value.AnalyticsConfiguration.Id,
-                Filter: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.AnalyticsConfiguration.Filter,
-                    ),
-                    (_field) =>
-                      Fx.Match.value(_field).pipe(
-                        Fx.Match.when({ Prefix: Fx.Match.any }, (variant) => ({
-                          Prefix: variant.Prefix,
-                        })),
-                        Fx.Match.when({ Tag: Fx.Match.any }, (variant) => ({
-                          Tag: {
-                            Key: variant.Tag.Key,
-                            Value: variant.Tag.Value,
-                          },
-                        })),
-                        Fx.Match.when({ And: Fx.Match.any }, (variant) => ({
-                          And: {
-                            Prefix: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(variant.And.Prefix),
-                                (_field) => _field,
-                              ),
-                            ),
-                            Tag: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(variant.And.Tags),
-                                (_field) =>
-                                  Fx.Array.map(_field, (item) => ({
-                                    Key: item.Key,
-                                    Value: item.Value,
-                                  })),
-                              ),
-                            ),
-                          },
-                        })),
-                        Fx.Match.exhaustive,
-                      ),
-                  ),
-                ),
-                StorageClassAnalysis: {
-                  DataExport: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.AnalyticsConfiguration.StorageClassAnalysis
-                          .DataExport,
-                      ),
-                      (_field) => ({
-                        OutputSchemaVersion: _field.OutputSchemaVersion,
-                        Destination: {
-                          S3BucketDestination: {
-                            Format:
-                              _field.Destination.S3BucketDestination.Format,
-                            BucketAccountId: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.Destination.S3BucketDestination
-                                    .BucketAccountId,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                            Bucket:
-                              _field.Destination.S3BucketDestination.Bucket,
-                            Prefix: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.Destination.S3BucketDestination.Prefix,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                          },
-                        },
-                      }),
-                    ),
-                  ),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketAnalyticsConfigurationRequest.mapFields(
+        Fx.Struct.pick(["AnalyticsConfiguration"]),
       ),
+      Schemas.PutBucketAnalyticsConfigurationRequest.fields
+        .AnalyticsConfiguration,
+      {
+        name: "AnalyticsConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.AnalyticsConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -8619,9 +3845,8 @@ const putBucketAnalyticsConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketAnalyticsConfigurationRequest,
+  input: Schemas.PutBucketAnalyticsConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -8630,84 +3855,38 @@ const putBucketCorsOperation = {
   name: "PutBucketCors",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketCorsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketCorsRequest.mapFields(
+    params: Schemas.PutBucketCorsRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.PutBucketCorsRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketCorsRequest.mapFields(
-      Fx.Struct.pick(["CORSConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CORSConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                CORSRule: Fx.Array.map(
-                  value.CORSConfiguration.CORSRules,
-                  (item) => ({
-                    ID: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.ID),
-                        (_field) => _field,
-                      ),
-                    ),
-                    AllowedHeader: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.AllowedHeaders),
-                        (_field) => Fx.Array.map(_field, (item) => item),
-                      ),
-                    ),
-                    AllowedMethod: Fx.Array.map(
-                      item.AllowedMethods,
-                      (item) => item,
-                    ),
-                    AllowedOrigin: Fx.Array.map(
-                      item.AllowedOrigins,
-                      (item) => item,
-                    ),
-                    ExposeHeader: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.ExposeHeaders),
-                        (_field) => Fx.Array.map(_field, (item) => item),
-                      ),
-                    ),
-                    MaxAgeSeconds: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.MaxAgeSeconds),
-                        (_field) => _field,
-                      ),
-                    ),
-                  }),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketCorsRequest.mapFields(
+        Fx.Struct.pick(["CORSConfiguration"]),
       ),
+      Schemas.PutBucketCorsRequest.fields.CORSConfiguration,
+      {
+        name: "CORSConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.CORSConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -8715,9 +3894,8 @@ const putBucketCorsOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketCorsRequest,
+  input: Schemas.PutBucketCorsRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -8726,90 +3904,41 @@ const putBucketEncryptionOperation = {
   name: "PutBucketEncryption",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketEncryptionRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketEncryptionRequest.mapFields(
+    params: Schemas.PutBucketEncryptionRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketEncryptionRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketEncryptionRequest.mapFields(
-      Fx.Struct.pick(["ServerSideEncryptionConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              ServerSideEncryptionConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Rule: Fx.Array.map(
-                  value.ServerSideEncryptionConfiguration.Rules,
-                  (item) => ({
-                    ApplyServerSideEncryptionByDefault:
-                      Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            item.ApplyServerSideEncryptionByDefault,
-                          ),
-                          (_field) => ({
-                            SSEAlgorithm: _field.SSEAlgorithm,
-                            KMSMasterKeyID: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.KMSMasterKeyID,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    BucketKeyEnabled: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.BucketKeyEnabled),
-                        (_field) => _field,
-                      ),
-                    ),
-                    BlockedEncryptionTypes: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.BlockedEncryptionTypes),
-                        (_field) => ({
-                          EncryptionType: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.EncryptionType),
-                              (_field) => Fx.Array.map(_field, (item) => item),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                  }),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketEncryptionRequest.mapFields(
+        Fx.Struct.pick(["ServerSideEncryptionConfiguration"]),
       ),
+      Schemas.PutBucketEncryptionRequest.fields
+        .ServerSideEncryptionConfiguration,
+      {
+        name: "ServerSideEncryptionConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.ServerSideEncryptionConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -8817,9 +3946,8 @@ const putBucketEncryptionOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketEncryptionRequest,
+  input: Schemas.PutBucketEncryptionRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -8828,103 +3956,39 @@ const putBucketIntelligentTieringConfigurationOperation = {
   name: "PutBucketIntelligentTieringConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketIntelligentTieringConfigurationRequest.mapFields(
+    params: Schemas.PutBucketIntelligentTieringConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: PutBucketIntelligentTieringConfigurationRequest.mapFields(
+    query: Schemas.PutBucketIntelligentTieringConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: PutBucketIntelligentTieringConfigurationRequest.mapFields(
+    headers: Schemas.PutBucketIntelligentTieringConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketIntelligentTieringConfigurationRequest.mapFields(
-      Fx.Struct.pick(["IntelligentTieringConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              IntelligentTieringConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Id: value.IntelligentTieringConfiguration.Id,
-                Filter: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.IntelligentTieringConfiguration.Filter,
-                    ),
-                    (_field) => ({
-                      Prefix: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Prefix),
-                          (_field) => _field,
-                        ),
-                      ),
-                      Tag: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Tag),
-                          (_field) => ({
-                            Key: _field.Key,
-                            Value: _field.Value,
-                          }),
-                        ),
-                      ),
-                      And: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.And),
-                          (_field) => ({
-                            Prefix: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.Prefix),
-                                (_field) => _field,
-                              ),
-                            ),
-                            Tag: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.Tags),
-                                (_field) =>
-                                  Fx.Array.map(_field, (item) => ({
-                                    Key: item.Key,
-                                    Value: item.Value,
-                                  })),
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                Status: value.IntelligentTieringConfiguration.Status,
-                Tiering: Fx.Array.map(
-                  value.IntelligentTieringConfiguration.Tierings,
-                  (item) => ({
-                    Days: item.Days,
-                    AccessTier: item.AccessTier,
-                  }),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketIntelligentTieringConfigurationRequest.mapFields(
+        Fx.Struct.pick(["IntelligentTieringConfiguration"]),
       ),
+      Schemas.PutBucketIntelligentTieringConfigurationRequest.fields
+        .IntelligentTieringConfiguration,
+      {
+        name: "IntelligentTieringConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.IntelligentTieringConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -8932,9 +3996,8 @@ const putBucketIntelligentTieringConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketIntelligentTieringConfigurationRequest,
+  input: Schemas.PutBucketIntelligentTieringConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -8943,126 +4006,39 @@ const putBucketInventoryConfigurationOperation = {
   name: "PutBucketInventoryConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketInventoryConfigurationRequest.mapFields(
+    params: Schemas.PutBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: PutBucketInventoryConfigurationRequest.mapFields(
+    query: Schemas.PutBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: PutBucketInventoryConfigurationRequest.mapFields(
+    headers: Schemas.PutBucketInventoryConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketInventoryConfigurationRequest.mapFields(
-      Fx.Struct.pick(["InventoryConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              InventoryConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Destination: {
-                  S3BucketDestination: {
-                    AccountId: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.InventoryConfiguration.Destination
-                            .S3BucketDestination.AccountId,
-                        ),
-                        (_field) => _field,
-                      ),
-                    ),
-                    Bucket:
-                      value.InventoryConfiguration.Destination
-                        .S3BucketDestination.Bucket,
-                    Format:
-                      value.InventoryConfiguration.Destination
-                        .S3BucketDestination.Format,
-                    Prefix: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.InventoryConfiguration.Destination
-                            .S3BucketDestination.Prefix,
-                        ),
-                        (_field) => _field,
-                      ),
-                    ),
-                    Encryption: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.InventoryConfiguration.Destination
-                            .S3BucketDestination.Encryption,
-                        ),
-                        (_field) => ({
-                          "SSE-S3": Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.SSES3),
-                              (_field) => ({}),
-                            ),
-                          ),
-                          "SSE-KMS": Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.SSEKMS),
-                              (_field) => ({
-                                KeyId: _field.KeyId,
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                  },
-                },
-                IsEnabled: value.InventoryConfiguration.IsEnabled,
-                Filter: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.InventoryConfiguration.Filter,
-                    ),
-                    (_field) => ({
-                      Prefix: _field.Prefix,
-                    }),
-                  ),
-                ),
-                Id: value.InventoryConfiguration.Id,
-                IncludedObjectVersions:
-                  value.InventoryConfiguration.IncludedObjectVersions,
-                OptionalFields: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.InventoryConfiguration.OptionalFields,
-                    ),
-                    (_field) => ({
-                      Field: Fx.Array.map(_field, (item) => item),
-                    }),
-                  ),
-                ),
-                Schedule: {
-                  Frequency: value.InventoryConfiguration.Schedule.Frequency,
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketInventoryConfigurationRequest.mapFields(
+        Fx.Struct.pick(["InventoryConfiguration"]),
       ),
+      Schemas.PutBucketInventoryConfigurationRequest.fields
+        .InventoryConfiguration,
+      {
+        name: "InventoryConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.InventoryConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -9070,9 +4046,8 @@ const putBucketInventoryConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketInventoryConfigurationRequest,
+  input: Schemas.PutBucketInventoryConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -9081,287 +4056,42 @@ const putBucketLifecycleConfigurationOperation = {
   name: "PutBucketLifecycleConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketLifecycleConfigurationRequest.mapFields(
+    params: Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: PutBucketLifecycleConfigurationRequest.mapFields(
+    headers: Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick([
         "ChecksumAlgorithm",
         "TransitionDefaultMinimumObjectSize",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         TransitionDefaultMinimumObjectSize:
           "x-amz-transition-default-minimum-object-size",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketLifecycleConfigurationRequest.mapFields(
-      Fx.Struct.pick(["LifecycleConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(
-              Fx.Option.fromUndefinedOr(value.LifecycleConfiguration),
-              {
-                onNone: () => "",
-                onSome: (payload) =>
-                  xmlRequestWriter.build({
-                    LifecycleConfiguration: {
-                      "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                      Rule: Fx.Array.map(payload.Rules, (item) => ({
-                        Expiration: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Expiration),
-                            (_field) => ({
-                              Date: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Date),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              Days: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Days),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              ExpiredObjectDeleteMarker:
-                                Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.ExpiredObjectDeleteMarker,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                            }),
-                          ),
-                        ),
-                        ID: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.ID),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Prefix: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Prefix),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Filter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Filter),
-                            (_field) => ({
-                              Prefix: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Prefix),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              Tag: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Tag),
-                                  (_field) => ({
-                                    Key: _field.Key,
-                                    Value: _field.Value,
-                                  }),
-                                ),
-                              ),
-                              ObjectSizeGreaterThan: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.ObjectSizeGreaterThan,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              ObjectSizeLessThan: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.ObjectSizeLessThan,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              And: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.And),
-                                  (_field) => ({
-                                    Prefix: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.Prefix,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    Tag: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.Tags),
-                                        (_field) =>
-                                          Fx.Array.map(_field, (item) => ({
-                                            Key: item.Key,
-                                            Value: item.Value,
-                                          })),
-                                      ),
-                                    ),
-                                    ObjectSizeGreaterThan:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ObjectSizeGreaterThan,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    ObjectSizeLessThan:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ObjectSizeLessThan,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        Status: item.Status,
-                        Transition: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Transitions),
-                            (_field) =>
-                              Fx.Array.map(_field, (item) => ({
-                                Date: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(item.Date),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                Days: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(item.Days),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                StorageClass: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      item.StorageClass,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              })),
-                          ),
-                        ),
-                        NoncurrentVersionTransition: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.NoncurrentVersionTransitions,
-                            ),
-                            (_field) =>
-                              Fx.Array.map(_field, (item) => ({
-                                NoncurrentDays: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      item.NoncurrentDays,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                StorageClass: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      item.StorageClass,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                NewerNoncurrentVersions:
-                                  Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        item.NewerNoncurrentVersions,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                              })),
-                          ),
-                        ),
-                        NoncurrentVersionExpiration: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.NoncurrentVersionExpiration,
-                            ),
-                            (_field) => ({
-                              NoncurrentDays: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.NoncurrentDays,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              NewerNoncurrentVersions: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.NewerNoncurrentVersions,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        AbortIncompleteMultipartUpload:
-                          Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                item.AbortIncompleteMultipartUpload,
-                              ),
-                              (_field) => ({
-                                DaysAfterInitiation: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysAfterInitiation,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                      })),
-                    },
-                  }),
-              },
-            ),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
+        Fx.Struct.pick(["LifecycleConfiguration"]),
       ),
+      Schemas.PutBucketLifecycleConfigurationRequest.fields
+        .LifecycleConfiguration,
+      {
+        name: "LifecycleConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.LifecycleConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -9369,24 +4099,23 @@ const putBucketLifecycleConfigurationOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: PutBucketLifecycleConfigurationRequest,
-  output: Schema.Struct({
+  input: Schemas.PutBucketLifecycleConfigurationRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      PutBucketLifecycleConfigurationOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.PutBucketLifecycleConfigurationOutput.mapFields(
         Fx.Struct.pick(["TransitionDefaultMinimumObjectSize"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           TransitionDefaultMinimumObjectSize:
             "x-amz-transition-default-minimum-object-size",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(PutBucketLifecycleConfigurationOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.PutBucketLifecycleConfigurationOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -9400,143 +4129,40 @@ const putBucketLoggingOperation = {
   name: "PutBucketLogging",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketLoggingRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketLoggingRequest.mapFields(
+    params: Schemas.PutBucketLoggingRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketLoggingRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketLoggingRequest.mapFields(
-      Fx.Struct.pick(["BucketLoggingStatus"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              BucketLoggingStatus: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                LoggingEnabled: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.BucketLoggingStatus.LoggingEnabled,
-                    ),
-                    (_field) => ({
-                      TargetBucket: _field.TargetBucket,
-                      TargetGrants: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.TargetGrants),
-                          (_field) => ({
-                            Grant: Fx.Array.map(_field, (item) => ({
-                              Grantee: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Grantee),
-                                  (_field) => ({
-                                    "@_xmlns:xsi":
-                                      "http://www.w3.org/2001/XMLSchema-instance",
-                                    DisplayName: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.DisplayName,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    EmailAddress: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.EmailAddress,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    ID: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.ID),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    URI: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.URI),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    "@_xsi:type": _field.Type,
-                                  }),
-                                ),
-                              ),
-                              Permission: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Permission),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            })),
-                          }),
-                        ),
-                      ),
-                      TargetPrefix: _field.TargetPrefix,
-                      TargetObjectKeyFormat: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            _field.TargetObjectKeyFormat,
-                          ),
-                          (_field) => ({
-                            SimplePrefix: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.SimplePrefix),
-                                (_field) => ({}),
-                              ),
-                            ),
-                            PartitionedPrefix: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.PartitionedPrefix,
-                                ),
-                                (_field) => ({
-                                  PartitionDateSource: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.PartitionDateSource,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                }),
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketLoggingRequest.mapFields(
+        Fx.Struct.pick(["BucketLoggingStatus"]),
       ),
+      Schemas.PutBucketLoggingRequest.fields.BucketLoggingStatus,
+      {
+        name: "BucketLoggingStatus",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.BucketLoggingStatus,
+    ),
   },
   restXml: {
     query: {
@@ -9544,9 +4170,8 @@ const putBucketLoggingOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketLoggingRequest,
+  input: Schemas.PutBucketLoggingRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -9555,102 +4180,38 @@ const putBucketMetricsConfigurationOperation = {
   name: "PutBucketMetricsConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketMetricsConfigurationRequest.mapFields(
+    params: Schemas.PutBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    query: PutBucketMetricsConfigurationRequest.mapFields(
+    query: Schemas.PutBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Id: "id",
       }),
     ),
-    headers: PutBucketMetricsConfigurationRequest.mapFields(
+    headers: Schemas.PutBucketMetricsConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketMetricsConfigurationRequest.mapFields(
-      Fx.Struct.pick(["MetricsConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              MetricsConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Id: value.MetricsConfiguration.Id,
-                Filter: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.MetricsConfiguration.Filter,
-                    ),
-                    (_field) =>
-                      Fx.Match.value(_field).pipe(
-                        Fx.Match.when({ Prefix: Fx.Match.any }, (variant) => ({
-                          Prefix: variant.Prefix,
-                        })),
-                        Fx.Match.when({ Tag: Fx.Match.any }, (variant) => ({
-                          Tag: {
-                            Key: variant.Tag.Key,
-                            Value: variant.Tag.Value,
-                          },
-                        })),
-                        Fx.Match.when(
-                          { AccessPointArn: Fx.Match.any },
-                          (variant) => ({
-                            AccessPointArn: variant.AccessPointArn,
-                          }),
-                        ),
-                        Fx.Match.when({ And: Fx.Match.any }, (variant) => ({
-                          And: {
-                            Prefix: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(variant.And.Prefix),
-                                (_field) => _field,
-                              ),
-                            ),
-                            Tag: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(variant.And.Tags),
-                                (_field) =>
-                                  Fx.Array.map(_field, (item) => ({
-                                    Key: item.Key,
-                                    Value: item.Value,
-                                  })),
-                              ),
-                            ),
-                            AccessPointArn: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  variant.And.AccessPointArn,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                          },
-                        })),
-                        Fx.Match.exhaustive,
-                      ),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketMetricsConfigurationRequest.mapFields(
+        Fx.Struct.pick(["MetricsConfiguration"]),
       ),
+      Schemas.PutBucketMetricsConfigurationRequest.fields.MetricsConfiguration,
+      {
+        name: "MetricsConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.MetricsConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -9658,9 +4219,8 @@ const putBucketMetricsConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketMetricsConfigurationRequest,
+  input: Schemas.PutBucketMetricsConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -9669,224 +4229,33 @@ const putBucketNotificationConfigurationOperation = {
   name: "PutBucketNotificationConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketNotificationConfigurationRequest.mapFields(
+    params: Schemas.PutBucketNotificationConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: PutBucketNotificationConfigurationRequest.mapFields(
+    headers: Schemas.PutBucketNotificationConfigurationRequest.mapFields(
       Fx.Struct.pick(["ExpectedBucketOwner", "SkipDestinationValidation"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         SkipDestinationValidation: "x-amz-skip-destination-validation",
       }),
     ),
-    payload: PutBucketNotificationConfigurationRequest.mapFields(
-      Fx.Struct.pick(["NotificationConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              NotificationConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                TopicConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.NotificationConfiguration.TopicConfigurations,
-                    ),
-                    (_field) =>
-                      Fx.Array.map(_field, (item) => ({
-                        Id: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Id),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Topic: item.TopicArn,
-                        Event: Fx.Array.map(item.Events, (item) => item),
-                        Filter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Filter),
-                            (_field) => ({
-                              S3Key: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Key),
-                                  (_field) => ({
-                                    FilterRule: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.FilterRules,
-                                        ),
-                                        (_field) =>
-                                          Fx.Array.map(_field, (item) => ({
-                                            Name: Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  item.Name,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                            Value: Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  item.Value,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                          })),
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      })),
-                  ),
-                ),
-                QueueConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.NotificationConfiguration.QueueConfigurations,
-                    ),
-                    (_field) =>
-                      Fx.Array.map(_field, (item) => ({
-                        Id: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Id),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Queue: item.QueueArn,
-                        Event: Fx.Array.map(item.Events, (item) => item),
-                        Filter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Filter),
-                            (_field) => ({
-                              S3Key: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Key),
-                                  (_field) => ({
-                                    FilterRule: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.FilterRules,
-                                        ),
-                                        (_field) =>
-                                          Fx.Array.map(_field, (item) => ({
-                                            Name: Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  item.Name,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                            Value: Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  item.Value,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                          })),
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      })),
-                  ),
-                ),
-                CloudFunctionConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.NotificationConfiguration
-                        .LambdaFunctionConfigurations,
-                    ),
-                    (_field) =>
-                      Fx.Array.map(_field, (item) => ({
-                        Id: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Id),
-                            (_field) => _field,
-                          ),
-                        ),
-                        CloudFunction: item.LambdaFunctionArn,
-                        Event: Fx.Array.map(item.Events, (item) => item),
-                        Filter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Filter),
-                            (_field) => ({
-                              S3Key: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Key),
-                                  (_field) => ({
-                                    FilterRule: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.FilterRules,
-                                        ),
-                                        (_field) =>
-                                          Fx.Array.map(_field, (item) => ({
-                                            Name: Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  item.Name,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                            Value: Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  item.Value,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                          })),
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      })),
-                  ),
-                ),
-                EventBridgeConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.NotificationConfiguration.EventBridgeConfiguration,
-                    ),
-                    (_field) => ({}),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketNotificationConfigurationRequest.mapFields(
+        Fx.Struct.pick(["NotificationConfiguration"]),
       ),
+      Schemas.PutBucketNotificationConfigurationRequest.fields
+        .NotificationConfiguration,
+      {
+        name: "NotificationConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.NotificationConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -9894,9 +4263,8 @@ const putBucketNotificationConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketNotificationConfigurationRequest,
+  input: Schemas.PutBucketNotificationConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -9905,52 +4273,40 @@ const putBucketOwnershipControlsOperation = {
   name: "PutBucketOwnershipControls",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketOwnershipControlsRequest.mapFields(
+    params: Schemas.PutBucketOwnershipControlsRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: PutBucketOwnershipControlsRequest.mapFields(
+    headers: Schemas.PutBucketOwnershipControlsRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketOwnershipControlsRequest.mapFields(
-      Fx.Struct.pick(["OwnershipControls"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              OwnershipControls: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Rule: Fx.Array.map(value.OwnershipControls.Rules, (item) => ({
-                  ObjectOwnership: item.ObjectOwnership,
-                })),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketOwnershipControlsRequest.mapFields(
+        Fx.Struct.pick(["OwnershipControls"]),
       ),
+      Schemas.PutBucketOwnershipControlsRequest.fields.OwnershipControls,
+      {
+        name: "OwnershipControls",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.OwnershipControls,
+    ),
   },
   restXml: {
     query: {
@@ -9958,9 +4314,8 @@ const putBucketOwnershipControlsOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketOwnershipControlsRequest,
+  input: Schemas.PutBucketOwnershipControlsRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -9969,15 +4324,14 @@ const putBucketPolicyOperation = {
   name: "PutBucketPolicy",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketPolicyRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketPolicyRequest.mapFields(
+    params: Schemas.PutBucketPolicyRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketPolicyRequest.mapFields(
       Fx.Struct.pick([
         "ConfirmRemoveSelfBucketAccess",
         "ContentMD5",
@@ -9985,7 +4339,7 @@ const putBucketPolicyOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ConfirmRemoveSelfBucketAccess:
           "x-amz-confirm-remove-self-bucket-access",
         ContentMD5: "Content-MD5",
@@ -9993,18 +4347,17 @@ const putBucketPolicyOperation = {
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketPolicyRequest.mapFields(Fx.Struct.pick(["Policy"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) => value.Policy),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "text/plain",
-        }),
-      ),
+    payload: Schemas.PutBucketPolicyRequest.mapFields(
+      Fx.Struct.pick(["Policy"]),
+    ).pipe(
+      Fx.Schema.encodeTo(Fx.Schema.String, {
+        encode: Fx.SchemaGetter.transform((value) => value.Policy ?? ""),
+        decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
+      }),
+      HttpApiSchema.asText({
+        contentType: "text/plain",
+      }),
+    ),
   },
   restXml: {
     query: {
@@ -10012,9 +4365,8 @@ const putBucketPolicyOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketPolicyRequest,
+  input: Schemas.PutBucketPolicyRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -10023,15 +4375,14 @@ const putBucketReplicationOperation = {
   name: "PutBucketReplication",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketReplicationRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketReplicationRequest.mapFields(
+    params: Schemas.PutBucketReplicationRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketReplicationRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
@@ -10039,240 +4390,27 @@ const putBucketReplicationOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         Token: "x-amz-bucket-object-lock-token",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketReplicationRequest.mapFields(
-      Fx.Struct.pick(["ReplicationConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              ReplicationConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Role: value.ReplicationConfiguration.Role,
-                Rule: Fx.Array.map(
-                  value.ReplicationConfiguration.Rules,
-                  (item) => ({
-                    ID: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.ID),
-                        (_field) => _field,
-                      ),
-                    ),
-                    Priority: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.Priority),
-                        (_field) => _field,
-                      ),
-                    ),
-                    Prefix: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.Prefix),
-                        (_field) => _field,
-                      ),
-                    ),
-                    Filter: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.Filter),
-                        (_field) => ({
-                          Prefix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.Prefix),
-                              (_field) => _field,
-                            ),
-                          ),
-                          Tag: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.Tag),
-                              (_field) => ({
-                                Key: _field.Key,
-                                Value: _field.Value,
-                              }),
-                            ),
-                          ),
-                          And: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.And),
-                              (_field) => ({
-                                Prefix: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(_field.Prefix),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                Tag: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(_field.Tags),
-                                    (_field) =>
-                                      Fx.Array.map(_field, (item) => ({
-                                        Key: item.Key,
-                                        Value: item.Value,
-                                      })),
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    Status: item.Status,
-                    SourceSelectionCriteria: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.SourceSelectionCriteria),
-                        (_field) => ({
-                          SseKmsEncryptedObjects: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                _field.SseKmsEncryptedObjects,
-                              ),
-                              (_field) => ({
-                                Status: _field.Status,
-                              }),
-                            ),
-                          ),
-                          ReplicaModifications: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                _field.ReplicaModifications,
-                              ),
-                              (_field) => ({
-                                Status: _field.Status,
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    ExistingObjectReplication: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          item.ExistingObjectReplication,
-                        ),
-                        (_field) => ({
-                          Status: _field.Status,
-                        }),
-                      ),
-                    ),
-                    Destination: {
-                      Bucket: item.Destination.Bucket,
-                      Account: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(item.Destination.Account),
-                          (_field) => _field,
-                        ),
-                      ),
-                      StorageClass: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            item.Destination.StorageClass,
-                          ),
-                          (_field) => _field,
-                        ),
-                      ),
-                      AccessControlTranslation: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            item.Destination.AccessControlTranslation,
-                          ),
-                          (_field) => ({
-                            Owner: _field.Owner,
-                          }),
-                        ),
-                      ),
-                      EncryptionConfiguration: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            item.Destination.EncryptionConfiguration,
-                          ),
-                          (_field) => ({
-                            ReplicaKmsKeyID: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.ReplicaKmsKeyID,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      ReplicationTime: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            item.Destination.ReplicationTime,
-                          ),
-                          (_field) => ({
-                            Status: _field.Status,
-                            Time: {
-                              Minutes: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.Time.Minutes,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            },
-                          }),
-                        ),
-                      ),
-                      Metrics: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(item.Destination.Metrics),
-                          (_field) => ({
-                            Status: _field.Status,
-                            EventThreshold: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.EventThreshold,
-                                ),
-                                (_field) => ({
-                                  Minutes: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(_field.Minutes),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                }),
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    },
-                    DeleteMarkerReplication: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.DeleteMarkerReplication),
-                        (_field) => ({
-                          Status: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.Status),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                  }),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketReplicationRequest.mapFields(
+        Fx.Struct.pick(["ReplicationConfiguration"]),
       ),
+      Schemas.PutBucketReplicationRequest.fields.ReplicationConfiguration,
+      {
+        name: "ReplicationConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.ReplicationConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -10280,9 +4418,8 @@ const putBucketReplicationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketReplicationRequest,
+  input: Schemas.PutBucketReplicationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -10291,50 +4428,40 @@ const putBucketRequestPaymentOperation = {
   name: "PutBucketRequestPayment",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketRequestPaymentRequest.mapFields(
+    params: Schemas.PutBucketRequestPaymentRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: PutBucketRequestPaymentRequest.mapFields(
+    headers: Schemas.PutBucketRequestPaymentRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketRequestPaymentRequest.mapFields(
-      Fx.Struct.pick(["RequestPaymentConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              RequestPaymentConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Payer: value.RequestPaymentConfiguration.Payer,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketRequestPaymentRequest.mapFields(
+        Fx.Struct.pick(["RequestPaymentConfiguration"]),
       ),
+      Schemas.PutBucketRequestPaymentRequest.fields.RequestPaymentConfiguration,
+      {
+        name: "RequestPaymentConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.RequestPaymentConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -10342,9 +4469,8 @@ const putBucketRequestPaymentOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketRequestPaymentRequest,
+  input: Schemas.PutBucketRequestPaymentRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -10353,51 +4479,38 @@ const putBucketTaggingOperation = {
   name: "PutBucketTagging",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketTaggingRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketTaggingRequest.mapFields(
+    params: Schemas.PutBucketTaggingRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketTaggingRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketTaggingRequest.mapFields(Fx.Struct.pick(["Tagging"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              Tagging: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                TagSet: {
-                  Tag: Fx.Array.map(value.Tagging.TagSet, (item) => ({
-                    Key: item.Key,
-                    Value: item.Value,
-                  })),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketTaggingRequest.mapFields(Fx.Struct.pick(["Tagging"])),
+      Schemas.PutBucketTaggingRequest.fields.Tagging,
+      {
+        name: "Tagging",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.Tagging,
+    ),
   },
   restXml: {
     query: {
@@ -10405,9 +4518,8 @@ const putBucketTaggingOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketTaggingRequest,
+  input: Schemas.PutBucketTaggingRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -10416,15 +4528,14 @@ const putBucketVersioningOperation = {
   name: "PutBucketVersioning",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketVersioningRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketVersioningRequest.mapFields(
+    params: Schemas.PutBucketVersioningRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketVersioningRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
@@ -10432,49 +4543,27 @@ const putBucketVersioningOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         MFA: "x-amz-mfa",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketVersioningRequest.mapFields(
-      Fx.Struct.pick(["VersioningConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              VersioningConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                MfaDelete: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.VersioningConfiguration.MFADelete,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                Status: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.VersioningConfiguration.Status,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketVersioningRequest.mapFields(
+        Fx.Struct.pick(["VersioningConfiguration"]),
       ),
+      Schemas.PutBucketVersioningRequest.fields.VersioningConfiguration,
+      {
+        name: "VersioningConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.VersioningConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -10482,9 +4571,8 @@ const putBucketVersioningOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketVersioningRequest,
+  input: Schemas.PutBucketVersioningRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -10493,156 +4581,40 @@ const putBucketWebsiteOperation = {
   name: "PutBucketWebsite",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutBucketWebsiteRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketWebsiteRequest.mapFields(
+    params: Schemas.PutBucketWebsiteRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketWebsiteRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutBucketWebsiteRequest.mapFields(
-      Fx.Struct.pick(["WebsiteConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              WebsiteConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                ErrorDocument: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.WebsiteConfiguration.ErrorDocument,
-                    ),
-                    (_field) => ({
-                      Key: _field.Key,
-                    }),
-                  ),
-                ),
-                IndexDocument: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.WebsiteConfiguration.IndexDocument,
-                    ),
-                    (_field) => ({
-                      Suffix: _field.Suffix,
-                    }),
-                  ),
-                ),
-                RedirectAllRequestsTo: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.WebsiteConfiguration.RedirectAllRequestsTo,
-                    ),
-                    (_field) => ({
-                      HostName: _field.HostName,
-                      Protocol: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Protocol),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                RoutingRules: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.WebsiteConfiguration.RoutingRules,
-                    ),
-                    (_field) => ({
-                      RoutingRule: Fx.Array.map(_field, (item) => ({
-                        Condition: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Condition),
-                            (_field) => ({
-                              HttpErrorCodeReturnedEquals:
-                                Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.HttpErrorCodeReturnedEquals,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              KeyPrefixEquals: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.KeyPrefixEquals,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        Redirect: {
-                          HostName: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(item.Redirect.HostName),
-                              (_field) => _field,
-                            ),
-                          ),
-                          HttpRedirectCode: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                item.Redirect.HttpRedirectCode,
-                              ),
-                              (_field) => _field,
-                            ),
-                          ),
-                          Protocol: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(item.Redirect.Protocol),
-                              (_field) => _field,
-                            ),
-                          ),
-                          ReplaceKeyPrefixWith: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                item.Redirect.ReplaceKeyPrefixWith,
-                              ),
-                              (_field) => _field,
-                            ),
-                          ),
-                          ReplaceKeyWith: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                item.Redirect.ReplaceKeyWith,
-                              ),
-                              (_field) => _field,
-                            ),
-                          ),
-                        },
-                      })),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketWebsiteRequest.mapFields(
+        Fx.Struct.pick(["WebsiteConfiguration"]),
       ),
+      Schemas.PutBucketWebsiteRequest.fields.WebsiteConfiguration,
+      {
+        name: "WebsiteConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.WebsiteConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -10650,9 +4622,8 @@ const putBucketWebsiteOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutBucketWebsiteRequest,
+  input: Schemas.PutBucketWebsiteRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -10662,20 +4633,21 @@ const putObjectAclOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutObjectAclRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-    query: PutObjectAclRequest.mapFields(Fx.Struct.pick(["VersionId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.PutObjectAclRequest.mapFields(
+      Fx.Struct.pick(["Bucket", "Key"]),
+    ),
+    query: Schemas.PutObjectAclRequest.mapFields(
+      Fx.Struct.pick(["VersionId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: PutObjectAclRequest.mapFields(
+    headers: Schemas.PutObjectAclRequest.mapFields(
       Fx.Struct.pick([
         "GrantReadACP",
         "ChecksumAlgorithm",
@@ -10689,7 +4661,7 @@ const putObjectAclOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         GrantReadACP: "x-amz-grant-read-acp",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         GrantRead: "x-amz-grant-read",
@@ -10702,105 +4674,20 @@ const putObjectAclOperation = {
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutObjectAclRequest.mapFields(
-      Fx.Struct.pick(["AccessControlPolicy"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(
-              Fx.Option.fromUndefinedOr(value.AccessControlPolicy),
-              {
-                onNone: () => "",
-                onSome: (payload) =>
-                  xmlRequestWriter.build({
-                    AccessControlPolicy: {
-                      "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                      AccessControlList: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Grants),
-                          (_field) => ({
-                            Grant: Fx.Array.map(_field, (item) => ({
-                              Grantee: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Grantee),
-                                  (_field) => ({
-                                    "@_xmlns:xsi":
-                                      "http://www.w3.org/2001/XMLSchema-instance",
-                                    DisplayName: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.DisplayName,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    EmailAddress: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.EmailAddress,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    ID: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.ID),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    URI: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.URI),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    "@_xsi:type": _field.Type,
-                                  }),
-                                ),
-                              ),
-                              Permission: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Permission),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            })),
-                          }),
-                        ),
-                      ),
-                      Owner: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Owner),
-                          (_field) => ({
-                            DisplayName: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.DisplayName),
-                                (_field) => _field,
-                              ),
-                            ),
-                            ID: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.ID),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    },
-                  }),
-              },
-            ),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutObjectAclRequest.mapFields(
+        Fx.Struct.pick(["AccessControlPolicy"]),
       ),
+      Schemas.PutObjectAclRequest.fields.AccessControlPolicy,
+      {
+        name: "AccessControlPolicy",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.AccessControlPolicy,
+    ),
   },
   restXml: {
     query: {
@@ -10808,21 +4695,22 @@ const putObjectAclOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: PutObjectAclRequest,
-  output: Schema.Struct({
+  input: Schemas.PutObjectAclRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      PutObjectAclOutput.mapFields(Fx.Struct.pick(["RequestCharged"])).pipe(
-        Schema.encodeKeys({
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.PutObjectAclOutput.mapFields(
+        Fx.Struct.pick(["RequestCharged"]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(PutObjectAclOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.PutObjectAclOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -10837,22 +4725,19 @@ const putObjectAnnotationOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutObjectAnnotationRequest.mapFields(
+    params: Schemas.PutObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: PutObjectAnnotationRequest.mapFields(
+    query: Schemas.PutObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["VersionId", "AnnotationName"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
         AnnotationName: "annotationName",
       }),
     ),
-    headers: PutObjectAnnotationRequest.mapFields(
+    headers: Schemas.PutObjectAnnotationRequest.mapFields(
       Fx.Struct.pick([
         "ChecksumAlgorithm",
         "ChecksumSHA1",
@@ -10871,7 +4756,7 @@ const putObjectAnnotationOperation = {
         "ChecksumXXHASH64",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ChecksumSHA1: "x-amz-checksum-sha1",
         ChecksumSHA512: "x-amz-checksum-sha512",
@@ -10889,26 +4774,24 @@ const putObjectAnnotationOperation = {
         ChecksumXXHASH64: "x-amz-checksum-xxhash64",
       }),
     ),
-    payload: PutObjectAnnotationRequest.mapFields(
+    payload: Schemas.PutObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["AnnotationPayload"]),
     )
-      .mapFields(Fx.Struct.assign({ AnnotationPayload: Schema.Uint8Array }))
+      .mapFields(Fx.Struct.assign({ AnnotationPayload: Fx.Schema.Uint8Array }))
       .pipe(
-        Schema.encodeTo(Schema.Uint8Array, {
+        Fx.Schema.encodeTo(Fx.Schema.Uint8Array, {
           encode: Fx.SchemaGetter.transform(
             (value) => value.AnnotationPayload ?? new Uint8Array(),
           ),
           decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
         }),
-      )
-      .pipe(
         HttpApiSchema.asUint8Array({
           contentType: "application/octet-stream",
         }),
       ),
     streamPayload: {
       member: "AnnotationPayload",
-      input: PutObjectAnnotationRequest.mapFields(
+      input: Schemas.PutObjectAnnotationRequest.mapFields(
         Fx.Struct.pick(["AnnotationPayload"]),
       ),
       schema: HttpApiSchema.StreamUint8Array({
@@ -10922,89 +4805,63 @@ const putObjectAnnotationOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: PutObjectAnnotationRequest,
-  output: PutObjectAnnotationOutput.pipe(
+  input: Schemas.PutObjectAnnotationRequest,
+  output: Schemas.PutObjectAnnotationOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            PutObjectAnnotationOutput: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    PutObjectAnnotationOutput.mapFields(
-                      Fx.Struct.pick(["Key", "AnnotationName"]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              PutObjectAnnotationOutput.mapFields(
-                Fx.Struct.pick(["Key", "AnnotationName"]),
-              ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              PutObjectAnnotationOutput.mapFields(
-                Fx.Struct.pick(["Key", "AnnotationName"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ PutObjectAnnotationOutput: content }) => content,
-                encode: (content) => ({
-                  PutObjectAnnotationOutput: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "PutObjectAnnotationOutput",
+          Schemas.PutObjectAnnotationOutput.xmlFields([
+            "Key",
+            "AnnotationName",
+          ]),
         ),
         headers: {
-          "x-amz-checksum-sha1": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumSHA1,
+          "x-amz-checksum-sha1": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumSHA1,
           ),
-          "x-amz-checksum-sha512": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumSHA512,
+          "x-amz-checksum-sha512": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumSHA512,
           ),
-          "x-amz-checksum-xxhash3": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumXXHASH3,
+          "x-amz-checksum-xxhash3": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumXXHASH3,
           ),
-          "x-amz-object-version-id": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ObjectVersionId,
+          "x-amz-object-version-id": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ObjectVersionId,
           ),
-          "x-amz-checksum-type": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumType,
+          "x-amz-checksum-type": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumType,
           ),
-          "x-amz-checksum-sha256": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumSHA256,
+          "x-amz-checksum-sha256": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumSHA256,
           ),
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.RequestCharged,
           ),
-          "x-amz-checksum-xxhash128": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumXXHASH128,
+          "x-amz-checksum-xxhash128": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumXXHASH128,
           ),
-          "x-amz-checksum-crc64nvme": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumCRC64NVME,
+          "x-amz-checksum-crc64nvme": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumCRC64NVME,
           ),
-          etag: Schema.toCodecStringTree(PutObjectAnnotationOutput.fields.ETag),
-          "x-amz-checksum-crc32c": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumCRC32C,
+          etag: Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ETag,
           ),
-          "x-amz-checksum-crc32": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumCRC32,
+          "x-amz-checksum-crc32c": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumCRC32C,
           ),
-          "x-amz-server-side-encryption": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ServerSideEncryption,
+          "x-amz-checksum-crc32": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumCRC32,
           ),
-          "x-amz-checksum-md5": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumMD5,
+          "x-amz-server-side-encryption": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ServerSideEncryption,
           ),
-          "x-amz-checksum-xxhash64": Schema.toCodecStringTree(
-            PutObjectAnnotationOutput.fields.ChecksumXXHASH64,
+          "x-amz-checksum-md5": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumMD5,
+          ),
+          "x-amz-checksum-xxhash64": Fx.Schema.toCodecStringTree(
+            Schemas.PutObjectAnnotationOutput.fields.ChecksumXXHASH64,
           ),
         },
       },
@@ -11069,24 +4926,21 @@ const putObjectLegalHoldOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutObjectLegalHoldRequest.mapFields(
+    params: Schemas.PutObjectLegalHoldRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: PutObjectLegalHoldRequest.mapFields(
+    query: Schemas.PutObjectLegalHoldRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: PutObjectLegalHoldRequest.mapFields(
+    headers: Schemas.PutObjectLegalHoldRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
@@ -11094,41 +4948,27 @@ const putObjectLegalHoldOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutObjectLegalHoldRequest.mapFields(Fx.Struct.pick(["LegalHold"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(Fx.Option.fromUndefinedOr(value.LegalHold), {
-              onNone: () => "",
-              onSome: (payload) =>
-                xmlRequestWriter.build({
-                  LegalHold: {
-                    "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                    Status: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.Status),
-                        (_field) => _field,
-                      ),
-                    ),
-                  },
-                }),
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutObjectLegalHoldRequest.mapFields(
+        Fx.Struct.pick(["LegalHold"]),
       ),
+      Schemas.PutObjectLegalHoldRequest.fields.LegalHold,
+      {
+        name: "LegalHold",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.LegalHold,
+    ),
   },
   restXml: {
     query: {
@@ -11136,23 +4976,22 @@ const putObjectLegalHoldOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: PutObjectLegalHoldRequest,
-  output: Schema.Struct({
+  input: Schemas.PutObjectLegalHoldRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      PutObjectLegalHoldOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.PutObjectLegalHoldOutput.mapFields(
         Fx.Struct.pick(["RequestCharged"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(PutObjectLegalHoldOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.PutObjectLegalHoldOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -11166,17 +5005,14 @@ const putObjectLockConfigurationOperation = {
   name: "PutObjectLockConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutObjectLockConfigurationRequest.mapFields(
+    params: Schemas.PutObjectLockConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: PutObjectLockConfigurationRequest.mapFields(
+    headers: Schemas.PutObjectLockConfigurationRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
@@ -11185,7 +5021,7 @@ const putObjectLockConfigurationOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         Token: "x-amz-bucket-object-lock-token",
@@ -11193,98 +5029,20 @@ const putObjectLockConfigurationOperation = {
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutObjectLockConfigurationRequest.mapFields(
-      Fx.Struct.pick(["ObjectLockConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(
-              Fx.Option.fromUndefinedOr(value.ObjectLockConfiguration),
-              {
-                onNone: () => "",
-                onSome: (payload) =>
-                  xmlRequestWriter.build({
-                    ObjectLockConfiguration: {
-                      "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                      ObjectLockEnabled: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.ObjectLockEnabled),
-                          (_field) => _field,
-                        ),
-                      ),
-                      Rule: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Rule),
-                          (_field) => ({
-                            DefaultRetention: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.DefaultRetention,
-                                ),
-                                (_field) => ({
-                                  Mode: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(_field.Mode),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  Days: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(_field.Days),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  Years: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(_field.Years),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  DefaultEventHold: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.DefaultEventHold,
-                                      ),
-                                      (_field) => ({
-                                        Days: Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              _field.Days,
-                                            ),
-                                            (_field) => _field,
-                                          ),
-                                        ),
-                                        Years: Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              _field.Years,
-                                            ),
-                                            (_field) => _field,
-                                          ),
-                                        ),
-                                      }),
-                                    ),
-                                  ),
-                                }),
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    },
-                  }),
-              },
-            ),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutObjectLockConfigurationRequest.mapFields(
+        Fx.Struct.pick(["ObjectLockConfiguration"]),
       ),
+      Schemas.PutObjectLockConfigurationRequest.fields.ObjectLockConfiguration,
+      {
+        name: "ObjectLockConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.ObjectLockConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -11292,23 +5050,22 @@ const putObjectLockConfigurationOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: PutObjectLockConfigurationRequest,
-  output: Schema.Struct({
+  input: Schemas.PutObjectLockConfigurationRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      PutObjectLockConfigurationOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.PutObjectLockConfigurationOutput.mapFields(
         Fx.Struct.pick(["RequestCharged"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(PutObjectLockConfigurationOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.PutObjectLockConfigurationOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -11323,24 +5080,21 @@ const putObjectRetentionOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutObjectRetentionRequest.mapFields(
+    params: Schemas.PutObjectRetentionRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: PutObjectRetentionRequest.mapFields(
+    query: Schemas.PutObjectRetentionRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: PutObjectRetentionRequest.mapFields(
+    headers: Schemas.PutObjectRetentionRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
@@ -11349,7 +5103,7 @@ const putObjectRetentionOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         BypassGovernanceRetention: "x-amz-bypass-governance-retention",
@@ -11357,65 +5111,20 @@ const putObjectRetentionOperation = {
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutObjectRetentionRequest.mapFields(Fx.Struct.pick(["Retention"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(Fx.Option.fromUndefinedOr(value.Retention), {
-              onNone: () => "",
-              onSome: (payload) =>
-                xmlRequestWriter.build({
-                  Retention: {
-                    "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                    Mode: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.Mode),
-                        (_field) => _field,
-                      ),
-                    ),
-                    RetainUntilDate: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.RetainUntilDate),
-                        (_field) => _field,
-                      ),
-                    ),
-                    EventHold: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.EventHold),
-                        (_field) => _field,
-                      ),
-                    ),
-                    EventHoldDuration: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.EventHoldDuration),
-                        (_field) => ({
-                          Days: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.Days),
-                              (_field) => _field,
-                            ),
-                          ),
-                          Years: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.Years),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                  },
-                }),
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutObjectRetentionRequest.mapFields(
+        Fx.Struct.pick(["Retention"]),
       ),
+      Schemas.PutObjectRetentionRequest.fields.Retention,
+      {
+        name: "Retention",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.Retention,
+    ),
   },
   restXml: {
     query: {
@@ -11423,23 +5132,22 @@ const putObjectRetentionOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: PutObjectRetentionRequest,
-  output: Schema.Struct({
+  input: Schemas.PutObjectRetentionRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      PutObjectRetentionOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.PutObjectRetentionOutput.mapFields(
         Fx.Struct.pick(["RequestCharged"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(PutObjectRetentionOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.PutObjectRetentionOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -11454,24 +5162,21 @@ const putObjectTaggingOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutObjectTaggingRequest.mapFields(
+    params: Schemas.PutObjectTaggingRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: PutObjectTaggingRequest.mapFields(
+    query: Schemas.PutObjectTaggingRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: PutObjectTaggingRequest.mapFields(
+    headers: Schemas.PutObjectTaggingRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
@@ -11479,37 +5184,25 @@ const putObjectTaggingOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutObjectTaggingRequest.mapFields(Fx.Struct.pick(["Tagging"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              Tagging: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                TagSet: {
-                  Tag: Fx.Array.map(value.Tagging.TagSet, (item) => ({
-                    Key: item.Key,
-                    Value: item.Value,
-                  })),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutObjectTaggingRequest.mapFields(Fx.Struct.pick(["Tagging"])),
+      Schemas.PutObjectTaggingRequest.fields.Tagging,
+      {
+        name: "Tagging",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.Tagging,
+    ),
   },
   restXml: {
     query: {
@@ -11517,21 +5210,22 @@ const putObjectTaggingOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: PutObjectTaggingRequest,
-  output: Schema.Struct({
+  input: Schemas.PutObjectTaggingRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      PutObjectTaggingOutput.mapFields(Fx.Struct.pick(["VersionId"])).pipe(
-        Schema.encodeKeys({
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.PutObjectTaggingOutput.mapFields(
+        Fx.Struct.pick(["VersionId"]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
           VersionId: "x-amz-version-id",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(PutObjectTaggingOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.PutObjectTaggingOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -11545,80 +5239,40 @@ const putPublicAccessBlockOperation = {
   name: "PutPublicAccessBlock",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: PutPublicAccessBlockRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutPublicAccessBlockRequest.mapFields(
+    params: Schemas.PutPublicAccessBlockRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutPublicAccessBlockRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: PutPublicAccessBlockRequest.mapFields(
-      Fx.Struct.pick(["PublicAccessBlockConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PublicAccessBlockConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                BlockPublicAcls: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration.BlockPublicAcls,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                IgnorePublicAcls: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration.IgnorePublicAcls,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                BlockPublicPolicy: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration.BlockPublicPolicy,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                RestrictPublicBuckets: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration
-                        .RestrictPublicBuckets,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutPublicAccessBlockRequest.mapFields(
+        Fx.Struct.pick(["PublicAccessBlockConfiguration"]),
       ),
+      Schemas.PutPublicAccessBlockRequest.fields.PublicAccessBlockConfiguration,
+      {
+        name: "PublicAccessBlockConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.PublicAccessBlockConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -11626,9 +5280,8 @@ const putPublicAccessBlockOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: PutPublicAccessBlockRequest,
+  input: Schemas.PutPublicAccessBlockRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11638,12 +5291,12 @@ const renameObjectOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
   idempotencyTokens: ["ClientToken"],
-  pagination: {},
   requestFields: {
-    params: RenameObjectRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-    headers: RenameObjectRequest.mapFields(
+    params: Schemas.RenameObjectRequest.mapFields(
+      Fx.Struct.pick(["Bucket", "Key"]),
+    ),
+    headers: Schemas.RenameObjectRequest.mapFields(
       Fx.Struct.pick([
         "RenameSource",
         "SourceIfNoneMatch",
@@ -11657,7 +5310,7 @@ const renameObjectOperation = {
         "SourceIfModifiedSince",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RenameSource: "x-amz-rename-source",
         SourceIfNoneMatch: "x-amz-rename-source-if-none-match",
         DestinationIfMatch: "If-Match",
@@ -11677,9 +5330,8 @@ const renameObjectOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: false,
   },
-  input: RenameObjectRequest,
+  input: Schemas.RenameObjectRequest,
   output: HttpApiSchema.Empty(200),
   errors: [s3Errors.IdempotencyParameterMismatch],
 } as const;
@@ -11689,428 +5341,44 @@ const restoreObjectOperation = {
   greedyLabelIndex: 1,
   method: "POST",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: RestoreObjectRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-    query: RestoreObjectRequest.mapFields(Fx.Struct.pick(["VersionId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.RestoreObjectRequest.mapFields(
+      Fx.Struct.pick(["Bucket", "Key"]),
+    ),
+    query: Schemas.RestoreObjectRequest.mapFields(
+      Fx.Struct.pick(["VersionId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: RestoreObjectRequest.mapFields(
+    headers: Schemas.RestoreObjectRequest.mapFields(
       Fx.Struct.pick([
         "ChecksumAlgorithm",
         "RequestPayer",
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: RestoreObjectRequest.mapFields(Fx.Struct.pick(["RestoreRequest"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(Fx.Option.fromUndefinedOr(value.RestoreRequest), {
-              onNone: () => "",
-              onSome: (payload) =>
-                xmlRequestWriter.build({
-                  RestoreRequest: {
-                    "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                    Days: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.Days),
-                        (_field) => _field,
-                      ),
-                    ),
-                    GlacierJobParameters: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.GlacierJobParameters),
-                        (_field) => ({
-                          Tier: _field.Tier,
-                        }),
-                      ),
-                    ),
-                    Type: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.Type),
-                        (_field) => _field,
-                      ),
-                    ),
-                    Tier: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.Tier),
-                        (_field) => _field,
-                      ),
-                    ),
-                    Description: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.Description),
-                        (_field) => _field,
-                      ),
-                    ),
-                    SelectParameters: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.SelectParameters),
-                        (_field) => ({
-                          InputSerialization: {
-                            CSV: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.InputSerialization.CSV,
-                                ),
-                                (_field) => ({
-                                  FileHeaderInfo: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.FileHeaderInfo,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  Comments: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.Comments,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  QuoteEscapeCharacter:
-                                    Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.QuoteEscapeCharacter,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                  RecordDelimiter: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.RecordDelimiter,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  FieldDelimiter: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.FieldDelimiter,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  QuoteCharacter: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.QuoteCharacter,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  AllowQuotedRecordDelimiter:
-                                    Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.AllowQuotedRecordDelimiter,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                }),
-                              ),
-                            ),
-                            CompressionType: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.InputSerialization.CompressionType,
-                                ),
-                                (_field) => _field,
-                              ),
-                            ),
-                            JSON: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.InputSerialization.JSON,
-                                ),
-                                (_field) => ({
-                                  Type: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(_field.Type),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                }),
-                              ),
-                            ),
-                            Parquet: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.InputSerialization.Parquet,
-                                ),
-                                (_field) => ({}),
-                              ),
-                            ),
-                          },
-                          ExpressionType: _field.ExpressionType,
-                          Expression: _field.Expression,
-                          OutputSerialization: {
-                            CSV: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.OutputSerialization.CSV,
-                                ),
-                                (_field) => ({
-                                  QuoteFields: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.QuoteFields,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  QuoteEscapeCharacter:
-                                    Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.QuoteEscapeCharacter,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                  RecordDelimiter: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.RecordDelimiter,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  FieldDelimiter: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.FieldDelimiter,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  QuoteCharacter: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.QuoteCharacter,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                }),
-                              ),
-                            ),
-                            JSON: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.OutputSerialization.JSON,
-                                ),
-                                (_field) => ({
-                                  RecordDelimiter: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(
-                                        _field.RecordDelimiter,
-                                      ),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                }),
-                              ),
-                            ),
-                          },
-                        }),
-                      ),
-                    ),
-                    OutputLocation: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(payload.OutputLocation),
-                        (_field) => ({
-                          S3: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.S3),
-                              (_field) => ({
-                                BucketName: _field.BucketName,
-                                Prefix: _field.Prefix,
-                                Encryption: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.Encryption,
-                                    ),
-                                    (_field) => ({
-                                      EncryptionType: _field.EncryptionType,
-                                      KMSKeyId: Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.KMSKeyId,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                      KMSContext: Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.KMSContext,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    }),
-                                  ),
-                                ),
-                                CannedACL: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(_field.CannedACL),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                AccessControlList: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.AccessControlList,
-                                    ),
-                                    (_field) => ({
-                                      Grant: Fx.Array.map(_field, (item) => ({
-                                        Grantee: Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              item.Grantee,
-                                            ),
-                                            (_field) => ({
-                                              "@_xmlns:xsi":
-                                                "http://www.w3.org/2001/XMLSchema-instance",
-                                              DisplayName:
-                                                Fx.Option.getOrUndefined(
-                                                  Fx.Option.map(
-                                                    Fx.Option.fromUndefinedOr(
-                                                      _field.DisplayName,
-                                                    ),
-                                                    (_field) => _field,
-                                                  ),
-                                                ),
-                                              EmailAddress:
-                                                Fx.Option.getOrUndefined(
-                                                  Fx.Option.map(
-                                                    Fx.Option.fromUndefinedOr(
-                                                      _field.EmailAddress,
-                                                    ),
-                                                    (_field) => _field,
-                                                  ),
-                                                ),
-                                              ID: Fx.Option.getOrUndefined(
-                                                Fx.Option.map(
-                                                  Fx.Option.fromUndefinedOr(
-                                                    _field.ID,
-                                                  ),
-                                                  (_field) => _field,
-                                                ),
-                                              ),
-                                              URI: Fx.Option.getOrUndefined(
-                                                Fx.Option.map(
-                                                  Fx.Option.fromUndefinedOr(
-                                                    _field.URI,
-                                                  ),
-                                                  (_field) => _field,
-                                                ),
-                                              ),
-                                              "@_xsi:type": _field.Type,
-                                            }),
-                                          ),
-                                        ),
-                                        Permission: Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              item.Permission,
-                                            ),
-                                            (_field) => _field,
-                                          ),
-                                        ),
-                                      })),
-                                    }),
-                                  ),
-                                ),
-                                Tagging: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(_field.Tagging),
-                                    (_field) => ({
-                                      TagSet: {
-                                        Tag: Fx.Array.map(
-                                          _field.TagSet,
-                                          (item) => ({
-                                            Key: item.Key,
-                                            Value: item.Value,
-                                          }),
-                                        ),
-                                      },
-                                    }),
-                                  ),
-                                ),
-                                UserMetadata: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.UserMetadata,
-                                    ),
-                                    (_field) => ({
-                                      MetadataEntry: Fx.Array.map(
-                                        _field,
-                                        (item) => ({
-                                          Name: Fx.Option.getOrUndefined(
-                                            Fx.Option.map(
-                                              Fx.Option.fromUndefinedOr(
-                                                item.Name,
-                                              ),
-                                              (_field) => _field,
-                                            ),
-                                          ),
-                                          Value: Fx.Option.getOrUndefined(
-                                            Fx.Option.map(
-                                              Fx.Option.fromUndefinedOr(
-                                                item.Value,
-                                              ),
-                                              (_field) => _field,
-                                            ),
-                                          ),
-                                        }),
-                                      ),
-                                    }),
-                                  ),
-                                ),
-                                StorageClass: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.StorageClass,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                  },
-                }),
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.RestoreObjectRequest.mapFields(
+        Fx.Struct.pick(["RestoreRequest"]),
       ),
+      Schemas.RestoreObjectRequest.fields.RestoreRequest,
+      {
+        name: "RestoreRequest",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.RestoreRequest,
+    ),
   },
   restXml: {
     query: {
@@ -12118,24 +5386,23 @@ const restoreObjectOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: RestoreObjectRequest,
-  output: Schema.Struct({
+  input: Schemas.RestoreObjectRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      RestoreObjectOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.RestoreObjectOutput.mapFields(
         Fx.Struct.pick(["RequestCharged", "RestoreOutputPath"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
           RestoreOutputPath: "x-amz-restore-output-path",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(RestoreObjectOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.RestoreObjectOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -12150,14 +5417,11 @@ const selectObjectContentOperation = {
   greedyLabelIndex: 1,
   method: "POST",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: SelectObjectContentRequest.mapFields(
+    params: Schemas.SelectObjectContentRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    headers: SelectObjectContentRequest.mapFields(
+    headers: Schemas.SelectObjectContentRequest.mapFields(
       Fx.Struct.pick([
         "SSECustomerAlgorithm",
         "SSECustomerKey",
@@ -12165,15 +5429,25 @@ const selectObjectContentOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         SSECustomerAlgorithm: "x-amz-server-side-encryption-customer-algorithm",
         SSECustomerKey: "x-amz-server-side-encryption-customer-key",
         SSECustomerKeyMD5: "x-amz-server-side-encryption-customer-key-MD5",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: SelectObjectContentRequest.mapFields(
-      Fx.Struct.pick([
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.SelectObjectContentRequest.mapFields(
+        Fx.Struct.pick([
+          "RequestProgress",
+          "Expression",
+          "ScanRange",
+          "InputSerialization",
+          "ExpressionType",
+          "OutputSerialization",
+        ]),
+      ),
+      Schemas.SelectObjectContentRequest.xmlFields([
         "RequestProgress",
         "Expression",
         "ScanRange",
@@ -12181,196 +5455,14 @@ const selectObjectContentOperation = {
         "ExpressionType",
         "OutputSerialization",
       ]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              SelectObjectContentRequest: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                Expression: value.Expression,
-                ExpressionType: value.ExpressionType,
-                RequestProgress: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.RequestProgress),
-                    (_field) => ({
-                      Enabled: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Enabled),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                InputSerialization: {
-                  CSV: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.InputSerialization.CSV),
-                      (_field) => ({
-                        FileHeaderInfo: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.FileHeaderInfo),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Comments: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.Comments),
-                            (_field) => _field,
-                          ),
-                        ),
-                        QuoteEscapeCharacter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.QuoteEscapeCharacter,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        RecordDelimiter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.RecordDelimiter),
-                            (_field) => _field,
-                          ),
-                        ),
-                        FieldDelimiter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.FieldDelimiter),
-                            (_field) => _field,
-                          ),
-                        ),
-                        QuoteCharacter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.QuoteCharacter),
-                            (_field) => _field,
-                          ),
-                        ),
-                        AllowQuotedRecordDelimiter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.AllowQuotedRecordDelimiter,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  CompressionType: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.InputSerialization.CompressionType,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  JSON: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.InputSerialization.JSON),
-                      (_field) => ({
-                        Type: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.Type),
-                            (_field) => _field,
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  Parquet: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.InputSerialization.Parquet,
-                      ),
-                      (_field) => ({}),
-                    ),
-                  ),
-                },
-                OutputSerialization: {
-                  CSV: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.OutputSerialization.CSV),
-                      (_field) => ({
-                        QuoteFields: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.QuoteFields),
-                            (_field) => _field,
-                          ),
-                        ),
-                        QuoteEscapeCharacter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.QuoteEscapeCharacter,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        RecordDelimiter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.RecordDelimiter),
-                            (_field) => _field,
-                          ),
-                        ),
-                        FieldDelimiter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.FieldDelimiter),
-                            (_field) => _field,
-                          ),
-                        ),
-                        QuoteCharacter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.QuoteCharacter),
-                            (_field) => _field,
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  JSON: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.OutputSerialization.JSON),
-                      (_field) => ({
-                        RecordDelimiter: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.RecordDelimiter),
-                            (_field) => _field,
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                },
-                ScanRange: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.ScanRange),
-                    (_field) => ({
-                      Start: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Start),
-                          (_field) => _field,
-                        ),
-                      ),
-                      End: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.End),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+      {
+        name: "SelectObjectContentRequest",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {
@@ -12379,9 +5471,8 @@ const selectObjectContentOperation = {
     },
     successBody: "stream",
     status: 200,
-    body: true,
   },
-  input: SelectObjectContentRequest,
+  input: Schemas.SelectObjectContentRequest,
   output: HttpApiSchema.StreamUint8Array({
     contentType: "application/vnd.amazon.eventstream",
   }),
@@ -12392,76 +5483,43 @@ const updateBucketMetadataAnnotationTableConfigurationOperation = {
   name: "UpdateBucketMetadataAnnotationTableConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
-      Fx.Struct.pick(["Bucket"]),
-    ),
-    headers: UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
-      Fx.Struct.pick([
-        "ContentMD5",
-        "ChecksumAlgorithm",
-        "ExpectedBucketOwner",
-      ]),
-    ).pipe(
-      Schema.encodeKeys({
-        ContentMD5: "Content-MD5",
-        ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
-        ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-      }),
-    ),
-    payload: UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
-      Fx.Struct.pick(["AnnotationTableConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              AnnotationTableConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                ConfigurationState:
-                  value.AnnotationTableConfiguration.ConfigurationState,
-                EncryptionConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.AnnotationTableConfiguration
-                        .EncryptionConfiguration,
-                    ),
-                    (_field) => ({
-                      SseAlgorithm: _field.SseAlgorithm,
-                      KmsKeyArn: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.KmsKeyArn),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                Role: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.AnnotationTableConfiguration.Role,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
+    params:
+      Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
+        Fx.Struct.pick(["Bucket"]),
+      ),
+    headers:
+      Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
+        Fx.Struct.pick([
+          "ContentMD5",
+          "ChecksumAlgorithm",
+          "ExpectedBucketOwner",
+        ]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
+          ContentMD5: "Content-MD5",
+          ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
+        Fx.Struct.pick(["AnnotationTableConfiguration"]),
+      ),
+      Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest.fields
+        .AnnotationTableConfiguration,
+      {
+        name: "AnnotationTableConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.AnnotationTableConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -12469,9 +5527,8 @@ const updateBucketMetadataAnnotationTableConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: UpdateBucketMetadataAnnotationTableConfigurationRequest,
+  input: Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -12480,67 +5537,43 @@ const updateBucketMetadataInventoryTableConfigurationOperation = {
   name: "UpdateBucketMetadataInventoryTableConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
-      Fx.Struct.pick(["Bucket"]),
-    ),
-    headers: UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
-      Fx.Struct.pick([
-        "ContentMD5",
-        "ChecksumAlgorithm",
-        "ExpectedBucketOwner",
-      ]),
-    ).pipe(
-      Schema.encodeKeys({
-        ContentMD5: "Content-MD5",
-        ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
-        ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-      }),
-    ),
-    payload: UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
-      Fx.Struct.pick(["InventoryTableConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              InventoryTableConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                ConfigurationState:
-                  value.InventoryTableConfiguration.ConfigurationState,
-                EncryptionConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.InventoryTableConfiguration.EncryptionConfiguration,
-                    ),
-                    (_field) => ({
-                      SseAlgorithm: _field.SseAlgorithm,
-                      KmsKeyArn: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.KmsKeyArn),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
+    params:
+      Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
+        Fx.Struct.pick(["Bucket"]),
+      ),
+    headers:
+      Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
+        Fx.Struct.pick([
+          "ContentMD5",
+          "ChecksumAlgorithm",
+          "ExpectedBucketOwner",
+        ]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
+          ContentMD5: "Content-MD5",
+          ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
+        Fx.Struct.pick(["InventoryTableConfiguration"]),
+      ),
+      Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest.fields
+        .InventoryTableConfiguration,
+      {
+        name: "InventoryTableConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.InventoryTableConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -12548,9 +5581,8 @@ const updateBucketMetadataInventoryTableConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: UpdateBucketMetadataInventoryTableConfigurationRequest,
+  input: Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -12559,61 +5591,43 @@ const updateBucketMetadataJournalTableConfigurationOperation = {
   name: "UpdateBucketMetadataJournalTableConfiguration",
   method: "PUT",
   path: "/:Bucket",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
-      Fx.Struct.pick(["Bucket"]),
-    ),
-    headers: UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
-      Fx.Struct.pick([
-        "ContentMD5",
-        "ChecksumAlgorithm",
-        "ExpectedBucketOwner",
-      ]),
-    ).pipe(
-      Schema.encodeKeys({
-        ContentMD5: "Content-MD5",
-        ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
-        ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-      }),
-    ),
-    payload: UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
-      Fx.Struct.pick(["JournalTableConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              JournalTableConfiguration: {
-                "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                RecordExpiration: {
-                  Expiration:
-                    value.JournalTableConfiguration.RecordExpiration.Expiration,
-                  Days: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.JournalTableConfiguration.RecordExpiration.Days,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
+    params:
+      Schemas.UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
+        Fx.Struct.pick(["Bucket"]),
+      ),
+    headers:
+      Schemas.UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
+        Fx.Struct.pick([
+          "ContentMD5",
+          "ChecksumAlgorithm",
+          "ExpectedBucketOwner",
+        ]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
+          ContentMD5: "Content-MD5",
+          ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
+        Fx.Struct.pick(["JournalTableConfiguration"]),
+      ),
+      Schemas.UpdateBucketMetadataJournalTableConfigurationRequest.fields
+        .JournalTableConfiguration,
+      {
+        name: "JournalTableConfiguration",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.JournalTableConfiguration,
+    ),
   },
   restXml: {
     query: {
@@ -12621,9 +5635,8 @@ const updateBucketMetadataJournalTableConfigurationOperation = {
     },
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: UpdateBucketMetadataJournalTableConfigurationRequest,
+  input: Schemas.UpdateBucketMetadataJournalTableConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -12633,24 +5646,21 @@ const updateObjectEncryptionOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
   requestChecksum: {
     algorithmHeader: "x-amz-sdk-checksum-algorithm",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateObjectEncryptionRequest.mapFields(
+    params: Schemas.UpdateObjectEncryptionRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
     ),
-    query: UpdateObjectEncryptionRequest.mapFields(
+    query: Schemas.UpdateObjectEncryptionRequest.mapFields(
       Fx.Struct.pick(["VersionId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VersionId: "versionId",
       }),
     ),
-    headers: UpdateObjectEncryptionRequest.mapFields(
+    headers: Schemas.UpdateObjectEncryptionRequest.mapFields(
       Fx.Struct.pick([
         "ContentMD5",
         "ChecksumAlgorithm",
@@ -12658,47 +5668,27 @@ const updateObjectEncryptionOperation = {
         "ExpectedBucketOwner",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContentMD5: "Content-MD5",
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         RequestPayer: "x-amz-request-payer",
         ExpectedBucketOwner: "x-amz-expected-bucket-owner",
       }),
     ),
-    payload: UpdateObjectEncryptionRequest.mapFields(
-      Fx.Struct.pick(["ObjectEncryption"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              ObjectEncryption: Fx.Match.value(value.ObjectEncryption).pipe(
-                Fx.Match.when({ SSEKMS: Fx.Match.any }, (variant) => ({
-                  "@_xmlns": "http://s3.amazonaws.com/doc/2006-03-01/",
-                  "SSE-KMS": {
-                    KMSKeyArn: variant.SSEKMS.KMSKeyArn,
-                    BucketKeyEnabled: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          variant.SSEKMS.BucketKeyEnabled,
-                        ),
-                        (_field) => _field,
-                      ),
-                    ),
-                  },
-                })),
-                Fx.Match.exhaustive,
-              ),
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateObjectEncryptionRequest.mapFields(
+        Fx.Struct.pick(["ObjectEncryption"]),
       ),
+      Schemas.UpdateObjectEncryptionRequest.fields.ObjectEncryption,
+      {
+        name: "ObjectEncryption",
+        namespace: {
+          uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+        },
+      },
+      "application/xml",
+      (value) => value.ObjectEncryption,
+    ),
   },
   restXml: {
     query: {
@@ -12706,23 +5696,22 @@ const updateObjectEncryptionOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: UpdateObjectEncryptionRequest,
-  output: Schema.Struct({
+  input: Schemas.UpdateObjectEncryptionRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      UpdateObjectEncryptionResponse.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.UpdateObjectEncryptionResponse.mapFields(
         Fx.Struct.pick(["RequestCharged"]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           RequestCharged: "x-amz-request-charged",
         }),
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(UpdateObjectEncryptionResponse),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.UpdateObjectEncryptionResponse),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -12737,20 +5726,19 @@ const uploadPartOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UploadPartRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-    query: UploadPartRequest.mapFields(
+    params: Schemas.UploadPartRequest.mapFields(
+      Fx.Struct.pick(["Bucket", "Key"]),
+    ),
+    query: Schemas.UploadPartRequest.mapFields(
       Fx.Struct.pick(["PartNumber", "UploadId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         PartNumber: "partNumber",
         UploadId: "uploadId",
       }),
     ),
-    headers: UploadPartRequest.mapFields(
+    headers: Schemas.UploadPartRequest.mapFields(
       Fx.Struct.pick([
         "ChecksumAlgorithm",
         "ChecksumSHA1",
@@ -12772,7 +5760,7 @@ const uploadPartOperation = {
         "ChecksumXXHASH64",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
         ChecksumSHA1: "x-amz-checksum-sha1",
         ChecksumSHA512: "x-amz-checksum-sha512",
@@ -12793,26 +5781,24 @@ const uploadPartOperation = {
         ChecksumXXHASH64: "x-amz-checksum-xxhash64",
       }),
     ),
-    payload: UploadPartRequest.mapFields(Fx.Struct.pick(["Body"]))
+    payload: Schemas.UploadPartRequest.mapFields(Fx.Struct.pick(["Body"]))
       .mapFields(
-        Fx.Struct.assign({ Body: Schema.optionalKey(Schema.Uint8Array) }),
+        Fx.Struct.assign({ Body: Fx.Schema.optionalKey(Fx.Schema.Uint8Array) }),
       )
       .pipe(
-        Schema.encodeTo(Schema.Uint8Array, {
+        Fx.Schema.encodeTo(Fx.Schema.Uint8Array, {
           encode: Fx.SchemaGetter.transform(
             (value) => value.Body ?? new Uint8Array(),
           ),
           decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
         }),
-      )
-      .pipe(
         HttpApiSchema.asUint8Array({
           contentType: "application/octet-stream",
         }),
       ),
     streamPayload: {
       member: "Body",
-      input: UploadPartRequest.mapFields(Fx.Struct.pick(["Body"])),
+      input: Schemas.UploadPartRequest.mapFields(Fx.Struct.pick(["Body"])),
       schema: HttpApiSchema.StreamUint8Array({
         contentType: "application/octet-stream",
       }),
@@ -12824,13 +5810,12 @@ const uploadPartOperation = {
     },
     successBody: "headers",
     status: 200,
-    body: true,
   },
-  input: UploadPartRequest,
-  output: Schema.Struct({
+  input: Schemas.UploadPartRequest,
+  output: Fx.Schema.Struct({
     body: HttpApiSchema.Empty(200),
-    headers: Schema.toCodecStringTree(
-      UploadPartOutput.mapFields(
+    headers: Fx.Schema.toCodecStringTree(
+      Schemas.UploadPartOutput.mapFields(
         Fx.Struct.pick([
           "ChecksumSHA1",
           "ChecksumSHA512",
@@ -12851,7 +5836,7 @@ const uploadPartOperation = {
           "ChecksumXXHASH64",
         ]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           ChecksumSHA1: "x-amz-checksum-sha1",
           ChecksumSHA512: "x-amz-checksum-sha512",
           ChecksumXXHASH3: "x-amz-checksum-xxhash3",
@@ -12874,8 +5859,8 @@ const uploadPartOperation = {
       ),
     ),
   }).pipe(
-    Schema.decodeTo(
-      Schema.toType(UploadPartOutput),
+    Fx.Schema.decodeTo(
+      Fx.Schema.toType(Schemas.UploadPartOutput),
       Fx.SchemaTransformation.transform({
         decode: (response) => response.headers,
         encode: (headers) => ({ body: undefined, headers }),
@@ -12890,20 +5875,19 @@ const uploadPartCopyOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UploadPartCopyRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-    query: UploadPartCopyRequest.mapFields(
+    params: Schemas.UploadPartCopyRequest.mapFields(
+      Fx.Struct.pick(["Bucket", "Key"]),
+    ),
+    query: Schemas.UploadPartCopyRequest.mapFields(
       Fx.Struct.pick(["PartNumber", "UploadId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         PartNumber: "partNumber",
         UploadId: "uploadId",
       }),
     ),
-    headers: UploadPartCopyRequest.mapFields(
+    headers: Schemas.UploadPartCopyRequest.mapFields(
       Fx.Struct.pick([
         "CopySourceIfModifiedSince",
         "CopySourceSSECustomerAlgorithm",
@@ -12922,7 +5906,7 @@ const uploadPartCopyOperation = {
         "CopySource",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         CopySourceIfModifiedSince: "x-amz-copy-source-if-modified-since",
         CopySourceSSECustomerAlgorithm:
           "x-amz-copy-source-server-side-encryption-customer-algorithm",
@@ -12950,59 +5934,45 @@ const uploadPartCopyOperation = {
     },
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: UploadPartCopyRequest,
-  output: UploadPartCopyOutput.pipe(
+  input: Schemas.UploadPartCopyRequest,
+  output: Schemas.UploadPartCopyOutput.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          UploadPartCopyOutput.mapFields(
+        body: AwsXml.awsRestXmlPayload(
+          "CopyPartResult",
+          "CopyPartResult",
+          Schemas.UploadPartCopyOutput.mapFields(
             Fx.Struct.pick(["CopyPartResult"]),
-          ).mapFields(
-            Fx.Struct.evolve({
-              CopyPartResult: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.schema,
-                  ]),
-                ),
-            }),
           ),
+          false,
         ),
         headers: {
           "x-amz-server-side-encryption-customer-algorithm":
-            Schema.toCodecStringTree(
-              UploadPartCopyOutput.fields.SSECustomerAlgorithm,
+            Fx.Schema.toCodecStringTree(
+              Schemas.UploadPartCopyOutput.fields.SSECustomerAlgorithm,
             ),
           "x-amz-server-side-encryption-bucket-key-enabled":
-            Schema.toCodecStringTree(
-              UploadPartCopyOutput.fields.BucketKeyEnabled,
+            Fx.Schema.toCodecStringTree(
+              Schemas.UploadPartCopyOutput.fields.BucketKeyEnabled,
             ),
-          "x-amz-request-charged": Schema.toCodecStringTree(
-            UploadPartCopyOutput.fields.RequestCharged,
+          "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+            Schemas.UploadPartCopyOutput.fields.RequestCharged,
           ),
-          "x-amz-copy-source-version-id": Schema.toCodecStringTree(
-            UploadPartCopyOutput.fields.CopySourceVersionId,
+          "x-amz-copy-source-version-id": Fx.Schema.toCodecStringTree(
+            Schemas.UploadPartCopyOutput.fields.CopySourceVersionId,
           ),
-          "x-amz-server-side-encryption": Schema.toCodecStringTree(
-            UploadPartCopyOutput.fields.ServerSideEncryption,
+          "x-amz-server-side-encryption": Fx.Schema.toCodecStringTree(
+            Schemas.UploadPartCopyOutput.fields.ServerSideEncryption,
           ),
           "x-amz-server-side-encryption-customer-key-md5":
-            Schema.toCodecStringTree(
-              UploadPartCopyOutput.fields.SSECustomerKeyMD5,
+            Fx.Schema.toCodecStringTree(
+              Schemas.UploadPartCopyOutput.fields.SSECustomerKeyMD5,
             ),
           "x-amz-server-side-encryption-aws-kms-key-id":
-            Schema.toCodecStringTree(UploadPartCopyOutput.fields.SSEKMSKeyId),
+            Fx.Schema.toCodecStringTree(
+              Schemas.UploadPartCopyOutput.fields.SSEKMSKeyId,
+            ),
         },
       },
       {
@@ -13052,13 +6022,12 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
     greedyLabelIndex: 1,
     method: "PUT",
     path: "/:Bucket/:Key",
-    headers: {},
-    idempotencyTokens: [],
-    pagination: {},
     requestFields: {
-      params: CopyObjectRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
+      params: Schemas.CopyObjectRequest.mapFields(
+        Fx.Struct.pick(["Bucket", "Key"]),
+      ),
       headers: aws.prefixHeaders(
-        CopyObjectRequest.mapFields(
+        Schemas.CopyObjectRequest.mapFields(
           Fx.Struct.pick([
             "GrantReadACP",
             "ObjectLockLegalHoldStatus",
@@ -13106,7 +6075,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
             "WebsiteRedirectLocation",
           ]),
         ).pipe(
-          Schema.encodeKeys({
+          Fx.Schema.encodeKeys({
             GrantReadACP: "x-amz-grant-read-acp",
             ObjectLockLegalHoldStatus: "x-amz-object-lock-legal-hold",
             ContentType: "Content-Type",
@@ -13160,8 +6129,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           }),
         ),
         "x-amz-meta-",
-        CopyObjectRequest.fields.Metadata.schema,
-        CopyObjectRequest.mapFields(
+        Schemas.CopyObjectRequest.fields.Metadata.schema,
+        Schemas.CopyObjectRequest.mapFields(
           Fx.Struct.pick([
             "GrantReadACP",
             "ObjectLockLegalHoldStatus",
@@ -13226,68 +6195,54 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
       },
       successBody: "application/xml",
       status: 200,
-      body: false,
     },
-    input: CopyObjectRequest,
-    output: CopyObjectOutput.pipe(
+    input: Schemas.CopyObjectRequest,
+    output: Schemas.CopyObjectOutput.pipe(
       HttpApiSchema.encodeToWithHeaders(
         {
-          body: awsRestXmlOutput(
-            CopyObjectOutput.mapFields(
+          body: AwsXml.awsRestXmlPayload(
+            "CopyObjectResult",
+            "CopyObjectResult",
+            Schemas.CopyObjectOutput.mapFields(
               Fx.Struct.pick(["CopyObjectResult"]),
-            ).mapFields(
-              Fx.Struct.evolve({
-                CopyObjectResult: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema,
-                    ]),
-                  ),
-              }),
             ),
+            false,
           ),
           headers: {
-            "x-amz-version-id": Schema.toCodecStringTree(
-              CopyObjectOutput.fields.VersionId,
+            "x-amz-version-id": Fx.Schema.toCodecStringTree(
+              Schemas.CopyObjectOutput.fields.VersionId,
             ),
             "x-amz-server-side-encryption-customer-algorithm":
-              Schema.toCodecStringTree(
-                CopyObjectOutput.fields.SSECustomerAlgorithm,
+              Fx.Schema.toCodecStringTree(
+                Schemas.CopyObjectOutput.fields.SSECustomerAlgorithm,
               ),
             "x-amz-server-side-encryption-bucket-key-enabled":
-              Schema.toCodecStringTree(
-                CopyObjectOutput.fields.BucketKeyEnabled,
+              Fx.Schema.toCodecStringTree(
+                Schemas.CopyObjectOutput.fields.BucketKeyEnabled,
               ),
-            "x-amz-request-charged": Schema.toCodecStringTree(
-              CopyObjectOutput.fields.RequestCharged,
+            "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+              Schemas.CopyObjectOutput.fields.RequestCharged,
             ),
-            "x-amz-copy-source-version-id": Schema.toCodecStringTree(
-              CopyObjectOutput.fields.CopySourceVersionId,
+            "x-amz-copy-source-version-id": Fx.Schema.toCodecStringTree(
+              Schemas.CopyObjectOutput.fields.CopySourceVersionId,
             ),
-            "x-amz-server-side-encryption-context": Schema.toCodecStringTree(
-              CopyObjectOutput.fields.SSEKMSEncryptionContext,
+            "x-amz-server-side-encryption-context": Fx.Schema.toCodecStringTree(
+              Schemas.CopyObjectOutput.fields.SSEKMSEncryptionContext,
             ),
-            "x-amz-expiration": Schema.toCodecStringTree(
-              CopyObjectOutput.fields.Expiration,
+            "x-amz-expiration": Fx.Schema.toCodecStringTree(
+              Schemas.CopyObjectOutput.fields.Expiration,
             ),
-            "x-amz-server-side-encryption": Schema.toCodecStringTree(
-              CopyObjectOutput.fields.ServerSideEncryption,
+            "x-amz-server-side-encryption": Fx.Schema.toCodecStringTree(
+              Schemas.CopyObjectOutput.fields.ServerSideEncryption,
             ),
             "x-amz-server-side-encryption-customer-key-md5":
-              Schema.toCodecStringTree(
-                CopyObjectOutput.fields.SSECustomerKeyMD5,
+              Fx.Schema.toCodecStringTree(
+                Schemas.CopyObjectOutput.fields.SSECustomerKeyMD5,
               ),
             "x-amz-server-side-encryption-aws-kms-key-id":
-              Schema.toCodecStringTree(CopyObjectOutput.fields.SSEKMSKeyId),
+              Fx.Schema.toCodecStringTree(
+                Schemas.CopyObjectOutput.fields.SSEKMSKeyId,
+              ),
           },
         },
         {
@@ -13339,15 +6294,12 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
     greedyLabelIndex: 1,
     method: "POST",
     path: "/:Bucket/:Key",
-    headers: {},
-    idempotencyTokens: [],
-    pagination: {},
     requestFields: {
-      params: CreateMultipartUploadRequest.mapFields(
+      params: Schemas.CreateMultipartUploadRequest.mapFields(
         Fx.Struct.pick(["Bucket", "Key"]),
       ),
       headers: aws.prefixHeaders(
-        CreateMultipartUploadRequest.mapFields(
+        Schemas.CreateMultipartUploadRequest.mapFields(
           Fx.Struct.pick([
             "GrantReadACP",
             "ObjectLockLegalHoldStatus",
@@ -13382,7 +6334,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
             "WebsiteRedirectLocation",
           ]),
         ).pipe(
-          Schema.encodeKeys({
+          Fx.Schema.encodeKeys({
             GrantReadACP: "x-amz-grant-read-acp",
             ObjectLockLegalHoldStatus: "x-amz-object-lock-legal-hold",
             ContentType: "Content-Type",
@@ -13419,8 +6371,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           }),
         ),
         "x-amz-meta-",
-        CreateMultipartUploadRequest.fields.Metadata.schema,
-        CreateMultipartUploadRequest.mapFields(
+        Schemas.CreateMultipartUploadRequest.fields.Metadata.schema,
+        Schemas.CreateMultipartUploadRequest.mapFields(
           Fx.Struct.pick([
             "GrantReadACP",
             "ObjectLockLegalHoldStatus",
@@ -13472,84 +6424,57 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
       },
       successBody: "application/xml",
       status: 200,
-      body: false,
     },
-    input: CreateMultipartUploadRequest,
-    output: CreateMultipartUploadOutput.pipe(
+    input: Schemas.CreateMultipartUploadRequest,
+    output: Schemas.CreateMultipartUploadOutput.pipe(
       HttpApiSchema.encodeToWithHeaders(
         {
-          body: awsRestXmlOutput(
-            Schema.Struct({
-              InitiateMultipartUploadResult: Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(
-                      CreateMultipartUploadOutput.mapFields(
-                        Fx.Struct.pick(["UploadId", "Bucket", "Key"]),
-                      ),
-                    ),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                CreateMultipartUploadOutput.mapFields(
-                  Fx.Struct.pick(["UploadId", "Bucket", "Key"]),
-                ),
-              ]),
-            }).pipe(
-              Schema.decodeTo(
-                CreateMultipartUploadOutput.mapFields(
-                  Fx.Struct.pick(["UploadId", "Bucket", "Key"]),
-                ),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ InitiateMultipartUploadResult: content }) =>
-                    content,
-                  encode: (content) => ({
-                    InitiateMultipartUploadResult: content,
-                  }),
-                }),
-              ),
-            ),
+          body: AwsXml.awsRestXmlDocument(
+            "InitiateMultipartUploadResult",
+            Schemas.CreateMultipartUploadOutput.xmlFields([
+              "UploadId",
+              "Bucket",
+              "Key",
+            ]),
           ),
           headers: {
-            "x-amz-abort-rule-id": Schema.toCodecStringTree(
-              CreateMultipartUploadOutput.fields.AbortRuleId,
+            "x-amz-abort-rule-id": Fx.Schema.toCodecStringTree(
+              Schemas.CreateMultipartUploadOutput.fields.AbortRuleId,
             ),
-            "x-amz-checksum-algorithm": Schema.toCodecStringTree(
-              CreateMultipartUploadOutput.fields.ChecksumAlgorithm,
+            "x-amz-checksum-algorithm": Fx.Schema.toCodecStringTree(
+              Schemas.CreateMultipartUploadOutput.fields.ChecksumAlgorithm,
             ),
-            "x-amz-abort-date": Schema.toCodecStringTree(
-              CreateMultipartUploadOutput.fields.AbortDate,
+            "x-amz-abort-date": Fx.Schema.toCodecStringTree(
+              Schemas.CreateMultipartUploadOutput.fields.AbortDate,
             ),
-            "x-amz-checksum-type": Schema.toCodecStringTree(
-              CreateMultipartUploadOutput.fields.ChecksumType,
+            "x-amz-checksum-type": Fx.Schema.toCodecStringTree(
+              Schemas.CreateMultipartUploadOutput.fields.ChecksumType,
             ),
             "x-amz-server-side-encryption-customer-algorithm":
-              Schema.toCodecStringTree(
-                CreateMultipartUploadOutput.fields.SSECustomerAlgorithm,
+              Fx.Schema.toCodecStringTree(
+                Schemas.CreateMultipartUploadOutput.fields.SSECustomerAlgorithm,
               ),
             "x-amz-server-side-encryption-bucket-key-enabled":
-              Schema.toCodecStringTree(
-                CreateMultipartUploadOutput.fields.BucketKeyEnabled,
+              Fx.Schema.toCodecStringTree(
+                Schemas.CreateMultipartUploadOutput.fields.BucketKeyEnabled,
               ),
-            "x-amz-request-charged": Schema.toCodecStringTree(
-              CreateMultipartUploadOutput.fields.RequestCharged,
+            "x-amz-request-charged": Fx.Schema.toCodecStringTree(
+              Schemas.CreateMultipartUploadOutput.fields.RequestCharged,
             ),
-            "x-amz-server-side-encryption-context": Schema.toCodecStringTree(
-              CreateMultipartUploadOutput.fields.SSEKMSEncryptionContext,
+            "x-amz-server-side-encryption-context": Fx.Schema.toCodecStringTree(
+              Schemas.CreateMultipartUploadOutput.fields
+                .SSEKMSEncryptionContext,
             ),
-            "x-amz-server-side-encryption": Schema.toCodecStringTree(
-              CreateMultipartUploadOutput.fields.ServerSideEncryption,
+            "x-amz-server-side-encryption": Fx.Schema.toCodecStringTree(
+              Schemas.CreateMultipartUploadOutput.fields.ServerSideEncryption,
             ),
             "x-amz-server-side-encryption-customer-key-md5":
-              Schema.toCodecStringTree(
-                CreateMultipartUploadOutput.fields.SSECustomerKeyMD5,
+              Fx.Schema.toCodecStringTree(
+                Schemas.CreateMultipartUploadOutput.fields.SSECustomerKeyMD5,
               ),
             "x-amz-server-side-encryption-aws-kms-key-id":
-              Schema.toCodecStringTree(
-                CreateMultipartUploadOutput.fields.SSEKMSKeyId,
+              Fx.Schema.toCodecStringTree(
+                Schemas.CreateMultipartUploadOutput.fields.SSEKMSKeyId,
               ),
           },
         },
@@ -13604,12 +6529,11 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
     greedyLabelIndex: 1,
     method: "GET",
     path: "/:Bucket/:Key",
-    headers: {},
-    idempotencyTokens: [],
-    pagination: {},
     requestFields: {
-      params: GetObjectRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-      query: GetObjectRequest.mapFields(
+      params: Schemas.GetObjectRequest.mapFields(
+        Fx.Struct.pick(["Bucket", "Key"]),
+      ),
+      query: Schemas.GetObjectRequest.mapFields(
         Fx.Struct.pick([
           "VersionId",
           "ResponseContentDisposition",
@@ -13621,7 +6545,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           "ResponseContentLanguage",
         ]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           VersionId: "versionId",
           ResponseContentDisposition: "response-content-disposition",
           PartNumber: "partNumber",
@@ -13632,7 +6556,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           ResponseContentLanguage: "response-content-language",
         }),
       ),
-      headers: GetObjectRequest.mapFields(
+      headers: Schemas.GetObjectRequest.mapFields(
         Fx.Struct.pick([
           "IfModifiedSince",
           "IfMatch",
@@ -13647,7 +6571,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           IfModifiedSince: "If-Modified-Since",
           IfMatch: "If-Match",
           ChecksumMode: "x-amz-checksum-mode",
@@ -13668,13 +6592,12 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
       },
       successBody: "stream",
       status: 200,
-      body: false,
     },
-    input: GetObjectRequest,
+    input: Schemas.GetObjectRequest,
     output: HttpApiSchema.WithHeaders(
       HttpApiSchema.StreamUint8Array(),
       aws.prefixHeaders(
-        GetObjectOutput.mapFields(
+        Schemas.GetObjectOutput.mapFields(
           Fx.Struct.pick([
             "ObjectLockLegalHoldStatus",
             "ContentRange",
@@ -13722,7 +6645,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
             "WebsiteRedirectLocation",
           ]),
         ).pipe(
-          Schema.encodeKeys({
+          Fx.Schema.encodeKeys({
             ObjectLockLegalHoldStatus: "x-amz-object-lock-legal-hold",
             ContentRange: "content-range",
             ContentType: "content-type",
@@ -13773,8 +6696,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           }),
         ),
         "x-amz-meta-",
-        GetObjectOutput.fields.Metadata.schema,
-        GetObjectOutput.mapFields(
+        Schemas.GetObjectOutput.fields.Metadata.schema,
+        Schemas.GetObjectOutput.mapFields(
           Fx.Struct.pick([
             "ObjectLockLegalHoldStatus",
             "ContentRange",
@@ -13840,12 +6763,11 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
     greedyLabelIndex: 1,
     method: "HEAD",
     path: "/:Bucket/:Key",
-    headers: {},
-    idempotencyTokens: [],
-    pagination: {},
     requestFields: {
-      params: HeadObjectRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
-      query: HeadObjectRequest.mapFields(
+      params: Schemas.HeadObjectRequest.mapFields(
+        Fx.Struct.pick(["Bucket", "Key"]),
+      ),
+      query: Schemas.HeadObjectRequest.mapFields(
         Fx.Struct.pick([
           "VersionId",
           "ResponseContentDisposition",
@@ -13857,7 +6779,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           "ResponseContentLanguage",
         ]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           VersionId: "versionId",
           ResponseContentDisposition: "response-content-disposition",
           PartNumber: "partNumber",
@@ -13868,7 +6790,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           ResponseContentLanguage: "response-content-language",
         }),
       ),
-      headers: HeadObjectRequest.mapFields(
+      headers: Schemas.HeadObjectRequest.mapFields(
         Fx.Struct.pick([
           "IfModifiedSince",
           "IfMatch",
@@ -13883,7 +6805,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        Schema.encodeKeys({
+        Fx.Schema.encodeKeys({
           IfModifiedSince: "If-Modified-Since",
           IfMatch: "If-Match",
           ChecksumMode: "x-amz-checksum-mode",
@@ -13902,13 +6824,12 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
       query: {},
       successBody: "headers",
       status: 200,
-      body: false,
     },
-    input: HeadObjectRequest,
-    output: Schema.Struct({
+    input: Schemas.HeadObjectRequest,
+    output: Fx.Schema.Struct({
       body: HttpApiSchema.Empty(200),
       headers: aws.prefixHeaders(
-        HeadObjectOutput.mapFields(
+        Schemas.HeadObjectOutput.mapFields(
           Fx.Struct.pick([
             "ObjectLockLegalHoldStatus",
             "ContentType",
@@ -13957,7 +6878,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
             "WebsiteRedirectLocation",
           ]),
         ).pipe(
-          Schema.encodeKeys({
+          Fx.Schema.encodeKeys({
             ObjectLockLegalHoldStatus: "x-amz-object-lock-legal-hold",
             ContentType: "content-type",
             ContentRange: "content-range",
@@ -14009,8 +6930,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           }),
         ),
         "x-amz-meta-",
-        HeadObjectOutput.fields.Metadata.schema,
-        HeadObjectOutput.mapFields(
+        Schemas.HeadObjectOutput.fields.Metadata.schema,
+        Schemas.HeadObjectOutput.mapFields(
           Fx.Struct.pick([
             "ObjectLockLegalHoldStatus",
             "ContentType",
@@ -14070,8 +6991,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
         },
       ),
     }).pipe(
-      Schema.decodeTo(
-        Schema.toType(HeadObjectOutput),
+      Fx.Schema.decodeTo(
+        Fx.Schema.toType(Schemas.HeadObjectOutput),
         Fx.SchemaTransformation.transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
@@ -14085,13 +7006,12 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
     greedyLabelIndex: 1,
     method: "PUT",
     path: "/:Bucket/:Key",
-    headers: {},
-    idempotencyTokens: [],
-    pagination: {},
     requestFields: {
-      params: PutObjectRequest.mapFields(Fx.Struct.pick(["Bucket", "Key"])),
+      params: Schemas.PutObjectRequest.mapFields(
+        Fx.Struct.pick(["Bucket", "Key"]),
+      ),
       headers: aws.prefixHeaders(
-        PutObjectRequest.mapFields(
+        Schemas.PutObjectRequest.mapFields(
           Fx.Struct.pick([
             "GrantReadACP",
             "ContentType",
@@ -14140,7 +7060,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
             "ChecksumXXHASH64",
           ]),
         ).pipe(
-          Schema.encodeKeys({
+          Fx.Schema.encodeKeys({
             GrantReadACP: "x-amz-grant-read-acp",
             ContentType: "Content-Type",
             ObjectLockEventHoldDurationYears:
@@ -14191,8 +7111,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           }),
         ),
         "x-amz-meta-",
-        PutObjectRequest.fields.Metadata.schema,
-        PutObjectRequest.mapFields(
+        Schemas.PutObjectRequest.fields.Metadata.schema,
+        Schemas.PutObjectRequest.mapFields(
           Fx.Struct.pick([
             "GrantReadACP",
             "ContentType",
@@ -14251,26 +7171,26 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           }),
         },
       ),
-      payload: PutObjectRequest.mapFields(Fx.Struct.pick(["Body"]))
+      payload: Schemas.PutObjectRequest.mapFields(Fx.Struct.pick(["Body"]))
         .mapFields(
-          Fx.Struct.assign({ Body: Schema.optionalKey(Schema.Uint8Array) }),
+          Fx.Struct.assign({
+            Body: Fx.Schema.optionalKey(Fx.Schema.Uint8Array),
+          }),
         )
         .pipe(
-          Schema.encodeTo(Schema.Uint8Array, {
+          Fx.Schema.encodeTo(Fx.Schema.Uint8Array, {
             encode: Fx.SchemaGetter.transform(
               (value) => value.Body ?? new Uint8Array(),
             ),
             decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
           }),
-        )
-        .pipe(
           HttpApiSchema.asUint8Array({
             contentType: "application/octet-stream",
           }),
         ),
       streamPayload: {
         member: "Body",
-        input: PutObjectRequest.mapFields(Fx.Struct.pick(["Body"])),
+        input: Schemas.PutObjectRequest.mapFields(Fx.Struct.pick(["Body"])),
         schema: HttpApiSchema.StreamUint8Array({
           contentType: "application/octet-stream",
         }),
@@ -14282,13 +7202,12 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
       },
       successBody: "headers",
       status: 200,
-      body: true,
     },
-    input: PutObjectRequest,
-    output: Schema.Struct({
+    input: Schemas.PutObjectRequest,
+    output: Fx.Schema.Struct({
       body: HttpApiSchema.Empty(200),
-      headers: Schema.toCodecStringTree(
-        PutObjectOutput.mapFields(
+      headers: Fx.Schema.toCodecStringTree(
+        Schemas.PutObjectOutput.mapFields(
           Fx.Struct.pick([
             "VersionId",
             "Size",
@@ -14314,7 +7233,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
             "ChecksumXXHASH64",
           ]),
         ).pipe(
-          Schema.encodeKeys({
+          Fx.Schema.encodeKeys({
             VersionId: "x-amz-version-id",
             Size: "x-amz-object-size",
             ChecksumSHA1: "x-amz-checksum-sha1",
@@ -14342,8 +7261,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
         ),
       ),
     }).pipe(
-      Schema.decodeTo(
-        Schema.toType(PutObjectOutput),
+      Fx.Schema.decodeTo(
+        Fx.Schema.toType(Schemas.PutObjectOutput),
         Fx.SchemaTransformation.transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
@@ -14362,12 +7281,9 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
     name: "WriteGetObjectResponse",
     method: "POST",
     path: "/WriteGetObjectResponse",
-    headers: {},
-    idempotencyTokens: [],
-    pagination: {},
     requestFields: {
       headers: aws.prefixHeaders(
-        WriteGetObjectResponseRequest.mapFields(
+        Schemas.WriteGetObjectResponseRequest.mapFields(
           Fx.Struct.pick([
             "ObjectLockLegalHoldStatus",
             "ContentRange",
@@ -14415,7 +7331,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
             "ChecksumXXHASH64",
           ]),
         ).pipe(
-          Schema.encodeKeys({
+          Fx.Schema.encodeKeys({
             ObjectLockLegalHoldStatus:
               "x-amz-fwd-header-x-amz-object-lock-legal-hold",
             ContentRange: "x-amz-fwd-header-Content-Range",
@@ -14470,8 +7386,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           }),
         ),
         "x-amz-meta-",
-        WriteGetObjectResponseRequest.fields.Metadata.schema,
-        WriteGetObjectResponseRequest.mapFields(
+        Schemas.WriteGetObjectResponseRequest.fields.Metadata.schema,
+        Schemas.WriteGetObjectResponseRequest.mapFields(
           Fx.Struct.pick([
             "ObjectLockLegalHoldStatus",
             "ContentRange",
@@ -14529,26 +7445,28 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
           }),
         },
       ),
-      payload: WriteGetObjectResponseRequest.mapFields(Fx.Struct.pick(["Body"]))
+      payload: Schemas.WriteGetObjectResponseRequest.mapFields(
+        Fx.Struct.pick(["Body"]),
+      )
         .mapFields(
-          Fx.Struct.assign({ Body: Schema.optionalKey(Schema.Uint8Array) }),
+          Fx.Struct.assign({
+            Body: Fx.Schema.optionalKey(Fx.Schema.Uint8Array),
+          }),
         )
         .pipe(
-          Schema.encodeTo(Schema.Uint8Array, {
+          Fx.Schema.encodeTo(Fx.Schema.Uint8Array, {
             encode: Fx.SchemaGetter.transform(
               (value) => value.Body ?? new Uint8Array(),
             ),
             decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
           }),
-        )
-        .pipe(
           HttpApiSchema.asUint8Array({
             contentType: "application/octet-stream",
           }),
         ),
       streamPayload: {
         member: "Body",
-        input: WriteGetObjectResponseRequest.mapFields(
+        input: Schemas.WriteGetObjectResponseRequest.mapFields(
           Fx.Struct.pick(["Body"]),
         ),
         schema: HttpApiSchema.StreamUint8Array({
@@ -14560,9 +7478,8 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
       query: {},
       successBody: "empty",
       status: 200,
-      body: true,
     },
-    input: WriteGetObjectResponseRequest,
+    input: Schemas.WriteGetObjectResponseRequest,
     output: HttpApiSchema.Empty(200),
     errors: [],
   } as const;
@@ -14861,118 +7778,34 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
     /** This operation is not supported for directory buckets. Reading the stream starts the request. Stop reading to release the response. */
     selectObjectContent: bindEventStreamOperation(
       selectObjectContentOperation,
-      Schema.Union([
-        Schema.Struct({
-          eventType: Schema.Literal("Records"),
-          payload:
-            SelectObjectContentOutput.fields.Payload.schema.members[0].fields
-              .Records.fields.Payload.schema,
+      Fx.Schema.Union([
+        Fx.Schema.Struct({
+          eventType: Fx.Schema.Literal("Cont"),
+          payload: Fx.Schema.Uint8Array,
         }),
-        Schema.Struct({
-          eventType: Schema.Literal("Stats"),
-          payload: awsRestXmlEventPayload(
-            Schema.Struct({
-              Stats: Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(
-                      SelectObjectContentOutput.fields.Payload.schema.members[1]
-                        .fields.Stats.fields.Details.schema,
-                    ),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                SelectObjectContentOutput.fields.Payload.schema.members[1].fields.Stats.fields.Details.schema.mapFields(
-                  Fx.Struct.evolve({
-                    BytesScanned: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    BytesProcessed: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    BytesReturned: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                  }),
-                ),
-              ]),
-            }).pipe(
-              Schema.decodeTo(
-                SelectObjectContentOutput.fields.Payload.schema.members[1]
-                  .fields.Stats.fields.Details.schema,
-                Fx.SchemaTransformation.transform({
-                  decode: ({ Stats: content }) => content,
-                  encode: (content) => ({
-                    Stats: content,
-                  }),
-                }),
-              ),
-            ),
+        Fx.Schema.Struct({
+          eventType: Fx.Schema.Literal("End"),
+          payload: Fx.Schema.Uint8Array,
+        }),
+        Fx.Schema.Struct({
+          eventType: Fx.Schema.Literal("Progress"),
+          payload: AwsXml.awsRestXmlStructuredEvent(
+            "Progress",
+            Schemas.ProgressEvent.fields.Details.schema,
           ),
         }),
-        Schema.Struct({
-          eventType: Schema.Literal("Progress"),
-          payload: awsRestXmlEventPayload(
-            Schema.Struct({
-              Progress: Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(
-                      SelectObjectContentOutput.fields.Payload.schema.members[2]
-                        .fields.Progress.fields.Details.schema,
-                    ),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                SelectObjectContentOutput.fields.Payload.schema.members[2].fields.Progress.fields.Details.schema.mapFields(
-                  Fx.Struct.evolve({
-                    BytesScanned: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    BytesProcessed: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    BytesReturned: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                  }),
-                ),
-              ]),
-            }).pipe(
-              Schema.decodeTo(
-                SelectObjectContentOutput.fields.Payload.schema.members[2]
-                  .fields.Progress.fields.Details.schema,
-                Fx.SchemaTransformation.transform({
-                  decode: ({ Progress: content }) => content,
-                  encode: (content) => ({
-                    Progress: content,
-                  }),
-                }),
-              ),
-            ),
+        Fx.Schema.Struct({
+          eventType: Fx.Schema.Literal("Records"),
+          payload: Schemas.RecordsEvent.fields.Payload.schema,
+        }),
+        Fx.Schema.Struct({
+          eventType: Fx.Schema.Literal("Stats"),
+          payload: AwsXml.awsRestXmlStructuredEvent(
+            "Stats",
+            Schemas.StatsEvent.fields.Details.schema,
           ),
         }),
-        Schema.Struct({
-          eventType: Schema.Literal("Cont"),
-          payload: Schema.Uint8Array,
-        }),
-        Schema.Struct({
-          eventType: Schema.Literal("End"),
-          payload: Schema.Uint8Array,
-        }),
-      ]).pipe(Schema.toTaggedUnion("eventType")),
+      ]).pipe(Fx.Schema.toTaggedUnion("eventType")),
     ),
     /** Updates the annotation table configuration for an Amazon S3 bucket's metadata configuration. Use this operation to enable or disable the annotation table, or to update its associated IAM role. Success means AWS accepted the request. */
     updateBucketMetadataAnnotationTableConfiguration: bindOperation(

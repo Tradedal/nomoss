@@ -15,6 +15,7 @@ import {
   Tuple,
 } from "effect";
 import { ts } from "ts-morph";
+import { awsClientEntryModule } from "../awsClientPackages.js";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
 import {
   access,
@@ -119,22 +120,14 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           literal(module),
         );
 
-      const exportFrom = (module: string) =>
-        factory.createExportDeclaration(
-          undefined,
-          false,
-          undefined,
-          literal(module),
-        );
-
       const httpApiSchemaImport = namedImport("effect/http-api", [
         "HttpApiSchema",
       ]);
-      const emptyRpcOutputImport = namedImport("@nomoss/aws/http-operation", [
+      const emptyRpcOutputImport = namedImport("@nomoss/aws/json-codecs", [
         "awsJsonRpcEmptyOutput",
       ]);
       const xmlOutputImport = namespaceImport(
-        "@nomoss/aws/http-operation",
+        "@nomoss/aws/rest-xml-codecs",
         "AwsXml",
       );
       const queryShapes = identifier("queryShapes");
@@ -432,17 +425,18 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         const events = Option.fromUndefinedOr(operation.xml).pipe(
           Option.map(({ response }) => response),
           Option.filter((response) => response._tag === "EventStream"),
-          Option.map(({ event }) =>
-            xmlResponses.eventUnionExpression(outputSchema, event),
+          Option.map(({ events }) =>
+            xmlResponses.eventUnionExpression(events, schemaNames),
           ),
         );
         const imports = Arr.appendAll(
           response.imports,
           Arr.getSomes([
-            events.pipe(
-              Option.map(({ imports }) => imports),
-              Option.filter((names) => Arr.isReadonlyArrayNonEmpty(names)),
-              Option.map(() => xmlOutputImport),
+            Option.liftPredicate(
+              xmlOutputImport,
+              () =>
+                Option.exists(xmlRequest, ({ usesXml }) => usesXml) ||
+                Option.exists(events, ({ usesXml }) => usesXml),
             ),
             Option.liftPredicate(
               httpApiSchemaImport,
@@ -464,26 +458,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           declaration,
           requiresClient,
           imports,
-          xmlWriter: Option.exists(xmlRequest, ({ xmlWriter }) => xmlWriter),
           method,
-        };
-      };
-
-      const xmlWriterDeclaration = () => {
-        const options = jsonExpression({
-          ignoreAttributes: false,
-          attributeNamePrefix: "@_",
-        });
-
-        const writer = factory.createNewExpression(
-          identifier("XMLBuilder"),
-          undefined,
-          [options],
-        );
-
-        return {
-          declaration: constant("xmlRequestWriter", writer),
-          imports: namedImport("fast-xml-parser", ["XMLBuilder"]),
         };
       };
 
@@ -547,11 +522,6 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           ),
         );
 
-        const xmlWriter = Option.liftPredicate(
-          plans,
-          Arr.some(({ xmlWriter }) => xmlWriter),
-        ).pipe(Option.map(xmlWriterDeclaration), Option.toArray);
-
         const [clientOperations, moduleOperations] = Arr.partition(
           plans,
           ({ declaration, requiresClient }) =>
@@ -561,16 +531,11 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             ),
         );
 
-        const declarations = Arr.flatten([
-          errorCatalog,
-          Arr.map(xmlWriter, ({ declaration }) => declaration),
-          moduleOperations,
-        ]);
+        const declarations = Arr.flatten([errorCatalog, moduleOperations]);
 
         const imports = pipe(
           plans,
           Arr.flatMap(({ imports }) => imports),
-          Arr.appendAll(Arr.map(xmlWriter, ({ imports }) => imports)),
           Arr.dedupe,
         );
 
@@ -663,7 +628,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       /**
        * The defineClientModule method keeps a shared schema in one module even
        * when an operation uses it for both request and response validation.
-       * The entry reexports those schemas using the names assigned by Effect.
+       * The client binds each operation to that declaration by its Effect name.
        *
        * @see Effect Codegen (Module.addSchemas)
        */
@@ -737,14 +702,12 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
                 declarations: [serviceDefinition],
               },
             ],
-            entryExports: [exportFrom("./service.js")],
             declarations: [],
             imports: [namedImport("./service.js", [serviceIdentifier])],
           })),
           Match.orElse(() => ({
-            entryExports: [],
-            declarations: [serviceDefinition],
             dependencies: [],
+            declarations: [serviceDefinition],
             imports: [serviceImport],
           })),
         );
@@ -756,19 +719,19 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             factory.createTypeReferenceNode("AwsQueryShapes"),
           ),
         );
-        const declarations = Arr.flatten([
-          files.declarations,
-          Option.toArray(query),
-          plan.declarations,
-          [
-            clientDeclaration(
-              serviceName,
-              serviceIdentifier,
-              plan.clientOperations,
-              plan.methods,
-            ),
-          ],
-        ]);
+        const declarations = Arr.append(
+          Arr.flatten([
+            files.declarations,
+            Option.toArray(query),
+            plan.declarations,
+          ]),
+          clientDeclaration(
+            serviceName,
+            serviceIdentifier,
+            plan.clientOperations,
+            plan.methods,
+          ),
+        );
         const imports = Arr.flatten([
           [
             namespaceImport("effect", "Fx"),
@@ -785,15 +748,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         ]);
 
         const definition: ClientModuleDefinition = {
-          entry: {
-            name: "index.ts",
-            imports: [],
-            declarations: [
-              exportFrom("./schemas.js"),
-              exportFrom("./client.js"),
-              ...files.entryExports,
-            ],
-          },
+          entry: { name: `${awsClientEntryModule}.ts`, imports, declarations },
           dependencies: [
             {
               name: "schemas.ts",
@@ -802,7 +757,6 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               declarations: [],
             },
             ...files.dependencies,
-            { name: "client.ts", imports, declarations },
           ],
         };
 

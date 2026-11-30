@@ -6,7 +6,6 @@ import {
   Match,
   Option,
   Record,
-  Result,
   Tuple,
 } from "effect";
 import { ts } from "ts-morph";
@@ -21,12 +20,7 @@ import {
 } from "../codegen/typeScriptNodes.js";
 import type { AwsOpenApiDocument, AwsOpenApiInvocation } from "./model.js";
 import { AwsOperationDefinition } from "./operationDefinition.js";
-import {
-  matchXmlSchema,
-  type RestXmlOperation,
-  type XmlRequest,
-  type XmlSchema,
-} from "./restXmlModelReader.js";
+import type { RestXmlOperation, XmlRequest } from "./restXmlModelReader.js";
 
 /**
  * The AwsHttpRequestDefinition service keeps a member's constraints when
@@ -43,13 +37,14 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
       const operations = yield* AwsOperationDefinition;
 
       const factory = ts.factory;
+      const effectSchema = access("Fx", "Schema");
       const struct = access("Fx", "Struct");
       const getter = access("Fx", "SchemaGetter");
 
-      const inputStruct = (input: string, withRest: boolean) =>
+      const inputStruct = (input: ts.Expression, withRest: boolean) =>
         Match.value(withRest).pipe(
           Match.when(true, () => access(input, "schema")),
-          Match.orElse(() => identifier(input)),
+          Match.orElse(() => input),
         );
 
       /**
@@ -79,7 +74,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
        * @see Smithy IDL, HTTP bindings (httpLabel, httpQuery and httpHeader)
        */
       const requestFieldSchemas = (
-        input: string,
+        input: ts.Expression,
         bindings: Readonly<
           Record<string, { readonly location: string; readonly name: string }>
         >,
@@ -114,7 +109,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
               Match.when({ slot: "payload", body: false }, () => Option.none()),
               Match.when({ slot: "payload", empty: true }, () =>
                 Option.some(
-                  call(access("Schema", "Struct"), [
+                  call(access(effectSchema, "Struct"), [
                     factory.createObjectLiteralExpression(),
                   ]),
                 ),
@@ -143,7 +138,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
                     Match.when(true, () => picked),
                     Match.orElse(() =>
                       call(access(picked, "pipe"), [
-                        call(access("Schema", "encodeKeys"), [
+                        call(access(effectSchema, "encodeKeys"), [
                           jsonExpression(wireNames),
                         ]),
                       ]),
@@ -169,12 +164,12 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         );
 
       const restXmlFieldSchemas = (
-        operation: AwsOpenApiInvocation,
+        input: ts.Expression,
         { bindings, requestPrefixHeaders }: RestXmlOperation,
         withRest: boolean,
       ) => {
         const fields = requestFieldSchemas(
-          operation.input,
+          input,
           bindings.request,
           false,
           withRest,
@@ -185,7 +180,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           onSome: (prefixHeaders) => {
             const ordinary =
               fields.headers ??
-              call(access("Schema", "Struct"), [
+              call(access(effectSchema, "Struct"), [
                 factory.createObjectLiteralExpression(),
               ]);
             const members = Record.keys(
@@ -195,7 +190,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
               ),
             );
             const headers = operations.prefixHeaders(
-              inputStruct(operation.input, withRest),
+              inputStruct(input, withRest),
               ordinary,
               members,
               prefixHeaders,
@@ -217,6 +212,8 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         source: ts.Expression,
         target: ts.Expression,
         encode: ts.Expression,
+        format: "asText" | "asUint8Array",
+        contentType: string,
       ) => {
         const encoder = call(access(getter, "transform"), [
           expressionArrow("value", encode),
@@ -240,184 +237,57 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         );
 
         return call(access(source, "pipe"), [
-          call(access("Schema", "encodeTo"), [target, transform]),
+          call(access(effectSchema, "encodeTo"), [target, transform]),
+          call(access("HttpApiSchema", format), [
+            jsonExpression({ contentType }),
+          ]),
         ]);
       };
 
-      const xmlRequestValue = (
-        shape: XmlSchema,
-        value: ts.Expression,
-      ): ts.Expression =>
-        matchXmlSchema<ts.Expression>(shape, {
-          scalar: () => value,
-          union: (variants) => {
-            const matcher = access("Fx", "Match");
-            const branches = Arr.map(variants, ({ key, value }) =>
-              call(access(matcher, "when"), [
-                factory.createObjectLiteralExpression([
-                  factory.createPropertyAssignment(
-                    literal(key),
-                    access(matcher, "any"),
-                  ),
-                ]),
-                expressionArrow(
-                  "variant",
-                  xmlRequestValue(value, identifier("variant")),
-                ),
-              ]),
-            );
-            const match = call(access(matcher, "value"), [value]);
-
-            return call(
-              access(match, "pipe"),
-              Arr.append(branches, access(matcher, "exhaustive")),
-            );
-          },
-          list: (name, item, flattened) => {
-            const entries = call(access(access("Fx", "Array"), "map"), [
-              value,
-              expressionArrow(
-                "item",
-                xmlRequestValue(item, identifier("item")),
-              ),
-            ]);
-
-            // A flattened list repeats the containing member's element name.
-            // For example, `<Tag>a</Tag><Tag>b</Tag>` has no list wrapper.
-            // See Smithy IDL, XML bindings (Flattened list serialization).
-            return Match.value(flattened).pipe(
-              Match.when(true, () => entries),
-              Match.orElse(() =>
-                factory.createObjectLiteralExpression([
-                  factory.createPropertyAssignment(literal(name), entries),
-                ]),
-              ),
-            );
-          },
-          map: (key, name, child, flattened) => {
-            const entry = identifier("entry");
-            const member = (index: number) =>
-              factory.createElementAccessExpression(entry, index);
-            const entries = call(access(access("Fx", "Array"), "map"), [
-              call(access(access("Fx", "Record"), "toEntries"), [value]),
-              expressionArrow(
-                entry,
-                factory.createObjectLiteralExpression([
-                  factory.createPropertyAssignment(literal(key), member(0)),
-                  factory.createPropertyAssignment(
-                    literal(name),
-                    xmlRequestValue(child, member(1)),
-                  ),
-                ]),
-              ),
-            ]);
-
-            return Match.value(flattened).pipe(
-              Match.when(true, () => entries),
-              Match.orElse(() =>
-                factory.createObjectLiteralExpression([
-                  property("entry", entries),
-                ]),
-              ),
-            );
-          },
-          structure: (members, namespace) =>
-            factory.createObjectLiteralExpression(
-              Arr.prependAll(
-                Arr.map(
-                  members,
-                  ({ key, name, optional, attribute, value: child }) => {
-                    const read = access(value, key);
-                    const contents = Match.value(optional).pipe(
-                      Match.when(true, () => optionalXmlMember(child, read)),
-                      Match.orElse(() => xmlRequestValue(child, read)),
-                    );
-                    const wireName = Match.value(attribute).pipe(
-                      Match.when(true, () => `@_${name}`),
-                      Match.orElse(() => name),
-                    );
-
-                    return factory.createPropertyAssignment(
-                      literal(wireName),
-                      contents,
-                    );
-                  },
-                ),
-                namespaceDeclarations(namespace),
-              ),
-              true,
-            ),
-        }).pipe(Result.getOrThrow);
-
-      /**
-       * The namespaceDeclarations helper gives XMLBuilder the namespace
-       * declaration needed by a modeled attribute such as `xsi:type`.
-       *
-       * @see Smithy XML bindings (XML namespaces); XMLBuilder (attributeNamePrefix).
-       */
-      const namespaceDeclarations = (
-        namespace: NonNullable<
-          NonNullable<AwsOpenApiInvocation["restXml"]>["requestXmlRoot"]
-        >["namespace"],
-      ) =>
-        Option.fromUndefinedOr(namespace).pipe(
-          Option.map(({ uri, prefix }) => {
-            const name = Option.fromUndefinedOr(prefix).pipe(
-              Option.map((prefix) => `@_xmlns:${prefix}`),
-              Option.getOrElse(() => "@_xmlns"),
-            );
-
-            return factory.createPropertyAssignment(
-              literal(name),
-              literal(uri),
-            );
-          }),
-          Option.toArray,
-        );
-
-      const optionalXmlMember = (shape: XmlSchema, read: ts.Expression) => {
-        const option = access("Fx", "Option");
-        const supplied = call(access(option, "fromUndefinedOr"), [read]);
-
-        const field = factory.createIdentifier("_field");
-        const encode = expressionArrow(field, xmlRequestValue(shape, field));
-        const encoded = call(access(option, "map"), [supplied, encode]);
-
-        return call(access(option, "getOrUndefined"), [encoded]);
-      };
-
-      /**
-       * The restXmlRequestFields helper uses the Smithy httpPayload member as the
-       * whole body. Other members still use their declared HTTP locations.
-       *
-       * @see AWS REST XML protocol (Content-Type)
-       * @see Effect Schema (encodeTo and toCodecStringTree)
-       */
+      // DO NOT INSERT MANUAL WALKTHOUGH BACK
+      // The compiled Effect schema supplies XML member encodings. Smithy supplies
+      // the root and namespace through HttpBindingIndex and xmlNamespace.
+      // See refs/smithy/docs/source-2.0/spec/protocol-traits.rst (XML bindings)
+      // and node_modules/effect/src/Schema.ts (toCodecStringTree).
       const restXmlRequestFields = (
-        operation: AwsOpenApiInvocation,
+        input: ts.Expression,
         xml: RestXmlOperation,
-        {
-          member,
-          required,
-          encoding,
-          contentType,
-        }: Extract<XmlRequest, { readonly _tag: "Payload" }>,
+        request: Exclude<XmlRequest, { readonly _tag: "Bindings" }>,
         withRest: boolean,
       ) => {
+        const members = jsonExpression(
+          Match.value(request).pipe(
+            Match.tag("Document", ({ members }) => members),
+            Match.tag("Payload", ({ member }) => [member]),
+            Match.exhaustive,
+          ),
+        );
+        const supportedLocations = Match.value(request._tag).pipe(
+          Match.when("Document", () => [
+            "LABEL",
+            "QUERY",
+            "HEADER",
+            "PREFIX_HEADERS",
+            "DOCUMENT",
+          ]),
+          Match.orElse(() => [
+            "LABEL",
+            "QUERY",
+            "HEADER",
+            "PREFIX_HEADERS",
+            "PAYLOAD",
+          ]),
+        );
+
         // A caller can omit a field with an unsupported binding. Supplying
         // one fails validation before the client sends an incomplete
         // request. See Smithy IDL, HTTP bindings (httpPayload).
         const unsupportedBindings = Arr.filter(
           Record.toEntries(xml.bindings.request),
-          ([, field]) =>
-            !Arr.contains(
-              ["LABEL", "QUERY", "HEADER", "PREFIX_HEADERS", "PAYLOAD"],
-              field.location,
-            ),
+          ([, field]) => !Arr.contains(supportedLocations, field.location),
         );
 
         const pick = access(struct, "pick");
-        const members = jsonExpression([member]);
         const selectPayload = call(pick, [members]);
 
         const payloadFields = Arr.match(unsupportedBindings, {
@@ -427,13 +297,13 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             const rejections = Arr.map(unsupportedBindings, ([name, field]) => {
               const expected = `an omitted ${name} because the ${field.location} binding is unsupported`;
               const reject = call(
-                access(access("Schema", "Never"), "annotate"),
+                access(access(effectSchema, "Never"), "annotate"),
                 [jsonExpression({ expected })],
               );
 
               return factory.createPropertyAssignment(
                 literal(name),
-                call(access("Schema", "optionalKey"), [reject]),
+                call(access(effectSchema, "optionalKey"), [reject]),
               );
             });
 
@@ -448,143 +318,159 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         });
 
         const selected = call(
-          access(inputStruct(operation.input, withRest), "mapFields"),
+          access(inputStruct(input, withRest), "mapFields"),
           [payloadFields],
         );
+        const stream = Match.value(request).pipe(
+          Match.when(
+            { _tag: "Payload", encoding: { _tag: "Bytes", streaming: true } },
+            ({ member, required }) => Option.some({ member, required }),
+          ),
+          Match.orElse(() => Option.none()),
+        );
+        // Effect declares one payload encoding per media type. For a
+        // streaming Smithy blob, the client picks the declaration based
+        // on whether the caller supplied bytes or a stream.
+        // See Effect HttpApiEndpoint (PayloadMap) and Smithy IDL, Streaming.
+        const buffered = Option.match(stream, {
+          onNone: () => selected,
+          onSome: ({ member, required }) => {
+            const bytes = access(effectSchema, "Uint8Array");
+            const field = Match.value(required).pipe(
+              Match.when(true, () => bytes),
+              Match.orElse(() =>
+                call(access(effectSchema, "optionalKey"), [bytes]),
+              ),
+            );
+            return call(access(selected, "mapFields"), [
+              call(access(struct, "assign"), [
+                factory.createObjectLiteralExpression([
+                  property(member, field),
+                ]),
+              ]),
+            ]);
+          },
+        });
 
-        const value = access("value", member);
+        const value = identifier("value");
+        const payload = Match.value(request).pipe(
+          Match.tag("Document", ({ root, members, contentType }) =>
+            call(access("AwsXml", "awsRestXmlRequest"), [
+              buffered,
+              call(access(input, "xmlFields"), [jsonExpression(members)]),
+              jsonExpression(root),
+              literal(contentType),
+            ]),
+          ),
+          Match.tag("Payload", ({ member, contentType, encoding }) => {
+            const field = access(value, member);
 
-        // An optional httpPayload member can omit the whole body. Effect's
-        // asText codec accepts a string, so an absent member sends zero bytes.
-        // See Smithy IDL, HTTP bindings (httpPayload), and Effect HttpApiSchema
-        // (asText).
-        const textPayload = (encode: (field: ts.Expression) => ts.Expression) =>
-          Match.value(required).pipe(
-            Match.when(true, () => encode(value)),
-            Match.orElse(() => {
-              const option = access("Fx", "Option");
-              const supplied = call(access(option, "fromUndefinedOr"), [value]);
-              const field = identifier("payload");
-              const handlers = factory.createObjectLiteralExpression(
-                [
-                  property(
-                    "onNone",
-                    factory.createArrowFunction(
-                      undefined,
+            return Match.value(encoding).pipe(
+              Match.tag("Document", ({ root }) =>
+                call(access("AwsXml", "awsRestXmlRequest"), [
+                  buffered,
+                  access(
+                    access(inputStruct(input, withRest), "fields"),
+                    member,
+                  ),
+                  jsonExpression(root),
+                  literal(contentType),
+                  expressionArrow("value", field),
+                ]),
+              ),
+              Match.tag("Text", () =>
+                encodeOnly(
+                  buffered,
+                  access(effectSchema, "String"),
+                  factory.createBinaryExpression(
+                    field,
+                    ts.SyntaxKind.QuestionQuestionToken,
+                    literal(""),
+                  ),
+                  "asText",
+                  contentType,
+                ),
+              ),
+              Match.tag("Bytes", () =>
+                encodeOnly(
+                  buffered,
+                  access(effectSchema, "Uint8Array"),
+                  factory.createBinaryExpression(
+                    field,
+                    ts.SyntaxKind.QuestionQuestionToken,
+                    factory.createNewExpression(
+                      identifier("Uint8Array"),
                       undefined,
                       [],
-                      undefined,
-                      undefined,
-                      literal(""),
                     ),
                   ),
-                  property("onSome", expressionArrow(field, encode(field))),
-                ],
-                true,
-              );
-
-              return call(access(option, "match"), [supplied, handlers]);
-            }),
-          );
-
-        const content = Match.value(encoding).pipe(
-          Match.tag("Text", () => textPayload((value) => value)),
-          Match.tag("Bytes", () =>
-            factory.createBinaryExpression(
-              value,
-              ts.SyntaxKind.QuestionQuestionToken,
-              factory.createNewExpression(
-                identifier("Uint8Array"),
-                undefined,
-                [],
-              ),
-            ),
-          ),
-          Match.tag("Document", ({ root, value: shape }) =>
-            textPayload((field) => {
-              const contents = xmlRequestValue(shape, field);
-
-              const name = Option.match(
-                Option.fromUndefinedOr(root.namespace?.prefix),
-                {
-                  onNone: () => root.name,
-                  onSome: (prefix) => `${prefix}:${root.name}`,
-                },
-              );
-
-              const document = factory.createObjectLiteralExpression([
-                factory.createPropertyAssignment(
-                  factory.createStringLiteral(name),
-                  factory.createObjectLiteralExpression([
-                    ...namespaceDeclarations(root.namespace),
-                    ...Match.value(contents).pipe(
-                      Match.when(
-                        ts.isObjectLiteralExpression,
-                        ({ properties }) => properties,
-                      ),
-                      Match.orElse((expression) => [
-                        factory.createSpreadAssignment(expression),
-                      ]),
-                    ),
-                  ]),
+                  "asUint8Array",
+                  contentType,
                 ),
-              ]);
-
-              return call(access("xmlRequestWriter", "build"), [document]);
-            }),
-          ),
+              ),
+              Match.exhaustive,
+            );
+          }),
           Match.exhaustive,
         );
 
-        const [target, format] = Match.value(encoding._tag).pipe(
-          Match.when("Bytes", () => ["Uint8Array", "asUint8Array"] as const),
-          Match.orElse(() => ["String", "asText"] as const),
+        const fields = Record.set(
+          restXmlFieldSchemas(input, xml, withRest),
+          "payload",
+          payload,
         );
-
-        const payload = payloadEncoding(
-          encodeOnly(selected, access("Schema", target), content),
-          format,
-          contentType,
-        );
-
         const expression = requestFieldsExpression(
-          Record.set(
-            restXmlFieldSchemas(operation, xml, withRest),
-            "payload",
-            payload,
-          ),
+          Option.match(stream, {
+            onNone: () => fields,
+            onSome: ({ member }) =>
+              Record.set(
+                fields,
+                "streamPayload",
+                factory.createObjectLiteralExpression([
+                  property("member", literal(member)),
+                  property("input", selected),
+                  property(
+                    "schema",
+                    call(access("HttpApiSchema", "StreamUint8Array"), [
+                      jsonExpression({ contentType: request.contentType }),
+                    ]),
+                  ),
+                ]),
+              ),
+          }),
         );
 
         return {
           expression,
           payload: true,
-          xmlWriter: encoding._tag === "Document",
+          usesXml:
+            request._tag === "Document" || request.encoding._tag === "Document",
         };
       };
 
       /**
        * The restXmlFields method returns codecs for an explicitly modeled payload
-       * or for ordinary HTTP parameters. An absent result leaves the shared client
-       * to use the operation's binding metadata.
+       * or for ordinary HTTP parameters. A client can only be generated when
+       * the selected operation has codecs for its modeled request.
        *
        * @see Smithy IDL, HTTP bindings (httpPayload and Greedy labels)
        */
       const restXmlFields = (
-        operation: AwsOpenApiInvocation,
+        input: ts.Expression,
         xml: RestXmlOperation,
         withRest: boolean,
       ) =>
         Option.map(Option.fromUndefinedOr(xml.request), (request) =>
           Match.value(request).pipe(
-            Match.tag("Payload", (payload) =>
-              restXmlRequestFields(operation, xml, payload, withRest),
+            Match.tag("Payload", "Document", (payload) =>
+              restXmlRequestFields(input, xml, payload, withRest),
             ),
             Match.tag("Bindings", () => ({
               expression: requestFieldsExpression(
-                restXmlFieldSchemas(operation, xml, withRest),
+                restXmlFieldSchemas(input, xml, withRest),
               ),
               payload: false,
-              xmlWriter: false,
+              usesXml: false,
             })),
             Match.exhaustive,
           ),
@@ -599,7 +485,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
        * @see Smithy IDL, HTTP bindings (HTTP message bindings)
        */
       const restJsonFields = (
-        input: string,
+        input: ts.Expression,
         { bindings, body }: NonNullable<AwsOpenApiInvocation["rest"]>,
         withRest: boolean,
       ) =>
@@ -615,7 +501,8 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
        * @see Effect HttpApiSchema (asJson)
        */
       const jsonRpcPayload = (
-        { input, requestMediaType }: AwsOpenApiInvocation,
+        { requestMediaType }: AwsOpenApiInvocation,
+        input: ts.Expression,
         protocol: AwsOpenApiDocument["x-aws-service"]["protocol"],
       ) =>
         Option.liftPredicate(
@@ -625,11 +512,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
             (protocol === "awsJson1_0" || protocol === "awsJson1_1"),
         ).pipe(
           Option.map((contentType) =>
-            payloadEncoding(
-              factory.createIdentifier(input),
-              "asJson",
-              contentType,
-            ),
+            payloadEncoding(input, "asJson", contentType),
           ),
         );
 

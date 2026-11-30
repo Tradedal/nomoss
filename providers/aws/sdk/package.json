@@ -40,6 +40,7 @@
     "./event-stream": "./client-core/awsEventStream.ts",
     "./http-operation": "./client-core/awsHttpOperation.ts",
     "./model": "./client-core/awsClientModel.ts",
+    "./rest-xml-codecs": "./client-core/awsRestXmlCodecs.ts",
     "./retry": "./client-core/awsRetryPolicy.ts",
     "./signer": "./client-core/awsRequestSigner.ts",
     "./sso": "./generated/clients/sso/client.ts",
@@ -153,6 +154,7 @@
     "@effect/platform-node": "4.1.7",
     "@effect/platform-node-shared": "4.1.7",
     "@smithy/core": "3.38.1",
+    "fast-xml-builder": "1.3.0",
     "fast-xml-parser": "5.10.1"
   },
   "devDependencies": {
@@ -192,6 +194,10 @@
       "./model": {
         "types": "./dist/client-core/awsClientModel.d.ts",
         "default": "./dist/client-core/awsClientModel.js"
+      },
+      "./rest-xml-codecs": {
+        "types": "./dist/client-core/awsRestXmlCodecs.d.ts",
+        "default": "./dist/client-core/awsRestXmlCodecs.js"
       },
       "./retry": {
         "types": "./dist/client-core/awsRetryPolicy.d.ts",

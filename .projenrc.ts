@@ -129,6 +129,7 @@ const awsSdkEntries = Record.fromEntries([
   ["./event-stream", "client-core/awsEventStream"],
   ["./http-operation", "client-core/awsHttpOperation"],
   ["./model", "client-core/awsClientModel"],
+  ["./rest-xml-codecs", "client-core/awsRestXmlCodecs"],
   ["./retry", "client-core/awsRetryPolicy"],
   ["./signer", "client-core/awsRequestSigner"],
   ...Arr.flatMap(
@@ -178,6 +179,7 @@ new JsonFile(project, `${awsSdkDirectory}/package.json`, {
       "@effect/platform-node": effectVersion,
       "@effect/platform-node-shared": effectVersion,
       "@smithy/core": "3.38.1",
+      "fast-xml-builder": "1.3.0",
       "fast-xml-parser": "5.10.1",
     },
     devDependencies: { effect: effectVersion, typescript: typescriptVersion },
