@@ -8,6 +8,12 @@ import {
   ResourceReferenceSchema,
 } from "../../../../../core/resource/model.js";
 import { StripePayoutResourceSchema } from "./StripePayoutPropsSchema.js";
+import {
+  StripePayoutPropsSchemaInputResourceInputAlternatives,
+  StripePayoutPropsSchemaInputResourceInputAlternatives_1,
+  StripePayoutPropsSchemaInputResourceInputItems,
+  StripePayoutPropsSchemaInputResourceInputProperties,
+} from "./StripePayoutPropsValidators.js";
 
 export type StripePayoutPropsEntity = {
   readonly amount: number;
@@ -24,11 +30,11 @@ export type StripePayoutPropsEntity = {
         readonly service: "billing";
         readonly resource: "card";
       }>;
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly method?: "instant" | "standard";
+  readonly expand?: StripePayoutPropsSchemaInputResourceInputItems;
+  readonly metadata?: StripePayoutPropsSchemaInputResourceInputProperties;
+  readonly method?: StripePayoutPropsSchemaInputResourceInputAlternatives;
   readonly payout_method?: string;
-  readonly source_type?: "bank_account" | "card" | "fpx";
+  readonly source_type?: StripePayoutPropsSchemaInputResourceInputAlternatives_1;
   readonly statement_descriptor?: string;
 };
 
@@ -91,29 +97,12 @@ export const StripePayoutPropsEntitySchema = annotateResourceSchema(
         ]),
       ]),
     ),
-    expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
-    ),
+    expand: Schema.optionalKey(StripePayoutPropsSchemaInputResourceInputItems),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripePayoutPropsSchemaInputResourceInputProperties,
     ),
     method: Schema.optionalKey(
-      Schema.Literals(["instant", "standard"]).annotate({
-        description:
-          "The method used to send this payout, which is `standard` or `instant`. We support `instant` for payouts to debit cards and bank accounts in certain countries. Learn more about [bank support for Instant Payouts](https://stripe.com/docs/payouts/instant-payouts-banks).",
-      }),
+      StripePayoutPropsSchemaInputResourceInputAlternatives,
     ),
     payout_method: Schema.optionalKey(
       Schema.String.annotate({
@@ -121,10 +110,7 @@ export const StripePayoutPropsEntitySchema = annotateResourceSchema(
       }),
     ),
     source_type: Schema.optionalKey(
-      Schema.Literals(["bank_account", "card", "fpx"]).annotate({
-        description:
-          "The balance type of your Stripe balance to draw this payout from. Balances for different payment sources are kept separately. You can find the amounts with the Balances API. One of `bank_account`, `card`, or `fpx`.",
-      }),
+      StripePayoutPropsSchemaInputResourceInputAlternatives_1,
     ),
     statement_descriptor: Schema.optionalKey(
       Schema.String.annotate({

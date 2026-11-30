@@ -1,6 +1,8 @@
 import {
   Array as Arr,
   Match,
+  Number as Num,
+  Option,
   Schema,
   SchemaAST,
   SchemaGetter,
@@ -20,6 +22,35 @@ import { identifier, print, printer } from "./typeScriptNodes.js";
 const factory = ts.factory;
 
 const expressionProject = new Project({ useInMemoryFileSystem: true });
+
+const aggregateReferences = [
+  [SchemaAST.isObjects, "ResourceInputProperties"],
+  [SchemaAST.isArrays, "ResourceInputItems"],
+  [SchemaAST.isUnion, "ResourceInputAlternatives"],
+] as const;
+
+/**
+ * The resourceInputReference policy shares the aggregate validators that
+ * declaration and request schemas retain from the same provider input.
+ *
+ * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (ReferencePolicy)
+ */
+export const resourceInputReference: SchemaRepresentation.ReferencePolicy = ({
+  ast,
+  identifier,
+  occurrences,
+}) =>
+  Option.fromUndefinedOr(identifier).pipe(
+    Option.orElse(() =>
+      Option.liftPredicate(occurrences, Num.isGreaterThan(1)).pipe(
+        Option.flatMap(() =>
+          Arr.findFirst(aggregateReferences, ([accepts]) => accepts(ast)),
+        ),
+        Option.map(([, name]) => name),
+      ),
+    ),
+    Option.getOrUndefined,
+  );
 
 /**
  * The applyResourceRelationships function includes changed fields' entity

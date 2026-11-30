@@ -10,24 +10,23 @@ import {
   ResourceReferenceSchema,
 } from "../../../../../core/resource/model.js";
 import { StripeProductCatalogTrialOfferResourceSchema } from "./StripeProductCatalogTrialOfferPropsSchema.js";
-import { StripeResourceEntityInputProperties_22 } from "./StripeResourceEntityInputProperties_22.js";
+import {
+  StripeProductCatalogTrialOfferPropsSchemaInputResourceInputItems,
+  StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperties,
+  StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperties_1,
+} from "./StripeProductCatalogTrialOfferPropsValidators.js";
 
 export type StripeProductCatalogTrialOfferPropsEntity = {
   readonly active?: boolean;
-  readonly duration: {
-    readonly relative?: { readonly iterations: number } & {
-      readonly [x: string]: Schema.Json;
-    };
-    readonly type: "relative";
-  } & { readonly [x: string]: Schema.Json };
+  readonly duration: StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperties;
   readonly end_behavior: {
-    readonly transition: StripeResourceEntityInputProperties_22;
+    readonly transition: StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperties_1;
   } & {
     readonly [x: string]:
       | ResourceInputJson
-      | StripeResourceEntityInputProperties_22;
+      | StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperties_1;
   };
-  readonly expand?: ReadonlyArray<string>;
+  readonly expand?: StripeProductCatalogTrialOfferPropsSchemaInputResourceInputItems;
   readonly nickname?: string;
   readonly price: ResourceEntity<{
     readonly provider: "stripe";
@@ -45,36 +44,19 @@ export const StripeProductCatalogTrialOfferPropsEntitySchema =
             "Whether the trial offer can be used for new subscriptions. Defaults to true.",
         }),
       ),
-      duration: Schema.StructWithRest(
-        Schema.Struct({
-          relative: Schema.optionalKey(
-            Schema.StructWithRest(Schema.Struct({ iterations: Schema.Int }), [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ]).annotate({ title: "trial_offer_duration_relative_param" }),
-          ),
-          type: Schema.Literal("relative"),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "trial_offer_duration_param",
-        description: "Duration of one service period of the trial.",
-      }),
+      duration:
+        StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperties,
       end_behavior: Schema.StructWithRest(
-        Schema.Struct({ transition: StripeResourceEntityInputProperties_22 }),
+        Schema.Struct({
+          transition:
+            StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperties_1,
+        }),
         [
           Schema.Record(
             Schema.String,
             Schema.Union([
               ResourceInputJsonSchema,
-              StripeResourceEntityInputProperties_22,
+              StripeProductCatalogTrialOfferPropsSchemaInputResourceInputProperties_1,
             ]),
           ),
         ],
@@ -83,16 +65,7 @@ export const StripeProductCatalogTrialOfferPropsEntitySchema =
         description: "Define behavior that occurs at the end of the trial.",
       }),
       expand: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ).annotate({
-          description:
-            "Specifies which fields in the response should be expanded.",
-        }),
+        StripeProductCatalogTrialOfferPropsSchemaInputResourceInputItems,
       ),
       nickname: Schema.optionalKey(
         Schema.String.annotate({

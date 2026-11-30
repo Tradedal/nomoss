@@ -6,6 +6,15 @@ import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
 } from "../../../../../core/resource/model.js";
+import {
+  StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives,
+  StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_1,
+  StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_2,
+  StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_3,
+  StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_4,
+  StripeTerminalConfigurationPropsSchemaInputResourceInputItems,
+  StripeTerminalConfigurationPropsSchemaInputResourceInputProperties,
+} from "./StripeTerminalConfigurationPropsValidators.js";
 
 export type StripeTerminalConfigurationProps = {
   readonly bbpos_wisepad3?: { readonly splashscreen?: string | "" } & {
@@ -14,23 +23,12 @@ export type StripeTerminalConfigurationProps = {
   readonly bbpos_wisepos_e?: { readonly splashscreen?: string | "" } & {
     readonly [x: string]: Schema.Json;
   };
-  readonly cellular?:
-    | ({ readonly enabled: boolean } & { readonly [x: string]: Schema.Json })
-    | "";
-  readonly expand?: ReadonlyArray<string>;
+  readonly cellular?: StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives;
+  readonly expand?: StripeTerminalConfigurationPropsSchemaInputResourceInputItems;
   readonly name?: string;
-  readonly offline?:
-    | ({ readonly enabled: boolean } & { readonly [x: string]: Schema.Json })
-    | "";
-  readonly reader_security?:
-    | ({ readonly admin_menu_passcode?: string | "" } & {
-        readonly [x: string]: Schema.Json;
-      })
-    | "";
-  readonly reboot_window?: {
-    readonly end_hour: number;
-    readonly start_hour: number;
-  } & { readonly [x: string]: Schema.Json };
+  readonly offline?: StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_1;
+  readonly reader_security?: StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_2;
+  readonly reboot_window?: StripeTerminalConfigurationPropsSchemaInputResourceInputProperties;
   readonly stripe_s700?: { readonly splashscreen?: string | "" } & {
     readonly [x: string]: Schema.Json;
   };
@@ -40,115 +38,7 @@ export type StripeTerminalConfigurationProps = {
   readonly stripe_t600?: { readonly splashscreen?: string | "" } & {
     readonly [x: string]: Schema.Json;
   };
-  readonly tipping?:
-    | ({
-        readonly aed?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly aud?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly cad?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly chf?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly czk?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly dkk?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly eur?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly gbp?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly gip?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly hkd?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly huf?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly jpy?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly mxn?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly myr?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly nok?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly nzd?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly pln?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly ron?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly sek?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly sgd?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-        readonly usd?: {
-          readonly fixed_amounts?: ReadonlyArray<number>;
-          readonly percentages?: ReadonlyArray<number>;
-          readonly smart_tip_threshold?: number;
-        } & { readonly [x: string]: Schema.Json };
-      } & { readonly [x: string]: Schema.Json })
-    | "";
+  readonly tipping?: StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_3;
   readonly verifone_m425?: { readonly splashscreen?: string | "" } & {
     readonly [x: string]: Schema.Json;
   };
@@ -164,31 +54,7 @@ export type StripeTerminalConfigurationProps = {
   readonly verifone_v660p?: { readonly splashscreen?: string | "" } & {
     readonly [x: string]: Schema.Json;
   };
-  readonly wifi?:
-    | ({
-        readonly enterprise_eap_peap?: {
-          readonly ca_certificate_file?: string;
-          readonly password: string;
-          readonly ssid: string;
-          readonly username: string;
-        } & { readonly [x: string]: Schema.Json };
-        readonly enterprise_eap_tls?: {
-          readonly ca_certificate_file?: string;
-          readonly client_certificate_file: string;
-          readonly private_key_file: string;
-          readonly private_key_file_password?: string;
-          readonly ssid: string;
-        } & { readonly [x: string]: Schema.Json };
-        readonly personal_psk?: {
-          readonly password: string;
-          readonly ssid: string;
-        } & { readonly [x: string]: Schema.Json };
-        readonly type:
-          | "enterprise_eap_peap"
-          | "enterprise_eap_tls"
-          | "personal_psk";
-      } & { readonly [x: string]: Schema.Json })
-    | "";
+  readonly wifi?: StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_4;
 };
 
 export const StripeTerminalConfigurationResourceSchema =
@@ -241,27 +107,10 @@ export const StripeTerminalConfigurationPropsSchema = annotateResourceSchema(
       }),
     ),
     cellular: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(Schema.Struct({ enabled: Schema.Boolean }), [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ]).annotate({ title: "cellular" }),
-        Schema.Literal(""),
-      ]).annotate({ description: "Configuration for cellular connectivity." }),
+      StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives,
     ),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripeTerminalConfigurationPropsSchemaInputResourceInputItems,
     ),
     name: Schema.optionalKey(
       Schema.String.annotate({
@@ -273,59 +122,13 @@ export const StripeTerminalConfigurationPropsSchema = annotateResourceSchema(
       ),
     ),
     offline: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(Schema.Struct({ enabled: Schema.Boolean }), [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ]).annotate({ title: "offline" }),
-        Schema.Literal(""),
-      ]).annotate({
-        description: "Configurations for collecting transactions offline.",
-      }),
+      StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_1,
     ),
     reader_security: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(
-          Schema.Struct({
-            admin_menu_passcode: Schema.optionalKey(
-              Schema.Union([
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-                Schema.Literal(""),
-              ]),
-            ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "reader_security" }),
-        Schema.Literal(""),
-      ]).annotate({
-        description: "Configurations for reader security settings.",
-      }),
+      StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_2,
     ),
     reboot_window: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({ end_hour: Schema.Int, start_hour: Schema.Int }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "reboot_window",
-        description:
-          "Reboot time settings for readers. that support customized reboot time configuration.",
-      }),
+      StripeTerminalConfigurationPropsSchemaInputResourceInputProperties,
     ),
     stripe_s700: Schema.optionalKey(
       Schema.StructWithRest(
@@ -385,337 +188,7 @@ export const StripeTerminalConfigurationPropsSchema = annotateResourceSchema(
       }),
     ),
     tipping: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(
-          Schema.Struct({
-            aed: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            aud: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            cad: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            chf: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            czk: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            dkk: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            eur: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            gbp: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            gip: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            hkd: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            huf: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            jpy: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            mxn: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            myr: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            nok: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            nzd: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            pln: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            ron: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            sek: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            sgd: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-            usd: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  fixed_amounts: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  percentages: Schema.optionalKey(Schema.Array(Schema.Int)),
-                  smart_tip_threshold: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_specific_config" }),
-            ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "tipping" }),
-        Schema.Literal(""),
-      ]).annotate({
-        description:
-          "Tipping configurations for readers that support on-reader tips.",
-      }),
+      StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_3,
     ),
     verifone_m425: Schema.optionalKey(
       Schema.StructWithRest(
@@ -813,103 +286,7 @@ export const StripeTerminalConfigurationPropsSchema = annotateResourceSchema(
       }),
     ),
     wifi: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(
-          Schema.Struct({
-            enterprise_eap_peap: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  ca_certificate_file: Schema.optionalKey(Schema.String),
-                  password: Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                  ssid: Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                  username: Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "enterprise_peap_config" }),
-            ),
-            enterprise_eap_tls: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  ca_certificate_file: Schema.optionalKey(Schema.String),
-                  client_certificate_file: Schema.String,
-                  private_key_file: Schema.String,
-                  private_key_file_password: Schema.optionalKey(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
-                  ),
-                  ssid: Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "enterprise_tls_config" }),
-            ),
-            personal_psk: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  password: Schema.String.check(
-                    Schema.isMaxCodePoints(63).annotate({
-                      expected: "a string with at most 63 code points",
-                    }),
-                  ),
-                  ssid: Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "personal_psk_config" }),
-            ),
-            type: Schema.Literals([
-              "enterprise_eap_peap",
-              "enterprise_eap_tls",
-              "personal_psk",
-            ]),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "wifi" }),
-        Schema.Literal(""),
-      ]).annotate({
-        description: "Configurations for connecting to a WiFi network.",
-      }),
+      StripeTerminalConfigurationPropsSchemaInputResourceInputAlternatives_4,
     ),
   }),
   StripeTerminalConfigurationResourceSchema,

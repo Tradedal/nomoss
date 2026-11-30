@@ -8,6 +8,11 @@ import {
   ResourceReferenceSchema,
 } from "../../../../../core/resource/model.js";
 import { StripeRefundResourceSchema } from "./StripeRefundPropsSchema.js";
+import {
+  StripeRefundPropsSchemaInputResourceInputAlternatives,
+  StripeRefundPropsSchemaInputResourceInputAlternatives_1,
+  StripeRefundPropsSchemaInputResourceInputItems,
+} from "./StripeRefundPropsValidators.js";
 
 export type StripeRefundPropsEntity = {
   readonly amount?: number;
@@ -22,16 +27,16 @@ export type StripeRefundPropsEntity = {
     readonly service: "billing";
     readonly resource: "customer";
   }>;
-  readonly expand?: ReadonlyArray<string>;
+  readonly expand?: StripeRefundPropsSchemaInputResourceInputItems;
   readonly instructions_email?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
+  readonly metadata?: StripeRefundPropsSchemaInputResourceInputAlternatives;
   readonly origin?: "customer_balance";
   readonly payment_intent?: ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "payment-intent";
   }>;
-  readonly reason?: "duplicate" | "fraudulent" | "requested_by_customer";
+  readonly reason?: StripeRefundPropsSchemaInputResourceInputAlternatives_1;
   readonly refund_application_fee?: boolean;
   readonly reverse_transfer?: boolean;
 };
@@ -90,18 +95,7 @@ export const StripeRefundPropsEntitySchema = annotateResourceSchema(
         ]),
       ]),
     ),
-    expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
-    ),
+    expand: Schema.optionalKey(StripeRefundPropsSchemaInputResourceInputItems),
     instructions_email: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -113,13 +107,7 @@ export const StripeRefundPropsEntitySchema = annotateResourceSchema(
       ),
     ),
     metadata: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
-        Schema.Literal(""),
-      ]).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeRefundPropsSchemaInputResourceInputAlternatives,
     ),
     origin: Schema.optionalKey(
       Schema.Literal("customer_balance").annotate({
@@ -149,14 +137,7 @@ export const StripeRefundPropsEntitySchema = annotateResourceSchema(
       ]),
     ),
     reason: Schema.optionalKey(
-      Schema.Literals([
-        "duplicate",
-        "fraudulent",
-        "requested_by_customer",
-      ]).annotate({
-        description:
-          "String indicating the reason for the refund. If set, possible values are `duplicate`, `fraudulent`, and `requested_by_customer`. If you believe the charge to be fraudulent, specifying `fraudulent` as the reason will add the associated card and email to your [block lists](https://docs.stripe.com/radar/lists), and will also help us improve our fraud detection algorithms.",
-      }),
+      StripeRefundPropsSchemaInputResourceInputAlternatives_1,
     ),
     refund_application_fee: Schema.optionalKey(
       Schema.Boolean.annotate({

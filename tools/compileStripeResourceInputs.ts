@@ -117,7 +117,7 @@ Effect.gen(function* () {
       project,
       catalog,
       resources,
-      "entities",
+      [],
       Match.value(resourceType).pipe(
         Match.when("*", () => []),
         Match.orElse((resourceType) => [resourceType]),

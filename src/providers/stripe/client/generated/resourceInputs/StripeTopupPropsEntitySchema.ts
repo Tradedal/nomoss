@@ -8,23 +8,24 @@ import {
   ResourceReferenceSchema,
 } from "../../../../../core/resource/model.js";
 import { StripeTopupResourceSchema } from "./StripeTopupPropsSchema.js";
+import {
+  StripeTopupPropsSchemaInputResourceInputAlternatives,
+  StripeTopupPropsSchemaInputResourceInputItems,
+  StripeTopupPropsSchemaInputResourceInputProperties,
+} from "./StripeTopupPropsValidators.js";
 
 export type StripeTopupPropsEntity = {
   readonly amount: number;
   readonly currency: string;
   readonly description?: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string } | "";
+  readonly expand?: StripeTopupPropsSchemaInputResourceInputItems;
+  readonly metadata?: StripeTopupPropsSchemaInputResourceInputAlternatives;
   readonly payment_method?: ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "payment-method";
   }>;
-  readonly payment_method_options?: {
-    readonly us_bank_account?: { readonly network: "ach" } & {
-      readonly [x: string]: Schema.Json;
-    };
-  } & { readonly [x: string]: Schema.Json };
+  readonly payment_method_options?: StripeTopupPropsSchemaInputResourceInputProperties;
   readonly source?: string;
   readonly statement_descriptor?: string;
   readonly transfer_group?: string;
@@ -49,26 +50,9 @@ export const StripeTopupPropsEntitySchema = annotateResourceSchema(
         }),
       ),
     ),
-    expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
-    ),
+    expand: Schema.optionalKey(StripeTopupPropsSchemaInputResourceInputItems),
     metadata: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
-        Schema.Literal(""),
-      ]).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeTopupPropsSchemaInputResourceInputAlternatives,
     ),
     payment_method: Schema.optionalKey(
       Schema.Union([
@@ -93,30 +77,7 @@ export const StripeTopupPropsEntitySchema = annotateResourceSchema(
       ]),
     ),
     payment_method_options: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          us_bank_account: Schema.optionalKey(
-            Schema.StructWithRest(
-              Schema.Struct({ network: Schema.Literal("ach") }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "us_bank_account_param" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "payment_method_options_param",
-        description: "Payment method-specific configuration for this top-up.",
-      }),
+      StripeTopupPropsSchemaInputResourceInputProperties,
     ),
     source: Schema.optionalKey(
       Schema.String.annotate({

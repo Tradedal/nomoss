@@ -6,11 +6,12 @@ import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
 } from "../../../../../core/resource/model.js";
+import { StripeBillingConfigurationExportPropsSchemaInputResourceInputAlternatives } from "./StripeBillingConfigurationExportPropsValidators.js";
 
 export type StripeBillingConfigurationExportProps = {
   readonly apiVersion: string;
   readonly billingPortalConfigurationId: string;
-  readonly mode: "test" | "live";
+  readonly mode: StripeBillingConfigurationExportPropsSchemaInputResourceInputAlternatives;
   readonly outputPath: string;
   readonly prices: {
     readonly activeMonthly: string;
@@ -43,7 +44,7 @@ export const StripeBillingConfigurationExportPropsSchema =
     Schema.Struct({
       apiVersion: Schema.String,
       billingPortalConfigurationId: Schema.String,
-      mode: Schema.Literals(["test", "live"]),
+      mode: StripeBillingConfigurationExportPropsSchemaInputResourceInputAlternatives,
       outputPath: Schema.String.check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",

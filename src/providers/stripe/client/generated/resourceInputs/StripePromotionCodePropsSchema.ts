@@ -6,29 +6,25 @@ import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
 } from "../../../../../core/resource/model.js";
+import {
+  StripePromotionCodePropsSchemaInputResourceInputItems,
+  StripePromotionCodePropsSchemaInputResourceInputProperties,
+  StripePromotionCodePropsSchemaInputResourceInputProperties_1,
+} from "./StripePromotionCodePropsValidators.js";
 
 export type StripePromotionCodeProps = {
   readonly active?: boolean;
   readonly code?: string;
   readonly customer?: string;
   readonly customer_account?: string;
-  readonly expand?: ReadonlyArray<string>;
+  readonly expand?: StripePromotionCodePropsSchemaInputResourceInputItems;
   readonly expires_at?: number;
   readonly max_redemptions?: number;
-  readonly metadata?: { readonly [x: string]: string };
+  readonly metadata?: StripePromotionCodePropsSchemaInputResourceInputProperties;
   readonly promotion: { readonly coupon?: string; readonly type: "coupon" } & {
     readonly [x: string]: Schema.Json;
   };
-  readonly restrictions?: {
-    readonly currency_options?: {
-      readonly [x: string]: { readonly minimum_amount?: number } & {
-        readonly [x: string]: Schema.Json;
-      };
-    };
-    readonly first_time_transaction?: boolean;
-    readonly minimum_amount?: number;
-    readonly minimum_amount_currency?: string;
-  } & { readonly [x: string]: Schema.Json };
+  readonly restrictions?: StripePromotionCodePropsSchemaInputResourceInputProperties_1;
 };
 
 export const StripePromotionCodeResourceSchema =
@@ -78,16 +74,7 @@ export const StripePromotionCodePropsSchema = annotateResourceSchema(
       ),
     ),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripePromotionCodePropsSchemaInputResourceInputItems,
     ),
     expires_at: Schema.optionalKey(
       Schema.Number.annotate({
@@ -103,10 +90,7 @@ export const StripePromotionCodePropsSchema = annotateResourceSchema(
       }).check(Schema.isInt().annotate({ expected: "an integer" })),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripePromotionCodePropsSchemaInputResourceInputProperties,
     ),
     promotion: Schema.StructWithRest(
       Schema.Struct({
@@ -130,41 +114,7 @@ export const StripePromotionCodePropsSchema = annotateResourceSchema(
       description: "The promotion referenced by this promotion code.",
     }),
     restrictions: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          currency_options: Schema.optionalKey(
-            Schema.Record(
-              Schema.String,
-              Schema.StructWithRest(
-                Schema.Struct({
-                  minimum_amount: Schema.optionalKey(Schema.Int),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "currency_option" }),
-            ),
-          ),
-          first_time_transaction: Schema.optionalKey(Schema.Boolean),
-          minimum_amount: Schema.optionalKey(Schema.Int),
-          minimum_amount_currency: Schema.optionalKey(
-            Schema.String.annotate({ format: "currency" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "restrictions_params",
-        description:
-          "Settings that restrict the redemption of the promotion code.",
-      }),
+      StripePromotionCodePropsSchemaInputResourceInputProperties_1,
     ),
   }),
   StripePromotionCodeResourceSchema,

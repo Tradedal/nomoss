@@ -6,13 +6,14 @@ import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
 } from "../../../../../core/resource/model.js";
+import { StripeBillingAlertPropsSchemaInputResourceInputItems } from "./StripeBillingAlertPropsValidators.js";
 
 export type StripeBillingAlertProps = {
   readonly alert_type: "usage_threshold";
-  readonly expand?: ReadonlyArray<string>;
+  readonly expand?: StripeBillingAlertPropsSchemaInputResourceInputItems;
   readonly title: string;
   readonly usage_threshold?: {
-    readonly filters?: ReadonlyArray<
+    readonly filters?: globalThis.ReadonlyArray<
       { readonly customer?: string; readonly type: "customer" } & {
         readonly [x: string]: Schema.Json;
       }
@@ -38,16 +39,7 @@ export const StripeBillingAlertPropsSchema = annotateResourceSchema(
       description: "The type of alert to create.",
     }),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripeBillingAlertPropsSchemaInputResourceInputItems,
     ),
     title: Schema.String.annotate({
       description: "The title of the alert.",

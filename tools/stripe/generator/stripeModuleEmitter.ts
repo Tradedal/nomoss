@@ -330,26 +330,11 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
             resources,
           );
 
-          /**
-           * The declaration schemas accept dependencies whose values become
-           * available during resource execution. Provider invocation schemas
-           * require resolved values and cannot validate those declarations.
-           */
-          const inputContracts: ReadonlyArray<"values" | "entities"> = [
-            "values",
-            "entities",
-          ];
-          const inputs = Arr.flatten(
-            yield* Effect.forEach(inputContracts, (contract) =>
-              resourceInputs.emitResourceInputModules(
-                project,
-                catalog,
-                resourceCatalog,
-                contract,
-                [],
-                localResources,
-              ),
-            ),
+          const inputs = yield* resourceInputs.emitResourceInputModules(
+            project,
+            catalog,
+            resourceCatalog,
+            localResources,
           );
 
           const executableResources = Arr.filter(

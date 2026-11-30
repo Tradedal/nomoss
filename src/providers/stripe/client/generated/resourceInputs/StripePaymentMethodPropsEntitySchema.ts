@@ -8,738 +8,204 @@ import {
   ResourceReferenceSchema,
 } from "../../../../../core/resource/model.js";
 import { StripePaymentMethodResourceSchema } from "./StripePaymentMethodPropsSchema.js";
+import {
+  StripePaymentMethodPropsSchemaInputResourceInputAlternatives,
+  StripePaymentMethodPropsSchemaInputResourceInputAlternatives_1,
+  StripePaymentMethodPropsSchemaInputResourceInputAlternatives_2,
+  StripePaymentMethodPropsSchemaInputResourceInputItems,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_1,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_2,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_3,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_4,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_5,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_6,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_7,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_8,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_9,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_10,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_11,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_12,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_13,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_14,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_15,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_16,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_17,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_18,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_19,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_20,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_21,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_22,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_23,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_24,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_25,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_26,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_27,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_28,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_29,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_30,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_31,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_32,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_33,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_34,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_35,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_36,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_37,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_38,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_39,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_40,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_41,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_42,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_43,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_44,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_45,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_46,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_47,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_48,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_49,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_50,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_51,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_52,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_53,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_54,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_55,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_56,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_57,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_58,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_59,
+} from "./StripePaymentMethodPropsValidators.js";
 
 export type StripePaymentMethodPropsEntity = {
-  readonly acss_debit?: {
-    readonly account_number: string;
-    readonly institution_number: string;
-    readonly transit_number: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly affirm?: { readonly [x: string]: Schema.Json };
-  readonly afterpay_clearpay?: { readonly [x: string]: Schema.Json };
-  readonly alipay?: { readonly [x: string]: Schema.Json };
-  readonly allow_redisplay?: "always" | "limited" | "unspecified";
-  readonly alma?: { readonly [x: string]: Schema.Json };
-  readonly amazon_pay?: { readonly [x: string]: Schema.Json };
-  readonly au_becs_debit?: {
-    readonly account_number: string;
-    readonly bsb_number: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly bacs_debit?: {
-    readonly account_number?: string;
-    readonly sort_code?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly bancontact?: { readonly [x: string]: Schema.Json };
-  readonly billie?: { readonly [x: string]: Schema.Json };
-  readonly billing_details?: {
-    readonly address?:
-      | ({
-          readonly city?: string;
-          readonly country?: string;
-          readonly line1?: string;
-          readonly line2?: string;
-          readonly postal_code?: string;
-          readonly state?: string;
-        } & { readonly [x: string]: Schema.Json })
-      | "";
-    readonly email?: string | "";
-    readonly name?: string | "";
-    readonly phone?: string | "";
-    readonly tax_id?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly bizum?: { readonly [x: string]: Schema.Json };
-  readonly blik?: { readonly [x: string]: Schema.Json };
-  readonly boleto?: { readonly tax_id: string } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly card?:
-    | ({
-        readonly cvc?: string;
-        readonly exp_month: number;
-        readonly exp_year: number;
-        readonly networks?: {
-          readonly preferred?: "cartes_bancaires" | "mastercard" | "visa";
-        } & { readonly [x: string]: Schema.Json };
-        readonly number: string;
-      } & { readonly [x: string]: Schema.Json })
-    | ({ readonly token: string } & { readonly [x: string]: Schema.Json });
-  readonly cashapp?: { readonly [x: string]: Schema.Json };
-  readonly crypto?: { readonly [x: string]: Schema.Json };
-  readonly custom?: { readonly type: string } & {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly acss_debit?: StripePaymentMethodPropsSchemaInputResourceInputProperties;
+  readonly affirm?: StripePaymentMethodPropsSchemaInputResourceInputProperties_1;
+  readonly afterpay_clearpay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_2;
+  readonly alipay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_3;
+  readonly allow_redisplay?: StripePaymentMethodPropsSchemaInputResourceInputAlternatives;
+  readonly alma?: StripePaymentMethodPropsSchemaInputResourceInputProperties_4;
+  readonly amazon_pay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_5;
+  readonly au_becs_debit?: StripePaymentMethodPropsSchemaInputResourceInputProperties_6;
+  readonly bacs_debit?: StripePaymentMethodPropsSchemaInputResourceInputProperties_7;
+  readonly bancontact?: StripePaymentMethodPropsSchemaInputResourceInputProperties_8;
+  readonly billie?: StripePaymentMethodPropsSchemaInputResourceInputProperties_9;
+  readonly billing_details?: StripePaymentMethodPropsSchemaInputResourceInputProperties_10;
+  readonly bizum?: StripePaymentMethodPropsSchemaInputResourceInputProperties_11;
+  readonly blik?: StripePaymentMethodPropsSchemaInputResourceInputProperties_12;
+  readonly boleto?: StripePaymentMethodPropsSchemaInputResourceInputProperties_13;
+  readonly card?: StripePaymentMethodPropsSchemaInputResourceInputAlternatives_1;
+  readonly cashapp?: StripePaymentMethodPropsSchemaInputResourceInputProperties_14;
+  readonly crypto?: StripePaymentMethodPropsSchemaInputResourceInputProperties_15;
+  readonly custom?: StripePaymentMethodPropsSchemaInputResourceInputProperties_16;
   readonly customer?: ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "customer";
   }>;
-  readonly customer_balance?: { readonly [x: string]: Schema.Json };
-  readonly eps?: {
-    readonly bank?:
-      | "arzte_und_apotheker_bank"
-      | "austrian_anadi_bank_ag"
-      | "bank_austria"
-      | "bankhaus_carl_spangler"
-      | "bankhaus_schelhammer_und_schattera_ag"
-      | "bawag_psk_ag"
-      | "bks_bank_ag"
-      | "brull_kallmus_bank_ag"
-      | "btv_vier_lander_bank"
-      | "capital_bank_grawe_gruppe_ag"
-      | "deutsche_bank_ag"
-      | "dolomitenbank"
-      | "easybank_ag"
-      | "erste_bank_und_sparkassen"
-      | "hypo_alpeadriabank_international_ag"
-      | "hypo_bank_burgenland_aktiengesellschaft"
-      | "hypo_noe_lb_fur_niederosterreich_u_wien"
-      | "hypo_oberosterreich_salzburg_steiermark"
-      | "hypo_tirol_bank_ag"
-      | "hypo_vorarlberg_bank_ag"
-      | "marchfelder_bank"
-      | "oberbank_ag"
-      | "raiffeisen_bankengruppe_osterreich"
-      | "schoellerbank_ag"
-      | "sparda_bank_wien"
-      | "volksbank_gruppe"
-      | "volkskreditbank_ag"
-      | "vr_bank_braunau";
-  } & { readonly [x: string]: Schema.Json };
-  readonly expand?: ReadonlyArray<string>;
-  readonly fpx?: {
-    readonly bank:
-      | "affin_bank"
-      | "agrobank"
-      | "alliance_bank"
-      | "ambank"
-      | "bank_islam"
-      | "bank_muamalat"
-      | "bank_of_china"
-      | "bank_rakyat"
-      | "bnp_paribas"
-      | "bsn"
-      | "cimb"
-      | "citibank"
-      | "deutsche_bank"
-      | "hong_leong_bank"
-      | "hsbc"
-      | "kfh"
-      | "maybank2e"
-      | "maybank2u"
-      | "mbsb_bank"
-      | "ocbc"
-      | "pb_enterprise"
-      | "public_bank"
-      | "rhb"
-      | "standard_chartered"
-      | "uob";
-  } & { readonly [x: string]: Schema.Json };
-  readonly giropay?: { readonly [x: string]: Schema.Json };
-  readonly grabpay?: { readonly [x: string]: Schema.Json };
-  readonly ideal?: {
-    readonly bank?:
-      | "abn_amro"
-      | "adyen"
-      | "asn_bank"
-      | "bunq"
-      | "buut"
-      | "finom"
-      | "handelsbanken"
-      | "ing"
-      | "knab"
-      | "mollie"
-      | "moneyou"
-      | "n26"
-      | "nn"
-      | "rabobank"
-      | "regiobank"
-      | "revolut"
-      | "sns_bank"
-      | "triodos_bank"
-      | "van_lanschot"
-      | "yoursafe";
-  } & { readonly [x: string]: Schema.Json };
-  readonly interac_present?: { readonly [x: string]: Schema.Json };
-  readonly kakao_pay?: { readonly [x: string]: Schema.Json };
-  readonly klarna?: {
-    readonly dob?: {
-      readonly day: number;
-      readonly month: number;
-      readonly year: number;
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly konbini?: { readonly [x: string]: Schema.Json };
-  readonly kr_card?: { readonly [x: string]: Schema.Json };
-  readonly link?: { readonly [x: string]: Schema.Json };
-  readonly mb_way?: { readonly [x: string]: Schema.Json };
-  readonly metadata?: { readonly [x: string]: string };
-  readonly mobilepay?: { readonly [x: string]: Schema.Json };
-  readonly multibanco?: { readonly [x: string]: Schema.Json };
-  readonly naver_pay?: { readonly funding?: "card" | "points" } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly nz_bank_account?: {
-    readonly account_holder_name?: string;
-    readonly account_number: string;
-    readonly bank_code: string;
-    readonly branch_code: string;
-    readonly reference?: string;
-    readonly suffix: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly oxxo?: { readonly [x: string]: Schema.Json };
-  readonly p24?: {
-    readonly bank?:
-      | "alior_bank"
-      | "bank_millennium"
-      | "bank_nowy_bfg_sa"
-      | "bank_pekao_sa"
-      | "banki_spbdzielcze"
-      | "blik"
-      | "bnp_paribas"
-      | "boz"
-      | "citi_handlowy"
-      | "credit_agricole"
-      | "envelobank"
-      | "etransfer_pocztowy24"
-      | "getin_bank"
-      | "ideabank"
-      | "ing"
-      | "inteligo"
-      | "mbank_mtransfer"
-      | "nest_przelew"
-      | "noble_pay"
-      | "pbac_z_ipko"
-      | "plus_bank"
-      | "santander_przelew24"
-      | "tmobile_usbugi_bankowe"
-      | "toyota_bank"
-      | "velobank"
-      | "volkswagen_bank";
-  } & { readonly [x: string]: Schema.Json };
-  readonly pay_by_bank?: { readonly [x: string]: Schema.Json };
-  readonly payco?: { readonly [x: string]: Schema.Json };
+  readonly customer_balance?: StripePaymentMethodPropsSchemaInputResourceInputProperties_17;
+  readonly eps?: StripePaymentMethodPropsSchemaInputResourceInputProperties_18;
+  readonly expand?: StripePaymentMethodPropsSchemaInputResourceInputItems;
+  readonly fpx?: StripePaymentMethodPropsSchemaInputResourceInputProperties_19;
+  readonly giropay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_20;
+  readonly grabpay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_21;
+  readonly ideal?: StripePaymentMethodPropsSchemaInputResourceInputProperties_22;
+  readonly interac_present?: StripePaymentMethodPropsSchemaInputResourceInputProperties_23;
+  readonly kakao_pay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_24;
+  readonly klarna?: StripePaymentMethodPropsSchemaInputResourceInputProperties_25;
+  readonly konbini?: StripePaymentMethodPropsSchemaInputResourceInputProperties_26;
+  readonly kr_card?: StripePaymentMethodPropsSchemaInputResourceInputProperties_27;
+  readonly link?: StripePaymentMethodPropsSchemaInputResourceInputProperties_28;
+  readonly mb_way?: StripePaymentMethodPropsSchemaInputResourceInputProperties_29;
+  readonly metadata?: StripePaymentMethodPropsSchemaInputResourceInputProperties_30;
+  readonly mobilepay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_31;
+  readonly multibanco?: StripePaymentMethodPropsSchemaInputResourceInputProperties_32;
+  readonly naver_pay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_33;
+  readonly nz_bank_account?: StripePaymentMethodPropsSchemaInputResourceInputProperties_34;
+  readonly oxxo?: StripePaymentMethodPropsSchemaInputResourceInputProperties_35;
+  readonly p24?: StripePaymentMethodPropsSchemaInputResourceInputProperties_36;
+  readonly pay_by_bank?: StripePaymentMethodPropsSchemaInputResourceInputProperties_37;
+  readonly payco?: StripePaymentMethodPropsSchemaInputResourceInputProperties_38;
   readonly payment_method?: string;
-  readonly paynow?: { readonly [x: string]: Schema.Json };
-  readonly paypal?: { readonly [x: string]: Schema.Json };
-  readonly paypay?: { readonly [x: string]: Schema.Json };
-  readonly payto?: {
-    readonly account_number?: string;
-    readonly bsb_number?: string;
-    readonly pay_id?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly pix?: { readonly [x: string]: Schema.Json };
-  readonly promptpay?: { readonly [x: string]: Schema.Json };
-  readonly radar_options?: { readonly session?: string } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly revolut_pay?: { readonly [x: string]: Schema.Json };
-  readonly samsung_pay?: { readonly [x: string]: Schema.Json };
-  readonly satispay?: { readonly [x: string]: Schema.Json };
-  readonly scalapay?: { readonly [x: string]: Schema.Json };
-  readonly sepa_debit?: { readonly iban: string } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly sequra?: { readonly [x: string]: Schema.Json };
-  readonly sofort?: {
-    readonly country: "AT" | "BE" | "DE" | "ES" | "IT" | "NL";
-  } & { readonly [x: string]: Schema.Json };
-  readonly sunbit?: { readonly [x: string]: Schema.Json };
-  readonly swish?: { readonly [x: string]: Schema.Json };
-  readonly twint?: { readonly [x: string]: Schema.Json };
-  readonly type?:
-    | "acss_debit"
-    | "affirm"
-    | "afterpay_clearpay"
-    | "alipay"
-    | "alma"
-    | "amazon_pay"
-    | "au_becs_debit"
-    | "bacs_debit"
-    | "bancontact"
-    | "billie"
-    | "bizum"
-    | "blik"
-    | "boleto"
-    | "card"
-    | "cashapp"
-    | "crypto"
-    | "custom"
-    | "customer_balance"
-    | "eps"
-    | "fpx"
-    | "giropay"
-    | "grabpay"
-    | "ideal"
-    | "kakao_pay"
-    | "klarna"
-    | "konbini"
-    | "kr_card"
-    | "link"
-    | "mb_way"
-    | "mobilepay"
-    | "multibanco"
-    | "naver_pay"
-    | "nz_bank_account"
-    | "oxxo"
-    | "p24"
-    | "pay_by_bank"
-    | "payco"
-    | "paynow"
-    | "paypal"
-    | "paypay"
-    | "payto"
-    | "pix"
-    | "promptpay"
-    | "revolut_pay"
-    | "samsung_pay"
-    | "satispay"
-    | "scalapay"
-    | "sepa_debit"
-    | "sequra"
-    | "sofort"
-    | "sunbit"
-    | "swish"
-    | "twint"
-    | "upi"
-    | "us_bank_account"
-    | "wechat_pay"
-    | "zip";
-  readonly upi?: {
-    readonly mandate_options?: {
-      readonly amount?: number;
-      readonly amount_type?: "fixed" | "maximum";
-      readonly description?: string;
-      readonly end_date?: number;
-    } & { readonly [x: string]: Schema.Json };
-  } & { readonly [x: string]: Schema.Json };
-  readonly us_bank_account?: {
-    readonly account_holder_type?: "company" | "individual";
-    readonly account_number?: string;
-    readonly account_type?: "checking" | "savings";
-    readonly financial_connections_account?: string;
-    readonly routing_number?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly wechat_pay?: { readonly [x: string]: Schema.Json };
-  readonly zip?: { readonly [x: string]: Schema.Json };
+  readonly paynow?: StripePaymentMethodPropsSchemaInputResourceInputProperties_39;
+  readonly paypal?: StripePaymentMethodPropsSchemaInputResourceInputProperties_40;
+  readonly paypay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_41;
+  readonly payto?: StripePaymentMethodPropsSchemaInputResourceInputProperties_42;
+  readonly pix?: StripePaymentMethodPropsSchemaInputResourceInputProperties_43;
+  readonly promptpay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_44;
+  readonly radar_options?: StripePaymentMethodPropsSchemaInputResourceInputProperties_45;
+  readonly revolut_pay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_46;
+  readonly samsung_pay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_47;
+  readonly satispay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_48;
+  readonly scalapay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_49;
+  readonly sepa_debit?: StripePaymentMethodPropsSchemaInputResourceInputProperties_50;
+  readonly sequra?: StripePaymentMethodPropsSchemaInputResourceInputProperties_51;
+  readonly sofort?: StripePaymentMethodPropsSchemaInputResourceInputProperties_52;
+  readonly sunbit?: StripePaymentMethodPropsSchemaInputResourceInputProperties_53;
+  readonly swish?: StripePaymentMethodPropsSchemaInputResourceInputProperties_54;
+  readonly twint?: StripePaymentMethodPropsSchemaInputResourceInputProperties_55;
+  readonly type?: StripePaymentMethodPropsSchemaInputResourceInputAlternatives_2;
+  readonly upi?: StripePaymentMethodPropsSchemaInputResourceInputProperties_56;
+  readonly us_bank_account?: StripePaymentMethodPropsSchemaInputResourceInputProperties_57;
+  readonly wechat_pay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_58;
+  readonly zip?: StripePaymentMethodPropsSchemaInputResourceInputProperties_59;
 };
 
 export const StripePaymentMethodPropsEntitySchema = annotateResourceSchema(
   Schema.Struct({
     acss_debit: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          account_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          institution_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          transit_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "payment_method_param",
-        description:
-          "If this is an `acss_debit` PaymentMethod, this hash contains details about the ACSS Debit payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties,
     ),
     affirm: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `affirm` PaymentMethod, this hash contains details about the Affirm payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_1,
     ),
     afterpay_clearpay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `AfterpayClearpay` PaymentMethod, this hash contains details about the AfterpayClearpay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_2,
     ),
     alipay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `Alipay` PaymentMethod, this hash contains details about the Alipay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_3,
     ),
     allow_redisplay: Schema.optionalKey(
-      Schema.Literals(["always", "limited", "unspecified"]).annotate({
-        description:
-          "This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to `unspecified`.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputAlternatives,
     ),
     alma: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an Alma PaymentMethod, this hash contains details about the Alma payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_4,
     ),
     amazon_pay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an AmazonPay PaymentMethod, this hash contains details about the AmazonPay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_5,
     ),
     au_becs_debit: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          account_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          bsb_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `au_becs_debit` PaymentMethod, this hash contains details about the bank account.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_6,
     ),
     bacs_debit: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          account_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          sort_code: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `bacs_debit` PaymentMethod, this hash contains details about the Bacs Direct Debit bank account.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_7,
     ),
     bancontact: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `bancontact` PaymentMethod, this hash contains details about the Bancontact payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_8,
     ),
     billie: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `billie` PaymentMethod, this hash contains details about the Billie payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_9,
     ),
     billing_details: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          address: Schema.optionalKey(
-            Schema.Union([
-              Schema.StructWithRest(
-                Schema.Struct({
-                  city: Schema.optionalKey(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
-                  ),
-                  country: Schema.optionalKey(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
-                  ),
-                  line1: Schema.optionalKey(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
-                  ),
-                  line2: Schema.optionalKey(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
-                  ),
-                  postal_code: Schema.optionalKey(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
-                  ),
-                  state: Schema.optionalKey(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
-                  ),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "billing_details_address" }),
-              Schema.Literal(""),
-            ]),
-          ),
-          email: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.check(
-                Schema.isMaxCodePoints(800).annotate({
-                  expected: "a string with at most 800 code points",
-                }),
-              ),
-              Schema.Literal(""),
-            ]),
-          ),
-          name: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-              Schema.Literal(""),
-            ]),
-          ),
-          phone: Schema.optionalKey(
-            Schema.Union([
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-              Schema.Literal(""),
-            ]),
-          ),
-          tax_id: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "billing_details_inner_params",
-        description:
-          "Billing information associated with the PaymentMethod that may be used or required by particular types of payment methods.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_10,
     ),
     bizum: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `bizum` PaymentMethod, this hash contains details about the Bizum payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_11,
     ),
     blik: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `blik` PaymentMethod, this hash contains details about the BLIK payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_12,
     ),
     boleto: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          tax_id: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `boleto` PaymentMethod, this hash contains details about the Boleto payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_13,
     ),
     card: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(
-          Schema.Struct({
-            cvc: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            exp_month: Schema.Int,
-            exp_year: Schema.Int,
-            networks: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  preferred: Schema.optionalKey(
-                    Schema.Literals(["cartes_bancaires", "mastercard", "visa"]),
-                  ),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "networks_params" }),
-            ),
-            number: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "card_details_params" }),
-        Schema.StructWithRest(
-          Schema.Struct({
-            token: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "token_params" }),
-      ]).annotate({
-        description:
-          'If this is a `card` PaymentMethod, this hash contains the user\'s card details. For backwards compatibility, you can alternatively provide a Stripe token (e.g., for Apple Pay, Amex Express Checkout, or legacy Checkout) into the card hash with format `card: {token: "tok_visa"}`. When providing a card number, you must meet the requirements for [PCI compliance](https://stripe.com/docs/security#validating-pci-compliance). We strongly recommend using Stripe.js instead of interacting with this API directly.',
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputAlternatives_1,
     ),
     cashapp: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `cashapp` PaymentMethod, this hash contains details about the Cash App Pay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_14,
     ),
     crypto: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a Crypto PaymentMethod, this hash contains details about the Crypto payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_15,
     ),
     custom: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          type: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "create_param",
-        description:
-          "If this is a `custom` PaymentMethod, this hash contains details about the Custom payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_16,
     ),
     customer: Schema.optionalKey(
       Schema.Union([
@@ -764,437 +230,73 @@ export const StripePaymentMethodPropsEntitySchema = annotateResourceSchema(
       ]),
     ),
     customer_balance: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `customer_balance` PaymentMethod, this hash contains details about the CustomerBalance payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_17,
     ),
     eps: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          bank: Schema.optionalKey(
-            Schema.Literals([
-              "arzte_und_apotheker_bank",
-              "austrian_anadi_bank_ag",
-              "bank_austria",
-              "bankhaus_carl_spangler",
-              "bankhaus_schelhammer_und_schattera_ag",
-              "bawag_psk_ag",
-              "bks_bank_ag",
-              "brull_kallmus_bank_ag",
-              "btv_vier_lander_bank",
-              "capital_bank_grawe_gruppe_ag",
-              "deutsche_bank_ag",
-              "dolomitenbank",
-              "easybank_ag",
-              "erste_bank_und_sparkassen",
-              "hypo_alpeadriabank_international_ag",
-              "hypo_bank_burgenland_aktiengesellschaft",
-              "hypo_noe_lb_fur_niederosterreich_u_wien",
-              "hypo_oberosterreich_salzburg_steiermark",
-              "hypo_tirol_bank_ag",
-              "hypo_vorarlberg_bank_ag",
-              "marchfelder_bank",
-              "oberbank_ag",
-              "raiffeisen_bankengruppe_osterreich",
-              "schoellerbank_ag",
-              "sparda_bank_wien",
-              "volksbank_gruppe",
-              "volkskreditbank_ag",
-              "vr_bank_braunau",
-            ]),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `eps` PaymentMethod, this hash contains details about the EPS payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_18,
     ),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputItems,
     ),
     fpx: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          bank: Schema.Literals([
-            "affin_bank",
-            "agrobank",
-            "alliance_bank",
-            "ambank",
-            "bank_islam",
-            "bank_muamalat",
-            "bank_of_china",
-            "bank_rakyat",
-            "bnp_paribas",
-            "bsn",
-            "cimb",
-            "citibank",
-            "deutsche_bank",
-            "hong_leong_bank",
-            "hsbc",
-            "kfh",
-            "maybank2e",
-            "maybank2u",
-            "mbsb_bank",
-            "ocbc",
-            "pb_enterprise",
-            "public_bank",
-            "rhb",
-            "standard_chartered",
-            "uob",
-          ]),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `fpx` PaymentMethod, this hash contains details about the FPX payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_19,
     ),
     giropay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `giropay` PaymentMethod, this hash contains details about the Giropay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_20,
     ),
     grabpay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `grabpay` PaymentMethod, this hash contains details about the GrabPay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_21,
     ),
     ideal: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          bank: Schema.optionalKey(
-            Schema.Literals([
-              "abn_amro",
-              "adyen",
-              "asn_bank",
-              "bunq",
-              "buut",
-              "finom",
-              "handelsbanken",
-              "ing",
-              "knab",
-              "mollie",
-              "moneyou",
-              "n26",
-              "nn",
-              "rabobank",
-              "regiobank",
-              "revolut",
-              "sns_bank",
-              "triodos_bank",
-              "van_lanschot",
-              "yoursafe",
-            ]),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `ideal` PaymentMethod, this hash contains details about the iDEAL payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_22,
     ),
     interac_present: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `interac_present` PaymentMethod, this hash contains details about the Interac Present payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_23,
     ),
     kakao_pay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `kakao_pay` PaymentMethod, this hash contains details about the Kakao Pay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_24,
     ),
     klarna: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          dob: Schema.optionalKey(
-            Schema.StructWithRest(
-              Schema.Struct({
-                day: Schema.Int,
-                month: Schema.Int,
-                year: Schema.Int,
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "date_of_birth" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `klarna` PaymentMethod, this hash contains details about the Klarna payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_25,
     ),
     konbini: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `konbini` PaymentMethod, this hash contains details about the Konbini payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_26,
     ),
     kr_card: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `kr_card` PaymentMethod, this hash contains details about the Korean Card payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_27,
     ),
     link: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `Link` PaymentMethod, this hash contains details about the Link payment method (Link is also known as Onelink in the UK).",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_28,
     ),
     mb_way: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a MB WAY PaymentMethod, this hash contains details about the MB WAY payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_29,
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_30,
     ),
     mobilepay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `mobilepay` PaymentMethod, this hash contains details about the MobilePay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_31,
     ),
     multibanco: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `multibanco` PaymentMethod, this hash contains details about the Multibanco payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_32,
     ),
     naver_pay: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          funding: Schema.optionalKey(Schema.Literals(["card", "points"])),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `naver_pay` PaymentMethod, this hash contains details about the Naver Pay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_33,
     ),
     nz_bank_account: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          account_holder_name: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          account_number: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          bank_code: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          branch_code: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          reference: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(128).annotate({
-                expected: "a string with at most 128 code points",
-              }),
-            ),
-          ),
-          suffix: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an nz_bank_account PaymentMethod, this hash contains details about the nz_bank_account payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_34,
     ),
     oxxo: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `oxxo` PaymentMethod, this hash contains details about the OXXO payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_35,
     ),
     p24: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          bank: Schema.optionalKey(
-            Schema.Literals([
-              "alior_bank",
-              "bank_millennium",
-              "bank_nowy_bfg_sa",
-              "bank_pekao_sa",
-              "banki_spbdzielcze",
-              "blik",
-              "bnp_paribas",
-              "boz",
-              "citi_handlowy",
-              "credit_agricole",
-              "envelobank",
-              "etransfer_pocztowy24",
-              "getin_bank",
-              "ideabank",
-              "ing",
-              "inteligo",
-              "mbank_mtransfer",
-              "nest_przelew",
-              "noble_pay",
-              "pbac_z_ipko",
-              "plus_bank",
-              "santander_przelew24",
-              "tmobile_usbugi_bankowe",
-              "toyota_bank",
-              "velobank",
-              "volkswagen_bank",
-            ]),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `p24` PaymentMethod, this hash contains details about the P24 payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_36,
     ),
     pay_by_bank: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `pay_by_bank` PaymentMethod, this hash contains details about the PayByBank payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_37,
     ),
     payco: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `payco` PaymentMethod, this hash contains details about the PAYCO payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_38,
     ),
     payment_method: Schema.optionalKey(
       Schema.String.annotate({
@@ -1206,403 +308,70 @@ export const StripePaymentMethodPropsEntitySchema = annotateResourceSchema(
       ),
     ),
     paynow: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `paynow` PaymentMethod, this hash contains details about the PayNow payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_39,
     ),
     paypal: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `paypal` PaymentMethod, this hash contains details about the PayPal payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_40,
     ),
     paypay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `paypay` PaymentMethod, this hash contains details about the PayPay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_41,
     ),
     payto: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          account_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          bsb_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          pay_id: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `payto` PaymentMethod, this hash contains details about the PayTo payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_42,
     ),
     pix: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `pix` PaymentMethod, this hash contains details about the Pix payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_43,
     ),
     promptpay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `promptpay` PaymentMethod, this hash contains details about the PromptPay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_44,
     ),
     radar_options: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          session: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "radar_options_with_hidden_options",
-        description:
-          "Options to configure Radar. See [Radar Session](https://docs.stripe.com/radar/radar-session) for more information.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_45,
     ),
     revolut_pay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `revolut_pay` PaymentMethod, this hash contains details about the Revolut Pay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_46,
     ),
     samsung_pay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `samsung_pay` PaymentMethod, this hash contains details about the SamsungPay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_47,
     ),
     satispay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `satispay` PaymentMethod, this hash contains details about the Satispay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_48,
     ),
     scalapay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a Scalapay PaymentMethod, this hash contains details about the Scalapay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_49,
     ),
     sepa_debit: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          iban: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `sepa_debit` PaymentMethod, this hash contains details about the SEPA debit bank account.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_50,
     ),
     sequra: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a SeQura PaymentMethod, this hash contains details about the SeQura payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_51,
     ),
     sofort: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          country: Schema.Literals(["AT", "BE", "DE", "ES", "IT", "NL"]),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `sofort` PaymentMethod, this hash contains details about the SOFORT payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_52,
     ),
     sunbit: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `sunbit` PaymentMethod, this hash contains details about the Sunbit payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_53,
     ),
     swish: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `swish` PaymentMethod, this hash contains details about the Swish payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_54,
     ),
     twint: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a TWINT PaymentMethod, this hash contains details about the TWINT payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_55,
     ),
     type: Schema.optionalKey(
-      Schema.Literals([
-        "acss_debit",
-        "affirm",
-        "afterpay_clearpay",
-        "alipay",
-        "alma",
-        "amazon_pay",
-        "au_becs_debit",
-        "bacs_debit",
-        "bancontact",
-        "billie",
-        "bizum",
-        "blik",
-        "boleto",
-        "card",
-        "cashapp",
-        "crypto",
-        "custom",
-        "customer_balance",
-        "eps",
-        "fpx",
-        "giropay",
-        "grabpay",
-        "ideal",
-        "kakao_pay",
-        "klarna",
-        "konbini",
-        "kr_card",
-        "link",
-        "mb_way",
-        "mobilepay",
-        "multibanco",
-        "naver_pay",
-        "nz_bank_account",
-        "oxxo",
-        "p24",
-        "pay_by_bank",
-        "payco",
-        "paynow",
-        "paypal",
-        "paypay",
-        "payto",
-        "pix",
-        "promptpay",
-        "revolut_pay",
-        "samsung_pay",
-        "satispay",
-        "scalapay",
-        "sepa_debit",
-        "sequra",
-        "sofort",
-        "sunbit",
-        "swish",
-        "twint",
-        "upi",
-        "us_bank_account",
-        "wechat_pay",
-        "zip",
-      ]).annotate({
-        description:
-          "The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputAlternatives_2,
     ),
     upi: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          mandate_options: Schema.optionalKey(
-            Schema.StructWithRest(
-              Schema.Struct({
-                amount: Schema.optionalKey(Schema.Int),
-                amount_type: Schema.optionalKey(
-                  Schema.Literals(["fixed", "maximum"]),
-                ),
-                description: Schema.optionalKey(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(20).annotate({
-                      expected: "a string with at most 20 code points",
-                    }),
-                  ),
-                ),
-                end_date: Schema.optionalKey(
-                  Schema.Number.annotate({ format: "unix-time" }).check(
-                    Schema.isInt().annotate({ expected: "an integer" }),
-                  ),
-                ),
-              }),
-              [
-                Schema.Record(
-                  Schema.String,
-                  Schema.Json.annotate({ expected: "JSON value" }),
-                ),
-              ],
-            ).annotate({ title: "mandate_options" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `upi` PaymentMethod, this hash contains details about the UPI payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_56,
     ),
     us_bank_account: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          account_holder_type: Schema.optionalKey(
-            Schema.Literals(["company", "individual"]),
-          ),
-          account_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          account_type: Schema.optionalKey(
-            Schema.Literals(["checking", "savings"]),
-          ),
-          financial_connections_account: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          routing_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "payment_method_param",
-        description:
-          "If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_57,
     ),
     wechat_pay: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_58,
     ),
     zip: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        title: "param",
-        description:
-          "If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.",
-      }),
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_59,
     ),
   }),
   StripePaymentMethodResourceSchema,
