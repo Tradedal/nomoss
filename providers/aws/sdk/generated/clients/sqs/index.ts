@@ -3,63 +3,48 @@
 
 import { AwsClient } from "@nomoss/aws";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws/http-operation";
-import type {
-  AwsJsonRpcOperation,
-  AwsServiceDefinition,
-} from "@nomoss/aws/model";
-import { Effect, Schema } from "effect";
-import { HttpApi, HttpApiEndpoint, HttpApiGroup } from "effect/http-api";
+import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import * as Fx from "effect";
+import { Schema } from "effect";
+import { HttpApiSchema } from "effect/http-api";
 
-export const ChangeMessageVisibilityBatchRequestEntry = Schema.StructWithRest(
-  Schema.Struct({
-    Id: Schema.String,
-    ReceiptHandle: Schema.String,
-    VisibilityTimeout: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+export type ChangeMessageVisibilityBatchRequestEntry = {
+  readonly Id: string;
+  readonly ReceiptHandle: string;
+  readonly VisibilityTimeout?: number;
+};
+
+export const ChangeMessageVisibilityBatchRequestEntry = Schema.Struct({
+  Id: Schema.String,
+  ReceiptHandle: Schema.String,
+  VisibilityTimeout: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
     ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "ChangeMessageVisibilityBatchRequestEntry" });
+  ),
+}).annotate({ identifier: "ChangeMessageVisibilityBatchRequestEntry" });
 
-export type ChangeMessageVisibilityBatchRequestEntry =
-  typeof ChangeMessageVisibilityBatchRequestEntry.Type;
+export type ChangeMessageVisibilityBatchResultEntry = { readonly Id: string };
 
-export const ChangeMessageVisibilityBatchResultEntry = Schema.StructWithRest(
-  Schema.Struct({ Id: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "ChangeMessageVisibilityBatchResultEntry" });
+export const ChangeMessageVisibilityBatchResultEntry = Schema.Struct({
+  Id: Schema.String,
+}).annotate({ identifier: "ChangeMessageVisibilityBatchResultEntry" });
 
-export type ChangeMessageVisibilityBatchResultEntry =
-  typeof ChangeMessageVisibilityBatchResultEntry.Type;
+export type BatchResultErrorEntry = {
+  readonly Id: string;
+  readonly SenderFault: boolean;
+  readonly Code: string;
+  readonly Message?: string;
+};
 
-export const BatchResultErrorEntry = Schema.StructWithRest(
-  Schema.Struct({
-    Id: Schema.String,
-    SenderFault: Schema.Boolean.annotate({ default: false }),
-    Code: Schema.String,
-    Message: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "BatchResultErrorEntry" });
+export const BatchResultErrorEntry = Schema.Struct({
+  Id: Schema.String,
+  SenderFault: Schema.Boolean.annotate({ default: false }),
+  Code: Schema.String,
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "BatchResultErrorEntry" });
 
-export type BatchResultErrorEntry = typeof BatchResultErrorEntry.Type;
+export type QueueAttributeMap = { readonly [x: string]: string };
 
 export const QueueAttributeMap = Schema.Record(
   Schema.String,
@@ -96,7 +81,7 @@ export const QueueAttributeMap = Schema.Record(
   }),
 );
 
-export type QueueAttributeMap = typeof QueueAttributeMap.Type;
+export type TagMap = { readonly [x: string]: string };
 
 export const TagMap = Schema.Record(Schema.String, Schema.String).check(
   Schema.isPropertyNames(Schema.String).annotate({
@@ -105,33 +90,45 @@ export const TagMap = Schema.Record(Schema.String, Schema.String).check(
   }),
 );
 
-export type TagMap = typeof TagMap.Type;
+export type DeleteMessageBatchRequestEntry = {
+  readonly Id: string;
+  readonly ReceiptHandle: string;
+};
 
-export const DeleteMessageBatchRequestEntry = Schema.StructWithRest(
-  Schema.Struct({ Id: Schema.String, ReceiptHandle: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "DeleteMessageBatchRequestEntry" });
+export const DeleteMessageBatchRequestEntry = Schema.Struct({
+  Id: Schema.String,
+  ReceiptHandle: Schema.String,
+}).annotate({ identifier: "DeleteMessageBatchRequestEntry" });
 
-export type DeleteMessageBatchRequestEntry =
-  typeof DeleteMessageBatchRequestEntry.Type;
+export type DeleteMessageBatchResultEntry = { readonly Id: string };
 
-export const DeleteMessageBatchResultEntry = Schema.StructWithRest(
-  Schema.Struct({ Id: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "DeleteMessageBatchResultEntry" });
+export const DeleteMessageBatchResultEntry = Schema.Struct({
+  Id: Schema.String,
+}).annotate({ identifier: "DeleteMessageBatchResultEntry" });
 
-export type DeleteMessageBatchResultEntry =
-  typeof DeleteMessageBatchResultEntry.Type;
+export type QueueAttributeName =
+  | "All"
+  | "Policy"
+  | "VisibilityTimeout"
+  | "MaximumMessageSize"
+  | "MessageRetentionPeriod"
+  | "ApproximateNumberOfMessages"
+  | "ApproximateNumberOfMessagesNotVisible"
+  | "CreatedTimestamp"
+  | "LastModifiedTimestamp"
+  | "QueueArn"
+  | "ApproximateNumberOfMessagesDelayed"
+  | "DelaySeconds"
+  | "ReceiveMessageWaitTimeSeconds"
+  | "RedrivePolicy"
+  | "FifoQueue"
+  | "ContentBasedDeduplication"
+  | "KmsMasterKeyId"
+  | "KmsDataKeyReusePeriodSeconds"
+  | "DeduplicationScope"
+  | "FifoThroughputLimit"
+  | "RedriveAllowPolicy"
+  | "SqsManagedSseEnabled";
 
 export const QueueAttributeName = Schema.Literals([
   "All",
@@ -158,46 +155,57 @@ export const QueueAttributeName = Schema.Literals([
   "SqsManagedSseEnabled",
 ]).annotate({ identifier: "QueueAttributeName" });
 
-export type QueueAttributeName = typeof QueueAttributeName.Type;
+export type ListMessageMoveTasksResultEntry = {
+  readonly TaskHandle?: string;
+  readonly Status?: string;
+  readonly SourceArn?: string;
+  readonly DestinationArn?: string;
+  readonly MaxNumberOfMessagesPerSecond?: number;
+  readonly ApproximateNumberOfMessagesMoved?: number;
+  readonly ApproximateNumberOfMessagesToMove?: number;
+  readonly FailureReason?: string;
+  readonly StartedTimestamp?: number;
+};
 
-export const ListMessageMoveTasksResultEntry = Schema.StructWithRest(
-  Schema.Struct({
-    TaskHandle: Schema.optionalKey(Schema.String),
-    Status: Schema.optionalKey(Schema.String),
-    SourceArn: Schema.optionalKey(Schema.String),
-    DestinationArn: Schema.optionalKey(Schema.String),
-    MaxNumberOfMessagesPerSecond: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+export const ListMessageMoveTasksResultEntry = Schema.Struct({
+  TaskHandle: Schema.optionalKey(Schema.String),
+  Status: Schema.optionalKey(Schema.String),
+  SourceArn: Schema.optionalKey(Schema.String),
+  DestinationArn: Schema.optionalKey(Schema.String),
+  MaxNumberOfMessagesPerSecond: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
     ),
-    ApproximateNumberOfMessagesMoved: Schema.optionalKey(
-      Schema.Number.annotate({ default: 0, format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  ),
+  ApproximateNumberOfMessagesMoved: Schema.optionalKey(
+    Schema.Number.annotate({ default: 0, format: "int64" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
     ),
-    ApproximateNumberOfMessagesToMove: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  ),
+  ApproximateNumberOfMessagesToMove: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int64" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
     ),
-    FailureReason: Schema.optionalKey(Schema.String),
-    StartedTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ default: 0, format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  ),
+  FailureReason: Schema.optionalKey(Schema.String),
+  StartedTimestamp: Schema.optionalKey(
+    Schema.Number.annotate({ default: 0, format: "int64" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
     ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "ListMessageMoveTasksResultEntry" });
+  ),
+}).annotate({ identifier: "ListMessageMoveTasksResultEntry" });
 
-export type ListMessageMoveTasksResultEntry =
-  typeof ListMessageMoveTasksResultEntry.Type;
+export type MessageSystemAttributeName =
+  | "All"
+  | "SenderId"
+  | "SentTimestamp"
+  | "ApproximateReceiveCount"
+  | "ApproximateFirstReceiveTimestamp"
+  | "SequenceNumber"
+  | "MessageDeduplicationId"
+  | "MessageGroupId"
+  | "AWSTraceHeader"
+  | "DeadLetterQueueSourceArn";
 
 export const MessageSystemAttributeName = Schema.Literals([
   "All",
@@ -212,7 +220,7 @@ export const MessageSystemAttributeName = Schema.Literals([
   "DeadLetterQueueSourceArn",
 ]).annotate({ identifier: "MessageSystemAttributeName" });
 
-export type MessageSystemAttributeName = typeof MessageSystemAttributeName.Type;
+export type MessageSystemAttributeMap = { readonly [x: string]: string };
 
 export const MessageSystemAttributeMap = Schema.Record(
   Schema.String,
@@ -237,29 +245,29 @@ export const MessageSystemAttributeMap = Schema.Record(
   }),
 );
 
-export type MessageSystemAttributeMap = typeof MessageSystemAttributeMap.Type;
+export type MessageAttributeValue = {
+  readonly StringValue?: string;
+  readonly BinaryValue?: string;
+  readonly StringListValues?: globalThis.ReadonlyArray<string>;
+  readonly BinaryListValues?: globalThis.ReadonlyArray<string>;
+  readonly DataType: string;
+};
 
-export const MessageAttributeValue = Schema.StructWithRest(
-  Schema.Struct({
-    StringValue: Schema.optionalKey(Schema.String),
-    BinaryValue: Schema.optionalKey(
-      Schema.String.annotate({ contentEncoding: "byte" }),
-    ),
-    StringListValues: Schema.optionalKey(Schema.Array(Schema.String)),
-    BinaryListValues: Schema.optionalKey(
-      Schema.Array(Schema.String.annotate({ contentEncoding: "byte" })),
-    ),
-    DataType: Schema.String,
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "MessageAttributeValue" });
+export const MessageAttributeValue = Schema.Struct({
+  StringValue: Schema.optionalKey(Schema.String),
+  BinaryValue: Schema.optionalKey(
+    Schema.String.annotate({ contentEncoding: "byte" }),
+  ),
+  StringListValues: Schema.optionalKey(Schema.Array(Schema.String)),
+  BinaryListValues: Schema.optionalKey(
+    Schema.Array(Schema.String.annotate({ contentEncoding: "byte" })),
+  ),
+  DataType: Schema.String,
+}).annotate({ identifier: "MessageAttributeValue" });
 
-export type MessageAttributeValue = typeof MessageAttributeValue.Type;
+export type MessageBodyAttributeMap = {
+  readonly [x: string]: MessageAttributeValue;
+};
 
 export const MessageBodyAttributeMap = Schema.Record(
   Schema.String,
@@ -271,50 +279,49 @@ export const MessageBodyAttributeMap = Schema.Record(
   }),
 );
 
-export type MessageBodyAttributeMap = typeof MessageBodyAttributeMap.Type;
+export type Message = {
+  readonly MessageId?: string;
+  readonly ReceiptHandle?: string;
+  readonly MD5OfBody?: string;
+  readonly Body?: string;
+  readonly Attributes?: MessageSystemAttributeMap;
+  readonly MD5OfMessageAttributes?: string;
+  readonly MessageAttributes?: MessageBodyAttributeMap;
+};
 
-export const Message = Schema.StructWithRest(
-  Schema.Struct({
-    MessageId: Schema.optionalKey(Schema.String),
-    ReceiptHandle: Schema.optionalKey(Schema.String),
-    MD5OfBody: Schema.optionalKey(Schema.String),
-    Body: Schema.optionalKey(Schema.String),
-    Attributes: Schema.optionalKey(MessageSystemAttributeMap),
-    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
-    MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "Message" });
+export const Message = Schema.Struct({
+  MessageId: Schema.optionalKey(Schema.String),
+  ReceiptHandle: Schema.optionalKey(Schema.String),
+  MD5OfBody: Schema.optionalKey(Schema.String),
+  Body: Schema.optionalKey(Schema.String),
+  Attributes: Schema.optionalKey(MessageSystemAttributeMap),
+  MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
+  MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
+}).annotate({ identifier: "Message" });
 
-export type Message = typeof Message.Type;
+export type MessageSystemAttributeValue = {
+  readonly StringValue?: string;
+  readonly BinaryValue?: string;
+  readonly StringListValues?: globalThis.ReadonlyArray<string>;
+  readonly BinaryListValues?: globalThis.ReadonlyArray<string>;
+  readonly DataType: string;
+};
 
-export const MessageSystemAttributeValue = Schema.StructWithRest(
-  Schema.Struct({
-    StringValue: Schema.optionalKey(Schema.String),
-    BinaryValue: Schema.optionalKey(
-      Schema.String.annotate({ contentEncoding: "byte" }),
-    ),
-    StringListValues: Schema.optionalKey(Schema.Array(Schema.String)),
-    BinaryListValues: Schema.optionalKey(
-      Schema.Array(Schema.String.annotate({ contentEncoding: "byte" })),
-    ),
-    DataType: Schema.String,
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "MessageSystemAttributeValue" });
+export const MessageSystemAttributeValue = Schema.Struct({
+  StringValue: Schema.optionalKey(Schema.String),
+  BinaryValue: Schema.optionalKey(
+    Schema.String.annotate({ contentEncoding: "byte" }),
+  ),
+  StringListValues: Schema.optionalKey(Schema.Array(Schema.String)),
+  BinaryListValues: Schema.optionalKey(
+    Schema.Array(Schema.String.annotate({ contentEncoding: "byte" })),
+  ),
+  DataType: Schema.String,
+}).annotate({ identifier: "MessageSystemAttributeValue" });
 
-export type MessageSystemAttributeValue =
-  typeof MessageSystemAttributeValue.Type;
+export type MessageBodySystemAttributeMap = {
+  readonly [x: string]: MessageSystemAttributeValue;
+};
 
 export const MessageBodySystemAttributeMap = Schema.Record(
   Schema.String,
@@ -326,2055 +333,623 @@ export const MessageBodySystemAttributeMap = Schema.Record(
   }),
 );
 
-export type MessageBodySystemAttributeMap =
-  typeof MessageBodySystemAttributeMap.Type;
+export type SendMessageBatchRequestEntry = {
+  readonly Id: string;
+  readonly MessageBody: string;
+  readonly DelaySeconds?: number;
+  readonly MessageAttributes?: MessageBodyAttributeMap;
+  readonly MessageSystemAttributes?: MessageBodySystemAttributeMap;
+  readonly MessageDeduplicationId?: string;
+  readonly MessageGroupId?: string;
+};
 
-export const SendMessageBatchRequestEntry = Schema.StructWithRest(
-  Schema.Struct({
-    Id: Schema.String,
-    MessageBody: Schema.String,
-    DelaySeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-    MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
-    MessageSystemAttributes: Schema.optionalKey(MessageBodySystemAttributeMap),
-    MessageDeduplicationId: Schema.optionalKey(Schema.String),
-    MessageGroupId: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "SendMessageBatchRequestEntry" });
-
-export type SendMessageBatchRequestEntry =
-  typeof SendMessageBatchRequestEntry.Type;
-
-export const SendMessageBatchResultEntry = Schema.StructWithRest(
-  Schema.Struct({
-    Id: Schema.String,
-    MessageId: Schema.String,
-    MD5OfMessageBody: Schema.String,
-    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
-    MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
-    SequenceNumber: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "SendMessageBatchResultEntry" });
-
-export type SendMessageBatchResultEntry =
-  typeof SendMessageBatchResultEntry.Type;
-
-export const AddPermissionRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    Label: Schema.String,
-    AWSAccountIds: Schema.Array(Schema.String),
-    Actions: Schema.Array(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type AddPermissionRequest = typeof AddPermissionRequest.Type;
-
-export const QueueDoesNotExist = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type QueueDoesNotExist = typeof QueueDoesNotExist.Type;
-
-export const UnsupportedOperation = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type UnsupportedOperation = typeof UnsupportedOperation.Type;
-
-export const InvalidSecurity = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidSecurity = typeof InvalidSecurity.Type;
-
-export const OverLimit = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type OverLimit = typeof OverLimit.Type;
-
-export const RequestThrottled = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type RequestThrottled = typeof RequestThrottled.Type;
-
-export const InvalidAddress = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidAddress = typeof InvalidAddress.Type;
-
-export const CancelMessageMoveTaskRequest = Schema.StructWithRest(
-  Schema.Struct({ TaskHandle: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type CancelMessageMoveTaskRequest =
-  typeof CancelMessageMoveTaskRequest.Type;
-
-export const CancelMessageMoveTaskResult = Schema.StructWithRest(
-  Schema.Struct({
-    ApproximateNumberOfMessagesMoved: Schema.optionalKey(
-      Schema.Number.annotate({ default: 0, format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type CancelMessageMoveTaskResult =
-  typeof CancelMessageMoveTaskResult.Type;
-
-export const ResourceNotFoundException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
-
-export const ChangeMessageVisibilityRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    ReceiptHandle: Schema.String,
-    VisibilityTimeout: Schema.Number.annotate({ format: "int32" }).check(
+export const SendMessageBatchRequestEntry = Schema.Struct({
+  Id: Schema.String,
+  MessageBody: Schema.String,
+  DelaySeconds: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
       Schema.isInt().annotate({ expected: "an integer" }),
     ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+  ),
+  MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
+  MessageSystemAttributes: Schema.optionalKey(MessageBodySystemAttributeMap),
+  MessageDeduplicationId: Schema.optionalKey(Schema.String),
+  MessageGroupId: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "SendMessageBatchRequestEntry" });
 
-export type ChangeMessageVisibilityRequest =
-  typeof ChangeMessageVisibilityRequest.Type;
+export type SendMessageBatchResultEntry = {
+  readonly Id: string;
+  readonly MessageId: string;
+  readonly MD5OfMessageBody: string;
+  readonly MD5OfMessageAttributes?: string;
+  readonly MD5OfMessageSystemAttributes?: string;
+  readonly SequenceNumber?: string;
+};
+
+export const SendMessageBatchResultEntry = Schema.Struct({
+  Id: Schema.String,
+  MessageId: Schema.String,
+  MD5OfMessageBody: Schema.String,
+  MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
+  MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
+  SequenceNumber: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "SendMessageBatchResultEntry" });
+
+export type AddPermissionRequest = {
+  readonly QueueUrl: string;
+  readonly Label: string;
+  readonly AWSAccountIds: globalThis.ReadonlyArray<string>;
+  readonly Actions: globalThis.ReadonlyArray<string>;
+};
+
+export const AddPermissionRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  Label: Schema.String,
+  AWSAccountIds: Schema.Array(Schema.String),
+  Actions: Schema.Array(Schema.String),
+});
+
+export type QueueDoesNotExist = { readonly message?: string };
+
+export const QueueDoesNotExist = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type UnsupportedOperation = { readonly message?: string };
+
+export const UnsupportedOperation = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type InvalidSecurity = { readonly message?: string };
+
+export const InvalidSecurity = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type OverLimit = { readonly message?: string };
+
+export const OverLimit = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type RequestThrottled = { readonly message?: string };
+
+export const RequestThrottled = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type InvalidAddress = { readonly message?: string };
+
+export const InvalidAddress = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type CancelMessageMoveTaskRequest = { readonly TaskHandle: string };
+
+export const CancelMessageMoveTaskRequest = Schema.Struct({
+  TaskHandle: Schema.String,
+});
+
+export type CancelMessageMoveTaskResult = {
+  readonly ApproximateNumberOfMessagesMoved?: number;
+};
+
+export const CancelMessageMoveTaskResult = Schema.Struct({
+  ApproximateNumberOfMessagesMoved: Schema.optionalKey(
+    Schema.Number.annotate({ default: 0, format: "int64" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+});
+
+export type ResourceNotFoundException = { readonly message?: string };
+
+export const ResourceNotFoundException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type ChangeMessageVisibilityRequest = {
+  readonly QueueUrl: string;
+  readonly ReceiptHandle: string;
+  readonly VisibilityTimeout: number;
+};
+
+export const ChangeMessageVisibilityRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  ReceiptHandle: Schema.String,
+  VisibilityTimeout: Schema.Number.annotate({ format: "int32" }).check(
+    Schema.isInt().annotate({ expected: "an integer" }),
+  ),
+});
+
+export type MessageNotInflight = { readonly [x: string]: Schema.Json };
 
 export const MessageNotInflight = Schema.Record(
   Schema.String,
   Schema.Json.annotate({ expected: "JSON value" }),
 );
 
-export type MessageNotInflight = typeof MessageNotInflight.Type;
+export type ReceiptHandleIsInvalid = { readonly message?: string };
 
-export const ReceiptHandleIsInvalid = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const ReceiptHandleIsInvalid = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type ReceiptHandleIsInvalid = typeof ReceiptHandleIsInvalid.Type;
+export type ChangeMessageVisibilityBatchRequest = {
+  readonly QueueUrl: string;
+  readonly Entries: globalThis.ReadonlyArray<ChangeMessageVisibilityBatchRequestEntry>;
+};
 
-export const ChangeMessageVisibilityBatchRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    Entries: Schema.Array(ChangeMessageVisibilityBatchRequestEntry),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const ChangeMessageVisibilityBatchRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  Entries: Schema.Array(ChangeMessageVisibilityBatchRequestEntry),
+});
 
-export type ChangeMessageVisibilityBatchRequest =
-  typeof ChangeMessageVisibilityBatchRequest.Type;
+export type ChangeMessageVisibilityBatchResult = {
+  readonly Successful: globalThis.ReadonlyArray<ChangeMessageVisibilityBatchResultEntry>;
+  readonly Failed: globalThis.ReadonlyArray<BatchResultErrorEntry>;
+};
 
-export const ChangeMessageVisibilityBatchResult = Schema.StructWithRest(
-  Schema.Struct({
-    Successful: Schema.Array(ChangeMessageVisibilityBatchResultEntry),
-    Failed: Schema.Array(BatchResultErrorEntry),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const ChangeMessageVisibilityBatchResult = Schema.Struct({
+  Successful: Schema.Array(ChangeMessageVisibilityBatchResultEntry),
+  Failed: Schema.Array(BatchResultErrorEntry),
+});
 
-export type ChangeMessageVisibilityBatchResult =
-  typeof ChangeMessageVisibilityBatchResult.Type;
+export type BatchEntryIdsNotDistinct = { readonly message?: string };
 
-export const BatchEntryIdsNotDistinct = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const BatchEntryIdsNotDistinct = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type BatchEntryIdsNotDistinct = typeof BatchEntryIdsNotDistinct.Type;
+export type EmptyBatchRequest = { readonly message?: string };
 
-export const EmptyBatchRequest = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const EmptyBatchRequest = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type EmptyBatchRequest = typeof EmptyBatchRequest.Type;
+export type InvalidBatchEntryId = { readonly message?: string };
 
-export const InvalidBatchEntryId = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const InvalidBatchEntryId = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type InvalidBatchEntryId = typeof InvalidBatchEntryId.Type;
+export type TooManyEntriesInBatchRequest = { readonly message?: string };
 
-export const TooManyEntriesInBatchRequest = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const TooManyEntriesInBatchRequest = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type TooManyEntriesInBatchRequest =
-  typeof TooManyEntriesInBatchRequest.Type;
+export type CreateQueueRequest = {
+  readonly QueueName: string;
+  readonly Attributes?: QueueAttributeMap;
+  readonly tags?: TagMap;
+};
 
-export const CreateQueueRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueName: Schema.String,
-    Attributes: Schema.optionalKey(QueueAttributeMap),
-    tags: Schema.optionalKey(TagMap),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const CreateQueueRequest = Schema.Struct({
+  QueueName: Schema.String,
+  Attributes: Schema.optionalKey(QueueAttributeMap),
+  tags: Schema.optionalKey(TagMap),
+});
 
-export type CreateQueueRequest = typeof CreateQueueRequest.Type;
+export type CreateQueueResult = { readonly QueueUrl?: string };
 
-export const CreateQueueResult = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const CreateQueueResult = Schema.Struct({
+  QueueUrl: Schema.optionalKey(Schema.String),
+});
 
-export type CreateQueueResult = typeof CreateQueueResult.Type;
+export type InvalidAttributeName = { readonly message?: string };
 
-export const InvalidAttributeName = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const InvalidAttributeName = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type InvalidAttributeName = typeof InvalidAttributeName.Type;
+export type InvalidAttributeValue = { readonly message?: string };
 
-export const InvalidAttributeValue = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const InvalidAttributeValue = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type InvalidAttributeValue = typeof InvalidAttributeValue.Type;
+export type QueueDeletedRecently = { readonly message?: string };
 
-export const QueueDeletedRecently = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const QueueDeletedRecently = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type QueueDeletedRecently = typeof QueueDeletedRecently.Type;
+export type QueueNameExists = { readonly message?: string };
 
-export const QueueNameExists = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const QueueNameExists = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type QueueNameExists = typeof QueueNameExists.Type;
+export type DeleteMessageRequest = {
+  readonly QueueUrl: string;
+  readonly ReceiptHandle: string;
+};
 
-export const DeleteMessageRequest = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.String, ReceiptHandle: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const DeleteMessageRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  ReceiptHandle: Schema.String,
+});
 
-export type DeleteMessageRequest = typeof DeleteMessageRequest.Type;
+export type InvalidIdFormat = { readonly [x: string]: Schema.Json };
 
 export const InvalidIdFormat = Schema.Record(
   Schema.String,
   Schema.Json.annotate({ expected: "JSON value" }),
 );
 
-export type InvalidIdFormat = typeof InvalidIdFormat.Type;
-
-export const DeleteMessageBatchRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    Entries: Schema.Array(DeleteMessageBatchRequestEntry),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type DeleteMessageBatchRequest = typeof DeleteMessageBatchRequest.Type;
-
-export const DeleteMessageBatchResult = Schema.StructWithRest(
-  Schema.Struct({
-    Successful: Schema.Array(DeleteMessageBatchResultEntry),
-    Failed: Schema.Array(BatchResultErrorEntry),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type DeleteMessageBatchResult = typeof DeleteMessageBatchResult.Type;
-
-export const DeleteQueueRequest = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type DeleteQueueRequest = typeof DeleteQueueRequest.Type;
-
-export const GetQueueAttributesRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    AttributeNames: Schema.optionalKey(Schema.Array(QueueAttributeName)),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type GetQueueAttributesRequest = typeof GetQueueAttributesRequest.Type;
-
-export const GetQueueAttributesResult = Schema.StructWithRest(
-  Schema.Struct({ Attributes: Schema.optionalKey(QueueAttributeMap) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type GetQueueAttributesResult = typeof GetQueueAttributesResult.Type;
-
-export const GetQueueUrlRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueName: Schema.String,
-    QueueOwnerAWSAccountId: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type GetQueueUrlRequest = typeof GetQueueUrlRequest.Type;
-
-export const GetQueueUrlResult = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type GetQueueUrlResult = typeof GetQueueUrlResult.Type;
-
-export const ListDeadLetterSourceQueuesRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ListDeadLetterSourceQueuesRequest =
-  typeof ListDeadLetterSourceQueuesRequest.Type;
-
-export const ListDeadLetterSourceQueuesResult = Schema.StructWithRest(
-  Schema.Struct({
-    queueUrls: Schema.Array(Schema.String),
-    NextToken: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ListDeadLetterSourceQueuesResult =
-  typeof ListDeadLetterSourceQueuesResult.Type;
-
-export const ListMessageMoveTasksRequest = Schema.StructWithRest(
-  Schema.Struct({
-    SourceArn: Schema.String,
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ListMessageMoveTasksRequest =
-  typeof ListMessageMoveTasksRequest.Type;
-
-export const ListMessageMoveTasksResult = Schema.StructWithRest(
-  Schema.Struct({
-    Results: Schema.optionalKey(Schema.Array(ListMessageMoveTasksResultEntry)),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ListMessageMoveTasksResult = typeof ListMessageMoveTasksResult.Type;
-
-export const ListQueueTagsRequest = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ListQueueTagsRequest = typeof ListQueueTagsRequest.Type;
-
-export const ListQueueTagsResult = Schema.StructWithRest(
-  Schema.Struct({ Tags: Schema.optionalKey(TagMap) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ListQueueTagsResult = typeof ListQueueTagsResult.Type;
-
-export const ListQueuesRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueNamePrefix: Schema.optionalKey(Schema.String),
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ListQueuesRequest = typeof ListQueuesRequest.Type;
-
-export const ListQueuesResult = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrls: Schema.optionalKey(Schema.Array(Schema.String)),
-    NextToken: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ListQueuesResult = typeof ListQueuesResult.Type;
-
-export const PurgeQueueRequest = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type PurgeQueueRequest = typeof PurgeQueueRequest.Type;
-
-export const PurgeQueueInProgress = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type PurgeQueueInProgress = typeof PurgeQueueInProgress.Type;
-
-export const ReceiveMessageRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    AttributeNames: Schema.optionalKey(Schema.Array(QueueAttributeName)),
-    MessageSystemAttributeNames: Schema.optionalKey(
-      Schema.Array(MessageSystemAttributeName),
-    ),
-    MessageAttributeNames: Schema.optionalKey(Schema.Array(Schema.String)),
-    MaxNumberOfMessages: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-    VisibilityTimeout: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-    WaitTimeSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-    ReceiveRequestAttemptId: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ReceiveMessageRequest = typeof ReceiveMessageRequest.Type;
-
-export const ReceiveMessageResult = Schema.StructWithRest(
-  Schema.Struct({ Messages: Schema.optionalKey(Schema.Array(Message)) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ReceiveMessageResult = typeof ReceiveMessageResult.Type;
-
-export const KmsAccessDenied = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsAccessDenied = typeof KmsAccessDenied.Type;
-
-export const KmsDisabled = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsDisabled = typeof KmsDisabled.Type;
-
-export const KmsInvalidKeyUsage = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsInvalidKeyUsage = typeof KmsInvalidKeyUsage.Type;
-
-export const KmsInvalidState = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsInvalidState = typeof KmsInvalidState.Type;
-
-export const KmsNotFound = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsNotFound = typeof KmsNotFound.Type;
-
-export const KmsThrottled = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsThrottled = typeof KmsThrottled.Type;
-
-export const KmsOptInRequired = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsOptInRequired = typeof KmsOptInRequired.Type;
-
-export const RemovePermissionRequest = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.String, Label: Schema.String }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type RemovePermissionRequest = typeof RemovePermissionRequest.Type;
-
-export const SendMessageRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    MessageBody: Schema.String,
-    DelaySeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-    MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
-    MessageSystemAttributes: Schema.optionalKey(MessageBodySystemAttributeMap),
-    MessageDeduplicationId: Schema.optionalKey(Schema.String),
-    MessageGroupId: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type SendMessageRequest = typeof SendMessageRequest.Type;
-
-export const SendMessageResult = Schema.StructWithRest(
-  Schema.Struct({
-    MD5OfMessageBody: Schema.optionalKey(Schema.String),
-    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
-    MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
-    MessageId: Schema.optionalKey(Schema.String),
-    SequenceNumber: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type SendMessageResult = typeof SendMessageResult.Type;
-
-export const InvalidMessageContents = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidMessageContents = typeof InvalidMessageContents.Type;
-
-export const SendMessageBatchRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    Entries: Schema.Array(SendMessageBatchRequestEntry),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type SendMessageBatchRequest = typeof SendMessageBatchRequest.Type;
-
-export const SendMessageBatchResult = Schema.StructWithRest(
-  Schema.Struct({
-    Successful: Schema.Array(SendMessageBatchResultEntry),
-    Failed: Schema.Array(BatchResultErrorEntry),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type SendMessageBatchResult = typeof SendMessageBatchResult.Type;
-
-export const BatchRequestTooLong = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type BatchRequestTooLong = typeof BatchRequestTooLong.Type;
-
-export const SetQueueAttributesRequest = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.String, Attributes: QueueAttributeMap }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type SetQueueAttributesRequest = typeof SetQueueAttributesRequest.Type;
-
-export const StartMessageMoveTaskRequest = Schema.StructWithRest(
-  Schema.Struct({
-    SourceArn: Schema.String,
-    DestinationArn: Schema.optionalKey(Schema.String),
-    MaxNumberOfMessagesPerSecond: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type StartMessageMoveTaskRequest =
-  typeof StartMessageMoveTaskRequest.Type;
-
-export const StartMessageMoveTaskResult = Schema.StructWithRest(
-  Schema.Struct({ TaskHandle: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type StartMessageMoveTaskResult = typeof StartMessageMoveTaskResult.Type;
-
-export const TagQueueRequest = Schema.StructWithRest(
-  Schema.Struct({ QueueUrl: Schema.String, Tags: TagMap }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type TagQueueRequest = typeof TagQueueRequest.Type;
-
-export const UntagQueueRequest = Schema.StructWithRest(
-  Schema.Struct({
-    QueueUrl: Schema.String,
-    TagKeys: Schema.Array(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type UntagQueueRequest = typeof UntagQueueRequest.Type;
-
-export const sqsErrors = {
-  QueueDoesNotExist: {
-    name: "QueueDoesNotExist",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.NonExistentQueue",
-    schema: QueueDoesNotExist,
-  },
-  UnsupportedOperation: {
-    name: "UnsupportedOperation",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.UnsupportedOperation",
-    schema: UnsupportedOperation,
-  },
-  InvalidSecurity: {
-    name: "InvalidSecurity",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    code: "InvalidSecurity",
-    schema: InvalidSecurity,
-  },
-  OverLimit: {
-    name: "OverLimit",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    code: "OverLimit",
-    schema: OverLimit,
-  },
-  RequestThrottled: {
-    name: "RequestThrottled",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    code: "RequestThrottled",
-    schema: RequestThrottled,
-  },
-  InvalidAddress: {
-    name: "InvalidAddress",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    code: "InvalidAddress",
-    schema: InvalidAddress,
-  },
-  ResourceNotFoundException: {
-    name: "ResourceNotFoundException",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    code: "ResourceNotFoundException",
-    schema: ResourceNotFoundException,
-  },
-  MessageNotInflight: {
-    name: "MessageNotInflight",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.MessageNotInflight",
-    schema: MessageNotInflight,
-  },
-  ReceiptHandleIsInvalid: {
-    name: "ReceiptHandleIsInvalid",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    code: "ReceiptHandleIsInvalid",
-    schema: ReceiptHandleIsInvalid,
-  },
-  BatchEntryIdsNotDistinct: {
-    name: "BatchEntryIdsNotDistinct",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.BatchEntryIdsNotDistinct",
-    schema: BatchEntryIdsNotDistinct,
-  },
-  EmptyBatchRequest: {
-    name: "EmptyBatchRequest",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.EmptyBatchRequest",
-    schema: EmptyBatchRequest,
-  },
-  InvalidBatchEntryId: {
-    name: "InvalidBatchEntryId",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.InvalidBatchEntryId",
-    schema: InvalidBatchEntryId,
-  },
-  TooManyEntriesInBatchRequest: {
-    name: "TooManyEntriesInBatchRequest",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.TooManyEntriesInBatchRequest",
-    schema: TooManyEntriesInBatchRequest,
-  },
-  InvalidAttributeName: {
-    name: "InvalidAttributeName",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidAttributeName,
-  },
-  InvalidAttributeValue: {
-    name: "InvalidAttributeValue",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidAttributeValue,
-  },
-  QueueDeletedRecently: {
-    name: "QueueDeletedRecently",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.QueueDeletedRecently",
-    schema: QueueDeletedRecently,
-  },
-  QueueNameExists: {
-    name: "QueueNameExists",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "QueueAlreadyExists",
-    schema: QueueNameExists,
-  },
-  InvalidIdFormat: {
-    name: "InvalidIdFormat",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidIdFormat,
-  },
-  PurgeQueueInProgress: {
-    name: "PurgeQueueInProgress",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    code: "AWS.SimpleQueueService.PurgeQueueInProgress",
-    schema: PurgeQueueInProgress,
-  },
-  KmsAccessDenied: {
-    name: "KmsAccessDenied",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "KMS.AccessDeniedException",
-    schema: KmsAccessDenied,
-  },
-  KmsDisabled: {
-    name: "KmsDisabled",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "KMS.DisabledException",
-    schema: KmsDisabled,
-  },
-  KmsInvalidKeyUsage: {
-    name: "KmsInvalidKeyUsage",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "KMS.InvalidKeyUsageException",
-    schema: KmsInvalidKeyUsage,
-  },
-  KmsInvalidState: {
-    name: "KmsInvalidState",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "KMS.InvalidStateException",
-    schema: KmsInvalidState,
-  },
-  KmsNotFound: {
-    name: "KmsNotFound",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "KMS.NotFoundException",
-    schema: KmsNotFound,
-  },
-  KmsThrottled: {
-    name: "KmsThrottled",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "KMS.ThrottlingException",
-    schema: KmsThrottled,
-  },
-  KmsOptInRequired: {
-    name: "KmsOptInRequired",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    code: "KMS.OptInRequired",
-    schema: KmsOptInRequired,
-  },
-  InvalidMessageContents: {
-    name: "InvalidMessageContents",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidMessageContents,
-  },
-  BatchRequestTooLong: {
-    name: "BatchRequestTooLong",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "AWS.SimpleQueueService.BatchRequestTooLong",
-    schema: BatchRequestTooLong,
-  },
+export type DeleteMessageBatchRequest = {
+  readonly QueueUrl: string;
+  readonly Entries: globalThis.ReadonlyArray<DeleteMessageBatchRequestEntry>;
 };
 
-export const addPermissionErrors = [
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.OverLimit,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const cancelMessageMoveTaskErrors = [
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-  sqsErrors.ResourceNotFoundException,
-];
-
-export const changeMessageVisibilityErrors = [
-  sqsErrors.MessageNotInflight,
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-  sqsErrors.ReceiptHandleIsInvalid,
-];
-
-export const changeMessageVisibilityBatchErrors = [
-  sqsErrors.BatchEntryIdsNotDistinct,
-  sqsErrors.EmptyBatchRequest,
-  sqsErrors.InvalidBatchEntryId,
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.TooManyEntriesInBatchRequest,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const createQueueErrors = [
-  sqsErrors.InvalidAttributeName,
-  sqsErrors.InvalidAttributeValue,
-  sqsErrors.QueueDeletedRecently,
-  sqsErrors.QueueNameExists,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const deleteMessageErrors = [
-  sqsErrors.InvalidIdFormat,
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-  sqsErrors.ReceiptHandleIsInvalid,
-];
-
-export const deleteQueueErrors = [
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const getQueueAttributesErrors = [
-  sqsErrors.InvalidAttributeName,
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const listQueuesErrors = [
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const purgeQueueErrors = [
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.PurgeQueueInProgress,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const receiveMessageErrors = [
-  sqsErrors.KmsAccessDenied,
-  sqsErrors.KmsDisabled,
-  sqsErrors.KmsInvalidKeyUsage,
-  sqsErrors.KmsInvalidState,
-  sqsErrors.KmsNotFound,
-  sqsErrors.KmsThrottled,
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.KmsOptInRequired,
-  sqsErrors.OverLimit,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const sendMessageErrors = [
-  sqsErrors.InvalidMessageContents,
-  sqsErrors.KmsAccessDenied,
-  sqsErrors.KmsDisabled,
-  sqsErrors.KmsInvalidKeyUsage,
-  sqsErrors.KmsInvalidState,
-  sqsErrors.KmsNotFound,
-  sqsErrors.KmsThrottled,
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.KmsOptInRequired,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const sendMessageBatchErrors = [
-  sqsErrors.BatchEntryIdsNotDistinct,
-  sqsErrors.BatchRequestTooLong,
-  sqsErrors.EmptyBatchRequest,
-  sqsErrors.InvalidBatchEntryId,
-  sqsErrors.KmsAccessDenied,
-  sqsErrors.KmsDisabled,
-  sqsErrors.KmsInvalidKeyUsage,
-  sqsErrors.KmsInvalidState,
-  sqsErrors.KmsNotFound,
-  sqsErrors.KmsThrottled,
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.TooManyEntriesInBatchRequest,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.KmsOptInRequired,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const setQueueAttributesErrors = [
-  sqsErrors.InvalidAttributeName,
-  sqsErrors.InvalidAttributeValue,
-  sqsErrors.QueueDoesNotExist,
-  sqsErrors.UnsupportedOperation,
-  sqsErrors.InvalidSecurity,
-  sqsErrors.OverLimit,
-  sqsErrors.RequestThrottled,
-  sqsErrors.InvalidAddress,
-];
-
-export const AddPermissionOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const addPermissionOperation: AwsJsonRpcOperation & {
-  readonly input: typeof AddPermissionRequest;
-  readonly output: typeof AddPermissionOutput;
-} = {
-  name: "AddPermission",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.AddPermission",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: AddPermissionRequest,
-  output: AddPermissionOutput,
-  errors: addPermissionErrors,
-};
-
-export const addPermissionEndpoint = HttpApiEndpoint.make("POST")(
-  "AddPermission",
-  "/",
-  {
-    payload: AddPermissionRequest,
-    success: AddPermissionOutput,
-  },
-);
-
-export const cancelMessageMoveTaskOperation: AwsJsonRpcOperation & {
-  readonly input: typeof CancelMessageMoveTaskRequest;
-  readonly output: typeof CancelMessageMoveTaskResult;
-} = {
-  name: "CancelMessageMoveTask",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.CancelMessageMoveTask",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: CancelMessageMoveTaskRequest,
-  output: CancelMessageMoveTaskResult,
-  errors: cancelMessageMoveTaskErrors,
-};
-
-export const cancelMessageMoveTaskEndpoint = HttpApiEndpoint.make("POST")(
-  "CancelMessageMoveTask",
-  "/",
-  {
-    payload: CancelMessageMoveTaskRequest,
-    success: CancelMessageMoveTaskResult,
-  },
-);
-
-export const ChangeMessageVisibilityOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const changeMessageVisibilityOperation: AwsJsonRpcOperation & {
-  readonly input: typeof ChangeMessageVisibilityRequest;
-  readonly output: typeof ChangeMessageVisibilityOutput;
-} = {
-  name: "ChangeMessageVisibility",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ChangeMessageVisibility",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: ChangeMessageVisibilityRequest,
-  output: ChangeMessageVisibilityOutput,
-  errors: changeMessageVisibilityErrors,
-};
-
-export const changeMessageVisibilityEndpoint = HttpApiEndpoint.make("POST")(
-  "ChangeMessageVisibility",
-  "/",
-  {
-    payload: ChangeMessageVisibilityRequest,
-    success: ChangeMessageVisibilityOutput,
-  },
-);
-
-export const changeMessageVisibilityBatchOperation: AwsJsonRpcOperation & {
-  readonly input: typeof ChangeMessageVisibilityBatchRequest;
-  readonly output: typeof ChangeMessageVisibilityBatchResult;
-} = {
-  name: "ChangeMessageVisibilityBatch",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ChangeMessageVisibilityBatch",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: ChangeMessageVisibilityBatchRequest,
-  output: ChangeMessageVisibilityBatchResult,
-  errors: changeMessageVisibilityBatchErrors,
-};
-
-export const changeMessageVisibilityBatchEndpoint = HttpApiEndpoint.make(
-  "POST",
-)("ChangeMessageVisibilityBatch", "/", {
-  payload: ChangeMessageVisibilityBatchRequest,
-  success: ChangeMessageVisibilityBatchResult,
+export const DeleteMessageBatchRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  Entries: Schema.Array(DeleteMessageBatchRequestEntry),
 });
 
-export const createQueueOperation: AwsJsonRpcOperation & {
-  readonly input: typeof CreateQueueRequest;
-  readonly output: typeof CreateQueueResult;
-} = {
-  name: "CreateQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.CreateQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: CreateQueueRequest,
-  output: CreateQueueResult,
-  errors: createQueueErrors,
+export type DeleteMessageBatchResult = {
+  readonly Successful: globalThis.ReadonlyArray<DeleteMessageBatchResultEntry>;
+  readonly Failed: globalThis.ReadonlyArray<BatchResultErrorEntry>;
 };
 
-export const createQueueEndpoint = HttpApiEndpoint.make("POST")(
-  "CreateQueue",
-  "/",
-  {
-    payload: CreateQueueRequest,
-    success: CreateQueueResult,
-  },
-);
-
-export const DeleteMessageOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const deleteMessageOperation: AwsJsonRpcOperation & {
-  readonly input: typeof DeleteMessageRequest;
-  readonly output: typeof DeleteMessageOutput;
-} = {
-  name: "DeleteMessage",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.DeleteMessage",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: DeleteMessageRequest,
-  output: DeleteMessageOutput,
-  errors: deleteMessageErrors,
-};
-
-export const deleteMessageEndpoint = HttpApiEndpoint.make("POST")(
-  "DeleteMessage",
-  "/",
-  {
-    payload: DeleteMessageRequest,
-    success: DeleteMessageOutput,
-  },
-);
-
-export const deleteMessageBatchOperation: AwsJsonRpcOperation & {
-  readonly input: typeof DeleteMessageBatchRequest;
-  readonly output: typeof DeleteMessageBatchResult;
-} = {
-  name: "DeleteMessageBatch",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.DeleteMessageBatch",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: DeleteMessageBatchRequest,
-  output: DeleteMessageBatchResult,
-  errors: changeMessageVisibilityBatchErrors,
-};
-
-export const deleteMessageBatchEndpoint = HttpApiEndpoint.make("POST")(
-  "DeleteMessageBatch",
-  "/",
-  {
-    payload: DeleteMessageBatchRequest,
-    success: DeleteMessageBatchResult,
-  },
-);
-
-export const DeleteQueueOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const deleteQueueOperation: AwsJsonRpcOperation & {
-  readonly input: typeof DeleteQueueRequest;
-  readonly output: typeof DeleteQueueOutput;
-} = {
-  name: "DeleteQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.DeleteQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: DeleteQueueRequest,
-  output: DeleteQueueOutput,
-  errors: deleteQueueErrors,
-};
-
-export const deleteQueueEndpoint = HttpApiEndpoint.make("POST")(
-  "DeleteQueue",
-  "/",
-  {
-    payload: DeleteQueueRequest,
-    success: DeleteQueueOutput,
-  },
-);
-
-export const getQueueAttributesOperation: AwsJsonRpcOperation & {
-  readonly input: typeof GetQueueAttributesRequest;
-  readonly output: typeof GetQueueAttributesResult;
-} = {
-  name: "GetQueueAttributes",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.GetQueueAttributes",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: GetQueueAttributesRequest,
-  output: GetQueueAttributesResult,
-  errors: getQueueAttributesErrors,
-};
-
-export const getQueueAttributesEndpoint = HttpApiEndpoint.make("POST")(
-  "GetQueueAttributes",
-  "/",
-  {
-    payload: GetQueueAttributesRequest,
-    success: GetQueueAttributesResult,
-  },
-);
-
-export const getQueueUrlOperation: AwsJsonRpcOperation & {
-  readonly input: typeof GetQueueUrlRequest;
-  readonly output: typeof GetQueueUrlResult;
-} = {
-  name: "GetQueueUrl",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.GetQueueUrl",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: GetQueueUrlRequest,
-  output: GetQueueUrlResult,
-  errors: deleteQueueErrors,
-};
-
-export const getQueueUrlEndpoint = HttpApiEndpoint.make("POST")(
-  "GetQueueUrl",
-  "/",
-  {
-    payload: GetQueueUrlRequest,
-    success: GetQueueUrlResult,
-  },
-);
-
-export const listDeadLetterSourceQueuesOperation: AwsJsonRpcOperation & {
-  readonly input: typeof ListDeadLetterSourceQueuesRequest;
-  readonly output: typeof ListDeadLetterSourceQueuesResult;
-} = {
-  name: "ListDeadLetterSourceQueues",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ListDeadLetterSourceQueues",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "queueUrls",
-    pageSize: "MaxResults",
-  },
-  input: ListDeadLetterSourceQueuesRequest,
-  output: ListDeadLetterSourceQueuesResult,
-  errors: deleteQueueErrors,
-};
-
-export const listDeadLetterSourceQueuesEndpoint = HttpApiEndpoint.make("POST")(
-  "ListDeadLetterSourceQueues",
-  "/",
-  {
-    payload: ListDeadLetterSourceQueuesRequest,
-    success: ListDeadLetterSourceQueuesResult,
-  },
-);
-
-export const listMessageMoveTasksOperation: AwsJsonRpcOperation & {
-  readonly input: typeof ListMessageMoveTasksRequest;
-  readonly output: typeof ListMessageMoveTasksResult;
-} = {
-  name: "ListMessageMoveTasks",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ListMessageMoveTasks",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: ListMessageMoveTasksRequest,
-  output: ListMessageMoveTasksResult,
-  errors: cancelMessageMoveTaskErrors,
-};
-
-export const listMessageMoveTasksEndpoint = HttpApiEndpoint.make("POST")(
-  "ListMessageMoveTasks",
-  "/",
-  {
-    payload: ListMessageMoveTasksRequest,
-    success: ListMessageMoveTasksResult,
-  },
-);
-
-export const listQueueTagsOperation: AwsJsonRpcOperation & {
-  readonly input: typeof ListQueueTagsRequest;
-  readonly output: typeof ListQueueTagsResult;
-} = {
-  name: "ListQueueTags",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ListQueueTags",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: ListQueueTagsRequest,
-  output: ListQueueTagsResult,
-  errors: deleteQueueErrors,
-};
-
-export const listQueueTagsEndpoint = HttpApiEndpoint.make("POST")(
-  "ListQueueTags",
-  "/",
-  {
-    payload: ListQueueTagsRequest,
-    success: ListQueueTagsResult,
-  },
-);
-
-export const listQueuesOperation: AwsJsonRpcOperation & {
-  readonly input: typeof ListQueuesRequest;
-  readonly output: typeof ListQueuesResult;
-} = {
-  name: "ListQueues",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ListQueues",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "QueueUrls",
-    pageSize: "MaxResults",
-  },
-  input: ListQueuesRequest,
-  output: ListQueuesResult,
-  errors: listQueuesErrors,
-};
-
-export const listQueuesEndpoint = HttpApiEndpoint.make("POST")(
-  "ListQueues",
-  "/",
-  {
-    payload: ListQueuesRequest,
-    success: ListQueuesResult,
-  },
-);
-
-export const PurgeQueueOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const purgeQueueOperation: AwsJsonRpcOperation & {
-  readonly input: typeof PurgeQueueRequest;
-  readonly output: typeof PurgeQueueOutput;
-} = {
-  name: "PurgeQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.PurgeQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: PurgeQueueRequest,
-  output: PurgeQueueOutput,
-  errors: purgeQueueErrors,
-};
-
-export const purgeQueueEndpoint = HttpApiEndpoint.make("POST")(
-  "PurgeQueue",
-  "/",
-  {
-    payload: PurgeQueueRequest,
-    success: PurgeQueueOutput,
-  },
-);
-
-export const receiveMessageOperation: AwsJsonRpcOperation & {
-  readonly input: typeof ReceiveMessageRequest;
-  readonly output: typeof ReceiveMessageResult;
-} = {
-  name: "ReceiveMessage",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ReceiveMessage",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: ReceiveMessageRequest,
-  output: ReceiveMessageResult,
-  errors: receiveMessageErrors,
-};
-
-export const receiveMessageEndpoint = HttpApiEndpoint.make("POST")(
-  "ReceiveMessage",
-  "/",
-  {
-    payload: ReceiveMessageRequest,
-    success: ReceiveMessageResult,
-  },
-);
-
-export const RemovePermissionOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const removePermissionOperation: AwsJsonRpcOperation & {
-  readonly input: typeof RemovePermissionRequest;
-  readonly output: typeof RemovePermissionOutput;
-} = {
-  name: "RemovePermission",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.RemovePermission",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: RemovePermissionRequest,
-  output: RemovePermissionOutput,
-  errors: deleteQueueErrors,
-};
-
-export const removePermissionEndpoint = HttpApiEndpoint.make("POST")(
-  "RemovePermission",
-  "/",
-  {
-    payload: RemovePermissionRequest,
-    success: RemovePermissionOutput,
-  },
-);
-
-export const sendMessageOperation: AwsJsonRpcOperation & {
-  readonly input: typeof SendMessageRequest;
-  readonly output: typeof SendMessageResult;
-} = {
-  name: "SendMessage",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.SendMessage",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: SendMessageRequest,
-  output: SendMessageResult,
-  errors: sendMessageErrors,
-};
-
-export const sendMessageEndpoint = HttpApiEndpoint.make("POST")(
-  "SendMessage",
-  "/",
-  {
-    payload: SendMessageRequest,
-    success: SendMessageResult,
-  },
-);
-
-export const sendMessageBatchOperation: AwsJsonRpcOperation & {
-  readonly input: typeof SendMessageBatchRequest;
-  readonly output: typeof SendMessageBatchResult;
-} = {
-  name: "SendMessageBatch",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.SendMessageBatch",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: SendMessageBatchRequest,
-  output: SendMessageBatchResult,
-  errors: sendMessageBatchErrors,
-};
-
-export const sendMessageBatchEndpoint = HttpApiEndpoint.make("POST")(
-  "SendMessageBatch",
-  "/",
-  {
-    payload: SendMessageBatchRequest,
-    success: SendMessageBatchResult,
-  },
-);
-
-export const SetQueueAttributesOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const setQueueAttributesOperation: AwsJsonRpcOperation & {
-  readonly input: typeof SetQueueAttributesRequest;
-  readonly output: typeof SetQueueAttributesOutput;
-} = {
-  name: "SetQueueAttributes",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.SetQueueAttributes",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: SetQueueAttributesRequest,
-  output: SetQueueAttributesOutput,
-  errors: setQueueAttributesErrors,
-};
-
-export const setQueueAttributesEndpoint = HttpApiEndpoint.make("POST")(
-  "SetQueueAttributes",
-  "/",
-  {
-    payload: SetQueueAttributesRequest,
-    success: SetQueueAttributesOutput,
-  },
-);
-
-export const startMessageMoveTaskOperation: AwsJsonRpcOperation & {
-  readonly input: typeof StartMessageMoveTaskRequest;
-  readonly output: typeof StartMessageMoveTaskResult;
-} = {
-  name: "StartMessageMoveTask",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.StartMessageMoveTask",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: StartMessageMoveTaskRequest,
-  output: StartMessageMoveTaskResult,
-  errors: cancelMessageMoveTaskErrors,
-};
-
-export const startMessageMoveTaskEndpoint = HttpApiEndpoint.make("POST")(
-  "StartMessageMoveTask",
-  "/",
-  {
-    payload: StartMessageMoveTaskRequest,
-    success: StartMessageMoveTaskResult,
-  },
-);
-
-export const TagQueueOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const tagQueueOperation: AwsJsonRpcOperation & {
-  readonly input: typeof TagQueueRequest;
-  readonly output: typeof TagQueueOutput;
-} = {
-  name: "TagQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.TagQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: TagQueueRequest,
-  output: TagQueueOutput,
-  errors: deleteQueueErrors,
-};
-
-export const tagQueueEndpoint = HttpApiEndpoint.make("POST")("TagQueue", "/", {
-  payload: TagQueueRequest,
-  success: TagQueueOutput,
+export const DeleteMessageBatchResult = Schema.Struct({
+  Successful: Schema.Array(DeleteMessageBatchResultEntry),
+  Failed: Schema.Array(BatchResultErrorEntry),
 });
 
-export const UntagQueueOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
+export type DeleteQueueRequest = { readonly QueueUrl: string };
 
-export const untagQueueOperation: AwsJsonRpcOperation & {
-  readonly input: typeof UntagQueueRequest;
-  readonly output: typeof UntagQueueOutput;
-} = {
-  name: "UntagQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.UntagQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: UntagQueueRequest,
-  output: UntagQueueOutput,
-  errors: deleteQueueErrors,
+export const DeleteQueueRequest = Schema.Struct({ QueueUrl: Schema.String });
+
+export type GetQueueAttributesRequest = {
+  readonly QueueUrl: string;
+  readonly AttributeNames?: globalThis.ReadonlyArray<QueueAttributeName>;
 };
 
-export const untagQueueEndpoint = HttpApiEndpoint.make("POST")(
-  "UntagQueue",
-  "/",
-  {
-    payload: UntagQueueRequest,
-    success: UntagQueueOutput,
-  },
-);
+export const GetQueueAttributesRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  AttributeNames: Schema.optionalKey(Schema.Array(QueueAttributeName)),
+});
 
-export const sqsOperations = {
-  AddPermission: addPermissionOperation,
-  CancelMessageMoveTask: cancelMessageMoveTaskOperation,
-  ChangeMessageVisibility: changeMessageVisibilityOperation,
-  ChangeMessageVisibilityBatch: changeMessageVisibilityBatchOperation,
-  CreateQueue: createQueueOperation,
-  DeleteMessage: deleteMessageOperation,
-  DeleteMessageBatch: deleteMessageBatchOperation,
-  DeleteQueue: deleteQueueOperation,
-  GetQueueAttributes: getQueueAttributesOperation,
-  GetQueueUrl: getQueueUrlOperation,
-  ListDeadLetterSourceQueues: listDeadLetterSourceQueuesOperation,
-  ListMessageMoveTasks: listMessageMoveTasksOperation,
-  ListQueueTags: listQueueTagsOperation,
-  ListQueues: listQueuesOperation,
-  PurgeQueue: purgeQueueOperation,
-  ReceiveMessage: receiveMessageOperation,
-  RemovePermission: removePermissionOperation,
-  SendMessage: sendMessageOperation,
-  SendMessageBatch: sendMessageBatchOperation,
-  SetQueueAttributes: setQueueAttributesOperation,
-  StartMessageMoveTask: startMessageMoveTaskOperation,
-  TagQueue: tagQueueOperation,
-  UntagQueue: untagQueueOperation,
+export type GetQueueAttributesResult = {
+  readonly Attributes?: QueueAttributeMap;
 };
 
-export const sqsApi = HttpApi.make("SQS").add(
-  HttpApiGroup.make("sqs").add(
-    addPermissionEndpoint,
-    cancelMessageMoveTaskEndpoint,
-    changeMessageVisibilityEndpoint,
-    changeMessageVisibilityBatchEndpoint,
-    createQueueEndpoint,
-    deleteMessageEndpoint,
-    deleteMessageBatchEndpoint,
-    deleteQueueEndpoint,
-    getQueueAttributesEndpoint,
-    getQueueUrlEndpoint,
-    listDeadLetterSourceQueuesEndpoint,
-    listMessageMoveTasksEndpoint,
-    listQueueTagsEndpoint,
-    listQueuesEndpoint,
-    purgeQueueEndpoint,
-    receiveMessageEndpoint,
-    removePermissionEndpoint,
-    sendMessageEndpoint,
-    sendMessageBatchEndpoint,
-    setQueueAttributesEndpoint,
-    startMessageMoveTaskEndpoint,
-    tagQueueEndpoint,
-    untagQueueEndpoint,
+export const GetQueueAttributesResult = Schema.Struct({
+  Attributes: Schema.optionalKey(QueueAttributeMap),
+});
+
+export type GetQueueUrlRequest = {
+  readonly QueueName: string;
+  readonly QueueOwnerAWSAccountId?: string;
+};
+
+export const GetQueueUrlRequest = Schema.Struct({
+  QueueName: Schema.String,
+  QueueOwnerAWSAccountId: Schema.optionalKey(Schema.String),
+});
+
+export type GetQueueUrlResult = { readonly QueueUrl?: string };
+
+export const GetQueueUrlResult = Schema.Struct({
+  QueueUrl: Schema.optionalKey(Schema.String),
+});
+
+export type ListDeadLetterSourceQueuesRequest = {
+  readonly QueueUrl: string;
+  readonly NextToken?: string;
+  readonly MaxResults?: number;
+};
+
+export const ListDeadLetterSourceQueuesRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  NextToken: Schema.optionalKey(Schema.String),
+  MaxResults: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
   ),
-);
+});
+
+export type ListDeadLetterSourceQueuesResult = {
+  readonly queueUrls: globalThis.ReadonlyArray<string>;
+  readonly NextToken?: string;
+};
+
+export const ListDeadLetterSourceQueuesResult = Schema.Struct({
+  queueUrls: Schema.Array(Schema.String),
+  NextToken: Schema.optionalKey(Schema.String),
+});
+
+export type ListMessageMoveTasksRequest = {
+  readonly SourceArn: string;
+  readonly MaxResults?: number;
+};
+
+export const ListMessageMoveTasksRequest = Schema.Struct({
+  SourceArn: Schema.String,
+  MaxResults: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+});
+
+export type ListMessageMoveTasksResult = {
+  readonly Results?: globalThis.ReadonlyArray<ListMessageMoveTasksResultEntry>;
+};
+
+export const ListMessageMoveTasksResult = Schema.Struct({
+  Results: Schema.optionalKey(Schema.Array(ListMessageMoveTasksResultEntry)),
+});
+
+export type ListQueueTagsRequest = { readonly QueueUrl: string };
+
+export const ListQueueTagsRequest = Schema.Struct({ QueueUrl: Schema.String });
+
+export type ListQueueTagsResult = { readonly Tags?: TagMap };
+
+export const ListQueueTagsResult = Schema.Struct({
+  Tags: Schema.optionalKey(TagMap),
+});
+
+export type ListQueuesRequest = {
+  readonly QueueNamePrefix?: string;
+  readonly NextToken?: string;
+  readonly MaxResults?: number;
+};
+
+export const ListQueuesRequest = Schema.Struct({
+  QueueNamePrefix: Schema.optionalKey(Schema.String),
+  NextToken: Schema.optionalKey(Schema.String),
+  MaxResults: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+});
+
+export type ListQueuesResult = {
+  readonly QueueUrls?: globalThis.ReadonlyArray<string>;
+  readonly NextToken?: string;
+};
+
+export const ListQueuesResult = Schema.Struct({
+  QueueUrls: Schema.optionalKey(Schema.Array(Schema.String)),
+  NextToken: Schema.optionalKey(Schema.String),
+});
+
+export type PurgeQueueRequest = { readonly QueueUrl: string };
+
+export const PurgeQueueRequest = Schema.Struct({ QueueUrl: Schema.String });
+
+export type PurgeQueueInProgress = { readonly message?: string };
+
+export const PurgeQueueInProgress = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type ReceiveMessageRequest = {
+  readonly QueueUrl: string;
+  readonly AttributeNames?: globalThis.ReadonlyArray<QueueAttributeName>;
+  readonly MessageSystemAttributeNames?: globalThis.ReadonlyArray<MessageSystemAttributeName>;
+  readonly MessageAttributeNames?: globalThis.ReadonlyArray<string>;
+  readonly MaxNumberOfMessages?: number;
+  readonly VisibilityTimeout?: number;
+  readonly WaitTimeSeconds?: number;
+  readonly ReceiveRequestAttemptId?: string;
+};
+
+export const ReceiveMessageRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  AttributeNames: Schema.optionalKey(Schema.Array(QueueAttributeName)),
+  MessageSystemAttributeNames: Schema.optionalKey(
+    Schema.Array(MessageSystemAttributeName),
+  ),
+  MessageAttributeNames: Schema.optionalKey(Schema.Array(Schema.String)),
+  MaxNumberOfMessages: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+  VisibilityTimeout: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+  WaitTimeSeconds: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+  ReceiveRequestAttemptId: Schema.optionalKey(Schema.String),
+});
+
+export type ReceiveMessageResult = {
+  readonly Messages?: globalThis.ReadonlyArray<Message>;
+};
+
+export const ReceiveMessageResult = Schema.Struct({
+  Messages: Schema.optionalKey(Schema.Array(Message)),
+});
+
+export type KmsAccessDenied = { readonly message?: string };
+
+export const KmsAccessDenied = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type KmsDisabled = { readonly message?: string };
+
+export const KmsDisabled = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type KmsInvalidKeyUsage = { readonly message?: string };
+
+export const KmsInvalidKeyUsage = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type KmsInvalidState = { readonly message?: string };
+
+export const KmsInvalidState = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type KmsNotFound = { readonly message?: string };
+
+export const KmsNotFound = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type KmsThrottled = { readonly message?: string };
+
+export const KmsThrottled = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type KmsOptInRequired = { readonly message?: string };
+
+export const KmsOptInRequired = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type RemovePermissionRequest = {
+  readonly QueueUrl: string;
+  readonly Label: string;
+};
+
+export const RemovePermissionRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  Label: Schema.String,
+});
+
+export type SendMessageRequest = {
+  readonly QueueUrl: string;
+  readonly MessageBody: string;
+  readonly DelaySeconds?: number;
+  readonly MessageAttributes?: MessageBodyAttributeMap;
+  readonly MessageSystemAttributes?: MessageBodySystemAttributeMap;
+  readonly MessageDeduplicationId?: string;
+  readonly MessageGroupId?: string;
+};
+
+export const SendMessageRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  MessageBody: Schema.String,
+  DelaySeconds: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+  MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
+  MessageSystemAttributes: Schema.optionalKey(MessageBodySystemAttributeMap),
+  MessageDeduplicationId: Schema.optionalKey(Schema.String),
+  MessageGroupId: Schema.optionalKey(Schema.String),
+});
+
+export type SendMessageResult = {
+  readonly MD5OfMessageBody?: string;
+  readonly MD5OfMessageAttributes?: string;
+  readonly MD5OfMessageSystemAttributes?: string;
+  readonly MessageId?: string;
+  readonly SequenceNumber?: string;
+};
+
+export const SendMessageResult = Schema.Struct({
+  MD5OfMessageBody: Schema.optionalKey(Schema.String),
+  MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
+  MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
+  MessageId: Schema.optionalKey(Schema.String),
+  SequenceNumber: Schema.optionalKey(Schema.String),
+});
+
+export type InvalidMessageContents = { readonly message?: string };
+
+export const InvalidMessageContents = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type SendMessageBatchRequest = {
+  readonly QueueUrl: string;
+  readonly Entries: globalThis.ReadonlyArray<SendMessageBatchRequestEntry>;
+};
+
+export const SendMessageBatchRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  Entries: Schema.Array(SendMessageBatchRequestEntry),
+});
+
+export type SendMessageBatchResult = {
+  readonly Successful: globalThis.ReadonlyArray<SendMessageBatchResultEntry>;
+  readonly Failed: globalThis.ReadonlyArray<BatchResultErrorEntry>;
+};
+
+export const SendMessageBatchResult = Schema.Struct({
+  Successful: Schema.Array(SendMessageBatchResultEntry),
+  Failed: Schema.Array(BatchResultErrorEntry),
+});
+
+export type BatchRequestTooLong = { readonly message?: string };
+
+export const BatchRequestTooLong = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type SetQueueAttributesRequest = {
+  readonly QueueUrl: string;
+  readonly Attributes: QueueAttributeMap;
+};
+
+export const SetQueueAttributesRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  Attributes: QueueAttributeMap,
+});
+
+export type StartMessageMoveTaskRequest = {
+  readonly SourceArn: string;
+  readonly DestinationArn?: string;
+  readonly MaxNumberOfMessagesPerSecond?: number;
+};
+
+export const StartMessageMoveTaskRequest = Schema.Struct({
+  SourceArn: Schema.String,
+  DestinationArn: Schema.optionalKey(Schema.String),
+  MaxNumberOfMessagesPerSecond: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" }).check(
+      Schema.isInt().annotate({ expected: "an integer" }),
+    ),
+  ),
+});
+
+export type StartMessageMoveTaskResult = { readonly TaskHandle?: string };
+
+export const StartMessageMoveTaskResult = Schema.Struct({
+  TaskHandle: Schema.optionalKey(Schema.String),
+});
+
+export type TagQueueRequest = {
+  readonly QueueUrl: string;
+  readonly Tags: TagMap;
+};
+
+export const TagQueueRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  Tags: TagMap,
+});
+
+export type UntagQueueRequest = {
+  readonly QueueUrl: string;
+  readonly TagKeys: globalThis.ReadonlyArray<string>;
+};
+
+export const UntagQueueRequest = Schema.Struct({
+  QueueUrl: Schema.String,
+  TagKeys: Schema.Array(Schema.String),
+});
 
 export const sqsService: AwsServiceDefinition = {
   service: "com.amazonaws.sqs#AmazonSQS",
@@ -2508,13 +1083,935 @@ export const sqsService: AwsServiceDefinition = {
   awsQueryCompatible: true,
 };
 
-/** The makeSQSClient Effect gives callers access to SQS with the region and credentials configured in their AWS runtime. */
-export const makeSQSClient = Effect.gen(function* () {
-  const aws = yield* AwsClient;
+const sqsErrors = {
+  QueueDoesNotExist: {
+    name: "QueueDoesNotExist",
+    code: "AWS.SimpleQueueService.NonExistentQueue",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: QueueDoesNotExist,
+  },
+  UnsupportedOperation: {
+    name: "UnsupportedOperation",
+    code: "AWS.SimpleQueueService.UnsupportedOperation",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: UnsupportedOperation,
+  },
+  InvalidSecurity: {
+    name: "InvalidSecurity",
+    code: "InvalidSecurity",
+    fault: "client",
+    httpStatus: 403,
+    retryable: null,
+    schema: InvalidSecurity,
+  },
+  OverLimit: {
+    name: "OverLimit",
+    code: "OverLimit",
+    fault: "client",
+    httpStatus: 403,
+    retryable: null,
+    schema: OverLimit,
+  },
+  RequestThrottled: {
+    name: "RequestThrottled",
+    code: "RequestThrottled",
+    fault: "client",
+    httpStatus: 403,
+    retryable: null,
+    schema: RequestThrottled,
+  },
+  InvalidAddress: {
+    name: "InvalidAddress",
+    code: "InvalidAddress",
+    fault: "client",
+    httpStatus: 404,
+    retryable: null,
+    schema: InvalidAddress,
+  },
+  ResourceNotFoundException: {
+    name: "ResourceNotFoundException",
+    code: "ResourceNotFoundException",
+    fault: "client",
+    httpStatus: 404,
+    retryable: null,
+    schema: ResourceNotFoundException,
+  },
+  MessageNotInflight: {
+    name: "MessageNotInflight",
+    code: "AWS.SimpleQueueService.MessageNotInflight",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: MessageNotInflight,
+  },
+  ReceiptHandleIsInvalid: {
+    name: "ReceiptHandleIsInvalid",
+    code: "ReceiptHandleIsInvalid",
+    fault: "client",
+    httpStatus: 404,
+    retryable: null,
+    schema: ReceiptHandleIsInvalid,
+  },
+  BatchEntryIdsNotDistinct: {
+    name: "BatchEntryIdsNotDistinct",
+    code: "AWS.SimpleQueueService.BatchEntryIdsNotDistinct",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: BatchEntryIdsNotDistinct,
+  },
+  EmptyBatchRequest: {
+    name: "EmptyBatchRequest",
+    code: "AWS.SimpleQueueService.EmptyBatchRequest",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: EmptyBatchRequest,
+  },
+  InvalidBatchEntryId: {
+    name: "InvalidBatchEntryId",
+    code: "AWS.SimpleQueueService.InvalidBatchEntryId",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: InvalidBatchEntryId,
+  },
+  TooManyEntriesInBatchRequest: {
+    name: "TooManyEntriesInBatchRequest",
+    code: "AWS.SimpleQueueService.TooManyEntriesInBatchRequest",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: TooManyEntriesInBatchRequest,
+  },
+  InvalidAttributeName: {
+    name: "InvalidAttributeName",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: InvalidAttributeName,
+  },
+  InvalidAttributeValue: {
+    name: "InvalidAttributeValue",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: InvalidAttributeValue,
+  },
+  QueueDeletedRecently: {
+    name: "QueueDeletedRecently",
+    code: "AWS.SimpleQueueService.QueueDeletedRecently",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: QueueDeletedRecently,
+  },
+  QueueNameExists: {
+    name: "QueueNameExists",
+    code: "QueueAlreadyExists",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: QueueNameExists,
+  },
+  InvalidIdFormat: {
+    name: "InvalidIdFormat",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: InvalidIdFormat,
+  },
+  PurgeQueueInProgress: {
+    name: "PurgeQueueInProgress",
+    code: "AWS.SimpleQueueService.PurgeQueueInProgress",
+    fault: "client",
+    httpStatus: 403,
+    retryable: null,
+    schema: PurgeQueueInProgress,
+  },
+  KmsAccessDenied: {
+    name: "KmsAccessDenied",
+    code: "KMS.AccessDeniedException",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: KmsAccessDenied,
+  },
+  KmsDisabled: {
+    name: "KmsDisabled",
+    code: "KMS.DisabledException",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: KmsDisabled,
+  },
+  KmsInvalidKeyUsage: {
+    name: "KmsInvalidKeyUsage",
+    code: "KMS.InvalidKeyUsageException",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: KmsInvalidKeyUsage,
+  },
+  KmsInvalidState: {
+    name: "KmsInvalidState",
+    code: "KMS.InvalidStateException",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: KmsInvalidState,
+  },
+  KmsNotFound: {
+    name: "KmsNotFound",
+    code: "KMS.NotFoundException",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: KmsNotFound,
+  },
+  KmsThrottled: {
+    name: "KmsThrottled",
+    code: "KMS.ThrottlingException",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: KmsThrottled,
+  },
+  KmsOptInRequired: {
+    name: "KmsOptInRequired",
+    code: "KMS.OptInRequired",
+    fault: "client",
+    httpStatus: 403,
+    retryable: null,
+    schema: KmsOptInRequired,
+  },
+  InvalidMessageContents: {
+    name: "InvalidMessageContents",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: InvalidMessageContents,
+  },
+  BatchRequestTooLong: {
+    name: "BatchRequestTooLong",
+    code: "AWS.SimpleQueueService.BatchRequestTooLong",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: BatchRequestTooLong,
+  },
+};
 
+const addPermissionOperation = {
+  name: "AddPermission",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.AddPermission",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: AddPermissionRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: AddPermissionRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.OverLimit,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const cancelMessageMoveTaskOperation = {
+  name: "CancelMessageMoveTask",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.CancelMessageMoveTask",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: CancelMessageMoveTaskRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: CancelMessageMoveTaskRequest,
+  output: CancelMessageMoveTaskResult,
+  errors: [
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+    sqsErrors.ResourceNotFoundException,
+  ],
+} as const;
+
+const changeMessageVisibilityOperation = {
+  name: "ChangeMessageVisibility",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.ChangeMessageVisibility",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: ChangeMessageVisibilityRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: ChangeMessageVisibilityRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.MessageNotInflight,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+    sqsErrors.ReceiptHandleIsInvalid,
+  ],
+} as const;
+
+const changeMessageVisibilityBatchOperation = {
+  name: "ChangeMessageVisibilityBatch",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.ChangeMessageVisibilityBatch",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: ChangeMessageVisibilityBatchRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: ChangeMessageVisibilityBatchRequest,
+  output: ChangeMessageVisibilityBatchResult,
+  errors: [
+    sqsErrors.BatchEntryIdsNotDistinct,
+    sqsErrors.EmptyBatchRequest,
+    sqsErrors.InvalidBatchEntryId,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.TooManyEntriesInBatchRequest,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const createQueueOperation = {
+  name: "CreateQueue",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.CreateQueue",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: CreateQueueRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: CreateQueueRequest,
+  output: CreateQueueResult,
+  errors: [
+    sqsErrors.InvalidAttributeName,
+    sqsErrors.InvalidAttributeValue,
+    sqsErrors.QueueDeletedRecently,
+    sqsErrors.QueueNameExists,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const deleteMessageOperation = {
+  name: "DeleteMessage",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.DeleteMessage",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: DeleteMessageRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: DeleteMessageRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.InvalidIdFormat,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+    sqsErrors.ReceiptHandleIsInvalid,
+  ],
+} as const;
+
+const deleteMessageBatchOperation = {
+  name: "DeleteMessageBatch",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.DeleteMessageBatch",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: DeleteMessageBatchRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: DeleteMessageBatchRequest,
+  output: DeleteMessageBatchResult,
+  errors: [
+    sqsErrors.BatchEntryIdsNotDistinct,
+    sqsErrors.EmptyBatchRequest,
+    sqsErrors.InvalidBatchEntryId,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.TooManyEntriesInBatchRequest,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const deleteQueueOperation = {
+  name: "DeleteQueue",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.DeleteQueue",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: DeleteQueueRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: DeleteQueueRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const getQueueAttributesOperation = {
+  name: "GetQueueAttributes",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.GetQueueAttributes",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: GetQueueAttributesRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: GetQueueAttributesRequest,
+  output: GetQueueAttributesResult,
+  errors: [
+    sqsErrors.InvalidAttributeName,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const getQueueUrlOperation = {
+  name: "GetQueueUrl",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.GetQueueUrl",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: GetQueueUrlRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: GetQueueUrlRequest,
+  output: GetQueueUrlResult,
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const listDeadLetterSourceQueuesOperation = {
+  name: "ListDeadLetterSourceQueues",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.ListDeadLetterSourceQueues",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "queueUrls",
+    pageSize: "MaxResults",
+  },
+  requestFields: {
+    payload: ListDeadLetterSourceQueuesRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: ListDeadLetterSourceQueuesRequest,
+  output: ListDeadLetterSourceQueuesResult,
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const listMessageMoveTasksOperation = {
+  name: "ListMessageMoveTasks",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.ListMessageMoveTasks",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: ListMessageMoveTasksRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: ListMessageMoveTasksRequest,
+  output: ListMessageMoveTasksResult,
+  errors: [
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+    sqsErrors.ResourceNotFoundException,
+  ],
+} as const;
+
+const listQueueTagsOperation = {
+  name: "ListQueueTags",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.ListQueueTags",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: ListQueueTagsRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: ListQueueTagsRequest,
+  output: ListQueueTagsResult,
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const listQueuesOperation = {
+  name: "ListQueues",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.ListQueues",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {
+    inputToken: "NextToken",
+    outputToken: "NextToken",
+    items: "QueueUrls",
+    pageSize: "MaxResults",
+  },
+  requestFields: {
+    payload: ListQueuesRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: ListQueuesRequest,
+  output: ListQueuesResult,
+  errors: [
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const purgeQueueOperation = {
+  name: "PurgeQueue",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.PurgeQueue",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: PurgeQueueRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: PurgeQueueRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.PurgeQueueInProgress,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const receiveMessageOperation = {
+  name: "ReceiveMessage",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.ReceiveMessage",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: ReceiveMessageRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: ReceiveMessageRequest,
+  output: ReceiveMessageResult,
+  errors: [
+    sqsErrors.KmsAccessDenied,
+    sqsErrors.KmsDisabled,
+    sqsErrors.KmsInvalidKeyUsage,
+    sqsErrors.KmsInvalidState,
+    sqsErrors.KmsNotFound,
+    sqsErrors.KmsThrottled,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.KmsOptInRequired,
+    sqsErrors.OverLimit,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const removePermissionOperation = {
+  name: "RemovePermission",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.RemovePermission",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: RemovePermissionRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: RemovePermissionRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const sendMessageOperation = {
+  name: "SendMessage",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.SendMessage",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: SendMessageRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: SendMessageRequest,
+  output: SendMessageResult,
+  errors: [
+    sqsErrors.InvalidMessageContents,
+    sqsErrors.KmsAccessDenied,
+    sqsErrors.KmsDisabled,
+    sqsErrors.KmsInvalidKeyUsage,
+    sqsErrors.KmsInvalidState,
+    sqsErrors.KmsNotFound,
+    sqsErrors.KmsThrottled,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.KmsOptInRequired,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const sendMessageBatchOperation = {
+  name: "SendMessageBatch",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.SendMessageBatch",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: SendMessageBatchRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: SendMessageBatchRequest,
+  output: SendMessageBatchResult,
+  errors: [
+    sqsErrors.BatchEntryIdsNotDistinct,
+    sqsErrors.BatchRequestTooLong,
+    sqsErrors.EmptyBatchRequest,
+    sqsErrors.InvalidBatchEntryId,
+    sqsErrors.KmsAccessDenied,
+    sqsErrors.KmsDisabled,
+    sqsErrors.KmsInvalidKeyUsage,
+    sqsErrors.KmsInvalidState,
+    sqsErrors.KmsNotFound,
+    sqsErrors.KmsThrottled,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.TooManyEntriesInBatchRequest,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.KmsOptInRequired,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const setQueueAttributesOperation = {
+  name: "SetQueueAttributes",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.SetQueueAttributes",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: SetQueueAttributesRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: SetQueueAttributesRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.InvalidAttributeName,
+    sqsErrors.InvalidAttributeValue,
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.OverLimit,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const startMessageMoveTaskOperation = {
+  name: "StartMessageMoveTask",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.StartMessageMoveTask",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: StartMessageMoveTaskRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: StartMessageMoveTaskRequest,
+  output: StartMessageMoveTaskResult,
+  errors: [
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+    sqsErrors.ResourceNotFoundException,
+  ],
+} as const;
+
+const tagQueueOperation = {
+  name: "TagQueue",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.TagQueue",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: TagQueueRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: TagQueueRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+const untagQueueOperation = {
+  name: "UntagQueue",
+  method: "POST",
+  path: "/",
+  headers: {
+    "x-amz-target": "AmazonSQS.UntagQueue",
+    "content-type": "application/x-amz-json-1.0",
+  },
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: UntagQueueRequest.pipe(
+      HttpApiSchema.asJson({
+        contentType: "application/x-amz-json-1.0",
+      }),
+    ),
+  },
+  input: UntagQueueRequest,
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    sqsErrors.QueueDoesNotExist,
+    sqsErrors.UnsupportedOperation,
+    sqsErrors.InvalidSecurity,
+    sqsErrors.RequestThrottled,
+    sqsErrors.InvalidAddress,
+  ],
+} as const;
+
+/** The makeSQSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
+export const makeSQSClient = Fx.Effect.map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(sqsService);
   const bindOperationPages = aws.bindOperationPages(sqsService);
-
   return {
     /** Adds a permission to a queue for a specific principal. This allows sharing access to the queue. Success means AWS accepted the request. */
     addPermission: bindOperation(addPermissionOperation),
@@ -2566,11 +2063,11 @@ export const makeSQSClient = Effect.gen(function* () {
     tagQueue: bindOperation(tagQueueOperation),
     /** Remove cost allocation tags from the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues in the Amazon SQS Developer Guide. Success means AWS accepted the request. */
     untagQueue: bindOperation(untagQueueOperation),
-    /** The listDeadLetterSourceQueuesPages function streams one AWS response per page. Stop consuming the stream to skip the remaining pages. */
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listDeadLetterSourceQueuesPages: bindOperationPages(
       listDeadLetterSourceQueuesOperation,
     ),
-    /** The listQueuesPages function streams one AWS response per page. Stop consuming the stream to skip the remaining pages. */
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listQueuesPages: bindOperationPages(listQueuesOperation),
   };
 });

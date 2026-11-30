@@ -328,11 +328,6 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             Match.orElse(() => undefined),
           );
 
-          const query = Match.value(decoded).pipe(
-            Match.tag("Query", (request) => request["x-aws-query"]),
-            Match.orElse(() => undefined),
-          );
-
           const restXml = Match.value(decoded).pipe(
             Match.tag("RestXml", (xml) => xml["x-aws-rest-xml"]),
             Match.orElse(() => undefined),
@@ -354,7 +349,6 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             output: outputName,
 
             rest,
-            query,
             restXml,
 
             successStatus: Number(status),

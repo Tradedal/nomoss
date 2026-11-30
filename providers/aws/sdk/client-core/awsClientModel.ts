@@ -115,6 +115,7 @@ export interface AwsHttpOperation {
   readonly path: `/${string}`;
   readonly headers: Readonly<Record<string, string>>;
   readonly requestFields?: AwsHttpRequestFields;
+  readonly requestChecksum?: { readonly algorithmHeader?: string };
 
   readonly idempotencyTokens: ReadonlyArray<string>;
   readonly pagination: Readonly<Record<string, Schema.Json>>;
@@ -142,7 +143,6 @@ export interface AwsHttpOperation {
 export interface AwsJsonRpcOperation extends AwsHttpOperation {
   readonly method: "POST";
   readonly rest?: never;
-  readonly query?: never;
   readonly restXml?: never;
 }
 
@@ -153,7 +153,6 @@ export interface AwsJsonRpcOperation extends AwsHttpOperation {
  * the response body matches that schema.
  */
 export interface AwsRestJsonOperation extends AwsHttpOperation {
-  readonly query?: never;
   readonly restXml?: never;
   readonly rest: {
     readonly bindings?: Readonly<
@@ -168,87 +167,6 @@ export interface AwsRestJsonOperation extends AwsHttpOperation {
     readonly status: number | readonly number[];
     readonly body: boolean;
   };
-}
-
-/**
- * The AwsQueryTimestampFormat schema makes a misspelled override fail while
- * reading Query or REST XML metadata. Smithy's `timestampFormat` trait
- * allows fallback to the shape or protocol default when an override is absent.
- */
-const AwsQueryTimestampFormat = Schema.Literals([
-  "date-time",
-  "http-date",
-  "epoch-seconds",
-]);
-
-/**
- * The AwsQueryMember schema allows two fields to reference the same shape
- * and appear under different keys in the form. Under AWS Query's "Query key
- * resolution" rules, a member's `xmlName` supplies its component of the key.
- */
-const AwsQueryMember = Schema.Struct({
-  target: Schema.NonEmptyString,
-  xmlName: Schema.optionalKey(Schema.NonEmptyString),
-  timestampFormat: Schema.optionalKey(AwsQueryTimestampFormat),
-  flattened: Schema.optionalKey(Schema.Boolean),
-  attribute: Schema.optionalKey(Schema.Boolean),
-});
-
-export type AwsQueryMember = typeof AwsQueryMember.Type;
-
-/**
- * The AwsQueryShape schema rejects an incomplete collection before the
- * generator can emit its metadata. For example, AWS Query's "Query key
- * resolution" assigns different form key components to the key and value
- * of a map entry, so a projected map needs both member definitions.
- */
-const AwsQueryShape = Schema.Union([
-  Schema.Struct({
-    type: Schema.Literals(["unit", "string", "number", "boolean"]),
-  }),
-  Schema.Struct({
-    type: Schema.Literal("timestamp"),
-    timestampFormat: Schema.optionalKey(AwsQueryTimestampFormat),
-  }),
-
-  Schema.Struct({
-    type: Schema.Literal("structure"),
-    members: Schema.Record(Schema.String, AwsQueryMember),
-  }),
-  Schema.Struct({ type: Schema.Literal("list"), member: AwsQueryMember }),
-  Schema.Struct({
-    type: Schema.Literal("map"),
-    key: AwsQueryMember,
-    value: AwsQueryMember,
-  }),
-]);
-
-/**
- * The AwsQueryWire schema lets a service reuse nested shapes across its
- * Query form and XML reply. The OpenAPI projection identifies each root
- * by shape ID. Validation checks the form of those IDs; resolving them
- * requires the shape table.
- *
- * @see AWS Query, "Query key resolution" and "XML shape serialization".
- */
-export const AwsQueryWire = Schema.Struct({
-  input: Schema.NonEmptyString,
-  output: Schema.NonEmptyString,
-  shapes: Schema.Record(Schema.String, AwsQueryShape),
-});
-
-export type AwsQueryWire = typeof AwsQueryWire.Type;
-
-/**
- * The AwsQueryOperation interface carries the same shape metadata that
- * generation validates with AwsQueryWire. `AwsClient` rejects Query calls
- * before sending HTTP until generation supplies executable wire codecs.
- */
-export interface AwsQueryOperation extends AwsHttpOperation {
-  readonly method: "POST";
-  readonly rest?: never;
-  readonly restXml?: never;
-  readonly query: AwsQueryWire;
 }
 
 /**
@@ -284,6 +202,12 @@ export const AwsXmlMembers = Schema.Record(
   Schema.Struct({
     name: Schema.optionalKey(Schema.NonEmptyString),
     attribute: Schema.optionalKey(Schema.Boolean),
+    namespace: Schema.optionalKey(
+      Schema.Struct({
+        uri: Schema.NonEmptyString,
+        prefix: Schema.optionalKey(Schema.NonEmptyString),
+      }),
+    ),
     flattened: Schema.optionalKey(Schema.Boolean),
     item: Schema.optionalKey(Schema.NonEmptyString),
     map: Schema.optionalKey(
@@ -292,7 +216,9 @@ export const AwsXmlMembers = Schema.Record(
         value: Schema.NonEmptyString,
       }),
     ),
-    timestampFormat: Schema.optionalKey(AwsQueryTimestampFormat),
+    timestampFormat: Schema.optionalKey(
+      Schema.Literals(["date-time", "http-date", "epoch-seconds"]),
+    ),
   }),
 );
 
@@ -324,11 +250,14 @@ declare module "effect/Schema" {
 export interface AwsRestXmlOperation extends AwsHttpOperation {
   readonly input: Schema.Constraint;
   readonly output: Schema.Decoder<unknown>;
-  readonly query?: never;
   readonly rest?: never;
   readonly restXml: AwsRestJsonOperation["rest"] & {
     readonly query: Readonly<Record<string, string>>;
-    readonly successBody: "empty" | "headers" | "application/xml";
+    readonly successBody:
+      | "empty"
+      | "headers"
+      | "application/xml"
+      | "text/plain";
   };
 }
 
@@ -354,7 +283,6 @@ export type AwsStreamingOutput =
 export interface AwsRestXmlStreamOperation extends AwsHttpOperation {
   readonly input: Schema.Constraint;
   readonly output: AwsStreamingOutput;
-  readonly query?: never;
   readonly rest?: never;
   readonly restXml: Omit<AwsRestXmlOperation["restXml"], "successBody"> & {
     readonly successBody: "stream";
@@ -362,16 +290,15 @@ export interface AwsRestXmlStreamOperation extends AwsHttpOperation {
 }
 
 /**
- * The AwsOperation type keeps protocol metadata mutually exclusive. A
- * generated definition cannot select Query form handling and REST XML
- * response handling for the same request.
+ * The AwsOperation type lets a generated definition select the REST
+ * bindings for its HTTP contract. The service declares the protocol for
+ * operations that use the shared POST path.
  */
 export type AwsOperation =
   | AwsRestXmlOperation
   | AwsRestXmlStreamOperation
   | AwsJsonRpcOperation
-  | AwsRestJsonOperation
-  | AwsQueryOperation;
+  | AwsRestJsonOperation;
 
 /**
  * The AwsJsonRpcPayload schema checks encoded input before the client

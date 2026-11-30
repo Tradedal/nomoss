@@ -3,24 +3,19 @@
 
 import { AwsClient } from "@nomoss/aws";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws/http-operation";
-import type {
-  AwsJsonRpcOperation,
-  AwsServiceDefinition,
-} from "@nomoss/aws/model";
-import { Effect, Schema } from "effect";
-import {
-  HttpApi,
-  HttpApiEndpoint,
-  HttpApiGroup,
-  HttpApiSchema,
-} from "effect/http-api";
+import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import * as Fx from "effect";
+import { Schema } from "effect";
+import { HttpApiSchema } from "effect/http-api";
+
+export type StateMachineType = "STANDARD" | "EXPRESS";
 
 export const StateMachineType = Schema.Literals([
   "STANDARD",
   "EXPRESS",
 ]).annotate({ identifier: "StateMachineType" });
 
-export type StateMachineType = typeof StateMachineType.Type;
+export type LogLevel = "ALL" | "ERROR" | "FATAL" | "OFF";
 
 export const LogLevel = Schema.Literals([
   "ALL",
@@ -29,158 +24,124 @@ export const LogLevel = Schema.Literals([
   "OFF",
 ]).annotate({ identifier: "LogLevel" });
 
-export type LogLevel = typeof LogLevel.Type;
+export type CloudWatchLogsLogGroup = { readonly logGroupArn?: string };
 
-export const CloudWatchLogsLogGroup = Schema.StructWithRest(
-  Schema.Struct({
-    logGroupArn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
+export const CloudWatchLogsLogGroup = Schema.Struct({
+  logGroupArn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
     ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+}).annotate({ identifier: "CloudWatchLogsLogGroup" });
+
+export type LogDestination = {
+  readonly cloudWatchLogsLogGroup?: CloudWatchLogsLogGroup;
+};
+
+export const LogDestination = Schema.Struct({
+  cloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup),
+}).annotate({ identifier: "LogDestination" });
+
+export type LoggingConfiguration = {
+  readonly level?: LogLevel;
+  readonly includeExecutionData?: boolean;
+  readonly destinations?: globalThis.ReadonlyArray<LogDestination>;
+};
+
+export const LoggingConfiguration = Schema.Struct({
+  level: Schema.optionalKey(LogLevel),
+  includeExecutionData: Schema.optionalKey(
+    Schema.Boolean.annotate({ default: false }),
+  ),
+  destinations: Schema.optionalKey(Schema.Array(LogDestination)),
+}).annotate({ identifier: "LoggingConfiguration" });
+
+export type Tag = { readonly key?: string; readonly value?: string };
+
+export const Tag = Schema.Struct({
+  key: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(128).annotate({
+        expected: "a string with at most 128 code points",
+      }),
     ),
-  ],
-).annotate({ identifier: "CloudWatchLogsLogGroup" });
-
-export type CloudWatchLogsLogGroup = typeof CloudWatchLogsLogGroup.Type;
-
-export const LogDestination = Schema.StructWithRest(
-  Schema.Struct({
-    cloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  value: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
     ),
-  ],
-).annotate({ identifier: "LogDestination" });
+  ),
+}).annotate({ identifier: "Tag" });
 
-export type LogDestination = typeof LogDestination.Type;
+export type TracingConfiguration = { readonly enabled?: boolean };
 
-export const LoggingConfiguration = Schema.StructWithRest(
-  Schema.Struct({
-    level: Schema.optionalKey(LogLevel),
-    includeExecutionData: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    destinations: Schema.optionalKey(Schema.Array(LogDestination)),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "LoggingConfiguration" });
+export const TracingConfiguration = Schema.Struct({
+  enabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+}).annotate({ identifier: "TracingConfiguration" });
 
-export type LoggingConfiguration = typeof LoggingConfiguration.Type;
-
-export const Tag = Schema.StructWithRest(
-  Schema.Struct({
-    key: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-    ),
-    value: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "Tag" });
-
-export type Tag = typeof Tag.Type;
-
-export const TracingConfiguration = Schema.StructWithRest(
-  Schema.Struct({
-    enabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "TracingConfiguration" });
-
-export type TracingConfiguration = typeof TracingConfiguration.Type;
+export type EncryptionType = "AWS_OWNED_KEY" | "CUSTOMER_MANAGED_KMS_KEY";
 
 export const EncryptionType = Schema.Literals([
   "AWS_OWNED_KEY",
   "CUSTOMER_MANAGED_KMS_KEY",
 ]).annotate({ identifier: "EncryptionType" });
 
-export type EncryptionType = typeof EncryptionType.Type;
+export type EncryptionConfiguration = {
+  readonly kmsKeyId?: string;
+  readonly kmsDataKeyReusePeriodSeconds?: number;
+  readonly type: EncryptionType;
+};
 
-export const EncryptionConfiguration = Schema.StructWithRest(
-  Schema.Struct({
-    kmsKeyId: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
+export const EncryptionConfiguration = Schema.Struct({
+  kmsKeyId: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    ),
+  ),
+  kmsDataKeyReusePeriodSeconds: Schema.optionalKey(
+    Schema.Number.annotate({ format: "int32" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(60).annotate({
+          expected: "a value greater than or equal to 60",
         }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
+      )
+      .check(
+        Schema.isLessThanOrEqualTo(900).annotate({
+          expected: "a value less than or equal to 900",
         }),
       ),
-    ),
-    kmsDataKeyReusePeriodSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" })
-        .check(Schema.isInt().annotate({ expected: "an integer" }))
-        .check(
-          Schema.isGreaterThanOrEqualTo(60).annotate({
-            expected: "a value greater than or equal to 60",
-          }),
-        )
-        .check(
-          Schema.isLessThanOrEqualTo(900).annotate({
-            expected: "a value less than or equal to 900",
-          }),
-        ),
-    ),
-    type: EncryptionType,
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "EncryptionConfiguration" });
+  ),
+  type: EncryptionType,
+}).annotate({ identifier: "EncryptionConfiguration" });
 
-export type EncryptionConfiguration = typeof EncryptionConfiguration.Type;
+export type ValidationExceptionReason =
+  | "API_DOES_NOT_SUPPORT_LABELED_ARNS"
+  | "MISSING_REQUIRED_PARAMETER"
+  | "CANNOT_UPDATE_COMPLETED_MAP_RUN"
+  | "INVALID_ROUTING_CONFIGURATION";
 
 export const ValidationExceptionReason = Schema.Literals([
   "API_DOES_NOT_SUPPORT_LABELED_ARNS",
@@ -189,21 +150,23 @@ export const ValidationExceptionReason = Schema.Literals([
   "INVALID_ROUTING_CONFIGURATION",
 ]).annotate({ identifier: "ValidationExceptionReason" });
 
-export type ValidationExceptionReason = typeof ValidationExceptionReason.Type;
+export type IncludedData = "ALL_DATA" | "METADATA_ONLY";
 
 export const IncludedData = Schema.Literals([
   "ALL_DATA",
   "METADATA_ONLY",
 ]).annotate({ identifier: "IncludedData" });
 
-export type IncludedData = typeof IncludedData.Type;
+export type StateMachineStatus = "ACTIVE" | "DELETING";
 
 export const StateMachineStatus = Schema.Literals([
   "ACTIVE",
   "DELETING",
 ]).annotate({ identifier: "StateMachineStatus" });
 
-export type StateMachineStatus = typeof StateMachineStatus.Type;
+export type VariableReferences = {
+  readonly [x: string]: globalThis.ReadonlyArray<string>;
+};
 
 export const VariableReferences = Schema.Record(
   Schema.String,
@@ -227,7 +190,12 @@ export const VariableReferences = Schema.Record(
     }),
   );
 
-export type VariableReferences = typeof VariableReferences.Type;
+export type KmsKeyState =
+  | "DISABLED"
+  | "PENDING_DELETION"
+  | "PENDING_IMPORT"
+  | "UNAVAILABLE"
+  | "CREATING";
 
 export const KmsKeyState = Schema.Literals([
   "DISABLED",
@@ -237,520 +205,91 @@ export const KmsKeyState = Schema.Literals([
   "CREATING",
 ]).annotate({ identifier: "KmsKeyState" });
 
-export type KmsKeyState = typeof KmsKeyState.Type;
+export type CreateStateMachineInput = {
+  readonly name: string;
+  readonly definition: string;
+  readonly roleArn: string;
+  readonly type?: StateMachineType;
+  readonly loggingConfiguration?: LoggingConfiguration;
+  readonly tags?: globalThis.ReadonlyArray<Tag>;
+  readonly tracingConfiguration?: TracingConfiguration;
+  readonly publish?: boolean;
+  readonly versionDescription?: string;
+  readonly encryptionConfiguration?: EncryptionConfiguration;
+};
 
-export const CreateStateMachineInput = Schema.StructWithRest(
-  Schema.Struct({
-    name: Schema.String.check(
+export const CreateStateMachineInput = Schema.Struct({
+  name: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(80).annotate({
+      expected: "a string with at most 80 code points",
+    }),
+  ),
+  definition: Schema.String.annotate({ format: "password" })
+    .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
-    ).check(
-      Schema.isMaxCodePoints(80).annotate({
-        expected: "a string with at most 80 code points",
+    )
+    .check(
+      Schema.isMaxCodePoints(1048576).annotate({
+        expected: "a string with at most 1048576 code points",
       }),
     ),
-    definition: Schema.String.annotate({ format: "password" })
+  roleArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  type: Schema.optionalKey(StateMachineType),
+  loggingConfiguration: Schema.optionalKey(LoggingConfiguration),
+  tags: Schema.optionalKey(Schema.Array(Tag)),
+  tracingConfiguration: Schema.optionalKey(TracingConfiguration),
+  publish: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  versionDescription: Schema.optionalKey(
+    Schema.String.annotate({ format: "password" })
       .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(1048576).annotate({
-          expected: "a string with at most 1048576 code points",
-        }),
-      ),
-    roleArn: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-    type: Schema.optionalKey(StateMachineType),
-    loggingConfiguration: Schema.optionalKey(LoggingConfiguration),
-    tags: Schema.optionalKey(Schema.Array(Tag)),
-    tracingConfiguration: Schema.optionalKey(TracingConfiguration),
-    publish: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-    versionDescription: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" })
-        .check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        ),
-    ),
-    encryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type CreateStateMachineInput = typeof CreateStateMachineInput.Type;
-
-export const CreateStateMachineOutput = Schema.StructWithRest(
-  Schema.Struct({
-    stateMachineArn: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-    creationDate: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-    stateMachineVersionArn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type CreateStateMachineOutput = typeof CreateStateMachineOutput.Type;
-
-export const InvalidArn = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidArn = typeof InvalidArn.Type;
-
-export const InvalidDefinition = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidDefinition = typeof InvalidDefinition.Type;
-
-export const InvalidEncryptionConfiguration = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidEncryptionConfiguration =
-  typeof InvalidEncryptionConfiguration.Type;
-
-export const InvalidLoggingConfiguration = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidLoggingConfiguration =
-  typeof InvalidLoggingConfiguration.Type;
-
-export const InvalidName = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidName = typeof InvalidName.Type;
-
-export const InvalidTracingConfiguration = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidTracingConfiguration =
-  typeof InvalidTracingConfiguration.Type;
-
-export const KmsAccessDeniedException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsAccessDeniedException = typeof KmsAccessDeniedException.Type;
-
-export const KmsThrottlingException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsThrottlingException = typeof KmsThrottlingException.Type;
-
-export const StateMachineAlreadyExists = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type StateMachineAlreadyExists = typeof StateMachineAlreadyExists.Type;
-
-export const StateMachineDeleting = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type StateMachineDeleting = typeof StateMachineDeleting.Type;
-
-export const StateMachineLimitExceeded = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type StateMachineLimitExceeded = typeof StateMachineLimitExceeded.Type;
-
-export const StateMachineTypeNotSupported = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type StateMachineTypeNotSupported =
-  typeof StateMachineTypeNotSupported.Type;
-
-export const TooManyTags = Schema.StructWithRest(
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
-    resourceName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type TooManyTags = typeof TooManyTags.Type;
-
-export const ValidationException = Schema.StructWithRest(
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
-    reason: Schema.optionalKey(ValidationExceptionReason),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ValidationException = typeof ValidationException.Type;
-
-export const ConflictException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ConflictException = typeof ConflictException.Type;
-
-export const DeleteStateMachineInput = Schema.StructWithRest(
-  Schema.Struct({
-    stateMachineArn: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type DeleteStateMachineInput = typeof DeleteStateMachineInput.Type;
-
-export const DescribeStateMachineInput = Schema.StructWithRest(
-  Schema.Struct({
-    stateMachineArn: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-    includedData: Schema.optionalKey(IncludedData),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type DescribeStateMachineInput = typeof DescribeStateMachineInput.Type;
-
-export const DescribeStateMachineOutput = Schema.StructWithRest(
-  Schema.Struct({
-    stateMachineArn: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-    name: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(80).annotate({
-        expected: "a string with at most 80 code points",
-      }),
-    ),
-    status: Schema.optionalKey(StateMachineStatus),
-    definition: Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(1048576).annotate({
-          expected: "a string with at most 1048576 code points",
-        }),
-      ),
-    roleArn: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-    type: StateMachineType,
-    creationDate: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-    loggingConfiguration: Schema.optionalKey(LoggingConfiguration),
-    tracingConfiguration: Schema.optionalKey(TracingConfiguration),
-    label: Schema.optionalKey(Schema.String),
-    revisionId: Schema.optionalKey(Schema.String),
-    description: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" })
-        .check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        ),
-    ),
-    encryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
-    variableReferences: Schema.optionalKey(VariableReferences),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type DescribeStateMachineOutput = typeof DescribeStateMachineOutput.Type;
-
-export const KmsInvalidStateException = Schema.StructWithRest(
-  Schema.Struct({
-    kmsKeyState: Schema.optionalKey(KmsKeyState),
-    message: Schema.optionalKey(Schema.String),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type KmsInvalidStateException = typeof KmsInvalidStateException.Type;
-
-export const StateMachineDoesNotExist = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type StateMachineDoesNotExist = typeof StateMachineDoesNotExist.Type;
-
-export const StartExecutionInput = Schema.StructWithRest(
-  Schema.Struct({
-    stateMachineArn: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-    name: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(80).annotate({
-          expected: "a string with at most 80 code points",
-        }),
-      ),
-    ),
-    input: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" })
-        .check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(262144).annotate({
-            expected: "a string with at most 262144 code points",
-          }),
-        ),
-    ),
-    traceHeader: Schema.optionalKey(
-      Schema.String.check(
         Schema.isMinCodePoints(0).annotate({
           expected: "a string with at least 0 code points",
         }),
       )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^\\p{ASCII}*$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^\\p{ASCII}*$",
-          }),
-        ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+      .check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      ),
+  ),
+  encryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
+});
 
-export type StartExecutionInput = typeof StartExecutionInput.Type;
+export type CreateStateMachineOutput = {
+  readonly stateMachineArn: string;
+  readonly creationDate: number;
+  readonly stateMachineVersionArn?: string;
+};
 
-export const StartExecutionOutput = Schema.StructWithRest(
-  Schema.Struct({
-    executionArn: Schema.String.check(
+export const CreateStateMachineOutput = Schema.Struct({
+  stateMachineArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  creationDate: Schema.Number.annotate({ format: "double" }).check(
+    Schema.isFinite().annotate({ expected: "a finite number" }),
+  ),
+  stateMachineVersionArn: Schema.optionalKey(
+    Schema.String.check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
@@ -759,59 +298,90 @@ export const StartExecutionOutput = Schema.StructWithRest(
         expected: "a string with at most 256 code points",
       }),
     ),
-    startDate: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+  ),
+});
 
-export type StartExecutionOutput = typeof StartExecutionOutput.Type;
+export type InvalidArn = { readonly message?: string };
 
-export const ExecutionAlreadyExists = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const InvalidArn = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type ExecutionAlreadyExists = typeof ExecutionAlreadyExists.Type;
+export type InvalidDefinition = { readonly message?: string };
 
-export const ExecutionLimitExceeded = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const InvalidDefinition = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type ExecutionLimitExceeded = typeof ExecutionLimitExceeded.Type;
+export type InvalidEncryptionConfiguration = { readonly message?: string };
 
-export const InvalidExecutionInput = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const InvalidEncryptionConfiguration = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type InvalidExecutionInput = typeof InvalidExecutionInput.Type;
+export type InvalidLoggingConfiguration = { readonly message?: string };
 
-export const UpdateStateMachineInput = Schema.StructWithRest(
-  Schema.Struct({
-    stateMachineArn: Schema.String.check(
+export const InvalidLoggingConfiguration = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type InvalidName = { readonly message?: string };
+
+export const InvalidName = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type InvalidTracingConfiguration = { readonly message?: string };
+
+export const InvalidTracingConfiguration = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type KmsAccessDeniedException = { readonly message?: string };
+
+export const KmsAccessDeniedException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type KmsThrottlingException = { readonly message?: string };
+
+export const KmsThrottlingException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type StateMachineAlreadyExists = { readonly message?: string };
+
+export const StateMachineAlreadyExists = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type StateMachineDeleting = { readonly message?: string };
+
+export const StateMachineDeleting = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type StateMachineLimitExceeded = { readonly message?: string };
+
+export const StateMachineLimitExceeded = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type StateMachineTypeNotSupported = { readonly message?: string };
+
+export const StateMachineTypeNotSupported = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type TooManyTags = {
+  readonly message?: string;
+  readonly resourceName?: string;
+};
+
+export const TooManyTags = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+  resourceName: Schema.optionalKey(
+    Schema.String.check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
@@ -820,112 +390,489 @@ export const UpdateStateMachineInput = Schema.StructWithRest(
         expected: "a string with at most 256 code points",
       }),
     ),
-    definition: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(1048576).annotate({
-            expected: "a string with at most 1048576 code points",
-          }),
-        ),
+  ),
+});
+
+export type ValidationException = {
+  readonly message?: string;
+  readonly reason?: ValidationExceptionReason;
+};
+
+export const ValidationException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+  reason: Schema.optionalKey(ValidationExceptionReason),
+});
+
+export type ConflictException = { readonly message?: string };
+
+export const ConflictException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type DeleteStateMachineInput = { readonly stateMachineArn: string };
+
+export const DeleteStateMachineInput = Schema.Struct({
+  stateMachineArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+});
+
+export type DescribeStateMachineInput = {
+  readonly stateMachineArn: string;
+  readonly includedData?: IncludedData;
+};
+
+export const DescribeStateMachineInput = Schema.Struct({
+  stateMachineArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  includedData: Schema.optionalKey(IncludedData),
+});
+
+export type DescribeStateMachineOutput = {
+  readonly stateMachineArn: string;
+  readonly name: string;
+  readonly status?: StateMachineStatus;
+  readonly definition: string;
+  readonly roleArn: string;
+  readonly type: StateMachineType;
+  readonly creationDate: number;
+  readonly loggingConfiguration?: LoggingConfiguration;
+  readonly tracingConfiguration?: TracingConfiguration;
+  readonly label?: string;
+  readonly revisionId?: string;
+  readonly description?: string;
+  readonly encryptionConfiguration?: EncryptionConfiguration;
+  readonly variableReferences?: VariableReferences;
+};
+
+export const DescribeStateMachineOutput = Schema.Struct({
+  stateMachineArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  name: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(80).annotate({
+      expected: "a string with at most 80 code points",
+    }),
+  ),
+  status: Schema.optionalKey(StateMachineStatus),
+  definition: Schema.String.annotate({ format: "password" })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(1048576).annotate({
+        expected: "a string with at most 1048576 code points",
+      }),
     ),
-    roleArn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
+  roleArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  type: StateMachineType,
+  creationDate: Schema.Number.annotate({ format: "double" }).check(
+    Schema.isFinite().annotate({ expected: "a finite number" }),
+  ),
+  loggingConfiguration: Schema.optionalKey(LoggingConfiguration),
+  tracingConfiguration: Schema.optionalKey(TracingConfiguration),
+  label: Schema.optionalKey(Schema.String),
+  revisionId: Schema.optionalKey(Schema.String),
+  description: Schema.optionalKey(
+    Schema.String.annotate({ format: "password" })
+      .check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
-      ).check(
+      )
+      .check(
         Schema.isMaxCodePoints(256).annotate({
           expected: "a string with at most 256 code points",
         }),
       ),
-    ),
-    loggingConfiguration: Schema.optionalKey(LoggingConfiguration),
-    tracingConfiguration: Schema.optionalKey(TracingConfiguration),
-    publish: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-    versionDescription: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" })
-        .check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        ),
-    ),
-    encryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+  ),
+  encryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
+  variableReferences: Schema.optionalKey(VariableReferences),
+});
 
-export type UpdateStateMachineInput = typeof UpdateStateMachineInput.Type;
+export type KmsInvalidStateException = {
+  readonly kmsKeyState?: KmsKeyState;
+  readonly message?: string;
+};
 
-export const UpdateStateMachineOutput = Schema.StructWithRest(
-  Schema.Struct({
-    updateDate: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+export const KmsInvalidStateException = Schema.Struct({
+  kmsKeyState: Schema.optionalKey(KmsKeyState),
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type StateMachineDoesNotExist = { readonly message?: string };
+
+export const StateMachineDoesNotExist = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type StartExecutionInput = {
+  readonly stateMachineArn: string;
+  readonly name?: string;
+  readonly input?: string;
+  readonly traceHeader?: string;
+};
+
+export const StartExecutionInput = Schema.Struct({
+  stateMachineArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(80).annotate({
+        expected: "a string with at most 80 code points",
+      }),
     ),
-    revisionId: Schema.optionalKey(Schema.String),
-    stateMachineVersionArn: Schema.optionalKey(
-      Schema.String.check(
+  ),
+  input: Schema.optionalKey(
+    Schema.String.annotate({ format: "password" })
+      .check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(262144).annotate({
+          expected: "a string with at most 262144 code points",
+        }),
+      ),
+  ),
+  traceHeader: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(new globalThis.RegExp("^\\p{ASCII}*$", "u")).annotate({
+          expected: "a string matching the RegExp ^\\p{ASCII}*$",
+        }),
+      ),
+  ),
+});
+
+export type StartExecutionOutput = {
+  readonly executionArn: string;
+  readonly startDate: number;
+};
+
+export const StartExecutionOutput = Schema.Struct({
+  executionArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  startDate: Schema.Number.annotate({ format: "double" }).check(
+    Schema.isFinite().annotate({ expected: "a finite number" }),
+  ),
+});
+
+export type ExecutionAlreadyExists = { readonly message?: string };
+
+export const ExecutionAlreadyExists = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type ExecutionLimitExceeded = { readonly message?: string };
+
+export const ExecutionLimitExceeded = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type InvalidExecutionInput = { readonly message?: string };
+
+export const InvalidExecutionInput = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type UpdateStateMachineInput = {
+  readonly stateMachineArn: string;
+  readonly definition?: string;
+  readonly roleArn?: string;
+  readonly loggingConfiguration?: LoggingConfiguration;
+  readonly tracingConfiguration?: TracingConfiguration;
+  readonly publish?: boolean;
+  readonly versionDescription?: string;
+  readonly encryptionConfiguration?: EncryptionConfiguration;
+};
+
+export const UpdateStateMachineInput = Schema.Struct({
+  stateMachineArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  definition: Schema.optionalKey(
+    Schema.String.annotate({ format: "password" })
+      .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
         }),
-      ).check(
+      )
+      .check(
+        Schema.isMaxCodePoints(1048576).annotate({
+          expected: "a string with at most 1048576 code points",
+        }),
+      ),
+  ),
+  roleArn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    ),
+  ),
+  loggingConfiguration: Schema.optionalKey(LoggingConfiguration),
+  tracingConfiguration: Schema.optionalKey(TracingConfiguration),
+  publish: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  versionDescription: Schema.optionalKey(
+    Schema.String.annotate({ format: "password" })
+      .check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+      .check(
         Schema.isMaxCodePoints(256).annotate({
           expected: "a string with at most 256 code points",
         }),
       ),
+  ),
+  encryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
+});
+
+export type UpdateStateMachineOutput = {
+  readonly updateDate: number;
+  readonly revisionId?: string;
+  readonly stateMachineVersionArn?: string;
+};
+
+export const UpdateStateMachineOutput = Schema.Struct({
+  updateDate: Schema.Number.annotate({ format: "double" }).check(
+    Schema.isFinite().annotate({ expected: "a finite number" }),
+  ),
+  revisionId: Schema.optionalKey(Schema.String),
+  stateMachineVersionArn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
     ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+  ),
+});
 
-export type UpdateStateMachineOutput = typeof UpdateStateMachineOutput.Type;
+export type MissingRequiredParameter = { readonly message?: string };
 
-export const MissingRequiredParameter = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const MissingRequiredParameter = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type MissingRequiredParameter = typeof MissingRequiredParameter.Type;
+export type ServiceQuotaExceededException = { readonly message?: string };
 
-export const ServiceQuotaExceededException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
+export const ServiceQuotaExceededException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
 
-export type ServiceQuotaExceededException =
-  typeof ServiceQuotaExceededException.Type;
+export const stepFunctionsService: AwsServiceDefinition = {
+  service: "com.amazonaws.sfn#AWSStepFunctions",
+  version: "2016-11-23",
+  protocol: "awsJson1_0",
+  signingName: "states",
+  routes: {
+    standard: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://states.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://states.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://states.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://states.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://states.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://states.{region}.amazonaws.eu",
+      },
+    ],
+    fips: [
+      {
+        locations: ["aws", "us-gov-east-1", "aws-us-gov-global"],
+        url: "https://states-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["us-gov-west-1"],
+        url: "https://states.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://states-fips.{region}.amazonaws.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://states-fips.{region}.c2s.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://states-fips.{region}.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://states-fips.{region}.csp.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://states-fips.{region}.amazonaws.eu",
+      },
+    ],
+    dualStack: [
+      {
+        locations: ["aws"],
+        url: "https://states.{region}.api.aws",
+      },
+      {
+        locations: ["aws-us-gov"],
+        url: "https://states-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://states.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://states.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://states.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://states.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://states.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    fipsDualStack: [
+      {
+        locations: ["aws", "aws-us-gov"],
+        url: "https://states-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-cn"],
+        url: "https://states-fips.{region}.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["aws-iso"],
+        url: "https://states-fips.{region}.api.aws.ic.gov",
+      },
+      {
+        locations: ["aws-iso-b"],
+        url: "https://states-fips.{region}.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-f"],
+        url: "https://states-fips.{region}.api.aws.hci.ic.gov",
+      },
+      {
+        locations: ["aws-eusc"],
+        url: "https://states-fips.{region}.api.amazonwebservices.eu",
+      },
+    ],
+    custom: [
+      {
+        locations: [
+          "aws",
+          "aws-us-gov",
+          "aws-cn",
+          "aws-iso",
+          "aws-iso-b",
+          "aws-iso-f",
+          "aws-eusc",
+        ],
+        url: "{url}",
+      },
+    ],
+  },
+};
 
-export const stepFunctionsErrors = {
+const stepFunctionsErrors = {
   InvalidArn: {
     name: "InvalidArn",
     fault: "client",
@@ -1082,68 +1029,7 @@ export const stepFunctionsErrors = {
   },
 };
 
-export const createStateMachineErrors = [
-  stepFunctionsErrors.InvalidArn,
-  stepFunctionsErrors.InvalidDefinition,
-  stepFunctionsErrors.InvalidEncryptionConfiguration,
-  stepFunctionsErrors.InvalidLoggingConfiguration,
-  stepFunctionsErrors.InvalidName,
-  stepFunctionsErrors.InvalidTracingConfiguration,
-  stepFunctionsErrors.KmsAccessDeniedException,
-  stepFunctionsErrors.KmsThrottlingException,
-  stepFunctionsErrors.StateMachineAlreadyExists,
-  stepFunctionsErrors.StateMachineDeleting,
-  stepFunctionsErrors.StateMachineLimitExceeded,
-  stepFunctionsErrors.StateMachineTypeNotSupported,
-  stepFunctionsErrors.TooManyTags,
-  stepFunctionsErrors.ValidationException,
-  stepFunctionsErrors.ConflictException,
-];
-
-export const deleteStateMachineErrors = [
-  stepFunctionsErrors.InvalidArn,
-  stepFunctionsErrors.ValidationException,
-];
-
-export const describeStateMachineErrors = [
-  stepFunctionsErrors.InvalidArn,
-  stepFunctionsErrors.KmsAccessDeniedException,
-  stepFunctionsErrors.KmsInvalidStateException,
-  stepFunctionsErrors.KmsThrottlingException,
-  stepFunctionsErrors.StateMachineDoesNotExist,
-];
-
-export const startExecutionErrors = [
-  stepFunctionsErrors.ExecutionAlreadyExists,
-  stepFunctionsErrors.ExecutionLimitExceeded,
-  stepFunctionsErrors.InvalidArn,
-  stepFunctionsErrors.InvalidExecutionInput,
-  stepFunctionsErrors.InvalidName,
-  stepFunctionsErrors.KmsAccessDeniedException,
-  stepFunctionsErrors.KmsInvalidStateException,
-  stepFunctionsErrors.KmsThrottlingException,
-  stepFunctionsErrors.StateMachineDeleting,
-  stepFunctionsErrors.StateMachineDoesNotExist,
-  stepFunctionsErrors.ValidationException,
-];
-
-export const updateStateMachineErrors = [
-  stepFunctionsErrors.InvalidArn,
-  stepFunctionsErrors.InvalidDefinition,
-  stepFunctionsErrors.InvalidEncryptionConfiguration,
-  stepFunctionsErrors.InvalidLoggingConfiguration,
-  stepFunctionsErrors.InvalidTracingConfiguration,
-  stepFunctionsErrors.KmsAccessDeniedException,
-  stepFunctionsErrors.KmsThrottlingException,
-  stepFunctionsErrors.MissingRequiredParameter,
-  stepFunctionsErrors.StateMachineDeleting,
-  stepFunctionsErrors.StateMachineDoesNotExist,
-  stepFunctionsErrors.ValidationException,
-  stepFunctionsErrors.ServiceQuotaExceededException,
-  stepFunctionsErrors.ConflictException,
-];
-
-export const createStateMachineOperation = {
+const createStateMachineOperation = {
   name: "CreateStateMachine",
   method: "POST",
   path: "/",
@@ -1162,26 +1048,26 @@ export const createStateMachineOperation = {
   },
   input: CreateStateMachineInput,
   output: CreateStateMachineOutput,
-  errors: createStateMachineErrors,
-} satisfies AwsJsonRpcOperation & {
-  readonly input: typeof CreateStateMachineInput;
-  readonly output: typeof CreateStateMachineOutput;
-};
+  errors: [
+    stepFunctionsErrors.InvalidArn,
+    stepFunctionsErrors.InvalidDefinition,
+    stepFunctionsErrors.InvalidEncryptionConfiguration,
+    stepFunctionsErrors.InvalidLoggingConfiguration,
+    stepFunctionsErrors.InvalidName,
+    stepFunctionsErrors.InvalidTracingConfiguration,
+    stepFunctionsErrors.KmsAccessDeniedException,
+    stepFunctionsErrors.KmsThrottlingException,
+    stepFunctionsErrors.StateMachineAlreadyExists,
+    stepFunctionsErrors.StateMachineDeleting,
+    stepFunctionsErrors.StateMachineLimitExceeded,
+    stepFunctionsErrors.StateMachineTypeNotSupported,
+    stepFunctionsErrors.TooManyTags,
+    stepFunctionsErrors.ValidationException,
+    stepFunctionsErrors.ConflictException,
+  ],
+} as const;
 
-export const createStateMachineEndpoint = HttpApiEndpoint.make("POST")(
-  "CreateStateMachine",
-  "/",
-  {
-    payload: createStateMachineOperation.requestFields.payload,
-    success: CreateStateMachineOutput,
-  },
-);
-
-export const DeleteStateMachineOutput = awsJsonRpcEmptyOutput(
-  "application/x-amz-json-1.0",
-);
-
-export const deleteStateMachineOperation = {
+const deleteStateMachineOperation = {
   name: "DeleteStateMachine",
   method: "POST",
   path: "/",
@@ -1199,23 +1085,14 @@ export const deleteStateMachineOperation = {
     ),
   },
   input: DeleteStateMachineInput,
-  output: DeleteStateMachineOutput,
-  errors: deleteStateMachineErrors,
-} satisfies AwsJsonRpcOperation & {
-  readonly input: typeof DeleteStateMachineInput;
-  readonly output: typeof DeleteStateMachineOutput;
-};
+  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+  errors: [
+    stepFunctionsErrors.InvalidArn,
+    stepFunctionsErrors.ValidationException,
+  ],
+} as const;
 
-export const deleteStateMachineEndpoint = HttpApiEndpoint.make("POST")(
-  "DeleteStateMachine",
-  "/",
-  {
-    payload: deleteStateMachineOperation.requestFields.payload,
-    success: DeleteStateMachineOutput,
-  },
-);
-
-export const describeStateMachineOperation = {
+const describeStateMachineOperation = {
   name: "DescribeStateMachine",
   method: "POST",
   path: "/",
@@ -1234,22 +1111,16 @@ export const describeStateMachineOperation = {
   },
   input: DescribeStateMachineInput,
   output: DescribeStateMachineOutput,
-  errors: describeStateMachineErrors,
-} satisfies AwsJsonRpcOperation & {
-  readonly input: typeof DescribeStateMachineInput;
-  readonly output: typeof DescribeStateMachineOutput;
-};
+  errors: [
+    stepFunctionsErrors.InvalidArn,
+    stepFunctionsErrors.KmsAccessDeniedException,
+    stepFunctionsErrors.KmsInvalidStateException,
+    stepFunctionsErrors.KmsThrottlingException,
+    stepFunctionsErrors.StateMachineDoesNotExist,
+  ],
+} as const;
 
-export const describeStateMachineEndpoint = HttpApiEndpoint.make("POST")(
-  "DescribeStateMachine",
-  "/",
-  {
-    payload: describeStateMachineOperation.requestFields.payload,
-    success: DescribeStateMachineOutput,
-  },
-);
-
-export const startExecutionOperation = {
+const startExecutionOperation = {
   name: "StartExecution",
   method: "POST",
   path: "/",
@@ -1268,22 +1139,22 @@ export const startExecutionOperation = {
   },
   input: StartExecutionInput,
   output: StartExecutionOutput,
-  errors: startExecutionErrors,
-} satisfies AwsJsonRpcOperation & {
-  readonly input: typeof StartExecutionInput;
-  readonly output: typeof StartExecutionOutput;
-};
+  errors: [
+    stepFunctionsErrors.ExecutionAlreadyExists,
+    stepFunctionsErrors.ExecutionLimitExceeded,
+    stepFunctionsErrors.InvalidArn,
+    stepFunctionsErrors.InvalidExecutionInput,
+    stepFunctionsErrors.InvalidName,
+    stepFunctionsErrors.KmsAccessDeniedException,
+    stepFunctionsErrors.KmsInvalidStateException,
+    stepFunctionsErrors.KmsThrottlingException,
+    stepFunctionsErrors.StateMachineDeleting,
+    stepFunctionsErrors.StateMachineDoesNotExist,
+    stepFunctionsErrors.ValidationException,
+  ],
+} as const;
 
-export const startExecutionEndpoint = HttpApiEndpoint.make("POST")(
-  "StartExecution",
-  "/",
-  {
-    payload: startExecutionOperation.requestFields.payload,
-    success: StartExecutionOutput,
-  },
-);
-
-export const updateStateMachineOperation = {
+const updateStateMachineOperation = {
   name: "UpdateStateMachine",
   method: "POST",
   path: "/",
@@ -1302,180 +1173,26 @@ export const updateStateMachineOperation = {
   },
   input: UpdateStateMachineInput,
   output: UpdateStateMachineOutput,
-  errors: updateStateMachineErrors,
-} satisfies AwsJsonRpcOperation & {
-  readonly input: typeof UpdateStateMachineInput;
-  readonly output: typeof UpdateStateMachineOutput;
-};
+  errors: [
+    stepFunctionsErrors.InvalidArn,
+    stepFunctionsErrors.InvalidDefinition,
+    stepFunctionsErrors.InvalidEncryptionConfiguration,
+    stepFunctionsErrors.InvalidLoggingConfiguration,
+    stepFunctionsErrors.InvalidTracingConfiguration,
+    stepFunctionsErrors.KmsAccessDeniedException,
+    stepFunctionsErrors.KmsThrottlingException,
+    stepFunctionsErrors.MissingRequiredParameter,
+    stepFunctionsErrors.StateMachineDeleting,
+    stepFunctionsErrors.StateMachineDoesNotExist,
+    stepFunctionsErrors.ValidationException,
+    stepFunctionsErrors.ServiceQuotaExceededException,
+    stepFunctionsErrors.ConflictException,
+  ],
+} as const;
 
-export const updateStateMachineEndpoint = HttpApiEndpoint.make("POST")(
-  "UpdateStateMachine",
-  "/",
-  {
-    payload: updateStateMachineOperation.requestFields.payload,
-    success: UpdateStateMachineOutput,
-  },
-);
-
-export const stepFunctionsOperations = {
-  CreateStateMachine: createStateMachineOperation,
-  DeleteStateMachine: deleteStateMachineOperation,
-  DescribeStateMachine: describeStateMachineOperation,
-  StartExecution: startExecutionOperation,
-  UpdateStateMachine: updateStateMachineOperation,
-};
-
-export const stepFunctionsApi = HttpApi.make("StepFunctions").add(
-  HttpApiGroup.make("stepfunctions").add(
-    createStateMachineEndpoint,
-    deleteStateMachineEndpoint,
-    describeStateMachineEndpoint,
-    startExecutionEndpoint,
-    updateStateMachineEndpoint,
-  ),
-);
-
-export const stepFunctionsService: AwsServiceDefinition = {
-  service: "com.amazonaws.sfn#AWSStepFunctions",
-  version: "2016-11-23",
-  protocol: "awsJson1_0",
-  signingName: "states",
-  routes: {
-    standard: [
-      {
-        locations: ["aws", "aws-us-gov"],
-        url: "https://states.{region}.amazonaws.com",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://states.{region}.amazonaws.com.cn",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://states.{region}.c2s.ic.gov",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://states.{region}.sc2s.sgov.gov",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://states.{region}.csp.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://states.{region}.amazonaws.eu",
-      },
-    ],
-    fips: [
-      {
-        locations: ["aws", "us-gov-east-1", "aws-us-gov-global"],
-        url: "https://states-fips.{region}.amazonaws.com",
-      },
-      {
-        locations: ["us-gov-west-1"],
-        url: "https://states.{region}.amazonaws.com",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://states-fips.{region}.amazonaws.com.cn",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://states-fips.{region}.c2s.ic.gov",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://states-fips.{region}.sc2s.sgov.gov",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://states-fips.{region}.csp.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://states-fips.{region}.amazonaws.eu",
-      },
-    ],
-    dualStack: [
-      {
-        locations: ["aws"],
-        url: "https://states.{region}.api.aws",
-      },
-      {
-        locations: ["aws-us-gov"],
-        url: "https://states-fips.{region}.api.aws",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://states.{region}.api.amazonwebservices.com.cn",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://states.{region}.api.aws.ic.gov",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://states.{region}.api.aws.scloud",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://states.{region}.api.aws.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://states.{region}.api.amazonwebservices.eu",
-      },
-    ],
-    fipsDualStack: [
-      {
-        locations: ["aws", "aws-us-gov"],
-        url: "https://states-fips.{region}.api.aws",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://states-fips.{region}.api.amazonwebservices.com.cn",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://states-fips.{region}.api.aws.ic.gov",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://states-fips.{region}.api.aws.scloud",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://states-fips.{region}.api.aws.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://states-fips.{region}.api.amazonwebservices.eu",
-      },
-    ],
-    custom: [
-      {
-        locations: [
-          "aws",
-          "aws-us-gov",
-          "aws-cn",
-          "aws-iso",
-          "aws-iso-b",
-          "aws-iso-f",
-          "aws-eusc",
-        ],
-        url: "{url}",
-      },
-    ],
-  },
-};
-
-/** The makeStepFunctionsClient Effect gives callers access to StepFunctions with the region and credentials configured in their AWS runtime. */
-export const makeStepFunctionsClient = Effect.gen(function* () {
-  const aws = yield* AwsClient;
-
+/** The makeStepFunctionsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
+export const makeStepFunctionsClient = Fx.Effect.map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(stepFunctionsService);
-
   return {
     /** Creates a state machine. A state machine consists of a collection of states that can do work (Task states), determine to which states to transition next (Choice states), stop an execution with an error (Fail states), and so on. State machines are specified using a JSON-based, structured language. For more information, see Amazon States Language in the Step Functions User Guide. */
     createStateMachine: bindOperation(createStateMachineOperation),

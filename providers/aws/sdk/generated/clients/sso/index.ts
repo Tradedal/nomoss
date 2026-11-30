@@ -2,203 +2,78 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
 import { AwsClient } from "@nomoss/aws";
-import {
-  awsHttpEndpoint,
-  optionalRestJsonMember,
-} from "@nomoss/aws/http-operation";
-import type {
-  AwsRestJsonOperation,
-  AwsServiceDefinition,
-} from "@nomoss/aws/model";
-import { Effect, Schema } from "effect";
-import { HttpApi, HttpApiGroup } from "effect/http-api";
+import { optionalRestJsonMember } from "@nomoss/aws/http-operation";
+import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import * as Fx from "effect";
+import { Schema } from "effect";
 
-export const RoleCredentials = Schema.StructWithRest(
-  Schema.Struct({
-    accessKeyId: optionalRestJsonMember(Schema.String),
-    secretAccessKey: optionalRestJsonMember(
-      Schema.String.annotate({ format: "password" }),
-    ),
-    sessionToken: optionalRestJsonMember(
-      Schema.String.annotate({ format: "password" }),
-    ),
-    expiration: optionalRestJsonMember(
+export type RoleCredentials = {
+  readonly accessKeyId?: string;
+  readonly secretAccessKey?: string;
+  readonly sessionToken?: string;
+  readonly expiration?: number;
+};
+
+export const RoleCredentials = Schema.Struct({
+  accessKeyId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  secretAccessKey: Schema.optionalKey(
+    optionalRestJsonMember(Schema.String.annotate({ format: "password" })),
+  ),
+  sessionToken: Schema.optionalKey(
+    optionalRestJsonMember(Schema.String.annotate({ format: "password" })),
+  ),
+  expiration: Schema.optionalKey(
+    optionalRestJsonMember(
       Schema.Number.annotate({ default: 0 }).check(
         Schema.isFinite().annotate({ expected: "a finite number" }),
       ),
     ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "RoleCredentials" });
+  ),
+}).annotate({ identifier: "RoleCredentials" });
 
-export type RoleCredentials = typeof RoleCredentials.Type;
-
-export const GetRoleCredentialsRequest = Schema.StructWithRest(
-  Schema.Struct({
-    roleName: Schema.String,
-    accountId: Schema.String,
-    accessToken: Schema.String.annotate({ format: "password" }),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type GetRoleCredentialsRequest = typeof GetRoleCredentialsRequest.Type;
-
-export const GetRoleCredentialsResponseContent = Schema.StructWithRest(
-  Schema.Struct({ roleCredentials: optionalRestJsonMember(RoleCredentials) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type GetRoleCredentialsResponseContent =
-  typeof GetRoleCredentialsResponseContent.Type;
-
-export const InvalidRequestException = Schema.StructWithRest(
-  Schema.Struct({ message: optionalRestJsonMember(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidRequestException = typeof InvalidRequestException.Type;
-
-export const ResourceNotFoundException = Schema.StructWithRest(
-  Schema.Struct({ message: optionalRestJsonMember(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
-
-export const TooManyRequestsException = Schema.StructWithRest(
-  Schema.Struct({ message: optionalRestJsonMember(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type TooManyRequestsException = typeof TooManyRequestsException.Type;
-
-export const UnauthorizedException = Schema.StructWithRest(
-  Schema.Struct({ message: optionalRestJsonMember(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type UnauthorizedException = typeof UnauthorizedException.Type;
-
-export const ssoErrors = {
-  InvalidRequestException: {
-    name: "InvalidRequestException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidRequestException,
-  },
-  ResourceNotFoundException: {
-    name: "ResourceNotFoundException",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: ResourceNotFoundException,
-  },
-  TooManyRequestsException: {
-    name: "TooManyRequestsException",
-    fault: "client",
-    httpStatus: 429,
-    retryable: null,
-    schema: TooManyRequestsException,
-  },
-  UnauthorizedException: {
-    name: "UnauthorizedException",
-    fault: "client",
-    httpStatus: 401,
-    retryable: null,
-    schema: UnauthorizedException,
-  },
+export type GetRoleCredentialsRequest = {
+  readonly roleName: string;
+  readonly accountId: string;
+  readonly accessToken: string;
 };
 
-export const getRoleCredentialsErrors = [
-  ssoErrors.InvalidRequestException,
-  ssoErrors.ResourceNotFoundException,
-  ssoErrors.TooManyRequestsException,
-  ssoErrors.UnauthorizedException,
-];
+export const GetRoleCredentialsRequest = Schema.Struct({
+  roleName: Schema.String,
+  accountId: Schema.String,
+  accessToken: Schema.String.annotate({ format: "password" }),
+});
 
-export const getRoleCredentialsOperation: AwsRestJsonOperation & {
-  readonly input: typeof GetRoleCredentialsRequest;
-  readonly output: typeof GetRoleCredentialsResponseContent;
-} = {
-  name: "GetRoleCredentials",
-  unsigned: true,
-  method: "GET",
-  path: "/federation/credentials",
-  headers: {},
-  rest: {
-    bindings: {
-      accountId: {
-        location: "QUERY",
-        name: "account_id",
-      },
-      roleName: {
-        location: "QUERY",
-        name: "role_name",
-      },
-      accessToken: {
-        location: "HEADER",
-        name: "x-amz-sso_bearer_token",
-      },
-    },
-    status: 200,
-    body: false,
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  input: GetRoleCredentialsRequest,
-  output: GetRoleCredentialsResponseContent,
-  errors: getRoleCredentialsErrors,
+export type GetRoleCredentialsResponseContent = {
+  readonly roleCredentials?: RoleCredentials;
 };
 
-export const getRoleCredentialsEndpoint = awsHttpEndpoint(
-  "GetRoleCredentials",
-  getRoleCredentialsOperation,
-);
+export const GetRoleCredentialsResponseContent = Schema.Struct({
+  roleCredentials: Schema.optionalKey(optionalRestJsonMember(RoleCredentials)),
+});
 
-export const ssoOperations = {
-  GetRoleCredentials: getRoleCredentialsOperation,
-};
+export type InvalidRequestException = { readonly message?: string };
 
-export const ssoApi = HttpApi.make("SSO").add(
-  HttpApiGroup.make("sso").add(getRoleCredentialsEndpoint),
-);
+export const InvalidRequestException = Schema.Struct({
+  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+});
+
+export type ResourceNotFoundException = { readonly message?: string };
+
+export const ResourceNotFoundException = Schema.Struct({
+  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+});
+
+export type TooManyRequestsException = { readonly message?: string };
+
+export const TooManyRequestsException = Schema.Struct({
+  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+});
+
+export type UnauthorizedException = { readonly message?: string };
+
+export const UnauthorizedException = Schema.Struct({
+  message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+});
 
 export const ssoService: AwsServiceDefinition = {
   service: "com.amazonaws.sso#SWBPortalService",
@@ -331,12 +206,79 @@ export const ssoService: AwsServiceDefinition = {
   },
 };
 
-/** The makeSSOClient Effect gives callers access to SSO with the region and credentials configured in their AWS runtime. */
-export const makeSSOClient = Effect.gen(function* () {
-  const aws = yield* AwsClient;
+const ssoErrors = {
+  InvalidRequestException: {
+    name: "InvalidRequestException",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: InvalidRequestException,
+  },
+  ResourceNotFoundException: {
+    name: "ResourceNotFoundException",
+    fault: "client",
+    httpStatus: 404,
+    retryable: null,
+    schema: ResourceNotFoundException,
+  },
+  TooManyRequestsException: {
+    name: "TooManyRequestsException",
+    fault: "client",
+    httpStatus: 429,
+    retryable: null,
+    schema: TooManyRequestsException,
+  },
+  UnauthorizedException: {
+    name: "UnauthorizedException",
+    fault: "client",
+    httpStatus: 401,
+    retryable: null,
+    schema: UnauthorizedException,
+  },
+};
 
+const getRoleCredentialsOperation = {
+  name: "GetRoleCredentials",
+  unsigned: true,
+  method: "GET",
+  path: "/federation/credentials",
+  headers: {},
+  idempotencyTokens: [],
+  pagination: {},
+  rest: {
+    status: 200,
+    body: false,
+  },
+  requestFields: {
+    query: GetRoleCredentialsRequest.mapFields(
+      Fx.Struct.pick(["accountId", "roleName"]),
+    ).pipe(
+      Schema.encodeKeys({
+        accountId: "account_id",
+        roleName: "role_name",
+      }),
+    ),
+    headers: GetRoleCredentialsRequest.mapFields(
+      Fx.Struct.pick(["accessToken"]),
+    ).pipe(
+      Schema.encodeKeys({
+        accessToken: "x-amz-sso_bearer_token",
+      }),
+    ),
+  },
+  input: GetRoleCredentialsRequest,
+  output: GetRoleCredentialsResponseContent,
+  errors: [
+    ssoErrors.InvalidRequestException,
+    ssoErrors.ResourceNotFoundException,
+    ssoErrors.TooManyRequestsException,
+    ssoErrors.UnauthorizedException,
+  ],
+} as const;
+
+/** The makeSSOClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
+export const makeSSOClient = Fx.Effect.map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(ssoService);
-
   return {
     /** Returns the STS short-term credentials for a given role name that is assigned to the user. */
     getRoleCredentials: bindOperation(getRoleCredentialsOperation),

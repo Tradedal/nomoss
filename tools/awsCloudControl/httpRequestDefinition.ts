@@ -6,6 +6,7 @@ import {
   Match,
   Option,
   Record,
+  Result,
   Tuple,
 } from "effect";
 import { ts } from "ts-morph";
@@ -18,18 +19,19 @@ import {
   literal,
   property,
 } from "../codegen/typeScriptNodes.js";
-import type { AwsOpenApiInvocation } from "./model.js";
+import type { AwsOpenApiDocument, AwsOpenApiInvocation } from "./model.js";
 import { AwsOperationDefinition } from "./operationDefinition.js";
-import type {
-  RestXmlOperation,
-  XmlRequest,
-  XmlValue,
+import {
+  matchXmlSchema,
+  type RestXmlOperation,
+  type XmlRequest,
+  type XmlSchema,
 } from "./restXmlModelReader.js";
 
 /**
- * The AwsHttpRequestDefinition service keeps each member's validation when
- * the generated operation assigns that member to an HTTP location.
- * REST JSON and REST XML use the same selection for ordinary HTTP fields.
+ * The AwsHttpRequestDefinition service keeps a member's constraints when
+ * Smithy binds it to a header or path. The caller supplies the Smithy
+ * member name. The request uses the name from the HTTP binding.
  *
  * @see Effect Context (Service)
  * @see Smithy IDL, HTTP bindings (HTTP message bindings)
@@ -243,50 +245,141 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
       };
 
       const xmlRequestValue = (
-        shape: XmlValue,
+        shape: XmlSchema,
         value: ts.Expression,
       ): ts.Expression =>
-        Match.value(shape).pipe(
-          Match.tag("Scalar", () => value),
-          Match.tag("List", ({ name, item }) =>
-            factory.createObjectLiteralExpression([
-              factory.createPropertyAssignment(
-                factory.createStringLiteral(name),
-                call(access(access("Fx", "Array"), "map"), [
-                  value,
-                  expressionArrow(
-                    "item",
-                    xmlRequestValue(item, factory.createIdentifier("item")),
+        matchXmlSchema<ts.Expression>(shape, {
+          scalar: () => value,
+          union: (variants) => {
+            const matcher = access("Fx", "Match");
+            const branches = Arr.map(variants, ({ key, value }) =>
+              call(access(matcher, "when"), [
+                factory.createObjectLiteralExpression([
+                  factory.createPropertyAssignment(
+                    literal(key),
+                    access(matcher, "any"),
+                  ),
+                ]),
+                expressionArrow(
+                  "variant",
+                  xmlRequestValue(value, identifier("variant")),
+                ),
+              ]),
+            );
+            const match = call(access(matcher, "value"), [value]);
+
+            return call(
+              access(match, "pipe"),
+              Arr.append(branches, access(matcher, "exhaustive")),
+            );
+          },
+          list: (name, item, flattened) => {
+            const entries = call(access(access("Fx", "Array"), "map"), [
+              value,
+              expressionArrow(
+                "item",
+                xmlRequestValue(item, identifier("item")),
+              ),
+            ]);
+
+            // A flattened list repeats the containing member's element name.
+            // For example, `<Tag>a</Tag><Tag>b</Tag>` has no list wrapper.
+            // See Smithy IDL, XML bindings (Flattened list serialization).
+            return Match.value(flattened).pipe(
+              Match.when(true, () => entries),
+              Match.orElse(() =>
+                factory.createObjectLiteralExpression([
+                  factory.createPropertyAssignment(literal(name), entries),
+                ]),
+              ),
+            );
+          },
+          map: (key, name, child, flattened) => {
+            const entry = identifier("entry");
+            const member = (index: number) =>
+              factory.createElementAccessExpression(entry, index);
+            const entries = call(access(access("Fx", "Array"), "map"), [
+              call(access(access("Fx", "Record"), "toEntries"), [value]),
+              expressionArrow(
+                entry,
+                factory.createObjectLiteralExpression([
+                  factory.createPropertyAssignment(literal(key), member(0)),
+                  factory.createPropertyAssignment(
+                    literal(name),
+                    xmlRequestValue(child, member(1)),
                   ),
                 ]),
               ),
-            ]),
-          ),
-          Match.tag("Structure", ({ members }) =>
-            factory.createObjectLiteralExpression(
-              Arr.map(members, ({ key, name, optional, value: child }) => {
-                const read = access(value, key);
-                const contents = Match.value(optional).pipe(
-                  Match.when(true, () => optionalXmlMember(child, read)),
-                  Match.orElse(() => xmlRequestValue(child, read)),
-                );
+            ]);
 
-                return factory.createPropertyAssignment(
-                  factory.createStringLiteral(name),
-                  contents,
-                );
-              }),
+            return Match.value(flattened).pipe(
+              Match.when(true, () => entries),
+              Match.orElse(() =>
+                factory.createObjectLiteralExpression([
+                  property("entry", entries),
+                ]),
+              ),
+            );
+          },
+          structure: (members, namespace) =>
+            factory.createObjectLiteralExpression(
+              Arr.prependAll(
+                Arr.map(
+                  members,
+                  ({ key, name, optional, attribute, value: child }) => {
+                    const read = access(value, key);
+                    const contents = Match.value(optional).pipe(
+                      Match.when(true, () => optionalXmlMember(child, read)),
+                      Match.orElse(() => xmlRequestValue(child, read)),
+                    );
+                    const wireName = Match.value(attribute).pipe(
+                      Match.when(true, () => `@_${name}`),
+                      Match.orElse(() => name),
+                    );
+
+                    return factory.createPropertyAssignment(
+                      literal(wireName),
+                      contents,
+                    );
+                  },
+                ),
+                namespaceDeclarations(namespace),
+              ),
               true,
             ),
-          ),
-          Match.exhaustive,
+        }).pipe(Result.getOrThrow);
+
+      /**
+       * The namespaceDeclarations helper gives XMLBuilder the namespace
+       * declaration needed by a modeled attribute such as `xsi:type`.
+       *
+       * @see Smithy XML bindings (XML namespaces); XMLBuilder (attributeNamePrefix).
+       */
+      const namespaceDeclarations = (
+        namespace: NonNullable<
+          NonNullable<AwsOpenApiInvocation["restXml"]>["requestXmlRoot"]
+        >["namespace"],
+      ) =>
+        Option.fromUndefinedOr(namespace).pipe(
+          Option.map(({ uri, prefix }) => {
+            const name = Option.fromUndefinedOr(prefix).pipe(
+              Option.map((prefix) => `@_xmlns:${prefix}`),
+              Option.getOrElse(() => "@_xmlns"),
+            );
+
+            return factory.createPropertyAssignment(
+              literal(name),
+              literal(uri),
+            );
+          }),
+          Option.toArray,
         );
 
-      const optionalXmlMember = (shape: XmlValue, read: ts.Expression) => {
+      const optionalXmlMember = (shape: XmlSchema, read: ts.Expression) => {
         const option = access("Fx", "Option");
         const supplied = call(access(option, "fromUndefinedOr"), [read]);
 
-        const field = factory.createIdentifier("field");
+        const field = factory.createIdentifier("_field");
         const encode = expressionArrow(field, xmlRequestValue(shape, field));
         const encoded = call(access(option, "map"), [supplied, encode]);
 
@@ -305,6 +398,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         xml: RestXmlOperation,
         {
           member,
+          required,
           encoding,
           contentType,
         }: Extract<XmlRequest, { readonly _tag: "Payload" }>,
@@ -360,8 +454,41 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
 
         const value = access("value", member);
 
+        // An optional httpPayload member can omit the whole body. Effect's
+        // asText codec accepts a string, so an absent member sends zero bytes.
+        // See Smithy IDL, HTTP bindings (httpPayload), and Effect HttpApiSchema
+        // (asText).
+        const textPayload = (encode: (field: ts.Expression) => ts.Expression) =>
+          Match.value(required).pipe(
+            Match.when(true, () => encode(value)),
+            Match.orElse(() => {
+              const option = access("Fx", "Option");
+              const supplied = call(access(option, "fromUndefinedOr"), [value]);
+              const field = identifier("payload");
+              const handlers = factory.createObjectLiteralExpression(
+                [
+                  property(
+                    "onNone",
+                    factory.createArrowFunction(
+                      undefined,
+                      undefined,
+                      [],
+                      undefined,
+                      undefined,
+                      literal(""),
+                    ),
+                  ),
+                  property("onSome", expressionArrow(field, encode(field))),
+                ],
+                true,
+              );
+
+              return call(access(option, "match"), [supplied, handlers]);
+            }),
+          );
+
         const content = Match.value(encoding).pipe(
-          Match.tag("Text", () => value),
+          Match.tag("Text", () => textPayload((value) => value)),
           Match.tag("Bytes", () =>
             factory.createBinaryExpression(
               value,
@@ -373,50 +500,39 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
               ),
             ),
           ),
-          Match.tag("Document", ({ root, value: shape }) => {
-            const contents = xmlRequestValue(shape, value);
+          Match.tag("Document", ({ root, value: shape }) =>
+            textPayload((field) => {
+              const contents = xmlRequestValue(shape, field);
 
-            const namespace = Option.fromUndefinedOr(root.namespace);
-            const uriAttribute = Option.map(namespace, ({ uri, prefix }) =>
-              factory.createPropertyAssignment(
-                factory.createStringLiteral(
-                  Option.match(Option.fromUndefinedOr(prefix), {
-                    onNone: () => "@_xmlns",
-                    onSome: (prefix) => `@_xmlns:${prefix}`,
-                  }),
-                ),
-                factory.createStringLiteral(uri),
-              ),
-            );
+              const name = Option.match(
+                Option.fromUndefinedOr(root.namespace?.prefix),
+                {
+                  onNone: () => root.name,
+                  onSome: (prefix) => `${prefix}:${root.name}`,
+                },
+              );
 
-            const name = Option.match(
-              Option.fromUndefinedOr(root.namespace?.prefix),
-              {
-                onNone: () => root.name,
-                onSome: (prefix) => `${prefix}:${root.name}`,
-              },
-            );
-
-            const document = factory.createObjectLiteralExpression([
-              factory.createPropertyAssignment(
-                factory.createStringLiteral(name),
-                factory.createObjectLiteralExpression([
-                  ...Option.toArray(uriAttribute),
-                  ...Match.value(contents).pipe(
-                    Match.when(
-                      ts.isObjectLiteralExpression,
-                      ({ properties }) => properties,
+              const document = factory.createObjectLiteralExpression([
+                factory.createPropertyAssignment(
+                  factory.createStringLiteral(name),
+                  factory.createObjectLiteralExpression([
+                    ...namespaceDeclarations(root.namespace),
+                    ...Match.value(contents).pipe(
+                      Match.when(
+                        ts.isObjectLiteralExpression,
+                        ({ properties }) => properties,
+                      ),
+                      Match.orElse((expression) => [
+                        factory.createSpreadAssignment(expression),
+                      ]),
                     ),
-                    Match.orElse((expression) => [
-                      factory.createSpreadAssignment(expression),
-                    ]),
-                  ),
-                ]),
-              ),
-            ]);
+                  ]),
+                ),
+              ]);
 
-            return call(access("xmlRequestWriter", "build"), [document]);
-          }),
+              return call(access("xmlRequestWriter", "build"), [document]);
+            }),
+          ),
           Match.exhaustive,
         );
 
@@ -492,26 +608,230 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         );
 
       /**
-       * The jsonRpcPayload method returns a payload codec when the operation uses
-       * JSON RPC and declares a media type. The media type identifies the protocol
-       * version for services that share a request path.
+       * The queryFields method gives the client the form fields AWS expects
+       * on a Query request. When a caller passes an empty input, the request
+       * still carries `Action` and `Version`.
+       *
+       * @see AWS Query protocol, "Identification for claiming" and "Query key resolution".
+       * @see Effect HttpApiSchema.asFormUrlEncoded.
+       */
+      const queryFields = (
+        operation: string,
+        version: string,
+        input: string,
+        layout: XmlSchema,
+      ) => {
+        const array = access("Fx", "Array");
+        const record = access("Fx", "Record");
+        const option = access("Fx", "Option");
+        const matcher = access("Fx", "Match");
+        const indexedArrow = (
+          name: ts.Identifier,
+          index: ts.Identifier,
+          expression: ts.Expression,
+        ) =>
+          factory.createArrowFunction(
+            undefined,
+            undefined,
+            Arr.map([name, index], (name) =>
+              factory.createParameterDeclaration(undefined, undefined, name),
+            ),
+            undefined,
+            undefined,
+            expression,
+          );
+        const pair = (key: ts.Expression, value: ts.Expression) =>
+          call(access(access("Fx", "Tuple"), "make"), [key, value]);
+        const path = (
+          prefix: ts.Expression | undefined,
+          segment: ts.Expression,
+        ) =>
+          Option.fromUndefinedOr(prefix).pipe(
+            Option.map((prefix) =>
+              factory.createBinaryExpression(
+                factory.createBinaryExpression(
+                  prefix,
+                  ts.SyntaxKind.PlusToken,
+                  literal("."),
+                ),
+                ts.SyntaxKind.PlusToken,
+                segment,
+              ),
+            ),
+            Option.getOrElse(() => segment),
+          );
+
+        const queryEntries = (
+          layout: XmlSchema,
+          value: ts.Expression,
+          prefix?: ts.Expression,
+          depth = 0,
+        ): ts.Expression =>
+          matchXmlSchema<ts.Expression>(layout, {
+            scalar: () =>
+              factory.createArrayLiteralExpression([
+                pair(
+                  prefix ?? literal(""),
+                  call(identifier("String"), [value]),
+                ),
+              ]),
+            structure: (members) =>
+              call(access(array, "flatten"), [
+                factory.createArrayLiteralExpression(
+                  Arr.map(members, ({ key, name, optional, value: layout }) => {
+                    const member = access(value, key);
+                    const namePath = path(prefix, literal(name));
+
+                    return Match.value(optional).pipe(
+                      Match.when(true, () => {
+                        const field = identifier("_field");
+                        const entries = call(access(option, "map"), [
+                          call(access(option, "fromUndefinedOr"), [member]),
+                          expressionArrow(
+                            field,
+                            queryEntries(layout, field, namePath, depth + 1),
+                          ),
+                        ]);
+
+                        return call(access(option, "getOrElse"), [
+                          entries,
+                          access(array, "empty"),
+                        ]);
+                      }),
+                      Match.orElse(() =>
+                        queryEntries(layout, member, namePath, depth + 1),
+                      ),
+                    );
+                  }),
+                ),
+              ]),
+            list: (name, item, flattened) => {
+              const collection = Match.value(flattened).pipe(
+                Match.when(true, () => prefix),
+                Match.orElse(() => path(prefix, literal(name))),
+              );
+              const offset = identifier(`index${depth}`);
+              const entry = identifier(`_item${depth}`);
+              const index = factory.createParenthesizedExpression(
+                factory.createBinaryExpression(
+                  offset,
+                  ts.SyntaxKind.PlusToken,
+                  factory.createNumericLiteral(1),
+                ),
+              );
+              const entries = call(access(array, "flatMap"), [
+                identifier("items"),
+                indexedArrow(
+                  entry,
+                  offset,
+                  queryEntries(item, entry, path(collection, index), depth + 1),
+                ),
+              ]);
+              const onEmpty = factory.createArrowFunction(
+                undefined,
+                undefined,
+                [],
+                undefined,
+                undefined,
+                factory.createArrayLiteralExpression([
+                  pair(prefix ?? literal(""), literal("")),
+                ]),
+              );
+
+              return call(access(array, "match"), [
+                value,
+                factory.createObjectLiteralExpression([
+                  property("onEmpty", onEmpty),
+                  property("onNonEmpty", expressionArrow("items", entries)),
+                ]),
+              ]);
+            },
+            map: (key, name, layout, flattened) => {
+              const collection = Match.value(flattened).pipe(
+                Match.when(true, () => prefix),
+                Match.orElse(() => path(prefix, literal("entry"))),
+              );
+              const offset = identifier(`index${depth}`);
+              const item = identifier(`entry${depth}`);
+              const index = factory.createParenthesizedExpression(
+                factory.createBinaryExpression(
+                  offset,
+                  ts.SyntaxKind.PlusToken,
+                  factory.createNumericLiteral(1),
+                ),
+              );
+              const entry = path(collection, index);
+              const lookup = (index: number) =>
+                factory.createElementAccessExpression(item, index);
+              const entries = call(access(array, "prepend"), [
+                queryEntries(
+                  layout,
+                  lookup(1),
+                  path(entry, literal(name)),
+                  depth + 1,
+                ),
+                pair(path(entry, literal(key)), lookup(0)),
+              ]);
+
+              return call(access(array, "flatMap"), [
+                call(access(record, "toEntries"), [value]),
+                indexedArrow(item, offset, entries),
+              ]);
+            },
+            union: (variants) => {
+              const branches = Arr.map(variants, ({ key, value }) =>
+                call(access(matcher, "when"), [
+                  factory.createObjectLiteralExpression([
+                    factory.createPropertyAssignment(
+                      literal(key),
+                      access(matcher, "any"),
+                    ),
+                  ]),
+                  expressionArrow(
+                    "variant",
+                    queryEntries(
+                      value,
+                      identifier("variant"),
+                      prefix,
+                      depth + 1,
+                    ),
+                  ),
+                ]),
+              );
+
+              return call(
+                access(call(access(matcher, "value"), [value]), "pipe"),
+                Arr.append(branches, access(matcher, "exhaustive")),
+              );
+            },
+          }).pipe(Result.getOrThrow);
+
+        const encoded = call(identifier("awsQueryForm"), [
+          identifier(input),
+          literal(operation),
+          literal(version),
+          expressionArrow("_value", queryEntries(layout, identifier("_value"))),
+        ]);
+
+        return requestFieldsExpression({ payload: encoded });
+      };
+
+      /**
+       * The jsonRpcPayload method uses the operation's media type to tell AWS
+       * which JSON RPC version to use. Both versions send requests to the
+       * same path.
        *
        * @see Effect HttpApiSchema (asJson)
        */
-      const jsonRpcPayload = ({
-        input,
-        requestMediaType,
-        rest,
-        restXml,
-        query,
-      }: AwsOpenApiInvocation) =>
+      const jsonRpcPayload = (
+        { input, requestMediaType }: AwsOpenApiInvocation,
+        protocol: AwsOpenApiDocument["x-aws-service"]["protocol"],
+      ) =>
         Option.liftPredicate(
           requestMediaType,
           (contentType): contentType is string =>
             contentType !== undefined &&
-            rest === undefined &&
-            restXml === undefined &&
-            query === undefined,
+            (protocol === "awsJson1_0" || protocol === "awsJson1_1"),
         ).pipe(
           Option.map((contentType) =>
             payloadEncoding(
@@ -522,7 +842,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           ),
         );
 
-      return { jsonRpcPayload, restJsonFields, restXmlFields };
+      return { jsonRpcPayload, queryFields, restJsonFields, restXmlFields };
     }),
   },
 ) {}

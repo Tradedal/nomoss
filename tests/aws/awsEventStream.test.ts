@@ -13,11 +13,11 @@ import {
   type AwsRestXmlStreamOperation,
   AwsServiceError,
 } from "@nomoss/aws/model";
+import { s3Service } from "@nomoss/aws/s3";
 import { EventStreamCodec } from "@smithy/core/event-streams";
 import { Effect, Layer, Option, Ref, Schema, Stream } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { HttpApiSchema } from "effect/http-api";
-import { s3Service } from "../../providers/aws/sdk/generated/clients/s3/operations/GetBucketTagging/service.js";
 
 const codec = new EventStreamCodec(
   (bytes) => new TextDecoder().decode(bytes),

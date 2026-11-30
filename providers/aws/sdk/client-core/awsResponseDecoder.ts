@@ -7,6 +7,7 @@ import {
   Option,
   Schema,
   String as Str,
+  Struct,
 } from "effect";
 import { Headers, type HttpClientResponse } from "effect/http";
 import {
@@ -122,7 +123,7 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
         text: string,
       ): AwsErrorDocument =>
         Match.value(service.protocol).pipe(
-          Match.when("restXml", () =>
+          Match.when(Match.is("restXml", "awsQuery"), () =>
             decodeRestXmlErrorDocument(service, text),
           ),
           Match.orElse(() => ({
@@ -203,7 +204,7 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
           // REST XML uses the document's Code element when it identifies a
           // modeled error. See AWS REST XML, "Error response serialization".
           const code = Match.value(service.protocol).pipe(
-            Match.when("restXml", () => field("Code")),
+            Match.when(Match.is("restXml", "awsQuery"), () => field("Code")),
             Match.orElse(() =>
               Option.firstSomeOf([
                 header("x-amzn-errortype"),
@@ -226,8 +227,17 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
               ),
             ),
           );
+          const modeledFields = Match.value(service.protocol).pipe(
+            Match.when("awsQuery", () =>
+              field("Message").pipe(
+                Option.map((message) => Struct.assign(fields, { message })),
+                Option.getOrElse(() => fields),
+              ),
+            ),
+            Match.orElse(() => fields),
+          );
           const details = yield* Option.match(modeled, {
-            onSome: (error) => Schema.decodeEffect(error.schema)(fields),
+            onSome: (error) => Schema.decodeEffect(error.schema)(modeledFields),
             onNone: () => Effect.succeed(fields),
           });
 

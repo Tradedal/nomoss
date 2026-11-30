@@ -142,54 +142,14 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         return source;
       });
 
-      /**
-       * The publishClient service method returns the path to the client's entry
-       * file. If the entry file or any generated dependency fails validation,
-       * the existing client files stay in place.
-       *
-       * @see ../typeScriptModulePublisher.ts (checkModuleTypes and publishModules)
-       */
-      const publishClient = Effect.fn(
-        "AwsServiceOperationGeneration.publishClient",
+      const writeClient = Effect.fn(
+        "AwsServiceOperationGeneration.writeClient",
       )(function* (
         prepared: AwsServiceOperationSource,
         serviceName: string,
-        operation?: string,
+        directory: string,
       ) {
-        const { serviceId } = prepared.source.smithy;
-        const registration = yield* Effect.fromOption(
-          Arr.findFirst(
-            awsServiceClients,
-            (entry) => entry.serviceId === serviceId,
-          ),
-          () => new UnregisteredAwsClient({ serviceId }),
-        );
-
-        const root = path.join(awsClientDirectory, registration.service);
-
-        // An inspection client includes only the named operation. Its own
-        // directory lets it coexist with the client at the service root.
-        // See Effect Array.of.
-        const { source, directory } = Option.match(
-          Option.fromUndefinedOr(operation),
-          {
-            onNone: () => ({ source: prepared.source, directory: root }),
-            onSome: (name) => ({
-              source: {
-                smithy: {
-                  serviceId,
-                  operations: Arr.of(name),
-                },
-              },
-              directory: path.join(root, "operations", name),
-            }),
-          },
-        );
-
-        const client = yield* renderClient(
-          { smithy: prepared.smithy, source },
-          serviceName,
-        );
+        const client = yield* renderClient(prepared, serviceName);
 
         const outputPath = path.join(directory, "index.ts");
         const dependencies = Arr.map(
@@ -210,12 +170,72 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
 
         yield* publisher.checkModuleTypes(modules);
 
-        yield* publisher.publishModules(directory, modules);
-
-        return outputPath;
+        return yield* publisher.publishModules(directory, modules);
       });
 
-      return { operationDocuments, renderClient, publishClient };
+      /**
+       * The publishClient service method returns the entry file for a
+       * registered AWS service. A failed type check or lint check on any
+       * generated file leaves the existing client available.
+       *
+       * @see TypeScriptModulePublisher.checkModuleTypes and publishModules.
+       */
+      const publishClient = Effect.fn(
+        "AwsServiceOperationGeneration.publishClient",
+      )(function* (prepared: AwsServiceOperationSource, serviceName: string) {
+        const { serviceId } = prepared.source.smithy;
+        const registration = yield* Effect.fromOption(
+          Arr.findFirst(
+            awsServiceClients,
+            (entry) => entry.serviceId === serviceId,
+          ),
+          () => new UnregisteredAwsClient({ serviceId }),
+        );
+
+        const directory = path.join(awsClientDirectory, registration.service);
+
+        yield* writeClient(prepared, serviceName, directory);
+
+        return path.join(directory, "index.ts");
+      });
+
+      /**
+       * The inspectClient service method lets a caller load the checked
+       * module for one operation while its Effect scope is open. The scope
+       * removes the entry and its companion files on exit.
+       *
+       * @see Effect FileSystem.makeTempDirectoryScoped.
+       */
+      const inspectClient = Effect.fn(
+        "AwsServiceOperationGeneration.inspectClient",
+      )(function* (
+        { smithy, source }: AwsServiceOperationSource,
+        serviceName: string,
+        operation: string,
+      ) {
+        const directory = yield* makeGenerationWorkspace(
+          fs,
+          path,
+          "aws-client-inspection-",
+        );
+
+        const selection = {
+          smithy: {
+            serviceId: source.smithy.serviceId,
+            operations: Arr.of(operation),
+          },
+        };
+
+        const files = yield* writeClient(
+          { smithy, source: selection },
+          serviceName,
+          directory,
+        );
+
+        return { entry: path.join(directory, "index.ts"), files };
+      });
+
+      return { operationDocuments, renderClient, publishClient, inspectClient };
     }),
   },
 ) {}

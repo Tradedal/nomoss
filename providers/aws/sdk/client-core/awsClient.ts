@@ -1,3 +1,4 @@
+import { crc32 } from "node:zlib";
 import {
   Array as Arr,
   Context,
@@ -15,7 +16,8 @@ import {
   Struct,
   Tuple,
 } from "effect";
-import { SecureRandom } from "effect/crypto";
+import { Digest, SecureRandom } from "effect/crypto";
+import { Base64 } from "effect/encoding";
 import {
   Headers,
   HttpClient,
@@ -146,6 +148,7 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
       const http = yield* HttpClient.HttpClient;
       const signer = yield* AwsRequestSigner;
       const errors = yield* AwsResponseDecoder;
+      const digest = yield* Digest.Digest;
 
       /**
        * The resolveRoute method accepts a route that names the requested
@@ -190,6 +193,89 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
                   message: `No compiled ${mode} address for ${service.service} in ${settings.Region}`,
                 }),
             ),
+          );
+        },
+      );
+
+      /**
+       * The includeChecksum method hashes the encoded HTTP body before
+       * signing. A caller-provided checksum for the selected algorithm
+       * takes precedence. This path requires the request body to be in memory.
+       *
+       * @see Smithy AWS Core, "HTTP request checksums".
+       * @see Effect Digest.digest and Base64.encode.
+       */
+      const includeChecksum = Effect.fn("AwsHttpTransport.includeChecksum")(
+        function* (
+          request: HttpClientRequest.HttpClientRequest,
+          operation: AwsOperation,
+          { algorithmHeader }: NonNullable<AwsOperation["requestChecksum"]>,
+        ) {
+          const selection = Option.fromUndefinedOr(algorithmHeader);
+          const algorithm = Option.match(selection, {
+            onNone: () => "MD5",
+            onSome: (name) => request.headers[Str.toLowerCase(name)] ?? "CRC32",
+          });
+          const header = Option.match(selection, {
+            onNone: () => "content-md5",
+            onSome: () => `x-amz-checksum-${Str.toLowerCase(algorithm)}`,
+          });
+          const selected = Option.match(selection, {
+            onNone: () => request,
+            onSome: (name) =>
+              HttpClientRequest.setHeader(request, name, algorithm),
+          });
+
+          return yield* Option.match(
+            Option.fromUndefinedOr(request.headers[header]),
+            {
+              onSome: () => Effect.succeed(selected),
+              onNone: () =>
+                Match.value(request.body).pipe(
+                  Match.tag("Uint8Array", ({ body }) => Effect.succeed(body)),
+                  Match.tag("Empty", () => Effect.succeed(new Uint8Array())),
+                  Match.orElse(() =>
+                    Effect.fail(
+                      new AwsRequestError({
+                        message: `${operation.name} requires a checksum for an in-memory body`,
+                      }),
+                    ),
+                  ),
+                  Effect.flatMap((body) =>
+                    Match.value(algorithm).pipe(
+                      Match.when("CRC32", () =>
+                        Effect.sync(() => {
+                          const bytes = new Uint8Array(4);
+                          new DataView(bytes.buffer).setUint32(0, crc32(body));
+
+                          return bytes;
+                        }),
+                      ),
+                      Match.when("SHA1", () =>
+                        digest.digest(Digest.sha1, body),
+                      ),
+                      Match.when("SHA256", () =>
+                        digest.digest(Digest.sha256, body),
+                      ),
+                      Match.when("MD5", () => digest.digest(Digest.md5, body)),
+                      Match.orElse(() =>
+                        Effect.fail(
+                          new AwsRequestError({
+                            message: `${operation.name} uses an unsupported checksum algorithm: ${algorithm}`,
+                          }),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Effect.map((bytes) =>
+                    HttpClientRequest.setHeader(
+                      selected,
+                      header,
+                      Base64.encode(bytes),
+                    ),
+                  ),
+                ),
+            },
           );
         },
       );
@@ -280,19 +366,28 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
        * marked unsigned skips credential resolution.
        */
       const prepareRequest = Effect.fn("AwsHttpTransport.prepareRequest")(
-        (
+        function* (
           service: AwsServiceDefinition,
           operation: AwsOperation,
           address: AwsAddress,
           relative: HttpClientRequest.HttpClientRequest,
-        ) => {
-          const request = relative.pipe(
+        ) {
+          const prepared = relative.pipe(
             HttpClientRequest.prependUrl(address.url),
             HttpClientRequest.setUrlParams(operation.restXml?.query ?? {}),
             HttpClientRequest.setHeaders(operation.headers),
           );
 
-          return Match.value(operation.unsigned).pipe(
+          const request = yield* Option.match(
+            Option.fromUndefinedOr(operation.requestChecksum),
+            {
+              onNone: () => Effect.succeed(prepared),
+              onSome: (checksum) =>
+                includeChecksum(prepared, operation, checksum),
+            },
+          );
+
+          return yield* Match.value(operation.unsigned).pipe(
             Match.when(true, () => Effect.succeed(request)),
             Match.orElse(() =>
               config.resolveCredentials().pipe(
@@ -369,7 +464,13 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
   static readonly layer = Layer.effect(
     AwsHttpTransport,
     AwsHttpTransport.make,
-  ).pipe(Layer.provide([awsResponseDecoderLayer, awsRequestSignerLayer]));
+  ).pipe(
+    Layer.provide([
+      awsResponseDecoderLayer,
+      awsRequestSignerLayer,
+      Digest.layerWebCrypto,
+    ]),
+  );
 }
 
 /**
@@ -603,7 +704,12 @@ export class AwsClient extends Context.Service<AwsClient>()(
       /**
        * The execute method reuses the prepared input for each retry. A
        * streaming request gets one attempt because the first can consume
-       * its body. An AWS Query operation fails before a request is sent.
+       * its body. A service that declares AWS Query requires a form encoder
+       * and an XML decoder. A Query operation with no generated form
+       * encoder fails before signing or sending a request.
+       *
+       * @see AWS Query protocol, "Overview".
+       * @see Effect.when.
        */
       const execute = Effect.fnUntraced(
         function* <I, O>(
@@ -617,7 +723,10 @@ export class AwsClient extends Context.Service<AwsClient>()(
                 message: `${operation.name} uses AWS Query, which the shared client cannot execute`,
               }),
             ),
-            Effect.succeed(operation.query !== undefined),
+            Effect.succeed(
+              service.protocol === "awsQuery" &&
+                operation.requestFields?.payload === undefined,
+            ),
           );
 
           const { api, client, request, attemptLimit } = yield* prepareCall<

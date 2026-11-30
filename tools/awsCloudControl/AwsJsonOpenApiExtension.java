@@ -34,6 +34,7 @@ import software.amazon.smithy.model.shapes.ServiceShape;
 import software.amazon.smithy.model.shapes.StructureShape;
 import software.amazon.smithy.model.traits.ErrorTrait;
 import software.amazon.smithy.model.traits.IdempotencyTokenTrait;
+import software.amazon.smithy.model.traits.InputTrait;
 import software.amazon.smithy.model.traits.PaginatedTrait;
 import software.amazon.smithy.model.traits.RetryableTrait;
 import software.amazon.smithy.model.traits.TimestampFormatTrait;
@@ -68,6 +69,16 @@ import software.amazon.smithy.rulesengine.language.syntax.Identifier;
  * @see Smithy2OpenApiExtension
  */
 public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
+  /**
+   * The NO_ADDITIONAL_PROPERTIES schema gives an empty operation input
+   * no valid member values. Effect's JSON Schema importer treats this
+   * additionalProperties schema as Never and emits an empty record.
+   *
+   * @see Schema.Builder#not
+   */
+  private static final Schema NO_ADDITIONAL_PROPERTIES =
+      Schema.builder().not(Schema.builder().build()).build();
+
   /**
    * The compileAddresses method evaluates the service's regional routes
    * once for the operation documents that share them. The generated table
@@ -311,7 +322,9 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     var input = operation.getInputShape();
     if (input.equals(UnitTypeTrait.UNIT)) {
       var name = context.getService().getContextualName(input);
-      var pointer = context.putSynthesizedSchema(name, Schema.builder().type("object").build());
+      var empty = Schema.builder().type("object")
+          .additionalProperties(NO_ADDITIONAL_PROPERTIES).build();
+      var pointer = context.putSynthesizedSchema(name, empty);
       return Schema.builder().ref(pointer).build();
     }
 
@@ -337,7 +350,29 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   /** {@inheritDoc} */
   @Override
   public List<JsonSchemaMapper> getJsonSchemaMappers() {
-    return List.of(new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata());
+    return List.of(
+        new AwsEmptyInput(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata());
+  }
+
+  /**
+   * The AwsEmptyInput mapper distinguishes an operation input with zero
+   * Smithy members from a free-form object. The caller can pass an empty
+   * record; the generated schema rejects any supplied member.
+   *
+   * @see JsonSchemaMapper#updateSchema
+   * @see InputTrait
+   */
+  private static final class AwsEmptyInput implements JsonSchemaMapper {
+    /** {@inheritDoc} */
+    @Override
+    public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
+      var shape = context.getShape();
+      if (shape.hasTrait(InputTrait.class) && shape.members().isEmpty()) {
+        return builder.additionalProperties(NO_ADDITIONAL_PROPERTIES);
+      }
+
+      return builder;
+    }
   }
 
   /**

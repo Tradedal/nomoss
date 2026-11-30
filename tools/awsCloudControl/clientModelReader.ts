@@ -9,6 +9,7 @@ import {
   MutableHashMap,
   Option,
   Record,
+  Result,
   Schema,
   SchemaAST,
   SchemaRepresentation,
@@ -287,8 +288,13 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             definitions,
           );
 
+          // Smithy describes structure members with properties and maps with
+          // additionalProperties. Effect omits undeclared structure keys
+          // while decoding new AWS responses and keeps the modeled map entries.
+          // See Smithy JsonSchemaShapeVisitor (structureShape and mapShape)
+          // and Effect SchemaRepresentation (FromJsonSchemaOptions.closeObjects).
           const imported = yield* compilation.importSchemas(normalized, {
-            closeObjects: protocol === "restXml",
+            closeObjects: true,
             patterns: "apply",
             onEnter: ({ description: _description, ...schema }) =>
               Match.value(schema.default).pipe(
@@ -301,11 +307,12 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           // when the object also has an index signature. The request codecs
           // select those named fields, including each member's checks.
           // See Effect schemaCodegen (Objects).
-          const structsWithRest = Record.fromEntries(
-            Arr.map(Arr.zip(names, imported), ([name, { ast }]) => [
-              name,
-              SchemaAST.isObjects(ast) && ast.indexSignatures.length > 0,
-            ]),
+          const importedRoots = Record.fromEntries(
+            Arr.map(Arr.zip(names, imported), ([name, { ast }]) => [name, ast]),
+          );
+          const structsWithRest = Record.map(
+            importedRoots,
+            (ast) => SchemaAST.isObjects(ast) && ast.indexSignatures.length > 0,
           );
 
           const document = yield* Effect.try(() => {
@@ -340,7 +347,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             };
           });
 
-          return { document, structsWithRest };
+          return { document, structsWithRest, importedRoots };
         },
       );
 
@@ -411,29 +418,48 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
 
           const operations = yield* openApi.bindClientOperations(discovered);
 
-          const schemas = yield* readSchemas(
+          const { importedRoots, ...schemas } = yield* readSchemas(
             serviceDefinition.protocol,
             definitions,
             operations,
           );
+          const readDocument = xml.documentReader(definitions, importedRoots);
 
           const errors = MutableHashMap.empty<
             string,
             AwsOpenApiInvocation["errors"][number]
           >();
-          const queryShapes = MutableHashMap.empty<string, Schema.Json>();
+
+          const queryProtocol = Option.liftPredicate(
+            serviceDefinition.protocol,
+            (protocol) => protocol === "awsQuery",
+          );
 
           const prepared = yield* Effect.forEach(operations, (operation) =>
-            Effect.transposeOption(
-              Option.map(
-                Option.fromUndefinedOr(operation.restXml),
-                (bindings) =>
-                  Effect.fromResult(
-                    xml.readOperation(operation, bindings, definitions),
-                  ),
-              ),
+            Effect.try(() =>
+              Result.gen(function* () {
+                const restXml = yield* Result.transposeMapOption(
+                  Option.fromUndefinedOr(operation.restXml),
+                  (bindings) =>
+                    xml.readOperation(operation, bindings, readDocument),
+                );
+                const query = yield* Result.transposeMapOption(
+                  queryProtocol,
+                  () =>
+                    Result.all({
+                      input: readDocument(operation.input),
+                      output: Result.transposeMapOption(
+                        Option.fromNullOr(operation.output),
+                        readDocument,
+                      ),
+                    }),
+                );
+
+                return { restXml, query };
+              }),
             ).pipe(
-              Effect.map((restXml) => {
+              Effect.flatMap(Effect.fromResult),
+              Effect.map(({ restXml, query }) => {
                 Arr.forEach(operation.errors, (error) =>
                   MutableHashMap.modifyAt(
                     errors,
@@ -442,14 +468,9 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   ),
                 );
 
-                Arr.forEach(
-                  Record.toEntries(operation.query?.shapes ?? {}),
-                  ([name, shape]) =>
-                    MutableHashMap.set(queryShapes, name, shape),
-                );
-
                 return Struct.assign(operation, {
                   xml: Option.getOrUndefined(restXml),
+                  queryLayout: Option.getOrUndefined(query),
                   pageable: Option.isSome(
                     decodePagination(operation.pagination),
                   ),
@@ -466,7 +487,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             operations: prepared,
             schemas,
             errors: Arr.fromIterable(MutableHashMap.values(errors)),
-            queryShapes: Record.fromEntries(queryShapes),
           };
         },
       );

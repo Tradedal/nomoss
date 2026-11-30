@@ -5,6 +5,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import software.amazon.smithy.aws.traits.HttpChecksumTrait;
+import software.amazon.smithy.aws.traits.customizations.S3UnwrappedXmlOutputTrait;
+import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
 import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
@@ -20,6 +23,7 @@ import software.amazon.smithy.model.shapes.MapShape;
 import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.Shape;
+import software.amazon.smithy.model.traits.HttpChecksumRequiredTrait;
 import software.amazon.smithy.model.traits.HttpTrait;
 import software.amazon.smithy.model.traits.RequiredTrait;
 import software.amazon.smithy.model.traits.StreamingTrait;
@@ -380,14 +384,49 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
     var output = model.expectShape(operation.getOutputShape());
     var literals = ObjectNode.fromStringMap(pattern.getQueryLiterals());
     var requestRoot = payloadMember(request).flatMap(member -> payloadXmlRoot(context, member));
+    var responseRoot = payloadMember(response)
+        .flatMap(member -> payloadXmlRoot(context, member))
+        .map(root -> root.expectStringMember("name").getValue())
+        .orElseGet(() -> xmlName(output).orElse(output.getId().getName()));
 
     return Node.objectNodeBuilder()
-        .withMember("outputXmlName", xmlName(output).orElse(output.getId().getName()))
+        .withMember("outputXmlName", responseRoot)
         .withMember("request", bindingMetadata(model, request))
         .withMember("response", bindingMetadata(model, response))
         .withMember("query", literals)
         .withOptionalMember("requestXmlRoot", requestRoot)
+        .withOptionalMember("requestChecksum", requestChecksum(operation, request))
+        .withOptionalMember(
+            "unwrappedXmlOutput",
+            operation.getTrait(S3UnwrappedXmlOutputTrait.class).map(trait -> Node.from(true)))
         .build();
+  }
+
+  /**
+   * The requestChecksum mapper supplies the HTTP header used to select a
+   * required AWS checksum. With no algorithm member the checksum is Content-MD5.
+   *
+   * @see HttpChecksumTrait#getRequestAlgorithmMember
+   * @see HttpChecksumRequiredTrait
+   */
+  private static Optional<ObjectNode> requestChecksum(
+      OperationShape operation, Collection<HttpBinding> bindings) {
+    var trait = operation.getTrait(HttpChecksumTrait.class);
+    var required = trait.map(HttpChecksumTrait::isRequestChecksumRequired)
+        .orElseGet(() -> operation.hasTrait(HttpChecksumRequiredTrait.class));
+    if (!required) {
+      return Optional.empty();
+    }
+
+    var algorithm = trait.flatMap(HttpChecksumTrait::getRequestAlgorithmMember)
+        .map(member -> bindings.stream()
+            .filter(binding -> binding.getLocation() == HttpBinding.Location.HEADER
+                && binding.getMemberName().equals(member))
+            .findFirst()
+            .orElseThrow()
+            .getLocationName());
+
+    return Optional.of(Node.objectNodeBuilder().withOptionalMember("algorithmHeader", algorithm.map(Node::from)).build());
   }
 
   /**
@@ -479,7 +518,8 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
       var model = context.getModel();
       var service = model.expectShape(context.getConfig().getService());
       var shape = context.getShape();
-      if (!service.hasTrait(RestXmlTrait.ID) || !isXmlContainer(shape)) {
+      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID))
+          || !isXmlContainer(shape)) {
         return builder;
       }
 
@@ -514,6 +554,7 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
       return Node.objectNodeBuilder()
           .withOptionalMember("name", member.getMemberTrait(model, XmlNameTrait.class))
           .withOptionalMember("attribute", attribute)
+          .withOptionalMember("namespace", member.getMemberTrait(model, XmlNamespaceTrait.class))
           .withOptionalMember("flattened", flattened)
           .withOptionalMember("item", itemName)
           .withOptionalMember("map", mapNames)

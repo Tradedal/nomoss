@@ -1,5 +1,5 @@
 import { expect, it, layer } from "@effect/vitest";
-import { AwsClient, awsClientLayer } from "@nomoss/aws";
+import { awsClientLayer } from "@nomoss/aws";
 import { makeCloudControlClient } from "@nomoss/aws/cloudcontrol";
 import {
   AwsCredentials,
@@ -8,10 +8,8 @@ import {
   awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
 import { awsAssumeRoleCredentialsLayer } from "@nomoss/aws/credentials";
-import {
-  AwsRegionName,
-  type AwsRestXmlStreamOperation,
-} from "@nomoss/aws/model";
+import { AwsRegionName } from "@nomoss/aws/model";
+import { makeS3Client } from "@nomoss/aws/s3";
 import {
   DateTime,
   Effect,
@@ -26,10 +24,6 @@ import {
   Struct,
 } from "effect";
 import { Headers, HttpClient, HttpClientResponse } from "effect/http";
-import { HttpApiSchema } from "effect/http-api";
-import { s3Service } from "../../providers/aws/sdk/generated/clients/s3/operations/GetBucketTagging/service.js";
-import { makeS3Client as makeHeadObjectClient } from "../../providers/aws/sdk/generated/clients/s3/operations/HeadObject/index.js";
-import { makeS3Client as makePutObjectClient } from "../../providers/aws/sdk/generated/clients/s3/operations/PutObject/index.js";
 
 const identifier = "https://sqs.us-west-2.amazonaws.com/123456789012/created";
 const role = "arn:aws:iam::123456789012:role/Deployment";
@@ -210,33 +204,6 @@ layer(recoveryLayer, { excludeTestServices: true })(
   },
 );
 
-const getObject = {
-  name: "GetObject",
-  method: "GET",
-  path: "/{Bucket}/{Key}",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  errors: [],
-  input: Schema.Struct({ Bucket: Schema.String, Key: Schema.String }),
-  output: HttpApiSchema.WithHeaders(
-    HttpApiSchema.StreamUint8Array(),
-    Schema.Struct({ ContentType: Schema.String }).pipe(
-      Schema.encodeKeys({ ContentType: "content-type" }),
-    ),
-  ),
-  restXml: {
-    status: 200,
-    body: false,
-    successBody: "stream",
-    query: { "x-id": "GetObject" },
-    bindings: {
-      Bucket: { location: "LABEL", name: "Bucket" },
-      Key: { location: "LABEL", name: "Key" },
-    },
-  },
-} satisfies AwsRestXmlStreamOperation;
-
 const previewConfiguration = Layer.provide(awsClientConfigLayerFromProvider, [
   awsCredentialProviderLayer(() =>
     Effect.succeed(
@@ -293,8 +260,7 @@ it.effect(
   "An inventory reader identifies the report's producer without downloading the CSV",
   () =>
     Effect.gen(function* () {
-      const { putObject } = yield* makePutObjectClient;
-      const { headObject } = yield* makeHeadObjectClient;
+      const { putObject, headObject } = yield* makeS3Client;
       const report = { Bucket: "reports", Key: "inventory.csv" };
 
       yield* putObject(
@@ -315,13 +281,11 @@ it.effect(
 );
 
 const previewInventory = Effect.fnUntraced(function* (Key: string) {
-  const aws = yield* AwsClient;
-  const download = aws.bindStreamingOperation(s3Service)(getObject);
+  const { getObject } = yield* makeS3Client;
+  const { ContentType, Body } = yield* getObject({ Bucket: "reports", Key });
 
-  const { headers, body } = yield* download({ Bucket: "reports", Key });
-
-  return yield* body.pipe(
-    Stream.when(Effect.succeed(headers.ContentType === "text/csv")),
+  return yield* Body.pipe(
+    Stream.when(Effect.succeed(ContentType === "text/csv")),
     Stream.decodeText(),
     Stream.splitLines,
     Stream.runHead,

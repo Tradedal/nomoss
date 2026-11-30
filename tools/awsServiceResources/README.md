@@ -40,7 +40,7 @@ Use `--manifest-operations` to publish the operation list declared in a manifest
 yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/lambda.json --manifest-operations
 ```
 
-To inspect one operation, pass its Smithy name with `--operation`. The normal generator checks and writes a client for that operation and its dependencies under `generated/clients/<service>/operations/<operation>/`. Open `index.ts` there to see the schemas and the call into the shared AWS core.
+To inspect one operation, pass its Smithy name with `--operation`. The generator checks the operation's TypeScript in a temporary directory under `.nomoss/codegen`, prints each checked file with its name, and removes the temporary directory when the command exits. The service client that applications import stays at its existing path.
 
 ```sh
 yarn exec tsx tools/compileAwsServiceResources.ts tools/awsServiceResources/sources/s3.json --operation GetBucketTagging

@@ -7,6 +7,8 @@ import {
   Option,
   pipe,
   Record,
+  Result,
+  String as Str,
 } from "effect";
 import { ts } from "ts-morph";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
@@ -20,16 +22,18 @@ import {
   strings,
 } from "../codegen/typeScriptNodes.js";
 import { AwsOperationDefinition } from "./operationDefinition.js";
-import type {
-  RestXmlOperation,
-  XmlMember,
-  XmlResponse,
-  XmlValue,
+import {
+  matchXmlSchema,
+  type RestXmlOperation,
+  type XmlMember,
+  type XmlResponse,
+  type XmlSchema,
 } from "./restXmlModelReader.js";
 
 /**
- * The AwsRestXmlResponseDefinition service lets the emitter preserve
- * the success status, modeled headers, and XML layout in an operation codec.
+ * The AwsRestXmlResponseDefinition service uses the modeled status to
+ * recognize a successful response with no body. The generated client can
+ * still return the fields that AWS sends in the headers.
  *
  * @see Effect Context (Service)
  */
@@ -56,6 +60,10 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         output: ts.Expression,
         status: number,
         names: Readonly<Record<string, string>>,
+        body?: {
+          readonly schema: ts.Expression;
+          readonly members: ReadonlyArray<string>;
+        },
       ) => {
         const headers = Record.collect(names, (member, wire) =>
           factory.createPropertyAssignment(
@@ -67,28 +75,46 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         );
 
         const options = factory.createObjectLiteralExpression([
-          property("body", emptyResponse(status)),
+          property("body", body?.schema ?? emptyResponse(status)),
           property("headers", factory.createObjectLiteralExpression(headers)),
         ]);
 
-        const renameKeys = access(access("Fx", "Struct"), "renameKeys");
+        const struct = access("Fx", "Struct");
+        const renameKeys = access(struct, "renameKeys");
         const members = Record.mapEntries(names, (wire, member) => [
           wire,
           member,
         ]);
 
+        const decodedHeaders = call(renameKeys, [
+          access("response", "headers"),
+          jsonExpression(members),
+        ]);
+        const wireBody = Option.fromUndefinedOr(body);
         const decode = expressionArrow(
           "response",
-          call(renameKeys, [
-            access("response", "headers"),
-            jsonExpression(members),
-          ]),
+          Option.match(wireBody, {
+            onNone: () => decodedHeaders,
+            onSome: () =>
+              call(access(struct, "assign"), [
+                access("response", "body"),
+                decodedHeaders,
+              ]),
+          }),
         );
+        const encodedBody = Option.match(wireBody, {
+          onNone: () => identifier("undefined"),
+          onSome: ({ members }) =>
+            call(access(struct, "pick"), [
+              identifier("value"),
+              strings(members),
+            ]),
+        });
 
         const encode = expressionArrow(
           "value",
           factory.createObjectLiteralExpression([
-            property("body", identifier("undefined")),
+            property("body", encodedBody),
             property(
               "headers",
               call(renameKeys, [identifier("value"), jsonExpression(names)]),
@@ -149,6 +175,20 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         ]);
       };
 
+      const ordinaryHeaders = (
+        output: ts.Expression,
+        names: Readonly<Record<string, string>>,
+      ) => {
+        const pick = call(access(access("Fx", "Struct"), "pick"), [
+          strings(Record.keys(names)),
+        ]);
+        const selected = call(access(output, "mapFields"), [pick]);
+
+        return call(access(selected, "pipe"), [
+          call(access("Schema", "encodeKeys"), [jsonExpression(names)]),
+        ]);
+      };
+
       /**
        * The responseWithPrefixHeaders helper uses the same response pair as
        * the ordinary bodyless decoder. Effect's encodeToWithHeaders accepts
@@ -168,13 +208,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
           onNone: () => responseWithHeaders(output, status, names),
           onSome: (prefixHeaders) => {
             const members = Record.keys(names);
-            const pick = call(access(access("Fx", "Struct"), "pick"), [
-              strings(members),
-            ]);
-            const selected = call(access(output, "mapFields"), [pick]);
-            const ordinary = call(access(selected, "pipe"), [
-              call(access("Schema", "encodeKeys"), [jsonExpression(names)]),
-            ]);
+            const ordinary = ordinaryHeaders(output, names);
             const headers = operations.prefixHeaders(
               output,
               ordinary,
@@ -205,6 +239,48 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
             );
           },
         });
+
+      /**
+       * The streamingResponse helper keeps the headers available while
+       * the download is still unread. A caller can check the content type
+       * before it opens the stream.
+       *
+       * @see Effect HttpApiSchema.WithHeaders and StreamUint8Array.
+       */
+      const streamingResponse = (
+        output: ts.Expression,
+        {
+          names,
+          prefixHeaders,
+        }: Extract<XmlResponse, { readonly _tag: "Stream" }>,
+      ) => {
+        const body = call(access("HttpApiSchema", "StreamUint8Array"), []);
+        const hasHeaders =
+          !Record.isEmptyRecord(names) || Option.isSome(prefixHeaders);
+
+        return Match.value(hasHeaders).pipe(
+          Match.when(true, () => {
+            const ordinary = ordinaryHeaders(output, names);
+            const headers = Option.match(prefixHeaders, {
+              onNone: () =>
+                call(access("Schema", "toCodecStringTree"), [ordinary]),
+              onSome: (binding) =>
+                operations.prefixHeaders(
+                  output,
+                  ordinary,
+                  Record.keys(names),
+                  binding,
+                ),
+            });
+
+            return call(access("HttpApiSchema", "WithHeaders"), [
+              body,
+              headers,
+            ]);
+          }),
+          Match.orElse(() => body),
+        );
+      };
 
       /**
        * The xmlElementCodecExpression helper preserves the modeled XML wrapper on
@@ -277,17 +353,18 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
       };
 
       /**
-       * The xmlListExpression helper gives callers an array whether the parser
-       * returns one named entry, several entries, or an empty wrapper. Each
-       * entry still uses the original item schema.
+       * The xmlListExpression helper uses one array type for every list.
+       * If AWS sends one item, the parser returns that item by itself.
+       * The codec puts it in an array and validates it as a list item.
        *
        * @see Smithy IDL, Protocol traits (Wrapped list serialization)
        * @see Effect Schema (ArrayEnsure and toType)
        */
       const xmlListExpression = (
         name: string,
-        shape: XmlValue,
+        shape: XmlSchema,
         logical: ts.Expression,
+        flattened: boolean,
       ) => {
         const value = factory.createPropertyAccessExpression(logical, "value");
         const item = xmlDocumentExpression(shape, value);
@@ -296,18 +373,22 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
           Option.getOrElse(item, () => value),
         ]);
 
-        const populated = xmlElementCodecExpression(
-          name,
-          children,
-          call(access("Schema", "toType"), [logical]),
-        );
-
-        const empty = emptyXmlListExpression();
-
         return Option.some(
-          call(access("Schema", "Union"), [
-            factory.createArrayLiteralExpression([populated, empty], true),
-          ]),
+          Match.value(flattened).pipe(
+            Match.when(true, () => children),
+            Match.orElse(() => {
+              const populated = xmlElementCodecExpression(
+                name,
+                children,
+                call(access("Schema", "toType"), [logical]),
+              );
+              const empty = emptyXmlListExpression();
+
+              return call(access("Schema", "Union"), [
+                factory.createArrayLiteralExpression([populated, empty], true),
+              ]);
+            }),
+          ),
         );
       };
 
@@ -322,6 +403,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         key,
         name,
         optional,
+        attribute,
         value,
       }: XmlMember) => {
         const field = factory.createIdentifier("field");
@@ -348,7 +430,16 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
           );
         });
 
-        return { key, name, replacement };
+        const wireName = Match.value(attribute).pipe(
+          Match.when(
+            true,
+            () =>
+              `@_${Arr.last(Str.split(name, ":")).pipe(Option.getOrElse(() => name))}`,
+          ),
+          Match.orElse(() => name),
+        );
+
+        return { key, name: wireName, replacement };
       };
 
       /**
@@ -420,27 +511,195 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
       };
 
       /**
-       * The xmlDocumentExpression helper returns a codec only when the XML
-       * layout changes how the logical schema reads the parsed document.
+       * The xmlDocumentExpression helper leaves an existing string codec
+       * in place when the parser already returns the expected text. For a
+       * number, the codec must read the text before applying the modeled
+       * numeric constraints.
+       *
+       * @see Effect Schema guide (toCodecStringTree)
        */
       const xmlDocumentExpression = (
-        shape: XmlValue,
+        shape: XmlSchema,
         logical: ts.Expression,
       ): Option.Option<ts.Expression> =>
-        Match.value(shape).pipe(
-          Match.tag("Scalar", () => Option.none()),
-          Match.tag("List", ({ name, item }) =>
-            xmlListExpression(name, item, logical),
-          ),
-          Match.tag("Structure", ({ members }) =>
-            xmlStructExpression(members, logical),
-          ),
-          Match.exhaustive,
-        );
+        matchXmlSchema<Option.Option<ts.Expression>>(shape, {
+          scalar: (text) =>
+            Option.liftPredicate(
+              call(access("Schema", "toCodecStringTree"), [logical]),
+              () => !text,
+            ),
+          list: (name, item, flattened) =>
+            xmlListExpression(name, item, logical, flattened),
+          map: (key, name, value, flattened) => {
+            const field = access(logical, "value");
+            const item = Option.getOrElse(
+              xmlDocumentExpression(value, field),
+              () => field,
+            );
+            const entry = call(access("Schema", "Struct"), [
+              factory.createObjectLiteralExpression([
+                factory.createPropertyAssignment(
+                  literal(key),
+                  access(logical, "key"),
+                ),
+                factory.createPropertyAssignment(literal(name), item),
+              ]),
+            ]);
+            const rows = call(access("Schema", "ArrayEnsure"), [entry]);
+            const record = access("Fx", "Record");
+            const array = access("Fx", "Array");
+            const row = identifier("row");
+            const tuple = call(access(access("Fx", "Tuple"), "make"), [
+              access(row, key),
+              access(row, name),
+            ]);
+            const pair = identifier("pair");
+            const result = call(access("Schema", "toType"), [logical]);
+            const decoded = decodeToExpression(
+              rows,
+              result,
+              [
+                identifier("rows"),
+                call(access(record, "fromEntries"), [
+                  call(access(array, "map"), [
+                    identifier("rows"),
+                    expressionArrow(row, tuple),
+                  ]),
+                ]),
+              ],
+              [
+                identifier("value"),
+                call(access(array, "map"), [
+                  call(access(record, "toEntries"), [identifier("value")]),
+                  expressionArrow(
+                    pair,
+                    factory.createObjectLiteralExpression([
+                      factory.createPropertyAssignment(
+                        literal(key),
+                        factory.createElementAccessExpression(pair, 0),
+                      ),
+                      factory.createPropertyAssignment(
+                        literal(name),
+                        factory.createElementAccessExpression(pair, 1),
+                      ),
+                    ]),
+                  ),
+                ]),
+              ],
+            );
+
+            return Option.some(
+              Match.value(flattened).pipe(
+                Match.when(true, () => decoded),
+                Match.orElse(() =>
+                  xmlElementCodecExpression("entry", decoded, result),
+                ),
+              ),
+            );
+          },
+          union: (variants) =>
+            Option.some(
+              call(access(logical, "mapMembers"), [
+                expressionArrow(
+                  "members",
+                  factory.createArrayLiteralExpression(
+                    Arr.map(variants, ({ value }, index) => {
+                      const member = factory.createElementAccessExpression(
+                        identifier("members"),
+                        index,
+                      );
+
+                      return Option.getOrElse(
+                        xmlDocumentExpression(value, member),
+                        () => member,
+                      );
+                    }),
+                    true,
+                  ),
+                ),
+              ]),
+            ),
+          structure: (members) => {
+            const adapted = xmlStructExpression(members, logical);
+
+            // The XML parser returns an empty string for an empty element.
+            // The codec accepts it as an empty object when every member is
+            // optional. See Effect Schema.Union and Schema.decodeTo.
+            return Match.value(
+              Arr.every(members, ({ optional }) => optional),
+            ).pipe(
+              Match.when(true, () => {
+                const empty = factory.createObjectLiteralExpression();
+                const schema = decodeToExpression(
+                  call(access("Schema", "Literal"), [literal("")]),
+                  call(access("Schema", "toType"), [logical]),
+                  [undefined, empty],
+                  [undefined, literal("")],
+                );
+
+                return Option.some(
+                  call(access("Schema", "Union"), [
+                    factory.createArrayLiteralExpression([
+                      schema,
+                      Option.getOrElse(adapted, () => logical),
+                    ]),
+                  ]),
+                );
+              }),
+              Match.orElse(() => adapted),
+            );
+          },
+        }).pipe(Result.getOrThrow);
 
       /**
-       * The responseExpression method returns an XML document codec or a codec
-       * for a response with no body. The bodyless codec accepts the modeled status.
+       * The textResponse method lets callers read a string bound to the whole
+       * response body under its Smithy member name. For a bucket policy, the
+       * caller receives the JSON text and can decide whether to parse it.
+       *
+       * @see AWS REST XML protocol, Content-Type.
+       * @see Effect HttpApiSchema.asText and Schema.decodeTo.
+       */
+      const textResponse = (
+        output: ts.Expression,
+        status: number,
+        { member, headers }: Extract<XmlResponse, { readonly _tag: "Text" }>,
+      ) => {
+        const members = [member];
+        const pick = call(access(access("Fx", "Struct"), "pick"), [
+          strings(members),
+        ]);
+        const field = call(access(output, "mapFields"), [pick]);
+
+        const decoded = factory.createObjectLiteralExpression([
+          factory.createPropertyAssignment(literal(member), identifier("text")),
+        ]);
+        const getters = access("Fx", "SchemaGetter");
+        const transform = factory.createObjectLiteralExpression([
+          property(
+            "decode",
+            call(access(getters, "transform"), [
+              expressionArrow("text", decoded),
+            ]),
+          ),
+          property("encode", access(getters, "forbiddenEncoding")),
+        ]);
+        const schema = call(access(access("Schema", "String"), "pipe"), [
+          call(access("Schema", "decodeTo"), [field, transform]),
+          call(access("HttpApiSchema", "asText"), []),
+        ]);
+
+        return Match.value(Record.isEmptyRecord(headers)).pipe(
+          Match.when(true, () => schema),
+          Match.orElse(() =>
+            responseWithHeaders(output, status, headers, { schema, members }),
+          ),
+        );
+      };
+
+      /**
+       * The responseExpression method lets generated calls return the members
+       * Smithy assigns to the body and headers. A response with no body still
+       * needs the modeled status to distinguish success from a modeled error.
        *
        * @see AWS REST XML protocol (Supported traits and Content-Type)
        * @see Effect HttpApiSchema (Empty and encodeToWithHeaders)
@@ -455,22 +714,111 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
           Match.tag("Headers", (response) =>
             responseWithPrefixHeaders(output, status, response),
           ),
-          Match.tag("Document", ({ value }) =>
-            call(factory.createIdentifier("awsRestXmlOutput"), [
-              xmlElementCodecExpression(
-                bindings.outputXmlName,
-                Option.getOrElse(
-                  xmlDocumentExpression(value, output),
-                  () => output,
-                ),
-                output,
-              ),
-            ]),
+          Match.tag("Stream", (response) =>
+            streamingResponse(output, response),
           ),
+          Match.tag("Text", (response) =>
+            textResponse(output, status, response),
+          ),
+          Match.tag("Document", ({ layout, headers, members }) => {
+            const hasHeaders = !Record.isEmptyRecord(headers);
+            const body = Match.value(hasHeaders).pipe(
+              Match.when(true, () =>
+                call(access(output, "mapFields"), [
+                  call(access(access("Fx", "Struct"), "pick"), [
+                    strings(members),
+                  ]),
+                ]),
+              ),
+              Match.orElse(() => output),
+            );
+
+            const codec = Match.value(layout).pipe(
+              Match.tag("Payload", ({ member, allowEmpty }) => {
+                const populated = Option.getOrElse(
+                  xmlStructExpression([member], body),
+                  () => body,
+                );
+
+                return Match.value(allowEmpty).pipe(
+                  Match.when(true, () => {
+                    const root = factory.createObjectLiteralExpression([
+                      factory.createPropertyAssignment(
+                        literal(member.name),
+                        literal(""),
+                      ),
+                    ]);
+                    const emptyRoot = call(access("Schema", "Struct"), [
+                      factory.createObjectLiteralExpression([
+                        factory.createPropertyAssignment(
+                          literal(member.name),
+                          call(access("Schema", "Literal"), [literal("")]),
+                        ),
+                      ]),
+                    ]);
+                    const empty = decodeToExpression(
+                      emptyRoot,
+                      call(access("Schema", "toType"), [body]),
+                      [undefined, factory.createObjectLiteralExpression()],
+                      [undefined, root],
+                    );
+
+                    return call(access("Schema", "Union"), [
+                      factory.createArrayLiteralExpression([empty, populated]),
+                    ]);
+                  }),
+                  Match.orElse(() => populated),
+                );
+              }),
+              Match.tag("Wrapped", ({ value }) =>
+                xmlElementCodecExpression(
+                  bindings.outputXmlName,
+                  Option.getOrElse(
+                    xmlDocumentExpression(value, body),
+                    () => body,
+                  ),
+                  body,
+                ),
+              ),
+              Match.exhaustive,
+            );
+            const schema = call(identifier("awsRestXmlOutput"), [codec]);
+
+            return Match.value(hasHeaders).pipe(
+              Match.when(true, () =>
+                responseWithHeaders(output, status, headers, {
+                  schema,
+                  members,
+                }),
+              ),
+              Match.orElse(() => schema),
+            );
+          }),
           Match.exhaustive,
         );
 
-      return { responseExpression };
+      /**
+       * The queryResponseExpression method reads the output under
+       * `GetCallerIdentityResult` for a GetCallerIdentity response. AWS
+       * sends `ResponseMetadata` beside that result, outside the modeled output.
+       *
+       * @see AWS Query protocol, "Response serialization".
+       * @see Effect Schema.decodeTo.
+       */
+      const queryResponseExpression = (
+        name: string,
+        output: ts.Expression,
+        layout: XmlSchema,
+      ) => {
+        const modeled = Option.getOrElse(
+          xmlDocumentExpression(layout, output),
+          () => output,
+        );
+
+        return call(identifier("awsQueryOutput"), [literal(name), modeled]);
+      };
+
+      return { responseExpression, queryResponseExpression };
     }),
   },
 ) {}

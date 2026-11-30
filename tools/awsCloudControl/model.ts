@@ -1,9 +1,4 @@
-import {
-  AwsQueryWire,
-  AwsServiceDefinition,
-  AwsXmlBindings,
-  AwsXmlMembers,
-} from "@nomoss/aws/model";
+import { AwsServiceDefinition, AwsXmlBindings } from "@nomoss/aws/model";
 import { Schema } from "effect";
 import { ClientOperation } from "../codegen/operationSchemas.js";
 
@@ -67,6 +62,7 @@ export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
   "x-aws-errors": Schema.Array(OpenApiComponentReference),
   "x-aws-rest-xml": Schema.Struct({
     outputXmlName: Schema.NonEmptyString,
+    unwrappedXmlOutput: Schema.optionalKey(Schema.Literal(true)),
     request: AwsXmlBindings,
     requestXmlRoot: Schema.optionalKey(
       Schema.Struct({
@@ -81,22 +77,12 @@ export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
     ),
     response: AwsXmlBindings,
     query: Schema.Record(Schema.String, Schema.String),
+    requestChecksum: Schema.optionalKey(
+      Schema.Struct({
+        algorithmHeader: Schema.optionalKey(Schema.NonEmptyString),
+      }),
+    ),
   }),
-});
-
-/**
- * The XmlDocumentShape schema lets the REST XML emitters read a component
- * alongside the XML traits that may change its member names on the wire.
- *
- * @see Smithy IDL, Protocol traits (xmlName)
- */
-export const XmlDocumentShape = Schema.Struct({
-  $ref: Schema.optionalKey(Schema.NonEmptyString),
-  type: Schema.optionalKey(Schema.String),
-  properties: Schema.optionalKey(Schema.Record(Schema.String, Schema.Unknown)),
-  required: Schema.optionalKey(Schema.Array(Schema.String)),
-  items: Schema.optionalKey(Schema.Unknown),
-  awsXmlMembers: Schema.optionalKey(AwsXmlMembers),
 });
 
 export const AwsRpcErrorReferences = Schema.Union([
@@ -146,14 +132,15 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
 });
 
 /**
- * The AwsQueryRequest schema retains the logical input and Smithy wire
- * schemas from the Query projection. The serializer uses the wire schemas
- * to preserve XML member names and collection encodings.
+ * The AwsQueryRequest schema requires an input reference even for a call such
+ * as GetCallerIdentity. The client validates the empty input and still sends
+ * `Action` and `Version` in the form.
+ *
+ * @see AWS Query protocol, "Request serialization"
  */
 export const AwsQueryRequest = Schema.TaggedStruct("Query", {
   "x-aws-input": OpenApiComponentReference,
   "x-aws-errors": Schema.Array(OpenApiComponentReference),
-  "x-aws-query": AwsQueryWire,
 });
 
 /**
@@ -209,7 +196,6 @@ export interface AwsOpenApiInvocation {
 
   readonly method: typeof AwsOpenApiMethod.Type;
   readonly path: `/${string}`;
-  readonly query: (typeof AwsQueryRequest.Type)["x-aws-query"] | undefined;
   readonly restXml:
     | (typeof AwsRestXmlRequest.Type)["x-aws-rest-xml"]
     | undefined;

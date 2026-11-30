@@ -21,6 +21,7 @@ import {
   access,
   call,
   constant,
+  expressionArrow,
   identifier,
   literal,
   property,
@@ -63,9 +64,9 @@ const descriptionTagPattern = /<[^>]+>/g;
 const descriptionWhitespacePattern = /\s+/g;
 
 /**
- * The AwsClientModuleDefinition service gives each operation the schema
- * names assigned by Effect for the whole client. Multiple methods can
- * share a component without redeclaring its validation rules.
+ * The AwsClientModuleDefinition service uses one schema declaration when
+ * several operations refer to the same Smithy component. For example, S3
+ * can use the same schema for a tag that it accepts and a tag it returns.
  */
 export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDefinition>()(
   "nomoss/tools/awsCloudControl/clientModuleDefinition/AwsClientModuleDefinition",
@@ -127,6 +128,15 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       const xmlOutputImport = namedImport("@nomoss/aws/http-operation", [
         "awsRestXmlOutput",
       ]);
+      const queryOutputImport = namedImport("@nomoss/aws/http-operation", [
+        "awsQueryOutput",
+      ]);
+      const queryEmptyOutputImport = namedImport("@nomoss/aws/http-operation", [
+        "awsQueryEmptyOutput",
+      ]);
+      const queryFormImport = namedImport("@nomoss/aws/http-operation", [
+        "awsQueryForm",
+      ]);
 
       const documented = <Node extends ts.Node>(
         node: Node,
@@ -144,6 +154,10 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         name: string,
         contract: string,
       ) => {
+        const streaming = Option.fromUndefinedOr(operation.xml).pipe(
+          Option.map(({ response }) => response),
+          Option.filter((response) => response._tag === "Stream"),
+        );
         const pageBinder = Option.liftPredicate(
           "bindOperationPages" as const,
           () => operation.pageable,
@@ -164,8 +178,14 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
         const usage = Match.value({
           paginated,
+          streaming: Option.isSome(streaming),
           emptyResponse: operation.output === null,
         }).pipe(
+          Match.when(
+            { streaming: true },
+            () =>
+              " Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread.",
+          ),
           Match.when(
             { paginated: true },
             () =>
@@ -184,7 +204,42 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             doc,
           );
 
-        const method = boundMethod(name, "bindOperation", description + usage);
+        const binder = Option.match(streaming, {
+          onNone: () => "bindOperation",
+          onSome: () => "bindStreamingOperation",
+        });
+        const bound = call(identifier(binder), [identifier(contract)]);
+        const implementation = Option.match(streaming, {
+          onNone: () => bound,
+          onSome: ({ member, names, prefixHeaders }) => {
+            const hasHeaders =
+              !Record.isEmptyRecord(names) || Option.isSome(prefixHeaders);
+            const format = Match.value(hasHeaders).pipe(
+              Match.when(true, () =>
+                call(access(access("Fx", "Struct"), "assign"), [
+                  access("response", "headers"),
+                  factory.createObjectLiteralExpression([
+                    property(member, access("response", "body")),
+                  ]),
+                ]),
+              ),
+              Match.orElse(() =>
+                factory.createObjectLiteralExpression([
+                  property(member, identifier("response")),
+                ]),
+              ),
+            );
+            const map = call(access(access("Fx", "Effect"), "map"), [
+              expressionArrow("response", format),
+            ]);
+
+            return call(access(access("Fx", "Function"), "flow"), [bound, map]);
+          },
+        });
+        const method = documented(
+          property(name, implementation),
+          description + usage,
+        );
         const pages = Option.map(pageBinder, (pageBinder) =>
           boundMethod(
             `${name}Pages`,
@@ -194,6 +249,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         );
 
         return {
+          binder,
           method,
           pages,
         };
@@ -201,10 +257,10 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
       const operationPlan = (
         modeled: AwsClientModel["operations"][number],
+        { version, protocol }: AwsClientModel["service"],
         schemaNames: Readonly<Record<string, string>>,
         withRest: boolean,
         errors: ts.Expression,
-        queryShapes: string,
       ) => {
         const operation = Struct.assign(modeled, {
           input: schemaNames[modeled.input],
@@ -231,45 +287,76 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               successStatus,
             );
 
-            const responseImport = Match.value(xml.response._tag).pipe(
-              Match.when("Document", () => xmlOutputImport),
-              Match.orElse(() => httpApiSchemaImport),
+            const imports = Match.value(xml.response).pipe(
+              Match.tag("Document", ({ headers }) =>
+                Arr.prepend(
+                  Option.toArray(
+                    Option.liftPredicate(
+                      httpApiSchemaImport,
+                      () => !Record.isEmptyRecord(headers),
+                    ),
+                  ),
+                  xmlOutputImport,
+                ),
+              ),
+              Match.orElse(() => [httpApiSchemaImport]),
             );
 
-            return { expression, import: responseImport };
+            return { expression, imports };
           }),
+          Match.when({ queryLayout: Match.defined }, ({ queryLayout, name }) =>
+            Option.match(queryLayout.output, {
+              onNone: () => ({
+                expression: call(identifier("awsQueryEmptyOutput"), [
+                  literal(name),
+                ]),
+                imports: [queryEmptyOutputImport],
+              }),
+              onSome: (layout) => ({
+                expression: xmlResponses.queryResponseExpression(
+                  name,
+                  outputSchema,
+                  layout,
+                ),
+                imports: [queryOutputImport],
+              }),
+            }),
+          ),
           Match.when({ output: Match.string }, () => ({
             expression: outputSchema,
-            import: undefined,
+            imports: [],
           })),
           Match.when({ rest: Match.defined }, ({ rest }) => ({
             expression: call(access("HttpApiSchema", "Empty"), [
               factory.createNumericLiteral(rest.status),
             ]),
-            import: httpApiSchemaImport,
-          })),
-          Match.when({ query: Match.defined }, () => ({
-            expression: outputSchema,
-            import: undefined,
+            imports: [httpApiSchemaImport],
           })),
           Match.orElse(() => ({
             expression: call(identifier("awsJsonRpcEmptyOutput"), [
               literal(operation.headers["content-type"]),
             ]),
-            import: emptyRpcOutputImport,
+            imports: [emptyRpcOutputImport],
           })),
         );
 
-        const rpcPayload = requests.jsonRpcPayload(operation);
+        const rpcPayload = requests.jsonRpcPayload(operation, protocol);
         const xmlRequest = Option.flatMap(
           Option.fromUndefinedOr(operation.xml),
           (xml) => requests.restXmlFields(operation, xml, withRest),
         );
 
-        const requestFields = Option.map(
-          Option.fromUndefinedOr(rest),
-          (request) => requests.restJsonFields(input, request, withRest),
-        ).pipe(
+        const queryRequest = Option.map(
+          Option.fromUndefinedOr(operation.queryLayout),
+          ({ input: layout }) =>
+            requests.queryFields(operation.name, version, input, layout),
+        );
+        const requestFields = queryRequest.pipe(
+          Option.orElse(() =>
+            Option.map(Option.fromUndefinedOr(rest), (request) =>
+              requests.restJsonFields(input, request, withRest),
+            ),
+          ),
           Option.orElse(() =>
             Option.map(xmlRequest, ({ expression }) => expression),
           ),
@@ -284,7 +371,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
         const initializer = operationDeclarations.declaration(
           operation,
-          { response: response.expression, errors, queryShapes },
+          { response: response.expression, errors },
           requestFields,
           Option.isSome(xmlRequest),
         );
@@ -298,19 +385,24 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           ({ requestPrefixHeaders, response }) =>
             (Option.isSome(xmlRequest) &&
               Option.isSome(requestPrefixHeaders)) ||
-            (response._tag === "Headers" &&
+            ((response._tag === "Headers" || response._tag === "Stream") &&
               Option.isSome(response.prefixHeaders)),
         );
 
-        const imports = Arr.getSomes([
-          Option.fromUndefinedOr(response.import),
-          Option.liftPredicate(
-            httpApiSchemaImport,
-            () =>
-              Option.isSome(rpcPayload) ||
-              Option.exists(xmlRequest, ({ payload }) => payload),
-          ),
-        ]);
+        const imports = Arr.appendAll(
+          response.imports,
+          Arr.getSomes([
+            Option.liftPredicate(queryFormImport, () =>
+              Option.isSome(queryRequest),
+            ),
+            Option.liftPredicate(
+              httpApiSchemaImport,
+              () =>
+                Option.isSome(rpcPayload) ||
+                Option.exists(xmlRequest, ({ payload }) => payload),
+            ),
+          ]),
+        );
 
         const method = publicMethod(operation, name, contract);
 
@@ -343,7 +435,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
       const operationPlans = (
         serviceName: string,
-        { operations, errors, queryShapes }: AwsClientModel,
+        { service, operations, errors }: AwsClientModel,
         schemas: {
           readonly names: Readonly<Record<string, string>>;
           readonly structsWithRest: Readonly<Record<string, boolean>>;
@@ -392,26 +484,11 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         const plans = Arr.map(operations, (operation) =>
           operationPlan(
             operation,
+            service,
             schemas.names,
             schemas.structsWithRest[operation.input],
             factory.createArrayLiteralExpression(
               Arr.map(operation.errors, ({ name }) => access(catalog, name)),
-            ),
-            `${prefix}QueryShapes`,
-          ),
-        );
-
-        const queryDeclaration = Option.liftPredicate(
-          queryShapes,
-          (shapes) => !Record.isEmptyRecord(shapes),
-        ).pipe(
-          Option.map((shapes) =>
-            constant(
-              `${prefix}QueryShapes`,
-              factory.createAsExpression(
-                jsonExpression(shapes),
-                factory.createTypeReferenceNode("const"),
-              ),
             ),
           ),
         );
@@ -431,7 +508,6 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         );
 
         const declarations = Arr.flatten([
-          Option.toArray(queryDeclaration),
           errorCatalog,
           Arr.map(xmlWriter, ({ declaration }) => declaration),
           moduleOperations,
@@ -459,13 +535,13 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         bindings: ReadonlyArray<ReturnType<typeof publicMethod>>,
       ) => {
         const pages = Arr.getSomes(Arr.map(bindings, ({ pages }) => pages));
-        const binders = Arr.prepend(
+        const binders = Arr.appendAll(
+          Arr.dedupe(Arr.map(bindings, ({ binder }) => binder)),
           Option.toArray(
             Option.liftPredicate("bindOperationPages", () =>
               Arr.isReadonlyArrayNonEmpty(pages),
             ),
           ),
-          "bindOperation",
         );
 
         const bindOperations = Arr.map(binders, (binder) =>
@@ -531,9 +607,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       };
 
       /**
-       * The defineClientModule method supplies the declarations the renderer
-       * needs for the entry and companion files without consulting the AWS
-       * model. The call fails if Effect cannot register a required schema.
+       * The defineClientModule method fails when Effect cannot assign a
+       * name to an operation's schema. The renderer needs that name to
+       * write a reference to the same schema that validates the call.
        *
        * @see Effect Codegen (Module.addSchemas)
        */
@@ -542,6 +618,10 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       )(function* (serviceName: string, model: AwsClientModel) {
         const { service, schemas } = model;
         const module = new Codegen.Module(["Fx", "AwsClient"]);
+
+        // Codegen.Module.provideImport reserves Schema for the expressions
+        // generated by addSchemas. The Effect index exports the same Schema
+        // namespace for the generated entry file to import by name.
         module.provideImport({
           module: "effect/Schema",
           kind: "Namespace",
@@ -574,10 +654,12 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             ),
         );
 
-        const plan = operationPlans(serviceName, model, {
-          names: Record.fromEntries(roots),
-          structsWithRest,
-        });
+        const plan = yield* Effect.try(() =>
+          operationPlans(serviceName, model, {
+            names: Record.fromEntries(roots),
+            structsWithRest,
+          }),
+        );
 
         const serviceIdentifier = `${Str.camelCase(serviceName)}Service`;
         const serviceImport = namedImport(
@@ -639,7 +721,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         const imports = Arr.flatten([
           [
             effectImport(),
-            namespaceImport("effect/Schema", "Schema"),
+            namedImport("effect", ["Schema"]),
             namedImport("@nomoss/aws", ["AwsClient"]),
           ],
           plan.imports,

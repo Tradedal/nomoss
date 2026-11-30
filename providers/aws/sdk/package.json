@@ -45,8 +45,17 @@
     "./sso": "./generated/clients/sso/index.ts",
     "./sso-oidc": "./generated/clients/sso-oidc/index.ts",
     "./sts": "./generated/clients/sts/index.ts",
+    "./cognito-identity": "./generated/clients/cognito-identity/index.ts",
+    "./ecs": "./generated/clients/ecs/index.ts",
+    "./kms": "./generated/clients/kms/index.ts",
+    "./scheduler": "./generated/clients/scheduler/index.ts",
+    "./cloudwatch": "./generated/clients/cloudwatch/index.ts",
+    "./dynamodb": "./generated/clients/dynamodb/index.ts",
+    "./rds": "./generated/clients/rds/index.ts",
+    "./s3": "./generated/clients/s3/index.ts",
     "./iam": "./generated/clients/iam/index.ts",
     "./sqs": "./generated/clients/sqs/index.ts",
+    "./sns": "./generated/clients/sns/index.ts",
     "./lambda": "./generated/clients/lambda/index.ts",
     "./apigatewayv2": "./generated/clients/apigatewayv2/index.ts",
     "./cloudcontrol": "./generated/clients/cloudcontrol/index.ts",
@@ -119,6 +128,38 @@
         "types": "./dist/generated/clients/sts/index.d.ts",
         "default": "./dist/generated/clients/sts/index.js"
       },
+      "./cognito-identity": {
+        "types": "./dist/generated/clients/cognito-identity/index.d.ts",
+        "default": "./dist/generated/clients/cognito-identity/index.js"
+      },
+      "./ecs": {
+        "types": "./dist/generated/clients/ecs/index.d.ts",
+        "default": "./dist/generated/clients/ecs/index.js"
+      },
+      "./kms": {
+        "types": "./dist/generated/clients/kms/index.d.ts",
+        "default": "./dist/generated/clients/kms/index.js"
+      },
+      "./scheduler": {
+        "types": "./dist/generated/clients/scheduler/index.d.ts",
+        "default": "./dist/generated/clients/scheduler/index.js"
+      },
+      "./cloudwatch": {
+        "types": "./dist/generated/clients/cloudwatch/index.d.ts",
+        "default": "./dist/generated/clients/cloudwatch/index.js"
+      },
+      "./dynamodb": {
+        "types": "./dist/generated/clients/dynamodb/index.d.ts",
+        "default": "./dist/generated/clients/dynamodb/index.js"
+      },
+      "./rds": {
+        "types": "./dist/generated/clients/rds/index.d.ts",
+        "default": "./dist/generated/clients/rds/index.js"
+      },
+      "./s3": {
+        "types": "./dist/generated/clients/s3/index.d.ts",
+        "default": "./dist/generated/clients/s3/index.js"
+      },
       "./iam": {
         "types": "./dist/generated/clients/iam/index.d.ts",
         "default": "./dist/generated/clients/iam/index.js"
@@ -126,6 +167,10 @@
       "./sqs": {
         "types": "./dist/generated/clients/sqs/index.d.ts",
         "default": "./dist/generated/clients/sqs/index.js"
+      },
+      "./sns": {
+        "types": "./dist/generated/clients/sns/index.d.ts",
+        "default": "./dist/generated/clients/sns/index.js"
       },
       "./lambda": {
         "types": "./dist/generated/clients/lambda/index.d.ts",

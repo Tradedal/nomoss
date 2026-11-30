@@ -33,6 +33,8 @@ export const AwsXmlDocument = Schema.String.pipe(
 function parseDocument(text: string): unknown {
   const parser = new XMLParser({
     parseTagValue: false,
+    ignoreAttributes: false,
+    attributeNamePrefix: "@_",
     trimValues: false,
     removeNSPrefix: true,
   });

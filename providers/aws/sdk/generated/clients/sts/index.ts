@@ -2,71 +2,341 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
 import { AwsClient } from "@nomoss/aws";
-import type {
-  AwsQueryOperation,
-  AwsServiceDefinition,
-} from "@nomoss/aws/model";
-import { Effect, Schema } from "effect";
+import { awsQueryForm, awsQueryOutput } from "@nomoss/aws/http-operation";
+import type { AwsServiceDefinition } from "@nomoss/aws/model";
+import * as Fx from "effect";
+import { Schema } from "effect";
 
-export const PolicyDescriptorType = Schema.StructWithRest(
-  Schema.Struct({
-    arn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(2048).annotate({
-            expected: "a string with at most 2048 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-          }),
-        ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "PolicyDescriptorType" });
+export type PolicyDescriptorType = { readonly arn?: string };
 
-export type PolicyDescriptorType = typeof PolicyDescriptorType.Type;
-
-export const Tag = Schema.StructWithRest(
-  Schema.Struct({
-    Key: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
+export const PolicyDescriptorType = Schema.Struct({
+  arn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(20).annotate({
+        expected: "a string with at least 20 code points",
       }),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
         }),
       )
       .check(
         Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          new globalThis.RegExp(
+            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+            "u",
+          ),
         ).annotate({
           expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
         }),
       ),
-    Value: Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
+  ),
+}).annotate({ identifier: "PolicyDescriptorType" });
+
+export type Tag = { readonly Key: string; readonly Value: string };
+
+export const Tag = Schema.Struct({
+  Key: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(128).annotate({
+        expected: "a string with at most 128 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+      }),
+    ),
+  Value: Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$", "u"),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$",
+      }),
+    ),
+}).annotate({ identifier: "Tag" });
+
+export type ProvidedContext = {
+  readonly ProviderArn?: string;
+  readonly ContextAssertion?: string;
+};
+
+export const ProvidedContext = Schema.Struct({
+  ProviderArn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(20).annotate({
+        expected: "a string with at least 20 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+        }),
+      ),
+  ),
+  ContextAssertion: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(4).annotate({
+        expected: "a string with at least 4 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    ),
+  ),
+}).annotate({ identifier: "ProvidedContext" });
+
+export type Credentials = {
+  readonly AccessKeyId: string;
+  readonly SecretAccessKey: string;
+  readonly SessionToken: string;
+  readonly Expiration: string;
+};
+
+export const Credentials = Schema.Struct({
+  AccessKeyId: Schema.String.check(
+    Schema.isMinCodePoints(16).annotate({
+      expected: "a string with at least 16 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(128).annotate({
+        expected: "a string with at most 128 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(new globalThis.RegExp("^[\\w]*$", "u")).annotate({
+        expected: "a string matching the RegExp ^[\\w]*$",
+      }),
+    ),
+  SecretAccessKey: Schema.String.annotate({ format: "password" }),
+  SessionToken: Schema.String,
+  Expiration: Schema.String.annotate({ format: "date-time" }),
+}).annotate({ identifier: "Credentials" });
+
+export type AssumedRoleUser = {
+  readonly AssumedRoleId: string;
+  readonly Arn: string;
+};
+
+export const AssumedRoleUser = Schema.Struct({
+  AssumedRoleId: Schema.String.check(
+    Schema.isMinCodePoints(2).annotate({
+      expected: "a string with at least 2 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(193).annotate({
+        expected: "a string with at most 193 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@:-]*$", "u")).annotate({
+        expected: "a string matching the RegExp ^[\\w+=,.@:-]*$",
+      }),
+    ),
+  Arn: Schema.String.check(
+    Schema.isMinCodePoints(20).annotate({
+      expected: "a string with at least 20 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+      }),
+    ),
+}).annotate({ identifier: "AssumedRoleUser" });
+
+export type AssumeRoleRequest = {
+  readonly RoleArn: string;
+  readonly RoleSessionName: string;
+  readonly PolicyArns?: globalThis.ReadonlyArray<PolicyDescriptorType>;
+  readonly Policy?: string;
+  readonly DurationSeconds?: number;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+  readonly TransitiveTagKeys?: globalThis.ReadonlyArray<string>;
+  readonly ExternalId?: string;
+  readonly SerialNumber?: string;
+  readonly TokenCode?: string;
+  readonly SourceIdentity?: string;
+  readonly ProvidedContexts?: globalThis.ReadonlyArray<ProvidedContext>;
+  readonly MinimumSessionTokenSize?: number;
+};
+
+export const AssumeRoleRequest = Schema.Struct({
+  RoleArn: Schema.String.check(
+    Schema.isMinCodePoints(20).annotate({
+      expected: "a string with at least 20 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+      }),
+    ),
+  RoleSessionName: Schema.String.check(
+    Schema.isMinCodePoints(2).annotate({
+      expected: "a string with at least 2 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(64).annotate({
+        expected: "a string with at most 64 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]*$", "u")).annotate({
+        expected: "a string matching the RegExp ^[\\w+=,.@-]*$",
+      }),
+    ),
+  PolicyArns: Schema.optionalKey(Schema.Array(PolicyDescriptorType)),
+  Policy: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isPattern(
+        new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$", "u"),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+      }),
+    ),
+  ),
+  DurationSeconds: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(900).annotate({
+        expected: "a value greater than or equal to 900",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(43200).annotate({
+        expected: "a value less than or equal to 43200",
+      }),
+    ),
+  ),
+  Tags: Schema.optionalKey(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+  ),
+  TransitiveTagKeys: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
+    )
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+  ),
+  ExternalId: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(2).annotate({
+        expected: "a string with at least 2 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(1224).annotate({
+          expected: "a string with at most 1224 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("^[\\w+=,.@:\\/-]*$", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp ^[\\w+=,.@:\\/-]*$",
+        }),
+      ),
+  ),
+  SerialNumber: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(9).annotate({
+        expected: "a string with at least 9 code points",
       }),
     )
       .check(
@@ -76,176 +346,31 @@ export const Tag = Schema.StructWithRest(
       )
       .check(
         Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$", "u"),
+          new globalThis.RegExp("^[\\w+=/:,.@-]*$", "u"),
         ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$",
+          expected: "a string matching the RegExp ^[\\w+=/:,.@-]*$",
         }),
       ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "Tag" });
-
-export type Tag = typeof Tag.Type;
-
-export const ProvidedContext = Schema.StructWithRest(
-  Schema.Struct({
-    ProviderArn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(2048).annotate({
-            expected: "a string with at most 2048 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-          }),
-        ),
-    ),
-    ContextAssertion: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(4).annotate({
-          expected: "a string with at least 4 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "ProvidedContext" });
-
-export type ProvidedContext = typeof ProvidedContext.Type;
-
-export const Credentials = Schema.StructWithRest(
-  Schema.Struct({
-    AccessKeyId: Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
+  ),
+  TokenCode: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(6).annotate({
+        expected: "a string with at least 6 code points",
       }),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMaxCodePoints(6).annotate({
+          expected: "a string with at most 6 code points",
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]*$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]*$",
+        Schema.isPattern(new globalThis.RegExp("^[\\d]*$", "u")).annotate({
+          expected: "a string matching the RegExp ^[\\d]*$",
         }),
       ),
-    SecretAccessKey: Schema.String.annotate({ format: "password" }),
-    SessionToken: Schema.String,
-    Expiration: Schema.String.annotate({ format: "date-time" }),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "Credentials" });
-
-export type Credentials = typeof Credentials.Type;
-
-export const AssumedRoleUser = Schema.StructWithRest(
-  Schema.Struct({
-    AssumedRoleId: Schema.String.check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(193).annotate({
-          expected: "a string with at most 193 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.@:-]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.@:-]*$",
-        }),
-      ),
-    Arn: Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-        }),
-      ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-).annotate({ identifier: "AssumedRoleUser" });
-
-export type AssumedRoleUser = typeof AssumedRoleUser.Type;
-
-export const AssumeRoleRequest = Schema.StructWithRest(
-  Schema.Struct({
-    RoleArn: Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-        }),
-      ),
-    RoleSessionName: Schema.String.check(
+  ),
+  SourceIdentity: Schema.optionalKey(
+    Schema.String.check(
       Schema.isMinCodePoints(2).annotate({
         expected: "a string with at least 2 code points",
       }),
@@ -260,13 +385,192 @@ export const AssumeRoleRequest = Schema.StructWithRest(
           { expected: "a string matching the RegExp ^[\\w+=,.@-]*$" },
         ),
       ),
-    PolicyArns: Schema.optionalKey(Schema.Array(PolicyDescriptorType)),
-    Policy: Schema.optionalKey(
-      Schema.String.check(
+  ),
+  ProvidedContexts: Schema.optionalKey(
+    Schema.Array(ProvidedContext)
+      .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
         }),
-      ).check(
+      )
+      .check(
+        Schema.isMaxLength(5).annotate({
+          expected: "a value with a length of at most 5",
+        }),
+      ),
+  ),
+  MinimumSessionTokenSize: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(4096).annotate({
+        expected: "a value less than or equal to 4096",
+      }),
+    ),
+  ),
+});
+
+export type AssumeRoleResponse = {
+  readonly Credentials?: Credentials;
+  readonly AssumedRoleUser?: AssumedRoleUser;
+  readonly PackedPolicySize?: number;
+  readonly SourceIdentity?: string;
+  readonly SessionTokenUtilization?: number;
+  readonly SessionTokenSize?: number;
+};
+
+export const AssumeRoleResponse = Schema.Struct({
+  Credentials: Schema.optionalKey(Credentials),
+  AssumedRoleUser: Schema.optionalKey(AssumedRoleUser),
+  PackedPolicySize: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+  ),
+  SourceIdentity: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(2).annotate({
+        expected: "a string with at least 2 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(64).annotate({
+          expected: "a string with at most 64 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]*$", "u")).annotate(
+          { expected: "a string matching the RegExp ^[\\w+=,.@-]*$" },
+        ),
+      ),
+  ),
+  SessionTokenUtilization: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+  ),
+  SessionTokenSize: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+  ),
+});
+
+export type ExpiredTokenException = { readonly message?: string };
+
+export const ExpiredTokenException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type MalformedPolicyDocumentException = { readonly message?: string };
+
+export const MalformedPolicyDocumentException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type PackedPolicyTooLargeException = { readonly message?: string };
+
+export const PackedPolicyTooLargeException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type RegionDisabledException = { readonly message?: string };
+
+export const RegionDisabledException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type AssumeRoleWithWebIdentityRequest = {
+  readonly RoleArn: string;
+  readonly RoleSessionName: string;
+  readonly WebIdentityToken: string;
+  readonly ProviderId?: string;
+  readonly PolicyArns?: globalThis.ReadonlyArray<PolicyDescriptorType>;
+  readonly Policy?: string;
+  readonly DurationSeconds?: number;
+  readonly MinimumSessionTokenSize?: number;
+};
+
+export const AssumeRoleWithWebIdentityRequest = Schema.Struct({
+  RoleArn: Schema.String.check(
+    Schema.isMinCodePoints(20).annotate({
+      expected: "a string with at least 20 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
+      }),
+    ),
+  RoleSessionName: Schema.String.check(
+    Schema.isMinCodePoints(2).annotate({
+      expected: "a string with at least 2 code points",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(64).annotate({
+        expected: "a string with at most 64 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]*$", "u")).annotate({
+        expected: "a string matching the RegExp ^[\\w+=,.@-]*$",
+      }),
+    ),
+  WebIdentityToken: Schema.String.annotate({ format: "password" })
+    .check(
+      Schema.isMinCodePoints(4).annotate({
+        expected: "a string with at least 4 code points",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(20000).annotate({
+        expected: "a string with at most 20000 code points",
+      }),
+    ),
+  ProviderId: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(4).annotate({
+        expected: "a string with at least 4 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    ),
+  ),
+  PolicyArns: Schema.optionalKey(Schema.Array(PolicyDescriptorType)),
+  Policy: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      )
+      .check(
         Schema.isPattern(
           new globalThis.RegExp(
             "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
@@ -277,280 +581,135 @@ export const AssumeRoleRequest = Schema.StructWithRest(
             "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
         }),
       ),
+  ),
+  DurationSeconds: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(900).annotate({
+        expected: "a value greater than or equal to 900",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(43200).annotate({
+        expected: "a value less than or equal to 43200",
+      }),
     ),
-    DurationSeconds: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(900).annotate({
-          expected: "a value greater than or equal to 900",
+  ),
+  MinimumSessionTokenSize: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(4096).annotate({
+        expected: "a value less than or equal to 4096",
+      }),
+    ),
+  ),
+});
+
+export type AssumeRoleWithWebIdentityResponse = {
+  readonly Credentials?: Credentials;
+  readonly SubjectFromWebIdentityToken?: string;
+  readonly AssumedRoleUser?: AssumedRoleUser;
+  readonly PackedPolicySize?: number;
+  readonly Provider?: string;
+  readonly Audience?: string;
+  readonly SourceIdentity?: string;
+  readonly SessionTokenUtilization?: number;
+  readonly SessionTokenSize?: number;
+};
+
+export const AssumeRoleWithWebIdentityResponse = Schema.Struct({
+  Credentials: Schema.optionalKey(Credentials),
+  SubjectFromWebIdentityToken: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(6).annotate({
+        expected: "a string with at least 6 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(255).annotate({
+        expected: "a string with at most 255 code points",
+      }),
+    ),
+  ),
+  AssumedRoleUser: Schema.optionalKey(AssumedRoleUser),
+  PackedPolicySize: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+  ),
+  Provider: Schema.optionalKey(Schema.String),
+  Audience: Schema.optionalKey(Schema.String),
+  SourceIdentity: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(2).annotate({
+        expected: "a string with at least 2 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(64).annotate({
+          expected: "a string with at most 64 code points",
         }),
-      ).check(
-        Schema.isLessThanOrEqualTo(43200).annotate({
-          expected: "a value less than or equal to 43200",
-        }),
+      )
+      .check(
+        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]*$", "u")).annotate(
+          { expected: "a string matching the RegExp ^[\\w+=,.@-]*$" },
+        ),
       ),
+  ),
+  SessionTokenUtilization: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+  ),
+  SessionTokenSize: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
     ),
-    TransitiveTagKeys: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-          .check(
-            Schema.isMaxCodePoints(128).annotate({
-              expected: "a string with at most 128 code points",
-            }),
-          )
-          .check(
-            Schema.isPattern(
-              new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-            ).annotate({
-              expected:
-                "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
-            }),
-          ),
-      )
-        .check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
-    ),
-    ExternalId: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(2).annotate({
-          expected: "a string with at least 2 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(1224).annotate({
-            expected: "a string with at most 1224 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[\\w+=,.@:\\/-]*$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[\\w+=,.@:\\/-]*$",
-          }),
-        ),
-    ),
-    SerialNumber: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(9).annotate({
-          expected: "a string with at least 9 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[\\w+=/:,.@-]*$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[\\w+=/:,.@-]*$",
-          }),
-        ),
-    ),
-    TokenCode: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(6).annotate({
-          expected: "a string with at least 6 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(6).annotate({
-            expected: "a string with at most 6 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("^[\\d]*$", "u")).annotate({
-            expected: "a string matching the RegExp ^[\\d]*$",
-          }),
-        ),
-    ),
-    SourceIdentity: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(2).annotate({
-          expected: "a string with at least 2 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[\\w+=,.@-]*$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[\\w+=,.@-]*$",
-          }),
-        ),
-    ),
-    ProvidedContexts: Schema.optionalKey(
-      Schema.Array(ProvidedContext)
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
-        ),
-    ),
-    MinimumSessionTokenSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(4096).annotate({
-          expected: "a value less than or equal to 4096",
-        }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
+  ),
+});
+
+export type IDPCommunicationErrorException = { readonly message?: string };
+
+export const IDPCommunicationErrorException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type IDPRejectedClaimException = { readonly message?: string };
+
+export const IDPRejectedClaimException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type InvalidIdentityTokenException = { readonly message?: string };
+
+export const InvalidIdentityTokenException = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+});
+
+export type GetCallerIdentityRequest = { readonly [x: string]: never };
+
+export const GetCallerIdentityRequest = Schema.Record(
+  Schema.String,
+  Schema.Never,
 );
 
-export type AssumeRoleRequest = typeof AssumeRoleRequest.Type;
+export type GetCallerIdentityResponse = {
+  readonly UserId?: string;
+  readonly Account?: string;
+  readonly Arn?: string;
+};
 
-export const AssumeRoleResponse = Schema.StructWithRest(
-  Schema.Struct({
-    Credentials: Schema.optionalKey(Credentials),
-    AssumedRoleUser: Schema.optionalKey(AssumedRoleUser),
-    PackedPolicySize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-    ),
-    SourceIdentity: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(2).annotate({
-          expected: "a string with at least 2 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[\\w+=,.@-]*$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[\\w+=,.@-]*$",
-          }),
-        ),
-    ),
-    SessionTokenUtilization: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-    ),
-    SessionTokenSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type AssumeRoleResponse = typeof AssumeRoleResponse.Type;
-
-export const ExpiredTokenException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type ExpiredTokenException = typeof ExpiredTokenException.Type;
-
-export const MalformedPolicyDocumentException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type MalformedPolicyDocumentException =
-  typeof MalformedPolicyDocumentException.Type;
-
-export const PackedPolicyTooLargeException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type PackedPolicyTooLargeException =
-  typeof PackedPolicyTooLargeException.Type;
-
-export const RegionDisabledException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type RegionDisabledException = typeof RegionDisabledException.Type;
-
-export const AssumeRoleWithWebIdentityRequest = Schema.StructWithRest(
-  Schema.Struct({
-    RoleArn: Schema.String.check(
+export const GetCallerIdentityResponse = Schema.Struct({
+  UserId: Schema.optionalKey(Schema.String),
+  Account: Schema.optionalKey(Schema.String),
+  Arn: Schema.optionalKey(
+    Schema.String.check(
       Schema.isMinCodePoints(20).annotate({
         expected: "a string with at least 20 code points",
       }),
@@ -571,712 +730,8 @@ export const AssumeRoleWithWebIdentityRequest = Schema.StructWithRest(
             "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
         }),
       ),
-    RoleSessionName: Schema.String.check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]*$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]*$" },
-        ),
-      ),
-    WebIdentityToken: Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinCodePoints(4).annotate({
-          expected: "a string with at least 4 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(20000).annotate({
-          expected: "a string with at most 20000 code points",
-        }),
-      ),
-    ProviderId: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(4).annotate({
-          expected: "a string with at least 4 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    ),
-    PolicyArns: Schema.optionalKey(Schema.Array(PolicyDescriptorType)),
-    Policy: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(2048).annotate({
-            expected: "a string with at most 2048 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-          }),
-        ),
-    ),
-    DurationSeconds: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(900).annotate({
-          expected: "a value greater than or equal to 900",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(43200).annotate({
-          expected: "a value less than or equal to 43200",
-        }),
-      ),
-    ),
-    MinimumSessionTokenSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(4096).annotate({
-          expected: "a value less than or equal to 4096",
-        }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type AssumeRoleWithWebIdentityRequest =
-  typeof AssumeRoleWithWebIdentityRequest.Type;
-
-export const AssumeRoleWithWebIdentityResponse = Schema.StructWithRest(
-  Schema.Struct({
-    Credentials: Schema.optionalKey(Credentials),
-    SubjectFromWebIdentityToken: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(6).annotate({
-          expected: "a string with at least 6 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
-    ),
-    AssumedRoleUser: Schema.optionalKey(AssumedRoleUser),
-    PackedPolicySize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-    ),
-    Provider: Schema.optionalKey(Schema.String),
-    Audience: Schema.optionalKey(Schema.String),
-    SourceIdentity: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(2).annotate({
-          expected: "a string with at least 2 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[\\w+=,.@-]*$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[\\w+=,.@-]*$",
-          }),
-        ),
-    ),
-    SessionTokenUtilization: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-    ),
-    SessionTokenSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type AssumeRoleWithWebIdentityResponse =
-  typeof AssumeRoleWithWebIdentityResponse.Type;
-
-export const IDPCommunicationErrorException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type IDPCommunicationErrorException =
-  typeof IDPCommunicationErrorException.Type;
-
-export const IDPRejectedClaimException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type IDPRejectedClaimException = typeof IDPRejectedClaimException.Type;
-
-export const InvalidIdentityTokenException = Schema.StructWithRest(
-  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type InvalidIdentityTokenException =
-  typeof InvalidIdentityTokenException.Type;
-
-export const GetCallerIdentityRequest = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type GetCallerIdentityRequest = typeof GetCallerIdentityRequest.Type;
-
-export const GetCallerIdentityResponse = Schema.StructWithRest(
-  Schema.Struct({
-    UserId: Schema.optionalKey(Schema.String),
-    Account: Schema.optionalKey(Schema.String),
-    Arn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(2048).annotate({
-            expected: "a string with at most 2048 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$",
-          }),
-        ),
-    ),
-  }),
-  [
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ],
-);
-
-export type GetCallerIdentityResponse = typeof GetCallerIdentityResponse.Type;
-
-export const stsQueryShapes: AwsQueryOperation["query"]["shapes"] = {
-  "com.amazonaws.sts#AssumeRoleRequest": {
-    type: "structure",
-    members: {
-      RoleArn: {
-        target: "com.amazonaws.sts#arnType",
-      },
-      RoleSessionName: {
-        target: "com.amazonaws.sts#roleSessionNameType",
-      },
-      PolicyArns: {
-        target: "com.amazonaws.sts#policyDescriptorListType",
-      },
-      Policy: {
-        target: "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType",
-      },
-      DurationSeconds: {
-        target: "com.amazonaws.sts#roleDurationSecondsType",
-      },
-      Tags: {
-        target: "com.amazonaws.sts#tagListType",
-      },
-      TransitiveTagKeys: {
-        target: "com.amazonaws.sts#tagKeyListType",
-      },
-      ExternalId: {
-        target: "com.amazonaws.sts#externalIdType",
-      },
-      SerialNumber: {
-        target: "com.amazonaws.sts#serialNumberType",
-      },
-      TokenCode: {
-        target: "com.amazonaws.sts#tokenCodeType",
-      },
-      SourceIdentity: {
-        target: "com.amazonaws.sts#sourceIdentityType",
-      },
-      ProvidedContexts: {
-        target: "com.amazonaws.sts#ProvidedContextsListType",
-      },
-      MinimumSessionTokenSize: {
-        target: "com.amazonaws.sts#minimumSessionTokenSizeType",
-      },
-    },
-  },
-  "com.amazonaws.sts#AssumeRoleResponse": {
-    type: "structure",
-    members: {
-      Credentials: {
-        target: "com.amazonaws.sts#Credentials",
-      },
-      AssumedRoleUser: {
-        target: "com.amazonaws.sts#AssumedRoleUser",
-      },
-      PackedPolicySize: {
-        target: "com.amazonaws.sts#nonNegativeIntegerType",
-      },
-      SourceIdentity: {
-        target: "com.amazonaws.sts#sourceIdentityType",
-      },
-      SessionTokenUtilization: {
-        target: "com.amazonaws.sts#sessionTokenUtilizationType",
-      },
-      SessionTokenSize: {
-        target: "com.amazonaws.sts#sessionTokenSizeType",
-      },
-    },
-  },
-  "com.amazonaws.sts#arnType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#roleSessionNameType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#policyDescriptorListType": {
-    type: "list",
-    member: {
-      target: "com.amazonaws.sts#PolicyDescriptorType",
-    },
-  },
-  "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#roleDurationSecondsType": {
-    type: "number",
-  },
-  "com.amazonaws.sts#tagListType": {
-    type: "list",
-    member: {
-      target: "com.amazonaws.sts#Tag",
-    },
-  },
-  "com.amazonaws.sts#tagKeyListType": {
-    type: "list",
-    member: {
-      target: "com.amazonaws.sts#tagKeyType",
-    },
-  },
-  "com.amazonaws.sts#externalIdType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#serialNumberType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#tokenCodeType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#sourceIdentityType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#ProvidedContextsListType": {
-    type: "list",
-    member: {
-      target: "com.amazonaws.sts#ProvidedContext",
-    },
-  },
-  "com.amazonaws.sts#minimumSessionTokenSizeType": {
-    type: "number",
-  },
-  "com.amazonaws.sts#Credentials": {
-    type: "structure",
-    members: {
-      AccessKeyId: {
-        target: "com.amazonaws.sts#accessKeyIdType",
-      },
-      SecretAccessKey: {
-        target: "com.amazonaws.sts#accessKeySecretType",
-      },
-      SessionToken: {
-        target: "com.amazonaws.sts#tokenType",
-      },
-      Expiration: {
-        target: "com.amazonaws.sts#dateType",
-      },
-    },
-  },
-  "com.amazonaws.sts#AssumedRoleUser": {
-    type: "structure",
-    members: {
-      AssumedRoleId: {
-        target: "com.amazonaws.sts#assumedRoleIdType",
-      },
-      Arn: {
-        target: "com.amazonaws.sts#arnType",
-      },
-    },
-  },
-  "com.amazonaws.sts#nonNegativeIntegerType": {
-    type: "number",
-  },
-  "com.amazonaws.sts#sessionTokenUtilizationType": {
-    type: "number",
-  },
-  "com.amazonaws.sts#sessionTokenSizeType": {
-    type: "number",
-  },
-  "com.amazonaws.sts#PolicyDescriptorType": {
-    type: "structure",
-    members: {
-      arn: {
-        target: "com.amazonaws.sts#arnType",
-      },
-    },
-  },
-  "com.amazonaws.sts#Tag": {
-    type: "structure",
-    members: {
-      Key: {
-        target: "com.amazonaws.sts#tagKeyType",
-      },
-      Value: {
-        target: "com.amazonaws.sts#tagValueType",
-      },
-    },
-  },
-  "com.amazonaws.sts#tagKeyType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#ProvidedContext": {
-    type: "structure",
-    members: {
-      ProviderArn: {
-        target: "com.amazonaws.sts#arnType",
-      },
-      ContextAssertion: {
-        target: "com.amazonaws.sts#contextAssertionType",
-      },
-    },
-  },
-  "com.amazonaws.sts#accessKeyIdType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#accessKeySecretType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#tokenType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#dateType": {
-    type: "timestamp",
-  },
-  "com.amazonaws.sts#assumedRoleIdType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#tagValueType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#contextAssertionType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#AssumeRoleWithWebIdentityRequest": {
-    type: "structure",
-    members: {
-      RoleArn: {
-        target: "com.amazonaws.sts#arnType",
-      },
-      RoleSessionName: {
-        target: "com.amazonaws.sts#roleSessionNameType",
-      },
-      WebIdentityToken: {
-        target: "com.amazonaws.sts#clientTokenType",
-      },
-      ProviderId: {
-        target: "com.amazonaws.sts#urlType",
-      },
-      PolicyArns: {
-        target: "com.amazonaws.sts#policyDescriptorListType",
-      },
-      Policy: {
-        target: "com.amazonaws.sts#sessionPolicyDocumentType",
-      },
-      DurationSeconds: {
-        target: "com.amazonaws.sts#roleDurationSecondsType",
-      },
-      MinimumSessionTokenSize: {
-        target: "com.amazonaws.sts#minimumSessionTokenSizeType",
-      },
-    },
-  },
-  "com.amazonaws.sts#AssumeRoleWithWebIdentityResponse": {
-    type: "structure",
-    members: {
-      Credentials: {
-        target: "com.amazonaws.sts#Credentials",
-      },
-      SubjectFromWebIdentityToken: {
-        target: "com.amazonaws.sts#webIdentitySubjectType",
-      },
-      AssumedRoleUser: {
-        target: "com.amazonaws.sts#AssumedRoleUser",
-      },
-      PackedPolicySize: {
-        target: "com.amazonaws.sts#nonNegativeIntegerType",
-      },
-      Provider: {
-        target: "com.amazonaws.sts#Issuer",
-      },
-      Audience: {
-        target: "com.amazonaws.sts#Audience",
-      },
-      SourceIdentity: {
-        target: "com.amazonaws.sts#sourceIdentityType",
-      },
-      SessionTokenUtilization: {
-        target: "com.amazonaws.sts#sessionTokenUtilizationType",
-      },
-      SessionTokenSize: {
-        target: "com.amazonaws.sts#sessionTokenSizeType",
-      },
-    },
-  },
-  "com.amazonaws.sts#clientTokenType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#urlType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#sessionPolicyDocumentType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#webIdentitySubjectType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#Issuer": {
-    type: "string",
-  },
-  "com.amazonaws.sts#Audience": {
-    type: "string",
-  },
-  "com.amazonaws.sts#GetCallerIdentityRequest": {
-    type: "structure",
-    members: {},
-  },
-  "com.amazonaws.sts#GetCallerIdentityResponse": {
-    type: "structure",
-    members: {
-      UserId: {
-        target: "com.amazonaws.sts#userIdType",
-      },
-      Account: {
-        target: "com.amazonaws.sts#accountType",
-      },
-      Arn: {
-        target: "com.amazonaws.sts#arnType",
-      },
-    },
-  },
-  "com.amazonaws.sts#userIdType": {
-    type: "string",
-  },
-  "com.amazonaws.sts#accountType": {
-    type: "string",
-  },
-};
-
-export const stsErrors = {
-  ExpiredTokenException: {
-    name: "ExpiredTokenException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "ExpiredTokenException",
-    schema: ExpiredTokenException,
-  },
-  MalformedPolicyDocumentException: {
-    name: "MalformedPolicyDocumentException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "MalformedPolicyDocument",
-    schema: MalformedPolicyDocumentException,
-  },
-  PackedPolicyTooLargeException: {
-    name: "PackedPolicyTooLargeException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "PackedPolicyTooLarge",
-    schema: PackedPolicyTooLargeException,
-  },
-  RegionDisabledException: {
-    name: "RegionDisabledException",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    code: "RegionDisabledException",
-    schema: RegionDisabledException,
-  },
-  IDPCommunicationErrorException: {
-    name: "IDPCommunicationErrorException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "IDPCommunicationError",
-    schema: IDPCommunicationErrorException,
-  },
-  IDPRejectedClaimException: {
-    name: "IDPRejectedClaimException",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    code: "IDPRejectedClaim",
-    schema: IDPRejectedClaimException,
-  },
-  InvalidIdentityTokenException: {
-    name: "InvalidIdentityTokenException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    code: "InvalidIdentityToken",
-    schema: InvalidIdentityTokenException,
-  },
-};
-
-export const assumeRoleErrors = [
-  stsErrors.ExpiredTokenException,
-  stsErrors.MalformedPolicyDocumentException,
-  stsErrors.PackedPolicyTooLargeException,
-  stsErrors.RegionDisabledException,
-];
-
-export const assumeRoleWithWebIdentityErrors = [
-  stsErrors.ExpiredTokenException,
-  stsErrors.IDPCommunicationErrorException,
-  stsErrors.IDPRejectedClaimException,
-  stsErrors.InvalidIdentityTokenException,
-  stsErrors.MalformedPolicyDocumentException,
-  stsErrors.PackedPolicyTooLargeException,
-  stsErrors.RegionDisabledException,
-];
-
-export const getCallerIdentityErrors = [];
-
-export const assumeRoleOperation: AwsQueryOperation & {
-  readonly input: typeof AssumeRoleRequest;
-  readonly output: typeof AssumeRoleResponse;
-} = {
-  name: "AssumeRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  query: {
-    input: "com.amazonaws.sts#AssumeRoleRequest",
-    output: "com.amazonaws.sts#AssumeRoleResponse",
-    shapes: stsQueryShapes,
-  },
-  input: AssumeRoleRequest,
-  output: AssumeRoleResponse,
-  errors: assumeRoleErrors,
-};
-
-export const assumeRoleWithWebIdentityOperation: AwsQueryOperation & {
-  readonly input: typeof AssumeRoleWithWebIdentityRequest;
-  readonly output: typeof AssumeRoleWithWebIdentityResponse;
-} = {
-  name: "AssumeRoleWithWebIdentity",
-  unsigned: true,
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  query: {
-    input: "com.amazonaws.sts#AssumeRoleWithWebIdentityRequest",
-    output: "com.amazonaws.sts#AssumeRoleWithWebIdentityResponse",
-    shapes: stsQueryShapes,
-  },
-  input: AssumeRoleWithWebIdentityRequest,
-  output: AssumeRoleWithWebIdentityResponse,
-  errors: assumeRoleWithWebIdentityErrors,
-};
-
-export const getCallerIdentityOperation: AwsQueryOperation & {
-  readonly input: typeof GetCallerIdentityRequest;
-  readonly output: typeof GetCallerIdentityResponse;
-} = {
-  name: "GetCallerIdentity",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  query: {
-    input: "com.amazonaws.sts#GetCallerIdentityRequest",
-    output: "com.amazonaws.sts#GetCallerIdentityResponse",
-    shapes: stsQueryShapes,
-  },
-  input: GetCallerIdentityRequest,
-  output: GetCallerIdentityResponse,
-  errors: getCallerIdentityErrors,
-};
-
-export const stsOperations = {
-  AssumeRole: assumeRoleOperation,
-  AssumeRoleWithWebIdentity: assumeRoleWithWebIdentityOperation,
-  GetCallerIdentity: getCallerIdentityOperation,
-};
+  ),
+});
 
 export const stsService: AwsServiceDefinition = {
   service: "com.amazonaws.sts#AWSSecurityTokenServiceV20110615",
@@ -1451,12 +906,467 @@ export const stsService: AwsServiceDefinition = {
   xmlNamespace: "https://sts.amazonaws.com/doc/2011-06-15/",
 };
 
-/** The makeSTSClient Effect gives callers access to STS with the region and credentials configured in their AWS runtime. */
-export const makeSTSClient = Effect.gen(function* () {
-  const aws = yield* AwsClient;
+const stsErrors = {
+  ExpiredTokenException: {
+    name: "ExpiredTokenException",
+    code: "ExpiredTokenException",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: ExpiredTokenException,
+  },
+  MalformedPolicyDocumentException: {
+    name: "MalformedPolicyDocumentException",
+    code: "MalformedPolicyDocument",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: MalformedPolicyDocumentException,
+  },
+  PackedPolicyTooLargeException: {
+    name: "PackedPolicyTooLargeException",
+    code: "PackedPolicyTooLarge",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: PackedPolicyTooLargeException,
+  },
+  RegionDisabledException: {
+    name: "RegionDisabledException",
+    code: "RegionDisabledException",
+    fault: "client",
+    httpStatus: 403,
+    retryable: null,
+    schema: RegionDisabledException,
+  },
+  IDPCommunicationErrorException: {
+    name: "IDPCommunicationErrorException",
+    code: "IDPCommunicationError",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: IDPCommunicationErrorException,
+  },
+  IDPRejectedClaimException: {
+    name: "IDPRejectedClaimException",
+    code: "IDPRejectedClaim",
+    fault: "client",
+    httpStatus: 403,
+    retryable: null,
+    schema: IDPRejectedClaimException,
+  },
+  InvalidIdentityTokenException: {
+    name: "InvalidIdentityTokenException",
+    code: "InvalidIdentityToken",
+    fault: "client",
+    httpStatus: 400,
+    retryable: null,
+    schema: InvalidIdentityTokenException,
+  },
+};
 
+const assumeRoleOperation = {
+  name: "AssumeRole",
+  method: "POST",
+  path: "/",
+  headers: {},
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: awsQueryForm(
+      AssumeRoleRequest,
+      "AssumeRole",
+      "2011-06-15",
+      (_value) =>
+        Fx.Array.flatten([
+          [Fx.Tuple.make("RoleArn", String(_value.RoleArn))],
+          [Fx.Tuple.make("RoleSessionName", String(_value.RoleSessionName))],
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.PolicyArns),
+              (_field) =>
+                Fx.Array.match(_field, {
+                  onEmpty: () => [Fx.Tuple.make("PolicyArns", "")],
+                  onNonEmpty: (items) =>
+                    Fx.Array.flatMap(items, (_item1, index1) =>
+                      Fx.Array.flatten([
+                        Fx.Option.getOrElse(
+                          Fx.Option.map(
+                            Fx.Option.fromUndefinedOr(_item1.arn),
+                            (_field) => [
+                              Fx.Tuple.make(
+                                "PolicyArns" +
+                                  "." +
+                                  "member" +
+                                  "." +
+                                  (index1 + 1) +
+                                  "." +
+                                  "arn",
+                                String(_field),
+                              ),
+                            ],
+                          ),
+                          Fx.Array.empty,
+                        ),
+                      ]),
+                    ),
+                }),
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.Policy),
+              (_field) => [Fx.Tuple.make("Policy", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.DurationSeconds),
+              (_field) => [Fx.Tuple.make("DurationSeconds", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
+              Fx.Array.match(_field, {
+                onEmpty: () => [Fx.Tuple.make("Tags", "")],
+                onNonEmpty: (items) =>
+                  Fx.Array.flatMap(items, (_item1, index1) =>
+                    Fx.Array.flatten([
+                      [
+                        Fx.Tuple.make(
+                          "Tags" +
+                            "." +
+                            "member" +
+                            "." +
+                            (index1 + 1) +
+                            "." +
+                            "Key",
+                          String(_item1.Key),
+                        ),
+                      ],
+                      [
+                        Fx.Tuple.make(
+                          "Tags" +
+                            "." +
+                            "member" +
+                            "." +
+                            (index1 + 1) +
+                            "." +
+                            "Value",
+                          String(_item1.Value),
+                        ),
+                      ],
+                    ]),
+                  ),
+              }),
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.TransitiveTagKeys),
+              (_field) =>
+                Fx.Array.match(_field, {
+                  onEmpty: () => [Fx.Tuple.make("TransitiveTagKeys", "")],
+                  onNonEmpty: (items) =>
+                    Fx.Array.flatMap(items, (_item1, index1) => [
+                      Fx.Tuple.make(
+                        "TransitiveTagKeys" +
+                          "." +
+                          "member" +
+                          "." +
+                          (index1 + 1),
+                        String(_item1),
+                      ),
+                    ]),
+                }),
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.ExternalId),
+              (_field) => [Fx.Tuple.make("ExternalId", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.SerialNumber),
+              (_field) => [Fx.Tuple.make("SerialNumber", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.TokenCode),
+              (_field) => [Fx.Tuple.make("TokenCode", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.SourceIdentity),
+              (_field) => [Fx.Tuple.make("SourceIdentity", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.ProvidedContexts),
+              (_field) =>
+                Fx.Array.match(_field, {
+                  onEmpty: () => [Fx.Tuple.make("ProvidedContexts", "")],
+                  onNonEmpty: (items) =>
+                    Fx.Array.flatMap(items, (_item1, index1) =>
+                      Fx.Array.flatten([
+                        Fx.Option.getOrElse(
+                          Fx.Option.map(
+                            Fx.Option.fromUndefinedOr(_item1.ProviderArn),
+                            (_field) => [
+                              Fx.Tuple.make(
+                                "ProvidedContexts" +
+                                  "." +
+                                  "member" +
+                                  "." +
+                                  (index1 + 1) +
+                                  "." +
+                                  "ProviderArn",
+                                String(_field),
+                              ),
+                            ],
+                          ),
+                          Fx.Array.empty,
+                        ),
+                        Fx.Option.getOrElse(
+                          Fx.Option.map(
+                            Fx.Option.fromUndefinedOr(_item1.ContextAssertion),
+                            (_field) => [
+                              Fx.Tuple.make(
+                                "ProvidedContexts" +
+                                  "." +
+                                  "member" +
+                                  "." +
+                                  (index1 + 1) +
+                                  "." +
+                                  "ContextAssertion",
+                                String(_field),
+                              ),
+                            ],
+                          ),
+                          Fx.Array.empty,
+                        ),
+                      ]),
+                    ),
+                }),
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.MinimumSessionTokenSize),
+              (_field) => [
+                Fx.Tuple.make("MinimumSessionTokenSize", String(_field)),
+              ],
+            ),
+            Fx.Array.empty,
+          ),
+        ]),
+    ),
+  },
+  input: AssumeRoleRequest,
+  output: awsQueryOutput(
+    "AssumeRole",
+    Schema.Union([
+      Schema.Literal("").pipe(
+        Schema.decodeTo(
+          Schema.toType(AssumeRoleResponse),
+          Fx.SchemaTransformation.transform({
+            decode: () => ({}),
+            encode: () => "",
+          }),
+        ),
+      ),
+      AssumeRoleResponse.mapFields(
+        Fx.Struct.evolve({
+          PackedPolicySize: (field) =>
+            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
+          SessionTokenUtilization: (field) =>
+            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
+          SessionTokenSize: (field) =>
+            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
+        }),
+      ),
+    ]),
+  ),
+  errors: [
+    stsErrors.ExpiredTokenException,
+    stsErrors.MalformedPolicyDocumentException,
+    stsErrors.PackedPolicyTooLargeException,
+    stsErrors.RegionDisabledException,
+  ],
+} as const;
+
+const assumeRoleWithWebIdentityOperation = {
+  name: "AssumeRoleWithWebIdentity",
+  unsigned: true,
+  method: "POST",
+  path: "/",
+  headers: {},
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: awsQueryForm(
+      AssumeRoleWithWebIdentityRequest,
+      "AssumeRoleWithWebIdentity",
+      "2011-06-15",
+      (_value) =>
+        Fx.Array.flatten([
+          [Fx.Tuple.make("RoleArn", String(_value.RoleArn))],
+          [Fx.Tuple.make("RoleSessionName", String(_value.RoleSessionName))],
+          [Fx.Tuple.make("WebIdentityToken", String(_value.WebIdentityToken))],
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.ProviderId),
+              (_field) => [Fx.Tuple.make("ProviderId", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.PolicyArns),
+              (_field) =>
+                Fx.Array.match(_field, {
+                  onEmpty: () => [Fx.Tuple.make("PolicyArns", "")],
+                  onNonEmpty: (items) =>
+                    Fx.Array.flatMap(items, (_item1, index1) =>
+                      Fx.Array.flatten([
+                        Fx.Option.getOrElse(
+                          Fx.Option.map(
+                            Fx.Option.fromUndefinedOr(_item1.arn),
+                            (_field) => [
+                              Fx.Tuple.make(
+                                "PolicyArns" +
+                                  "." +
+                                  "member" +
+                                  "." +
+                                  (index1 + 1) +
+                                  "." +
+                                  "arn",
+                                String(_field),
+                              ),
+                            ],
+                          ),
+                          Fx.Array.empty,
+                        ),
+                      ]),
+                    ),
+                }),
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.Policy),
+              (_field) => [Fx.Tuple.make("Policy", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.DurationSeconds),
+              (_field) => [Fx.Tuple.make("DurationSeconds", String(_field))],
+            ),
+            Fx.Array.empty,
+          ),
+          Fx.Option.getOrElse(
+            Fx.Option.map(
+              Fx.Option.fromUndefinedOr(_value.MinimumSessionTokenSize),
+              (_field) => [
+                Fx.Tuple.make("MinimumSessionTokenSize", String(_field)),
+              ],
+            ),
+            Fx.Array.empty,
+          ),
+        ]),
+    ),
+  },
+  input: AssumeRoleWithWebIdentityRequest,
+  output: awsQueryOutput(
+    "AssumeRoleWithWebIdentity",
+    Schema.Union([
+      Schema.Literal("").pipe(
+        Schema.decodeTo(
+          Schema.toType(AssumeRoleWithWebIdentityResponse),
+          Fx.SchemaTransformation.transform({
+            decode: () => ({}),
+            encode: () => "",
+          }),
+        ),
+      ),
+      AssumeRoleWithWebIdentityResponse.mapFields(
+        Fx.Struct.evolve({
+          PackedPolicySize: (field) =>
+            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
+          SessionTokenUtilization: (field) =>
+            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
+          SessionTokenSize: (field) =>
+            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
+        }),
+      ),
+    ]),
+  ),
+  errors: [
+    stsErrors.ExpiredTokenException,
+    stsErrors.IDPCommunicationErrorException,
+    stsErrors.IDPRejectedClaimException,
+    stsErrors.InvalidIdentityTokenException,
+    stsErrors.MalformedPolicyDocumentException,
+    stsErrors.PackedPolicyTooLargeException,
+    stsErrors.RegionDisabledException,
+  ],
+} as const;
+
+const getCallerIdentityOperation = {
+  name: "GetCallerIdentity",
+  method: "POST",
+  path: "/",
+  headers: {},
+  idempotencyTokens: [],
+  pagination: {},
+  requestFields: {
+    payload: awsQueryForm(
+      GetCallerIdentityRequest,
+      "GetCallerIdentity",
+      "2011-06-15",
+      (_value) => Fx.Array.flatten([]),
+    ),
+  },
+  input: GetCallerIdentityRequest,
+  output: awsQueryOutput(
+    "GetCallerIdentity",
+    Schema.Union([
+      Schema.Literal("").pipe(
+        Schema.decodeTo(
+          Schema.toType(GetCallerIdentityResponse),
+          Fx.SchemaTransformation.transform({
+            decode: () => ({}),
+            encode: () => "",
+          }),
+        ),
+      ),
+      GetCallerIdentityResponse,
+    ]),
+  ),
+  errors: [],
+} as const;
+
+/** The makeSTSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
+export const makeSTSClient = Fx.Effect.map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(stsService);
-
   return {
     /** Returns a set of temporary security credentials that you can use to access Amazon Web Services resources. These temporary credentials consist of an access key ID, a secret access key, and a security token. Typically, you use AssumeRole within your account or for cross-account access. For a comparison of AssumeRole with other API operations that produce temporary credentials, see Requesting Temporary Security Credentials and Compare STS credentials in the IAM User Guide. */
     assumeRole: bindOperation(assumeRoleOperation),

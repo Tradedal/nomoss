@@ -74,6 +74,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           method: operation.method,
           path: operationPath(operation, hasXmlRequestFields),
           headers: operation.headers,
+          requestChecksum: operation.restXml?.requestChecksum,
           idempotencyTokens: operation.idempotencyTokens,
           pagination: operation.pagination,
         };
@@ -84,25 +85,6 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           ),
         );
       };
-
-      const queryExpression = (
-        { input, output }: NonNullable<AwsOpenApiInvocation["query"]>,
-        shapes: string,
-      ) =>
-        factory.createObjectLiteralExpression([
-          factory.createPropertyAssignment(
-            "input",
-            factory.createStringLiteral(input),
-          ),
-          factory.createPropertyAssignment(
-            "output",
-            factory.createStringLiteral(output),
-          ),
-          factory.createPropertyAssignment(
-            "shapes",
-            factory.createIdentifier(shapes),
-          ),
-        ]);
 
       /**
        * The restXmlExpression helper supplies the success status and query
@@ -119,6 +101,8 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       ) => {
         const successBody = Match.value(response).pipe(
           Match.tag("Document", () => "application/xml"),
+          Match.tag("Text", () => "text/plain"),
+          Match.tag("Stream", () => "stream"),
           Match.tag("Headers", () => "headers"),
           Match.tag("Empty", () => "empty"),
           Match.exhaustive,
@@ -229,7 +213,6 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
         references: {
           readonly response: ts.Expression;
           readonly errors: ts.Expression;
-          readonly queryShapes: string;
         },
         requestFields: Option.Option<ts.Expression>,
         hasXmlRequestFields: boolean,
@@ -237,11 +220,6 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
         const rest = Option.map(
           Option.fromUndefinedOr(operation.rest),
           ({ status, body }) => jsonExpression({ status, body }),
-        );
-
-        const query = Option.map(
-          Option.fromUndefinedOr(operation.query),
-          (wire) => queryExpression(wire, references.queryShapes),
         );
 
         const restXml = Option.map(
@@ -254,7 +232,6 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           {
             rest,
             requestFields,
-            query,
             restXml,
             input: Option.some(factory.createIdentifier(operation.input)),
             output: Option.some(references.response),

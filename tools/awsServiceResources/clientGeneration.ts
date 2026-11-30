@@ -66,21 +66,50 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
       const corrections = yield* SourceCorrections;
       const operations = yield* AwsServiceOperationGeneration;
 
+      const readManifest = Effect.fn("AwsServiceClientGeneration.readManifest")(
+        function* (manifest: string) {
+          const source = yield* fs
+            .readFileString(manifest)
+            .pipe(Effect.flatMap(Schema.decodeEffect(ClientManifest)));
+
+          const { serviceId } = source.smithy;
+          const smithy = yield* sources.readJson(".", source.smithy).pipe(
+            Effect.flatMap((model) =>
+              corrections.applyCorrections(
+                model,
+                source.smithy.corrections ?? [],
+              ),
+            ),
+            Effect.withSpan("codegen.sources.prepare"),
+          );
+
+          yield* Effect.annotateCurrentSpan({
+            "codegen.aws.service": serviceId,
+          });
+
+          const shapes = yield* Schema.decodeUnknownEffect(Schema.JsonObject)(
+            smithy.shapes,
+          );
+          const service = yield* Schema.decodeUnknownEffect(SmithyService)(
+            shapes[serviceId],
+          );
+
+          const serviceName =
+            source.serviceName ?? service.traits["aws.api#service"].sdkId;
+
+          return { source, smithy, serviceName };
+        },
+      );
+
       /**
-       * The generate method returns the published file path. A source verification or module validation
-       * failure leaves the previous client file available to applications.
+       * The generate method returns the published entry file. A failed pin
+       * check or module validation leaves the previous client available.
        */
       const generate = Effect.fn("codegen.aws.client")(function* (
         manifest: string,
-        selection: {
-          readonly operation?: string | undefined;
-          readonly manifestOperations?: boolean;
-        } = {},
+        selection: { readonly manifestOperations?: boolean } = {},
       ) {
-        const source = yield* fs
-          .readFileString(manifest)
-          .pipe(Effect.flatMap(Schema.decodeEffect(ClientManifest)));
-
+        const { source, smithy, serviceName } = yield* readManifest(manifest);
         const { serviceId } = source.smithy;
         const selected = yield* Match.value({
           useManifest: selection.manifestOperations,
@@ -100,32 +129,29 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
           Match.orElse(() => Effect.succeed({ serviceId })),
         );
 
-        const smithy = yield* sources.readJson(".", source.smithy).pipe(
-          Effect.flatMap((model) =>
-            corrections.applyCorrections(
-              model,
-              source.smithy.corrections ?? [],
-            ),
-          ),
-          Effect.withSpan("codegen.sources.prepare"),
-        );
-
-        yield* Effect.annotateCurrentSpan({ "codegen.aws.service": serviceId });
-
-        const shapes = yield* Schema.decodeUnknownEffect(Schema.JsonObject)(
-          smithy.shapes,
-        );
-        const service = yield* Schema.decodeUnknownEffect(SmithyService)(
-          shapes[serviceId],
-        );
-
-        const serviceName =
-          source.serviceName ?? service.traits["aws.api#service"].sdkId;
-
         return yield* operations.publishClient(
           { source: { smithy: selected }, smithy },
           serviceName,
-          selection.operation,
+        );
+      });
+
+      /**
+       * The inspect method returns the validated files for one operation.
+       * The caller can load them while its scope is open without changing
+       * the client that applications import.
+       *
+       * @see AwsServiceOperationGeneration.inspectClient.
+       */
+      const inspect = Effect.fn("codegen.aws.client.inspect")(function* (
+        manifest: string,
+        operation: string,
+      ) {
+        const { source, smithy, serviceName } = yield* readManifest(manifest);
+
+        return yield* operations.inspectClient(
+          { source, smithy },
+          serviceName,
+          operation,
         );
       });
 
@@ -158,7 +184,7 @@ export class AwsServiceClientGeneration extends Context.Service<AwsServiceClient
         return published;
       });
 
-      return { generate, generateBatch };
+      return { generate, generateBatch, inspect };
     }),
   },
 ) {}
