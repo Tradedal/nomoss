@@ -4,9 +4,7 @@ import {
   Data,
   Effect,
   FileSystem,
-  Option,
   Path,
-  Record,
   Schema,
 } from "effect";
 import { awsClientDirectory, awsServiceClients } from "../awsClientPackages.js";
@@ -35,21 +33,6 @@ export class UnregisteredAwsClient extends Data.TaggedError(
     return `No registered AWS client directory for ${this.serviceId}`;
   }
 }
-
-/**
- * The OperationAuthentication schema lets the client emitter distinguish an
- * operation that disables signing from one that inherits service authentication.
- *
- * @see ../../refs/smithy/docs/source-2.0/spec/authentication-traits.rst (auth trait)
- */
-const OperationAuthentication = Schema.Struct({
-  type: Schema.Literal("operation"),
-  traits: Schema.optionalKey(
-    Schema.Struct({
-      "smithy.api#auth": Schema.optionalKey(Schema.Array(Schema.String)),
-    }),
-  ),
-});
 
 /**
  * The AwsServiceOperationGeneration service uses a verified Smithy document
@@ -104,39 +87,13 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         return documents;
       }, Effect.scoped);
 
-      /**
-       * The renderClient service method returns the TypeScript client for
-       * the selected operations. An operation with an empty Smithy auth list
-       * can execute without a signing identity, including during sign-in.
-       *
-       * @see ../../refs/smithy/docs/source-2.0/spec/authentication-traits.rst (auth trait)
-       */
       const renderClient = Effect.fn(
         "AwsServiceOperationGeneration.renderClient",
       )(function* (prepared: AwsServiceOperationSource, serviceName: string) {
         const documents = yield* operationDocuments(prepared);
 
-        const shapes = yield* Schema.decodeUnknownEffect(Schema.JsonObject)(
-          prepared.smithy.shapes,
-        );
-        const namespace = prepared.source.smithy.serviceId.split("#")[0];
-
-        const unsignedOperations = Arr.flatMap(
-          Record.toEntries(shapes),
-          ([id, shape]) =>
-            Schema.decodeUnknownOption(OperationAuthentication)(shape).pipe(
-              Option.filter(
-                (operation) =>
-                  id.startsWith(`${namespace}#`) &&
-                  operation.traits?.["smithy.api#auth"]?.length === 0,
-              ),
-              Option.map(() => id.substring(namespace.length + 1)),
-              Option.toArray,
-            ),
-        );
-
         const source = yield* converter
-          .emitClientModule(documents, serviceName, unsignedOperations)
+          .emitClientModule(documents, serviceName)
           .pipe(Effect.withSpan("codegen.typescript.emitClient"));
 
         return source;

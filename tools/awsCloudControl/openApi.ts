@@ -333,13 +333,22 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             Match.orElse(() => undefined),
           );
 
+          // An operation with @auth([]) can run before the caller has credentials.
+          // Smithy writes an empty security list for that operation. An omitted
+          // list lets the operation inherit the service's requirements.
+          // See refs/smithy/smithy-openapi (OpenApiConverter.addOperationSecurity).
+          const unsigned = Option.liftPredicate(
+            true as const,
+            () => declaration.security?.length === 0,
+          ).pipe(Option.getOrUndefined);
+
           const operation: AwsOpenApiInvocation = {
             hostPrefix: yield* Schema.decodeUnknownEffect(
               Schema.UndefinedOr(Schema.NonEmptyString),
             )(document["x-aws-host-prefix"]),
             description: declaration.description,
             name: operationContract.operationId,
-            unsigned: undefined,
+            unsigned,
 
             method,
             path,

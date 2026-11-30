@@ -1,4 +1,8 @@
-import { AwsServiceDefinition, AwsXmlBindings } from "@nomoss/aws/model";
+import {
+  AwsPagination,
+  AwsServiceDefinition,
+  AwsXmlBindings,
+} from "@nomoss/aws/model";
 import { Schema } from "effect";
 import { ClientOperation } from "../codegen/operationSchemas.js";
 
@@ -32,14 +36,12 @@ export const SmithyDependencies = Schema.Struct({
 export const AwsOpenApiService = AwsServiceDefinition;
 
 /**
- * The AwsOpenApiError schema preserves the AWS error name, status, and retry
- * traits so the client can decode the failure before applying a retry policy.
+ * The AwsOpenApiError schema lets the client find a modeled error by its
+ * shape name or Query code and determine whether the retryable trait applies.
  */
 export const AwsOpenApiError = Schema.Struct({
   name: Identifier,
   code: Schema.optionalKey(Schema.NonEmptyString),
-  fault: Schema.Literals(["client", "server"]),
-  httpStatus: Schema.Int,
   retryable: Schema.NullOr(JsonObject),
 });
 
@@ -77,6 +79,9 @@ export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
     ),
     response: AwsXmlBindings,
     query: Schema.Record(Schema.String, Schema.String),
+    greedyLabelIndex: Schema.optionalKey(
+      Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+    ),
     requestChecksum: Schema.optionalKey(
       Schema.Struct({
         algorithmHeader: Schema.optionalKey(Schema.NonEmptyString),
@@ -152,7 +157,7 @@ export const AwsOpenApiOperation = Schema.Struct({
   operationId: Identifier,
   responses: ClientOperation.fields.responses,
   "x-aws-idempotency-tokens": Schema.Array(Identifier),
-  "x-aws-pagination": JsonObject,
+  "x-aws-pagination": Schema.optionalKey(AwsPagination),
 });
 
 /**
@@ -215,6 +220,6 @@ export interface AwsOpenApiInvocation {
       }
     | undefined;
   readonly idempotencyTokens: ReadonlyArray<string>;
-  readonly pagination: Readonly<Record<string, Schema.Json>>;
+  readonly pagination: typeof AwsPagination.Type | undefined;
   readonly errors: ReadonlyArray<typeof AwsOpenApiError.Type>;
 }

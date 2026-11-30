@@ -1,4 +1,3 @@
-import { AwsPagination } from "@nomoss/aws/model";
 import {
   Array as Arr,
   Context,
@@ -45,8 +44,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
       const openApi = yield* AwsOpenApi;
       const catalogs = yield* OperationCatalogs;
       const xml = yield* AwsRestXmlModelReader;
-
-      const decodePagination = Schema.decodeUnknownOption(AwsPagination);
 
       /**
        * REST JSON structures accept null as an omitted optional member.
@@ -174,17 +171,31 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                         ([, field]) =>
                           field.location === "PAYLOAD" && field.type === "blob",
                       ).pipe(
-                        Option.map(
-                          ([key, field]) =>
-                            [
-                              name,
-                              {
-                                key,
-                                required: field.required === true,
-                                streaming: download && field.streaming === true,
-                              },
-                            ] as const,
-                        ),
+                        Option.map(([key, field]) => {
+                          const encoding = Match.value({
+                            download,
+                            streaming: field.streaming,
+                          }).pipe(
+                            Match.when(
+                              { download: true, streaming: true },
+                              () => "AwsDownloadBody" as const,
+                            ),
+                            Match.when(
+                              { streaming: true },
+                              () => "AwsUploadBody" as const,
+                            ),
+                            Match.orElse(() => undefined),
+                          );
+
+                          return [
+                            name,
+                            {
+                              key,
+                              encoding,
+                              required: field.required === true,
+                            },
+                          ] as const;
+                        }),
                       ),
                     ),
                   ),
@@ -194,9 +205,9 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
         );
 
       /**
-       * Smithy's payload binding distinguishes a byte array from a streamed
-       * output even when OpenAPI represents both as a string. Select the
-       * codec before Effect assigns names and orders declarations.
+       * The binarySchema helper gives a caller a stream for a download.
+       * For an upload, a modeled streaming blob accepts a byte array or a
+       * stream. An ordinary blob accepts bytes.
        *
        * @see Smithy IDL, Streaming (streaming trait)
        * @see Effect Schema guide (Schema representations, code generation)
@@ -206,34 +217,35 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
         {
           key,
           required,
-          streaming,
+          encoding,
         }: {
           readonly key: string;
-          readonly required: boolean;
-          readonly streaming: boolean;
+          readonly required?: boolean;
+          readonly encoding?: "AwsDownloadBody" | "AwsUploadBody" | undefined;
         },
       ): SchemaRepresentation.Representation => {
         const bytes = SchemaRepresentation.toRepresentation(
           Schema.Uint8Array.ast,
         ).representation;
 
-        const download: SchemaRepresentation.Declaration = {
-          _tag: "Declaration",
-          checks: [],
-          typeParameters: [],
-          annotations: {
-            toCode: () => ({
-              runtime: "AwsDownloadBody",
-              Type: "typeof AwsDownloadBody.Type",
-              importDeclarations: [
-                'import { AwsDownloadBody } from "@nomoss/aws/http-operation"',
-              ],
+        const type = Match.value(encoding).pipe(
+          Match.when(
+            Match.string,
+            (name): SchemaRepresentation.Declaration => ({
+              _tag: "Declaration",
+              checks: [],
+              typeParameters: [],
+              annotations: {
+                toCode: () => ({
+                  runtime: name,
+                  Type: `typeof ${name}.Type`,
+                  importDeclarations: [
+                    `import { ${name} } from "@nomoss/aws/http-operation"`,
+                  ],
+                }),
+              },
             }),
-          },
-        };
-
-        const type = Match.value(streaming).pipe(
-          Match.when(true, () => download),
+          ),
           Match.orElse(() => bytes),
         );
 
@@ -243,7 +255,13 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               propertySignatures: Arr.map(object.propertySignatures, (field) =>
                 Match.value(field.name === key).pipe(
                   Match.when(true, () =>
-                    Struct.assign(field, { type, isOptional: !required }),
+                    Struct.assign(field, {
+                      type,
+                      isOptional: !Option.getOrElse(
+                        Option.fromUndefinedOr(required),
+                        () => !field.isOptional,
+                      ),
+                    }),
                   ),
                   Match.orElse(() => field),
                 ),
@@ -259,6 +277,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           protocol: AwsOpenApiDocument["x-aws-service"]["protocol"],
           definitions: JsonSchema.Definitions,
           operations: ReadonlyArray<AwsOpenApiInvocation>,
+          memberTraits: ReturnType<typeof xml.memberTraitsReader>,
         ) {
           const names = Arr.dedupe(
             Arr.flatMap(operations, (operation) => [
@@ -328,12 +347,19 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             ) =>
               Match.value(protocol === "restJson1").pipe(
                 Match.when(true, () => restJsonRepresentation(schema)),
-                Match.orElse(() =>
-                  Option.match(Record.get(payloads, name), {
-                    onNone: () => schema,
-                    onSome: (payload) => binarySchema(schema, payload),
-                  }),
+                Match.when(false, () =>
+                  Record.get(payloads, name).pipe(
+                    Option.orElse(() =>
+                      Arr.findFirst(
+                        Record.toEntries(memberTraits(name) ?? {}),
+                        ([, field]) => field.eventPayload?.type === "blob",
+                      ).pipe(Option.map(([key]) => ({ key }))),
+                    ),
+                    Option.map((payload) => binarySchema(schema, payload)),
+                    Option.getOrElse(() => schema),
+                  ),
                 ),
+                Match.exhaustive,
               );
 
             return {
@@ -357,10 +383,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
        * the same name must resolve to one schema across the client.
        */
       const readClientModel = Effect.fn("AwsClientModelReader.readClientModel")(
-        function* (
-          documents: ReadonlyArray<OpenApiSpecification>,
-          unsignedOperations: ReadonlyArray<string>,
-        ) {
+        function* (documents: ReadonlyArray<OpenApiSpecification>) {
           const providerDocuments = yield* Effect.forEach(
             documents,
             (document) =>
@@ -418,12 +441,14 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
 
           const operations = yield* openApi.bindClientOperations(discovered);
 
+          const memberTraits = xml.memberTraitsReader(definitions);
           const { importedRoots, ...schemas } = yield* readSchemas(
             serviceDefinition.protocol,
             definitions,
             operations,
+            memberTraits,
           );
-          const readDocument = xml.documentReader(definitions, importedRoots);
+          const readDocument = xml.documentReader(memberTraits, importedRoots);
 
           const errors = MutableHashMap.empty<
             string,
@@ -471,12 +496,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                 return Struct.assign(operation, {
                   xml: Option.getOrUndefined(restXml),
                   queryLayout: Option.getOrUndefined(query),
-                  pageable: Option.isSome(
-                    decodePagination(operation.pagination),
-                  ),
-                  unsigned: Option.liftPredicate(true as const, () =>
-                    Arr.contains(unsignedOperations, operation.name),
-                  ).pipe(Option.getOrUndefined),
                 });
               }),
             ),

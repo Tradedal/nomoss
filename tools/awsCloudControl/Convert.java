@@ -8,7 +8,6 @@ import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.TopDownIndex;
 import software.amazon.smithy.model.loader.ModelAssembler;
 import software.amazon.smithy.model.node.Node;
-import software.amazon.smithy.model.node.ObjectNode;
 import software.amazon.smithy.model.shapes.ServiceShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.traits.EndpointTrait;
@@ -37,16 +36,14 @@ public final class Convert {
             .unwrap();
 
     ServiceShape service = model.expectShape(ShapeId.from(args[1]), ServiceShape.class);
-    var routes = AwsJsonOpenApiExtension.compileAddresses(
-        service.findTrait("smithy.rules#endpointRuleSet").orElseThrow().toNode(),
-        service.findTrait("aws.auth#sigv4").orElseThrow().toNode().expectObjectNode()
-            .expectStringMember("name").getValue());
 
     Path directory = Path.of(args[2]);
     Files.createDirectories(directory);
 
     var names = List.of(args).subList(3, args.length);
     var selectedOperations = resolveOperations(model, service, names);
+
+    var routes = AwsJsonOpenApiExtension.compileAddresses(model, service, selectedOperations);
 
     FileManifest output = FileManifest.create(directory);
     for (var operation : selectedOperations) {
@@ -63,7 +60,7 @@ public final class Convert {
    * and refs/smithy/smithy-build FileManifest#writeFile.
    */
   private static String renderOperation(
-      Model model, ServiceShape service, ShapeId operation, ObjectNode routes) {
+      Model model, ServiceShape service, ShapeId operation, Node routes) {
     var selectedBuilder = service.toBuilder().clearResources().operations(List.of(operation))
         .removeTrait("smithy.rules#endpointRuleSet").removeTrait("smithy.rules#endpointBdd")
         .removeTrait("smithy.rules#endpointTests");

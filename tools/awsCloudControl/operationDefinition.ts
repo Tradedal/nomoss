@@ -46,12 +46,9 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       /** The xmlRequestLabelPattern expression changes `{Key+}` to `:Key` for requests with generated codecs. It leaves a literal segment such as `/objects` intact. */
       const xmlRequestLabelPattern = /\{([^}+]+)\+?\}/g;
 
-      const operationPath = (
-        { path, rest }: AwsOpenApiInvocation,
-        hasXmlRequestFields: boolean,
-      ) =>
+      const operationPath = ({ path, rest, restXml }: AwsOpenApiInvocation) =>
         Match.value({
-          xml: hasXmlRequestFields,
+          xml: restXml !== undefined,
           rest: rest !== undefined,
         }).pipe(
           Match.when({ xml: true }, () =>
@@ -63,19 +60,23 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           Match.orElse(() => path),
         );
 
-      const transportProperties = (
-        operation: AwsOpenApiInvocation,
-        hasXmlRequestFields: boolean,
-      ) => {
+      const transportProperties = (operation: AwsOpenApiInvocation) => {
         const metadata = {
           hostPrefix: operation.hostPrefix,
           name: operation.name,
+          greedyLabelIndex: operation.restXml?.greedyLabelIndex,
           unsigned: operation.unsigned,
           method: operation.method,
-          path: operationPath(operation, hasXmlRequestFields),
-          headers: operation.headers,
+          path: operationPath(operation),
+          headers: Option.liftPredicate(
+            operation.headers,
+            (headers) => !Record.isEmptyRecord(headers),
+          ).pipe(Option.getOrUndefined),
           requestChecksum: operation.restXml?.requestChecksum,
-          idempotencyTokens: operation.idempotencyTokens,
+          idempotencyTokens: Option.liftPredicate(
+            operation.idempotencyTokens,
+            Arr.isReadonlyArrayNonEmpty,
+          ).pipe(Option.getOrUndefined),
           pagination: operation.pagination,
         };
 
@@ -87,47 +88,29 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       };
 
       /**
-       * The restXmlExpression helper supplies the success status and query
-       * literals that the shared client uses. The client reads binding names
-       * from this metadata when the operation has no generated request codecs.
-       *
-       * @see AWS REST XML protocol (Supported traits)
-       * @see Effect Struct (assign)
+       * The restXmlExpression helper keeps the modeled reply status separate
+       * from its body kind so a 204 response can still return header values.
+       * Fixed query parameters are applied before signing as required by
+       * refs/smithy/docs/source-2.0/spec/http-bindings.rst (URI pattern).
        */
       const restXmlExpression = (
         { bindings, response }: RestXmlOperation,
-        { successStatus, hasRequestBody }: AwsOpenApiInvocation,
-        hasXmlRequestFields: boolean,
+        { successStatus }: AwsOpenApiInvocation,
       ) => {
         const successBody = Match.value(response).pipe(
           Match.tag("Document", () => "application/xml"),
-          Match.tag("Text", () => "text/plain"),
-          Match.tag("Stream", () => "stream"),
+          Match.tag("Payload", () => "payload"),
+          Match.tag("Stream", "EventStream", () => "stream"),
           Match.tag("Headers", () => "headers"),
           Match.tag("Empty", () => "empty"),
           Match.exhaustive,
         );
 
-        const metadata = {
+        return jsonExpression({
           query: bindings.query,
           successBody,
           status: successStatus,
-          body: hasRequestBody,
-        };
-
-        const contract = Match.value(hasXmlRequestFields).pipe(
-          Match.when(true, () => metadata),
-          Match.orElse(() =>
-            Struct.assign(metadata, {
-              bindings: Record.map(bindings.request, ({ location, name }) => ({
-                location,
-                name,
-              })),
-            }),
-          ),
-        );
-
-        return jsonExpression(contract);
+        });
       };
 
       /**
@@ -211,33 +194,30 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       const declaration = (
         operation: AwsClientModel["operations"][number],
         references: {
+          readonly input: ts.Expression;
           readonly response: ts.Expression;
           readonly errors: ts.Expression;
         },
-        requestFields: Option.Option<ts.Expression>,
-        hasXmlRequestFields: boolean,
+        requestFields: ts.Expression,
       ) => {
         const rest = Option.map(
           Option.fromUndefinedOr(operation.rest),
-          ({ status, body }) => jsonExpression({ status, body }),
+          ({ status }) => jsonExpression({ status }),
         );
 
         const restXml = Option.map(
           Option.fromUndefinedOr(operation.xml),
-          (xml) => restXmlExpression(xml, operation, hasXmlRequestFields),
+          (xml) => restXmlExpression(xml, operation),
         );
 
-        const fields = Struct.assign(
-          transportProperties(operation, hasXmlRequestFields),
-          {
-            rest,
-            requestFields,
-            restXml,
-            input: Option.some(factory.createIdentifier(operation.input)),
-            output: Option.some(references.response),
-            errors: Option.some(references.errors),
-          },
-        );
+        const fields = Struct.assign(transportProperties(operation), {
+          rest,
+          requestFields: Option.some(requestFields),
+          restXml,
+          input: Option.some(references.input),
+          output: Option.some(references.response),
+          errors: Option.some(references.errors),
+        });
 
         const properties = Arr.getSomes(
           Iterable.map(Record.toEntries(fields), ([name, field]) =>

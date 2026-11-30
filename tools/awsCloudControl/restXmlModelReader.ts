@@ -21,10 +21,12 @@ type RestXml = NonNullable<AwsOpenApiInvocation["restXml"]>;
 type XmlMembers = typeof AwsXmlMembers.Type;
 type XmlMemberTraits = XmlMembers[string];
 
-export type XmlPrefixHeaders = readonly [
+type XmlBinding = readonly [
   member: string,
   binding: RestXml["request"][string],
 ];
+
+export type XmlPrefixHeaders = XmlBinding;
 
 export interface XmlSchema {
   readonly ast: SchemaAST.AST;
@@ -41,6 +43,7 @@ export interface XmlMember {
   readonly name: string;
   readonly optional: boolean;
   readonly attribute?: boolean | undefined;
+  readonly eventPayload?: XmlMemberTraits["eventPayload"];
   readonly value: XmlSchema;
 }
 
@@ -104,9 +107,32 @@ const xmlMember = (
     name: member?.name ?? key,
     optional: SchemaAST.isOptional(type),
     attribute: member?.attribute,
+    eventPayload: member?.eventPayload,
     value: xmlChild(schema, type, key, { member }),
   };
 };
+
+/**
+ * The xmlSchemaMember function fails when a Smithy binding names a field
+ * absent from the imported schema. An emitter needs the field's optional
+ * status to find the Effect schema for its value.
+ *
+ * @see Effect SchemaAST (Objects and PropertySignature)
+ * @see Smithy IDL, HTTP bindings (httpPayload trait)
+ */
+export const xmlSchemaMember = (schema: XmlSchema, key: string) =>
+  Result.flatMap(resolveXmlSchema(schema), (schema) =>
+    Match.value(schema.ast).pipe(
+      Match.tag("Objects", ({ propertySignatures }) =>
+        Arr.findFirst(propertySignatures, ({ name }) => name === key),
+      ),
+      Match.orElse(() => Option.none<SchemaAST.PropertySignature>()),
+      Result.fromOption(() =>
+        unsupported(schema.path, `missing XML member ${key}`),
+      ),
+      Result.map((field) => xmlMember(schema, xmlMembers(schema), field)),
+    ),
+  );
 
 type XmlSchemaMatcher<A> = {
   readonly scalar: (text: boolean) => A;
@@ -226,13 +252,20 @@ export const matchXmlSchema = <A>(
 export type XmlRequest =
   | { readonly _tag: "Bindings" }
   | {
+      readonly _tag: "Document";
+      readonly members: ReadonlyArray<string>;
+      readonly contentType: string;
+      readonly root: NonNullable<RestXml["requestXmlRoot"]>;
+      readonly value: XmlSchema;
+    }
+  | {
       readonly _tag: "Payload";
       readonly member: string;
       readonly required: boolean;
       readonly contentType: string;
       readonly encoding:
         | { readonly _tag: "Text" }
-        | { readonly _tag: "Bytes" }
+        | { readonly _tag: "Bytes"; readonly streaming: boolean }
         | {
             readonly _tag: "Document";
             readonly root: NonNullable<RestXml["requestXmlRoot"]>;
@@ -254,9 +287,16 @@ export type XmlResponse =
       readonly prefixHeaders: Option.Option<XmlPrefixHeaders>;
     }
   | {
-      readonly _tag: "Text";
+      readonly _tag: "EventStream";
+      readonly event: XmlMember;
+      readonly contentType: string;
+    }
+  | {
+      readonly _tag: "Payload";
       readonly member: string;
       readonly headers: Readonly<Record<string, string>>;
+      readonly type: "string" | "blob";
+      readonly contentType: string;
     }
   | {
       readonly _tag: "Document";
@@ -291,6 +331,26 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
         );
 
       /**
+       * The memberTraitsReader method gives the compiler and the XML emitter
+       * the same eventPayload trait. The trait tells both consumers that
+       * Records carries bytes even though OpenAPI describes the blob as text.
+       *
+       * @see Smithy JsonSchemaMapper.updateSchema and IDL, Streaming (eventPayload trait)
+       */
+      const memberTraitsReader = (definitions: JsonSchema.Definitions) => {
+        const decode = Schema.decodeUnknownSync(AwsXmlMembers);
+        const componentTraits = Fn.memoize((schema: JsonSchema.JsonSchema) =>
+          Option.map(Option.fromUndefinedOr(schema.awsXmlMembers), decode),
+        );
+
+        return (component: string) =>
+          Record.get(definitions, component).pipe(
+            Option.flatMap(componentTraits),
+            Option.getOrUndefined,
+          );
+      };
+
+      /**
        * The documentReader method takes the component name from the operation
        * so it can find XML traits for the root. Effect assigns identifiers to
        * referenced components, and those identifiers locate the traits for
@@ -299,23 +359,12 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
        * @see Smithy JsonSchemaMapper.updateSchema and MemberShape.getMemberTrait
        * @see Effect SchemaRepresentation.fromJsonSchemaMultiDocument
        */
-      const documentReader = (
-        definitions: JsonSchema.Definitions,
-        roots: Readonly<Record<string, SchemaAST.AST>>,
-      ) => {
-        const decode = Schema.decodeUnknownSync(AwsXmlMembers);
-        const componentTraits = Fn.memoize((schema: JsonSchema.JsonSchema) =>
-          Option.map(Option.fromUndefinedOr(schema.awsXmlMembers), decode),
-        );
-        const traits = (component: string) =>
-          Record.get(definitions, component).pipe(
-            Option.flatMap(componentTraits),
-            Option.getOrUndefined,
-          );
-
-        return (
-          component: string,
-        ): Result.Result<XmlSchema, UnsupportedRestXml> =>
+      const documentReader =
+        (
+          traits: ReturnType<typeof memberTraitsReader>,
+          roots: Readonly<Record<string, SchemaAST.AST>>,
+        ) =>
+        (component: string): Result.Result<XmlSchema, UnsupportedRestXml> =>
           Record.get(roots, component).pipe(
             Result.fromOption(() =>
               unsupported(component, "missing XML component"),
@@ -328,21 +377,6 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
               parents: HashSet.empty<SchemaAST.AST>(),
             })),
           );
-      };
-
-      const documentMember = (schema: XmlSchema, key: string) =>
-        Result.flatMap(resolveXmlSchema(schema), (schema) =>
-          Match.value(schema.ast).pipe(
-            Match.tag("Objects", ({ propertySignatures }) =>
-              Arr.findFirst(propertySignatures, ({ name }) => name === key),
-            ),
-            Match.orElse(() => Option.none<SchemaAST.PropertySignature>()),
-            Result.fromOption(() =>
-              unsupported(schema.path, `missing XML member ${key}`),
-            ),
-            Result.map((field) => xmlMember(schema, xmlMembers(schema), field)),
-          ),
-        );
 
       const readRequest = (
         { name, input, requestMediaType, hasRequestBody }: AwsOpenApiInvocation,
@@ -354,6 +388,13 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
           fields,
           ([, field]) => field.location === "PAYLOAD",
         );
+        const members = Arr.filterMap(fields, ([key, { location }]) =>
+          Result.liftPredicate(
+            key,
+            () => location === "DOCUMENT",
+            Fn.constVoid,
+          ),
+        );
 
         return Option.match(
           Option.all({
@@ -362,18 +403,43 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
           }),
           {
             onNone: () =>
-              Result.succeed(
-                Option.liftPredicate<XmlRequest>(
-                  { _tag: "Bindings" },
-                  () =>
-                    !hasRequestBody &&
-                    Arr.every(fields, ([, { location }]) =>
-                      Arr.contains(
-                        ["LABEL", "QUERY", "HEADER", "PREFIX_HEADERS"],
-                        location,
+              Match.value({
+                requestMediaType,
+                hasRequestBody,
+                empty: Arr.isReadonlyArrayEmpty(members),
+              }).pipe(
+                Match.when(
+                  { requestMediaType: "application/xml", empty: false },
+                  ({ requestMediaType }) =>
+                    Result.gen(function* () {
+                      const root = yield* Result.fromOption(
+                        Option.fromUndefinedOr(bindings.requestXmlRoot),
+                        () => unsupported(name, "missing XML root"),
+                      );
+                      const shape = yield* readDocument(input);
+
+                      return {
+                        _tag: "Document",
+                        members,
+                        contentType: requestMediaType,
+                        root,
+                        value: { ...shape, fields: members },
+                      } satisfies XmlRequest;
+                    }),
+                ),
+                Match.when({ hasRequestBody: false }, () =>
+                  Result.succeed(
+                    Option.liftPredicate<XmlRequest>({ _tag: "Bindings" }, () =>
+                      Arr.every(fields, ([, { location }]) =>
+                        Arr.contains(
+                          ["LABEL", "QUERY", "HEADER", "PREFIX_HEADERS"],
+                          location,
+                        ),
                       ),
-                    ),
-                ).pipe(Option.getOrUndefined),
+                    ).pipe(Option.getOrUndefined),
+                  ),
+                ),
+                Match.orElse(() => Result.succeed(undefined)),
               ),
             onSome: ({ payload: [member, binding], contentType }) => {
               const path = `${name}.${member}`;
@@ -382,16 +448,19 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
                   Result.succeed({ _tag: "Text" } as const),
                 ),
                 Match.when("blob", () =>
-                  Result.succeed({ _tag: "Bytes" } as const),
+                  Result.succeed({
+                    _tag: "Bytes",
+                    streaming: binding.streaming === true,
+                  } as const),
                 ),
-                Match.when("structure", () =>
+                Match.when(Match.is("structure", "union"), () =>
                   Result.gen(function* () {
                     const root = yield* Result.fromOption(
                       Option.fromUndefinedOr(bindings.requestXmlRoot),
                       () => unsupported(path, "missing XML root"),
                     );
                     const document = yield* readDocument(input);
-                    const { value } = yield* documentMember(document, member);
+                    const { value } = yield* xmlSchemaMember(document, member);
 
                     return {
                       _tag: "Document",
@@ -427,8 +496,8 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
 
       /**
        * The readResponseDocument method reads `<LocationConstraint>` at the
-       * root of a GetBucketLocation response. S3 places that one member at
-       * the root, whereas a wrapped response puts its members inside it.
+       * root of a GetBucketLocation response. In a wrapped response, the
+       * members appear inside the root.
        *
        * @see Smithy Amazon S3 customizations, aws.customizations#s3UnwrappedXmlOutput.
        */
@@ -436,29 +505,19 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
         component: string,
         bindings: RestXml,
         headers: Readonly<Record<string, string>>,
-        body: ReadonlyArray<readonly [string, RestXml["response"][string]]>,
+        {
+          members,
+          payload,
+        }: {
+          readonly members: ReadonlyArray<string>;
+          readonly payload: Option.Option<XmlBinding>;
+        },
         readDocument: ReturnType<typeof documentReader>,
         failure: () => UnsupportedRestXml,
       ) =>
         Result.gen(function* () {
-          yield* Result.filterOrFail(
-            Result.succeed(body),
-            Arr.every(
-              ([, { location }]) =>
-                location === "DOCUMENT" || location === "PAYLOAD",
-            ),
-            failure,
-          );
-
           const shape = yield* readDocument(component);
-          const members = Arr.map(body, ([member]) => member);
-
           const unwrapped = bindings.unwrappedXmlOutput === true;
-          const payload = Arr.findFirst(
-            body,
-            ([, binding]) => unwrapped || binding.location === "PAYLOAD",
-          );
-
           const layout = yield* Option.match(payload, {
             onNone: () =>
               Result.succeed<XmlDocumentLayout>({
@@ -466,27 +525,23 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
                 value: { ...shape, fields: members },
               }),
             onSome: ([key, binding]) =>
-              Result.gen(function* () {
-                const isPayload =
-                  members.length === 1 &&
-                  (unwrapped ||
-                    binding.type === "structure" ||
-                    binding.type === "union");
-                const member = yield* Result.filterOrFail(
-                  documentMember(shape, key),
-                  () => isPayload,
+              xmlSchemaMember(shape, key).pipe(
+                Result.filterOrFail(
+                  () =>
+                    members.length === 1 &&
+                    (unwrapped ||
+                      binding.type === "structure" ||
+                      binding.type === "union"),
                   failure,
-                );
-
-                return {
-                  _tag: "Payload",
-                  allowEmpty: unwrapped && member.optional,
-                  member: {
-                    ...member,
-                    name: bindings.outputXmlName,
-                  },
-                } satisfies XmlDocumentLayout;
-              }),
+                ),
+                Result.map(
+                  (member): XmlDocumentLayout => ({
+                    _tag: "Payload",
+                    allowEmpty: unwrapped && member.optional,
+                    member: { ...member, name: bindings.outputXmlName },
+                  }),
+                ),
+              ),
           });
 
           return {
@@ -507,36 +562,33 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
         bindings: RestXml,
         readDocument: ReturnType<typeof documentReader>,
       ) => {
-        const entries = Record.toEntries(bindings.response);
-        const headers = Record.map(
-          Record.filter(
-            bindings.response,
-            ({ location }) => location === "HEADER",
+        const fields = Arr.groupBy(
+          Record.toEntries(bindings.response),
+          ([, { location }]) => location,
+        );
+        const {
+          HEADER = [],
+          PREFIX_HEADERS = [],
+          PAYLOAD = [],
+          DOCUMENT = [],
+          ...unsupportedFields
+        } = fields;
+        const headers = Record.fromEntries(
+          Arr.map(HEADER, ([key, { name }]) => [key, Str.toLowerCase(name)]),
+        );
+        const prefixHeaders = Arr.head(PREFIX_HEADERS);
+        const body = Arr.appendAll(DOCUMENT, PAYLOAD);
+        const payload = Arr.head(PAYLOAD);
+        const mediaType = Arr.head(successMediaTypes).pipe(
+          Option.filter(
+            () => successMediaTypes.length === 1 && output !== null,
           ),
-          ({ name }) => Str.toLowerCase(name),
-        );
-        const prefixHeaders = readPrefixHeaders(bindings.response);
-        const body = Arr.filter(
-          entries,
-          ([, { location }]) =>
-            location !== "HEADER" && location !== "PREFIX_HEADERS",
-        );
-        const payload = Option.liftPredicate(
-          body,
-          (body) => body.length === 1,
-        ).pipe(
-          Option.flatMap(Arr.head),
-          Option.filter(([, { location }]) => location === "PAYLOAD"),
-          Option.map(([member, binding]) => ({ member, binding })),
           Option.getOrUndefined,
         );
 
         const failure = () => {
           const media = Arr.join(successMediaTypes, ", ") || "empty body";
-          const locations = Arr.join(
-            Arr.dedupe(Arr.map(entries, ([, field]) => field.location)),
-            ", ",
-          );
+          const locations = Arr.join(Record.keys(fields), ", ");
 
           return unsupported(
             name,
@@ -545,14 +597,22 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
         };
 
         return Match.value({
+          supported: Record.isEmptyRecord(unsupportedFields),
+          bodyless:
+            Arr.isReadonlyArrayEmpty(successMediaTypes) &&
+            Arr.isReadonlyArrayEmpty(body),
+          mediaType,
           output,
-          mediaCount: successMediaTypes.length,
-          mediaType: Option.getOrUndefined(Arr.head(successMediaTypes)),
-          noBodyBindings: Arr.isReadonlyArrayEmpty(body),
-          noPrefixHeaders: Option.isNone(prefixHeaders),
-          payload,
+          hasPrefixHeaders: Option.isSome(prefixHeaders),
+          hasHeaders: !Record.isEmptyRecord(headers),
+          wholeBody: payload.pipe(
+            Option.filter(() => body.length === 1),
+            Option.map(([member, binding]) => ({ member, binding })),
+            Option.getOrUndefined,
+          ),
         }).pipe(
-          Match.when({ mediaCount: 0, noBodyBindings: true }, () =>
+          Match.when({ supported: false }, () => Result.fail(failure())),
+          Match.when({ bodyless: true }, () =>
             Result.succeed<XmlResponse>(
               Match.value(
                 Record.isEmptyRecord(headers) && Option.isNone(prefixHeaders),
@@ -571,38 +631,58 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
           // See Smithy IDL, Streaming (streaming trait) and HTTP bindings (httpPayload).
           Match.when(
             {
-              mediaCount: 1,
-              output: Match.string,
-              payload: { binding: { type: "blob", streaming: true } },
+              mediaType: Match.string,
+              wholeBody: { binding: { type: "blob", streaming: true } },
             },
-            ({ payload }) =>
+            ({ wholeBody }) =>
               Result.succeed<XmlResponse>({
                 _tag: "Stream",
                 names: headers,
                 prefixHeaders,
-                member: payload.member,
+                member: wholeBody.member,
               }),
           ),
           Match.when(
             {
-              mediaCount: 1,
-              mediaType: "text/plain",
-              noPrefixHeaders: true,
+              mediaType: "application/vnd.amazon.eventstream",
               output: Match.string,
-              payload: { binding: { type: "string" } },
+              hasPrefixHeaders: false,
+              hasHeaders: false,
+              wholeBody: { binding: { type: "union", streaming: true } },
             },
-            ({ payload }) =>
+            ({ output, mediaType, wholeBody }) =>
+              readDocument(output).pipe(
+                Result.flatMap((schema) =>
+                  xmlSchemaMember(schema, wholeBody.member),
+                ),
+                Result.map(
+                  (event): XmlResponse => ({
+                    _tag: "EventStream",
+                    event,
+                    contentType: mediaType,
+                  }),
+                ),
+              ),
+          ),
+          Match.when(
+            {
+              mediaType: Match.string,
+              hasPrefixHeaders: false,
+              wholeBody: { binding: { type: Match.is("string", "blob") } },
+            },
+            ({ wholeBody, mediaType }) =>
               Result.succeed<XmlResponse>({
-                _tag: "Text",
-                member: payload.member,
+                _tag: "Payload",
+                member: wholeBody.member,
                 headers,
+                type: wholeBody.binding.type,
+                contentType: mediaType,
               }),
           ),
           Match.when(
             {
-              mediaCount: 1,
               mediaType: "application/xml",
-              noPrefixHeaders: true,
+              hasPrefixHeaders: false,
               output: Match.string,
             },
             ({ output }) =>
@@ -610,7 +690,18 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
                 output,
                 bindings,
                 headers,
-                body,
+                {
+                  members: Arr.map(body, ([key]) => key),
+                  payload: payload.pipe(
+                    Option.orElse(() =>
+                      Arr.head(DOCUMENT).pipe(
+                        Option.filter(
+                          () => bindings.unwrappedXmlOutput === true,
+                        ),
+                      ),
+                    ),
+                  ),
+                },
                 readDocument,
                 failure,
               ),
@@ -650,7 +741,7 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
           } satisfies RestXmlOperation;
         });
 
-      return { readOperation, documentReader };
+      return { readOperation, documentReader, memberTraitsReader };
     }),
   },
 ) {}

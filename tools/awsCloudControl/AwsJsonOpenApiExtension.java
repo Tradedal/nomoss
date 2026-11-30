@@ -25,12 +25,14 @@ import software.amazon.smithy.jsonschema.Schema;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.HttpBinding;
 import software.amazon.smithy.model.knowledge.HttpBindingIndex;
+import software.amazon.smithy.model.knowledge.PaginatedIndex;
 import software.amazon.smithy.model.knowledge.OperationIndex;
 import software.amazon.smithy.model.node.ArrayNode;
 import software.amazon.smithy.model.node.Node;
 import software.amazon.smithy.model.node.ObjectNode;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ServiceShape;
+import software.amazon.smithy.model.shapes.ShapeId;
 import software.amazon.smithy.model.shapes.StructureShape;
 import software.amazon.smithy.model.traits.ErrorTrait;
 import software.amazon.smithy.model.traits.IdempotencyTokenTrait;
@@ -59,6 +61,10 @@ import software.amazon.smithy.rulesengine.language.evaluation.RuleEvaluator;
 import software.amazon.smithy.rulesengine.language.evaluation.value.EndpointValue;
 import software.amazon.smithy.rulesengine.language.evaluation.value.Value;
 import software.amazon.smithy.rulesengine.language.syntax.Identifier;
+import software.amazon.smithy.rulesengine.traits.ContextIndex;
+import software.amazon.smithy.rulesengine.traits.EndpointRuleSetTrait;
+import software.amazon.smithy.rulesengine.traits.StaticContextParamDefinition;
+import software.amazon.smithy.rulesengine.traits.StaticContextParamsTrait;
 
 /**
  * The AwsJsonOpenApiExtension class registers protocols and metadata mappers
@@ -80,19 +86,59 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       Schema.builder().not(Schema.builder().build()).build();
 
   /**
-   * The compileAddresses method evaluates the service's regional routes
-   * once for the operation documents that share them. The generated table
-   * covers a partition as a whole when every catalogued region agrees.
+   * Operation static context can select a different host for the same region
+   * and mode. Compile one table per distinct context. If the service uses
+   * several contexts, each table identifies the operations that supply it.
    *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (staticContextParams).
+   *
+   * @see ContextIndex#getStaticContextParams
    * @see RuleEvaluator#evaluate(EndpointRuleSet, Map)
    */
-  static ObjectNode compileAddresses(Node rules, String signingName) {
-    var ruleSet = EndpointRuleSet.fromNode(rules);
+  static Node compileAddresses(Model model, ServiceShape service, List<ShapeId> operations) {
+    var ruleSet = service.expectTrait(EndpointRuleSetTrait.class).getEndpointRuleSet();
+    var signingName = service.expectTrait(SigV4Trait.class).getName();
     var partitions = readPartitions().getPartitions();
+    var contextIndex = ContextIndex.of(model);
 
-    return Stream.of(RouteMode.values()).collect(ObjectNode.collectStringKeys(
-        mode -> mode.key,
-        mode -> routesForMode(ruleSet, signingName, mode, partitions)));
+    var operationsByContext =
+        new LinkedHashMap<Map<String, StaticContextParamDefinition>, ArrayNode.Builder>();
+    for (var operationId : operations) {
+      var operation = model.expectShape(operationId);
+      var parameters = contextIndex.getStaticContextParams(operation)
+          .map(StaticContextParamsTrait::getParameters)
+          .orElse(Map.of());
+
+      var operationNames = operationsByContext.computeIfAbsent(
+          parameters, ignored -> ArrayNode.builder());
+      operationNames.withValue(operationId.getName());
+    }
+
+    var sharedContext = operationsByContext.size() == 1;
+    var groupedRoutes = ArrayNode.builder();
+    for (var context : operationsByContext.entrySet()) {
+      var arguments = new HashMap<Identifier, Value>();
+      context.getKey().forEach((name, parameter) ->
+          arguments.put(Identifier.of(name), Value.fromNode(parameter.getValue())));
+
+      var routesByMode = ObjectNode.builder();
+      for (var mode : RouteMode.values()) {
+        var modeRoutes = routesForMode(ruleSet, signingName, mode, partitions, arguments);
+        routesByMode.withMember(mode.key, modeRoutes);
+      }
+
+      var routes = routesByMode.build();
+      if (sharedContext) {
+        return routes;
+      }
+
+      var routeGroup = Node.objectNode()
+          .withMember("operations", context.getValue().build())
+          .withMember("routes", routes);
+      groupedRoutes.withValue(routeGroup);
+    }
+
+    return groupedRoutes.build();
   }
 
   /**
@@ -175,9 +221,10 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    * across partitions. A location entry can name a region or a partition.
    */
   private static ArrayNode routesForMode(
-      EndpointRuleSet rules, String signingName, RouteMode mode, List<Partition> partitions) {
+      EndpointRuleSet rules, String signingName, RouteMode mode, List<Partition> partitions,
+      Map<Identifier, Value> arguments) {
     var grouped = partitions.stream()
-        .flatMap(partition -> partitionRoutes(rules, signingName, mode, partition).stream())
+        .flatMap(partition -> partitionRoutes(rules, signingName, mode, partition, arguments).stream())
         .collect(Collectors.groupingBy(
             RouteLocations::address,
             LinkedHashMap::new,
@@ -195,10 +242,11 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    * individual region names so the client can detect unsupported settings.
    */
   private static List<RouteLocations> partitionRoutes(
-      EndpointRuleSet rules, String signingName, RouteMode mode, Partition partition) {
+      EndpointRuleSet rules, String signingName, RouteMode mode, Partition partition,
+      Map<Identifier, Value> arguments) {
     var regions = partition.getRegions().keySet();
     var grouped = regions.stream()
-        .flatMap(region -> evaluateAddress(rules, signingName, mode, region).stream()
+        .flatMap(region -> evaluateAddress(rules, signingName, mode, region, arguments).stream()
             .map(address -> new RegionalRoute(region, address)))
         .collect(Collectors.groupingBy(
             RegionalRoute::address,
@@ -233,7 +281,8 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    * unsupported signing scheme cannot become a regional route.
    */
   private static Optional<ObjectNode> evaluateAddress(
-      EndpointRuleSet rules, String signingName, RouteMode mode, String region) {
+      EndpointRuleSet rules, String signingName, RouteMode mode, String region,
+      Map<Identifier, Value> staticArguments) {
     var arguments = ruleArguments(rules, mode.builtIns(region));
     var declared = arguments.stream().map(RuleArgument::builtIn).collect(Collectors.toSet());
     if (!mode.acceptsParameters(declared)) {
@@ -241,7 +290,10 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     }
 
     var inputs = arguments.stream().collect(Collectors.toMap(
-        RuleArgument::parameter, RuleArgument::value, (previous, current) -> current));
+        RuleArgument::parameter, RuleArgument::value, (previous, current) -> current, HashMap::new));
+    // Smithy's staticContextParams take precedence over client and built-in values.
+    inputs.putAll(staticArguments);
+
     var result = RuleEvaluator.evaluate(rules, inputs);
     if (!(result instanceof EndpointValue address) || !address.getHeaders().isEmpty()) {
       return Optional.empty();
@@ -585,11 +637,10 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     }
 
     /**
-     * The updateOperation mapper retains retry tokens and continuation
-     * fields so clients can reuse the original input across requests.
-     * REST JSON also needs bindings for members carried outside its body.
-     *
-     * @see OpenApiMapper#updateOperation
+     * Continuation tokens can inherit their member names from the service.
+     * Resolve them through PaginatedIndex#getPaginationInfo so the client can
+     * copy the reply token into the next request. See refs/smithy/docs/source-2.0/spec/behavior-traits.rst
+     * (paginated trait) and smithy-jsonschema JsonSchemaConverter#toPropertyName.
      */
     @Override
     public OperationObject updateOperation(
@@ -600,18 +651,24 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
         String path) {
       var restJson = context.getProtocolTrait() instanceof RestJson1Trait;
       var input = context.getModel().expectShape(shape.getInputShape(), StructureShape.class);
-      var pagination = shape.getTrait(PaginatedTrait.class)
-          .map(Trait::toNode)
-          .orElse(Node.objectNode());
-      var waiters = shape.findTrait("smithy.waiters#waitable")
-          .map(Trait::toNode)
-          .orElse(Node.objectNode());
+      var converter = context.getJsonSchemaConverter();
 
       var result = operation.toBuilder()
-          .putExtension("x-aws-idempotency-tokens",
-              tokenNames(context.getJsonSchemaConverter(), input))
-          .putExtension("x-aws-pagination", pagination)
-          .putExtension("x-aws-waiters", waiters);
+          .putExtension("x-aws-idempotency-tokens", tokenNames(converter, input));
+
+      if (shape.hasTrait(PaginatedTrait.ID)) {
+        var pagination = PaginatedIndex.of(context.getModel())
+            .getPaginationInfo(context.getService(), shape)
+            .orElseThrow(() -> new IllegalArgumentException("Invalid pagination for " + shape.getId()));
+
+        var outputToken = pagination.getOutputTokenMemberPath().stream()
+            .map(converter::toPropertyName)
+            .collect(Collectors.joining("."));
+
+        result.putExtension("x-aws-pagination", Node.objectNode()
+            .withMember("inputToken", converter.toPropertyName(pagination.getInputTokenMember()))
+            .withMember("outputToken", outputToken));
+      }
 
       if (restJson) {
         addRestJsonMetadata(context, shape, result);
@@ -699,20 +756,20 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     @Override
     public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
       var error = context.getShape().getTrait(ErrorTrait.class);
-      return error.map(trait -> builder.putExtension("x-aws-error", metadata(context, trait)))
+
+      return error.map(trait -> builder.putExtension("x-aws-error", metadata(context)))
           .orElse(builder);
     }
 
     /**
-     * The metadata method keeps the Query code and status override on a
-     * modeled error. The runtime uses the retry trait after it identifies
-     * the rejection that AWS returned.
+     * A Query response can identify an error by a code that differs from its
+     * shape name. Preserve that code and the retryable trait for the client;
+     * the response supplies the HTTP status. See refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst
+     * (awsQueryError trait) and refs/smithy/docs/source-2.0/spec/behavior-traits.rst (retryable trait).
      */
-    private static ObjectNode metadata(JsonSchemaMapperContext context, ErrorTrait error) {
+    private static ObjectNode metadata(JsonSchemaMapperContext context) {
       var shape = context.getShape();
       var query = shape.getTrait(AwsQueryErrorTrait.class);
-      var status = query.map(AwsQueryErrorTrait::getHttpResponseCode)
-          .orElseGet(() -> HttpBindingIndex.of(context.getModel()).getResponseCode(shape.getId()));
       var code = query.map(AwsQueryErrorTrait::getCode).map(Node::from);
       var retryable = shape.getTrait(RetryableTrait.class)
           .map(Trait::toNode)
@@ -720,8 +777,6 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
       return Node.objectNodeBuilder()
           .withMember("name", shape.getId().getName())
-          .withMember("fault", error.toNode())
-          .withMember("httpStatus", status)
           .withMember("retryable", retryable)
           .withOptionalMember("code", code)
           .build();

@@ -310,14 +310,13 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
 
         const selectedMetadata = Arr.match(replacementProperties, {
           onEmpty: () => metadata,
-          onNonEmpty: (properties) => {
-            const replacement = {
+          onNonEmpty: (properties) => ({
+            ...metadata,
+            replacement: {
               order: replacementOrder,
               properties,
-            };
-
-            return { ...metadata, replacement };
-          },
+            },
+          }),
         });
 
         const annotation: ResourceSchemaAnnotation =

@@ -1,4 +1,4 @@
-import { Array as Arr, Match } from "effect";
+import { Array as Arr, Match, Option } from "effect";
 import { ts } from "ts-morph";
 
 export const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
@@ -162,9 +162,10 @@ export const yieldAll = (value: ts.Expression) => {
 /**
  * The expressionArrow helper lets codecs return a computed object. Parentheses
  * keep an object literal from becoming the body block of the generated arrow.
+ * Leave the name undefined when the expression needs no parameter.
  */
 export const expressionArrow = (
-  name: string | ts.Identifier,
+  name: string | ts.Identifier | undefined,
   expression: ts.Expression,
 ) => {
   const body = Match.value(expression).pipe(
@@ -175,10 +176,17 @@ export const expressionArrow = (
     Match.orElse((value) => value),
   );
 
+  const parameters = Option.fromUndefinedOr(name).pipe(
+    Option.map((name) =>
+      ts.factory.createParameterDeclaration(undefined, undefined, name),
+    ),
+    Option.toArray,
+  );
+
   return ts.factory.createArrowFunction(
     undefined,
     undefined,
-    [ts.factory.createParameterDeclaration(undefined, undefined, name)],
+    parameters,
     undefined,
     undefined,
     body,

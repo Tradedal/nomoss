@@ -45,6 +45,7 @@
     "./sso": "./generated/clients/sso/index.ts",
     "./sso-oidc": "./generated/clients/sso-oidc/index.ts",
     "./sts": "./generated/clients/sts/index.ts",
+    "./acm": "./generated/clients/acm/index.ts",
     "./cognito-identity": "./generated/clients/cognito-identity/index.ts",
     "./ecs": "./generated/clients/ecs/index.ts",
     "./kms": "./generated/clients/kms/index.ts",
@@ -53,13 +54,44 @@
     "./dynamodb": "./generated/clients/dynamodb/index.ts",
     "./rds": "./generated/clients/rds/index.ts",
     "./s3": "./generated/clients/s3/index.ts",
+    "./s3-control": "./generated/clients/s3-control/index.ts",
     "./iam": "./generated/clients/iam/index.ts",
     "./sqs": "./generated/clients/sqs/index.ts",
     "./sns": "./generated/clients/sns/index.ts",
     "./lambda": "./generated/clients/lambda/index.ts",
     "./apigatewayv2": "./generated/clients/apigatewayv2/index.ts",
     "./cloudcontrol": "./generated/clients/cloudcontrol/index.ts",
-    "./sfn": "./generated/clients/sfn/index.ts"
+    "./sfn": "./generated/clients/sfn/index.ts",
+    "./ssm": "./generated/clients/ssm/index.ts",
+    "./elastic-load-balancing-v2": "./generated/clients/elastic-load-balancing-v2/index.ts",
+    "./pipes": "./generated/clients/pipes/index.ts",
+    "./direct-connect": "./generated/clients/direct-connect/index.ts",
+    "./shield": "./generated/clients/shield/index.ts",
+    "./efs": "./generated/clients/efs/index.ts",
+    "./fsx": "./generated/clients/fsx/index.ts",
+    "./datasync": "./generated/clients/datasync/index.ts",
+    "./storage-gateway": "./generated/clients/storage-gateway/index.ts",
+    "./account": "./generated/clients/account/index.ts",
+    "./identitystore": "./generated/clients/identitystore/index.ts",
+    "./route53resolver": "./generated/clients/route53resolver/index.ts",
+    "./wafv2": "./generated/clients/wafv2/index.ts",
+    "./eks": "./generated/clients/eks/index.ts",
+    "./cloudformation": "./generated/clients/cloudformation/index.ts",
+    "./codebuild": "./generated/clients/codebuild/index.ts",
+    "./codedeploy": "./generated/clients/codedeploy/index.ts",
+    "./codepipeline": "./generated/clients/codepipeline/index.ts",
+    "./route-53": "./generated/clients/route-53/index.ts",
+    "./cloudtrail": "./generated/clients/cloudtrail/index.ts",
+    "./organizations": "./generated/clients/organizations/index.ts",
+    "./config-service": "./generated/clients/config-service/index.ts",
+    "./backup": "./generated/clients/backup/index.ts",
+    "./sso-admin": "./generated/clients/sso-admin/index.ts",
+    "./application-auto-scaling": "./generated/clients/application-auto-scaling/index.ts",
+    "./cloudwatch-logs": "./generated/clients/cloudwatch-logs/index.ts",
+    "./cognito-identity-provider": "./generated/clients/cognito-identity-provider/index.ts",
+    "./ecr": "./generated/clients/ecr/index.ts",
+    "./eventbridge": "./generated/clients/eventbridge/index.ts",
+    "./secrets-manager": "./generated/clients/secrets-manager/index.ts"
   },
   "scripts": {
     "prepack": "tsc --project tsconfig.build.json"
@@ -128,6 +160,10 @@
         "types": "./dist/generated/clients/sts/index.d.ts",
         "default": "./dist/generated/clients/sts/index.js"
       },
+      "./acm": {
+        "types": "./dist/generated/clients/acm/index.d.ts",
+        "default": "./dist/generated/clients/acm/index.js"
+      },
       "./cognito-identity": {
         "types": "./dist/generated/clients/cognito-identity/index.d.ts",
         "default": "./dist/generated/clients/cognito-identity/index.js"
@@ -160,6 +196,10 @@
         "types": "./dist/generated/clients/s3/index.d.ts",
         "default": "./dist/generated/clients/s3/index.js"
       },
+      "./s3-control": {
+        "types": "./dist/generated/clients/s3-control/index.d.ts",
+        "default": "./dist/generated/clients/s3-control/index.js"
+      },
       "./iam": {
         "types": "./dist/generated/clients/iam/index.d.ts",
         "default": "./dist/generated/clients/iam/index.js"
@@ -187,6 +227,126 @@
       "./sfn": {
         "types": "./dist/generated/clients/sfn/index.d.ts",
         "default": "./dist/generated/clients/sfn/index.js"
+      },
+      "./ssm": {
+        "types": "./dist/generated/clients/ssm/index.d.ts",
+        "default": "./dist/generated/clients/ssm/index.js"
+      },
+      "./elastic-load-balancing-v2": {
+        "types": "./dist/generated/clients/elastic-load-balancing-v2/index.d.ts",
+        "default": "./dist/generated/clients/elastic-load-balancing-v2/index.js"
+      },
+      "./pipes": {
+        "types": "./dist/generated/clients/pipes/index.d.ts",
+        "default": "./dist/generated/clients/pipes/index.js"
+      },
+      "./direct-connect": {
+        "types": "./dist/generated/clients/direct-connect/index.d.ts",
+        "default": "./dist/generated/clients/direct-connect/index.js"
+      },
+      "./shield": {
+        "types": "./dist/generated/clients/shield/index.d.ts",
+        "default": "./dist/generated/clients/shield/index.js"
+      },
+      "./efs": {
+        "types": "./dist/generated/clients/efs/index.d.ts",
+        "default": "./dist/generated/clients/efs/index.js"
+      },
+      "./fsx": {
+        "types": "./dist/generated/clients/fsx/index.d.ts",
+        "default": "./dist/generated/clients/fsx/index.js"
+      },
+      "./datasync": {
+        "types": "./dist/generated/clients/datasync/index.d.ts",
+        "default": "./dist/generated/clients/datasync/index.js"
+      },
+      "./storage-gateway": {
+        "types": "./dist/generated/clients/storage-gateway/index.d.ts",
+        "default": "./dist/generated/clients/storage-gateway/index.js"
+      },
+      "./account": {
+        "types": "./dist/generated/clients/account/index.d.ts",
+        "default": "./dist/generated/clients/account/index.js"
+      },
+      "./identitystore": {
+        "types": "./dist/generated/clients/identitystore/index.d.ts",
+        "default": "./dist/generated/clients/identitystore/index.js"
+      },
+      "./route53resolver": {
+        "types": "./dist/generated/clients/route53resolver/index.d.ts",
+        "default": "./dist/generated/clients/route53resolver/index.js"
+      },
+      "./wafv2": {
+        "types": "./dist/generated/clients/wafv2/index.d.ts",
+        "default": "./dist/generated/clients/wafv2/index.js"
+      },
+      "./eks": {
+        "types": "./dist/generated/clients/eks/index.d.ts",
+        "default": "./dist/generated/clients/eks/index.js"
+      },
+      "./cloudformation": {
+        "types": "./dist/generated/clients/cloudformation/index.d.ts",
+        "default": "./dist/generated/clients/cloudformation/index.js"
+      },
+      "./codebuild": {
+        "types": "./dist/generated/clients/codebuild/index.d.ts",
+        "default": "./dist/generated/clients/codebuild/index.js"
+      },
+      "./codedeploy": {
+        "types": "./dist/generated/clients/codedeploy/index.d.ts",
+        "default": "./dist/generated/clients/codedeploy/index.js"
+      },
+      "./codepipeline": {
+        "types": "./dist/generated/clients/codepipeline/index.d.ts",
+        "default": "./dist/generated/clients/codepipeline/index.js"
+      },
+      "./route-53": {
+        "types": "./dist/generated/clients/route-53/index.d.ts",
+        "default": "./dist/generated/clients/route-53/index.js"
+      },
+      "./cloudtrail": {
+        "types": "./dist/generated/clients/cloudtrail/index.d.ts",
+        "default": "./dist/generated/clients/cloudtrail/index.js"
+      },
+      "./organizations": {
+        "types": "./dist/generated/clients/organizations/index.d.ts",
+        "default": "./dist/generated/clients/organizations/index.js"
+      },
+      "./config-service": {
+        "types": "./dist/generated/clients/config-service/index.d.ts",
+        "default": "./dist/generated/clients/config-service/index.js"
+      },
+      "./backup": {
+        "types": "./dist/generated/clients/backup/index.d.ts",
+        "default": "./dist/generated/clients/backup/index.js"
+      },
+      "./sso-admin": {
+        "types": "./dist/generated/clients/sso-admin/index.d.ts",
+        "default": "./dist/generated/clients/sso-admin/index.js"
+      },
+      "./application-auto-scaling": {
+        "types": "./dist/generated/clients/application-auto-scaling/index.d.ts",
+        "default": "./dist/generated/clients/application-auto-scaling/index.js"
+      },
+      "./cloudwatch-logs": {
+        "types": "./dist/generated/clients/cloudwatch-logs/index.d.ts",
+        "default": "./dist/generated/clients/cloudwatch-logs/index.js"
+      },
+      "./cognito-identity-provider": {
+        "types": "./dist/generated/clients/cognito-identity-provider/index.d.ts",
+        "default": "./dist/generated/clients/cognito-identity-provider/index.js"
+      },
+      "./ecr": {
+        "types": "./dist/generated/clients/ecr/index.d.ts",
+        "default": "./dist/generated/clients/ecr/index.js"
+      },
+      "./eventbridge": {
+        "types": "./dist/generated/clients/eventbridge/index.d.ts",
+        "default": "./dist/generated/clients/eventbridge/index.js"
+      },
+      "./secrets-manager": {
+        "types": "./dist/generated/clients/secrets-manager/index.d.ts",
+        "default": "./dist/generated/clients/secrets-manager/index.js"
       }
     }
   }

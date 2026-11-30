@@ -14,6 +14,7 @@ export const awsCredentialClients = [
 
 export const awsServiceClients = [
   ...awsCredentialClients,
+  { service: "acm", serviceId: "com.amazonaws.acm#CertificateManager" },
   {
     service: "cognito-identity",
     serviceId: "com.amazonaws.cognitoidentity#AWSCognitoIdentityService",
@@ -41,6 +42,10 @@ export const awsServiceClients = [
   { service: "rds", serviceId: "com.amazonaws.rds#AmazonRDSv19" },
   { service: "s3", serviceId: "com.amazonaws.s3#AmazonS3" },
   {
+    service: "s3-control",
+    serviceId: "com.amazonaws.s3control#AWSS3ControlServiceV20180820",
+  },
+  {
     service: "iam",
     serviceId: "com.amazonaws.iam#AWSIdentityManagementV20100508",
   },
@@ -59,4 +64,116 @@ export const awsServiceClients = [
     serviceId: "com.amazonaws.cloudcontrol#CloudApiService",
   },
   { service: "sfn", serviceId: "com.amazonaws.sfn#AWSStepFunctions" },
+  { service: "ssm", serviceId: "com.amazonaws.ssm#AmazonSSM" },
+  {
+    service: "elastic-load-balancing-v2",
+    serviceId: "com.amazonaws.elasticloadbalancingv2#ElasticLoadBalancing_v10",
+  },
+  { service: "pipes", serviceId: "com.amazonaws.pipes#Pipes" },
+  {
+    service: "direct-connect",
+    serviceId: "com.amazonaws.directconnect#OvertureService",
+  },
+  { service: "shield", serviceId: "com.amazonaws.shield#AWSShield_20160616" },
+  {
+    service: "efs",
+    serviceId: "com.amazonaws.efs#MagnolioAPIService_v20150201",
+  },
+  {
+    service: "fsx",
+    serviceId: "com.amazonaws.fsx#AWSSimbaAPIService_v20180301",
+  },
+  {
+    service: "datasync",
+    serviceId: "com.amazonaws.datasync#FmrsService",
+  },
+  {
+    service: "storage-gateway",
+    serviceId: "com.amazonaws.storagegateway#StorageGateway_20130630",
+  },
+  {
+    service: "account",
+    serviceId: "com.amazonaws.account#Account",
+  },
+  {
+    service: "identitystore",
+    serviceId: "com.amazonaws.identitystore#AWSIdentityStore",
+  },
+  {
+    service: "route53resolver",
+    serviceId: "com.amazonaws.route53resolver#Route53Resolver",
+  },
+  {
+    service: "wafv2",
+    serviceId: "com.amazonaws.wafv2#AWSWAF_20190729",
+  },
+  {
+    service: "eks",
+    serviceId: "com.amazonaws.eks#AWSWesleyFrontend",
+  },
+  {
+    service: "cloudformation",
+    serviceId: "com.amazonaws.cloudformation#CloudFormation",
+  },
+  {
+    service: "codebuild",
+    serviceId: "com.amazonaws.codebuild#CodeBuild_20161006",
+  },
+  {
+    service: "codedeploy",
+    serviceId: "com.amazonaws.codedeploy#CodeDeploy_20141006",
+  },
+  {
+    service: "codepipeline",
+    serviceId: "com.amazonaws.codepipeline#CodePipeline_20150709",
+  },
+  {
+    service: "route-53",
+    serviceId: "com.amazonaws.route53#AWSDnsV20130401",
+  },
+  {
+    service: "cloudtrail",
+    serviceId: "com.amazonaws.cloudtrail#CloudTrail_20131101",
+  },
+  {
+    service: "organizations",
+    serviceId: "com.amazonaws.organizations#AWSOrganizationsV20161128",
+  },
+  {
+    service: "config-service",
+    serviceId: "com.amazonaws.configservice#StarlingDoveService",
+  },
+  {
+    service: "backup",
+    serviceId: "com.amazonaws.backup#CryoControllerUserManager",
+  },
+  {
+    service: "sso-admin",
+    serviceId: "com.amazonaws.ssoadmin#SWBExternalService",
+  },
+  {
+    service: "application-auto-scaling",
+    serviceId: "com.amazonaws.applicationautoscaling#AnyScaleFrontendService",
+  },
+  {
+    service: "cloudwatch-logs",
+    serviceId: "com.amazonaws.cloudwatchlogs#Logs_20140328",
+  },
+  {
+    service: "cognito-identity-provider",
+    serviceId:
+      "com.amazonaws.cognitoidentityprovider#AWSCognitoIdentityProviderService",
+  },
+  {
+    service: "ecr",
+    serviceId: "com.amazonaws.ecr#AmazonEC2ContainerRegistry_V20150921",
+  },
+  {
+    service: "eventbridge",
+    serviceId: "com.amazonaws.eventbridge#AWSEvents",
+  },
+  {
+    service: "secrets-manager",
+    serviceId: "com.amazonaws.secretsmanager#secretsmanager",
+  },
 ];

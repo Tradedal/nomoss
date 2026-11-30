@@ -236,12 +236,8 @@ export class AwsClientGenerator extends Context.Service<AwsClientGenerator>()(
        * on the service rules because they share one client.
        */
       const emitClientModule = Effect.fn("AwsClientGenerator.emitClientModule")(
-        (
-          documents: ReadonlyArray<OpenApiSpecification>,
-          serviceName: string,
-          unsignedOperations: ReadonlyArray<string> = [],
-        ) =>
-          reader.readClientModel(documents, unsignedOperations).pipe(
+        (documents: ReadonlyArray<OpenApiSpecification>, serviceName: string) =>
+          reader.readClientModel(documents).pipe(
             Effect.flatMap((model) =>
               definition.defineClientModule(serviceName, model),
             ),

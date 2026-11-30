@@ -23,6 +23,7 @@ import software.amazon.smithy.model.shapes.MapShape;
 import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.Shape;
+import software.amazon.smithy.model.traits.EventPayloadTrait;
 import software.amazon.smithy.model.traits.HttpChecksumRequiredTrait;
 import software.amazon.smithy.model.traits.HttpTrait;
 import software.amazon.smithy.model.traits.RequiredTrait;
@@ -383,11 +384,23 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
     var model = context.getModel();
     var output = model.expectShape(operation.getOutputShape());
     var literals = ObjectNode.fromStringMap(pattern.getQueryLiterals());
+
     var requestRoot = payloadMember(request).flatMap(member -> payloadXmlRoot(context, member));
+    if (requestRoot.isEmpty()
+        && request.stream().anyMatch(binding -> binding.getLocation() == HttpBinding.Location.DOCUMENT)) {
+      var input = model.expectShape(operation.getInputShape());
+      requestRoot = Optional.of(xmlRoot(context, input, input.getId().getName()));
+    }
+
     var responseRoot = payloadMember(response)
         .flatMap(member -> payloadXmlRoot(context, member))
         .map(root -> root.expectStringMember("name").getValue())
         .orElseGet(() -> xmlName(output).orElse(output.getId().getName()));
+
+    // Smithy's UriPattern distinguishes a greedy label from an ordinary
+    // label. The SDK only restores slashes within the greedy segment.
+    var greedyLabelIndex = pattern.getGreedyLabel()
+        .map(label -> Node.from(pattern.getSegments().indexOf(label)));
 
     return Node.objectNodeBuilder()
         .withMember("outputXmlName", responseRoot)
@@ -395,6 +408,7 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
         .withMember("response", bindingMetadata(model, response))
         .withMember("query", literals)
         .withOptionalMember("requestXmlRoot", requestRoot)
+        .withOptionalMember("greedyLabelIndex", greedyLabelIndex)
         .withOptionalMember("requestChecksum", requestChecksum(operation, request))
         .withOptionalMember(
             "unwrappedXmlOutput",
@@ -472,15 +486,32 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
       return Optional.empty();
     }
 
-    var name = xmlName(member).or(() -> xmlName(target)).orElse(target.getId().getName());
-    var namespace = member.getTrait(XmlNamespaceTrait.class)
-        .or(() -> target.getTrait(XmlNamespaceTrait.class))
+    return Optional.of(xmlRoot(context, member, target.getId().getName()));
+  }
+
+  /**
+   * The XML body uses the document or payload shape's name by default.
+   * Smithy gives a payload member precedence over its target for xmlName and
+   * xmlNamespace. The service supplies the namespace when neither specifies one.
+   *
+   * See refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlName and xmlNamespace).
+   *
+   * @see Shape#getMemberTrait(Model, Class)
+   */
+  private static ObjectNode xmlRoot(
+      Context<RestXmlTrait> context, Shape traitSource, String defaultName) {
+    var model = context.getModel();
+    var name = traitSource.getMemberTrait(model, XmlNameTrait.class)
+        .map(XmlNameTrait::getValue)
+        .orElse(defaultName);
+
+    var namespace = traitSource.getMemberTrait(model, XmlNamespaceTrait.class)
         .or(() -> context.getService().getTrait(XmlNamespaceTrait.class));
 
-    return Optional.of(Node.objectNodeBuilder()
+    return Node.objectNodeBuilder()
         .withMember("name", name)
         .withOptionalMember("namespace", namespace)
-        .build());
+        .build();
   }
 
   /**
@@ -551,6 +582,12 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
       var flattened = member.getTrait(XmlFlattenedTrait.class).map(trait -> Node.from(true));
       var timestamp = member.getMemberTrait(model, TimestampFormatTrait.class);
 
+      var eventPayload = member.getTrait(EventPayloadTrait.class).map(trait ->
+          Node.objectNodeBuilder()
+              .withMember("type", target.getType().toString())
+              .withMember("root", xmlName(target).orElse(target.getId().getName()))
+              .build());
+
       return Node.objectNodeBuilder()
           .withOptionalMember("name", member.getMemberTrait(model, XmlNameTrait.class))
           .withOptionalMember("attribute", attribute)
@@ -559,6 +596,7 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
           .withOptionalMember("item", itemName)
           .withOptionalMember("map", mapNames)
           .withOptionalMember("timestampFormat", timestamp)
+          .withOptionalMember("eventPayload", eventPayload)
           .build();
     }
 
