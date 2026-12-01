@@ -10,13 +10,23 @@ import {
   ResourceCommandPolicyResolver,
   resourceCommandPolicy,
 } from "../../../src/providers/resourceCommandPolicyLayer.js";
+import { AWSInternetGatewayResourceSchema } from "../generated/resources/ec2/internetgateway.js";
+import { AWSRouteResourceSchema } from "../generated/resources/ec2/route.js";
+import { AWSRouteTableResourceSchema } from "../generated/resources/ec2/routetable.js";
 import { AWSSubnetResourceSchema } from "../generated/resources/ec2/subnet.js";
+import { AWSSubnetRouteTableAssociationResourceSchema } from "../generated/resources/ec2/subnetroutetableassociation.js";
 import { AWSVPCResourceSchema } from "../generated/resources/ec2/vpc.js";
+import { AWSVPCGatewayAttachmentResourceSchema } from "../generated/resources/ec2/vpcgatewayattachment.js";
 import { AWSRoleResourceSchema } from "../generated/resources/iam/role.js";
 import { AWSFunctionResourceSchema } from "../generated/resources/lambda/function.js";
 import { AWSBucketResourceSchema } from "../generated/resources/s3/bucket.js";
+import { makeInternetGatewayManagement } from "./ec2/internetGateway.js";
+import { makeRouteManagement } from "./ec2/route.js";
+import { makeRouteTableManagement } from "./ec2/routeTable.js";
 import { makeSubnetManagement } from "./ec2/subnet.js";
+import { makeSubnetRouteTableAssociationManagement } from "./ec2/subnetRouteTableAssociation.js";
 import { makeVpcManagement } from "./ec2/vpc.js";
+import { makeVpcGatewayAttachmentManagement } from "./ec2/vpcGatewayAttachment.js";
 import { makeIamRoleManagement } from "./iam/role.js";
 import { makeLambdaFunctionManagement } from "./lambda/function.js";
 import { makeS3BucketManagement } from "./s3/bucket.js";
@@ -48,6 +58,17 @@ const definitions = [
   register(AWSBucketResourceSchema, makeS3BucketManagement),
   register(AWSVPCResourceSchema, makeVpcManagement),
   register(AWSSubnetResourceSchema, makeSubnetManagement),
+  register(AWSInternetGatewayResourceSchema, makeInternetGatewayManagement),
+  register(
+    AWSVPCGatewayAttachmentResourceSchema,
+    makeVpcGatewayAttachmentManagement,
+  ),
+  register(AWSRouteResourceSchema, makeRouteManagement),
+  register(AWSRouteTableResourceSchema, makeRouteTableManagement),
+  register(
+    AWSSubnetRouteTableAssociationResourceSchema,
+    makeSubnetRouteTableAssociationManagement,
+  ),
 ];
 
 /**

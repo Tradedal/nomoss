@@ -14,6 +14,7 @@ import {
   Ref,
   Semaphore,
 } from "effect";
+import type { ResourceKey } from "../resource/model.js";
 import { ResourceGraphStore } from "../resource/resourceGraphStore.js";
 import { ResourceStateStore } from "../state/stateStore.js";
 import { ResourceStackName } from "./resourceStackDefinition.js";
@@ -118,6 +119,22 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
 
       const owner = yield* Effect.scope;
       const execution = yield* Semaphore.make(1);
+
+      /**
+       * The requireBefore service method lets a declaration wait for a
+       * prerequisite without reading any of its outputs. Declare both
+       * resources inside Stack before calling it. When both have work, apply
+       * finishes the prerequisite before starting the dependent. Teardown
+       * uses the reverse order.
+       *
+       * @see ../resource/resourceGraphStore.ts (addDependency)
+       */
+      const requireBefore = (
+        source: ResourceKey,
+        target: ResourceKey,
+        reason: string,
+      ) =>
+        graph.addDependency(source, target, { kind: "prerequisite", reason });
 
       const records = yield* Ref.make<
         Option.Option<
@@ -613,6 +630,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
 
       return {
         Stack,
+        requireBefore,
         planPrepared,
         applyPrepared,
         planDestroyPrepared,

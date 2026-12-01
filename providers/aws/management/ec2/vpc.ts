@@ -14,16 +14,14 @@ import {
   ResourceModel,
   type ResourceNode,
 } from "../../../../src/core/resource/model.js";
-import {
-  prepareResourceEntries,
-  reconcileResourceEntries,
-} from "../../../../src/core/resource/resourceEntries.js";
+import { reconcileResourceEntries } from "../../../../src/core/resource/resourceEntries.js";
 import { ResourceLifecycle } from "../../../../src/core/resource/resourceLifecycle.js";
 import {
   AWSVPCOutputsSchema,
   AWSVPCRequestSchema,
   AWSVPCResourceSchema,
 } from "../../generated/resources/ec2/vpc.js";
+import { ec2ResourceTags, ec2TagSpecifications } from "./resourceTags.js";
 
 /**
  * The vpcIdentity schema carries the AWS-assigned ID across stack runs.
@@ -56,8 +54,6 @@ const vpcTag = Schema.Struct({
   Key: Schema.NonEmptyString,
   Value: Schema.String,
 });
-const tagKey = ({ Key }: typeof vpcTag.Type) => Key;
-const sameTag = Schema.toEquivalence(vpcTag);
 const missingVpc = Schema.is(
   Schema.TaggedStruct("AwsServiceError", {
     code: Schema.Literal("InvalidVpcID.NotFound"),
@@ -81,6 +77,7 @@ class InvalidVpcConfiguration extends Data.TaggedError(
 export const makeVpcManagement = Effect.gen(function* () {
   const ec2 = yield* makeEC2Client;
   const model = yield* ResourceModel;
+  const ec2Tags = ec2ResourceTags(ec2, vpcTag);
 
   yield* model.registerOutputsSchema(AWSVPCResourceSchema, AWSVPCOutputsSchema);
 
@@ -223,7 +220,7 @@ export const makeVpcManagement = Effect.gen(function* () {
     const resolvedTenancy = yield* Schema.decodeUnknownEffect(tenancy)(
       InstanceTenancy ?? "default",
     );
-    const tags = yield* prepareResourceEntries("Tags", Tags, tagKey, sameTag);
+    const tags = yield* ec2Tags.prepare(Tags);
     const support = EnableDnsSupport ?? true;
     const hostnames = EnableDnsHostnames ?? false;
 
@@ -352,42 +349,6 @@ export const makeVpcManagement = Effect.gen(function* () {
   });
 
   /**
-   * The configureTags helper removes only tags the previous declaration
-   * owned. Confirmation reads EC2 again to check that writes are visible.
-   *
-   * @see ../../../../src/core/resource/resourceEntries.ts (reconcileResourceEntries)
-   * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateTags and DeleteTags)
-   */
-  const configureTags = (
-    { VpcId }: typeof vpcIdentity.Type,
-    desired: Configuration["tags"],
-    previous: Configuration["tags"],
-  ) =>
-    reconcileResourceEntries(desired, previous, {
-      key: tagKey,
-      equivalent: sameTag,
-      read: readVpc({ VpcId }).pipe(
-        Effect.flatMap(Effect.fromOption),
-        Effect.flatMap(({ Tags }) =>
-          Schema.decodeUnknownEffect(Schema.Array(vpcTag))(Tags ?? []),
-        ),
-      ),
-      write: Effect.fnUntraced(function* (changed, removed) {
-        yield* ec2
-          .deleteTags({ Resources: [VpcId], Tags: removed })
-          .pipe(
-            Effect.when(Effect.succeed(Arr.isReadonlyArrayNonEmpty(removed))),
-          );
-
-        yield* ec2
-          .createTags({ Resources: [VpcId], Tags: changed })
-          .pipe(
-            Effect.when(Effect.succeed(Arr.isReadonlyArrayNonEmpty(changed))),
-          );
-      }),
-    });
-
-  /**
    * The configure helper gives the lifecycle one confirmation for the
    * settings it owns. DNS remains managed when the declaration drops a
    * previously supplied attribute, allowing the policy to restore its default.
@@ -409,10 +370,12 @@ export const makeVpcManagement = Effect.gen(function* () {
       Effect.when(Effect.succeed(manageDns)),
     );
 
-    const tagsMatch = yield* configureTags(
-      observed,
+    const tagsMatch = yield* reconcileResourceEntries(
       desired.tags,
       previous?.tags ?? {},
+      Struct.assign(ec2Tags.forResource(VpcId), {
+        read: readVpc(observed).pipe(ec2Tags.readTags),
+      }),
     );
 
     return (actual: typeof vpcObservation.Type) =>
@@ -454,23 +417,18 @@ export const makeVpcManagement = Effect.gen(function* () {
   const submit = Effect.fn("Vpc.submit")(function* (node: ResourceNode) {
     const desired = yield* prepare(node);
 
-    const tags = Record.values(desired.tags);
     const request = yield* Schema.decodeEffect(Schema.toType(CreateVpcRequest))(
-      Record.filter(
-        {
-          CidrBlock: desired.CidrBlock,
-          Ipv4IpamPoolId: desired.Ipv4IpamPoolId,
-          Ipv4NetmaskLength: desired.Ipv4NetmaskLength,
-          InstanceTenancy: desired.tenancy,
-          TagSpecifications: Option.liftPredicate(
-            tags,
-            Arr.isReadonlyArrayNonEmpty,
-          ).pipe(
-            Option.map((Tags) => [{ ResourceType: "vpc", Tags }]),
-            Option.getOrUndefined,
-          ),
-        },
-        Predicate.isNotUndefined,
+      Struct.assign(
+        Record.filter(
+          {
+            CidrBlock: desired.CidrBlock,
+            Ipv4IpamPoolId: desired.Ipv4IpamPoolId,
+            Ipv4NetmaskLength: desired.Ipv4NetmaskLength,
+            InstanceTenancy: desired.tenancy,
+          },
+          Predicate.isNotUndefined,
+        ),
+        ec2TagSpecifications("vpc", desired.tags),
       ),
     );
 

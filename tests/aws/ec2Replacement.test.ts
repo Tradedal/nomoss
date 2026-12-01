@@ -96,7 +96,8 @@ const transport = Layer.effect(
             );
           }),
           Match.when("CreateSubnet", () => {
-            const subnet = { id: `subnet-${cidr}`, cidr, vpcId };
+            const subnet = { id: `subnet-${vpcId}-${cidr}`, cidr, vpcId };
+
             const conflict =
               cidr === overlappingSubnet &&
               Arr.some(
@@ -225,6 +226,7 @@ it.effect(
     Effect.gen(function* () {
       const stacks = yield* ResourceStackOperations;
       const ec2 = yield* makeEC2Client;
+
       const name = "replace-network";
       const initial = yield* stacks.Stack(
         name,
@@ -239,6 +241,50 @@ it.effect(
       );
 
       const { outputs } = yield* stacks.apply(revised);
+
+      const { Vpcs } = yield* ec2.describeVpcs({});
+      const { Subnets } = yield* ec2.describeSubnets({});
+
+      assert.deepStrictEqual(
+        Vpcs?.map(({ VpcId }) => VpcId),
+        [outputs.vpcId],
+      );
+      assert.deepStrictEqual(
+        Subnets?.map(({ SubnetId, VpcId }) => ({ SubnetId, VpcId })),
+        [{ SubnetId: outputs.subnetId, VpcId: outputs.vpcId }],
+      );
+    }).pipe(Effect.provide(runtime)),
+);
+
+/**
+ * The replacement regression case covers a subnet whose only changed input is
+ * the new ID of its VPC. The subnet must move before the stack retires the
+ * old VPC.
+ *
+ * @see ../../docs/application/resource-operations.md (Replace a resource)
+ */
+it.effect(
+  "An unchanged subnet moves when its VPC reference resolves to a successor",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const ec2 = yield* makeEC2Client;
+
+      const name = "replace-vpc-reference";
+      const initial = yield* stacks.Stack(
+        name,
+        declareNetwork(initialVpc, initialSubnet),
+      );
+
+      yield* stacks.apply(initial);
+
+      const revised = yield* stacks.Stack(
+        name,
+        declareNetwork("10.78.0.0/17", initialSubnet),
+      );
+
+      const { outputs } = yield* stacks.apply(revised);
+
       const { Vpcs } = yield* ec2.describeVpcs({});
       const { Subnets } = yield* ec2.describeSubnets({});
 
@@ -259,6 +305,7 @@ it.effect(
     Effect.gen(function* () {
       const stacks = yield* ResourceStackOperations;
       const ec2 = yield* makeEC2Client;
+
       const name = "correct-subnet-range";
       const initial = yield* stacks.Stack(
         name,
@@ -273,6 +320,7 @@ it.effect(
       );
 
       const failure = yield* stacks.apply(conflict).pipe(Effect.flip);
+
       const afterRejection = yield* ec2.describeSubnets({});
 
       assert.nestedPropertyVal(failure, "cause.code", "InvalidSubnet.Conflict");
@@ -288,6 +336,7 @@ it.effect(
       );
 
       const { outputs: replacement } = yield* stacks.apply(corrected);
+
       const { Subnets } = yield* ec2.describeSubnets({});
 
       assert.notStrictEqual(replacement.subnetId, original.subnetId);

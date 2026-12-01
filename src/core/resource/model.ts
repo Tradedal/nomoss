@@ -472,6 +472,7 @@ export type PlanAction =
       readonly node: ResourceNode;
       readonly current: ResourceNode;
       readonly operations: ReadonlyArray<ResourceOperation>;
+      readonly conditional?: true;
     };
 
 export const PlanAction = Data.taggedEnum<PlanAction>();
