@@ -10,7 +10,7 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-The [AWS generator check](../tools/checkAwsClientGenerator.ts) rejects codec expressions written as source text. It previously accepted a separate EC2 input projection that enumerated struct fields and recursively handled unions beside an existing projection. Extend the check to catch new structural walks it can identify. Reviewers remain responsible for deciding whether a traversal is necessary.
+The [AWS generator check](../tools/checkAwsClientGenerator.ts) rejects codec expressions written as source text and new reads of Effect schema properties and union variants. The check reports the source location and directs contributors to the existing generator hooks. Reviewers remain responsible for detecting traversals the check cannot identify and deciding whether an exception is necessary.
 
 ## Direction
 
@@ -22,11 +22,11 @@ Record exceptions against the specific declaration and operation that need them.
 
 - [x] The [generator workflow](../docs/development/effect-native-development.md#change-a-provider-generator) requires approval before adding a handwritten traversal or a second copy of a binding. The [review checklist](../docs/development/review-remediation-spec.md#aws-generation-and-execution) requires reviewers to inspect those changes independently of the generated result.
 - [x] The [Smithy metadata hook](../tools/awsCloudControl/AwsRestXmlOpenApiProtocol.java) resolves EC2 form key overrides while it reads each member. The [shared schema projection](../tools/awsCloudControl/clientModelReader.ts) applies those names through Effect's `encodeKeys`. Generated `DescribeSubnets` still sends `Filter.1.Value.1` and reads the subnet entries from `subnetSet`.
+- [x] The generator check resolves the property declaration through TypeScript. It accepted the checked-in generator and ordinary operation metadata. A recreated EC2 projection failed at the struct and union access lines, including a destructured access moved into a separate helper.
 
 ## Tasks
 
-- [ ] Add a rule to the [existing generator check](../tools/checkAwsClientGenerator.ts) for new code that enumerates Effect schema property signatures or descends into Effect union variants outside the reviewed projection declarations. Use the EC2 projection as the failing example. The command must exit unsuccessfully and identify the added source location if that walk is restored. Moving the same walk into a new helper must still fail.
-- [ ] Verify that the new rule accepts the remaining shared projection, Effect's public reference resolution, and ordinary selection of input and output roots from an operation catalog. Keep the existing codec source rule active. Review other forms of duplicated discovery against the [review checklist](../docs/development/review-remediation-spec.md#aws-generation-and-execution) when the automated rule cannot determine their purpose.
+The [review checklist](../docs/development/review-remediation-spec.md#aws-generation-and-execution) still covers duplicated discovery that does not read the two Effect schema fields.
 
 ## References
 

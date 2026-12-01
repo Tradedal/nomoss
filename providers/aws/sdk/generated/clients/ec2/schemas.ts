@@ -4,6 +4,250 @@
 import { awsXmlList, awsXmlStruct } from "@nomoss/aws/rest-xml-codecs";
 import { Schema } from "effect";
 
+export type SubnetCidrBlockStateCode =
+  | "associating"
+  | "associated"
+  | "disassociating"
+  | "disassociated"
+  | "failing"
+  | "failed";
+
+export const SubnetCidrBlockStateCode = Schema.Literals([
+  "associating",
+  "associated",
+  "disassociating",
+  "disassociated",
+  "failing",
+  "failed",
+]).annotate({ identifier: "SubnetCidrBlockStateCode" });
+
+export type SubnetCidrBlockState = {
+  readonly State?: SubnetCidrBlockStateCode;
+  readonly StatusMessage?: string;
+};
+
+export const SubnetCidrBlockState = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      State: Schema.optionalKey(SubnetCidrBlockStateCode),
+      StatusMessage: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "SubnetCidrBlockState" }),
+    {
+      State: "state",
+      StatusMessage: "statusMessage",
+    },
+  ),
+);
+
+export type Ipv6AddressAttribute = "public" | "private";
+
+export const Ipv6AddressAttribute = Schema.Literals([
+  "public",
+  "private",
+]).annotate({ identifier: "Ipv6AddressAttribute" });
+
+export type IpSource = "amazon" | "byoip" | "none";
+
+export const IpSource = Schema.Literals(["amazon", "byoip", "none"]).annotate({
+  identifier: "IpSource",
+});
+
+export type SubnetIpv6CidrBlockAssociation = {
+  readonly AssociationId?: string;
+  readonly Ipv6CidrBlock?: string;
+  readonly Ipv6CidrBlockState?: SubnetCidrBlockState;
+  readonly Ipv6AddressAttribute?: Ipv6AddressAttribute;
+  readonly IpSource?: IpSource;
+};
+
+export const SubnetIpv6CidrBlockAssociation = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      AssociationId: Schema.optionalKey(Schema.String),
+      Ipv6CidrBlock: Schema.optionalKey(Schema.String),
+      Ipv6CidrBlockState: Schema.optionalKey(SubnetCidrBlockState),
+      Ipv6AddressAttribute: Schema.optionalKey(Ipv6AddressAttribute),
+      IpSource: Schema.optionalKey(IpSource),
+    }).annotate({ identifier: "SubnetIpv6CidrBlockAssociation" }),
+    {
+      AssociationId: "associationId",
+      Ipv6CidrBlock: "ipv6CidrBlock",
+      Ipv6CidrBlockState: "ipv6CidrBlockState",
+      Ipv6AddressAttribute: "ipv6AddressAttribute",
+      IpSource: "ipSource",
+    },
+  ),
+);
+
+export type Tag = { readonly Key?: string; readonly Value?: string };
+
+export const Tag = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      Key: Schema.optionalKey(Schema.String),
+      Value: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "Tag" }),
+    {
+      Key: "key",
+      Value: "value",
+    },
+  ),
+);
+
+export type HostnameType = "ip-name" | "resource-name";
+
+export const HostnameType = Schema.Literals([
+  "ip-name",
+  "resource-name",
+]).annotate({ identifier: "HostnameType" });
+
+export type PrivateDnsNameOptionsOnLaunch = {
+  readonly HostnameType?: HostnameType;
+  readonly EnableResourceNameDnsARecord?: boolean;
+  readonly EnableResourceNameDnsAAAARecord?: boolean;
+};
+
+export const PrivateDnsNameOptionsOnLaunch = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      HostnameType: Schema.optionalKey(HostnameType),
+      EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
+      EnableResourceNameDnsAAAARecord: Schema.optionalKey(Schema.Boolean),
+    }).annotate({ identifier: "PrivateDnsNameOptionsOnLaunch" }),
+    {
+      HostnameType: "hostnameType",
+      EnableResourceNameDnsARecord: "enableResourceNameDnsARecord",
+      EnableResourceNameDnsAAAARecord: "enableResourceNameDnsAAAARecord",
+    },
+  ),
+);
+
+export type BlockPublicAccessMode =
+  | "off"
+  | "block-bidirectional"
+  | "block-ingress";
+
+export const BlockPublicAccessMode = Schema.Literals([
+  "off",
+  "block-bidirectional",
+  "block-ingress",
+]).annotate({ identifier: "BlockPublicAccessMode" });
+
+export type BlockPublicAccessStates = {
+  readonly InternetGatewayBlockMode?: BlockPublicAccessMode;
+};
+
+export const BlockPublicAccessStates = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      InternetGatewayBlockMode: Schema.optionalKey(BlockPublicAccessMode),
+    }).annotate({ identifier: "BlockPublicAccessStates" }),
+    {
+      InternetGatewayBlockMode: "internetGatewayBlockMode",
+    },
+  ),
+);
+
+export type SubnetState =
+  | "pending"
+  | "available"
+  | "unavailable"
+  | "failed"
+  | "failed-insufficient-capacity";
+
+export const SubnetState = Schema.Literals([
+  "pending",
+  "available",
+  "unavailable",
+  "failed",
+  "failed-insufficient-capacity",
+]).annotate({ identifier: "SubnetState" });
+
+export type Subnet = {
+  readonly AvailabilityZoneId?: string;
+  readonly EnableLniAtDeviceIndex?: number;
+  readonly MapCustomerOwnedIpOnLaunch?: boolean;
+  readonly CustomerOwnedIpv4Pool?: string;
+  readonly OwnerId?: string;
+  readonly AssignIpv6AddressOnCreation?: boolean;
+  readonly Ipv6CidrBlockAssociationSet?: globalThis.ReadonlyArray<SubnetIpv6CidrBlockAssociation>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+  readonly SubnetArn?: string;
+  readonly OutpostArn?: string;
+  readonly EnableDns64?: boolean;
+  readonly Ipv6Native?: boolean;
+  readonly PrivateDnsNameOptionsOnLaunch?: PrivateDnsNameOptionsOnLaunch;
+  readonly BlockPublicAccessStates?: BlockPublicAccessStates;
+  readonly Type?: string;
+  readonly SubnetId?: string;
+  readonly State?: SubnetState;
+  readonly VpcId?: string;
+  readonly CidrBlock?: string;
+  readonly AvailableIpAddressCount?: number;
+  readonly AvailabilityZone?: string;
+  readonly DefaultForAz?: boolean;
+  readonly MapPublicIpOnLaunch?: boolean;
+};
+
+export const Subnet = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      AvailabilityZoneId: Schema.optionalKey(Schema.String),
+      EnableLniAtDeviceIndex: Schema.optionalKey(Schema.Finite),
+      MapCustomerOwnedIpOnLaunch: Schema.optionalKey(Schema.Boolean),
+      CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
+      OwnerId: Schema.optionalKey(Schema.String),
+      AssignIpv6AddressOnCreation: Schema.optionalKey(Schema.Boolean),
+      Ipv6CidrBlockAssociationSet: Schema.optionalKey(
+        awsXmlList(Schema.Array(SubnetIpv6CidrBlockAssociation), "item"),
+      ),
+      Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+      SubnetArn: Schema.optionalKey(Schema.String),
+      OutpostArn: Schema.optionalKey(Schema.String),
+      EnableDns64: Schema.optionalKey(Schema.Boolean),
+      Ipv6Native: Schema.optionalKey(Schema.Boolean),
+      PrivateDnsNameOptionsOnLaunch: Schema.optionalKey(
+        PrivateDnsNameOptionsOnLaunch,
+      ),
+      BlockPublicAccessStates: Schema.optionalKey(BlockPublicAccessStates),
+      Type: Schema.optionalKey(Schema.String),
+      SubnetId: Schema.optionalKey(Schema.String),
+      State: Schema.optionalKey(SubnetState),
+      VpcId: Schema.optionalKey(Schema.String),
+      CidrBlock: Schema.optionalKey(Schema.String),
+      AvailableIpAddressCount: Schema.optionalKey(Schema.Finite),
+      AvailabilityZone: Schema.optionalKey(Schema.String),
+      DefaultForAz: Schema.optionalKey(Schema.Boolean),
+      MapPublicIpOnLaunch: Schema.optionalKey(Schema.Boolean),
+    }).annotate({ identifier: "Subnet" }),
+    {
+      AvailabilityZoneId: "availabilityZoneId",
+      EnableLniAtDeviceIndex: "enableLniAtDeviceIndex",
+      MapCustomerOwnedIpOnLaunch: "mapCustomerOwnedIpOnLaunch",
+      CustomerOwnedIpv4Pool: "customerOwnedIpv4Pool",
+      OwnerId: "ownerId",
+      AssignIpv6AddressOnCreation: "assignIpv6AddressOnCreation",
+      Ipv6CidrBlockAssociationSet: "ipv6CidrBlockAssociationSet",
+      Tags: "tagSet",
+      SubnetArn: "subnetArn",
+      OutpostArn: "outpostArn",
+      EnableDns64: "enableDns64",
+      Ipv6Native: "ipv6Native",
+      PrivateDnsNameOptionsOnLaunch: "privateDnsNameOptionsOnLaunch",
+      BlockPublicAccessStates: "blockPublicAccessStates",
+      Type: "type",
+      SubnetId: "subnetId",
+      State: "state",
+      VpcId: "vpcId",
+      CidrBlock: "cidrBlock",
+      AvailableIpAddressCount: "availableIpAddressCount",
+      AvailabilityZone: "availabilityZone",
+      DefaultForAz: "defaultForAz",
+      MapPublicIpOnLaunch: "mapPublicIpOnLaunch",
+    },
+  ),
+);
+
 export type Tenancy = "default" | "dedicated" | "host";
 
 export const Tenancy = Schema.Literals([
@@ -46,19 +290,6 @@ export const VpcCidrBlockState = Schema.revealCodec(
     },
   ),
 );
-
-export type Ipv6AddressAttribute = "public" | "private";
-
-export const Ipv6AddressAttribute = Schema.Literals([
-  "public",
-  "private",
-]).annotate({ identifier: "Ipv6AddressAttribute" });
-
-export type IpSource = "amazon" | "byoip" | "none";
-
-export const IpSource = Schema.Literals(["amazon", "byoip", "none"]).annotate({
-  identifier: "IpSource",
-});
 
 export type VpcIpv6CidrBlockAssociation = {
   readonly AssociationId?: string;
@@ -213,21 +444,6 @@ export const VpcEncryptionControlExclusions = Schema.revealCodec(
   ),
 );
 
-export type Tag = { readonly Key?: string; readonly Value?: string };
-
-export const Tag = Schema.revealCodec(
-  awsXmlStruct(
-    Schema.Struct({
-      Key: Schema.optionalKey(Schema.String),
-      Value: Schema.optionalKey(Schema.String),
-    }).annotate({ identifier: "Tag" }),
-    {
-      Key: "key",
-      Value: "value",
-    },
-  ),
-);
-
 export type VpcEncryptionControl = {
   readonly VpcId?: string;
   readonly VpcEncryptionControlId?: string;
@@ -257,32 +473,6 @@ export const VpcEncryptionControl = Schema.revealCodec(
       StateMessage: "stateMessage",
       ResourceExclusions: "resourceExclusions",
       Tags: "tagSet",
-    },
-  ),
-);
-
-export type BlockPublicAccessMode =
-  | "off"
-  | "block-bidirectional"
-  | "block-ingress";
-
-export const BlockPublicAccessMode = Schema.Literals([
-  "off",
-  "block-bidirectional",
-  "block-ingress",
-]).annotate({ identifier: "BlockPublicAccessMode" });
-
-export type BlockPublicAccessStates = {
-  readonly InternetGatewayBlockMode?: BlockPublicAccessMode;
-};
-
-export const BlockPublicAccessStates = Schema.revealCodec(
-  awsXmlStruct(
-    Schema.Struct({
-      InternetGatewayBlockMode: Schema.optionalKey(BlockPublicAccessMode),
-    }).annotate({ identifier: "BlockPublicAccessStates" }),
-    {
-      InternetGatewayBlockMode: "internetGatewayBlockMode",
     },
   ),
 );
@@ -646,196 +836,6 @@ export const SecurityGroup = Schema.revealCodec(
   ),
 );
 
-export type SubnetCidrBlockStateCode =
-  | "associating"
-  | "associated"
-  | "disassociating"
-  | "disassociated"
-  | "failing"
-  | "failed";
-
-export const SubnetCidrBlockStateCode = Schema.Literals([
-  "associating",
-  "associated",
-  "disassociating",
-  "disassociated",
-  "failing",
-  "failed",
-]).annotate({ identifier: "SubnetCidrBlockStateCode" });
-
-export type SubnetCidrBlockState = {
-  readonly State?: SubnetCidrBlockStateCode;
-  readonly StatusMessage?: string;
-};
-
-export const SubnetCidrBlockState = Schema.revealCodec(
-  awsXmlStruct(
-    Schema.Struct({
-      State: Schema.optionalKey(SubnetCidrBlockStateCode),
-      StatusMessage: Schema.optionalKey(Schema.String),
-    }).annotate({ identifier: "SubnetCidrBlockState" }),
-    {
-      State: "state",
-      StatusMessage: "statusMessage",
-    },
-  ),
-);
-
-export type SubnetIpv6CidrBlockAssociation = {
-  readonly AssociationId?: string;
-  readonly Ipv6CidrBlock?: string;
-  readonly Ipv6CidrBlockState?: SubnetCidrBlockState;
-  readonly Ipv6AddressAttribute?: Ipv6AddressAttribute;
-  readonly IpSource?: IpSource;
-};
-
-export const SubnetIpv6CidrBlockAssociation = Schema.revealCodec(
-  awsXmlStruct(
-    Schema.Struct({
-      AssociationId: Schema.optionalKey(Schema.String),
-      Ipv6CidrBlock: Schema.optionalKey(Schema.String),
-      Ipv6CidrBlockState: Schema.optionalKey(SubnetCidrBlockState),
-      Ipv6AddressAttribute: Schema.optionalKey(Ipv6AddressAttribute),
-      IpSource: Schema.optionalKey(IpSource),
-    }).annotate({ identifier: "SubnetIpv6CidrBlockAssociation" }),
-    {
-      AssociationId: "associationId",
-      Ipv6CidrBlock: "ipv6CidrBlock",
-      Ipv6CidrBlockState: "ipv6CidrBlockState",
-      Ipv6AddressAttribute: "ipv6AddressAttribute",
-      IpSource: "ipSource",
-    },
-  ),
-);
-
-export type HostnameType = "ip-name" | "resource-name";
-
-export const HostnameType = Schema.Literals([
-  "ip-name",
-  "resource-name",
-]).annotate({ identifier: "HostnameType" });
-
-export type PrivateDnsNameOptionsOnLaunch = {
-  readonly HostnameType?: HostnameType;
-  readonly EnableResourceNameDnsARecord?: boolean;
-  readonly EnableResourceNameDnsAAAARecord?: boolean;
-};
-
-export const PrivateDnsNameOptionsOnLaunch = Schema.revealCodec(
-  awsXmlStruct(
-    Schema.Struct({
-      HostnameType: Schema.optionalKey(HostnameType),
-      EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
-      EnableResourceNameDnsAAAARecord: Schema.optionalKey(Schema.Boolean),
-    }).annotate({ identifier: "PrivateDnsNameOptionsOnLaunch" }),
-    {
-      HostnameType: "hostnameType",
-      EnableResourceNameDnsARecord: "enableResourceNameDnsARecord",
-      EnableResourceNameDnsAAAARecord: "enableResourceNameDnsAAAARecord",
-    },
-  ),
-);
-
-export type SubnetState =
-  | "pending"
-  | "available"
-  | "unavailable"
-  | "failed"
-  | "failed-insufficient-capacity";
-
-export const SubnetState = Schema.Literals([
-  "pending",
-  "available",
-  "unavailable",
-  "failed",
-  "failed-insufficient-capacity",
-]).annotate({ identifier: "SubnetState" });
-
-export type Subnet = {
-  readonly AvailabilityZoneId?: string;
-  readonly EnableLniAtDeviceIndex?: number;
-  readonly MapCustomerOwnedIpOnLaunch?: boolean;
-  readonly CustomerOwnedIpv4Pool?: string;
-  readonly OwnerId?: string;
-  readonly AssignIpv6AddressOnCreation?: boolean;
-  readonly Ipv6CidrBlockAssociationSet?: globalThis.ReadonlyArray<SubnetIpv6CidrBlockAssociation>;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly SubnetArn?: string;
-  readonly OutpostArn?: string;
-  readonly EnableDns64?: boolean;
-  readonly Ipv6Native?: boolean;
-  readonly PrivateDnsNameOptionsOnLaunch?: PrivateDnsNameOptionsOnLaunch;
-  readonly BlockPublicAccessStates?: BlockPublicAccessStates;
-  readonly Type?: string;
-  readonly SubnetId?: string;
-  readonly State?: SubnetState;
-  readonly VpcId?: string;
-  readonly CidrBlock?: string;
-  readonly AvailableIpAddressCount?: number;
-  readonly AvailabilityZone?: string;
-  readonly DefaultForAz?: boolean;
-  readonly MapPublicIpOnLaunch?: boolean;
-};
-
-export const Subnet = Schema.revealCodec(
-  awsXmlStruct(
-    Schema.Struct({
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
-      EnableLniAtDeviceIndex: Schema.optionalKey(Schema.Finite),
-      MapCustomerOwnedIpOnLaunch: Schema.optionalKey(Schema.Boolean),
-      CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
-      OwnerId: Schema.optionalKey(Schema.String),
-      AssignIpv6AddressOnCreation: Schema.optionalKey(Schema.Boolean),
-      Ipv6CidrBlockAssociationSet: Schema.optionalKey(
-        awsXmlList(Schema.Array(SubnetIpv6CidrBlockAssociation), "item"),
-      ),
-      Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
-      SubnetArn: Schema.optionalKey(Schema.String),
-      OutpostArn: Schema.optionalKey(Schema.String),
-      EnableDns64: Schema.optionalKey(Schema.Boolean),
-      Ipv6Native: Schema.optionalKey(Schema.Boolean),
-      PrivateDnsNameOptionsOnLaunch: Schema.optionalKey(
-        PrivateDnsNameOptionsOnLaunch,
-      ),
-      BlockPublicAccessStates: Schema.optionalKey(BlockPublicAccessStates),
-      Type: Schema.optionalKey(Schema.String),
-      SubnetId: Schema.optionalKey(Schema.String),
-      State: Schema.optionalKey(SubnetState),
-      VpcId: Schema.optionalKey(Schema.String),
-      CidrBlock: Schema.optionalKey(Schema.String),
-      AvailableIpAddressCount: Schema.optionalKey(Schema.Finite),
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      DefaultForAz: Schema.optionalKey(Schema.Boolean),
-      MapPublicIpOnLaunch: Schema.optionalKey(Schema.Boolean),
-    }).annotate({ identifier: "Subnet" }),
-    {
-      AvailabilityZoneId: "availabilityZoneId",
-      EnableLniAtDeviceIndex: "enableLniAtDeviceIndex",
-      MapCustomerOwnedIpOnLaunch: "mapCustomerOwnedIpOnLaunch",
-      CustomerOwnedIpv4Pool: "customerOwnedIpv4Pool",
-      OwnerId: "ownerId",
-      AssignIpv6AddressOnCreation: "assignIpv6AddressOnCreation",
-      Ipv6CidrBlockAssociationSet: "ipv6CidrBlockAssociationSet",
-      Tags: "tagSet",
-      SubnetArn: "subnetArn",
-      OutpostArn: "outpostArn",
-      EnableDns64: "enableDns64",
-      Ipv6Native: "ipv6Native",
-      PrivateDnsNameOptionsOnLaunch: "privateDnsNameOptionsOnLaunch",
-      BlockPublicAccessStates: "blockPublicAccessStates",
-      Type: "type",
-      SubnetId: "subnetId",
-      State: "state",
-      VpcId: "vpcId",
-      CidrBlock: "cidrBlock",
-      AvailableIpAddressCount: "availableIpAddressCount",
-      AvailabilityZone: "availabilityZone",
-      DefaultForAz: "defaultForAz",
-      MapPublicIpOnLaunch: "mapPublicIpOnLaunch",
-    },
-  ),
-);
-
 export type AttributeBooleanValue = { readonly Value?: boolean };
 
 export const AttributeBooleanValue = Schema.revealCodec(
@@ -847,6 +847,34 @@ export const AttributeBooleanValue = Schema.revealCodec(
       Value: "value",
     },
   ),
+);
+
+export type AssociateSubnetCidrBlockResult = {
+  readonly Ipv6CidrBlockAssociation?: SubnetIpv6CidrBlockAssociation;
+  readonly SubnetId?: string;
+};
+
+export const AssociateSubnetCidrBlockResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      Ipv6CidrBlockAssociation: Schema.optionalKey(
+        SubnetIpv6CidrBlockAssociation,
+      ),
+      SubnetId: Schema.optionalKey(Schema.String),
+    }),
+    {
+      Ipv6CidrBlockAssociation: "ipv6CidrBlockAssociation",
+      SubnetId: "subnetId",
+    },
+  ),
+);
+
+export type CreateSubnetResult = { readonly Subnet?: Subnet };
+
+export const CreateSubnetResult = Schema.revealCodec(
+  awsXmlStruct(Schema.Struct({ Subnet: Schema.optionalKey(Subnet) }), {
+    Subnet: "subnet",
+  }),
 );
 
 export type CreateVpcResult = { readonly Vpc?: Vpc };
@@ -959,6 +987,26 @@ export const DescribeVpcsResult = Schema.revealCodec(
   ),
 );
 
+export type DisassociateSubnetCidrBlockResult = {
+  readonly Ipv6CidrBlockAssociation?: SubnetIpv6CidrBlockAssociation;
+  readonly SubnetId?: string;
+};
+
+export const DisassociateSubnetCidrBlockResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      Ipv6CidrBlockAssociation: Schema.optionalKey(
+        SubnetIpv6CidrBlockAssociation,
+      ),
+      SubnetId: Schema.optionalKey(Schema.String),
+    }),
+    {
+      Ipv6CidrBlockAssociation: "ipv6CidrBlockAssociation",
+      SubnetId: "subnetId",
+    },
+  ),
+);
+
 export type ModifyVpcTenancyResult = { readonly ReturnValue?: boolean };
 
 export const ModifyVpcTenancyResult = Schema.revealCodec(
@@ -969,65 +1017,6 @@ export const ModifyVpcTenancyResult = Schema.revealCodec(
     },
   ),
 );
-
-export type Tag1 = { readonly Key?: string; readonly Value?: string };
-
-export const Tag1 = Schema.Struct({
-  Key: Schema.optionalKey(Schema.String),
-  Value: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "Tag" });
-
-export type VpcEncryptionControlMode1 = "monitor" | "enforce";
-
-export const VpcEncryptionControlMode1 = Schema.Literals([
-  "monitor",
-  "enforce",
-]).annotate({ identifier: "VpcEncryptionControlMode" });
-
-export type VpcEncryptionControlExclusionStateInput = "enable" | "disable";
-
-export const VpcEncryptionControlExclusionStateInput = Schema.Literals([
-  "enable",
-  "disable",
-]).annotate({ identifier: "VpcEncryptionControlExclusionStateInput" });
-
-export type VpcEncryptionControlConfiguration = {
-  readonly Mode: VpcEncryptionControlMode1;
-  readonly InternetGatewayExclusion?: VpcEncryptionControlExclusionStateInput;
-  readonly EgressOnlyInternetGatewayExclusion?: VpcEncryptionControlExclusionStateInput;
-  readonly NatGatewayExclusion?: VpcEncryptionControlExclusionStateInput;
-  readonly VirtualPrivateGatewayExclusion?: VpcEncryptionControlExclusionStateInput;
-  readonly VpcPeeringExclusion?: VpcEncryptionControlExclusionStateInput;
-  readonly LambdaExclusion?: VpcEncryptionControlExclusionStateInput;
-  readonly VpcLatticeExclusion?: VpcEncryptionControlExclusionStateInput;
-  readonly ElasticFileSystemExclusion?: VpcEncryptionControlExclusionStateInput;
-};
-
-export const VpcEncryptionControlConfiguration = Schema.Struct({
-  Mode: VpcEncryptionControlMode1,
-  InternetGatewayExclusion: Schema.optionalKey(
-    VpcEncryptionControlExclusionStateInput,
-  ),
-  EgressOnlyInternetGatewayExclusion: Schema.optionalKey(
-    VpcEncryptionControlExclusionStateInput,
-  ),
-  NatGatewayExclusion: Schema.optionalKey(
-    VpcEncryptionControlExclusionStateInput,
-  ),
-  VirtualPrivateGatewayExclusion: Schema.optionalKey(
-    VpcEncryptionControlExclusionStateInput,
-  ),
-  VpcPeeringExclusion: Schema.optionalKey(
-    VpcEncryptionControlExclusionStateInput,
-  ),
-  LambdaExclusion: Schema.optionalKey(VpcEncryptionControlExclusionStateInput),
-  VpcLatticeExclusion: Schema.optionalKey(
-    VpcEncryptionControlExclusionStateInput,
-  ),
-  ElasticFileSystemExclusion: Schema.optionalKey(
-    VpcEncryptionControlExclusionStateInput,
-  ),
-}).annotate({ identifier: "VpcEncryptionControlConfiguration" });
 
 export type ResourceType =
   | "capacity-reservation"
@@ -1258,6 +1247,13 @@ export const ResourceType = Schema.Literals([
   "capacity-reservation-modification-quote",
 ]).annotate({ identifier: "ResourceType" });
 
+export type Tag1 = { readonly Key?: string; readonly Value?: string };
+
+export const Tag1 = Schema.Struct({
+  Key: Schema.optionalKey(Schema.String),
+  Value: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "Tag" });
+
 export type TagSpecification = {
   readonly ResourceType?: ResourceType;
   readonly Tags?: globalThis.ReadonlyArray<Tag1>;
@@ -1273,6 +1269,58 @@ export const TagSpecification = Schema.Struct({
       Tags: "Tag",
     }),
   );
+
+export type VpcEncryptionControlMode1 = "monitor" | "enforce";
+
+export const VpcEncryptionControlMode1 = Schema.Literals([
+  "monitor",
+  "enforce",
+]).annotate({ identifier: "VpcEncryptionControlMode" });
+
+export type VpcEncryptionControlExclusionStateInput = "enable" | "disable";
+
+export const VpcEncryptionControlExclusionStateInput = Schema.Literals([
+  "enable",
+  "disable",
+]).annotate({ identifier: "VpcEncryptionControlExclusionStateInput" });
+
+export type VpcEncryptionControlConfiguration = {
+  readonly Mode: VpcEncryptionControlMode1;
+  readonly InternetGatewayExclusion?: VpcEncryptionControlExclusionStateInput;
+  readonly EgressOnlyInternetGatewayExclusion?: VpcEncryptionControlExclusionStateInput;
+  readonly NatGatewayExclusion?: VpcEncryptionControlExclusionStateInput;
+  readonly VirtualPrivateGatewayExclusion?: VpcEncryptionControlExclusionStateInput;
+  readonly VpcPeeringExclusion?: VpcEncryptionControlExclusionStateInput;
+  readonly LambdaExclusion?: VpcEncryptionControlExclusionStateInput;
+  readonly VpcLatticeExclusion?: VpcEncryptionControlExclusionStateInput;
+  readonly ElasticFileSystemExclusion?: VpcEncryptionControlExclusionStateInput;
+};
+
+export const VpcEncryptionControlConfiguration = Schema.Struct({
+  Mode: VpcEncryptionControlMode1,
+  InternetGatewayExclusion: Schema.optionalKey(
+    VpcEncryptionControlExclusionStateInput,
+  ),
+  EgressOnlyInternetGatewayExclusion: Schema.optionalKey(
+    VpcEncryptionControlExclusionStateInput,
+  ),
+  NatGatewayExclusion: Schema.optionalKey(
+    VpcEncryptionControlExclusionStateInput,
+  ),
+  VirtualPrivateGatewayExclusion: Schema.optionalKey(
+    VpcEncryptionControlExclusionStateInput,
+  ),
+  VpcPeeringExclusion: Schema.optionalKey(
+    VpcEncryptionControlExclusionStateInput,
+  ),
+  LambdaExclusion: Schema.optionalKey(VpcEncryptionControlExclusionStateInput),
+  VpcLatticeExclusion: Schema.optionalKey(
+    VpcEncryptionControlExclusionStateInput,
+  ),
+  ElasticFileSystemExclusion: Schema.optionalKey(
+    VpcEncryptionControlExclusionStateInput,
+  ),
+}).annotate({ identifier: "VpcEncryptionControlConfiguration" });
 
 export type Tenancy1 = "default" | "dedicated" | "host";
 
@@ -1315,11 +1363,68 @@ export const AttributeBooleanValue1 = Schema.Struct({
   Value: Schema.optionalKey(Schema.Boolean),
 }).annotate({ identifier: "AttributeBooleanValue" });
 
+export type HostnameType1 = "ip-name" | "resource-name";
+
+export const HostnameType1 = Schema.Literals([
+  "ip-name",
+  "resource-name",
+]).annotate({ identifier: "HostnameType" });
+
 export type VpcTenancy = "default";
 
 export const VpcTenancy = Schema.Literal("default").annotate({
   identifier: "VpcTenancy",
 });
+
+export type AssociateSubnetCidrBlockRequest = {
+  readonly Ipv6IpamPoolId?: string;
+  readonly Ipv6NetmaskLength?: number;
+  readonly SubnetId: string;
+  readonly Ipv6CidrBlock?: string;
+};
+
+export const AssociateSubnetCidrBlockRequest = Schema.Struct({
+  Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
+  Ipv6NetmaskLength: Schema.optionalKey(Schema.Finite),
+  SubnetId: Schema.String,
+  Ipv6CidrBlock: Schema.optionalKey(Schema.String),
+});
+
+export type CreateSubnetRequest = {
+  readonly TagSpecifications?: globalThis.ReadonlyArray<TagSpecification>;
+  readonly AvailabilityZone?: string;
+  readonly AvailabilityZoneId?: string;
+  readonly CidrBlock?: string;
+  readonly Ipv6CidrBlock?: string;
+  readonly OutpostArn?: string;
+  readonly VpcId: string;
+  readonly Ipv6Native?: boolean;
+  readonly Ipv4IpamPoolId?: string;
+  readonly Ipv4NetmaskLength?: number;
+  readonly Ipv6IpamPoolId?: string;
+  readonly Ipv6NetmaskLength?: number;
+  readonly DryRun?: boolean;
+};
+
+export const CreateSubnetRequest = Schema.Struct({
+  TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification)),
+  AvailabilityZone: Schema.optionalKey(Schema.String),
+  AvailabilityZoneId: Schema.optionalKey(Schema.String),
+  CidrBlock: Schema.optionalKey(Schema.String),
+  Ipv6CidrBlock: Schema.optionalKey(Schema.String),
+  OutpostArn: Schema.optionalKey(Schema.String),
+  VpcId: Schema.String,
+  Ipv6Native: Schema.optionalKey(Schema.Boolean),
+  Ipv4IpamPoolId: Schema.optionalKey(Schema.String),
+  Ipv4NetmaskLength: Schema.optionalKey(Schema.Finite),
+  Ipv6IpamPoolId: Schema.optionalKey(Schema.String),
+  Ipv6NetmaskLength: Schema.optionalKey(Schema.Finite),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+}).pipe(
+  Schema.encodeKeys({
+    TagSpecifications: "TagSpecification",
+  }),
+);
 
 export type CreateTagsRequest = {
   readonly DryRun?: boolean;
@@ -1373,6 +1478,16 @@ export const CreateVpcRequest = Schema.Struct({
     TagSpecifications: "TagSpecification",
   }),
 );
+
+export type DeleteSubnetRequest = {
+  readonly SubnetId: string;
+  readonly DryRun?: boolean;
+};
+
+export const DeleteSubnetRequest = Schema.Struct({
+  SubnetId: Schema.String,
+  DryRun: Schema.optionalKey(Schema.Boolean),
+});
 
 export type DeleteTagsRequest = {
   readonly DryRun?: boolean;
@@ -1539,6 +1654,46 @@ export const DescribeVpcsRequest = Schema.Struct({
     VpcIds: "VpcId",
   }),
 );
+
+export type DisassociateSubnetCidrBlockRequest = {
+  readonly AssociationId: string;
+};
+
+export const DisassociateSubnetCidrBlockRequest = Schema.Struct({
+  AssociationId: Schema.String,
+});
+
+export type ModifySubnetAttributeRequest = {
+  readonly AssignIpv6AddressOnCreation?: AttributeBooleanValue1;
+  readonly MapPublicIpOnLaunch?: AttributeBooleanValue1;
+  readonly SubnetId: string;
+  readonly MapCustomerOwnedIpOnLaunch?: AttributeBooleanValue1;
+  readonly CustomerOwnedIpv4Pool?: string;
+  readonly EnableDns64?: AttributeBooleanValue1;
+  readonly PrivateDnsHostnameTypeOnLaunch?: HostnameType1;
+  readonly EnableResourceNameDnsARecordOnLaunch?: AttributeBooleanValue1;
+  readonly EnableResourceNameDnsAAAARecordOnLaunch?: AttributeBooleanValue1;
+  readonly EnableLniAtDeviceIndex?: number;
+  readonly DisableLniAtDeviceIndex?: AttributeBooleanValue1;
+};
+
+export const ModifySubnetAttributeRequest = Schema.Struct({
+  AssignIpv6AddressOnCreation: Schema.optionalKey(AttributeBooleanValue1),
+  MapPublicIpOnLaunch: Schema.optionalKey(AttributeBooleanValue1),
+  SubnetId: Schema.String,
+  MapCustomerOwnedIpOnLaunch: Schema.optionalKey(AttributeBooleanValue1),
+  CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
+  EnableDns64: Schema.optionalKey(AttributeBooleanValue1),
+  PrivateDnsHostnameTypeOnLaunch: Schema.optionalKey(HostnameType1),
+  EnableResourceNameDnsARecordOnLaunch: Schema.optionalKey(
+    AttributeBooleanValue1,
+  ),
+  EnableResourceNameDnsAAAARecordOnLaunch: Schema.optionalKey(
+    AttributeBooleanValue1,
+  ),
+  EnableLniAtDeviceIndex: Schema.optionalKey(Schema.Finite),
+  DisableLniAtDeviceIndex: Schema.optionalKey(AttributeBooleanValue1),
+});
 
 export type ModifyVpcAttributeRequest = {
   readonly EnableDnsHostnames?: AttributeBooleanValue1;

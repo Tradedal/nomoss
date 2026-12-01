@@ -5,8 +5,11 @@
     "sha256": "2a61258f48c9769ccd24ad8d0a439593334fbafcf2a82d49677d72a04747f85e",
     "serviceId": "com.amazonaws.ec2#AmazonEC2",
     "operations": [
+      "AssociateSubnetCidrBlock",
+      "CreateSubnet",
       "CreateTags",
       "CreateVpc",
+      "DeleteSubnet",
       "DeleteTags",
       "DeleteVpc",
       "DescribeNetworkAcls",
@@ -14,6 +17,8 @@
       "DescribeSubnets",
       "DescribeVpcAttribute",
       "DescribeVpcs",
+      "DisassociateSubnetCidrBlock",
+      "ModifySubnetAttribute",
       "ModifyVpcAttribute",
       "ModifyVpcTenancy"
     ]

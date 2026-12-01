@@ -36,9 +36,11 @@ These three groups have generated declarations. Their native management registra
 
 Nomoss generates [declarations for 16 IAM types](../../providers/aws/generated/resources/iam/). The [Role policy](../../providers/aws/management/iam/role.ts) manages trust, inline policies, managed policy attachments, and tags. The [Role integration case](../../tests/aws/native/iam/role.integration.test.ts) checks an update at the same role ID and confirms removal from AWS and saved state. The other IAM declarations await policy registration.
 
-## EC2 VPC
+## EC2 VPCs and subnets
 
 The [VPC policy](../../providers/aws/management/ec2/vpc.ts) creates a VPC, waits for it to become available, and uses the saved VPC ID to read or remove it. The [live VPC case](../../tests/aws/native/ec2/vpc.integration.test.ts) verifies the requested CIDR and confirms removal from AWS and saved state. [Live trace](http://localhost:16686/trace/407ec12b00813a431e3f3cbdbb45df4b)
+
+Pass the VPC declaration as `VpcId` on an [AWSSubnet declaration](../../providers/aws/generated/resources/ec2/subnet.ts) to create the subnet in that VPC. The stack resolves the VPC ID during apply and removes the subnet before it removes the VPC. The [live network case](../../tests/aws/native/ec2/vpc.integration.test.ts) verifies the subnet's VPC and CIDR, changes its public IP assignment setting in place, and confirms both resources are removed.
 
 ## Foundational SDK inventory
 
@@ -72,7 +74,7 @@ The [SDK feature table](../../providers/aws/sdk/README.md#sdk-feature-support) d
 | DataSync | [datasync.json](../../tools/awsServiceResources/sources/datasync.json) | Published all 53 operations. | `ListTasks` found no tasks. [Trace](http://localhost:16686/trace/d73dde96fe50b807ecf3e18b1c5cb21d) |
 | Direct Connect | [direct-connect.json](../../tools/awsServiceResources/sources/direct-connect.json) | Published all 73 operations. | `DescribeLocations` returned 14 locations. [Trace](http://localhost:16686/trace/18fa611665110c127c295a03ebbe2de5) |
 | DynamoDB | [dynamodb.json](../../tools/awsServiceResources/sources/dynamodb.json) | Published all 58 operations. | Pending. |
-| EC2 | [ec2.json](../../tools/awsServiceResources/sources/ec2.json) | Exports VPC lifecycle operations and `DescribeSubnets`. VPC and subnet reads have page streams. | Signed AWS calls created and removed a managed VPC. An earlier run returned a selected VPC and three subnets in that VPC. [Read trace](http://localhost:16686/trace/34cad4e6287038ede7b49df6f6fe8872) |
+| EC2 | [ec2.json](../../tools/awsServiceResources/sources/ec2.json) | Exports lifecycle operations for VPCs and subnets. VPC and subnet reads have page streams. | A live stack created and removed a VPC and its subnet, and changed the subnet's public IP assignment setting. |
 | ECR | [ecr.json](../../tools/awsServiceResources/sources/ecr.json) | Published all 62 operations. | `DescribeRepositories` returned a repository. [Trace](http://localhost:16686/trace/2a9b05a299113e0e3847d7170f8b0d5d) |
 | ECS | [ecs.json](../../tools/awsServiceResources/sources/ecs.json) | Published all 88 operations. | Pending. |
 | EFS | [efs.json](../../tools/awsServiceResources/sources/efs.json) | Published all 31 operations. | `DescribeFileSystems` returned a file system. [Trace](http://localhost:16686/trace/75d549855a41c88915f6a274c1f03d1c) |
