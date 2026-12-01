@@ -3243,6 +3243,7 @@ __metadata:
     fflate: "npm:^0.8.3"
     projen: "npm:^0.98.34"
     redis: "npm:^6.3.1"
+    semver: "npm:^7.7.3"
     ts-morph: "npm:27.0.2"
     tsx: "npm:^4.20.6"
     typescript: "npm:7.0.2"
