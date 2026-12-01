@@ -57,6 +57,18 @@ const AuthenticationType = Schema.Literals([
   identifier: "AuthenticationType",
 });
 
+interface AuthMode {
+  readonly AuthType?: AuthenticationType;
+}
+
+const AuthMode = Schema.Struct({
+  AuthType: Schema.optionalKey(AuthenticationType),
+}).annotate({ description: "An auth mode.", identifier: "AuthMode" });
+
+type AuthModes = globalThis.ReadonlyArray<AuthMode>;
+
+const AuthModes = Schema.Array(AuthMode).annotate({ identifier: "AuthModes" });
+
 type Code = string;
 
 const Code = Schema.String.annotate({
@@ -128,6 +140,20 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type Tags = globalThis.ReadonlyArray<Tag>;
+
+const Tags = Schema.Array(Tag)
+  .annotate({
+    description:
+      "An arbitrary set of tags (key-value pairs) for this AppSync API.",
+  })
+  .check(
+    Schema.isUnique().annotate({
+      expected: "an array with unique items",
+      identifier: "Tags",
+    }),
+  );
+
 type HandlerBehavior = "CODE" | "DIRECT";
 
 const HandlerBehavior = Schema.Literals(["CODE", "DIRECT"]).annotate({
@@ -142,35 +168,6 @@ const InvokeType = Schema.Literals(["REQUEST_RESPONSE", "EVENT"]).annotate({
   identifier: "InvokeType",
 });
 
-type ChannelNamespaceArn = string;
-
-const ChannelNamespaceArn = Schema.String.annotate({
-  description: "The Amazon Resource Name (ARN) for the Channel Namespace.",
-  identifier: "ChannelNamespaceArn",
-});
-
-interface AuthMode {
-  readonly AuthType?: AuthenticationType;
-}
-
-const AuthMode = Schema.Struct({
-  AuthType: Schema.optionalKey(AuthenticationType),
-}).annotate({ description: "An auth mode.", identifier: "AuthMode" });
-
-type Tags = ReadonlyArray<Tag>;
-
-const Tags = Schema.Array(Tag)
-  .annotate({
-    description:
-      "An arbitrary set of tags (key-value pairs) for this AppSync API.",
-  })
-  .check(
-    Schema.isUnique().annotate({
-      expected: "an array with unique items",
-      identifier: "Tags",
-    }),
-  );
-
 interface LambdaConfig {
   readonly InvokeType: InvokeType;
 }
@@ -178,10 +175,6 @@ interface LambdaConfig {
 const LambdaConfig = Schema.Struct({ InvokeType: InvokeType }).annotate({
   identifier: "LambdaConfig",
 });
-
-type AuthModes = ReadonlyArray<AuthMode>;
-
-const AuthModes = Schema.Array(AuthMode).annotate({ identifier: "AuthModes" });
 
 interface Integration {
   readonly DataSourceName: string;
@@ -232,6 +225,13 @@ const HandlerConfigs = Schema.Struct({
   OnPublish: Schema.optionalKey(HandlerConfig),
   OnSubscribe: Schema.optionalKey(HandlerConfig),
 }).annotate({ identifier: "HandlerConfigs" });
+
+type ChannelNamespaceArn = string;
+
+const ChannelNamespaceArn = Schema.String.annotate({
+  description: "The Amazon Resource Name (ARN) for the Channel Namespace.",
+  identifier: "ChannelNamespaceArn",
+});
 
 export interface AWSChannelNamespaceProps {
   readonly ApiId:

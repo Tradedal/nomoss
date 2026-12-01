@@ -11,6 +11,15 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+);
+
 export interface AWSArchiveProps {
   readonly ArchiveName?: string;
   readonly SourceArn:
@@ -21,9 +30,7 @@ export interface AWSArchiveProps {
       }>
     | string;
   readonly Description?: string;
-  readonly EventPattern?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly EventPattern?: ResourceInputProperties;
   readonly RetentionDays?: number;
   readonly KmsKeyIdentifier?: string;
 }
@@ -84,12 +91,7 @@ export const AWSArchivePropsSchema = annotateResourceSchema(
       Schema.String,
     ]),
     Description: Schema.optionalKey(Schema.String),
-    EventPattern: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ),
+    EventPattern: Schema.optionalKey(ResourceInputProperties),
     RetentionDays: Schema.optionalKey(Schema.Int),
     KmsKeyIdentifier: Schema.optionalKey(
       Schema.String.check(
@@ -150,9 +152,7 @@ export interface AWSArchiveRequest {
   readonly ArchiveName?: string;
   readonly SourceArn: string;
   readonly Description?: string;
-  readonly EventPattern?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly EventPattern?: ResourceInputProperties;
   readonly RetentionDays?: number;
   readonly KmsKeyIdentifier?: string;
 }
@@ -179,12 +179,7 @@ export const AWSArchiveRequestSchema = Schema.Struct({
   ),
   SourceArn: Schema.String,
   Description: Schema.optionalKey(Schema.String),
-  EventPattern: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ),
+  EventPattern: Schema.optionalKey(ResourceInputProperties),
   RetentionDays: Schema.optionalKey(Schema.Int),
   KmsKeyIdentifier: Schema.optionalKey(
     Schema.String.check(

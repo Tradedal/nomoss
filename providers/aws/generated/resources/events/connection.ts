@@ -112,6 +112,52 @@ const Parameter = Schema.Struct({
   IsValueSecret: Schema.optionalKey(Schema.Boolean),
 }).annotate({ identifier: "Parameter" });
 
+interface ConnectionHttpParameters {
+  readonly HeaderParameters?: globalThis.ReadonlyArray<Parameter>;
+  readonly QueryStringParameters?: globalThis.ReadonlyArray<Parameter>;
+  readonly BodyParameters?: globalThis.ReadonlyArray<Parameter>;
+}
+
+const ConnectionHttpParameters = Schema.Struct({
+  HeaderParameters: Schema.optionalKey(Schema.Array(Parameter)),
+  QueryStringParameters: Schema.optionalKey(Schema.Array(Parameter)),
+  BodyParameters: Schema.optionalKey(Schema.Array(Parameter)),
+}).annotate({ identifier: "ConnectionHttpParameters" });
+
+interface OAuthParameters {
+  readonly ClientParameters: ClientParameters;
+  readonly AuthorizationEndpoint: string;
+  readonly HttpMethod: "GET" | "POST" | "PUT";
+  readonly OAuthHttpParameters?: ConnectionHttpParameters;
+}
+
+const OAuthParameters = Schema.Struct({
+  ClientParameters: ClientParameters,
+  AuthorizationEndpoint: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
+      }),
+    ),
+  HttpMethod: Schema.Literals(["GET", "POST", "PUT"]),
+  OAuthHttpParameters: Schema.optionalKey(ConnectionHttpParameters),
+}).annotate({ identifier: "OAuthParameters" });
+
 interface ResourceParameters {
   readonly ResourceConfigurationArn: string;
   readonly ResourceAssociationArn?: string;
@@ -158,18 +204,6 @@ const ResourceParameters = Schema.Struct({
   ),
 }).annotate({ identifier: "ResourceParameters" });
 
-interface ConnectionHttpParameters {
-  readonly HeaderParameters?: ReadonlyArray<Parameter>;
-  readonly QueryStringParameters?: ReadonlyArray<Parameter>;
-  readonly BodyParameters?: ReadonlyArray<Parameter>;
-}
-
-const ConnectionHttpParameters = Schema.Struct({
-  HeaderParameters: Schema.optionalKey(Schema.Array(Parameter)),
-  QueryStringParameters: Schema.optionalKey(Schema.Array(Parameter)),
-  BodyParameters: Schema.optionalKey(Schema.Array(Parameter)),
-}).annotate({ identifier: "ConnectionHttpParameters" });
-
 interface ConnectivityParameters {
   readonly ResourceParameters: ResourceParameters;
 }
@@ -177,40 +211,6 @@ interface ConnectivityParameters {
 const ConnectivityParameters = Schema.Struct({
   ResourceParameters: ResourceParameters,
 }).annotate({ identifier: "ConnectivityParameters" });
-
-interface OAuthParameters {
-  readonly ClientParameters: ClientParameters;
-  readonly AuthorizationEndpoint: string;
-  readonly HttpMethod: "GET" | "POST" | "PUT";
-  readonly OAuthHttpParameters?: ConnectionHttpParameters;
-}
-
-const OAuthParameters = Schema.Struct({
-  ClientParameters: ClientParameters,
-  AuthorizationEndpoint: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
-      }),
-    ),
-  HttpMethod: Schema.Literals(["GET", "POST", "PUT"]),
-  OAuthHttpParameters: Schema.optionalKey(ConnectionHttpParameters),
-}).annotate({ identifier: "OAuthParameters" });
 
 type AuthParameters =
   | {
@@ -292,7 +292,7 @@ const AuthParameters = Schema.Union(
   { mode: "oneOf" },
 ).annotate({ identifier: "AuthParameters" });
 
-export interface AWSConnectionProps {
+interface ResourceInputProperties {
   readonly Name?: string;
   readonly Description?: string;
   readonly AuthorizationType?: "API_KEY" | "BASIC" | "OAUTH_CLIENT_CREDENTIALS";
@@ -302,6 +302,62 @@ export interface AWSConnectionProps {
   };
   readonly KmsKeyIdentifier?: string;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  Name: Schema.optionalKey(
+    Schema.String.annotate({ description: "Name of the connection." })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(64).annotate({
+          expected: "a string with at most 64 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
+        }),
+      ),
+  ),
+  Description: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "Description of the connection.",
+    }).check(
+      Schema.isMaxCodePoints(512).annotate({
+        expected: "a string with at most 512 code points",
+      }),
+    ),
+  ),
+  AuthorizationType: Schema.optionalKey(
+    Schema.Literals(["API_KEY", "BASIC", "OAUTH_CLIENT_CREDENTIALS"]),
+  ),
+  AuthParameters: Schema.optionalKey(AuthParameters),
+  InvocationConnectivityParameters: Schema.optionalKey(
+    Schema.Struct({ ResourceParameters: ResourceParameters }).annotate({
+      description: "The private resource the HTTP request will be sent to.",
+    }),
+  ),
+  KmsKeyIdentifier: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    ).check(
+      Schema.isPattern(
+        new globalThis.RegExp("^[a-zA-Z0-9_\\-/:]*$", "u"),
+      ).annotate({
+        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-/:]*$",
+      }),
+    ),
+  ),
+});
+
+export type AWSConnectionProps = ResourceInputProperties;
 
 export const AWSConnectionResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -317,59 +373,7 @@ export const AWSConnectionResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSConnectionPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Name: Schema.optionalKey(
-      Schema.String.annotate({ description: "Name of the connection." })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-          }),
-        ),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "Description of the connection.",
-      }).check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      ),
-    ),
-    AuthorizationType: Schema.optionalKey(
-      Schema.Literals(["API_KEY", "BASIC", "OAUTH_CLIENT_CREDENTIALS"]),
-    ),
-    AuthParameters: Schema.optionalKey(AuthParameters),
-    InvocationConnectivityParameters: Schema.optionalKey(
-      Schema.Struct({ ResourceParameters: ResourceParameters }).annotate({
-        description: "The private resource the HTTP request will be sent to.",
-      }),
-    ),
-    KmsKeyIdentifier: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ).check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9_\\-/:]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-/:]*$",
-        }),
-      ),
-    ),
-  }),
+  ResourceInputProperties,
   AWSConnectionResourceSchema,
 );
 
@@ -450,70 +454,9 @@ export const AWSConnectionOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSConnectionRequest {
-  readonly Name?: string;
-  readonly Description?: string;
-  readonly AuthorizationType?: "API_KEY" | "BASIC" | "OAUTH_CLIENT_CREDENTIALS";
-  readonly AuthParameters?: AuthParameters;
-  readonly InvocationConnectivityParameters?: {
-    readonly ResourceParameters: ResourceParameters;
-  };
-  readonly KmsKeyIdentifier?: string;
-}
+export type AWSConnectionRequest = ResourceInputProperties;
 
-export const AWSConnectionRequestSchema = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.annotate({ description: "Name of the connection." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Description of the connection.",
-    }).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  ),
-  AuthorizationType: Schema.optionalKey(
-    Schema.Literals(["API_KEY", "BASIC", "OAUTH_CLIENT_CREDENTIALS"]),
-  ),
-  AuthParameters: Schema.optionalKey(AuthParameters),
-  InvocationConnectivityParameters: Schema.optionalKey(
-    Schema.Struct({ ResourceParameters: ResourceParameters }).annotate({
-      description: "The private resource the HTTP request will be sent to.",
-    }),
-  ),
-  KmsKeyIdentifier: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ).check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[a-zA-Z0-9_\\-/:]*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[a-zA-Z0-9_\\-/:]*$",
-      }),
-    ),
-  ),
-});
+export const AWSConnectionRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSConnectionRelationshipIssues array lists inputs that can use several outputs

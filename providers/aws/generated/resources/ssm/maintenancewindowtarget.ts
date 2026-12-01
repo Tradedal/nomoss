@@ -12,7 +12,7 @@ import {
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
 interface Targets {
-  readonly Values: ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<string>;
   readonly Key: string;
 }
 
@@ -26,6 +26,12 @@ const Targets = Schema.Struct({
   }),
 }).annotate({ identifier: "Targets" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Targets>;
+
+const ResourceInputItems = Schema.Array(Targets).annotate({
+  description: "The targets to register with the maintenance window.",
+});
+
 export interface AWSMaintenanceWindowTargetProps {
   readonly OwnerInformation?: string;
   readonly Description?: string;
@@ -37,7 +43,7 @@ export interface AWSMaintenanceWindowTargetProps {
       }>
     | string;
   readonly ResourceType: string;
-  readonly Targets: ReadonlyArray<Targets>;
+  readonly Targets: ResourceInputItems;
   readonly Name?: string;
 }
 
@@ -94,9 +100,7 @@ export const AWSMaintenanceWindowTargetPropsSchema = annotateResourceSchema(
       description:
         "The type of target that is being registered with the maintenance window.",
     }),
-    Targets: Schema.Array(Targets).annotate({
-      description: "The targets to register with the maintenance window.",
-    }),
+    Targets: ResourceInputItems,
     Name: Schema.optionalKey(
       Schema.String.annotate({
         description: "The name for the maintenance window target.",
@@ -126,7 +130,7 @@ export interface AWSMaintenanceWindowTargetRequest {
   readonly Description?: string;
   readonly WindowId: string;
   readonly ResourceType: string;
-  readonly Targets: ReadonlyArray<Targets>;
+  readonly Targets: ResourceInputItems;
   readonly Name?: string;
 }
 
@@ -148,9 +152,7 @@ export const AWSMaintenanceWindowTargetRequestSchema = Schema.Struct({
     description:
       "The type of target that is being registered with the maintenance window.",
   }),
-  Targets: Schema.Array(Targets).annotate({
-    description: "The targets to register with the maintenance window.",
-  }),
+  Targets: ResourceInputItems,
   Name: Schema.optionalKey(
     Schema.String.annotate({
       description: "The name for the maintenance window target.",

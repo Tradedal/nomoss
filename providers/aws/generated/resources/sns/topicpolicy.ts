@@ -10,8 +10,8 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSTopicPolicyProps {
-  readonly Topics: ReadonlyArray<string>;
+interface ResourceInputProperties {
+  readonly Topics: globalThis.ReadonlyArray<string>;
   readonly PolicyDocument:
     | {
         readonly [x: string]: Schema.Json;
@@ -19,55 +19,7 @@ export interface AWSTopicPolicyProps {
     | string;
 }
 
-export const AWSTopicPolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
-  {
-    provider: "aws",
-    service: "sns",
-    resource: "topicpolicy",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    primaryIdentifier: ["/properties/Id"],
-  },
-);
-
-export const AWSTopicPolicyPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Topics: Schema.Array(Schema.String).annotate({
-      description:
-        "The Amazon Resource Names (ARN) of the topics to which you want to add the policy. You can use the ``Ref`` function to specify an ``AWS::SNS::Topic`` resource.",
-    }),
-    PolicyDocument: Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "A policy document that contains permissions to add to the specified SNS topics.",
-    }),
-  }),
-  AWSTopicPolicyResourceSchema,
-);
-
-export interface AWSTopicPolicyOutputs {
-  readonly Id?: string;
-}
-
-export const AWSTopicPolicyOutputsSchema = Schema.Struct({
-  Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-});
-
-export interface AWSTopicPolicyRequest {
-  readonly Topics: ReadonlyArray<string>;
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-}
-
-export const AWSTopicPolicyRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   Topics: Schema.Array(Schema.String).annotate({
     description:
       "The Amazon Resource Names (ARN) of the topics to which you want to add the policy. You can use the ``Ref`` function to specify an ``AWS::SNS::Topic`` resource.",
@@ -83,6 +35,36 @@ export const AWSTopicPolicyRequestSchema = Schema.Struct({
       "A policy document that contains permissions to add to the specified SNS topics.",
   }),
 });
+
+export type AWSTopicPolicyProps = ResourceInputProperties;
+
+export const AWSTopicPolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
+  {
+    provider: "aws",
+    service: "sns",
+    resource: "topicpolicy",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/Id"],
+  },
+);
+
+export const AWSTopicPolicyPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSTopicPolicyResourceSchema,
+);
+
+export interface AWSTopicPolicyOutputs {
+  readonly Id?: string;
+}
+
+export const AWSTopicPolicyOutputsSchema = Schema.Struct({
+  Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
+});
+
+export type AWSTopicPolicyRequest = ResourceInputProperties;
+
+export const AWSTopicPolicyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSTopicPolicyRelationshipIssues array lists inputs that can use several outputs

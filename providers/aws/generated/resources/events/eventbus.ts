@@ -20,10 +20,10 @@ const Tag = Schema.Struct({
   Value: Schema.String,
 }).annotate({ identifier: "Tag" });
 
-export interface AWSEventBusProps {
+interface ResourceInputProperties {
   readonly EventSourceName?: string;
   readonly Name: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly Description?: string;
   readonly KmsKeyIdentifier?: string;
   readonly Policy?:
@@ -40,118 +40,7 @@ export interface AWSEventBusProps {
   };
 }
 
-export const AWSEventBusResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "events",
-  resource: "eventbus",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [["Name"]],
-  },
-  primaryIdentifier: ["/properties/Name"],
-});
-
-export const AWSEventBusPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    EventSourceName: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "If you are creating a partner event bus, this specifies the partner event source that the new event bus will be matched with.",
-      }),
-    ),
-    Name: Schema.String.annotate({ description: "The name of the event bus." }),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "Any tags assigned to the event bus.",
-      }),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "The description of the event bus.",
-      }),
-    ),
-    KmsKeyIdentifier: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "Kms Key Identifier used to encrypt events at rest in the event bus.",
-      }),
-    ),
-    Policy: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-        Schema.String,
-      ]).annotate({
-        description:
-          "A JSON string that describes the permission policy statement for the event bus.",
-      }),
-    ),
-    DeadLetterConfig: Schema.optionalKey(
-      Schema.Struct({ Arn: Schema.optionalKey(Schema.String) }).annotate({
-        description: "Dead Letter Queue for the event bus.",
-      }),
-    ),
-    LogConfig: Schema.optionalKey(
-      Schema.Struct({
-        IncludeDetail: Schema.optionalKey(
-          Schema.Literals(["FULL", "NONE"]).annotate({
-            description:
-              "Configures whether or not to include event detail, input transformer details, target properties, and target input in the applicable log messages.",
-          }),
-        ),
-        Level: Schema.optionalKey(
-          Schema.Literals(["INFO", "ERROR", "TRACE", "OFF"]).annotate({
-            description:
-              "Configures the log level of the EventBus and determines which log messages are sent to Ingestion Hub for delivery.",
-          }),
-        ),
-      }).annotate({
-        description: "The logging configuration settings for vended logs.",
-      }),
-    ),
-  }),
-  AWSEventBusResourceSchema,
-);
-
-export interface AWSEventBusOutputs {
-  readonly Arn?: string;
-  readonly Name: string;
-}
-
-export const AWSEventBusOutputsSchema = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Amazon Resource Name (ARN) for the event bus.",
-    }),
-  ),
-  Name: Schema.String.annotate({ description: "The name of the event bus." }),
-});
-
-export interface AWSEventBusRequest {
-  readonly EventSourceName?: string;
-  readonly Name: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly Description?: string;
-  readonly KmsKeyIdentifier?: string;
-  readonly Policy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly DeadLetterConfig?: {
-    readonly Arn?: string;
-  };
-  readonly LogConfig?: {
-    readonly IncludeDetail?: "FULL" | "NONE";
-    readonly Level?: "INFO" | "ERROR" | "TRACE" | "OFF";
-  };
-}
-
-export const AWSEventBusRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   EventSourceName: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -211,6 +100,44 @@ export const AWSEventBusRequestSchema = Schema.Struct({
     }),
   ),
 });
+
+export type AWSEventBusProps = ResourceInputProperties;
+
+export const AWSEventBusResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "events",
+  resource: "eventbus",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["Name"]],
+  },
+  primaryIdentifier: ["/properties/Name"],
+});
+
+export const AWSEventBusPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSEventBusResourceSchema,
+);
+
+export interface AWSEventBusOutputs {
+  readonly Arn?: string;
+  readonly Name: string;
+}
+
+export const AWSEventBusOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The Amazon Resource Name (ARN) for the event bus.",
+    }),
+  ),
+  Name: Schema.String.annotate({ description: "The name of the event bus." }),
+});
+
+export type AWSEventBusRequest = ResourceInputProperties;
+
+export const AWSEventBusRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSEventBusRelationshipIssues array lists inputs that can use several outputs

@@ -21,6 +21,12 @@ const TagsEntry = Schema.Struct({
   Key: Schema.String,
 }).annotate({ identifier: "TagsEntry" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<TagsEntry>;
+
+const ResourceInputItems = Schema.Array(TagsEntry).annotate({
+  description: "Tags associated with the resource.",
+});
+
 export interface AWSSchemaProps {
   readonly Type: string;
   readonly Description?: string;
@@ -33,7 +39,7 @@ export interface AWSSchemaProps {
       }>
     | string;
   readonly SchemaName?: string;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSSchemaResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -87,11 +93,7 @@ export const AWSSchemaPropsSchema = annotateResourceSchema(
     SchemaName: Schema.optionalKey(
       Schema.String.annotate({ description: "The name of the schema." }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(TagsEntry).annotate({
-        description: "Tags associated with the resource.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSSchemaResourceSchema,
 );
@@ -130,7 +132,7 @@ export interface AWSSchemaRequest {
   readonly Content: string;
   readonly RegistryName: string;
   readonly SchemaName?: string;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSSchemaRequestSchema = Schema.Struct({
@@ -150,11 +152,7 @@ export const AWSSchemaRequestSchema = Schema.Struct({
   SchemaName: Schema.optionalKey(
     Schema.String.annotate({ description: "The name of the schema." }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(TagsEntry).annotate({
-      description: "Tags associated with the resource.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

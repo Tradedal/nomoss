@@ -11,6 +11,13 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String).annotate({
+  description:
+    "The names of the security groups. For a nondefault VPC, you must use security group IDs instead.\n If you specify a network interface, you must specify any security groups as part of the network interface instead of using this parameter.",
+});
+
 interface Tag {
   readonly Value: string;
   readonly Key: string;
@@ -23,6 +30,36 @@ const Tag = Schema.Struct({
   description:
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
+});
+
+interface TagSpecification {
+  readonly ResourceType?: string;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+}
+
+const TagSpecification = Schema.Struct({
+  ResourceType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The type of resource to tag. You can specify tags for the following resource types only: ``instance`` | ``volume`` | ``network-interface`` | ``spot-instances-request``. If the instance does not include the resource type that you specify, the instance launch fails. For example, not all instance types include a volume.\n To tag a resource after it has been created, see [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).",
+    }),
+  ),
+  Tags: Schema.optionalKey(
+    Schema.Array(Tag).annotate({
+      description: "The tags to apply to the resource.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies the tags to apply to resources that are created during instance launch.\n ``TagSpecification`` is a property type of [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-tagspecifications). [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-tagspecifications) is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "TagSpecification",
+});
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<TagSpecification>;
+
+const ResourceInputItems_1 = Schema.Array(TagSpecification).annotate({
+  description:
+    "The tags to apply to resources that are created during instance launch.\n To tag the launch template itself, use [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-launchtemplate.html#cfn-ec2-launchtemplate-tagspecifications).",
 });
 
 interface NetworkPerformanceOptions {
@@ -116,6 +153,44 @@ const Ebs = Schema.Struct({
   description:
     "Parameters for a block device for an EBS volume in an Amazon EC2 launch template.\n ``Ebs`` is a property of [AWS::EC2::LaunchTemplate BlockDeviceMapping](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-blockdevicemapping.html).",
   identifier: "Ebs",
+});
+
+interface BlockDeviceMapping {
+  readonly Ebs?: Ebs;
+  readonly NoDevice?: string;
+  readonly VirtualName?: string;
+  readonly DeviceName?: string;
+}
+
+const BlockDeviceMapping = Schema.Struct({
+  Ebs: Schema.optionalKey(Ebs),
+  NoDevice: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "To omit the device from the block device mapping, specify an empty string.",
+    }),
+  ),
+  VirtualName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The virtual device name (ephemeralN). Instance store volumes are numbered starting from 0. An instance type with 2 available instance store volumes can specify mappings for ephemeral0 and ephemeral1. The number of available instance store volumes depends on the instance type. After you connect to the instance, you must mount the volume.",
+    }),
+  ),
+  DeviceName: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The device name (for example, /dev/sdh or xvdh).",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies a block device mapping for a launch template. You must specify ``DeviceName`` plus exactly one of the following properties: ``Ebs``, ``NoDevice``, or ``VirtualName``.\n ``BlockDeviceMapping`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "BlockDeviceMapping",
+});
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<BlockDeviceMapping>;
+
+const ResourceInputItems_2 = Schema.Array(BlockDeviceMapping).annotate({
+  description: "The block device mapping.",
 });
 
 interface MaintenanceOptions {
@@ -296,6 +371,12 @@ const PrivateIpAdd = Schema.Struct({
   identifier: "PrivateIpAdd",
 });
 
+type ResourceInputItems_3 = globalThis.ReadonlyArray<PrivateIpAdd>;
+
+const ResourceInputItems_3 = Schema.Array(PrivateIpAdd).annotate({
+  description: "One or more private IPv4 addresses.",
+});
+
 interface Ipv4PrefixSpecification {
   readonly Ipv4Prefix?: string;
 }
@@ -313,6 +394,13 @@ const Ipv4PrefixSpecification = Schema.Struct({
   identifier: "Ipv4PrefixSpecification",
 });
 
+type ResourceInputItems_4 = globalThis.ReadonlyArray<Ipv4PrefixSpecification>;
+
+const ResourceInputItems_4 = Schema.Array(Ipv4PrefixSpecification).annotate({
+  description:
+    "One or more IPv4 prefixes to be assigned to the network interface. You cannot use this option if you use the ``Ipv4PrefixCount`` option.",
+});
+
 interface Ipv6PrefixSpecification {
   readonly Ipv6Prefix?: string;
 }
@@ -325,6 +413,13 @@ const Ipv6PrefixSpecification = Schema.Struct({
   description:
     "Specifies an IPv6 prefix for a network interface.\n ``Ipv6PrefixSpecification`` is a property of [AWS::EC2::LaunchTemplate NetworkInterface](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-networkinterface.html).",
   identifier: "Ipv6PrefixSpecification",
+});
+
+type ResourceInputItems_5 = globalThis.ReadonlyArray<Ipv6PrefixSpecification>;
+
+const ResourceInputItems_5 = Schema.Array(Ipv6PrefixSpecification).annotate({
+  description:
+    "One or more IPv6 prefixes to be assigned to the network interface. You cannot use this option if you use the ``Ipv6PrefixCount`` option.",
 });
 
 interface Ipv6Add {
@@ -344,6 +439,13 @@ const Ipv6Add = Schema.Struct({
   identifier: "Ipv6Add",
 });
 
+type ResourceInputItems_6 = globalThis.ReadonlyArray<Ipv6Add>;
+
+const ResourceInputItems_6 = Schema.Array(Ipv6Add).annotate({
+  description:
+    "One or more specific IPv6 addresses from the IPv6 CIDR block range of your subnet. You can't use this option if you're specifying a number of IPv6 addresses.",
+});
+
 interface EnaSrdUdpSpecification {
   readonly EnaSrdUdpEnabled?: boolean;
 }
@@ -359,6 +461,25 @@ const EnaSrdUdpSpecification = Schema.Struct({
   description:
     "ENA Express is compatible with both TCP and UDP transport protocols. When it's enabled, TCP traffic automatically uses it. However, some UDP-based applications are designed to handle network packets that are out of order, without a need for retransmission, such as live video broadcasting or other near-real-time applications. For UDP traffic, you can specify whether to use ENA Express, based on your application environment needs.",
   identifier: "EnaSrdUdpSpecification",
+});
+
+interface EnaSrdSpecification {
+  readonly EnaSrdEnabled?: boolean;
+  readonly EnaSrdUdpSpecification?: EnaSrdUdpSpecification;
+}
+
+const EnaSrdSpecification = Schema.Struct({
+  EnaSrdEnabled: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Indicates whether ENA Express is enabled for the network interface.",
+    }),
+  ),
+  EnaSrdUdpSpecification: Schema.optionalKey(EnaSrdUdpSpecification),
+}).annotate({
+  description:
+    "ENA Express uses AWS Scalable Reliable Datagram (SRD) technology to increase the maximum bandwidth used per stream and minimize tail latency of network traffic between EC2 instances. With ENA Express, you can communicate between two EC2 instances in the same subnet within the same account, or in different accounts. Both sending and receiving instances must have ENA Express enabled.\n To improve the reliability of network packet delivery, ENA Express reorders network packets on the receiving end by default. However, some UDP-based applications are designed to handle network packets that are out of order to reduce the overhead for packet delivery at the network layer. When ENA Express is enabled, you can specify whether UDP network traffic uses it.",
+  identifier: "EnaSrdSpecification",
 });
 
 interface ConnectionTrackingSpecification {
@@ -390,6 +511,222 @@ const ConnectionTrackingSpecification = Schema.Struct({
   description:
     "A security group connection tracking specification that enables you to set the idle timeout for connection tracking on an Elastic network interface. For more information, see [Connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) in the *Amazon EC2 User Guide*.",
   identifier: "ConnectionTrackingSpecification",
+});
+
+interface NetworkInterface {
+  readonly Description?: string;
+  readonly PrivateIpAddress?: string;
+  readonly PrivateIpAddresses?: ResourceInputItems_3;
+  readonly SecondaryPrivateIpAddressCount?: number;
+  readonly Ipv6PrefixCount?: number;
+  readonly Ipv4Prefixes?: ResourceInputItems_4;
+  readonly DeviceIndex?: number;
+  readonly PrimaryIpv6?: boolean;
+  readonly Ipv4PrefixCount?: number;
+  readonly EnaQueueCount?: number;
+  readonly Ipv6Prefixes?: ResourceInputItems_5;
+  readonly SubnetId?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "ec2";
+        readonly resource: "subnet";
+      }>
+    | string;
+  readonly Ipv6Addresses?: ResourceInputItems_6;
+  readonly AssociatePublicIpAddress?: boolean;
+  readonly NetworkInterfaceId?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "ec2";
+        readonly resource: "networkinterface";
+      }>
+    | string;
+  readonly NetworkCardIndex?: number;
+  readonly InterfaceType?: string;
+  readonly AssociateCarrierIpAddress?: boolean;
+  readonly EnaSrdSpecification?: EnaSrdSpecification;
+  readonly Ipv6AddressCount?: number;
+  readonly Groups?: globalThis.ReadonlyArray<
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "ec2";
+        readonly resource: "securitygroup";
+      }>
+    | string
+  >;
+  readonly DeleteOnTermination?: boolean;
+  readonly ConnectionTrackingSpecification?: ConnectionTrackingSpecification;
+}
+
+const NetworkInterface = Schema.Struct({
+  Description: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "A description for the network interface.",
+    }),
+  ),
+  PrivateIpAddress: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The primary private IPv4 address of the network interface.",
+    }),
+  ),
+  PrivateIpAddresses: Schema.optionalKey(ResourceInputItems_3),
+  SecondaryPrivateIpAddressCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of secondary private IPv4 addresses to assign to a network interface.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Ipv6PrefixCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of IPv6 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv6Prefix`` option.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Ipv4Prefixes: Schema.optionalKey(ResourceInputItems_4),
+  DeviceIndex: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The device index for the network interface attachment. The primary network interface has a device index of 0. If the network interface is of type ``interface``, you must specify a device index.\n If you create a launch template that includes secondary network interfaces but no primary network interface, and you specify it using the ``LaunchTemplate`` property of ``AWS::EC2::Instance``, then you must include a primary network interface using the ``NetworkInterfaces`` property of ``AWS::EC2::Instance``.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  PrimaryIpv6: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "The primary IPv6 address of the network interface. When you enable an IPv6 GUA address to be a primary IPv6, the first IPv6 GUA will be made the primary IPv6 address until the instance is terminated or the network interface is detached. For more information about primary IPv6 addresses, see [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html).",
+    }),
+  ),
+  Ipv4PrefixCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of IPv4 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv4Prefix`` option.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  EnaQueueCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: "The number of ENA queues to be created with the instance.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Ipv6Prefixes: Schema.optionalKey(ResourceInputItems_5),
+  SubnetId: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("ec2"),
+            resource: Schema.Literal("subnet"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["SubnetId"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description: "The ID of the subnet for the network interface.",
+      }),
+    ]),
+  ),
+  Ipv6Addresses: Schema.optionalKey(ResourceInputItems_6),
+  AssociatePublicIpAddress: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Associates a public IPv4 address with eth0 for a new network interface.\n AWS charges for all public IPv4 addresses, including public IPv4 addresses associated with running instances and Elastic IP addresses. For more information, see the *Public IPv4 Address* tab on the [Amazon VPC pricing page](https://docs.aws.amazon.com/vpc/pricing/).",
+    }),
+  ),
+  NetworkInterfaceId: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("ec2"),
+            resource: Schema.Literal("networkinterface"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Id"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({
+        description: "The ID of the network interface.",
+      }),
+    ]),
+  ),
+  NetworkCardIndex: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The index of the network card. Some instance types support multiple network cards. The primary network interface must be assigned to network card index 0. The default is network card index 0.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  InterfaceType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The type of network interface. To create an Elastic Fabric Adapter (EFA), specify ``efa`` or ``efa``. For more information, see [Elastic Fabric Adapter for AI/ML and HPC workloads on Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) in the *Amazon EC2 User Guide*.\n If you are not creating an EFA, specify ``interface`` or omit this parameter.\n If you specify ``efa-only``, do not assign any IP addresses to the network interface. EFA-only network interfaces do not support IP addresses.\n Valid values: ``interface`` | ``efa`` | ``efa-only``",
+    }),
+  ),
+  AssociateCarrierIpAddress: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Associates a Carrier IP address with eth0 for a new network interface.\n Use this option when you launch an instance in a Wavelength Zone and want to associate a Carrier IP address with the network interface. For more information about Carrier IP addresses, see [Carrier IP addresses](https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html#provider-owned-ip) in the *Developer Guide*.",
+    }),
+  ),
+  EnaSrdSpecification: Schema.optionalKey(EnaSrdSpecification),
+  Ipv6AddressCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of IPv6 addresses to assign to a network interface. Amazon EC2 automatically selects the IPv6 addresses from the subnet range. You can't use this option if specifying specific IPv6 addresses.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Groups: Schema.optionalKey(
+    Schema.Array(
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("ec2"),
+              resource: Schema.Literal("securitygroup"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["Id"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String,
+      ]),
+    ).annotate({ description: "The IDs of one or more security groups." }),
+  ),
+  DeleteOnTermination: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Indicates whether the network interface is deleted when the instance is terminated.",
+    }),
+  ),
+  ConnectionTrackingSpecification: Schema.optionalKey(
+    ConnectionTrackingSpecification,
+  ),
+}).annotate({
+  description:
+    "Specifies the parameters for a network interface.\n ``NetworkInterface`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "NetworkInterface",
 });
 
 interface EnclaveOptions {
@@ -505,6 +842,12 @@ const LicenseSpecification = Schema.Struct({
   identifier: "LicenseSpecification",
 });
 
+type ResourceInputItems_7 = globalThis.ReadonlyArray<LicenseSpecification>;
+
+const ResourceInputItems_7 = Schema.Array(LicenseSpecification).annotate({
+  description: "The license configurations.",
+});
+
 interface CpuOptions {
   readonly ThreadsPerCore?: number;
   readonly AmdSevSnp?: "enabled" | "disabled";
@@ -615,6 +958,22 @@ const SpotOptions = Schema.Struct({
   description:
     "Specifies options for Spot Instances.\n ``SpotOptions`` is a property of [AWS::EC2::LaunchTemplate InstanceMarketOptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata-instancemarketoptions.html).",
   identifier: "SpotOptions",
+});
+
+interface InstanceMarketOptions {
+  readonly SpotOptions?: SpotOptions;
+  readonly MarketType?: string;
+}
+
+const InstanceMarketOptions = Schema.Struct({
+  SpotOptions: Schema.optionalKey(SpotOptions),
+  MarketType: Schema.optionalKey(
+    Schema.String.annotate({ description: "The market type." }),
+  ),
+}).annotate({
+  description:
+    "Specifies the market (purchasing) option for an instance.\n ``InstanceMarketOptions`` is a property of the [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "InstanceMarketOptions",
 });
 
 interface MemoryGiBPerVCpu {
@@ -774,6 +1133,44 @@ const Reference = Schema.Struct({
   identifier: "Reference",
 });
 
+type References = globalThis.ReadonlyArray<Reference>;
+
+const References = Schema.Array(Reference)
+  .annotate({
+    description:
+      "A list of references to be used as baseline for the CPU performance. Currently, you can only specify a single reference across different instance type variations such as CPU manufacturers, architectures etc.",
+  })
+  .check(
+    Schema.isUnique().annotate({
+      expected: "an array with unique items",
+      identifier: "References",
+    }),
+  );
+
+interface Cpu {
+  readonly References?: References;
+}
+
+const Cpu = Schema.Struct({
+  References: Schema.optionalKey(References),
+}).annotate({
+  description:
+    "Specifies the CPU performance to consider when using an instance family as the baseline reference.",
+  identifier: "Cpu",
+});
+
+interface BaselinePerformanceFactors {
+  readonly Cpu?: Cpu;
+}
+
+const BaselinePerformanceFactors = Schema.Struct({
+  Cpu: Schema.optionalKey(Cpu),
+}).annotate({
+  description:
+    "The baseline performance to consider, using an instance family as a baseline reference. The instance family establishes the lowest acceptable level of performance. Amazon EC2 uses this baseline to guide instance type selection, but there is no guarantee that the selected instance types will always exceed the baseline for every application.\n Currently, this parameter only supports CPU performance as a baseline performance factor. For example, specifying ``c6i`` would use the CPU performance of the ``c6i`` family as the baseline reference.",
+  identifier: "BaselinePerformanceFactors",
+});
+
 interface BaselineEbsBandwidthMbps {
   readonly Min?: number;
   readonly Max?: number;
@@ -845,716 +1242,29 @@ const TotalLocalStorageGB = Schema.Struct({
   identifier: "TotalLocalStorageGB",
 });
 
-interface CapacityReservationTarget {
-  readonly CapacityReservationResourceGroupArn?: string;
-  readonly CapacityReservationId?: string;
-}
-
-const CapacityReservationTarget = Schema.Struct({
-  CapacityReservationResourceGroupArn: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The ARN of the Capacity Reservation resource group in which to run the instance.",
-    }),
-  ),
-  CapacityReservationId: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The ID of the Capacity Reservation in which to run the instance.",
-    }),
-  ),
-}).annotate({
-  description:
-    "Specifies a target Capacity Reservation.\n ``CapacityReservationTarget`` is a property of the [Amazon EC2 LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html) property type.",
-  identifier: "CapacityReservationTarget",
-});
-
-interface CreditSpecification {
-  readonly CpuCredits?: string;
-}
-
-const CreditSpecification = Schema.Struct({
-  CpuCredits: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The credit option for CPU usage of a T instance.\n Valid values: ``standard`` | ``unlimited``",
-    }),
-  ),
-}).annotate({
-  description:
-    "Specifies the credit option for CPU usage of a T2, T3, or T3a instance.\n ``CreditSpecification`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "CreditSpecification",
-});
-
-interface IamInstanceProfile_1 {
-  readonly Arn?: string;
-  readonly Name?: string;
-}
-
-const IamInstanceProfile_1 = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Amazon Resource Name (ARN) of the instance profile.",
-    }),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The name of the instance profile.",
-    }),
-  ),
-}).annotate({
-  description:
-    "Specifies an IAM instance profile, which is a container for an IAM role for your instance. You can use an IAM role to distribute your AWS credentials to your instances.\n If you are creating the launch template for use with an ASlong group, you can specify either the name or the ARN of the instance profile, but not both.\n ``IamInstanceProfile`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "IamInstanceProfile_1",
-});
-
-interface Placement_1 {
-  readonly GroupName?: string;
-  readonly Tenancy?: string;
-  readonly SpreadDomain?: string;
-  readonly PartitionNumber?: number;
-  readonly AvailabilityZone?: string;
-  readonly Affinity?: string;
-  readonly HostId?: string;
-  readonly HostResourceGroupArn?: string;
-  readonly GroupId?: string;
-}
-
-const Placement_1 = Schema.Struct({
-  GroupName: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The name of the placement group for the instance.",
-    }),
-  ),
-  Tenancy: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The tenancy of the instance. An instance with a tenancy of dedicated runs on single-tenant hardware.",
-    }),
-  ),
-  SpreadDomain: Schema.optionalKey(
-    Schema.String.annotate({ description: "Reserved for future use." }),
-  ),
-  PartitionNumber: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of the partition the instance should launch in. Valid only if the placement group strategy is set to ``partition``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  AvailabilityZone: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Availability Zone for the instance.\n Either ``AvailabilityZone`` or ``AvailabilityZoneId`` can be specified, but not both",
-    }),
-  ),
-  Affinity: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The affinity setting for an instance on a Dedicated Host.",
-    }),
-  ),
-  HostId: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The ID of the Dedicated Host for the instance.",
-    }),
-  ),
-  HostResourceGroupArn: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The ARN of the host resource group in which to launch the instances. If you specify a host resource group ARN, omit the *Tenancy* parameter or set it to ``host``.",
-    }),
-  ),
-  GroupId: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Group Id of a placement group. You must specify the Placement Group *Group Id* to launch an instance in a shared placement group.",
-    }),
-  ),
-}).annotate({
-  description:
-    "Specifies the placement of an instance.\n ``Placement`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "Placement_1",
-});
-
-interface TagSpecification {
-  readonly ResourceType?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
-
-const TagSpecification = Schema.Struct({
-  ResourceType: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The type of resource to tag. You can specify tags for the following resource types only: ``instance`` | ``volume`` | ``network-interface`` | ``spot-instances-request``. If the instance does not include the resource type that you specify, the instance launch fails. For example, not all instance types include a volume.\n To tag a resource after it has been created, see [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).",
-    }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "The tags to apply to the resource.",
-    }),
-  ),
-}).annotate({
-  description:
-    "Specifies the tags to apply to resources that are created during instance launch.\n ``TagSpecification`` is a property type of [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-tagspecifications). [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-tagspecifications) is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "TagSpecification",
-});
-
-interface LaunchTemplateTagSpecification {
-  readonly ResourceType?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
-
-const LaunchTemplateTagSpecification = Schema.Struct({
-  ResourceType: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The type of resource. To tag a launch template, ``ResourceType`` must be ``launch-template``.",
-    }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({ description: "The tags for the resource." }),
-  ),
-}).annotate({
-  description:
-    "Specifies the tags to apply to the launch template during creation.\n To specify the tags for the resources that are created during instance launch, use [AWS::EC2::LaunchTemplate TagSpecification](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-tagspecification.html).\n ``LaunchTemplateTagSpecification`` is a property of [AWS::EC2::LaunchTemplate](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-launchtemplate.html).",
-  identifier: "LaunchTemplateTagSpecification",
-});
-
-interface BlockDeviceMapping {
-  readonly Ebs?: Ebs;
-  readonly NoDevice?: string;
-  readonly VirtualName?: string;
-  readonly DeviceName?: string;
-}
-
-const BlockDeviceMapping = Schema.Struct({
-  Ebs: Schema.optionalKey(Ebs),
-  NoDevice: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "To omit the device from the block device mapping, specify an empty string.",
-    }),
-  ),
-  VirtualName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The virtual device name (ephemeralN). Instance store volumes are numbered starting from 0. An instance type with 2 available instance store volumes can specify mappings for ephemeral0 and ephemeral1. The number of available instance store volumes depends on the instance type. After you connect to the instance, you must mount the volume.",
-    }),
-  ),
-  DeviceName: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The device name (for example, /dev/sdh or xvdh).",
-    }),
-  ),
-}).annotate({
-  description:
-    "Specifies a block device mapping for a launch template. You must specify ``DeviceName`` plus exactly one of the following properties: ``Ebs``, ``NoDevice``, or ``VirtualName``.\n ``BlockDeviceMapping`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "BlockDeviceMapping",
-});
-
-interface EnaSrdSpecification {
-  readonly EnaSrdEnabled?: boolean;
-  readonly EnaSrdUdpSpecification?: EnaSrdUdpSpecification;
-}
-
-const EnaSrdSpecification = Schema.Struct({
-  EnaSrdEnabled: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Indicates whether ENA Express is enabled for the network interface.",
-    }),
-  ),
-  EnaSrdUdpSpecification: Schema.optionalKey(EnaSrdUdpSpecification),
-}).annotate({
-  description:
-    "ENA Express uses AWS Scalable Reliable Datagram (SRD) technology to increase the maximum bandwidth used per stream and minimize tail latency of network traffic between EC2 instances. With ENA Express, you can communicate between two EC2 instances in the same subnet within the same account, or in different accounts. Both sending and receiving instances must have ENA Express enabled.\n To improve the reliability of network packet delivery, ENA Express reorders network packets on the receiving end by default. However, some UDP-based applications are designed to handle network packets that are out of order to reduce the overhead for packet delivery at the network layer. When ENA Express is enabled, you can specify whether UDP network traffic uses it.",
-  identifier: "EnaSrdSpecification",
-});
-
-interface InstanceMarketOptions {
-  readonly SpotOptions?: SpotOptions;
-  readonly MarketType?: string;
-}
-
-const InstanceMarketOptions = Schema.Struct({
-  SpotOptions: Schema.optionalKey(SpotOptions),
-  MarketType: Schema.optionalKey(
-    Schema.String.annotate({ description: "The market type." }),
-  ),
-}).annotate({
-  description:
-    "Specifies the market (purchasing) option for an instance.\n ``InstanceMarketOptions`` is a property of the [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "InstanceMarketOptions",
-});
-
-type References = ReadonlyArray<Reference>;
-
-const References = Schema.Array(Reference)
-  .annotate({
-    description:
-      "A list of references to be used as baseline for the CPU performance. Currently, you can only specify a single reference across different instance type variations such as CPU manufacturers, architectures etc.",
-  })
-  .check(
-    Schema.isUnique().annotate({
-      expected: "an array with unique items",
-      identifier: "References",
-    }),
-  );
-
-interface CapacityReservationSpecification {
-  readonly CapacityReservationPreference?: string;
-  readonly CapacityReservationTarget?: CapacityReservationTarget;
-}
-
-const CapacityReservationSpecification = Schema.Struct({
-  CapacityReservationPreference: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Indicates the instance's Capacity Reservation preferences. Possible preferences include:\n  +  ``capacity-reservations-only`` - The instance will only run in a Capacity Reservation or Capacity Reservation group. If capacity isn't available, the instance will fail to launch.\n  +  ``open`` - The instance can run in any ``open`` Capacity Reservation that has matching attributes (instance type, platform, Availability Zone, tenancy).\n  +  ``none`` - The instance avoids running in a Capacity Reservation even if one is available. The instance runs in On-Demand capacity.",
-    }),
-  ),
-  CapacityReservationTarget: Schema.optionalKey(CapacityReservationTarget),
-}).annotate({
-  description:
-    "Specifies an instance's Capacity Reservation targeting option. You can specify only one option at a time.\n ``CapacityReservationSpecification`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "CapacityReservationSpecification",
-});
-
-interface NetworkInterface {
-  readonly Description?: string;
-  readonly PrivateIpAddress?: string;
-  readonly PrivateIpAddresses?: ReadonlyArray<PrivateIpAdd>;
-  readonly SecondaryPrivateIpAddressCount?: number;
-  readonly Ipv6PrefixCount?: number;
-  readonly Ipv4Prefixes?: ReadonlyArray<Ipv4PrefixSpecification>;
-  readonly DeviceIndex?: number;
-  readonly PrimaryIpv6?: boolean;
-  readonly Ipv4PrefixCount?: number;
-  readonly EnaQueueCount?: number;
-  readonly Ipv6Prefixes?: ReadonlyArray<Ipv6PrefixSpecification>;
-  readonly SubnetId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "subnet";
-      }>
-    | string;
-  readonly Ipv6Addresses?: ReadonlyArray<Ipv6Add>;
-  readonly AssociatePublicIpAddress?: boolean;
-  readonly NetworkInterfaceId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "networkinterface";
-      }>
-    | string;
-  readonly NetworkCardIndex?: number;
-  readonly InterfaceType?: string;
-  readonly AssociateCarrierIpAddress?: boolean;
-  readonly EnaSrdSpecification?: EnaSrdSpecification;
-  readonly Ipv6AddressCount?: number;
-  readonly Groups?: ReadonlyArray<
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "securitygroup";
-      }>
-    | string
-  >;
-  readonly DeleteOnTermination?: boolean;
-  readonly ConnectionTrackingSpecification?: ConnectionTrackingSpecification;
-}
-
-const NetworkInterface = Schema.Struct({
-  Description: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "A description for the network interface.",
-    }),
-  ),
-  PrivateIpAddress: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The primary private IPv4 address of the network interface.",
-    }),
-  ),
-  PrivateIpAddresses: Schema.optionalKey(
-    Schema.Array(PrivateIpAdd).annotate({
-      description: "One or more private IPv4 addresses.",
-    }),
-  ),
-  SecondaryPrivateIpAddressCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of secondary private IPv4 addresses to assign to a network interface.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Ipv6PrefixCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of IPv6 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv6Prefix`` option.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Ipv4Prefixes: Schema.optionalKey(
-    Schema.Array(Ipv4PrefixSpecification).annotate({
-      description:
-        "One or more IPv4 prefixes to be assigned to the network interface. You cannot use this option if you use the ``Ipv4PrefixCount`` option.",
-    }),
-  ),
-  DeviceIndex: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The device index for the network interface attachment. The primary network interface has a device index of 0. If the network interface is of type ``interface``, you must specify a device index.\n If you create a launch template that includes secondary network interfaces but no primary network interface, and you specify it using the ``LaunchTemplate`` property of ``AWS::EC2::Instance``, then you must include a primary network interface using the ``NetworkInterfaces`` property of ``AWS::EC2::Instance``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  PrimaryIpv6: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "The primary IPv6 address of the network interface. When you enable an IPv6 GUA address to be a primary IPv6, the first IPv6 GUA will be made the primary IPv6 address until the instance is terminated or the network interface is detached. For more information about primary IPv6 addresses, see [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html).",
-    }),
-  ),
-  Ipv4PrefixCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of IPv4 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv4Prefix`` option.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  EnaQueueCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description: "The number of ENA queues to be created with the instance.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Ipv6Prefixes: Schema.optionalKey(
-    Schema.Array(Ipv6PrefixSpecification).annotate({
-      description:
-        "One or more IPv6 prefixes to be assigned to the network interface. You cannot use this option if you use the ``Ipv6PrefixCount`` option.",
-    }),
-  ),
-  SubnetId: Schema.optionalKey(
-    Schema.Union([
-      Schema.Union([
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("ec2"),
-            resource: Schema.Literal("subnet"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["SubnetId"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-      ]),
-      Schema.String.annotate({
-        description: "The ID of the subnet for the network interface.",
-      }),
-    ]),
-  ),
-  Ipv6Addresses: Schema.optionalKey(
-    Schema.Array(Ipv6Add).annotate({
-      description:
-        "One or more specific IPv6 addresses from the IPv6 CIDR block range of your subnet. You can't use this option if you're specifying a number of IPv6 addresses.",
-    }),
-  ),
-  AssociatePublicIpAddress: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Associates a public IPv4 address with eth0 for a new network interface.\n AWS charges for all public IPv4 addresses, including public IPv4 addresses associated with running instances and Elastic IP addresses. For more information, see the *Public IPv4 Address* tab on the [Amazon VPC pricing page](https://docs.aws.amazon.com/vpc/pricing/).",
-    }),
-  ),
-  NetworkInterfaceId: Schema.optionalKey(
-    Schema.Union([
-      Schema.Union([
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("ec2"),
-            resource: Schema.Literal("networkinterface"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["Id"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-      ]),
-      Schema.String.annotate({
-        description: "The ID of the network interface.",
-      }),
-    ]),
-  ),
-  NetworkCardIndex: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The index of the network card. Some instance types support multiple network cards. The primary network interface must be assigned to network card index 0. The default is network card index 0.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  InterfaceType: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The type of network interface. To create an Elastic Fabric Adapter (EFA), specify ``efa`` or ``efa``. For more information, see [Elastic Fabric Adapter for AI/ML and HPC workloads on Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) in the *Amazon EC2 User Guide*.\n If you are not creating an EFA, specify ``interface`` or omit this parameter.\n If you specify ``efa-only``, do not assign any IP addresses to the network interface. EFA-only network interfaces do not support IP addresses.\n Valid values: ``interface`` | ``efa`` | ``efa-only``",
-    }),
-  ),
-  AssociateCarrierIpAddress: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Associates a Carrier IP address with eth0 for a new network interface.\n Use this option when you launch an instance in a Wavelength Zone and want to associate a Carrier IP address with the network interface. For more information about Carrier IP addresses, see [Carrier IP addresses](https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html#provider-owned-ip) in the *Developer Guide*.",
-    }),
-  ),
-  EnaSrdSpecification: Schema.optionalKey(EnaSrdSpecification),
-  Ipv6AddressCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of IPv6 addresses to assign to a network interface. Amazon EC2 automatically selects the IPv6 addresses from the subnet range. You can't use this option if specifying specific IPv6 addresses.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Groups: Schema.optionalKey(
-    Schema.Array(
-      Schema.Union([
-        Schema.Union([
-          ResourceReferenceSchema(
-            Schema.Struct({
-              provider: Schema.Literal("aws"),
-              service: Schema.Literal("ec2"),
-              resource: Schema.Literal("securitygroup"),
-            }),
-            {
-              value: null,
-              outputs: [
-                {
-                  source: ["Id"],
-                  target: [],
-                },
-              ],
-            },
-          ).annotate({ expected: "ResourceEntity" }),
-        ]),
-        Schema.String,
-      ]),
-    ).annotate({ description: "The IDs of one or more security groups." }),
-  ),
-  DeleteOnTermination: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Indicates whether the network interface is deleted when the instance is terminated.",
-    }),
-  ),
-  ConnectionTrackingSpecification: Schema.optionalKey(
-    ConnectionTrackingSpecification,
-  ),
-}).annotate({
-  description:
-    "Specifies the parameters for a network interface.\n ``NetworkInterface`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "NetworkInterface",
-});
-
-interface NetworkInterface_1 {
-  readonly Description?: string;
-  readonly PrivateIpAddress?: string;
-  readonly PrivateIpAddresses?: ReadonlyArray<PrivateIpAdd>;
-  readonly SecondaryPrivateIpAddressCount?: number;
-  readonly Ipv6PrefixCount?: number;
-  readonly Ipv4Prefixes?: ReadonlyArray<Ipv4PrefixSpecification>;
-  readonly DeviceIndex?: number;
-  readonly PrimaryIpv6?: boolean;
-  readonly Ipv4PrefixCount?: number;
-  readonly EnaQueueCount?: number;
-  readonly Ipv6Prefixes?: ReadonlyArray<Ipv6PrefixSpecification>;
-  readonly SubnetId?: string;
-  readonly Ipv6Addresses?: ReadonlyArray<Ipv6Add>;
-  readonly AssociatePublicIpAddress?: boolean;
-  readonly NetworkInterfaceId?: string;
-  readonly NetworkCardIndex?: number;
-  readonly InterfaceType?: string;
-  readonly AssociateCarrierIpAddress?: boolean;
-  readonly EnaSrdSpecification?: EnaSrdSpecification;
-  readonly Ipv6AddressCount?: number;
-  readonly Groups?: ReadonlyArray<string>;
-  readonly DeleteOnTermination?: boolean;
-  readonly ConnectionTrackingSpecification?: ConnectionTrackingSpecification;
-}
-
-const NetworkInterface_1 = Schema.Struct({
-  Description: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "A description for the network interface.",
-    }),
-  ),
-  PrivateIpAddress: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The primary private IPv4 address of the network interface.",
-    }),
-  ),
-  PrivateIpAddresses: Schema.optionalKey(
-    Schema.Array(PrivateIpAdd).annotate({
-      description: "One or more private IPv4 addresses.",
-    }),
-  ),
-  SecondaryPrivateIpAddressCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of secondary private IPv4 addresses to assign to a network interface.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Ipv6PrefixCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of IPv6 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv6Prefix`` option.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Ipv4Prefixes: Schema.optionalKey(
-    Schema.Array(Ipv4PrefixSpecification).annotate({
-      description:
-        "One or more IPv4 prefixes to be assigned to the network interface. You cannot use this option if you use the ``Ipv4PrefixCount`` option.",
-    }),
-  ),
-  DeviceIndex: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The device index for the network interface attachment. The primary network interface has a device index of 0. If the network interface is of type ``interface``, you must specify a device index.\n If you create a launch template that includes secondary network interfaces but no primary network interface, and you specify it using the ``LaunchTemplate`` property of ``AWS::EC2::Instance``, then you must include a primary network interface using the ``NetworkInterfaces`` property of ``AWS::EC2::Instance``.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  PrimaryIpv6: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "The primary IPv6 address of the network interface. When you enable an IPv6 GUA address to be a primary IPv6, the first IPv6 GUA will be made the primary IPv6 address until the instance is terminated or the network interface is detached. For more information about primary IPv6 addresses, see [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html).",
-    }),
-  ),
-  Ipv4PrefixCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of IPv4 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv4Prefix`` option.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  EnaQueueCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description: "The number of ENA queues to be created with the instance.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Ipv6Prefixes: Schema.optionalKey(
-    Schema.Array(Ipv6PrefixSpecification).annotate({
-      description:
-        "One or more IPv6 prefixes to be assigned to the network interface. You cannot use this option if you use the ``Ipv6PrefixCount`` option.",
-    }),
-  ),
-  SubnetId: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The ID of the subnet for the network interface.",
-    }),
-  ),
-  Ipv6Addresses: Schema.optionalKey(
-    Schema.Array(Ipv6Add).annotate({
-      description:
-        "One or more specific IPv6 addresses from the IPv6 CIDR block range of your subnet. You can't use this option if you're specifying a number of IPv6 addresses.",
-    }),
-  ),
-  AssociatePublicIpAddress: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Associates a public IPv4 address with eth0 for a new network interface.\n AWS charges for all public IPv4 addresses, including public IPv4 addresses associated with running instances and Elastic IP addresses. For more information, see the *Public IPv4 Address* tab on the [Amazon VPC pricing page](https://docs.aws.amazon.com/vpc/pricing/).",
-    }),
-  ),
-  NetworkInterfaceId: Schema.optionalKey(
-    Schema.String.annotate({ description: "The ID of the network interface." }),
-  ),
-  NetworkCardIndex: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The index of the network card. Some instance types support multiple network cards. The primary network interface must be assigned to network card index 0. The default is network card index 0.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  InterfaceType: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The type of network interface. To create an Elastic Fabric Adapter (EFA), specify ``efa`` or ``efa``. For more information, see [Elastic Fabric Adapter for AI/ML and HPC workloads on Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) in the *Amazon EC2 User Guide*.\n If you are not creating an EFA, specify ``interface`` or omit this parameter.\n If you specify ``efa-only``, do not assign any IP addresses to the network interface. EFA-only network interfaces do not support IP addresses.\n Valid values: ``interface`` | ``efa`` | ``efa-only``",
-    }),
-  ),
-  AssociateCarrierIpAddress: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Associates a Carrier IP address with eth0 for a new network interface.\n Use this option when you launch an instance in a Wavelength Zone and want to associate a Carrier IP address with the network interface. For more information about Carrier IP addresses, see [Carrier IP addresses](https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html#provider-owned-ip) in the *Developer Guide*.",
-    }),
-  ),
-  EnaSrdSpecification: Schema.optionalKey(EnaSrdSpecification),
-  Ipv6AddressCount: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The number of IPv6 addresses to assign to a network interface. Amazon EC2 automatically selects the IPv6 addresses from the subnet range. You can't use this option if specifying specific IPv6 addresses.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Groups: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description: "The IDs of one or more security groups.",
-    }),
-  ),
-  DeleteOnTermination: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Indicates whether the network interface is deleted when the instance is terminated.",
-    }),
-  ),
-  ConnectionTrackingSpecification: Schema.optionalKey(
-    ConnectionTrackingSpecification,
-  ),
-}).annotate({
-  description:
-    "Specifies the parameters for a network interface.\n ``NetworkInterface`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
-  identifier: "NetworkInterface_1",
-});
-
-interface Cpu {
-  readonly References?: References;
-}
-
-const Cpu = Schema.Struct({
-  References: Schema.optionalKey(References),
-}).annotate({
-  description:
-    "Specifies the CPU performance to consider when using an instance family as the baseline reference.",
-  identifier: "Cpu",
-});
-
-interface BaselinePerformanceFactors {
-  readonly Cpu?: Cpu;
-}
-
-const BaselinePerformanceFactors = Schema.Struct({
-  Cpu: Schema.optionalKey(Cpu),
-}).annotate({
-  description:
-    "The baseline performance to consider, using an instance family as a baseline reference. The instance family establishes the lowest acceptable level of performance. Amazon EC2 uses this baseline to guide instance type selection, but there is no guarantee that the selected instance types will always exceed the baseline for every application.\n Currently, this parameter only supports CPU performance as a baseline performance factor. For example, specifying ``c6i`` would use the CPU performance of the ``c6i`` family as the baseline reference.",
-  identifier: "BaselinePerformanceFactors",
-});
-
 interface InstanceRequirements {
-  readonly InstanceGenerations?: ReadonlyArray<string>;
+  readonly InstanceGenerations?: globalThis.ReadonlyArray<string>;
   readonly MemoryGiBPerVCpu?: MemoryGiBPerVCpu;
-  readonly AcceleratorTypes?: ReadonlyArray<string>;
+  readonly AcceleratorTypes?: globalThis.ReadonlyArray<string>;
   readonly VCpuCount?: VCpuCount;
-  readonly AcceleratorManufacturers?: ReadonlyArray<string>;
+  readonly AcceleratorManufacturers?: globalThis.ReadonlyArray<string>;
   readonly LocalStorage?: string;
-  readonly CpuManufacturers?: ReadonlyArray<string>;
+  readonly CpuManufacturers?: globalThis.ReadonlyArray<string>;
   readonly BareMetal?: string;
   readonly RequireHibernateSupport?: boolean;
   readonly MaxSpotPriceAsPercentageOfOptimalOnDemandPrice?: number;
   readonly OnDemandMaxPricePercentageOverLowestPrice?: number;
   readonly MemoryMiB?: MemoryMiB;
-  readonly LocalStorageTypes?: ReadonlyArray<string>;
+  readonly LocalStorageTypes?: globalThis.ReadonlyArray<string>;
   readonly NetworkInterfaceCount?: NetworkInterfaceCount;
-  readonly ExcludedInstanceTypes?: ReadonlyArray<string>;
-  readonly AllowedInstanceTypes?: ReadonlyArray<string>;
+  readonly ExcludedInstanceTypes?: globalThis.ReadonlyArray<string>;
+  readonly AllowedInstanceTypes?: globalThis.ReadonlyArray<string>;
   readonly AcceleratorCount?: AcceleratorCount;
   readonly NetworkBandwidthGbps?: NetworkBandwidthGbps;
   readonly BaselinePerformanceFactors?: BaselinePerformanceFactors;
   readonly SpotMaxPricePercentageOverLowestPrice?: number;
   readonly BaselineEbsBandwidthMbps?: BaselineEbsBandwidthMbps;
-  readonly AcceleratorNames?: ReadonlyArray<string>;
+  readonly AcceleratorNames?: globalThis.ReadonlyArray<string>;
   readonly AcceleratorTotalMemoryMiB?: AcceleratorTotalMemoryMiB;
   readonly BurstablePerformance?: string;
   readonly TotalLocalStorageGB?: TotalLocalStorageGB;
@@ -1671,30 +1381,90 @@ const InstanceRequirements = Schema.Struct({
   identifier: "InstanceRequirements",
 });
 
+interface CapacityReservationTarget {
+  readonly CapacityReservationResourceGroupArn?: string;
+  readonly CapacityReservationId?: string;
+}
+
+const CapacityReservationTarget = Schema.Struct({
+  CapacityReservationResourceGroupArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The ARN of the Capacity Reservation resource group in which to run the instance.",
+    }),
+  ),
+  CapacityReservationId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The ID of the Capacity Reservation in which to run the instance.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies a target Capacity Reservation.\n ``CapacityReservationTarget`` is a property of the [Amazon EC2 LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html) property type.",
+  identifier: "CapacityReservationTarget",
+});
+
+interface CapacityReservationSpecification {
+  readonly CapacityReservationPreference?: string;
+  readonly CapacityReservationTarget?: CapacityReservationTarget;
+}
+
+const CapacityReservationSpecification = Schema.Struct({
+  CapacityReservationPreference: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Indicates the instance's Capacity Reservation preferences. Possible preferences include:\n  +  ``capacity-reservations-only`` - The instance will only run in a Capacity Reservation or Capacity Reservation group. If capacity isn't available, the instance will fail to launch.\n  +  ``open`` - The instance can run in any ``open`` Capacity Reservation that has matching attributes (instance type, platform, Availability Zone, tenancy).\n  +  ``none`` - The instance avoids running in a Capacity Reservation even if one is available. The instance runs in On-Demand capacity.",
+    }),
+  ),
+  CapacityReservationTarget: Schema.optionalKey(CapacityReservationTarget),
+}).annotate({
+  description:
+    "Specifies an instance's Capacity Reservation targeting option. You can specify only one option at a time.\n ``CapacityReservationSpecification`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "CapacityReservationSpecification",
+});
+
+interface CreditSpecification {
+  readonly CpuCredits?: string;
+}
+
+const CreditSpecification = Schema.Struct({
+  CpuCredits: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The credit option for CPU usage of a T instance.\n Valid values: ``standard`` | ``unlimited``",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies the credit option for CPU usage of a T2, T3, or T3a instance.\n ``CreditSpecification`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "CreditSpecification",
+});
+
 interface LaunchTemplateData {
-  readonly SecurityGroups?: ReadonlyArray<string>;
-  readonly TagSpecifications?: ReadonlyArray<TagSpecification>;
+  readonly SecurityGroups?: ResourceInputItems;
+  readonly TagSpecifications?: ResourceInputItems_1;
   readonly NetworkPerformanceOptions?: NetworkPerformanceOptions;
   readonly UserData?: string;
-  readonly BlockDeviceMappings?: ReadonlyArray<BlockDeviceMapping>;
+  readonly BlockDeviceMappings?: ResourceInputItems_2;
   readonly MaintenanceOptions?: MaintenanceOptions;
   readonly IamInstanceProfile?: IamInstanceProfile;
   readonly KernelId?: string;
   readonly EbsOptimized?: boolean;
   readonly Placement?: Placement;
-  readonly NetworkInterfaces?: ReadonlyArray<NetworkInterface>;
+  readonly NetworkInterfaces?: globalThis.ReadonlyArray<NetworkInterface>;
   readonly EnclaveOptions?: EnclaveOptions;
   readonly ImageId?: string;
   readonly InstanceType?: string;
   readonly Monitoring?: Monitoring;
   readonly HibernationOptions?: HibernationOptions;
   readonly MetadataOptions?: MetadataOptions;
-  readonly LicenseSpecifications?: ReadonlyArray<LicenseSpecification>;
+  readonly LicenseSpecifications?: ResourceInputItems_7;
   readonly InstanceInitiatedShutdownBehavior?: string;
   readonly DisableApiStop?: boolean;
   readonly CpuOptions?: CpuOptions;
   readonly PrivateDnsNameOptions?: PrivateDnsNameOptions;
-  readonly SecurityGroupIds?: ReadonlyArray<
+  readonly SecurityGroupIds?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -1712,18 +1482,8 @@ interface LaunchTemplateData {
 }
 
 const LaunchTemplateData = Schema.Struct({
-  SecurityGroups: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description:
-        "The names of the security groups. For a nondefault VPC, you must use security group IDs instead.\n If you specify a network interface, you must specify any security groups as part of the network interface instead of using this parameter.",
-    }),
-  ),
-  TagSpecifications: Schema.optionalKey(
-    Schema.Array(TagSpecification).annotate({
-      description:
-        "The tags to apply to resources that are created during instance launch.\n To tag the launch template itself, use [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-launchtemplate.html#cfn-ec2-launchtemplate-tagspecifications).",
-    }),
-  ),
+  SecurityGroups: Schema.optionalKey(ResourceInputItems),
+  TagSpecifications: Schema.optionalKey(ResourceInputItems_1),
   NetworkPerformanceOptions: Schema.optionalKey(NetworkPerformanceOptions),
   UserData: Schema.optionalKey(
     Schema.String.annotate({
@@ -1731,11 +1491,7 @@ const LaunchTemplateData = Schema.Struct({
         "The user data to make available to the instance. You must provide base64-encoded text. User data is limited to 16 KB. For more information, see [Run commands when you launch an EC2 instance with user data input](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) in the *Amazon EC2 User Guide*.\n If you are creating the launch template for use with BATCH, the user data must be provided in the [MIME multi-part archive format](https://docs.aws.amazon.com/https://cloudinit.readthedocs.io/en/latest/topics/format.html#mime-multi-part-archive). For more information, see [Amazon EC2 user data in launch templates](https://docs.aws.amazon.com/batch/latest/userguide/launch-templates.html#lt-user-data) in the *User Guide*.",
     }),
   ),
-  BlockDeviceMappings: Schema.optionalKey(
-    Schema.Array(BlockDeviceMapping).annotate({
-      description: "The block device mapping.",
-    }),
-  ),
+  BlockDeviceMappings: Schema.optionalKey(ResourceInputItems_2),
   MaintenanceOptions: Schema.optionalKey(MaintenanceOptions),
   IamInstanceProfile: Schema.optionalKey(IamInstanceProfile),
   KernelId: Schema.optionalKey(
@@ -1772,11 +1528,7 @@ const LaunchTemplateData = Schema.Struct({
   Monitoring: Schema.optionalKey(Monitoring),
   HibernationOptions: Schema.optionalKey(HibernationOptions),
   MetadataOptions: Schema.optionalKey(MetadataOptions),
-  LicenseSpecifications: Schema.optionalKey(
-    Schema.Array(LicenseSpecification).annotate({
-      description: "The license configurations.",
-    }),
-  ),
+  LicenseSpecifications: Schema.optionalKey(ResourceInputItems_7),
   InstanceInitiatedShutdownBehavior: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1849,30 +1601,285 @@ const LaunchTemplateData = Schema.Struct({
   identifier: "LaunchTemplateData",
 });
 
+interface LaunchTemplateTagSpecification {
+  readonly ResourceType?: string;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+}
+
+const LaunchTemplateTagSpecification = Schema.Struct({
+  ResourceType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The type of resource. To tag a launch template, ``ResourceType`` must be ``launch-template``.",
+    }),
+  ),
+  Tags: Schema.optionalKey(
+    Schema.Array(Tag).annotate({ description: "The tags for the resource." }),
+  ),
+}).annotate({
+  description:
+    "Specifies the tags to apply to the launch template during creation.\n To specify the tags for the resources that are created during instance launch, use [AWS::EC2::LaunchTemplate TagSpecification](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-tagspecification.html).\n ``LaunchTemplateTagSpecification`` is a property of [AWS::EC2::LaunchTemplate](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-launchtemplate.html).",
+  identifier: "LaunchTemplateTagSpecification",
+});
+
+type ResourceInputItems_8 =
+  globalThis.ReadonlyArray<LaunchTemplateTagSpecification>;
+
+const ResourceInputItems_8 = Schema.Array(
+  LaunchTemplateTagSpecification,
+).annotate({
+  description:
+    "The tags to apply to the launch template on creation. To tag the launch template, the resource type must be ``launch-template``.\n To specify the tags for resources that are created during instance launch, use [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-tagspecifications).",
+});
+
+interface IamInstanceProfile_1 {
+  readonly Arn?: string;
+  readonly Name?: string;
+}
+
+const IamInstanceProfile_1 = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The Amazon Resource Name (ARN) of the instance profile.",
+    }),
+  ),
+  Name: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The name of the instance profile.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies an IAM instance profile, which is a container for an IAM role for your instance. You can use an IAM role to distribute your AWS credentials to your instances.\n If you are creating the launch template for use with an ASlong group, you can specify either the name or the ARN of the instance profile, but not both.\n ``IamInstanceProfile`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "IamInstanceProfile_1",
+});
+
+interface Placement_1 {
+  readonly GroupName?: string;
+  readonly Tenancy?: string;
+  readonly SpreadDomain?: string;
+  readonly PartitionNumber?: number;
+  readonly AvailabilityZone?: string;
+  readonly Affinity?: string;
+  readonly HostId?: string;
+  readonly HostResourceGroupArn?: string;
+  readonly GroupId?: string;
+}
+
+const Placement_1 = Schema.Struct({
+  GroupName: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The name of the placement group for the instance.",
+    }),
+  ),
+  Tenancy: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The tenancy of the instance. An instance with a tenancy of dedicated runs on single-tenant hardware.",
+    }),
+  ),
+  SpreadDomain: Schema.optionalKey(
+    Schema.String.annotate({ description: "Reserved for future use." }),
+  ),
+  PartitionNumber: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of the partition the instance should launch in. Valid only if the placement group strategy is set to ``partition``.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  AvailabilityZone: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The Availability Zone for the instance.\n Either ``AvailabilityZone`` or ``AvailabilityZoneId`` can be specified, but not both",
+    }),
+  ),
+  Affinity: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The affinity setting for an instance on a Dedicated Host.",
+    }),
+  ),
+  HostId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The ID of the Dedicated Host for the instance.",
+    }),
+  ),
+  HostResourceGroupArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The ARN of the host resource group in which to launch the instances. If you specify a host resource group ARN, omit the *Tenancy* parameter or set it to ``host``.",
+    }),
+  ),
+  GroupId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The Group Id of a placement group. You must specify the Placement Group *Group Id* to launch an instance in a shared placement group.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies the placement of an instance.\n ``Placement`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "Placement_1",
+});
+
+interface NetworkInterface_1 {
+  readonly Description?: string;
+  readonly PrivateIpAddress?: string;
+  readonly PrivateIpAddresses?: ResourceInputItems_3;
+  readonly SecondaryPrivateIpAddressCount?: number;
+  readonly Ipv6PrefixCount?: number;
+  readonly Ipv4Prefixes?: ResourceInputItems_4;
+  readonly DeviceIndex?: number;
+  readonly PrimaryIpv6?: boolean;
+  readonly Ipv4PrefixCount?: number;
+  readonly EnaQueueCount?: number;
+  readonly Ipv6Prefixes?: ResourceInputItems_5;
+  readonly SubnetId?: string;
+  readonly Ipv6Addresses?: ResourceInputItems_6;
+  readonly AssociatePublicIpAddress?: boolean;
+  readonly NetworkInterfaceId?: string;
+  readonly NetworkCardIndex?: number;
+  readonly InterfaceType?: string;
+  readonly AssociateCarrierIpAddress?: boolean;
+  readonly EnaSrdSpecification?: EnaSrdSpecification;
+  readonly Ipv6AddressCount?: number;
+  readonly Groups?: globalThis.ReadonlyArray<string>;
+  readonly DeleteOnTermination?: boolean;
+  readonly ConnectionTrackingSpecification?: ConnectionTrackingSpecification;
+}
+
+const NetworkInterface_1 = Schema.Struct({
+  Description: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "A description for the network interface.",
+    }),
+  ),
+  PrivateIpAddress: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The primary private IPv4 address of the network interface.",
+    }),
+  ),
+  PrivateIpAddresses: Schema.optionalKey(ResourceInputItems_3),
+  SecondaryPrivateIpAddressCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of secondary private IPv4 addresses to assign to a network interface.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Ipv6PrefixCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of IPv6 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv6Prefix`` option.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Ipv4Prefixes: Schema.optionalKey(ResourceInputItems_4),
+  DeviceIndex: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The device index for the network interface attachment. The primary network interface has a device index of 0. If the network interface is of type ``interface``, you must specify a device index.\n If you create a launch template that includes secondary network interfaces but no primary network interface, and you specify it using the ``LaunchTemplate`` property of ``AWS::EC2::Instance``, then you must include a primary network interface using the ``NetworkInterfaces`` property of ``AWS::EC2::Instance``.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  PrimaryIpv6: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "The primary IPv6 address of the network interface. When you enable an IPv6 GUA address to be a primary IPv6, the first IPv6 GUA will be made the primary IPv6 address until the instance is terminated or the network interface is detached. For more information about primary IPv6 addresses, see [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html).",
+    }),
+  ),
+  Ipv4PrefixCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of IPv4 prefixes to be automatically assigned to the network interface. You cannot use this option if you use the ``Ipv4Prefix`` option.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  EnaQueueCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description: "The number of ENA queues to be created with the instance.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Ipv6Prefixes: Schema.optionalKey(ResourceInputItems_5),
+  SubnetId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The ID of the subnet for the network interface.",
+    }),
+  ),
+  Ipv6Addresses: Schema.optionalKey(ResourceInputItems_6),
+  AssociatePublicIpAddress: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Associates a public IPv4 address with eth0 for a new network interface.\n AWS charges for all public IPv4 addresses, including public IPv4 addresses associated with running instances and Elastic IP addresses. For more information, see the *Public IPv4 Address* tab on the [Amazon VPC pricing page](https://docs.aws.amazon.com/vpc/pricing/).",
+    }),
+  ),
+  NetworkInterfaceId: Schema.optionalKey(
+    Schema.String.annotate({ description: "The ID of the network interface." }),
+  ),
+  NetworkCardIndex: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The index of the network card. Some instance types support multiple network cards. The primary network interface must be assigned to network card index 0. The default is network card index 0.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  InterfaceType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The type of network interface. To create an Elastic Fabric Adapter (EFA), specify ``efa`` or ``efa``. For more information, see [Elastic Fabric Adapter for AI/ML and HPC workloads on Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) in the *Amazon EC2 User Guide*.\n If you are not creating an EFA, specify ``interface`` or omit this parameter.\n If you specify ``efa-only``, do not assign any IP addresses to the network interface. EFA-only network interfaces do not support IP addresses.\n Valid values: ``interface`` | ``efa`` | ``efa-only``",
+    }),
+  ),
+  AssociateCarrierIpAddress: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Associates a Carrier IP address with eth0 for a new network interface.\n Use this option when you launch an instance in a Wavelength Zone and want to associate a Carrier IP address with the network interface. For more information about Carrier IP addresses, see [Carrier IP addresses](https://docs.aws.amazon.com/wavelength/latest/developerguide/how-wavelengths-work.html#provider-owned-ip) in the *Developer Guide*.",
+    }),
+  ),
+  EnaSrdSpecification: Schema.optionalKey(EnaSrdSpecification),
+  Ipv6AddressCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of IPv6 addresses to assign to a network interface. Amazon EC2 automatically selects the IPv6 addresses from the subnet range. You can't use this option if specifying specific IPv6 addresses.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Groups: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description: "The IDs of one or more security groups.",
+    }),
+  ),
+  DeleteOnTermination: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Indicates whether the network interface is deleted when the instance is terminated.",
+    }),
+  ),
+  ConnectionTrackingSpecification: Schema.optionalKey(
+    ConnectionTrackingSpecification,
+  ),
+}).annotate({
+  description:
+    "Specifies the parameters for a network interface.\n ``NetworkInterface`` is a property of [AWS::EC2::LaunchTemplate LaunchTemplateData](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html).",
+  identifier: "NetworkInterface_1",
+});
+
 interface LaunchTemplateData_1 {
-  readonly SecurityGroups?: ReadonlyArray<string>;
-  readonly TagSpecifications?: ReadonlyArray<TagSpecification>;
+  readonly SecurityGroups?: ResourceInputItems;
+  readonly TagSpecifications?: ResourceInputItems_1;
   readonly NetworkPerformanceOptions?: NetworkPerformanceOptions;
   readonly UserData?: string;
-  readonly BlockDeviceMappings?: ReadonlyArray<BlockDeviceMapping>;
+  readonly BlockDeviceMappings?: ResourceInputItems_2;
   readonly MaintenanceOptions?: MaintenanceOptions;
   readonly IamInstanceProfile?: IamInstanceProfile_1;
   readonly KernelId?: string;
   readonly EbsOptimized?: boolean;
   readonly Placement?: Placement_1;
-  readonly NetworkInterfaces?: ReadonlyArray<NetworkInterface_1>;
+  readonly NetworkInterfaces?: globalThis.ReadonlyArray<NetworkInterface_1>;
   readonly EnclaveOptions?: EnclaveOptions;
   readonly ImageId?: string;
   readonly InstanceType?: string;
   readonly Monitoring?: Monitoring;
   readonly HibernationOptions?: HibernationOptions;
   readonly MetadataOptions?: MetadataOptions;
-  readonly LicenseSpecifications?: ReadonlyArray<LicenseSpecification>;
+  readonly LicenseSpecifications?: ResourceInputItems_7;
   readonly InstanceInitiatedShutdownBehavior?: string;
   readonly DisableApiStop?: boolean;
   readonly CpuOptions?: CpuOptions;
   readonly PrivateDnsNameOptions?: PrivateDnsNameOptions;
-  readonly SecurityGroupIds?: ReadonlyArray<string>;
+  readonly SecurityGroupIds?: globalThis.ReadonlyArray<string>;
   readonly KeyName?: string;
   readonly DisableApiTermination?: boolean;
   readonly InstanceMarketOptions?: InstanceMarketOptions;
@@ -1883,18 +1890,8 @@ interface LaunchTemplateData_1 {
 }
 
 const LaunchTemplateData_1 = Schema.Struct({
-  SecurityGroups: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description:
-        "The names of the security groups. For a nondefault VPC, you must use security group IDs instead.\n If you specify a network interface, you must specify any security groups as part of the network interface instead of using this parameter.",
-    }),
-  ),
-  TagSpecifications: Schema.optionalKey(
-    Schema.Array(TagSpecification).annotate({
-      description:
-        "The tags to apply to resources that are created during instance launch.\n To tag the launch template itself, use [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-launchtemplate.html#cfn-ec2-launchtemplate-tagspecifications).",
-    }),
-  ),
+  SecurityGroups: Schema.optionalKey(ResourceInputItems),
+  TagSpecifications: Schema.optionalKey(ResourceInputItems_1),
   NetworkPerformanceOptions: Schema.optionalKey(NetworkPerformanceOptions),
   UserData: Schema.optionalKey(
     Schema.String.annotate({
@@ -1902,11 +1899,7 @@ const LaunchTemplateData_1 = Schema.Struct({
         "The user data to make available to the instance. You must provide base64-encoded text. User data is limited to 16 KB. For more information, see [Run commands when you launch an EC2 instance with user data input](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) in the *Amazon EC2 User Guide*.\n If you are creating the launch template for use with BATCH, the user data must be provided in the [MIME multi-part archive format](https://docs.aws.amazon.com/https://cloudinit.readthedocs.io/en/latest/topics/format.html#mime-multi-part-archive). For more information, see [Amazon EC2 user data in launch templates](https://docs.aws.amazon.com/batch/latest/userguide/launch-templates.html#lt-user-data) in the *User Guide*.",
     }),
   ),
-  BlockDeviceMappings: Schema.optionalKey(
-    Schema.Array(BlockDeviceMapping).annotate({
-      description: "The block device mapping.",
-    }),
-  ),
+  BlockDeviceMappings: Schema.optionalKey(ResourceInputItems_2),
   MaintenanceOptions: Schema.optionalKey(MaintenanceOptions),
   IamInstanceProfile: Schema.optionalKey(IamInstanceProfile_1),
   KernelId: Schema.optionalKey(
@@ -1943,11 +1936,7 @@ const LaunchTemplateData_1 = Schema.Struct({
   Monitoring: Schema.optionalKey(Monitoring),
   HibernationOptions: Schema.optionalKey(HibernationOptions),
   MetadataOptions: Schema.optionalKey(MetadataOptions),
-  LicenseSpecifications: Schema.optionalKey(
-    Schema.Array(LicenseSpecification).annotate({
-      description: "The license configurations.",
-    }),
-  ),
+  LicenseSpecifications: Schema.optionalKey(ResourceInputItems_7),
   InstanceInitiatedShutdownBehavior: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -2002,7 +1991,7 @@ export interface AWSLaunchTemplateProps {
   readonly LaunchTemplateName?: string;
   readonly LaunchTemplateData: LaunchTemplateData;
   readonly VersionDescription?: string;
-  readonly TagSpecifications?: ReadonlyArray<LaunchTemplateTagSpecification>;
+  readonly TagSpecifications?: ResourceInputItems_8;
 }
 
 export const AWSLaunchTemplateResourceSchema =
@@ -2033,12 +2022,7 @@ export const AWSLaunchTemplatePropsSchema = annotateResourceSchema(
           "A description for the first version of the launch template.",
       }),
     ),
-    TagSpecifications: Schema.optionalKey(
-      Schema.Array(LaunchTemplateTagSpecification).annotate({
-        description:
-          "The tags to apply to the launch template on creation. To tag the launch template, the resource type must be ``launch-template``.\n To specify the tags for resources that are created during instance launch, use [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-tagspecifications).",
-      }),
-    ),
+    TagSpecifications: Schema.optionalKey(ResourceInputItems_8),
   }),
   AWSLaunchTemplateResourceSchema,
 );
@@ -2065,7 +2049,7 @@ export interface AWSLaunchTemplateRequest {
   readonly LaunchTemplateName?: string;
   readonly LaunchTemplateData: LaunchTemplateData_1;
   readonly VersionDescription?: string;
-  readonly TagSpecifications?: ReadonlyArray<LaunchTemplateTagSpecification>;
+  readonly TagSpecifications?: ResourceInputItems_8;
 }
 
 export const AWSLaunchTemplateRequestSchema = Schema.Struct({
@@ -2079,12 +2063,7 @@ export const AWSLaunchTemplateRequestSchema = Schema.Struct({
         "A description for the first version of the launch template.",
     }),
   ),
-  TagSpecifications: Schema.optionalKey(
-    Schema.Array(LaunchTemplateTagSpecification).annotate({
-      description:
-        "The tags to apply to the launch template on creation. To tag the launch template, the resource type must be ``launch-template``.\n To specify the tags for resources that are created during instance launch, use [TagSpecifications](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-launchtemplate-launchtemplatedata.html#cfn-ec2-launchtemplate-launchtemplatedata-tagspecifications).",
-    }),
-  ),
+  TagSpecifications: Schema.optionalKey(ResourceInputItems_8),
 });
 
 /**

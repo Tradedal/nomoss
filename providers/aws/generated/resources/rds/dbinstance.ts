@@ -31,6 +31,38 @@ const DBInstanceRole = Schema.Struct({
   identifier: "DBInstanceRole",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<DBInstanceRole>;
+
+const ResourceInputItems = Schema.Array(DBInstanceRole).annotate({
+  description:
+    "The IAMlong (IAM) roles associated with the DB instance. \n  *Amazon Aurora* \n Not applicable. The associated roles are managed by the DB cluster.",
+});
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_1 = Schema.Array(Schema.String)
+  .annotate({
+    description:
+      "A list of the DB security groups to assign to the DB instance. The list can include both the name of existing DB security groups or references to AWS::RDS::DBSecurityGroup resources created in the template.\n  If you set DBSecurityGroups, you must not set VPCSecurityGroups, and vice versa. Also, note that the DBSecurityGroups property exists only for backwards compatibility with older regions and is no longer recommended for providing security information to an RDS DB instance. Instead, use VPCSecurityGroups.\n  If you specify this property, AWS CloudFormation sends only the following properties (if specified) to Amazon RDS during create operations:\n  +   ``AllocatedStorage`` \n  +   ``AutoMinorVersionUpgrade`` \n  +   ``AvailabilityZone`` \n  +   ``BackupRetentionPeriod`` \n  +   ``CharacterSetName`` \n  +   ``DBInstanceClass`` \n  +   ``DBName`` \n  +   ``DBParameterGroupName`` \n  +   ``DBSecurityGroups`` \n  +   ``DBSubnetGroupName`` \n  +   ``Engine`` \n  +   ``EngineVersion`` \n  +   ``Iops`` \n  +   ``LicenseModel`` \n  +   ``MasterUsername`` \n  +   ``MasterUserPassword`` \n  +   ``MultiAZ`` \n  +   ``OptionGroupName`` \n  +   ``PreferredBackupWindow`` \n  +   ``PreferredMaintenanceWindow`` \n  \n All other properties are ignored. Specify a virtual private cloud (VPC) security group if you want to submit other properties, such as ``StorageType``, ``StorageEncrypted``, or ``KmsKeyId``. If you're already using the ``DBSecurityGroups`` property, you can't use these other properties by updating your DB instance to use a VPC security group. You must recreate the DB instance.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_2 = Schema.Array(Schema.String).annotate({
+  description:
+    "The IPv4 DNS IP addresses of your primary and secondary Active Directory domain controllers.\n Constraints:\n  +  Two IP addresses must be provided. If there isn't a secondary domain controller, use the IP address of the primary domain controller for both entries in the list.\n  \n Example: ``123.124.125.126,234.235.236.237``",
+});
+
+type ResourceInputItems_3 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_3 = Schema.Array(Schema.String).annotate({
+  description:
+    "The list of log types that need to be enabled for exporting to CloudWatch Logs. The values in the list depend on the DB engine being used. For more information, see [Publishing Database Logs to Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch) in the *Amazon Relational Database Service User Guide*.\n  *Amazon Aurora* \n Not applicable. CloudWatch Logs exports are managed by the DB cluster. \n  *Db2* \n Valid values: ``diag.log``, ``notify.log``\n  *MariaDB* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Microsoft SQL Server* \n Valid values: ``agent``, ``error``\n  *MySQL* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Oracle* \n Valid values: ``alert``, ``audit``, ``listener``, ``trace``, ``oemagent``\n  *PostgreSQL* \n Valid values: ``postgresql``, ``upgrade``",
+});
+
 interface MasterUserSecret {
   readonly SecretArn?: string;
   readonly KmsKeyId?:
@@ -104,6 +136,13 @@ const ProcessorFeature = Schema.Struct({
   identifier: "ProcessorFeature",
 });
 
+type ResourceInputItems_4 = globalThis.ReadonlyArray<ProcessorFeature>;
+
+const ResourceInputItems_4 = Schema.Array(ProcessorFeature).annotate({
+  description:
+    "The number of CPU cores and the number of threads per core for the DB instance class of the DB instance.\n This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.",
+});
+
 interface Tag {
   readonly Key: string;
   readonly Value?: string;
@@ -144,6 +183,12 @@ const Tag = Schema.Struct({
   description:
     "Metadata assigned to an Amazon RDS resource consisting of a key-value pair.\n For more information, see [Tagging Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.",
   identifier: "Tag",
+});
+
+type ResourceInputItems_5 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_5 = Schema.Array(Tag).annotate({
+  description: "Tags to assign to the DB instance.",
 });
 
 interface AdditionalStorageVolume {
@@ -200,6 +245,13 @@ const AdditionalStorageVolume = Schema.Struct({
   description:
     "Contains details about an additional storage volume for a DB instance. RDS support additional storage volumes for RDS for Oracle and RDS for SQL Server.",
   identifier: "AdditionalStorageVolume",
+});
+
+type ResourceInputItems_6 = globalThis.ReadonlyArray<AdditionalStorageVolume>;
+
+const ResourceInputItems_6 = Schema.Array(AdditionalStorageVolume).annotate({
+  description:
+    "The additional storage volumes associated with the DB instance. RDS supports additional storage volumes for RDS for Oracle and RDS for SQL Server.",
 });
 
 interface CertificateDetails {
@@ -320,7 +372,7 @@ const MasterUserSecret_1 = Schema.Struct({
 export interface AWSDBInstanceProps {
   readonly AllocatedStorage?: string;
   readonly AllowMajorVersionUpgrade?: boolean;
-  readonly AssociatedRoles?: ReadonlyArray<DBInstanceRole>;
+  readonly AssociatedRoles?: ResourceInputItems;
   readonly AutoMinorVersionUpgrade?: boolean;
   readonly AutomaticBackupReplicationRegion?: string;
   readonly AutomaticBackupReplicationKmsKeyId?: string;
@@ -352,7 +404,7 @@ export interface AWSDBInstanceProps {
         readonly resource: "dbparametergroup";
       }>
     | string;
-  readonly DBSecurityGroups?: ReadonlyArray<string>;
+  readonly DBSecurityGroups?: ResourceInputItems_1;
   readonly DBSnapshotIdentifier?: string;
   readonly DBSubnetGroupName?:
     | ResourceEntity<{
@@ -367,11 +419,11 @@ export interface AWSDBInstanceProps {
   readonly DeletionProtection?: boolean;
   readonly Domain?: string;
   readonly DomainAuthSecretArn?: string;
-  readonly DomainDnsIps?: ReadonlyArray<string>;
+  readonly DomainDnsIps?: ResourceInputItems_2;
   readonly DomainFqdn?: string;
   readonly DomainIAMRoleName?: string;
   readonly DomainOu?: string;
-  readonly EnableCloudwatchLogsExports?: ReadonlyArray<string>;
+  readonly EnableCloudwatchLogsExports?: ResourceInputItems_3;
   readonly EnableIAMDatabaseAuthentication?: boolean;
   readonly EnablePerformanceInsights?: boolean;
   readonly Engine?: string;
@@ -403,7 +455,7 @@ export interface AWSDBInstanceProps {
   readonly Port?: string;
   readonly PreferredBackupWindow?: string;
   readonly PreferredMaintenanceWindow?: string;
-  readonly ProcessorFeatures?: ReadonlyArray<ProcessorFeature>;
+  readonly ProcessorFeatures?: ResourceInputItems_4;
   readonly PromotionTier?: number;
   readonly PubliclyAccessible?: boolean;
   readonly ReplicaMode?: string;
@@ -422,13 +474,13 @@ export interface AWSDBInstanceProps {
   readonly StorageEncrypted?: boolean;
   readonly StorageType?: string;
   readonly StorageThroughput?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_5;
   readonly TdeCredentialArn?: string;
   readonly TdeCredentialPassword?: string;
   readonly Timezone?: string;
   readonly UseDefaultProcessorFeatures?: boolean;
   readonly UseLatestRestorableTime?: boolean;
-  readonly VPCSecurityGroups?: ReadonlyArray<
+  readonly VPCSecurityGroups?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -437,7 +489,7 @@ export interface AWSDBInstanceProps {
     | string
   >;
   readonly ApplyImmediately?: boolean;
-  readonly AdditionalStorageVolumes?: ReadonlyArray<AdditionalStorageVolume>;
+  readonly AdditionalStorageVolumes?: ResourceInputItems_6;
 }
 
 export const AWSDBInstanceResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -486,12 +538,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
           "A value that indicates whether major version upgrades are allowed. Changing this parameter doesn't result in an outage and the change is asynchronously applied as soon as possible.\n Constraints: Major version upgrades must be allowed when specifying a value for the ``EngineVersion`` parameter that is a different major version than the DB instance's current version.",
       }),
     ),
-    AssociatedRoles: Schema.optionalKey(
-      Schema.Array(DBInstanceRole).annotate({
-        description:
-          "The IAMlong (IAM) roles associated with the DB instance. \n  *Amazon Aurora* \n Not applicable. The associated roles are managed by the DB cluster.",
-      }),
-    ),
+    AssociatedRoles: Schema.optionalKey(ResourceInputItems),
     AutoMinorVersionUpgrade: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -678,18 +725,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
         }),
       ]),
     ),
-    DBSecurityGroups: Schema.optionalKey(
-      Schema.Array(Schema.String)
-        .annotate({
-          description:
-            "A list of the DB security groups to assign to the DB instance. The list can include both the name of existing DB security groups or references to AWS::RDS::DBSecurityGroup resources created in the template.\n  If you set DBSecurityGroups, you must not set VPCSecurityGroups, and vice versa. Also, note that the DBSecurityGroups property exists only for backwards compatibility with older regions and is no longer recommended for providing security information to an RDS DB instance. Instead, use VPCSecurityGroups.\n  If you specify this property, AWS CloudFormation sends only the following properties (if specified) to Amazon RDS during create operations:\n  +   ``AllocatedStorage`` \n  +   ``AutoMinorVersionUpgrade`` \n  +   ``AvailabilityZone`` \n  +   ``BackupRetentionPeriod`` \n  +   ``CharacterSetName`` \n  +   ``DBInstanceClass`` \n  +   ``DBName`` \n  +   ``DBParameterGroupName`` \n  +   ``DBSecurityGroups`` \n  +   ``DBSubnetGroupName`` \n  +   ``Engine`` \n  +   ``EngineVersion`` \n  +   ``Iops`` \n  +   ``LicenseModel`` \n  +   ``MasterUsername`` \n  +   ``MasterUserPassword`` \n  +   ``MultiAZ`` \n  +   ``OptionGroupName`` \n  +   ``PreferredBackupWindow`` \n  +   ``PreferredMaintenanceWindow`` \n  \n All other properties are ignored. Specify a virtual private cloud (VPC) security group if you want to submit other properties, such as ``StorageType``, ``StorageEncrypted``, or ``KmsKeyId``. If you're already using the ``DBSecurityGroups`` property, you can't use these other properties by updating your DB instance to use a VPC security group. You must recreate the DB instance.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    DBSecurityGroups: Schema.optionalKey(ResourceInputItems_1),
     DBSnapshotIdentifier: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -758,12 +794,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
           "The ARN for the Secrets Manager secret with the credentials for the user joining the domain.\n Example: ``arn:aws:secretsmanager:region:account-number:secret:myselfmanagedADtestsecret-123456``",
       }),
     ),
-    DomainDnsIps: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        description:
-          "The IPv4 DNS IP addresses of your primary and secondary Active Directory domain controllers.\n Constraints:\n  +  Two IP addresses must be provided. If there isn't a secondary domain controller, use the IP address of the primary domain controller for both entries in the list.\n  \n Example: ``123.124.125.126,234.235.236.237``",
-      }),
-    ),
+    DomainDnsIps: Schema.optionalKey(ResourceInputItems_2),
     DomainFqdn: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -782,12 +813,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
           "The Active Directory organizational unit for your DB instance to join.\n Constraints:\n  +  Must be in the distinguished name format.\n  +  Can't be longer than 64 characters.\n  \n Example: ``OU=mymanagedADtestOU,DC=mymanagedADtest,DC=mymanagedAD,DC=mydomain``",
       }),
     ),
-    EnableCloudwatchLogsExports: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        description:
-          "The list of log types that need to be enabled for exporting to CloudWatch Logs. The values in the list depend on the DB engine being used. For more information, see [Publishing Database Logs to Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch) in the *Amazon Relational Database Service User Guide*.\n  *Amazon Aurora* \n Not applicable. CloudWatch Logs exports are managed by the DB cluster. \n  *Db2* \n Valid values: ``diag.log``, ``notify.log``\n  *MariaDB* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Microsoft SQL Server* \n Valid values: ``agent``, ``error``\n  *MySQL* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Oracle* \n Valid values: ``alert``, ``audit``, ``listener``, ``trace``, ``oemagent``\n  *PostgreSQL* \n Valid values: ``postgresql``, ``upgrade``",
-      }),
-    ),
+    EnableCloudwatchLogsExports: Schema.optionalKey(ResourceInputItems_3),
     EnableIAMDatabaseAuthentication: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -975,12 +1001,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
           "The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).\n Format: ``ddd:hh24:mi-ddd:hh24:mi``\n The default is a 30-minute window selected at random from an 8-hour block of time for each AWS Region, occurring on a random day of the week. To see the time blocks available, see [Maintaining a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html#AdjustingTheMaintenanceWindow) in the *Amazon RDS User Guide.*\n  This property applies when AWS CloudFormation initially creates the DB instance. If you use AWS CloudFormation to update the DB instance, those updates are applied immediately.\n  Constraints: Minimum 30-minute window.",
       }),
     ),
-    ProcessorFeatures: Schema.optionalKey(
-      Schema.Array(ProcessorFeature).annotate({
-        description:
-          "The number of CPU cores and the number of threads per core for the DB instance class of the DB instance.\n This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.",
-      }),
-    ),
+    ProcessorFeatures: Schema.optionalKey(ResourceInputItems_4),
     PromotionTier: Schema.optionalKey(
       Schema.Number.annotate({
         description:
@@ -1080,11 +1101,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
           "Specifies the storage throughput value, in mebibyte per second (MiBps), for the DB instance. This setting applies only to the ``gp3`` storage type. \n This setting doesn't apply to RDS Custom or Amazon Aurora.",
       }).check(Schema.isInt().annotate({ expected: "an integer" })),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "Tags to assign to the DB instance.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_5),
     TdeCredentialArn: Schema.optionalKey(
       Schema.String.annotate({ description: "" }),
     ),
@@ -1149,12 +1166,7 @@ export const AWSDBInstancePropsSchema = annotateResourceSchema(
           "Specifies whether changes to the DB instance and any pending modifications are applied immediately, regardless of the ``PreferredMaintenanceWindow`` setting. If set to ``false``, changes are applied during the next maintenance window. Until RDS applies the changes, the DB instance remains in a drift state. As a result, the configuration doesn't fully reflect the requested modifications and temporarily diverges from the intended state.\n In addition to the settings described in [Modifying a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html), this property also determines whether the DB instance reboots when a static parameter is modified in the associated DB parameter group.\n Default: ``true``",
       }),
     ),
-    AdditionalStorageVolumes: Schema.optionalKey(
-      Schema.Array(AdditionalStorageVolume).annotate({
-        description:
-          "The additional storage volumes associated with the DB instance. RDS supports additional storage volumes for RDS for Oracle and RDS for SQL Server.",
-      }),
-    ),
+    AdditionalStorageVolumes: Schema.optionalKey(ResourceInputItems_6),
   }),
   AWSDBInstanceResourceSchema,
 );
@@ -1171,11 +1183,11 @@ export interface AWSDBInstanceOutputs {
   readonly LatestRestorableTime?: string;
   readonly ListenerEndpoint?: Endpoint;
   readonly PercentProgress?: string;
-  readonly ReadReplicaDBClusterIdentifiers?: ReadonlyArray<string>;
-  readonly ReadReplicaDBInstanceIdentifiers?: ReadonlyArray<string>;
+  readonly ReadReplicaDBClusterIdentifiers?: globalThis.ReadonlyArray<string>;
+  readonly ReadReplicaDBInstanceIdentifiers?: globalThis.ReadonlyArray<string>;
   readonly ResumeFullAutomationModeTime?: string;
   readonly SecondaryAvailabilityZone?: string;
-  readonly StatusInfos?: ReadonlyArray<DBInstanceStatusInfo>;
+  readonly StatusInfos?: globalThis.ReadonlyArray<DBInstanceStatusInfo>;
   readonly DBInstanceIdentifier?: string;
 }
 
@@ -1251,7 +1263,7 @@ export const AWSDBInstanceOutputsSchema = Schema.Struct({
 export interface AWSDBInstanceRequest {
   readonly AllocatedStorage?: string;
   readonly AllowMajorVersionUpgrade?: boolean;
-  readonly AssociatedRoles?: ReadonlyArray<DBInstanceRole>;
+  readonly AssociatedRoles?: ResourceInputItems;
   readonly AutoMinorVersionUpgrade?: boolean;
   readonly AutomaticBackupReplicationRegion?: string;
   readonly AutomaticBackupReplicationKmsKeyId?: string;
@@ -1271,7 +1283,7 @@ export interface AWSDBInstanceRequest {
   readonly DBInstanceIdentifier?: string;
   readonly DBName?: string;
   readonly DBParameterGroupName?: string;
-  readonly DBSecurityGroups?: ReadonlyArray<string>;
+  readonly DBSecurityGroups?: ResourceInputItems_1;
   readonly DBSnapshotIdentifier?: string;
   readonly DBSubnetGroupName?: string;
   readonly DBSystemId?: string;
@@ -1280,11 +1292,11 @@ export interface AWSDBInstanceRequest {
   readonly DeletionProtection?: boolean;
   readonly Domain?: string;
   readonly DomainAuthSecretArn?: string;
-  readonly DomainDnsIps?: ReadonlyArray<string>;
+  readonly DomainDnsIps?: ResourceInputItems_2;
   readonly DomainFqdn?: string;
   readonly DomainIAMRoleName?: string;
   readonly DomainOu?: string;
-  readonly EnableCloudwatchLogsExports?: ReadonlyArray<string>;
+  readonly EnableCloudwatchLogsExports?: ResourceInputItems_3;
   readonly EnableIAMDatabaseAuthentication?: boolean;
   readonly EnablePerformanceInsights?: boolean;
   readonly Engine?: string;
@@ -1310,7 +1322,7 @@ export interface AWSDBInstanceRequest {
   readonly Port?: string;
   readonly PreferredBackupWindow?: string;
   readonly PreferredMaintenanceWindow?: string;
-  readonly ProcessorFeatures?: ReadonlyArray<ProcessorFeature>;
+  readonly ProcessorFeatures?: ResourceInputItems_4;
   readonly PromotionTier?: number;
   readonly PubliclyAccessible?: boolean;
   readonly ReplicaMode?: string;
@@ -1323,15 +1335,15 @@ export interface AWSDBInstanceRequest {
   readonly StorageEncrypted?: boolean;
   readonly StorageType?: string;
   readonly StorageThroughput?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_5;
   readonly TdeCredentialArn?: string;
   readonly TdeCredentialPassword?: string;
   readonly Timezone?: string;
   readonly UseDefaultProcessorFeatures?: boolean;
   readonly UseLatestRestorableTime?: boolean;
-  readonly VPCSecurityGroups?: ReadonlyArray<string>;
+  readonly VPCSecurityGroups?: globalThis.ReadonlyArray<string>;
   readonly ApplyImmediately?: boolean;
-  readonly AdditionalStorageVolumes?: ReadonlyArray<AdditionalStorageVolume>;
+  readonly AdditionalStorageVolumes?: ResourceInputItems_6;
 }
 
 export const AWSDBInstanceRequestSchema = Schema.Struct({
@@ -1351,12 +1363,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
         "A value that indicates whether major version upgrades are allowed. Changing this parameter doesn't result in an outage and the change is asynchronously applied as soon as possible.\n Constraints: Major version upgrades must be allowed when specifying a value for the ``EngineVersion`` parameter that is a different major version than the DB instance's current version.",
     }),
   ),
-  AssociatedRoles: Schema.optionalKey(
-    Schema.Array(DBInstanceRole).annotate({
-      description:
-        "The IAMlong (IAM) roles associated with the DB instance. \n  *Amazon Aurora* \n Not applicable. The associated roles are managed by the DB cluster.",
-    }),
-  ),
+  AssociatedRoles: Schema.optionalKey(ResourceInputItems),
   AutoMinorVersionUpgrade: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -1500,16 +1507,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
         'The name of an existing DB parameter group or a reference to an [AWS::RDS::DBParameterGroup](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-dbparametergroup.html) resource created in the template.\n To list all of the available DB parameter group names, use the following command:\n  ``aws rds describe-db-parameter-groups --query "DBParameterGroups[].DBParameterGroupName" --output text`` \n  If any of the data members of the referenced parameter group are changed during an update, the DB instance might need to be restarted, which causes some interruption. If the parameter group contains static parameters, whether they were changed or not, an update triggers a reboot.\n  If you don\'t specify a value for ``DBParameterGroupName`` property, the default DB parameter group for the specified engine and engine version is used.',
     }),
   ),
-  DBSecurityGroups: Schema.optionalKey(
-    Schema.Array(Schema.String)
-      .annotate({
-        description:
-          "A list of the DB security groups to assign to the DB instance. The list can include both the name of existing DB security groups or references to AWS::RDS::DBSecurityGroup resources created in the template.\n  If you set DBSecurityGroups, you must not set VPCSecurityGroups, and vice versa. Also, note that the DBSecurityGroups property exists only for backwards compatibility with older regions and is no longer recommended for providing security information to an RDS DB instance. Instead, use VPCSecurityGroups.\n  If you specify this property, AWS CloudFormation sends only the following properties (if specified) to Amazon RDS during create operations:\n  +   ``AllocatedStorage`` \n  +   ``AutoMinorVersionUpgrade`` \n  +   ``AvailabilityZone`` \n  +   ``BackupRetentionPeriod`` \n  +   ``CharacterSetName`` \n  +   ``DBInstanceClass`` \n  +   ``DBName`` \n  +   ``DBParameterGroupName`` \n  +   ``DBSecurityGroups`` \n  +   ``DBSubnetGroupName`` \n  +   ``Engine`` \n  +   ``EngineVersion`` \n  +   ``Iops`` \n  +   ``LicenseModel`` \n  +   ``MasterUsername`` \n  +   ``MasterUserPassword`` \n  +   ``MultiAZ`` \n  +   ``OptionGroupName`` \n  +   ``PreferredBackupWindow`` \n  +   ``PreferredMaintenanceWindow`` \n  \n All other properties are ignored. Specify a virtual private cloud (VPC) security group if you want to submit other properties, such as ``StorageType``, ``StorageEncrypted``, or ``KmsKeyId``. If you're already using the ``DBSecurityGroups`` property, you can't use these other properties by updating your DB instance to use a VPC security group. You must recreate the DB instance.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  DBSecurityGroups: Schema.optionalKey(ResourceInputItems_1),
   DBSnapshotIdentifier: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1558,12 +1556,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
         "The ARN for the Secrets Manager secret with the credentials for the user joining the domain.\n Example: ``arn:aws:secretsmanager:region:account-number:secret:myselfmanagedADtestsecret-123456``",
     }),
   ),
-  DomainDnsIps: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description:
-        "The IPv4 DNS IP addresses of your primary and secondary Active Directory domain controllers.\n Constraints:\n  +  Two IP addresses must be provided. If there isn't a secondary domain controller, use the IP address of the primary domain controller for both entries in the list.\n  \n Example: ``123.124.125.126,234.235.236.237``",
-    }),
-  ),
+  DomainDnsIps: Schema.optionalKey(ResourceInputItems_2),
   DomainFqdn: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1582,12 +1575,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
         "The Active Directory organizational unit for your DB instance to join.\n Constraints:\n  +  Must be in the distinguished name format.\n  +  Can't be longer than 64 characters.\n  \n Example: ``OU=mymanagedADtestOU,DC=mymanagedADtest,DC=mymanagedAD,DC=mydomain``",
     }),
   ),
-  EnableCloudwatchLogsExports: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description:
-        "The list of log types that need to be enabled for exporting to CloudWatch Logs. The values in the list depend on the DB engine being used. For more information, see [Publishing Database Logs to Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch) in the *Amazon Relational Database Service User Guide*.\n  *Amazon Aurora* \n Not applicable. CloudWatch Logs exports are managed by the DB cluster. \n  *Db2* \n Valid values: ``diag.log``, ``notify.log``\n  *MariaDB* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Microsoft SQL Server* \n Valid values: ``agent``, ``error``\n  *MySQL* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Oracle* \n Valid values: ``alert``, ``audit``, ``listener``, ``trace``, ``oemagent``\n  *PostgreSQL* \n Valid values: ``postgresql``, ``upgrade``",
-    }),
-  ),
+  EnableCloudwatchLogsExports: Schema.optionalKey(ResourceInputItems_3),
   EnableIAMDatabaseAuthentication: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -1755,12 +1743,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
         "The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).\n Format: ``ddd:hh24:mi-ddd:hh24:mi``\n The default is a 30-minute window selected at random from an 8-hour block of time for each AWS Region, occurring on a random day of the week. To see the time blocks available, see [Maintaining a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html#AdjustingTheMaintenanceWindow) in the *Amazon RDS User Guide.*\n  This property applies when AWS CloudFormation initially creates the DB instance. If you use AWS CloudFormation to update the DB instance, those updates are applied immediately.\n  Constraints: Minimum 30-minute window.",
     }),
   ),
-  ProcessorFeatures: Schema.optionalKey(
-    Schema.Array(ProcessorFeature).annotate({
-      description:
-        "The number of CPU cores and the number of threads per core for the DB instance class of the DB instance.\n This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.",
-    }),
-  ),
+  ProcessorFeatures: Schema.optionalKey(ResourceInputItems_4),
   PromotionTier: Schema.optionalKey(
     Schema.Number.annotate({
       description:
@@ -1840,11 +1823,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
         "Specifies the storage throughput value, in mebibyte per second (MiBps), for the DB instance. This setting applies only to the ``gp3`` storage type. \n This setting doesn't apply to RDS Custom or Amazon Aurora.",
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "Tags to assign to the DB instance.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_5),
   TdeCredentialArn: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
@@ -1885,12 +1864,7 @@ export const AWSDBInstanceRequestSchema = Schema.Struct({
         "Specifies whether changes to the DB instance and any pending modifications are applied immediately, regardless of the ``PreferredMaintenanceWindow`` setting. If set to ``false``, changes are applied during the next maintenance window. Until RDS applies the changes, the DB instance remains in a drift state. As a result, the configuration doesn't fully reflect the requested modifications and temporarily diverges from the intended state.\n In addition to the settings described in [Modifying a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html), this property also determines whether the DB instance reboots when a static parameter is modified in the associated DB parameter group.\n Default: ``true``",
     }),
   ),
-  AdditionalStorageVolumes: Schema.optionalKey(
-    Schema.Array(AdditionalStorageVolume).annotate({
-      description:
-        "The additional storage volumes associated with the DB instance. RDS supports additional storage volumes for RDS for Oracle and RDS for SQL Server.",
-    }),
-  ),
+  AdditionalStorageVolumes: Schema.optionalKey(ResourceInputItems_6),
 });
 
 /**

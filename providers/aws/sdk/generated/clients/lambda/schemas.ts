@@ -1,7 +1,7 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
-import { optionalRestJsonMember } from "@nomoss/aws/http-operation";
+import { optionalRestJsonMember } from "@nomoss/aws/json-codecs";
 import { Schema } from "effect";
 
 export type FunctionUrlAuthType = "NONE" | "AWS_IAM" | string;

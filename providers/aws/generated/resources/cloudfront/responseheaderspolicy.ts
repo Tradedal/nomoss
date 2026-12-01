@@ -11,7 +11,7 @@ import {
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
 interface AccessControlAllowHeaders {
-  readonly Items: ReadonlyArray<string>;
+  readonly Items: globalThis.ReadonlyArray<string>;
 }
 
 const AccessControlAllowHeaders = Schema.Struct({
@@ -26,7 +26,7 @@ const AccessControlAllowHeaders = Schema.Struct({
 });
 
 interface AccessControlAllowMethods {
-  readonly Items: ReadonlyArray<string>;
+  readonly Items: globalThis.ReadonlyArray<string>;
 }
 
 const AccessControlAllowMethods = Schema.Struct({
@@ -41,7 +41,7 @@ const AccessControlAllowMethods = Schema.Struct({
 });
 
 interface AccessControlAllowOrigins {
-  readonly Items: ReadonlyArray<string>;
+  readonly Items: globalThis.ReadonlyArray<string>;
 }
 
 const AccessControlAllowOrigins = Schema.Struct({
@@ -56,7 +56,7 @@ const AccessControlAllowOrigins = Schema.Struct({
 });
 
 interface AccessControlExposeHeaders {
-  readonly Items: ReadonlyArray<string>;
+  readonly Items: globalThis.ReadonlyArray<string>;
 }
 
 const AccessControlExposeHeaders = Schema.Struct({
@@ -68,6 +68,41 @@ const AccessControlExposeHeaders = Schema.Struct({
   description:
     "A list of HTTP headers that CloudFront includes as values for the ``Access-Control-Expose-Headers`` HTTP response header.\n For more information about the ``Access-Control-Expose-Headers`` HTTP response header, see [Access-Control-Expose-Headers](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers) in the MDN Web Docs.",
   identifier: "AccessControlExposeHeaders",
+});
+
+interface CorsConfig {
+  readonly AccessControlAllowCredentials: boolean;
+  readonly AccessControlAllowHeaders: AccessControlAllowHeaders;
+  readonly AccessControlAllowMethods: AccessControlAllowMethods;
+  readonly AccessControlAllowOrigins: AccessControlAllowOrigins;
+  readonly AccessControlExposeHeaders?: AccessControlExposeHeaders;
+  readonly AccessControlMaxAgeSec?: number;
+  readonly OriginOverride: boolean;
+}
+
+const CorsConfig = Schema.Struct({
+  AccessControlAllowCredentials: Schema.Boolean.annotate({
+    description:
+      "A Boolean that CloudFront uses as the value for the ``Access-Control-Allow-Credentials`` HTTP response header.\n For more information about the ``Access-Control-Allow-Credentials`` HTTP response header, see [Access-Control-Allow-Credentials](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials) in the MDN Web Docs.",
+  }),
+  AccessControlAllowHeaders: AccessControlAllowHeaders,
+  AccessControlAllowMethods: AccessControlAllowMethods,
+  AccessControlAllowOrigins: AccessControlAllowOrigins,
+  AccessControlExposeHeaders: Schema.optionalKey(AccessControlExposeHeaders),
+  AccessControlMaxAgeSec: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "A number that CloudFront uses as the value for the ``Access-Control-Max-Age`` HTTP response header.\n For more information about the ``Access-Control-Max-Age`` HTTP response header, see [Access-Control-Max-Age](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age) in the MDN Web Docs.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  OriginOverride: Schema.Boolean.annotate({
+    description:
+      "A Boolean that determines whether CloudFront overrides HTTP response headers received from the origin with the ones specified in this response headers policy.",
+  }),
+}).annotate({
+  description:
+    "A configuration for a set of HTTP response headers that are used for cross-origin resource sharing (CORS). CloudFront adds these headers to HTTP responses that it sends for CORS requests that match a cache behavior associated with this response headers policy.\n For more information about CORS, see [Cross-Origin Resource Sharing (CORS)](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) in the MDN Web Docs.",
+  identifier: "CorsConfig",
 });
 
 interface CustomHeader {
@@ -93,6 +128,20 @@ const CustomHeader = Schema.Struct({
   identifier: "CustomHeader",
 });
 
+interface CustomHeadersConfig {
+  readonly Items: globalThis.ReadonlyArray<CustomHeader>;
+}
+
+const CustomHeadersConfig = Schema.Struct({
+  Items: Schema.Array(CustomHeader).annotate({
+    description: "The list of HTTP response headers and their values.",
+  }),
+}).annotate({
+  description:
+    "A list of HTTP response header names and their values. CloudFront includes these headers in HTTP responses that it sends for requests that match a cache behavior that's associated with this response headers policy.",
+  identifier: "CustomHeadersConfig",
+});
+
 interface RemoveHeader {
   readonly Header: string;
 }
@@ -103,6 +152,22 @@ const RemoveHeader = Schema.Struct({
   description:
     "The name of an HTTP header that CloudFront removes from HTTP responses to requests that match the cache behavior that this response headers policy is attached to.",
   identifier: "RemoveHeader",
+});
+
+interface RemoveHeadersConfig {
+  readonly Items: globalThis.ReadonlyArray<RemoveHeader>;
+}
+
+const RemoveHeadersConfig = Schema.Struct({
+  Items: Schema.Array(RemoveHeader)
+    .annotate({ description: "The list of HTTP header names." })
+    .check(
+      Schema.isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+}).annotate({
+  description:
+    "A list of HTTP header names that CloudFront removes from HTTP responses to requests that match the cache behavior that this response headers policy is attached to.",
+  identifier: "RemoveHeadersConfig",
 });
 
 interface ContentSecurityPolicy {
@@ -264,6 +329,28 @@ const XSSProtection = Schema.Struct({
   identifier: "XSSProtection",
 });
 
+interface SecurityHeadersConfig {
+  readonly ContentSecurityPolicy?: ContentSecurityPolicy;
+  readonly ContentTypeOptions?: ContentTypeOptions;
+  readonly FrameOptions?: FrameOptions;
+  readonly ReferrerPolicy?: ReferrerPolicy;
+  readonly StrictTransportSecurity?: StrictTransportSecurity;
+  readonly XSSProtection?: XSSProtection;
+}
+
+const SecurityHeadersConfig = Schema.Struct({
+  ContentSecurityPolicy: Schema.optionalKey(ContentSecurityPolicy),
+  ContentTypeOptions: Schema.optionalKey(ContentTypeOptions),
+  FrameOptions: Schema.optionalKey(FrameOptions),
+  ReferrerPolicy: Schema.optionalKey(ReferrerPolicy),
+  StrictTransportSecurity: Schema.optionalKey(StrictTransportSecurity),
+  XSSProtection: Schema.optionalKey(XSSProtection),
+}).annotate({
+  description:
+    "A configuration for a set of security-related HTTP response headers. CloudFront adds these headers to HTTP responses that it sends for requests that match a cache behavior associated with this response headers policy.",
+  identifier: "SecurityHeadersConfig",
+});
+
 interface ServerTimingHeadersConfig {
   readonly Enabled: boolean;
   readonly SamplingRate?: number;
@@ -302,93 +389,6 @@ const ServerTimingHeadersConfig = Schema.Struct({
   identifier: "ServerTimingHeadersConfig",
 });
 
-interface CorsConfig {
-  readonly AccessControlAllowCredentials: boolean;
-  readonly AccessControlAllowHeaders: AccessControlAllowHeaders;
-  readonly AccessControlAllowMethods: AccessControlAllowMethods;
-  readonly AccessControlAllowOrigins: AccessControlAllowOrigins;
-  readonly AccessControlExposeHeaders?: AccessControlExposeHeaders;
-  readonly AccessControlMaxAgeSec?: number;
-  readonly OriginOverride: boolean;
-}
-
-const CorsConfig = Schema.Struct({
-  AccessControlAllowCredentials: Schema.Boolean.annotate({
-    description:
-      "A Boolean that CloudFront uses as the value for the ``Access-Control-Allow-Credentials`` HTTP response header.\n For more information about the ``Access-Control-Allow-Credentials`` HTTP response header, see [Access-Control-Allow-Credentials](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials) in the MDN Web Docs.",
-  }),
-  AccessControlAllowHeaders: AccessControlAllowHeaders,
-  AccessControlAllowMethods: AccessControlAllowMethods,
-  AccessControlAllowOrigins: AccessControlAllowOrigins,
-  AccessControlExposeHeaders: Schema.optionalKey(AccessControlExposeHeaders),
-  AccessControlMaxAgeSec: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "A number that CloudFront uses as the value for the ``Access-Control-Max-Age`` HTTP response header.\n For more information about the ``Access-Control-Max-Age`` HTTP response header, see [Access-Control-Max-Age](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age) in the MDN Web Docs.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  OriginOverride: Schema.Boolean.annotate({
-    description:
-      "A Boolean that determines whether CloudFront overrides HTTP response headers received from the origin with the ones specified in this response headers policy.",
-  }),
-}).annotate({
-  description:
-    "A configuration for a set of HTTP response headers that are used for cross-origin resource sharing (CORS). CloudFront adds these headers to HTTP responses that it sends for CORS requests that match a cache behavior associated with this response headers policy.\n For more information about CORS, see [Cross-Origin Resource Sharing (CORS)](https://docs.aws.amazon.com/https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) in the MDN Web Docs.",
-  identifier: "CorsConfig",
-});
-
-interface CustomHeadersConfig {
-  readonly Items: ReadonlyArray<CustomHeader>;
-}
-
-const CustomHeadersConfig = Schema.Struct({
-  Items: Schema.Array(CustomHeader).annotate({
-    description: "The list of HTTP response headers and their values.",
-  }),
-}).annotate({
-  description:
-    "A list of HTTP response header names and their values. CloudFront includes these headers in HTTP responses that it sends for requests that match a cache behavior that's associated with this response headers policy.",
-  identifier: "CustomHeadersConfig",
-});
-
-interface RemoveHeadersConfig {
-  readonly Items: ReadonlyArray<RemoveHeader>;
-}
-
-const RemoveHeadersConfig = Schema.Struct({
-  Items: Schema.Array(RemoveHeader)
-    .annotate({ description: "The list of HTTP header names." })
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-}).annotate({
-  description:
-    "A list of HTTP header names that CloudFront removes from HTTP responses to requests that match the cache behavior that this response headers policy is attached to.",
-  identifier: "RemoveHeadersConfig",
-});
-
-interface SecurityHeadersConfig {
-  readonly ContentSecurityPolicy?: ContentSecurityPolicy;
-  readonly ContentTypeOptions?: ContentTypeOptions;
-  readonly FrameOptions?: FrameOptions;
-  readonly ReferrerPolicy?: ReferrerPolicy;
-  readonly StrictTransportSecurity?: StrictTransportSecurity;
-  readonly XSSProtection?: XSSProtection;
-}
-
-const SecurityHeadersConfig = Schema.Struct({
-  ContentSecurityPolicy: Schema.optionalKey(ContentSecurityPolicy),
-  ContentTypeOptions: Schema.optionalKey(ContentTypeOptions),
-  FrameOptions: Schema.optionalKey(FrameOptions),
-  ReferrerPolicy: Schema.optionalKey(ReferrerPolicy),
-  StrictTransportSecurity: Schema.optionalKey(StrictTransportSecurity),
-  XSSProtection: Schema.optionalKey(XSSProtection),
-}).annotate({
-  description:
-    "A configuration for a set of security-related HTTP response headers. CloudFront adds these headers to HTTP responses that it sends for requests that match a cache behavior associated with this response headers policy.",
-  identifier: "SecurityHeadersConfig",
-});
-
 interface ResponseHeadersPolicyConfig {
   readonly Comment?: string;
   readonly CorsConfig?: CorsConfig;
@@ -421,9 +421,15 @@ const ResponseHeadersPolicyConfig = Schema.Struct({
   identifier: "ResponseHeadersPolicyConfig",
 });
 
-export interface AWSResponseHeadersPolicyProps {
+interface ResourceInputProperties {
   readonly ResponseHeadersPolicyConfig: ResponseHeadersPolicyConfig;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  ResponseHeadersPolicyConfig: ResponseHeadersPolicyConfig,
+});
+
+export type AWSResponseHeadersPolicyProps = ResourceInputProperties;
 
 export const AWSResponseHeadersPolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -436,7 +442,7 @@ export const AWSResponseHeadersPolicyResourceSchema =
   });
 
 export const AWSResponseHeadersPolicyPropsSchema = annotateResourceSchema(
-  Schema.Struct({ ResponseHeadersPolicyConfig: ResponseHeadersPolicyConfig }),
+  ResourceInputProperties,
   AWSResponseHeadersPolicyResourceSchema,
 );
 
@@ -452,13 +458,9 @@ export const AWSResponseHeadersPolicyOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSResponseHeadersPolicyRequest {
-  readonly ResponseHeadersPolicyConfig: ResponseHeadersPolicyConfig;
-}
+export type AWSResponseHeadersPolicyRequest = ResourceInputProperties;
 
-export const AWSResponseHeadersPolicyRequestSchema = Schema.Struct({
-  ResponseHeadersPolicyConfig: ResponseHeadersPolicyConfig,
-});
+export const AWSResponseHeadersPolicyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSResponseHeadersPolicyRelationshipIssues array lists inputs that can use several outputs

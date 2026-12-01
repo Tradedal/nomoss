@@ -10,7 +10,7 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSApiDestinationProps {
+interface ResourceInputProperties {
   readonly Name?: string;
   readonly Description?: string;
   readonly ConnectionArn: string;
@@ -26,171 +26,7 @@ export interface AWSApiDestinationProps {
     | "PATCH";
 }
 
-export const AWSApiDestinationResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "events",
-    resource: "apidestination",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["Name"]],
-    },
-    primaryIdentifier: ["/properties/Name"],
-  });
-
-export const AWSApiDestinationPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Name: Schema.optionalKey(
-      Schema.String.annotate({ description: "Name of the apiDestination." })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-          }),
-        ),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      ),
-    ),
-    ConnectionArn: Schema.String.annotate({
-      description: "The arn of the connection.",
-    }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
-      }),
-    ),
-    InvocationRateLimitPerSecond: Schema.optionalKey(
-      Schema.Int.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ),
-    ),
-    InvocationEndpoint: Schema.String.annotate({
-      description: "Url endpoint to invoke.",
-    }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^((%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@\\x26=+$,A-Za-z0-9])+)([).!';/?:,])?$",
-      }),
-    ),
-    HttpMethod: Schema.Literals([
-      "GET",
-      "HEAD",
-      "POST",
-      "OPTIONS",
-      "PUT",
-      "DELETE",
-      "PATCH",
-    ]),
-  }),
-  AWSApiDestinationResourceSchema,
-);
-
-export interface AWSApiDestinationOutputs {
-  readonly Arn?: string;
-  readonly ArnForPolicy?: string;
-  readonly Name?: string;
-}
-
-export const AWSApiDestinationOutputsSchema = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The arn of the api destination.",
-    }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
-      }),
-    ),
-  ),
-  ArnForPolicy: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The arn of the api destination to be used in IAM policies.",
-    }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+$",
-      }),
-    ),
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.annotate({ description: "Name of the apiDestination." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
-  ),
-});
-
-export interface AWSApiDestinationRequest {
-  readonly Name?: string;
-  readonly Description?: string;
-  readonly ConnectionArn: string;
-  readonly InvocationRateLimitPerSecond?: number;
-  readonly InvocationEndpoint: string;
-  readonly HttpMethod:
-    | "GET"
-    | "HEAD"
-    | "POST"
-    | "OPTIONS"
-    | "PUT"
-    | "DELETE"
-    | "PATCH";
-}
-
-export const AWSApiDestinationRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.annotate({ description: "Name of the apiDestination." })
       .check(
@@ -261,6 +97,90 @@ export const AWSApiDestinationRequestSchema = Schema.Struct({
     "PATCH",
   ]),
 });
+
+export type AWSApiDestinationProps = ResourceInputProperties;
+
+export const AWSApiDestinationResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "events",
+    resource: "apidestination",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["Name"]],
+    },
+    primaryIdentifier: ["/properties/Name"],
+  });
+
+export const AWSApiDestinationPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSApiDestinationResourceSchema,
+);
+
+export interface AWSApiDestinationOutputs {
+  readonly Arn?: string;
+  readonly ArnForPolicy?: string;
+  readonly Name?: string;
+}
+
+export const AWSApiDestinationOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The arn of the api destination.",
+    }).check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
+      }),
+    ),
+  ),
+  ArnForPolicy: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The arn of the api destination to be used in IAM policies.",
+    }).check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination\\/[\\.\\-_A-Za-z0-9]+$",
+      }),
+    ),
+  ),
+  Name: Schema.optionalKey(
+    Schema.String.annotate({ description: "Name of the apiDestination." })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(64).annotate({
+          expected: "a string with at most 64 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
+        }),
+      ),
+  ),
+});
+
+export type AWSApiDestinationRequest = ResourceInputProperties;
+
+export const AWSApiDestinationRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSApiDestinationRelationshipIssues array lists inputs that can use several outputs

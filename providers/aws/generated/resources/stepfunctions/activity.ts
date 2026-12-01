@@ -68,11 +68,27 @@ const EncryptionConfiguration = Schema.Struct({
   Type: Schema.Literals(["CUSTOMER_MANAGED_KMS_KEY", "AWS_OWNED_KEY"]),
 }).annotate({ identifier: "EncryptionConfiguration" });
 
-export interface AWSActivityProps {
+interface ResourceInputProperties {
   readonly Name: string;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
+  readonly Tags?: globalThis.ReadonlyArray<TagsEntry>;
   readonly EncryptionConfiguration?: EncryptionConfiguration;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  Name: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(80).annotate({
+      expected: "a string with at most 80 code points",
+    }),
+  ),
+  Tags: Schema.optionalKey(Schema.Array(TagsEntry)),
+  EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
+});
+
+export type AWSActivityProps = ResourceInputProperties;
 
 export const AWSActivityResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -88,19 +104,7 @@ export const AWSActivityResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSActivityPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Name: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(80).annotate({
-        expected: "a string with at most 80 code points",
-      }),
-    ),
-    Tags: Schema.optionalKey(Schema.Array(TagsEntry)),
-    EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
-  }),
+  ResourceInputProperties,
   AWSActivityResourceSchema,
 );
 
@@ -122,25 +126,9 @@ export const AWSActivityOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSActivityRequest {
-  readonly Name: string;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
-  readonly EncryptionConfiguration?: EncryptionConfiguration;
-}
+export type AWSActivityRequest = ResourceInputProperties;
 
-export const AWSActivityRequestSchema = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(80).annotate({
-      expected: "a string with at most 80 code points",
-    }),
-  ),
-  Tags: Schema.optionalKey(Schema.Array(TagsEntry)),
-  EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
-});
+export const AWSActivityRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSActivityRelationshipIssues array lists inputs that can use several outputs

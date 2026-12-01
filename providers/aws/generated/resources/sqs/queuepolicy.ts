@@ -10,64 +10,16 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSQueuePolicyProps {
+interface ResourceInputProperties {
   readonly PolicyDocument:
     | {
         readonly [x: string]: Schema.Json;
       }
     | string;
-  readonly Queues: ReadonlyArray<string>;
+  readonly Queues: globalThis.ReadonlyArray<string>;
 }
 
-export const AWSQueuePolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
-  {
-    provider: "aws",
-    service: "sqs",
-    resource: "queuepolicy",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    primaryIdentifier: ["/properties/Id"],
-  },
-);
-
-export const AWSQueuePolicyPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    PolicyDocument: Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "A policy document that contains the permissions for the specified SQS queues. For more information about SQS policies, see [Using custom policies with the access policy language](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-creating-custom-policies.html) in the *Developer Guide*.",
-    }),
-    Queues: Schema.Array(Schema.String).annotate({
-      description:
-        "The URLs of the queues to which you want to add the policy. You can use the ``Ref`` function to specify an ``AWS::SQS::Queue`` resource.",
-    }),
-  }),
-  AWSQueuePolicyResourceSchema,
-);
-
-export interface AWSQueuePolicyOutputs {
-  readonly Id?: string;
-}
-
-export const AWSQueuePolicyOutputsSchema = Schema.Struct({
-  Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-});
-
-export interface AWSQueuePolicyRequest {
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly Queues: ReadonlyArray<string>;
-}
-
-export const AWSQueuePolicyRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   PolicyDocument: Schema.Union([
     Schema.Record(
       Schema.String,
@@ -83,6 +35,36 @@ export const AWSQueuePolicyRequestSchema = Schema.Struct({
       "The URLs of the queues to which you want to add the policy. You can use the ``Ref`` function to specify an ``AWS::SQS::Queue`` resource.",
   }),
 });
+
+export type AWSQueuePolicyProps = ResourceInputProperties;
+
+export const AWSQueuePolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
+  {
+    provider: "aws",
+    service: "sqs",
+    resource: "queuepolicy",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    primaryIdentifier: ["/properties/Id"],
+  },
+);
+
+export const AWSQueuePolicyPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSQueuePolicyResourceSchema,
+);
+
+export interface AWSQueuePolicyOutputs {
+  readonly Id?: string;
+}
+
+export const AWSQueuePolicyOutputsSchema = Schema.Struct({
+  Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
+});
+
+export type AWSQueuePolicyRequest = ResourceInputProperties;
+
+export const AWSQueuePolicyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSQueuePolicyRelationshipIssues array lists inputs that can use several outputs

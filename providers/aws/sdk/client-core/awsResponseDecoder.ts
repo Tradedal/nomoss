@@ -142,7 +142,7 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
        */
       const eventError = (
         service: AwsServiceDefinition,
-        operation: AwsHttpOperation,
+        operation: string,
         response: HttpClientResponse.HttpClientResponse,
         event: {
           readonly code: string;
@@ -157,7 +157,7 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
 
         const rejection: AwsServiceError = new AwsServiceError({
           service: service.service,
-          operation: operation.name,
+          operation,
           code: event.code,
           statusCode: response.status,
           message: event.message,
@@ -278,8 +278,6 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
       );
 
       return {
-        decodeRestXmlErrorDocument,
-        decodeErrorDocument,
         decodeError,
         eventError,
       };

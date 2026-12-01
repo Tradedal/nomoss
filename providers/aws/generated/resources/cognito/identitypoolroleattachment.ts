@@ -11,6 +11,32 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | null
+  | string
+  | number
+  | boolean
+  | {
+      readonly [x: string]: string;
+    }
+  | globalThis.ReadonlyArray<Schema.Json>;
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.Null,
+  Schema.String,
+  Schema.Finite,
+  Schema.Boolean,
+  Schema.Record(
+    Schema.String.check(
+      Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
+        expected: "a string matching the RegExp ^.+$",
+      }),
+    ),
+    Schema.String,
+  ),
+  Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
+]);
+
 interface MappingRule {
   readonly Claim: string;
   readonly MatchType: string;
@@ -26,7 +52,7 @@ const MappingRule = Schema.Struct({
 }).annotate({ identifier: "MappingRule" });
 
 interface RulesConfigurationType {
-  readonly Rules: ReadonlyArray<MappingRule>;
+  readonly Rules: globalThis.ReadonlyArray<MappingRule>;
 }
 
 const RulesConfigurationType = Schema.Struct({
@@ -47,6 +73,32 @@ const RoleMapping = Schema.Struct({
   IdentityProvider: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "RoleMapping" });
 
+type ResourceInputAlternatives_1 =
+  | null
+  | string
+  | number
+  | boolean
+  | {
+      readonly [x: string]: RoleMapping;
+    }
+  | globalThis.ReadonlyArray<Schema.Json>;
+
+const ResourceInputAlternatives_1 = Schema.Union([
+  Schema.Null,
+  Schema.String,
+  Schema.Finite,
+  Schema.Boolean,
+  Schema.Record(
+    Schema.String.check(
+      Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
+        expected: "a string matching the RegExp ^.+$",
+      }),
+    ),
+    RoleMapping,
+  ),
+  Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
+]);
+
 export interface AWSIdentityPoolRoleAttachmentProps {
   readonly IdentityPoolId:
     | ResourceEntity<{
@@ -55,24 +107,8 @@ export interface AWSIdentityPoolRoleAttachmentProps {
         readonly resource: "identitypool";
       }>
     | string;
-  readonly Roles?:
-    | null
-    | string
-    | number
-    | boolean
-    | {
-        readonly [x: string]: string;
-      }
-    | ReadonlyArray<Schema.Json>;
-  readonly RoleMappings?:
-    | null
-    | string
-    | number
-    | boolean
-    | {
-        readonly [x: string]: RoleMapping;
-      }
-    | ReadonlyArray<Schema.Json>;
+  readonly Roles?: ResourceInputAlternatives;
+  readonly RoleMappings?: ResourceInputAlternatives_1;
 }
 
 export const AWSIdentityPoolRoleAttachmentResourceSchema =
@@ -112,40 +148,8 @@ export const AWSIdentityPoolRoleAttachmentPropsSchema = annotateResourceSchema(
       ]),
       Schema.String,
     ]),
-    Roles: Schema.optionalKey(
-      Schema.Union([
-        Schema.Null,
-        Schema.String,
-        Schema.Finite,
-        Schema.Boolean,
-        Schema.Record(
-          Schema.String.check(
-            Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-              expected: "a string matching the RegExp ^.+$",
-            }),
-          ),
-          Schema.String,
-        ),
-        Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
-      ]),
-    ),
-    RoleMappings: Schema.optionalKey(
-      Schema.Union([
-        Schema.Null,
-        Schema.String,
-        Schema.Finite,
-        Schema.Boolean,
-        Schema.Record(
-          Schema.String.check(
-            Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-              expected: "a string matching the RegExp ^.+$",
-            }),
-          ),
-          RoleMapping,
-        ),
-        Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
-      ]),
-    ),
+    Roles: Schema.optionalKey(ResourceInputAlternatives),
+    RoleMappings: Schema.optionalKey(ResourceInputAlternatives_1),
   }),
   AWSIdentityPoolRoleAttachmentResourceSchema,
 );
@@ -160,62 +164,14 @@ export const AWSIdentityPoolRoleAttachmentOutputsSchema = Schema.Struct({
 
 export interface AWSIdentityPoolRoleAttachmentRequest {
   readonly IdentityPoolId: string;
-  readonly Roles?:
-    | null
-    | string
-    | number
-    | boolean
-    | {
-        readonly [x: string]: string;
-      }
-    | ReadonlyArray<Schema.Json>;
-  readonly RoleMappings?:
-    | null
-    | string
-    | number
-    | boolean
-    | {
-        readonly [x: string]: RoleMapping;
-      }
-    | ReadonlyArray<Schema.Json>;
+  readonly Roles?: ResourceInputAlternatives;
+  readonly RoleMappings?: ResourceInputAlternatives_1;
 }
 
 export const AWSIdentityPoolRoleAttachmentRequestSchema = Schema.Struct({
   IdentityPoolId: Schema.String,
-  Roles: Schema.optionalKey(
-    Schema.Union([
-      Schema.Null,
-      Schema.String,
-      Schema.Finite,
-      Schema.Boolean,
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-            expected: "a string matching the RegExp ^.+$",
-          }),
-        ),
-        Schema.String,
-      ),
-      Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
-    ]),
-  ),
-  RoleMappings: Schema.optionalKey(
-    Schema.Union([
-      Schema.Null,
-      Schema.String,
-      Schema.Finite,
-      Schema.Boolean,
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("^.+$", "u")).annotate({
-            expected: "a string matching the RegExp ^.+$",
-          }),
-        ),
-        RoleMapping,
-      ),
-      Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
-    ]),
-  ),
+  Roles: Schema.optionalKey(ResourceInputAlternatives),
+  RoleMappings: Schema.optionalKey(ResourceInputAlternatives_1),
 });
 
 /**

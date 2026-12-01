@@ -31,7 +31,7 @@ import {
   type AwsClientConfiguration,
 } from "./awsClientConfig.js";
 import {
-  AwsJsonRpcPayload,
+  type AwsHttpRequestFields,
   type AwsOperation,
   AwsPagination,
   AwsRequestError,
@@ -40,15 +40,14 @@ import {
   type AwsStreamingOutput,
 } from "./awsClientModel.js";
 import { AwsEventStream } from "./awsEventStream.js";
+import { awsHttpEndpoint, encodeGreedyLabel } from "./awsHttpContract.js";
 import { AwsQueryCodec } from "./awsQueryCodec.js";
-import { awsHttpEndpoint, awsHttpRequest } from "./awsHttpContract.js";
 import { AwsRequestSigner, awsRequestSignerLayer } from "./awsRequestSigner.js";
 import {
   AwsResponseDecoder,
   awsResponseDecoderLayer,
 } from "./awsResponseDecoder.js";
 import { AwsRetryPolicy } from "./awsRetryPolicy.js";
-import { AwsXmlCodec } from "./awsXmlCodec.js";
 import { awsPartitions } from "./generated/partitions.js";
 
 /**
@@ -66,6 +65,88 @@ type StreamingOperation<
 > = AwsRestXmlStreamOperation & {
   readonly input: Schema.Codec<I, unknown>;
   readonly output: Output;
+};
+
+const wireHeaders = Schema.Record(Schema.String, Schema.String);
+const decodedHeaders = Schema.Record(Schema.String, Schema.Unknown);
+const headerInput = Schema.Record(
+  Schema.String,
+  Schema.Union([Schema.String, Schema.Array(Schema.String), Schema.Undefined]),
+);
+
+/**
+ * The awsPrefixHeaders codec keeps a Smithy header map under its modeled
+ * member name. A map with an empty prefix can supply any header. When it
+ * supplies a name also bound to an explicit member, that member wins.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (Disambiguation of httpPrefixHeaders)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (encodeKeys keeps modeled member names on the decoded side)
+ * @see ../../../../refs/effect/packages/effect/src/http/Headers.ts (setAll gives explicit headers precedence)
+ */
+export const awsPrefixHeaders = <
+  Fields extends Schema.Struct.Fields,
+  Header extends keyof Fields & string,
+  Member extends keyof Fields & string,
+>(
+  schema: { readonly fields: Fields },
+  names: Readonly<Record<Header, string>>,
+  member: Member,
+  prefix: string,
+) => {
+  const ordinary = Schema.Struct(
+    Struct.pick(schema.fields, Record.keys(names)),
+  );
+  const logical = ordinary.mapFields(
+    Struct.assign(Record.singleton(member, schema.fields[member])),
+  );
+  const ordinaryCodec = ordinary.pipe(
+    Schema.encodeKeys(names),
+    Schema.toCodecStringTree,
+  );
+
+  const key = Schema.TemplateLiteral([prefix, Schema.String]).pipe(
+    Schema.decodeTo(
+      Schema.String,
+      SchemaTransformation.transform({
+        decode: (name) => name.substring(prefix.length),
+        encode: (name) => `${prefix}${name}`,
+      }),
+    ),
+  );
+  const prefixedCodec = Schema.Record(key, Schema.String);
+
+  return wireHeaders.pipe(
+    Schema.decodeTo(
+      decodedHeaders,
+      SchemaTransformation.transformEffect({
+        decode: (wire: typeof wireHeaders.Type) =>
+          Effect.all({
+            ordinary: Schema.decodeEffect(ordinaryCodec)(wire),
+            prefixed: Schema.decodeEffect(prefixedCodec)(wire),
+          }).pipe(
+            Effect.map(({ ordinary, prefixed }) =>
+              Struct.assign(ordinary, Record.singleton(member, prefixed)),
+            ),
+            Effect.mapError(({ issue }) => issue),
+          ),
+        encode: (value: Readonly<Record<string, unknown>>) =>
+          Effect.all({
+            ordinary: Schema.encodeUnknownEffect(ordinaryCodec)(
+              Struct.omit(value, [member]),
+            ).pipe(Effect.flatMap(Schema.decodeUnknownEffect(headerInput))),
+            prefixed: Schema.encodeUnknownEffect(prefixedCodec)(
+              value[member] ?? {},
+            ),
+          }).pipe(
+            Effect.map(({ ordinary, prefixed }) =>
+              Headers.setAll(Headers.fromInput(prefixed), ordinary),
+            ),
+            Effect.mapError(({ issue }) => issue),
+          ),
+      }),
+    ),
+    Schema.decodeTo(Schema.toType(logical)),
+  );
 };
 
 /**
@@ -153,13 +234,18 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
       const digest = yield* Digest.Digest;
 
       /**
-       * The resolveRoute method accepts a route that names the requested
-       * region or its partition. Generation records the partition ID when
-       * Smithy's RuleEvaluator gives every region in that partition the same
-       * route. Missing coverage for the requested settings fails before signing.
+       * The resolveRoute method fails before signing when no rule result covers
+       * the requested operation, region, and settings. A partition entry covers
+       * every known region in the partition for its listed operations.
+       *
+       * @see ../../../../refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (staticContextParams)
        */
       const resolveRoute = Effect.fn("AwsHttpTransport.resolveRoute")(
-        (service: AwsServiceDefinition, settings: AwsClientConfiguration) => {
+        (
+          service: AwsServiceDefinition,
+          operation: string,
+          settings: AwsClientConfiguration,
+        ) => {
           const mode = Match.value(settings).pipe(
             Match.when(
               { Endpoint: Match.string, UseFIPS: false, UseDualStack: false },
@@ -175,8 +261,22 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
             Match.orElse(() => "standard"),
           );
 
+          const routes = Option.fromUndefinedOr(service.routes).pipe(
+            Option.flatMap((table) =>
+              Match.value(table).pipe(
+                Match.when(Arr.isArray<typeof table>, (groups) =>
+                  Arr.findFirst(groups, ({ operations }) =>
+                    Arr.contains(operations, operation),
+                  ).pipe(Option.map(({ routes }) => routes)),
+                ),
+                Match.orElse((table) => Option.some(table)),
+              ),
+            ),
+            Option.flatMap((table) => Option.fromUndefinedOr(table[mode])),
+          );
+
           return Option.all({
-            routes: Option.fromUndefinedOr(service.routes?.[mode]),
+            routes,
             partition: Arr.findFirst(awsPartitions, ({ regions }) =>
               Arr.contains(regions, settings.Region),
             ),
@@ -338,7 +438,7 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
           operation: AwsOperation,
           input: Readonly<Record<string, unknown>>,
         ) {
-          const route = yield* resolveRoute(service, settings);
+          const route = yield* resolveRoute(service, operation.name, settings);
           const url = yield* Schema.decodeEffect(Schema.URLFromString)(
             settings.Endpoint ??
               Str.replace("{region}", settings.Region)(route.url),
@@ -377,7 +477,7 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
           const prepared = relative.pipe(
             HttpClientRequest.prependUrl(address.url),
             HttpClientRequest.setUrlParams(operation.restXml?.query ?? {}),
-            HttpClientRequest.setHeaders(operation.headers),
+            HttpClientRequest.setHeaders(operation.headers ?? {}),
           );
 
           const request = yield* Option.match(
@@ -488,97 +588,7 @@ export class AwsClient extends Context.Service<AwsClient>()(
       const retry = yield* AwsRetryPolicy;
       const eventStream = yield* AwsEventStream;
       const queryCodec = yield* AwsQueryCodec;
-      const xmlCodec = yield* AwsXmlCodec;
       const random = yield* SecureRandom.SecureRandom;
-
-      const wireHeaders = Schema.Record(Schema.String, Schema.String);
-      const headerInput = Schema.Record(
-        Schema.String,
-        Schema.Union([
-          Schema.String,
-          Schema.Array(Schema.String),
-          Schema.Undefined,
-        ]),
-      );
-
-      /**
-       * The prefixHeaders method lets a generated operation use its ordinary
-       * header schema and a map on the same HTTP record. An empty prefix lets
-       * the map read every header. When both fields supply the same name on
-       * encode, the explicitly bound header takes precedence.
-       *
-       * @see Smithy HTTP bindings (Disambiguation of httpPrefixHeaders).
-       * @see Effect Schema guide (Key Transformations), Headers.setAll.
-       */
-      const prefixHeaders = <
-        Ordinary extends Schema.Top,
-        Map extends Schema.Top,
-        Logical extends Schema.Top,
-      >(
-        ordinary: Ordinary,
-        prefix: string,
-        map: Map,
-        logical: Logical,
-        {
-          decode,
-          encode,
-        }: {
-          readonly decode: (fields: {
-            readonly ordinary: NoInfer<Ordinary["Type"]>;
-            readonly prefixed: NoInfer<Map["Type"]>;
-          }) => NoInfer<Logical["Type"]>;
-          readonly encode: (value: NoInfer<Logical["Type"]>) => {
-            readonly ordinary: NoInfer<Ordinary["Type"]>;
-            readonly prefixed: NoInfer<Map["Type"]>;
-          };
-        },
-      ) => {
-        const key = Schema.TemplateLiteral([prefix, Schema.String]).pipe(
-          Schema.decodeTo(
-            Schema.String,
-            SchemaTransformation.transform({
-              decode: (name) => name.substring(prefix.length),
-              encode: (name) => `${prefix}${name}`,
-            }),
-          ),
-        );
-
-        const ordinaryCodec = Schema.toCodecStringTree(ordinary);
-        const prefixCodec = Schema.Record(key, Schema.String).pipe(
-          Schema.decodeTo(Schema.toType(map)),
-        );
-
-        return wireHeaders.pipe(
-          Schema.decodeTo(
-            Schema.toType(logical),
-            SchemaTransformation.transformEffect({
-              decode: (wire: typeof wireHeaders.Type) =>
-                Effect.all({
-                  ordinary: Schema.decodeEffect(ordinaryCodec)(wire),
-                  prefixed: Schema.decodeEffect(prefixCodec)(wire),
-                }).pipe(
-                  Effect.map(decode),
-                  Effect.mapError((error) => error.issue),
-                ),
-              encode: (value: Logical["Type"]) => {
-                const { ordinary, prefixed } = encode(value);
-
-                return Effect.all({
-                  ordinary: Schema.encodeEffect(ordinaryCodec)(ordinary).pipe(
-                    Effect.flatMap(Schema.decodeUnknownEffect(headerInput)),
-                  ),
-                  prefixed: Schema.encodeEffect(prefixCodec)(prefixed),
-                }).pipe(
-                  Effect.map(({ ordinary, prefixed }) =>
-                    Headers.setAll(Headers.fromInput(prefixed), ordinary),
-                  ),
-                  Effect.mapError((error) => error.issue),
-                );
-              },
-            }),
-          ),
-        );
-      };
 
       /**
        * The prepareInput method supplies a UUID for a missing Smithy
@@ -586,22 +596,14 @@ export class AwsClient extends Context.Service<AwsClient>()(
        * The prepared input is reusable across attempts of the same call.
        */
       const prepareInput = Effect.fn("AwsClient.prepareInput")(function* (
-        operation: Pick<AwsOperation, "requestFields" | "idempotencyTokens"> & {
-          readonly input: Schema.Encoder<unknown>;
-        },
+        operation: Pick<AwsOperation, "idempotencyTokens">,
         input: unknown,
       ) {
-        const fields = yield* Match.value(operation.requestFields).pipe(
-          Match.when(undefined, () =>
-            Schema.encodeUnknownEffect(operation.input)(input),
-          ),
-          Match.orElse(() => Effect.succeed(input)),
-          Effect.flatMap(Schema.decodeUnknownEffect(RequestInput)),
-        );
+        const fields = yield* Schema.decodeUnknownEffect(RequestInput)(input);
 
         return yield* Effect.forEach(
           Arr.filter(
-            operation.idempotencyTokens,
+            operation.idempotencyTokens ?? [],
             (key) => !Record.has(fields, key),
           ),
           (key) =>
@@ -613,28 +615,39 @@ export class AwsClient extends Context.Service<AwsClient>()(
       });
 
       /**
-       * The encodeRequest method gives Effect's HttpApiClient the values
-       * for each HTTP binding. A generated binding codec receives the
-       * original fields so it can select its own members. Operations that
-       * still use document encoding supply the encoded member names.
+       * The encodeRequest method preserves a buffered upload for the
+       * byte codec. When the caller passes a stream to the modeled
+       * payload member, the HTTP client receives that stream directly.
+       *
+       * @see Effect HttpApiEndpoint (PayloadMap) and HttpApiSchema (StreamUint8Array).
        */
       const encodeRequest = Effect.fn("AwsClient.encodeRequest")(
-        (operation: AwsOperation, payload: typeof RequestInput.Type) =>
-          Match.value(operation.requestFields).pipe(
-            Match.when(undefined, () =>
-              Schema.decodeUnknownResult(AwsJsonRpcPayload)(payload).pipe(
-                Result.map((encoded) => awsHttpRequest(operation, encoded)),
+        (
+          { streamPayload }: AwsHttpRequestFields,
+          payload: typeof RequestInput.Type,
+        ) =>
+          Option.fromUndefinedOr(streamPayload).pipe(
+            Option.flatMap(({ member, schema, input }) =>
+              Option.liftPredicate(payload[member], Stream.isStream).pipe(
+                Option.map((body) =>
+                  Schema.decodeEffect(input)(payload).pipe(
+                    Effect.map(() => ({ body, schema })),
+                  ),
+                ),
               ),
             ),
-            Match.orElse(() =>
-              Result.succeed({
+            Effect.transposeOption,
+            Effect.map((stream) => ({
+              request: {
                 params: payload,
                 headers: payload,
                 query: payload,
-                payload,
-              }),
-            ),
-            Effect.fromResult,
+                payload: Option.map(stream, ({ body }) => body).pipe(
+                  Option.getOrElse(() => payload),
+                ),
+              },
+              streamPayload: Option.map(stream, ({ schema }) => schema),
+            })),
           ),
       );
 
@@ -653,24 +666,48 @@ export class AwsClient extends Context.Service<AwsClient>()(
         },
         input: unknown,
       ) {
+        const requestFields = yield* Effect.fromOption(
+          Option.fromUndefinedOr(operation.requestFields),
+          () =>
+            new AwsRequestError({
+              message: `${operation.name} needs generated AWS request codecs`,
+            }),
+        );
         const payload = yield* prepareInput(operation, input);
 
-        const { client, maxAttempts } = yield* transport.forOperation(
-          service,
-          operation,
+        const { client: transportClient, maxAttempts } =
+          yield* transport.forOperation(service, operation, payload);
+
+        const { request, streamPayload } = yield* encodeRequest(
+          requestFields,
           payload,
         );
-
-        const request = yield* encodeRequest(operation, payload);
         const api = HttpApi.make("aws").add(
           HttpApiGroup.make("service").add(
-            awsHttpEndpoint<"call", Output>("call", operation),
+            awsHttpEndpoint<"call", Output>(
+              "call",
+              operation,
+              requestFields,
+              Option.getOrUndefined(streamPayload),
+            ),
           ),
         );
 
-        const attemptLimit = Match.value(Record.values(payload)).pipe(
-          Match.when(Arr.some(Stream.isStream), () => 1),
+        const attemptLimit = Match.value(Option.isSome(streamPayload)).pipe(
+          Match.when(true, () => 1),
           Match.orElse(() => maxAttempts),
+        );
+        // Effect's mapRequestInputEffect runs before the AWS client's
+        // request transforms, so the signer sees the path the transport sends.
+        const client = Option.match(
+          Option.fromUndefinedOr(operation.greedyLabelIndex),
+          {
+            onNone: () => transportClient,
+            onSome: (index) =>
+              HttpClient.mapRequestInputEffect(transportClient, (request) =>
+                encodeGreedyLabel(request, index),
+              ),
+          },
         );
 
         return { api, client, request, attemptLimit };
@@ -833,17 +870,21 @@ export class AwsClient extends Context.Service<AwsClient>()(
           executeStreaming(service, operation, input, "decoded-only");
 
       /**
-       * A method bound by bindEventStreamOperation opens the HTTP response
-       * when the caller starts reading. Taking one event for a preview
-       * releases the response when the stream ends, even if AWS has more
-       * events to send.
+       * A method bound by bindEventStreamOperation opens the response when
+       * the caller starts reading. If the caller stops after one event, the
+       * stream closes the response. An event name absent from the model
+       * arrives as `$unknown`, with its original name and bytes.
        *
-       * @see Effect Stream.unwrap and HttpApiClient's decoded-and-response mode.
+       * @see Smithy IDL, Streaming (Client behavior).
+       * @see Effect Stream.unwrap, Schema.toTaggedUnion, and HttpApiClient (decoded-and-response).
        */
       const bindEventStreamOperation =
         (service: AwsServiceDefinition) =>
-        <I, Output extends AwsStreamingOutput>(
+        <I, Output extends AwsStreamingOutput, Event>(
           operation: StreamingOperation<I, Output>,
+          events: Schema.Decoder<Event> & {
+            readonly cases: Readonly<Record<string, Schema.Decoder<unknown>>>;
+          },
         ) =>
         (input: I) =>
           executeStreaming(
@@ -853,7 +894,22 @@ export class AwsClient extends Context.Service<AwsClient>()(
             "decoded-and-response",
           ).pipe(
             Effect.map(([, response]) =>
-              eventStream.read(service, operation, response),
+              eventStream.read(service, operation.name, response).pipe(
+                Stream.mapEffect((message) =>
+                  Match.value(Record.has(events.cases, message.eventType)).pipe(
+                    Match.when(true, () =>
+                      Schema.decodeEffect(events)(message),
+                    ),
+                    Match.orElse(() =>
+                      Effect.succeed({
+                        eventType: "$unknown" as const,
+                        name: message.eventType,
+                        payload: message.payload,
+                      }),
+                    ),
+                  ),
+                ),
+              ),
             ),
             Stream.unwrap,
           );
@@ -919,9 +975,7 @@ export class AwsClient extends Context.Service<AwsClient>()(
           paginateOperation(service, operation, input);
 
       return {
-        prefixHeaders,
         queryCodec,
-        xmlCodec,
         prepareInput,
         encodeRequest,
         prepareCall,
@@ -949,7 +1003,6 @@ export const awsClientLayer = Layer.effect(AwsClient, AwsClient.make).pipe(
     AwsHttpTransport.layer,
     AwsEventStream.layer,
     AwsQueryCodec.layer,
-    AwsXmlCodec.layer,
     Layer.effect(AwsRetryPolicy, AwsRetryPolicy.make),
     SecureRandom.layerWebCrypto,
   ]),

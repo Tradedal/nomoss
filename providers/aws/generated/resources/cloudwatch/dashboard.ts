@@ -49,78 +49,13 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-export interface AWSDashboardProps {
+interface ResourceInputProperties {
   readonly DashboardName?: string;
   readonly DashboardBody: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
 
-export const AWSDashboardResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "cloudwatch",
-  resource: "dashboard",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [["DashboardName"]],
-  },
-  primaryIdentifier: ["/properties/DashboardName"],
-});
-
-export const AWSDashboardPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    DashboardName: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The name of the dashboard. The name must be between 1 and 255 characters. If you do not specify a name, one will be generated automatically.",
-      }),
-    ),
-    DashboardBody: Schema.String.annotate({
-      description:
-        "The detailed information about the dashboard in JSON format, including the widgets to include and their location on the dashboard",
-    }),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description:
-            "A list of key-value pairs to associate with the cloudwatch dashboard. You can associate up to 50 tags with a dashboard",
-        })
-        .check(
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
-  }),
-  AWSDashboardResourceSchema,
-);
-
-export interface AWSDashboardOutputs {
-  readonly DashboardName?: string;
-}
-
-export const AWSDashboardOutputsSchema = Schema.Struct({
-  DashboardName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the dashboard. The name must be between 1 and 255 characters. If you do not specify a name, one will be generated automatically.",
-    }),
-  ),
-});
-
-export interface AWSDashboardRequest {
-  readonly DashboardName?: string;
-  readonly DashboardBody: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
-
-export const AWSDashboardRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   DashboardName: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -147,6 +82,43 @@ export const AWSDashboardRequestSchema = Schema.Struct({
       ),
   ),
 });
+
+export type AWSDashboardProps = ResourceInputProperties;
+
+export const AWSDashboardResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "cloudwatch",
+  resource: "dashboard",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["DashboardName"]],
+  },
+  primaryIdentifier: ["/properties/DashboardName"],
+});
+
+export const AWSDashboardPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSDashboardResourceSchema,
+);
+
+export interface AWSDashboardOutputs {
+  readonly DashboardName?: string;
+}
+
+export const AWSDashboardOutputsSchema = Schema.Struct({
+  DashboardName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the dashboard. The name must be between 1 and 255 characters. If you do not specify a name, one will be generated automatically.",
+    }),
+  ),
+});
+
+export type AWSDashboardRequest = ResourceInputProperties;
+
+export const AWSDashboardRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSDashboardRelationshipIssues array lists inputs that can use several outputs

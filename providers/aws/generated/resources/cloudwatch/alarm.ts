@@ -3463,99 +3463,9 @@ const Dimension_1 = Schema.Struct({
   identifier: "Dimension_1",
 });
 
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
-
-const Tag = Schema.Struct({
-  Key: Schema.String.annotate({
-    description:
-      "A string that you can use to assign a value. The combination of tag keys and values can help you organize and categorize your resources.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  Value: Schema.String.annotate({
-    description: "The value for the specified tag key.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-}).annotate({
-  description:
-    "One of the key-value pairs associated with the alarm. Tags can help you organize and categorize your resources.",
-  identifier: "Tag",
-});
-
-interface AlarmPromQLCriteria {
-  readonly Query?: string;
-  readonly PendingPeriod?: number;
-  readonly RecoveryPeriod?: number;
-}
-
-const AlarmPromQLCriteria = Schema.Struct({
-  Query: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The PromQL query that the alarm evaluates. The query must return a result of vector type. Each entry in the vector result represents an alarm contributor.",
-    }),
-  ),
-  PendingPeriod: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The duration, in seconds, that a contributor must be continuously breaching before it transitions to the ``ALARM`` state.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  RecoveryPeriod: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The duration, in seconds, that a contributor must continuously not be breaching before it transitions back to the ``OK`` state.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-}).annotate({
-  description:
-    "Contains the configuration that determines how a PromQL alarm evaluates its contributors, including the query to run and the durations that define when contributors transition between states.",
-  identifier: "AlarmPromQLCriteria",
-});
-
-interface Dimension_2 {
-  readonly Value: string;
-  readonly Name: string;
-}
-
-const Dimension_2 = Schema.Struct({
-  Value: Schema.String.annotate({
-    description:
-      "The value for the dimension, from 1–255 characters in length.",
-  }),
-  Name: Schema.String.annotate({
-    description:
-      "The name of the dimension, from 1–255 characters in length. This dimension name must have been included when the metric was published.",
-  }),
-}).annotate({
-  description:
-    "Dimension is an embedded property of the ``AWS::CloudWatch::Alarm`` type. Dimensions are name/value pairs that can be associated with a CW metric. You can specify a maximum of 30 dimensions for a given metric.",
-  identifier: "Dimension_2",
-});
-
 interface Metric {
   readonly MetricName?: string;
-  readonly Dimensions?: ReadonlyArray<Dimension_1>;
+  readonly Dimensions?: globalThis.ReadonlyArray<Dimension_1>;
   readonly Namespace?: string;
 }
 
@@ -3581,48 +3491,6 @@ const Metric = Schema.Struct({
   description:
     "The ``Metric`` property type represents a specific metric. ``Metric`` is a property of the [MetricStat](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricstat.html) property type.",
   identifier: "Metric",
-});
-
-interface EvaluationCriteria {
-  readonly PromQLCriteria?: AlarmPromQLCriteria;
-}
-
-const EvaluationCriteria = Schema.Struct({
-  PromQLCriteria: Schema.optionalKey(AlarmPromQLCriteria),
-}).annotate({
-  description:
-    "The evaluation criteria for an alarm. This is a union type that currently supports ``PromQLCriteria``.",
-  identifier: "EvaluationCriteria",
-});
-
-interface Metric_1 {
-  readonly MetricName?: string;
-  readonly Dimensions?: ReadonlyArray<Dimension_2>;
-  readonly Namespace?: string;
-}
-
-const Metric_1 = Schema.Struct({
-  MetricName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the metric that you want the alarm to watch. This is a required field.",
-    }),
-  ),
-  Dimensions: Schema.optionalKey(
-    Schema.Array(Dimension_2).annotate({
-      description:
-        "The metric dimensions that you want to be used for the metric that the alarm will watch.",
-    }),
-  ),
-  Namespace: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The namespace of the metric that the alarm will watch.",
-    }),
-  ),
-}).annotate({
-  description:
-    "The ``Metric`` property type represents a specific metric. ``Metric`` is a property of the [MetricStat](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricstat.html) property type.",
-  identifier: "Metric_1",
 });
 
 interface MetricStat {
@@ -3652,35 +3520,6 @@ const MetricStat = Schema.Struct({
   description:
     "This structure defines the metric to be returned, along with the statistics, period, and units.\n ``MetricStat`` is a property of the [MetricDataQuery](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricdataquery.html) property type.",
   identifier: "MetricStat",
-});
-
-interface MetricStat_1 {
-  readonly Period: number;
-  readonly Metric: Metric_1;
-  readonly Stat: string;
-  readonly Unit?: string;
-}
-
-const MetricStat_1 = Schema.Struct({
-  Period: Schema.Number.annotate({
-    description:
-      "The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a ``PutMetricData`` call that includes a ``StorageResolution`` of 1 second.\n If the ``StartTime`` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:\n  +  Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).\n  +  Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).\n  +  Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).",
-  }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  Metric: Metric_1,
-  Stat: Schema.String.annotate({
-    description:
-      "The statistic to return. It can include any CW statistic or extended statistic. For a list of valid values, see the table in [Statistics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html#Statistic) in the *User Guide*.",
-  }),
-  Unit: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The unit to use for the returned data points. \n Valid values are: Seconds, Microseconds, Milliseconds, Bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Bits, Kilobits, Megabits, Gigabits, Terabits, Percent, Count, Bytes/Second, Kilobytes/Second, Megabytes/Second, Gigabytes/Second, Terabytes/Second, Bits/Second, Kilobits/Second, Megabits/Second, Gigabits/Second, Terabits/Second, Count/Second, or None.",
-    }),
-  ),
-}).annotate({
-  description:
-    "This structure defines the metric to be returned, along with the statistics, period, and units.\n ``MetricStat`` is a property of the [MetricDataQuery](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricdataquery.html) property type.",
-  identifier: "MetricStat_1",
 });
 
 interface MetricDataQuery {
@@ -3733,6 +3572,183 @@ const MetricDataQuery = Schema.Struct({
   description:
     "The ``MetricDataQuery`` property type specifies the metric data to return, and whether this call is just retrieving a batch set of data for one metric, or is performing a math expression on metric data. \n Any expression used must return a single time series. For more information, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *User Guide*.",
   identifier: "MetricDataQuery",
+});
+
+interface Tag {
+  readonly Key: string;
+  readonly Value: string;
+}
+
+const Tag = Schema.Struct({
+  Key: Schema.String.annotate({
+    description:
+      "A string that you can use to assign a value. The combination of tag keys and values can help you organize and categorize your resources.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(128).annotate({
+        expected: "a string with at most 128 code points",
+      }),
+    ),
+  Value: Schema.String.annotate({
+    description: "The value for the specified tag key.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    ),
+}).annotate({
+  description:
+    "One of the key-value pairs associated with the alarm. Tags can help you organize and categorize your resources.",
+  identifier: "Tag",
+});
+
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({
+    description:
+      "A list of key-value pairs to associate with the alarm. You can associate as many as 50 tags with an alarm. To be able to associate tags with the alarm when you create the alarm, you must have the ``cloudwatch:TagResource`` permission.\n Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.",
+  })
+  .check(
+    Schema.isMaxLength(50).annotate({
+      expected: "a value with a length of at most 50",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+interface AlarmPromQLCriteria {
+  readonly Query?: string;
+  readonly PendingPeriod?: number;
+  readonly RecoveryPeriod?: number;
+}
+
+const AlarmPromQLCriteria = Schema.Struct({
+  Query: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The PromQL query that the alarm evaluates. The query must return a result of vector type. Each entry in the vector result represents an alarm contributor.",
+    }),
+  ),
+  PendingPeriod: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The duration, in seconds, that a contributor must be continuously breaching before it transitions to the ``ALARM`` state.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  RecoveryPeriod: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The duration, in seconds, that a contributor must continuously not be breaching before it transitions back to the ``OK`` state.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+}).annotate({
+  description:
+    "Contains the configuration that determines how a PromQL alarm evaluates its contributors, including the query to run and the durations that define when contributors transition between states.",
+  identifier: "AlarmPromQLCriteria",
+});
+
+interface EvaluationCriteria {
+  readonly PromQLCriteria?: AlarmPromQLCriteria;
+}
+
+const EvaluationCriteria = Schema.Struct({
+  PromQLCriteria: Schema.optionalKey(AlarmPromQLCriteria),
+}).annotate({
+  description:
+    "The evaluation criteria for an alarm. This is a union type that currently supports ``PromQLCriteria``.",
+  identifier: "EvaluationCriteria",
+});
+
+interface Dimension_2 {
+  readonly Value: string;
+  readonly Name: string;
+}
+
+const Dimension_2 = Schema.Struct({
+  Value: Schema.String.annotate({
+    description:
+      "The value for the dimension, from 1–255 characters in length.",
+  }),
+  Name: Schema.String.annotate({
+    description:
+      "The name of the dimension, from 1–255 characters in length. This dimension name must have been included when the metric was published.",
+  }),
+}).annotate({
+  description:
+    "Dimension is an embedded property of the ``AWS::CloudWatch::Alarm`` type. Dimensions are name/value pairs that can be associated with a CW metric. You can specify a maximum of 30 dimensions for a given metric.",
+  identifier: "Dimension_2",
+});
+
+interface Metric_1 {
+  readonly MetricName?: string;
+  readonly Dimensions?: globalThis.ReadonlyArray<Dimension_2>;
+  readonly Namespace?: string;
+}
+
+const Metric_1 = Schema.Struct({
+  MetricName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the metric that you want the alarm to watch. This is a required field.",
+    }),
+  ),
+  Dimensions: Schema.optionalKey(
+    Schema.Array(Dimension_2).annotate({
+      description:
+        "The metric dimensions that you want to be used for the metric that the alarm will watch.",
+    }),
+  ),
+  Namespace: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The namespace of the metric that the alarm will watch.",
+    }),
+  ),
+}).annotate({
+  description:
+    "The ``Metric`` property type represents a specific metric. ``Metric`` is a property of the [MetricStat](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricstat.html) property type.",
+  identifier: "Metric_1",
+});
+
+interface MetricStat_1 {
+  readonly Period: number;
+  readonly Metric: Metric_1;
+  readonly Stat: string;
+  readonly Unit?: string;
+}
+
+const MetricStat_1 = Schema.Struct({
+  Period: Schema.Number.annotate({
+    description:
+      "The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a ``PutMetricData`` call that includes a ``StorageResolution`` of 1 second.\n If the ``StartTime`` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:\n  +  Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).\n  +  Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).\n  +  Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).",
+  }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  Metric: Metric_1,
+  Stat: Schema.String.annotate({
+    description:
+      "The statistic to return. It can include any CW statistic or extended statistic. For a list of valid values, see the table in [Statistics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html#Statistic) in the *User Guide*.",
+  }),
+  Unit: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The unit to use for the returned data points. \n Valid values are: Seconds, Microseconds, Milliseconds, Bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Bits, Kilobits, Megabits, Gigabits, Terabits, Percent, Count, Bytes/Second, Kilobytes/Second, Megabytes/Second, Gigabytes/Second, Terabytes/Second, Bits/Second, Kilobits/Second, Megabits/Second, Gigabits/Second, Terabits/Second, Count/Second, or None.",
+    }),
+  ),
+}).annotate({
+  description:
+    "This structure defines the metric to be returned, along with the statistics, period, and units.\n ``MetricStat`` is a property of the [MetricDataQuery](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricdataquery.html) property type.",
+  identifier: "MetricStat_1",
 });
 
 interface MetricDataQuery_1 {
@@ -3793,12 +3809,12 @@ export interface AWSAlarmProps {
   readonly ExtendedStatistic?: string;
   readonly ComparisonOperator?: string;
   readonly TreatMissingData?: string;
-  readonly Dimensions?: ReadonlyArray<Dimension>;
+  readonly Dimensions?: globalThis.ReadonlyArray<Dimension>;
   readonly Period?: number;
   readonly EvaluationPeriods?: number;
   readonly Unit?: string;
   readonly Namespace?: string;
-  readonly OKActions?: ReadonlyArray<
+  readonly OKActions?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "sns";
@@ -3806,7 +3822,7 @@ export interface AWSAlarmProps {
       }>
     | string
   >;
-  readonly AlarmActions?: ReadonlyArray<
+  readonly AlarmActions?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "sns";
@@ -3826,11 +3842,11 @@ export interface AWSAlarmProps {
   >;
   readonly MetricName?: string;
   readonly ActionsEnabled?: boolean;
-  readonly Metrics?: ReadonlyArray<MetricDataQuery>;
+  readonly Metrics?: globalThis.ReadonlyArray<MetricDataQuery>;
   readonly AlarmDescription?: string;
   readonly AlarmName?: string;
   readonly Statistic?: string;
-  readonly InsufficientDataActions?: ReadonlyArray<
+  readonly InsufficientDataActions?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "sns";
@@ -3840,7 +3856,7 @@ export interface AWSAlarmProps {
   >;
   readonly DatapointsToAlarm?: number;
   readonly Threshold?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly EvaluationCriteria?: EvaluationCriteria;
   readonly EvaluationInterval?: number;
 }
@@ -4086,23 +4102,7 @@ export const AWSAlarmPropsSchema = annotateResourceSchema(
         description: "The value to compare with the specified statistic.",
       }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description:
-            "A list of key-value pairs to associate with the alarm. You can associate as many as 50 tags with an alarm. To be able to associate tags with the alarm when you create the alarm, you must have the ``cloudwatch:TagResource`` permission.\n Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.",
-        })
-        .check(
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
     EvaluationCriteria: Schema.optionalKey(EvaluationCriteria),
     EvaluationInterval: Schema.optionalKey(
       Schema.Number.annotate({
@@ -4135,23 +4135,23 @@ export interface AWSAlarmRequest {
   readonly ExtendedStatistic?: string;
   readonly ComparisonOperator?: string;
   readonly TreatMissingData?: string;
-  readonly Dimensions?: ReadonlyArray<Dimension_2>;
+  readonly Dimensions?: globalThis.ReadonlyArray<Dimension_2>;
   readonly Period?: number;
   readonly EvaluationPeriods?: number;
   readonly Unit?: string;
   readonly Namespace?: string;
-  readonly OKActions?: ReadonlyArray<string>;
-  readonly AlarmActions?: ReadonlyArray<string>;
+  readonly OKActions?: globalThis.ReadonlyArray<string>;
+  readonly AlarmActions?: globalThis.ReadonlyArray<string>;
   readonly MetricName?: string;
   readonly ActionsEnabled?: boolean;
-  readonly Metrics?: ReadonlyArray<MetricDataQuery_1>;
+  readonly Metrics?: globalThis.ReadonlyArray<MetricDataQuery_1>;
   readonly AlarmDescription?: string;
   readonly AlarmName?: string;
   readonly Statistic?: string;
-  readonly InsufficientDataActions?: ReadonlyArray<string>;
+  readonly InsufficientDataActions?: globalThis.ReadonlyArray<string>;
   readonly DatapointsToAlarm?: number;
   readonly Threshold?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly EvaluationCriteria?: EvaluationCriteria;
   readonly EvaluationInterval?: number;
 }
@@ -4283,21 +4283,7 @@ export const AWSAlarmRequestSchema = Schema.Struct({
       description: "The value to compare with the specified statistic.",
     }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description:
-          "A list of key-value pairs to associate with the alarm. You can associate as many as 50 tags with an alarm. To be able to associate tags with the alarm when you create the alarm, you must have the ``cloudwatch:TagResource`` permission.\n Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.",
-      })
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
   EvaluationCriteria: Schema.optionalKey(EvaluationCriteria),
   EvaluationInterval: Schema.optionalKey(
     Schema.Number.annotate({

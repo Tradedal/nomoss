@@ -10,12 +10,28 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSTopicInlinePolicyProps {
+interface ResourceInputProperties {
   readonly PolicyDocument: {
     readonly [x: string]: Schema.Json;
   };
   readonly TopicArn: string;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  PolicyDocument: Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ).annotate({
+    description:
+      "A policy document that contains permissions to add to the specified SNS topics.",
+  }),
+  TopicArn: Schema.String.annotate({
+    description:
+      "The Amazon Resource Name (ARN) of the topic to which you want to add the policy.",
+  }),
+});
+
+export type AWSTopicInlinePolicyProps = ResourceInputProperties;
 
 export const AWSTopicInlinePolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -32,19 +48,7 @@ export const AWSTopicInlinePolicyResourceSchema =
   });
 
 export const AWSTopicInlinePolicyPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    PolicyDocument: Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "A policy document that contains permissions to add to the specified SNS topics.",
-    }),
-    TopicArn: Schema.String.annotate({
-      description:
-        "The Amazon Resource Name (ARN) of the topic to which you want to add the policy.",
-    }),
-  }),
+  ResourceInputProperties,
   AWSTopicInlinePolicyResourceSchema,
 );
 
@@ -59,26 +63,9 @@ export const AWSTopicInlinePolicyOutputsSchema = Schema.Struct({
   }),
 });
 
-export interface AWSTopicInlinePolicyRequest {
-  readonly PolicyDocument: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly TopicArn: string;
-}
+export type AWSTopicInlinePolicyRequest = ResourceInputProperties;
 
-export const AWSTopicInlinePolicyRequestSchema = Schema.Struct({
-  PolicyDocument: Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ).annotate({
-    description:
-      "A policy document that contains permissions to add to the specified SNS topics.",
-  }),
-  TopicArn: Schema.String.annotate({
-    description:
-      "The Amazon Resource Name (ARN) of the topic to which you want to add the policy.",
-  }),
-});
+export const AWSTopicInlinePolicyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSTopicInlinePolicyRelationshipIssues array lists inputs that can use several outputs

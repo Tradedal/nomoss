@@ -67,6 +67,43 @@ const AlarmIdentifier = Schema.Struct({
   identifier: "AlarmIdentifier",
 });
 
+type ResourceInputAlternatives = "Healthy" | "LastKnownStatus" | "Unhealthy";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "Healthy",
+  "LastKnownStatus",
+  "Unhealthy",
+]);
+
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String).check(
+  Schema.isMaxLength(64).annotate({
+    expected: "a value with a length of at most 64",
+  }),
+);
+
+type ResourceInputAlternatives_1 =
+  | "CALCULATED"
+  | "CLOUDWATCH_METRIC"
+  | "HTTP"
+  | "HTTP_STR_MATCH"
+  | "HTTPS"
+  | "HTTPS_STR_MATCH"
+  | "TCP"
+  | "RECOVERY_CONTROL";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "CALCULATED",
+  "CLOUDWATCH_METRIC",
+  "HTTP",
+  "HTTP_STR_MATCH",
+  "HTTPS",
+  "HTTPS_STR_MATCH",
+  "TCP",
+  "RECOVERY_CONTROL",
+]);
+
 interface HealthCheckTag {
   readonly Key: string;
   readonly Value: string;
@@ -91,6 +128,16 @@ const HealthCheckTag = Schema.Struct({
   description: "A key-value pair to associate with a resource.",
   identifier: "HealthCheckTag",
 });
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<HealthCheckTag>;
+
+const ResourceInputItems_1 = Schema.Array(HealthCheckTag)
+  .annotate({
+    description: "An array of key-value pairs to apply to this resource.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
 
 interface AlarmIdentifier_1 {
   readonly Name: string;
@@ -125,7 +172,7 @@ const AlarmIdentifier_1 = Schema.Struct({
 export interface AWSHealthCheckProps {
   readonly HealthCheckConfig: {
     readonly AlarmIdentifier?: AlarmIdentifier;
-    readonly ChildHealthChecks?: ReadonlyArray<
+    readonly ChildHealthChecks?: globalThis.ReadonlyArray<
       | ResourceEntity<{
           readonly provider: "aws";
           readonly service: "route53";
@@ -137,15 +184,12 @@ export interface AWSHealthCheckProps {
     readonly FailureThreshold?: number;
     readonly FullyQualifiedDomainName?: string;
     readonly HealthThreshold?: number;
-    readonly InsufficientDataHealthStatus?:
-      | "Healthy"
-      | "LastKnownStatus"
-      | "Unhealthy";
+    readonly InsufficientDataHealthStatus?: ResourceInputAlternatives;
     readonly Inverted?: boolean;
     readonly IPAddress?: string;
     readonly MeasureLatency?: boolean;
     readonly Port?: number;
-    readonly Regions?: ReadonlyArray<string>;
+    readonly Regions?: ResourceInputItems;
     readonly RequestInterval?: number;
     readonly ResourcePath?: string;
     readonly SearchString?: string;
@@ -156,17 +200,9 @@ export interface AWSHealthCheckProps {
           readonly resource: "routingcontrol";
         }>
       | string;
-    readonly Type:
-      | "CALCULATED"
-      | "CLOUDWATCH_METRIC"
-      | "HTTP"
-      | "HTTP_STR_MATCH"
-      | "HTTPS"
-      | "HTTPS_STR_MATCH"
-      | "TCP"
-      | "RECOVERY_CONTROL";
+    readonly Type: ResourceInputAlternatives_1;
   };
-  readonly HealthCheckTags?: ReadonlyArray<HealthCheckTag>;
+  readonly HealthCheckTags?: ResourceInputItems_1;
 }
 
 export const AWSHealthCheckResourceSchema = ResourceSchemaAnnotationSchema.make(
@@ -252,7 +288,7 @@ export const AWSHealthCheckPropsSchema = annotateResourceSchema(
         ),
       ),
       InsufficientDataHealthStatus: Schema.optionalKey(
-        Schema.Literals(["Healthy", "LastKnownStatus", "Unhealthy"]),
+        ResourceInputAlternatives,
       ),
       Inverted: Schema.optionalKey(Schema.Boolean),
       IPAddress: Schema.optionalKey(
@@ -284,13 +320,7 @@ export const AWSHealthCheckPropsSchema = annotateResourceSchema(
           }),
         ),
       ),
-      Regions: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMaxLength(64).annotate({
-            expected: "a value with a length of at most 64",
-          }),
-        ),
-      ),
+      Regions: Schema.optionalKey(ResourceInputItems),
       RequestInterval: Schema.optionalKey(
         Schema.Int.check(
           Schema.isGreaterThanOrEqualTo(10).annotate({
@@ -347,31 +377,12 @@ export const AWSHealthCheckPropsSchema = annotateResourceSchema(
           ),
         ]),
       ),
-      Type: Schema.Literals([
-        "CALCULATED",
-        "CLOUDWATCH_METRIC",
-        "HTTP",
-        "HTTP_STR_MATCH",
-        "HTTPS",
-        "HTTPS_STR_MATCH",
-        "TCP",
-        "RECOVERY_CONTROL",
-      ]),
+      Type: ResourceInputAlternatives_1,
     }).annotate({
       description:
         "A complex type that contains information about the health check.",
     }),
-    HealthCheckTags: Schema.optionalKey(
-      Schema.Array(HealthCheckTag)
-        .annotate({
-          description: "An array of key-value pairs to apply to this resource.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    HealthCheckTags: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSHealthCheckResourceSchema,
 );
@@ -387,35 +398,24 @@ export const AWSHealthCheckOutputsSchema = Schema.Struct({
 export interface AWSHealthCheckRequest {
   readonly HealthCheckConfig: {
     readonly AlarmIdentifier?: AlarmIdentifier_1;
-    readonly ChildHealthChecks?: ReadonlyArray<string>;
+    readonly ChildHealthChecks?: globalThis.ReadonlyArray<string>;
     readonly EnableSNI?: boolean;
     readonly FailureThreshold?: number;
     readonly FullyQualifiedDomainName?: string;
     readonly HealthThreshold?: number;
-    readonly InsufficientDataHealthStatus?:
-      | "Healthy"
-      | "LastKnownStatus"
-      | "Unhealthy";
+    readonly InsufficientDataHealthStatus?: ResourceInputAlternatives;
     readonly Inverted?: boolean;
     readonly IPAddress?: string;
     readonly MeasureLatency?: boolean;
     readonly Port?: number;
-    readonly Regions?: ReadonlyArray<string>;
+    readonly Regions?: ResourceInputItems;
     readonly RequestInterval?: number;
     readonly ResourcePath?: string;
     readonly SearchString?: string;
     readonly RoutingControlArn?: string;
-    readonly Type:
-      | "CALCULATED"
-      | "CLOUDWATCH_METRIC"
-      | "HTTP"
-      | "HTTP_STR_MATCH"
-      | "HTTPS"
-      | "HTTPS_STR_MATCH"
-      | "TCP"
-      | "RECOVERY_CONTROL";
+    readonly Type: ResourceInputAlternatives_1;
   };
-  readonly HealthCheckTags?: ReadonlyArray<HealthCheckTag>;
+  readonly HealthCheckTags?: ResourceInputItems_1;
 }
 
 export const AWSHealthCheckRequestSchema = Schema.Struct({
@@ -458,9 +458,7 @@ export const AWSHealthCheckRequestSchema = Schema.Struct({
         }),
       ),
     ),
-    InsufficientDataHealthStatus: Schema.optionalKey(
-      Schema.Literals(["Healthy", "LastKnownStatus", "Unhealthy"]),
-    ),
+    InsufficientDataHealthStatus: Schema.optionalKey(ResourceInputAlternatives),
     Inverted: Schema.optionalKey(Schema.Boolean),
     IPAddress: Schema.optionalKey(
       Schema.String.check(
@@ -491,13 +489,7 @@ export const AWSHealthCheckRequestSchema = Schema.Struct({
         }),
       ),
     ),
-    Regions: Schema.optionalKey(
-      Schema.Array(Schema.String).check(
-        Schema.isMaxLength(64).annotate({
-          expected: "a value with a length of at most 64",
-        }),
-      ),
-    ),
+    Regions: Schema.optionalKey(ResourceInputItems),
     RequestInterval: Schema.optionalKey(
       Schema.Int.check(
         Schema.isGreaterThanOrEqualTo(10).annotate({
@@ -534,29 +526,12 @@ export const AWSHealthCheckRequestSchema = Schema.Struct({
         }),
       ),
     ),
-    Type: Schema.Literals([
-      "CALCULATED",
-      "CLOUDWATCH_METRIC",
-      "HTTP",
-      "HTTP_STR_MATCH",
-      "HTTPS",
-      "HTTPS_STR_MATCH",
-      "TCP",
-      "RECOVERY_CONTROL",
-    ]),
+    Type: ResourceInputAlternatives_1,
   }).annotate({
     description:
       "A complex type that contains information about the health check.",
   }),
-  HealthCheckTags: Schema.optionalKey(
-    Schema.Array(HealthCheckTag)
-      .annotate({
-        description: "An array of key-value pairs to apply to this resource.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  HealthCheckTags: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**

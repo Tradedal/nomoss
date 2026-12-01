@@ -27,6 +27,7 @@ import { ResourceSourceInvalid } from "../codegen/resourceErrors.js";
 import {
   applyResourceRelationships,
   referenceSchema,
+  resourceInputReference,
 } from "../codegen/resourceInputSchemas.js";
 import type { ResourceOutputCatalog } from "../codegen/resourceSchemas.js";
 import {
@@ -210,7 +211,6 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           readonly stateSecretOutputKeys?: ReadonlyArray<string>;
         },
         outputBindingModule: string,
-        resourceOperationModule: string,
       ) {
         const registry = prepared.definition;
         const typeName = registry.typeName;
@@ -418,21 +418,20 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           true,
         );
 
-        const code = yield* compilation.compileSchemas([
-          Schema.make(propsAst),
-          imported[1],
-          imported[0],
-        ]);
+        const code = yield* compilation.compileSchemas(
+          [Schema.make(propsAst), imported[1], imported[0]],
+          { referencePolicy: resourceInputReference },
+        );
 
         schemas.emitSchemas(module, definition, code, name);
         schemas
           .emitSchema(module, `${name}RequestSchema`, code.codes[2], true)
           .setIsExported(true);
 
-        // A prefix translates a resolved resource ID for an AWS operation.
-        // Check the Registry shape and the selected relationship before exposing
-        // the codec to that operation. See refs/cloudformation-resource-schema/README.md,
-        // "Resource Shape", and tools/awsServiceResources/sources/resources.json.
+        // API Gateway expects the Route target in the form integrations/<id>.
+        // The relationship resolves to an ID, and reads must return that ID
+        // for comparison. See refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json
+        // (CreateRouteRequest.Target) and refs/effect/packages/effect/src/Schema.ts (decodeTo).
         const codecProperties = yield* Effect.forEach(
           Record.toEntries(prepared.relationshipValuePrefixes),
           Effect.fnUntraced(function* ([field, prefix]) {
@@ -463,8 +462,72 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
               Match.orElse(literal),
             );
 
-            const codec = call(identifier("relationshipValueCodec"), [
+            const target = identifier("value");
+            const startsWithPrefix = call(access(target, "startsWith"), [
               literal(prefix),
+            ]);
+            const match = identifier("Match");
+            const select = call(access(match, "value"), [startsWithPrefix]);
+            const arrow = (
+              body: ts.Expression,
+              params: ReadonlyArray<ts.ParameterDeclaration> = [],
+            ) =>
+              factory.createArrowFunction(
+                undefined,
+                undefined,
+                params,
+                undefined,
+                factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
+                body,
+              );
+            const getter = (
+              whenPrefixed: ts.Expression,
+              whenBare: ts.Expression,
+            ) =>
+              call(access(identifier("SchemaGetter"), "transform"), [
+                arrow(
+                  call(access(select, "pipe"), [
+                    call(access(match, "when"), [
+                      factory.createTrue(),
+                      arrow(whenPrefixed),
+                    ]),
+                    call(access(match, "orElse"), [arrow(whenBare)]),
+                  ]),
+                  [
+                    factory.createParameterDeclaration(
+                      undefined,
+                      undefined,
+                      target,
+                    ),
+                  ],
+                ),
+              ]);
+            const string = access(identifier("Schema"), "String");
+            const codec = call(access(string, "pipe"), [
+              call(access(identifier("Schema"), "decodeTo"), [
+                string,
+                factory.createObjectLiteralExpression(
+                  [
+                    property(
+                      "decode",
+                      getter(
+                        call(access(target, "substring"), [
+                          factory.createNumericLiteral(prefix.length),
+                        ]),
+                        target,
+                      ),
+                    ),
+                    property(
+                      "encode",
+                      getter(
+                        target,
+                        call(access(literal(prefix), "concat"), [target]),
+                      ),
+                    ),
+                  ],
+                  true,
+                ),
+              ]),
             ]);
 
             return factory.createPropertyAssignment(key, codec);
@@ -475,8 +538,8 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           onEmpty: () => undefined,
           onNonEmpty: (properties) => {
             module.addImportDeclaration({
-              moduleSpecifier: resourceOperationModule,
-              namedImports: ["relationshipValueCodec"],
+              moduleSpecifier: "effect",
+              namedImports: ["Match", "SchemaGetter"],
             });
 
             const codecs = factory.createObjectLiteralExpression(

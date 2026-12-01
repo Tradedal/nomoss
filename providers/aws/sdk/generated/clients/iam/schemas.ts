@@ -1,6 +1,11 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
+import {
+  awsXmlList,
+  awsXmlMap,
+  awsXmlStruct,
+} from "@nomoss/aws/rest-xml-codecs";
 import { Schema } from "effect";
 
 export type ReplacementValueEntry = {
@@ -8,17 +13,21 @@ export type ReplacementValueEntry = {
 };
 
 export const ReplacementValueEntry = Schema.Struct({
-  Values: Schema.Array(Schema.String)
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(20).annotate({
-        expected: "a value with a length of at most 20",
-      }),
-    ),
+  Values: awsXmlList(
+    Schema.Array(Schema.String)
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(20).annotate({
+          expected: "a value with a length of at most 20",
+        }),
+      ),
+    "member",
+    true,
+  ),
 }).annotate({ identifier: "ReplacementValueEntry" });
 
 export type MapStringReplacementValueEntry = {
@@ -57,22 +66,24 @@ export type AttachedPermissionsBoundary = {
   readonly PermissionsBoundaryArn?: string;
 };
 
-export const AttachedPermissionsBoundary = Schema.Struct({
-  PermissionsBoundaryType: Schema.optionalKey(
-    PermissionsBoundaryAttachmentType,
-  ),
-  PermissionsBoundaryArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
+export const AttachedPermissionsBoundary = awsXmlStruct(
+  Schema.Struct({
+    PermissionsBoundaryType: Schema.optionalKey(
+      PermissionsBoundaryAttachmentType,
     ),
-  ),
-}).annotate({ identifier: "AttachedPermissionsBoundary" });
+    PermissionsBoundaryArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+    ),
+  }).annotate({ identifier: "AttachedPermissionsBoundary" }),
+);
 
 export type Tag = { readonly Key: string; readonly Value: string };
 
@@ -120,12 +131,14 @@ export type RoleLastUsed = {
   readonly Region?: string;
 };
 
-export const RoleLastUsed = Schema.Struct({
-  LastUsedDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  Region: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "RoleLastUsed" });
+export const RoleLastUsed = awsXmlStruct(
+  Schema.Struct({
+    LastUsedDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    Region: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "RoleLastUsed" }),
+);
 
 export type SourceRoleTemplate = {
   readonly TemplateArn: string;
@@ -281,17 +294,21 @@ export const Role = Schema.Struct({
   ),
   PermissionsBoundary: Schema.optionalKey(AttachedPermissionsBoundary),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
   RoleLastUsed: Schema.optionalKey(RoleLastUsed),
   SourceRoleTemplate: Schema.optionalKey(SourceRoleTemplate),
@@ -364,67 +381,79 @@ export type PolicyParameter = {
   readonly Type?: PolicyParameterTypeEnum;
 };
 
-export const PolicyParameter = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(5).annotate({
-        expected: "a string with at least 5 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
+export const PolicyParameter = awsXmlStruct(
+  Schema.Struct({
+    Name: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(5).annotate({
+          expected: "a string with at least 5 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[ -~]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[ -~]+$",
-        }),
-      ),
-  ),
-  Values: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("^[ -~]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[ -~]+$",
-        }),
+        .check(
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[ -~]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[ -~]+$",
+          }),
+        ),
+    ),
+    Values: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isPattern(new globalThis.RegExp("^[ -~]+$", "u")).annotate({
+              expected: "a string matching the RegExp ^[ -~]+$",
+            }),
+          ),
+        ),
+        "member",
+        true,
       ),
     ),
-  ),
-  Type: Schema.optionalKey(PolicyParameterTypeEnum),
-}).annotate({ identifier: "PolicyParameter" });
+    Type: Schema.optionalKey(PolicyParameterTypeEnum),
+  }).annotate({ identifier: "PolicyParameter" }),
+);
 
 export type DelegationPermission = {
   readonly PolicyTemplateArn?: string;
   readonly Parameters?: globalThis.ReadonlyArray<PolicyParameter>;
 };
 
-export const DelegationPermission = Schema.Struct({
-  PolicyTemplateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  Parameters: Schema.optionalKey(
-    Schema.Array(PolicyParameter)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+export const DelegationPermission = awsXmlStruct(
+  Schema.Struct({
+    PolicyTemplateArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
         }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
         }),
       ),
-  ),
-}).annotate({ identifier: "DelegationPermission" });
+    ),
+    Parameters: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(PolicyParameter)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
+      ),
+    ),
+  }).annotate({ identifier: "DelegationPermission" }),
+);
 
 export type Group = {
   readonly Path: string;
@@ -570,19 +599,23 @@ export const InstanceProfile = Schema.Struct({
     }),
   ),
   CreateDate: Schema.String.annotate({ format: "date-time" }),
-  Roles: Schema.Array(Role),
+  Roles: awsXmlList(Schema.Array(Role), "member", true),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 }).annotate({ identifier: "InstanceProfile" });
 
@@ -629,116 +662,126 @@ export type Policy = {
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const Policy = Schema.Struct({
-  PolicyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const Policy = awsXmlStruct(
+  Schema.Struct({
+    PolicyName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  PolicyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
     ),
-  ),
-  Path: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+    PolicyId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
         }),
       )
-      .check(
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+    Arn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+    ),
+    Path: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$",
+          }),
+        ),
+    ),
+    DefaultVersionId: Schema.optionalKey(
+      Schema.String.check(
         Schema.isPattern(
-          new globalThis.RegExp("^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$", "u"),
+          new globalThis.RegExp("^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$", "u"),
         ).annotate({
           expected:
-            "a string matching the RegExp ^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$",
+            "a string matching the RegExp ^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$",
         }),
       ),
-  ),
-  DefaultVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$",
-      }),
     ),
-  ),
-  AttachmentCount: Schema.optionalKey(Schema.Finite),
-  PermissionsBoundaryUsageCount: Schema.optionalKey(Schema.Finite),
-  IsAttachable: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1000).annotate({
-        expected: "a string with at most 1000 code points",
-      }),
+    AttachmentCount: Schema.optionalKey(Schema.Finite),
+    PermissionsBoundaryUsageCount: Schema.optionalKey(Schema.Finite),
+    IsAttachable: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
     ),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  UpdateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+    Description: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
+      ).check(
+        Schema.isMaxCodePoints(1000).annotate({
+          expected: "a string with at most 1000 code points",
         }),
       ),
-  ),
-}).annotate({ identifier: "Policy" });
+    ),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    UpdateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
+      ),
+    ),
+  }).annotate({ identifier: "Policy" }),
+);
 
 export type PolicyVersion = {
   readonly Document?: string;
@@ -747,47 +790,49 @@ export type PolicyVersion = {
   readonly CreateDate?: string;
 };
 
-export const PolicyVersion = Schema.Struct({
-  Document: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
+export const PolicyVersion = awsXmlStruct(
+  Schema.Struct({
+    Document: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
+        .check(
+          Schema.isMaxCodePoints(131072).annotate({
+            expected: "a string with at most 131072 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    VersionId: Schema.optionalKey(
+      Schema.String.check(
         Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
+          new globalThis.RegExp("^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$", "u"),
         ).annotate({
           expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+            "a string matching the RegExp ^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$",
         }),
       ),
-  ),
-  VersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$",
-      }),
     ),
-  ),
-  IsDefaultVersion: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "PolicyVersion" });
+    IsDefaultVersion: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }).annotate({ identifier: "PolicyVersion" }),
+);
 
 export type AssertionEncryptionModeType = "Required" | "Allowed";
 
@@ -967,17 +1012,21 @@ export const User = Schema.Struct({
   ),
   PermissionsBoundary: Schema.optionalKey(AttachedPermissionsBoundary),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 }).annotate({ identifier: "User" });
 
@@ -1017,17 +1066,21 @@ export const VirtualMFADevice = Schema.Struct({
     Schema.String.annotate({ format: "date-time" }),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 }).annotate({ identifier: "VirtualMFADevice" });
 
@@ -1089,173 +1142,9 @@ export type PolicyDetail = {
   readonly PolicyDocument?: string;
 };
 
-export const PolicyDetail = Schema.Struct({
-  PolicyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
-        ),
-      ),
-  ),
-  PolicyDocument: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "PolicyDetail" });
-
-export type AttachedPolicy = {
-  readonly PolicyName?: string;
-  readonly PolicyArn?: string;
-};
-
-export const AttachedPolicy = Schema.Struct({
-  PolicyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
-        ),
-      ),
-  ),
-  PolicyArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "AttachedPolicy" });
-
-export type UserDetail = {
-  readonly Path?: string;
-  readonly UserName?: string;
-  readonly UserId?: string;
-  readonly Arn?: string;
-  readonly CreateDate?: string;
-  readonly UserPolicyList?: globalThis.ReadonlyArray<PolicyDetail>;
-  readonly GroupList?: globalThis.ReadonlyArray<string>;
-  readonly AttachedManagedPolicies?: globalThis.ReadonlyArray<AttachedPolicy>;
-  readonly PermissionsBoundary?: AttachedPermissionsBoundary;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const UserDetail = Schema.Struct({
-  Path: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
-        }),
-      ),
-  ),
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
-        ),
-      ),
-  ),
-  UserId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  UserPolicyList: Schema.optionalKey(Schema.Array(PolicyDetail)),
-  GroupList: Schema.optionalKey(
-    Schema.Array(
+export const PolicyDetail = awsXmlStruct(
+  Schema.Struct({
+    PolicyName: Schema.optionalKey(
       Schema.String.check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -1274,23 +1163,211 @@ export const UserDetail = Schema.Struct({
           }),
         ),
     ),
-  ),
-  AttachedManagedPolicies: Schema.optionalKey(Schema.Array(AttachedPolicy)),
-  PermissionsBoundary: Schema.optionalKey(AttachedPermissionsBoundary),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+    PolicyDocument: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
+        .check(
+          Schema.isMaxCodePoints(131072).annotate({
+            expected: "a string with at most 131072 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+  }).annotate({ identifier: "PolicyDetail" }),
+);
+
+export type AttachedPolicy = {
+  readonly PolicyName?: string;
+  readonly PolicyArn?: string;
+};
+
+export const AttachedPolicy = awsXmlStruct(
+  Schema.Struct({
+    PolicyName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
+        ),
+    ),
+    PolicyArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
         }),
       ),
-  ),
-}).annotate({ identifier: "UserDetail" });
+    ),
+  }).annotate({ identifier: "AttachedPolicy" }),
+);
+
+export type UserDetail = {
+  readonly Path?: string;
+  readonly UserName?: string;
+  readonly UserId?: string;
+  readonly Arn?: string;
+  readonly CreateDate?: string;
+  readonly UserPolicyList?: globalThis.ReadonlyArray<PolicyDetail>;
+  readonly GroupList?: globalThis.ReadonlyArray<string>;
+  readonly AttachedManagedPolicies?: globalThis.ReadonlyArray<AttachedPolicy>;
+  readonly PermissionsBoundary?: AttachedPermissionsBoundary;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+};
+
+export const UserDetail = awsXmlStruct(
+  Schema.Struct({
+    Path: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
+          }),
+        ),
+    ),
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
+        ),
+    ),
+    UserId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+    Arn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+    ),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    UserPolicyList: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyDetail), "member", true),
+    ),
+    GroupList: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinLength(1).annotate({
+              expected: "a value with a length of at least 1",
+            }),
+          )
+            .check(
+              Schema.isMaxCodePoints(128).annotate({
+                expected: "a string with at most 128 code points",
+              }),
+            )
+            .check(
+              Schema.isPattern(
+                new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+              ).annotate({
+                expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+              }),
+            ),
+        ),
+        "member",
+        true,
+      ),
+    ),
+    AttachedManagedPolicies: Schema.optionalKey(
+      awsXmlList(Schema.Array(AttachedPolicy), "member", true),
+    ),
+    PermissionsBoundary: Schema.optionalKey(AttachedPermissionsBoundary),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
+      ),
+    ),
+  }).annotate({ identifier: "UserDetail" }),
+);
 
 export type GroupDetail = {
   readonly Path?: string;
@@ -1302,81 +1379,89 @@ export type GroupDetail = {
   readonly AttachedManagedPolicies?: globalThis.ReadonlyArray<AttachedPolicy>;
 };
 
-export const GroupDetail = Schema.Struct({
-  Path: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+export const GroupDetail = awsXmlStruct(
+  Schema.Struct({
+    Path: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
-        }),
-      ),
-  ),
-  GroupName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
+          }),
         ),
-      ),
-  ),
-  GroupId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+    ),
+    GroupName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
+        ),
+    ),
+    GroupId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+    Arn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
         }),
       ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
     ),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  GroupPolicyList: Schema.optionalKey(Schema.Array(PolicyDetail)),
-  AttachedManagedPolicies: Schema.optionalKey(Schema.Array(AttachedPolicy)),
-}).annotate({ identifier: "GroupDetail" });
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    GroupPolicyList: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyDetail), "member", true),
+    ),
+    AttachedManagedPolicies: Schema.optionalKey(
+      awsXmlList(Schema.Array(AttachedPolicy), "member", true),
+    ),
+  }).annotate({ identifier: "GroupDetail" }),
+);
 
 export type RoleDetail = {
   readonly Path?: string;
@@ -1393,120 +1478,134 @@ export type RoleDetail = {
   readonly RoleLastUsed?: RoleLastUsed;
 };
 
-export const RoleDetail = Schema.Struct({
-  Path: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+export const RoleDetail = awsXmlStruct(
+  Schema.Struct({
+    Path: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
-        }),
-      ),
-  ),
-  RoleName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$",
+          }),
         ),
-      ),
-  ),
-  RoleId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
     ),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  AssumeRolePolicyDocument: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
+    RoleName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
+        ),
+    ),
+    RoleId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+    Arn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+    ),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    AssumeRolePolicyDocument: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(131072).annotate({
+            expected: "a string with at most 131072 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    InstanceProfileList: Schema.optionalKey(
+      awsXmlList(Schema.Array(InstanceProfile), "member", true),
+    ),
+    RolePolicyList: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyDetail), "member", true),
+    ),
+    AttachedManagedPolicies: Schema.optionalKey(
+      awsXmlList(Schema.Array(AttachedPolicy), "member", true),
+    ),
+    PermissionsBoundary: Schema.optionalKey(AttachedPermissionsBoundary),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
           ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
+        "member",
+        true,
       ),
-  ),
-  InstanceProfileList: Schema.optionalKey(Schema.Array(InstanceProfile)),
-  RolePolicyList: Schema.optionalKey(Schema.Array(PolicyDetail)),
-  AttachedManagedPolicies: Schema.optionalKey(Schema.Array(AttachedPolicy)),
-  PermissionsBoundary: Schema.optionalKey(AttachedPermissionsBoundary),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-  ),
-  RoleLastUsed: Schema.optionalKey(RoleLastUsed),
-}).annotate({ identifier: "RoleDetail" });
+    ),
+    RoleLastUsed: Schema.optionalKey(RoleLastUsed),
+  }).annotate({ identifier: "RoleDetail" }),
+);
 
 export type ManagedPolicyDetail = {
   readonly PolicyName?: string;
@@ -1523,104 +1622,112 @@ export type ManagedPolicyDetail = {
   readonly PolicyVersionList?: globalThis.ReadonlyArray<PolicyVersion>;
 };
 
-export const ManagedPolicyDetail = Schema.Struct({
-  PolicyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const ManagedPolicyDetail = awsXmlStruct(
+  Schema.Struct({
+    PolicyName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  PolicyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
     ),
-  ),
-  Path: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+    PolicyId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
         }),
       )
-      .check(
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+    Arn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+    ),
+    Path: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$",
+          }),
+        ),
+    ),
+    DefaultVersionId: Schema.optionalKey(
+      Schema.String.check(
         Schema.isPattern(
-          new globalThis.RegExp("^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$", "u"),
+          new globalThis.RegExp("^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$", "u"),
         ).annotate({
           expected:
-            "a string matching the RegExp ^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$",
+            "a string matching the RegExp ^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$",
         }),
       ),
-  ),
-  DefaultVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^v[1-9][0-9]*(\\.[A-Za-z0-9-]*)?$",
-      }),
     ),
-  ),
-  AttachmentCount: Schema.optionalKey(Schema.Finite),
-  PermissionsBoundaryUsageCount: Schema.optionalKey(Schema.Finite),
-  IsAttachable: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1000).annotate({
-        expected: "a string with at most 1000 code points",
-      }),
+    AttachmentCount: Schema.optionalKey(Schema.Finite),
+    PermissionsBoundaryUsageCount: Schema.optionalKey(Schema.Finite),
+    IsAttachable: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
     ),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  UpdateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  PolicyVersionList: Schema.optionalKey(Schema.Array(PolicyVersion)),
-}).annotate({ identifier: "ManagedPolicyDetail" });
+    Description: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(1000).annotate({
+          expected: "a string with at most 1000 code points",
+        }),
+      ),
+    ),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    UpdateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    PolicyVersionList: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyVersion), "member", true),
+    ),
+  }).annotate({ identifier: "ManagedPolicyDetail" }),
+);
 
 export type PasswordPolicy = {
   readonly MinimumPasswordLength?: number;
@@ -1635,60 +1742,62 @@ export type PasswordPolicy = {
   readonly HardExpiry?: boolean;
 };
 
-export const PasswordPolicy = Schema.Struct({
-  MinimumPasswordLength: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(6).annotate({
-        expected: "a value greater than or equal to 6",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(128).annotate({
-        expected: "a value less than or equal to 128",
-      }),
+export const PasswordPolicy = awsXmlStruct(
+  Schema.Struct({
+    MinimumPasswordLength: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(6).annotate({
+          expected: "a value greater than or equal to 6",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(128).annotate({
+          expected: "a value less than or equal to 128",
+        }),
+      ),
     ),
-  ),
-  RequireSymbols: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  RequireNumbers: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  RequireUppercaseCharacters: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  RequireLowercaseCharacters: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  AllowUsersToChangePassword: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  ExpirePasswords: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  MaxPasswordAge: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1095).annotate({
-        expected: "a value less than or equal to 1095",
-      }),
+    RequireSymbols: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
     ),
-  ),
-  PasswordReusePrevention: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(24).annotate({
-        expected: "a value less than or equal to 24",
-      }),
+    RequireNumbers: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
     ),
-  ),
-  HardExpiry: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "PasswordPolicy" });
+    RequireUppercaseCharacters: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    RequireLowercaseCharacters: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    AllowUsersToChangePassword: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    ExpirePasswords: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    MaxPasswordAge: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1095).annotate({
+          expected: "a value less than or equal to 1095",
+        }),
+      ),
+    ),
+    PasswordReusePrevention: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(24).annotate({
+          expected: "a value less than or equal to 24",
+        }),
+      ),
+    ),
+    HardExpiry: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "PasswordPolicy" }),
+);
 
 export type AccountPropertiesMapType = { readonly [x: string]: string };
 
@@ -1822,81 +1931,117 @@ export type DelegationRequest = {
   readonly UpdatedTime?: string;
 };
 
-export const DelegationRequest = Schema.Struct({
-  DelegationRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const DelegationRequest = awsXmlStruct(
+  Schema.Struct({
+    DelegationRequestId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w-]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w-]+$",
-        }),
-      ),
-  ),
-  OwnerAccountId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")).annotate({
-        expected: "a string matching the RegExp ^\\d{12}$",
-      }),
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w-]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w-]+$",
+          }),
+        ),
     ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1000).annotate({
-          expected: "a string with at most 1000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+    OwnerAccountId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")).annotate({
+          expected: "a string matching the RegExp ^\\d{12}$",
         }),
       ),
-  ),
-  RequestMessage: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
+    ),
+    Description: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+        .check(
+          Schema.isMaxCodePoints(1000).annotate({
+            expected: "a string with at most 1000 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+          }),
+        ),
+    ),
+    RequestMessage: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
+      )
+        .check(
+          Schema.isMaxCodePoints(200).annotate({
+            expected: "a string with at most 200 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+          }),
+        ),
+    ),
+    Permissions: Schema.optionalKey(DelegationPermission),
+    PermissionPolicy: Schema.optionalKey(Schema.String),
+    RolePermissionRestrictionArns: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinCodePoints(20).annotate({
+              expected: "a string with at least 20 code points",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(2048).annotate({
+              expected: "a string with at most 2048 code points",
+            }),
+          ),
+        ),
+        "member",
+        true,
       ),
-  ),
-  Permissions: Schema.optionalKey(DelegationPermission),
-  PermissionPolicy: Schema.optionalKey(Schema.String),
-  RolePermissionRestrictionArns: Schema.optionalKey(
-    Schema.Array(
+    ),
+    OwnerId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[a-zA-Z0-9:/+=,.@_-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[a-zA-Z0-9:/+=,.@_-]+$",
+          }),
+        ),
+    ),
+    ApproverId: Schema.optionalKey(
       Schema.String.check(
         Schema.isMinCodePoints(20).annotate({
           expected: "a string with at least 20 code points",
@@ -1907,161 +2052,131 @@ export const DelegationRequest = Schema.Struct({
         }),
       ),
     ),
-  ),
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:/+=,.@_-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:/+=,.@_-]+$",
-        }),
-      ),
-  ),
-  ApproverId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
+    State: Schema.optionalKey(StateType),
+    ExpirationTime: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
     ),
-  ),
-  State: Schema.optionalKey(StateType),
-  ExpirationTime: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  RequestorId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")).annotate({
-        expected: "a string matching the RegExp ^\\d{12}$",
-      }),
+    RequestorId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")).annotate({
+          expected: "a string matching the RegExp ^\\d{12}$",
+        }),
+      ),
     ),
-  ),
-  RequestorName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(30).annotate({
-          expected: "a string with at most 30 code points",
+    RequestorName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-        }),
-      ),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  SessionDuration: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(300).annotate({
-        expected: "a value greater than or equal to 300",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(43200).annotate({
-        expected: "a value less than or equal to 43200",
-      }),
+        .check(
+          Schema.isMaxCodePoints(30).annotate({
+            expected: "a string with at most 30 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+          }),
+        ),
     ),
-  ),
-  RedirectUrl: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    SessionDuration: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(300).annotate({
+          expected: "a value greater than or equal to 300",
         }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^http(s?):\\/\\/[a-zA-Z0-9._/-]*(\\?[a-zA-Z0-9._=&-]*)?(#[a-zA-Z0-9._/-]*)?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^http(s?):\\/\\/[a-zA-Z0-9._/-]*(\\?[a-zA-Z0-9._=&-]*)?(#[a-zA-Z0-9._/-]*)?$",
+      ).check(
+        Schema.isLessThanOrEqualTo(43200).annotate({
+          expected: "a value less than or equal to 43200",
         }),
       ),
-  ),
-  Notes: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(500).annotate({
-          expected: "a string with at most 500 code points",
+    ),
+    RedirectUrl: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-        }),
-      ),
-  ),
-  RejectionReason: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(500).annotate({
-          expected: "a string with at most 500 code points",
+        .check(
+          Schema.isMaxCodePoints(255).annotate({
+            expected: "a string with at most 255 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^http(s?):\\/\\/[a-zA-Z0-9._/-]*(\\?[a-zA-Z0-9._=&-]*)?(#[a-zA-Z0-9._/-]*)?$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^http(s?):\\/\\/[a-zA-Z0-9._/-]*(\\?[a-zA-Z0-9._=&-]*)?(#[a-zA-Z0-9._/-]*)?$",
+          }),
+        ),
+    ),
+    Notes: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+        .check(
+          Schema.isMaxCodePoints(500).annotate({
+            expected: "a string with at most 500 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+          }),
+        ),
+    ),
+    RejectionReason: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
-      ),
-  ),
-  OnlySendByOwner: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  UpdatedTime: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "DelegationRequest" });
+      )
+        .check(
+          Schema.isMaxCodePoints(500).annotate({
+            expected: "a string with at most 500 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+          }),
+        ),
+    ),
+    OnlySendByOwner: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    UpdatedTime: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }).annotate({ identifier: "DelegationRequest" }),
+);
 
 export type PermissionCheckStatusType = "COMPLETE" | "IN_PROGRESS" | "FAILED";
 
@@ -2411,164 +2526,9 @@ export type RoleTemplateVersion = {
   readonly UpdateTimestamp?: string;
 };
 
-export const RoleTemplateVersion = Schema.Struct({
-  TemplateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  TemplateName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\w+=,.\\-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\w+=,.\\-]+$",
-        }),
-      ),
-  ),
-  TemplateVersionId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
-        }),
-      ),
-  ),
-  MajorVersion: Schema.optionalKey(Schema.Finite),
-  DefaultMinorVersion: Schema.optionalKey(Schema.Finite),
-  ManagedByType: Schema.optionalKey(ManagedByTypeType),
-  ManagedByValue: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Enabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  MinorVersion: Schema.optionalKey(Schema.Finite),
-  RoleNamePattern: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  RolePathPattern: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^\\/[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*\\/$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^\\/[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*\\/$",
-        }),
-      ),
-  ),
-  RoleDescriptionPattern: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ),
-  ),
-  AssumeRolePolicyDocumentTemplate: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  InlinePolicyTemplates: Schema.optionalKey(Schema.Array(InlinePolicy)),
-  ManagedPolicyArns: Schema.optionalKey(
-    Schema.Array(
+export const RoleTemplateVersion = awsXmlStruct(
+  Schema.Struct({
+    TemplateArn: Schema.optionalKey(
       Schema.String.check(
         Schema.isMinCodePoints(20).annotate({
           expected: "a string with at least 20 code points",
@@ -2579,81 +2539,252 @@ export const RoleTemplateVersion = Schema.Struct({
         }),
       ),
     ),
-  ),
-  PermissionBoundaryArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  ParametersDefinition: Schema.optionalKey(Schema.Array(ParameterDefinition)),
-  RoleTagsTemplate: Schema.optionalKey(
-    Schema.Array(TagTemplate)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+    TemplateName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.\\-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.\\-]+$",
+          }),
+        ),
+    ),
+    TemplateVersionId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+    Description: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+          }),
+        ),
+    ),
+    MajorVersion: Schema.optionalKey(Schema.Finite),
+    DefaultMinorVersion: Schema.optionalKey(Schema.Finite),
+    ManagedByType: Schema.optionalKey(ManagedByTypeType),
+    ManagedByValue: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(128).annotate({
+          expected: "a string with at most 128 code points",
         }),
       ),
-  ),
-  MaxSessionDuration: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(3600).annotate({
-        expected: "a value greater than or equal to 3600",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(43200).annotate({
-        expected: "a value less than or equal to 43200",
-      }),
     ),
-  ),
-  VersionEnabled: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  CreateTimestamp: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  UpdateTimestamp: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "RoleTemplateVersion" });
+    Enabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+    MinorVersion: Schema.optionalKey(Schema.Finite),
+    RoleNamePattern: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      ),
+    ),
+    RolePathPattern: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^\\/[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*\\/$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^\\/[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*\\/$",
+          }),
+        ),
+    ),
+    RoleDescriptionPattern: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(512).annotate({
+          expected: "a string with at most 512 code points",
+        }),
+      ),
+    ),
+    AssumeRolePolicyDocumentTemplate: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(131072).annotate({
+            expected: "a string with at most 131072 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    InlinePolicyTemplates: Schema.optionalKey(
+      awsXmlList(Schema.Array(InlinePolicy), "member", true),
+    ),
+    ManagedPolicyArns: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinCodePoints(20).annotate({
+              expected: "a string with at least 20 code points",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(2048).annotate({
+              expected: "a string with at most 2048 code points",
+            }),
+          ),
+        ),
+        "member",
+        true,
+      ),
+    ),
+    PermissionBoundaryArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+    ),
+    ParametersDefinition: Schema.optionalKey(
+      awsXmlList(Schema.Array(ParameterDefinition), "member", true),
+    ),
+    RoleTagsTemplate: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(TagTemplate)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
+      ),
+    ),
+    MaxSessionDuration: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(3600).annotate({
+          expected: "a value greater than or equal to 3600",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(43200).annotate({
+          expected: "a value less than or equal to 43200",
+        }),
+      ),
+    ),
+    VersionEnabled: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    CreateTimestamp: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    UpdateTimestamp: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }).annotate({ identifier: "RoleTemplateVersion" }),
+);
 
 export type SAMLPrivateKey = {
   readonly KeyId?: string;
   readonly Timestamp?: string;
 };
 
-export const SAMLPrivateKey = Schema.Struct({
-  KeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(22).annotate({
-        expected: "a string with at least 22 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const SAMLPrivateKey = awsXmlStruct(
+  Schema.Struct({
+    KeyId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(22).annotate({
+          expected: "a string with at least 22 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[A-Z0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[A-Z0-9]+$",
-        }),
-      ),
-  ),
-  Timestamp: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "SAMLPrivateKey" });
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[A-Z0-9]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[A-Z0-9]+$",
+          }),
+        ),
+    ),
+    Timestamp: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }).annotate({ identifier: "SAMLPrivateKey" }),
+);
 
 export type EncodingType = "SSH" | "PEM";
 
@@ -2869,17 +3000,21 @@ export const ServerCertificate = Schema.Struct({
       ),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 }).annotate({ identifier: "ServerCertificate" });
 
@@ -2890,24 +3025,26 @@ export type TrackedActionLastAccessed = {
   readonly LastAccessedRegion?: string;
 };
 
-export const TrackedActionLastAccessed = Schema.Struct({
-  ActionName: Schema.optionalKey(Schema.String),
-  LastAccessedEntity: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
+export const TrackedActionLastAccessed = awsXmlStruct(
+  Schema.Struct({
+    ActionName: Schema.optionalKey(Schema.String),
+    LastAccessedEntity: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
     ),
-  ),
-  LastAccessedTime: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  LastAccessedRegion: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "TrackedActionLastAccessed" });
+    LastAccessedTime: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    LastAccessedRegion: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "TrackedActionLastAccessed" }),
+);
 
 export type ServiceLastAccessed = {
   readonly ServiceName: string;
@@ -2953,7 +3090,7 @@ export const ServiceLastAccessed = Schema.Struct({
   LastAuthenticatedRegion: Schema.optionalKey(Schema.String),
   TotalAuthenticatedEntities: Schema.optionalKey(Schema.Finite),
   TrackedActionsLastAccessed: Schema.optionalKey(
-    Schema.Array(TrackedActionLastAccessed),
+    awsXmlList(Schema.Array(TrackedActionLastAccessed), "member", true),
   ),
 }).annotate({ identifier: "ServiceLastAccessed" });
 
@@ -3069,52 +3206,62 @@ export type RoleUsageType = {
   readonly Resources?: globalThis.ReadonlyArray<string>;
 };
 
-export const RoleUsageType = Schema.Struct({
-  Region: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(100).annotate({
-        expected: "a string with at most 100 code points",
-      }),
-    ),
-  ),
-  Resources: Schema.optionalKey(
-    Schema.Array(
+export const RoleUsageType = awsXmlStruct(
+  Schema.Struct({
+    Region: Schema.optionalKey(
       Schema.String.check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
+        Schema.isMaxCodePoints(100).annotate({
+          expected: "a string with at most 100 code points",
         }),
       ),
     ),
-  ),
-}).annotate({ identifier: "RoleUsageType" });
+    Resources: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinCodePoints(20).annotate({
+              expected: "a string with at least 20 code points",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(2048).annotate({
+              expected: "a string with at most 2048 code points",
+            }),
+          ),
+        ),
+        "member",
+        true,
+      ),
+    ),
+  }).annotate({ identifier: "RoleUsageType" }),
+);
 
 export type DeletionTaskFailureReasonType = {
   readonly Reason?: string;
   readonly RoleUsageList?: globalThis.ReadonlyArray<RoleUsageType>;
 };
 
-export const DeletionTaskFailureReasonType = Schema.Struct({
-  Reason: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1000).annotate({
-        expected: "a string with at most 1000 code points",
-      }),
+export const DeletionTaskFailureReasonType = awsXmlStruct(
+  Schema.Struct({
+    Reason: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(1000).annotate({
+          expected: "a string with at most 1000 code points",
+        }),
+      ),
     ),
-  ),
-  RoleUsageList: Schema.optionalKey(Schema.Array(RoleUsageType)),
-}).annotate({ identifier: "DeletionTaskFailureReasonType" });
+    RoleUsageList: Schema.optionalKey(
+      awsXmlList(Schema.Array(RoleUsageType), "member", true),
+    ),
+  }).annotate({ identifier: "DeletionTaskFailureReasonType" }),
+);
 
 export type AccessKeyMetadata = {
   readonly UserName?: string;
@@ -3123,46 +3270,50 @@ export type AccessKeyMetadata = {
   readonly CreateDate?: string;
 };
 
-export const AccessKeyMetadata = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const AccessKeyMetadata = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  AccessKeyId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+    ),
+    AccessKeyId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-  Status: Schema.optionalKey(StatusType),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "AccessKeyMetadata" });
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+    Status: Schema.optionalKey(StatusType),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }).annotate({ identifier: "AccessKeyMetadata" }),
+);
 
 export type PolicyUsageType = "PermissionsPolicy" | "PermissionsBoundary";
 
@@ -3176,126 +3327,138 @@ export type PolicyGroup = {
   readonly GroupId?: string;
 };
 
-export const PolicyGroup = Schema.Struct({
-  GroupName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const PolicyGroup = awsXmlStruct(
+  Schema.Struct({
+    GroupName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  GroupId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+    ),
+    GroupId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "PolicyGroup" });
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+  }).annotate({ identifier: "PolicyGroup" }),
+);
 
 export type PolicyUser = {
   readonly UserName?: string;
   readonly UserId?: string;
 };
 
-export const PolicyUser = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const PolicyUser = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  UserId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+    ),
+    UserId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "PolicyUser" });
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+  }).annotate({ identifier: "PolicyUser" }),
+);
 
 export type PolicyRole = {
   readonly RoleName?: string;
   readonly RoleId?: string;
 };
 
-export const PolicyRole = Schema.Struct({
-  RoleName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const PolicyRole = awsXmlStruct(
+  Schema.Struct({
+    RoleName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  RoleId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+    ),
+    RoleId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w]+$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "PolicyRole" });
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w]+$",
+          }),
+        ),
+    ),
+  }).annotate({ identifier: "PolicyRole" }),
+);
 
 export type MFADevice = {
   readonly UserName: string;
@@ -3339,19 +3502,21 @@ export const MFADevice = Schema.Struct({
 
 export type OpenIDConnectProviderListEntry = { readonly Arn?: string };
 
-export const OpenIDConnectProviderListEntry = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
+export const OpenIDConnectProviderListEntry = awsXmlStruct(
+  Schema.Struct({
+    Arn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
     ),
-  ),
-}).annotate({ identifier: "OpenIDConnectProviderListEntry" });
+  }).annotate({ identifier: "OpenIDConnectProviderListEntry" }),
+);
 
 export type PolicyScopeType = "All" | "AWS" | "Local";
 
@@ -3428,26 +3593,30 @@ export type ListPoliciesGrantingServiceAccessEntry = {
   readonly Policies?: globalThis.ReadonlyArray<PolicyGrantingServiceAccess>;
 };
 
-export const ListPoliciesGrantingServiceAccessEntry = Schema.Struct({
-  ServiceNamespace: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const ListPoliciesGrantingServiceAccessEntry = awsXmlStruct(
+  Schema.Struct({
+    ServiceNamespace: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w-]*$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w-]*$",
-        }),
-      ),
-  ),
-  Policies: Schema.optionalKey(Schema.Array(PolicyGrantingServiceAccess)),
-}).annotate({ identifier: "ListPoliciesGrantingServiceAccessEntry" });
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w-]*$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w-]*$",
+          }),
+        ),
+    ),
+    Policies: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyGrantingServiceAccess), "member", true),
+    ),
+  }).annotate({ identifier: "ListPoliciesGrantingServiceAccessEntry" }),
+);
 
 export type SAMLProviderListEntry = {
   readonly Arn?: string;
@@ -3455,25 +3624,27 @@ export type SAMLProviderListEntry = {
   readonly CreateDate?: string;
 };
 
-export const SAMLProviderListEntry = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
+export const SAMLProviderListEntry = awsXmlStruct(
+  Schema.Struct({
+    Arn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
     ),
-  ),
-  ValidUntil: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "SAMLProviderListEntry" });
+    ValidUntil: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }).annotate({ identifier: "SAMLProviderListEntry" }),
+);
 
 export type SSHPublicKeyMetadata = {
   readonly UserName: string;
@@ -3684,33 +3855,39 @@ export type OrderedOrganizationPolicyType = {
   readonly ServiceControlPolicyInputList?: globalThis.ReadonlyArray<string>;
 };
 
-export const OrderedOrganizationPolicyType = Schema.Struct({
-  ServiceControlPolicyInputList: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(131072).annotate({
-            expected: "a string with at most 131072 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-              "u",
+export const OrderedOrganizationPolicyType = awsXmlStruct(
+  Schema.Struct({
+    ServiceControlPolicyInputList: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinLength(1).annotate({
+              expected: "a value with a length of at least 1",
+            }),
+          )
+            .check(
+              Schema.isMaxCodePoints(131072).annotate({
+                expected: "a string with at most 131072 code points",
+              }),
+            )
+            .check(
+              Schema.isPattern(
+                new globalThis.RegExp(
+                  "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+                  "u",
+                ),
+              ).annotate({
+                expected:
+                  "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+              }),
             ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-          }),
         ),
+        "member",
+        true,
+      ),
     ),
-  ),
-}).annotate({ identifier: "OrderedOrganizationPolicyType" });
+  }).annotate({ identifier: "OrderedOrganizationPolicyType" }),
+);
 
 export type ContextKeyTypeEnum =
   | "string"
@@ -3747,21 +3924,25 @@ export type ContextEntry = {
   readonly ContextKeyType?: ContextKeyTypeEnum;
 };
 
-export const ContextEntry = Schema.Struct({
-  ContextKeyName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(5).annotate({
-        expected: "a string with at least 5 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+export const ContextEntry = awsXmlStruct(
+  Schema.Struct({
+    ContextKeyName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(5).annotate({
+          expected: "a string with at least 5 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      ),
     ),
-  ),
-  ContextKeyValues: Schema.optionalKey(Schema.Array(Schema.String)),
-  ContextKeyType: Schema.optionalKey(ContextKeyTypeEnum),
-}).annotate({ identifier: "ContextEntry" });
+    ContextKeyValues: Schema.optionalKey(
+      awsXmlList(Schema.Array(Schema.String), "member", true),
+    ),
+    ContextKeyType: Schema.optionalKey(ContextKeyTypeEnum),
+  }).annotate({ identifier: "ContextEntry" }),
+);
 
 export type PolicyEvaluationDecisionType =
   | "allowed"
@@ -3795,18 +3976,20 @@ export const PolicySourceType = Schema.Literals([
 
 export type Position = { readonly Line?: number; readonly Column?: number };
 
-export const Position = Schema.Struct({
-  Line: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0 }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+export const Position = awsXmlStruct(
+  Schema.Struct({
+    Line: Schema.optionalKey(
+      Schema.Number.annotate({ default: 0 }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
     ),
-  ),
-  Column: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0 }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    Column: Schema.optionalKey(
+      Schema.Number.annotate({ default: 0 }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
     ),
-  ),
-}).annotate({ identifier: "Position" });
+  }).annotate({ identifier: "Position" }),
+);
 
 export type Statement = {
   readonly SourcePolicyId?: string;
@@ -3815,32 +3998,38 @@ export type Statement = {
   readonly EndPosition?: Position;
 };
 
-export const Statement = Schema.Struct({
-  SourcePolicyId: Schema.optionalKey(Schema.String),
-  SourcePolicyType: Schema.optionalKey(PolicySourceType),
-  StartPosition: Schema.optionalKey(Position),
-  EndPosition: Schema.optionalKey(Position),
-}).annotate({ identifier: "Statement" });
+export const Statement = awsXmlStruct(
+  Schema.Struct({
+    SourcePolicyId: Schema.optionalKey(Schema.String),
+    SourcePolicyType: Schema.optionalKey(PolicySourceType),
+    StartPosition: Schema.optionalKey(Position),
+    EndPosition: Schema.optionalKey(Position),
+  }).annotate({ identifier: "Statement" }),
+);
 
 export type OrganizationsDecisionDetail = {
   readonly AllowedByOrganizations?: boolean;
 };
 
-export const OrganizationsDecisionDetail = Schema.Struct({
-  AllowedByOrganizations: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-}).annotate({ identifier: "OrganizationsDecisionDetail" });
+export const OrganizationsDecisionDetail = awsXmlStruct(
+  Schema.Struct({
+    AllowedByOrganizations: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+  }).annotate({ identifier: "OrganizationsDecisionDetail" }),
+);
 
 export type PermissionsBoundaryDecisionDetail = {
   readonly AllowedByPermissionsBoundary?: boolean;
 };
 
-export const PermissionsBoundaryDecisionDetail = Schema.Struct({
-  AllowedByPermissionsBoundary: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-}).annotate({ identifier: "PermissionsBoundaryDecisionDetail" });
+export const PermissionsBoundaryDecisionDetail = awsXmlStruct(
+  Schema.Struct({
+    AllowedByPermissionsBoundary: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+  }).annotate({ identifier: "PermissionsBoundaryDecisionDetail" }),
+);
 
 export type EvalDecisionDetailsType = {
   readonly [x: string]: PolicyEvaluationDecisionType;
@@ -3886,21 +4075,29 @@ export const ResourceSpecificResult = Schema.Struct({
     }),
   ),
   EvalResourceDecision: PolicyEvaluationDecisionType,
-  MatchedStatements: Schema.optionalKey(Schema.Array(Statement)),
+  MatchedStatements: Schema.optionalKey(
+    awsXmlList(Schema.Array(Statement), "member", true),
+  ),
   MissingContextValues: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(5).annotate({
-          expected: "a string with at least 5 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinCodePoints(5).annotate({
+            expected: "a string with at least 5 code points",
+          }),
+        ).check(
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        ),
       ),
+      "member",
+      true,
     ),
   ),
-  EvalDecisionDetails: Schema.optionalKey(EvalDecisionDetailsType),
+  EvalDecisionDetails: Schema.optionalKey(
+    awsXmlMap(EvalDecisionDetailsType, "key", "value", false, true),
+  ),
   PermissionsBoundaryDecisionDetail: Schema.optionalKey(
     PermissionsBoundaryDecisionDetail,
   ),
@@ -3940,27 +4137,35 @@ export const EvaluationResult = Schema.Struct({
     ),
   ),
   EvalDecision: PolicyEvaluationDecisionType,
-  MatchedStatements: Schema.optionalKey(Schema.Array(Statement)),
+  MatchedStatements: Schema.optionalKey(
+    awsXmlList(Schema.Array(Statement), "member", true),
+  ),
   MissingContextValues: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(5).annotate({
-          expected: "a string with at least 5 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinCodePoints(5).annotate({
+            expected: "a string with at least 5 code points",
+          }),
+        ).check(
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        ),
       ),
+      "member",
+      true,
     ),
   ),
   OrganizationsDecisionDetail: Schema.optionalKey(OrganizationsDecisionDetail),
   PermissionsBoundaryDecisionDetail: Schema.optionalKey(
     PermissionsBoundaryDecisionDetail,
   ),
-  EvalDecisionDetails: Schema.optionalKey(EvalDecisionDetailsType),
+  EvalDecisionDetails: Schema.optionalKey(
+    awsXmlMap(EvalDecisionDetailsType, "key", "value", false, true),
+  ),
   ResourceSpecificResults: Schema.optionalKey(
-    Schema.Array(ResourceSpecificResult),
+    awsXmlList(Schema.Array(ResourceSpecificResult), "member", true),
   ),
 }).annotate({ identifier: "EvaluationResult" });
 
@@ -4081,21 +4286,21 @@ export const AcceptDelegationRequestRequest = Schema.Struct({
 
 export type ConcurrentModificationException = { readonly message?: string };
 
-export const ConcurrentModificationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ConcurrentModificationException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type NoSuchEntityException = { readonly message?: string };
 
-export const NoSuchEntityException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const NoSuchEntityException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type ServiceFailureException = { readonly message?: string };
 
-export const ServiceFailureException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ServiceFailureException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type AcquireRoleRequest = {
   readonly TemplateArn: string;
@@ -4114,7 +4319,9 @@ export const AcquireRoleRequest = Schema.Struct({
     }),
   ),
   TemplateMinorVersion: Schema.optionalKey(Schema.Finite),
-  ReplacementValues: Schema.optionalKey(MapStringReplacementValueEntry),
+  ReplacementValues: Schema.optionalKey(
+    awsXmlMap(MapStringReplacementValueEntry, "key", "value", false, true),
+  ),
 });
 
 export type AcquireRoleResponse = { readonly Role: Role };
@@ -4123,45 +4330,45 @@ export const AcquireRoleResponse = Schema.Struct({ Role: Role });
 
 export type EntityAlreadyExistsException = { readonly message?: string };
 
-export const EntityAlreadyExistsException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const EntityAlreadyExistsException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InvalidInputException = { readonly message?: string };
 
-export const InvalidInputException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidInputException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type LimitExceededException = { readonly message?: string };
 
-export const LimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const LimitExceededException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type MalformedPolicyDocumentException = { readonly message?: string };
 
-export const MalformedPolicyDocumentException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const MalformedPolicyDocumentException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type NameConflictException = { readonly message?: string };
 
-export const NameConflictException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const NameConflictException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type RoleModifiedException = { readonly message?: string };
 
-export const RoleModifiedException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const RoleModifiedException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type RoleTemplateDisabledException = { readonly message?: string };
 
-export const RoleTemplateDisabledException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const RoleTemplateDisabledException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type AddClientIDToOpenIDConnectProviderRequest = {
   readonly OpenIDConnectProviderArn: string;
@@ -4229,9 +4436,9 @@ export const AddRoleToInstanceProfileRequest = Schema.Struct({
 
 export type UnmodifiableEntityException = { readonly message?: string };
 
-export const UnmodifiableEntityException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const UnmodifiableEntityException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type AddUserToGroupRequest = {
   readonly GroupName: string;
@@ -4327,9 +4534,9 @@ export const AttachGroupPolicyRequest = Schema.Struct({
 
 export type PolicyNotAttachableException = { readonly message?: string };
 
-export const PolicyNotAttachableException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const PolicyNotAttachableException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type AttachRolePolicyRequest = {
   readonly RoleName: string;
@@ -4445,43 +4652,47 @@ export type EntityTemporarilyUnmodifiableException = {
   readonly message?: string;
 };
 
-export const EntityTemporarilyUnmodifiableException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const EntityTemporarilyUnmodifiableException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InvalidUserTypeException = { readonly message?: string };
 
-export const InvalidUserTypeException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidUserTypeException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type PasswordPolicyViolationException = { readonly message?: string };
 
-export const PasswordPolicyViolationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const PasswordPolicyViolationException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type CreateAccessKeyRequest = { readonly UserName?: string };
 
-export const CreateAccessKeyRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const CreateAccessKeyRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-});
+    ),
+  }),
+);
 
 export type CreateAccessKeyResponse = { readonly AccessKey: AccessKey };
 
@@ -4655,36 +4866,38 @@ export type CreateDelegationRequestResponse = {
   readonly DelegationRequestId?: string;
 };
 
-export const CreateDelegationRequestResponse = Schema.Struct({
-  ConsoleDeepLink: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  DelegationRequestId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(16).annotate({
-        expected: "a string with at least 16 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const CreateDelegationRequestResponse = awsXmlStruct(
+  Schema.Struct({
+    ConsoleDeepLink: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w-]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w-]+$",
+      ).check(
+        Schema.isMaxCodePoints(255).annotate({
+          expected: "a string with at most 255 code points",
         }),
       ),
-  ),
-});
+    ),
+    DelegationRequestId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(16).annotate({
+          expected: "a string with at least 16 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w-]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w-]+$",
+          }),
+        ),
+    ),
+  }),
+);
 
 export type CreateGroupRequest = {
   readonly Path?: string;
@@ -4782,17 +4995,21 @@ export const CreateInstanceProfileRequest = Schema.Struct({
       ),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 });
 
@@ -4810,52 +5027,56 @@ export type CreateLoginProfileRequest = {
   readonly PasswordResetRequired?: boolean;
 };
 
-export const CreateLoginProfileRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
-        ),
-      ),
-  ),
-  Password: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
+export const CreateLoginProfileRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  PasswordResetRequired: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-});
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
+        ),
+    ),
+    Password: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    PasswordResetRequired: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+  }),
+);
 
 export type CreateLoginProfileResponse = {
   readonly LoginProfile: LoginProfile;
@@ -4883,43 +5104,55 @@ export const CreateOpenIDConnectProviderRequest = Schema.Struct({
     }),
   ),
   ClientIDList: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ).check(
+          Schema.isMaxCodePoints(255).annotate({
+            expected: "a string with at most 255 code points",
+          }),
+        ),
       ),
+      "member",
+      true,
     ),
   ),
   ThumbprintList: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(40).annotate({
-          expected: "a string with at least 40 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(40).annotate({
-          expected: "a string with at most 40 code points",
-        }),
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinCodePoints(40).annotate({
+            expected: "a string with at least 40 code points",
+          }),
+        ).check(
+          Schema.isMaxCodePoints(40).annotate({
+            expected: "a string with at most 40 code points",
+          }),
+        ),
       ),
+      "member",
+      true,
     ),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 });
 
@@ -4928,40 +5161,46 @@ export type CreateOpenIDConnectProviderResponse = {
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const CreateOpenIDConnectProviderResponse = Schema.Struct({
-  OpenIDConnectProviderArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+export const CreateOpenIDConnectProviderResponse = awsXmlStruct(
+  Schema.Struct({
+    OpenIDConnectProviderArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
         }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
         }),
       ),
-  ),
-});
+    ),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
+      ),
+    ),
+  }),
+);
 
 export type OpenIdIdpCommunicationErrorException = {
   readonly message?: string;
 };
 
-export const OpenIdIdpCommunicationErrorException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const OpenIdIdpCommunicationErrorException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type CreatePolicyRequest = {
   readonly PolicyName: string;
@@ -5037,25 +5276,29 @@ export const CreatePolicyRequest = Schema.Struct({
     ),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 });
 
 export type CreatePolicyResponse = { readonly Policy?: Policy };
 
-export const CreatePolicyResponse = Schema.Struct({
-  Policy: Schema.optionalKey(Policy),
-});
+export const CreatePolicyResponse = awsXmlStruct(
+  Schema.Struct({ Policy: Schema.optionalKey(Policy) }),
+);
 
 export type CreatePolicyVersionRequest = {
   readonly PolicyArn: string;
@@ -5098,9 +5341,9 @@ export type CreatePolicyVersionResponse = {
   readonly PolicyVersion?: PolicyVersion;
 };
 
-export const CreatePolicyVersionResponse = Schema.Struct({
-  PolicyVersion: Schema.optionalKey(PolicyVersion),
-});
+export const CreatePolicyVersionResponse = awsXmlStruct(
+  Schema.Struct({ PolicyVersion: Schema.optionalKey(PolicyVersion) }),
+);
 
 export type CreateRoleRequest = {
   readonly Path?: string;
@@ -5215,17 +5458,21 @@ export const CreateRoleRequest = Schema.Struct({
     ),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 });
 
@@ -5267,17 +5514,21 @@ export const CreateSAMLProviderRequest = Schema.Struct({
       }),
     ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
   AssertionEncryptionMode: Schema.optionalKey(AssertionEncryptionModeType),
   AddPrivateKey: Schema.optionalKey(
@@ -5311,32 +5562,38 @@ export type CreateSAMLProviderResponse = {
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const CreateSAMLProviderResponse = Schema.Struct({
-  SAMLProviderArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+export const CreateSAMLProviderResponse = awsXmlStruct(
+  Schema.Struct({
+    SAMLProviderArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
         }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
         }),
       ),
-  ),
-});
+    ),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
+      ),
+    ),
+  }),
+);
 
 export type CreateServiceLinkedRoleRequest = {
   readonly AWSServiceName: string;
@@ -5404,9 +5661,9 @@ export const CreateServiceLinkedRoleRequest = Schema.Struct({
 
 export type CreateServiceLinkedRoleResponse = { readonly Role?: Role };
 
-export const CreateServiceLinkedRoleResponse = Schema.Struct({
-  Role: Schema.optionalKey(Role),
-});
+export const CreateServiceLinkedRoleResponse = awsXmlStruct(
+  Schema.Struct({ Role: Schema.optionalKey(Role) }),
+);
 
 export type CreateServiceSpecificCredentialRequest = {
   readonly UserName: string;
@@ -5448,15 +5705,17 @@ export type CreateServiceSpecificCredentialResponse = {
   readonly ServiceSpecificCredential?: ServiceSpecificCredential;
 };
 
-export const CreateServiceSpecificCredentialResponse = Schema.Struct({
-  ServiceSpecificCredential: Schema.optionalKey(ServiceSpecificCredential),
-});
+export const CreateServiceSpecificCredentialResponse = awsXmlStruct(
+  Schema.Struct({
+    ServiceSpecificCredential: Schema.optionalKey(ServiceSpecificCredential),
+  }),
+);
 
 export type ServiceNotSupportedException = { readonly message?: string };
 
-export const ServiceNotSupportedException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ServiceNotSupportedException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type CreateUserRequest = {
   readonly Path?: string;
@@ -5516,25 +5775,29 @@ export const CreateUserRequest = Schema.Struct({
     ),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 });
 
 export type CreateUserResponse = { readonly User?: User };
 
-export const CreateUserResponse = Schema.Struct({
-  User: Schema.optionalKey(User),
-});
+export const CreateUserResponse = awsXmlStruct(
+  Schema.Struct({ User: Schema.optionalKey(User) }),
+);
 
 export type CreateVirtualMFADeviceRequest = {
   readonly Path?: string;
@@ -5576,17 +5839,21 @@ export const CreateVirtualMFADeviceRequest = Schema.Struct({
     }),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 });
 
@@ -5727,9 +5994,9 @@ export const DeleteGroupRequest = Schema.Struct({
 
 export type DeleteConflictException = { readonly message?: string };
 
-export const DeleteConflictException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const DeleteConflictException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type DeleteGroupPolicyRequest = {
   readonly GroupName: string;
@@ -5793,25 +6060,29 @@ export const DeleteInstanceProfileRequest = Schema.Struct({
 
 export type DeleteLoginProfileRequest = { readonly UserName?: string };
 
-export const DeleteLoginProfileRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const DeleteLoginProfileRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-});
+    ),
+  }),
+);
 
 export type DeleteOpenIDConnectProviderRequest = {
   readonly OpenIDConnectProviderArn: string;
@@ -6347,6 +6618,75 @@ export type DisableOrganizationsRootCredentialsManagementResponse = {
 };
 
 export const DisableOrganizationsRootCredentialsManagementResponse =
+  awsXmlStruct(
+    Schema.Struct({
+      OrganizationId: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+        )
+          .check(
+            Schema.isMaxCodePoints(34).annotate({
+              expected: "a string with at most 34 code points",
+            }),
+          )
+          .check(
+            Schema.isPattern(
+              new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
+            ).annotate({
+              expected: "a string matching the RegExp ^o-[a-z0-9]{10,32}$",
+            }),
+          ),
+      ),
+      EnabledFeatures: Schema.optionalKey(
+        awsXmlList(Schema.Array(FeatureType), "member", true),
+      ),
+    }),
+  );
+
+export type AccountNotManagementOrDelegatedAdministratorException = {
+  readonly Message?: string;
+};
+
+export const AccountNotManagementOrDelegatedAdministratorException =
+  awsXmlStruct(Schema.Struct({ Message: Schema.optionalKey(Schema.String) }));
+
+export type OrganizationNotFoundException = { readonly Message?: string };
+
+export const OrganizationNotFoundException = awsXmlStruct(
+  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
+);
+
+export type OrganizationNotInAllFeaturesModeException = {
+  readonly Message?: string;
+};
+
+export const OrganizationNotInAllFeaturesModeException = awsXmlStruct(
+  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
+);
+
+export type ServiceAccessNotEnabledException = { readonly Message?: string };
+
+export const ServiceAccessNotEnabledException = awsXmlStruct(
+  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
+);
+
+export type DisableOrganizationsRootSessionsRequest = {
+  readonly [x: string]: never;
+};
+
+export const DisableOrganizationsRootSessionsRequest = Schema.Record(
+  Schema.String,
+  Schema.Never,
+);
+
+export type DisableOrganizationsRootSessionsResponse = {
+  readonly OrganizationId?: string;
+  readonly EnabledFeatures?: globalThis.ReadonlyArray<FeatureType>;
+};
+
+export const DisableOrganizationsRootSessionsResponse = awsXmlStruct(
   Schema.Struct({
     OrganizationId: Schema.optionalKey(
       Schema.String.check(
@@ -6367,78 +6707,17 @@ export const DisableOrganizationsRootCredentialsManagementResponse =
           }),
         ),
     ),
-    EnabledFeatures: Schema.optionalKey(Schema.Array(FeatureType)),
-  });
-
-export type AccountNotManagementOrDelegatedAdministratorException = {
-  readonly Message?: string;
-};
-
-export const AccountNotManagementOrDelegatedAdministratorException =
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) });
-
-export type OrganizationNotFoundException = { readonly Message?: string };
-
-export const OrganizationNotFoundException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type OrganizationNotInAllFeaturesModeException = {
-  readonly Message?: string;
-};
-
-export const OrganizationNotInAllFeaturesModeException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type ServiceAccessNotEnabledException = { readonly Message?: string };
-
-export const ServiceAccessNotEnabledException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type DisableOrganizationsRootSessionsRequest = {
-  readonly [x: string]: never;
-};
-
-export const DisableOrganizationsRootSessionsRequest = Schema.Record(
-  Schema.String,
-  Schema.Never,
+    EnabledFeatures: Schema.optionalKey(
+      awsXmlList(Schema.Array(FeatureType), "member", true),
+    ),
+  }),
 );
-
-export type DisableOrganizationsRootSessionsResponse = {
-  readonly OrganizationId?: string;
-  readonly EnabledFeatures?: globalThis.ReadonlyArray<FeatureType>;
-};
-
-export const DisableOrganizationsRootSessionsResponse = Schema.Struct({
-  OrganizationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(34).annotate({
-          expected: "a string with at most 34 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^o-[a-z0-9]{10,32}$",
-        }),
-      ),
-  ),
-  EnabledFeatures: Schema.optionalKey(Schema.Array(FeatureType)),
-});
 
 export type FeatureDisabledException = { readonly message?: string };
 
-export const FeatureDisabledException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const FeatureDisabledException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type EnableMFADeviceRequest = {
   readonly UserName: string;
@@ -6512,9 +6791,9 @@ export const EnableMFADeviceRequest = Schema.Struct({
 
 export type InvalidAuthenticationCodeException = { readonly message?: string };
 
-export const InvalidAuthenticationCodeException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidAuthenticationCodeException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type EnableOrganizationsRootCredentialsManagementRequest = {
   readonly [x: string]: never;
@@ -6529,6 +6808,56 @@ export type EnableOrganizationsRootCredentialsManagementResponse = {
 };
 
 export const EnableOrganizationsRootCredentialsManagementResponse =
+  awsXmlStruct(
+    Schema.Struct({
+      OrganizationId: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+        )
+          .check(
+            Schema.isMaxCodePoints(34).annotate({
+              expected: "a string with at most 34 code points",
+            }),
+          )
+          .check(
+            Schema.isPattern(
+              new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
+            ).annotate({
+              expected: "a string matching the RegExp ^o-[a-z0-9]{10,32}$",
+            }),
+          ),
+      ),
+      EnabledFeatures: Schema.optionalKey(
+        awsXmlList(Schema.Array(FeatureType), "member", true),
+      ),
+    }),
+  );
+
+export type CallerIsNotManagementAccountException = {
+  readonly Message?: string;
+};
+
+export const CallerIsNotManagementAccountException = awsXmlStruct(
+  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
+);
+
+export type EnableOrganizationsRootSessionsRequest = {
+  readonly [x: string]: never;
+};
+
+export const EnableOrganizationsRootSessionsRequest = Schema.Record(
+  Schema.String,
+  Schema.Never,
+);
+
+export type EnableOrganizationsRootSessionsResponse = {
+  readonly OrganizationId?: string;
+  readonly EnabledFeatures?: globalThis.ReadonlyArray<FeatureType>;
+};
+
+export const EnableOrganizationsRootSessionsResponse = awsXmlStruct(
   Schema.Struct({
     OrganizationId: Schema.optionalKey(
       Schema.String.check(
@@ -6549,77 +6878,37 @@ export const EnableOrganizationsRootCredentialsManagementResponse =
           }),
         ),
     ),
-    EnabledFeatures: Schema.optionalKey(Schema.Array(FeatureType)),
-  });
-
-export type CallerIsNotManagementAccountException = {
-  readonly Message?: string;
-};
-
-export const CallerIsNotManagementAccountException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
-
-export type EnableOrganizationsRootSessionsRequest = {
-  readonly [x: string]: never;
-};
-
-export const EnableOrganizationsRootSessionsRequest = Schema.Record(
-  Schema.String,
-  Schema.Never,
+    EnabledFeatures: Schema.optionalKey(
+      awsXmlList(Schema.Array(FeatureType), "member", true),
+    ),
+  }),
 );
-
-export type EnableOrganizationsRootSessionsResponse = {
-  readonly OrganizationId?: string;
-  readonly EnabledFeatures?: globalThis.ReadonlyArray<FeatureType>;
-};
-
-export const EnableOrganizationsRootSessionsResponse = Schema.Struct({
-  OrganizationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(34).annotate({
-          expected: "a string with at most 34 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^o-[a-z0-9]{10,32}$",
-        }),
-      ),
-  ),
-  EnabledFeatures: Schema.optionalKey(Schema.Array(FeatureType)),
-});
 
 export type EnableOutboundWebIdentityFederationResponse = {
   readonly IssuerIdentifier?: string;
 };
 
-export const EnableOutboundWebIdentityFederationResponse = Schema.Struct({
-  IssuerIdentifier: Schema.optionalKey(Schema.String),
-});
+export const EnableOutboundWebIdentityFederationResponse = awsXmlStruct(
+  Schema.Struct({ IssuerIdentifier: Schema.optionalKey(Schema.String) }),
+);
 
 export type FeatureEnabledException = { readonly message?: string };
 
-export const FeatureEnabledException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const FeatureEnabledException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type GenerateCredentialReportResponse = {
   readonly State?: ReportStateType;
   readonly Description?: string;
 };
 
-export const GenerateCredentialReportResponse = Schema.Struct({
-  State: Schema.optionalKey(ReportStateType),
-  Description: Schema.optionalKey(Schema.String),
-});
+export const GenerateCredentialReportResponse = awsXmlStruct(
+  Schema.Struct({
+    State: Schema.optionalKey(ReportStateType),
+    Description: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type GenerateOrganizationsAccessReportRequest = {
   readonly EntityPath: string;
@@ -6663,27 +6952,29 @@ export type GenerateOrganizationsAccessReportResponse = {
   readonly JobId?: string;
 };
 
-export const GenerateOrganizationsAccessReportResponse = Schema.Struct({
-  JobId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
+export const GenerateOrganizationsAccessReportResponse = awsXmlStruct(
+  Schema.Struct({
+    JobId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(36).annotate({
+          expected: "a string with at least 36 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(36).annotate({
+          expected: "a string with at most 36 code points",
+        }),
+      ),
     ),
-  ),
-});
+  }),
+);
 
 export type ReportGenerationLimitExceededException = {
   readonly message?: string;
 };
 
-export const ReportGenerationLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ReportGenerationLimitExceededException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type GenerateServiceLastAccessedDetailsRequest = {
   readonly Arn: string;
@@ -6707,19 +6998,21 @@ export type GenerateServiceLastAccessedDetailsResponse = {
   readonly JobId?: string;
 };
 
-export const GenerateServiceLastAccessedDetailsResponse = Schema.Struct({
-  JobId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
+export const GenerateServiceLastAccessedDetailsResponse = awsXmlStruct(
+  Schema.Struct({
+    JobId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(36).annotate({
+          expected: "a string with at least 36 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(36).annotate({
+          expected: "a string with at most 36 code points",
+        }),
+      ),
     ),
-  ),
-});
+  }),
+);
 
 export type GetAccessKeyLastUsedRequest = { readonly AccessKeyId: string };
 
@@ -6746,26 +7039,30 @@ export type GetAccessKeyLastUsedResponse = {
   readonly AccessKeyLastUsed?: AccessKeyLastUsed;
 };
 
-export const GetAccessKeyLastUsedResponse = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const GetAccessKeyLastUsedResponse = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  AccessKeyLastUsed: Schema.optionalKey(AccessKeyLastUsed),
-});
+    ),
+    AccessKeyLastUsed: Schema.optionalKey(AccessKeyLastUsed),
+  }),
+);
 
 export type GetAccountAuthorizationDetailsRequest = {
   readonly Filter?: globalThis.ReadonlyArray<EntityType>;
@@ -6773,39 +7070,43 @@ export type GetAccountAuthorizationDetailsRequest = {
   readonly Marker?: string;
 };
 
-export const GetAccountAuthorizationDetailsRequest = Schema.Struct({
-  Filter: Schema.optionalKey(Schema.Array(EntityType)),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+export const GetAccountAuthorizationDetailsRequest = awsXmlStruct(
+  Schema.Struct({
+    Filter: Schema.optionalKey(
+      awsXmlList(Schema.Array(EntityType), "member", true),
     ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
         }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
         }),
       ),
-  ),
-});
+    ),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+  }),
+);
 
 export type GetAccountAuthorizationDetailsResponse = {
   readonly UserDetailList?: globalThis.ReadonlyArray<UserDetail>;
@@ -6816,14 +7117,26 @@ export type GetAccountAuthorizationDetailsResponse = {
   readonly Marker?: string;
 };
 
-export const GetAccountAuthorizationDetailsResponse = Schema.Struct({
-  UserDetailList: Schema.optionalKey(Schema.Array(UserDetail)),
-  GroupDetailList: Schema.optionalKey(Schema.Array(GroupDetail)),
-  RoleDetailList: Schema.optionalKey(Schema.Array(RoleDetail)),
-  Policies: Schema.optionalKey(Schema.Array(ManagedPolicyDetail)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const GetAccountAuthorizationDetailsResponse = awsXmlStruct(
+  Schema.Struct({
+    UserDetailList: Schema.optionalKey(
+      awsXmlList(Schema.Array(UserDetail), "member", true),
+    ),
+    GroupDetailList: Schema.optionalKey(
+      awsXmlList(Schema.Array(GroupDetail), "member", true),
+    ),
+    RoleDetailList: Schema.optionalKey(
+      awsXmlList(Schema.Array(RoleDetail), "member", true),
+    ),
+    Policies: Schema.optionalKey(
+      awsXmlList(Schema.Array(ManagedPolicyDetail), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type GetAccountPasswordPolicyResponse = {
   readonly PasswordPolicy: PasswordPolicy;
@@ -6844,84 +7157,32 @@ export type GetAccountPropertiesResponse = {
   readonly Properties?: AccountPropertiesMapType;
 };
 
-export const GetAccountPropertiesResponse = Schema.Struct({
-  Properties: Schema.optionalKey(AccountPropertiesMapType),
-});
+export const GetAccountPropertiesResponse = awsXmlStruct(
+  Schema.Struct({
+    Properties: Schema.optionalKey(
+      awsXmlMap(AccountPropertiesMapType, "key", "value", false, true),
+    ),
+  }),
+);
 
 export type GetAccountSummaryResponse = {
   readonly SummaryMap?: SummaryMapType;
 };
 
-export const GetAccountSummaryResponse = Schema.Struct({
-  SummaryMap: Schema.optionalKey(SummaryMapType),
-});
+export const GetAccountSummaryResponse = awsXmlStruct(
+  Schema.Struct({
+    SummaryMap: Schema.optionalKey(
+      awsXmlMap(SummaryMapType, "key", "value", false, true),
+    ),
+  }),
+);
 
 export type GetContextKeysForCustomPolicyRequest = {
   readonly PolicyInputList: globalThis.ReadonlyArray<string>;
 };
 
 export const GetContextKeysForCustomPolicyRequest = Schema.Struct({
-  PolicyInputList: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-});
-
-export type GetContextKeysForPolicyResponse = {
-  readonly ContextKeyNames?: globalThis.ReadonlyArray<string>;
-};
-
-export const GetContextKeysForPolicyResponse = Schema.Struct({
-  ContextKeyNames: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(5).annotate({
-          expected: "a string with at least 5 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    ),
-  ),
-});
-
-export type GetContextKeysForPrincipalPolicyRequest = {
-  readonly PolicySourceArn: string;
-  readonly PolicyInputList?: globalThis.ReadonlyArray<string>;
-};
-
-export const GetContextKeysForPrincipalPolicyRequest = Schema.Struct({
-  PolicySourceArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  PolicyInputList: Schema.optionalKey(
+  PolicyInputList: awsXmlList(
     Schema.Array(
       Schema.String.check(
         Schema.isMinLength(1).annotate({
@@ -6945,6 +7206,80 @@ export const GetContextKeysForPrincipalPolicyRequest = Schema.Struct({
           }),
         ),
     ),
+    "member",
+    true,
+  ),
+});
+
+export type GetContextKeysForPolicyResponse = {
+  readonly ContextKeyNames?: globalThis.ReadonlyArray<string>;
+};
+
+export const GetContextKeysForPolicyResponse = awsXmlStruct(
+  Schema.Struct({
+    ContextKeyNames: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinCodePoints(5).annotate({
+              expected: "a string with at least 5 code points",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(256).annotate({
+              expected: "a string with at most 256 code points",
+            }),
+          ),
+        ),
+        "member",
+        true,
+      ),
+    ),
+  }),
+);
+
+export type GetContextKeysForPrincipalPolicyRequest = {
+  readonly PolicySourceArn: string;
+  readonly PolicyInputList?: globalThis.ReadonlyArray<string>;
+};
+
+export const GetContextKeysForPrincipalPolicyRequest = Schema.Struct({
+  PolicySourceArn: Schema.String.check(
+    Schema.isMinCodePoints(20).annotate({
+      expected: "a string with at least 20 code points",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  ),
+  PolicyInputList: Schema.optionalKey(
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+          .check(
+            Schema.isMaxCodePoints(131072).annotate({
+              expected: "a string with at most 131072 code points",
+            }),
+          )
+          .check(
+            Schema.isPattern(
+              new globalThis.RegExp(
+                "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+                "u",
+              ),
+            ).annotate({
+              expected:
+                "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+            }),
+          ),
+      ),
+      "member",
+      true,
+    ),
   ),
 });
 
@@ -6954,33 +7289,35 @@ export type GetCredentialReportResponse = {
   readonly GeneratedTime?: string;
 };
 
-export const GetCredentialReportResponse = Schema.Struct({
-  Content: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" }),
-  ),
-  ReportFormat: Schema.optionalKey(ReportFormatType),
-  GeneratedTime: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-});
+export const GetCredentialReportResponse = awsXmlStruct(
+  Schema.Struct({
+    Content: Schema.optionalKey(
+      Schema.String.annotate({ contentEncoding: "byte" }),
+    ),
+    ReportFormat: Schema.optionalKey(ReportFormatType),
+    GeneratedTime: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+  }),
+);
 
 export type CredentialReportExpiredException = { readonly message?: string };
 
-export const CredentialReportExpiredException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const CredentialReportExpiredException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type CredentialReportNotPresentException = { readonly message?: string };
 
-export const CredentialReportNotPresentException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const CredentialReportNotPresentException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type CredentialReportNotReadyException = { readonly message?: string };
 
-export const CredentialReportNotReadyException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const CredentialReportNotReadyException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type GetDelegationRequestRequest = {
   readonly DelegationRequestId: string;
@@ -7014,11 +7351,13 @@ export type GetDelegationRequestResponse = {
   readonly PermissionCheckResult?: PermissionCheckResultType;
 };
 
-export const GetDelegationRequestResponse = Schema.Struct({
-  DelegationRequest: Schema.optionalKey(DelegationRequest),
-  PermissionCheckStatus: Schema.optionalKey(PermissionCheckStatusType),
-  PermissionCheckResult: Schema.optionalKey(PermissionCheckResultType),
-});
+export const GetDelegationRequestResponse = awsXmlStruct(
+  Schema.Struct({
+    DelegationRequest: Schema.optionalKey(DelegationRequest),
+    PermissionCheckStatus: Schema.optionalKey(PermissionCheckStatusType),
+    PermissionCheckResult: Schema.optionalKey(PermissionCheckResultType),
+  }),
+);
 
 export type GetGroupRequest = {
   readonly GroupName: string;
@@ -7083,7 +7422,7 @@ export type GetGroupResponse = {
 
 export const GetGroupResponse = Schema.Struct({
   Group: Group,
-  Users: Schema.Array(User),
+  Users: awsXmlList(Schema.Array(User), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -7217,31 +7556,33 @@ export type GetHumanReadableSummaryResponse = {
   readonly SummaryState?: SummaryStateType;
 };
 
-export const GetHumanReadableSummaryResponse = Schema.Struct({
-  SummaryContent: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(10000).annotate({
-        expected: "a string with at most 10000 code points",
-      }),
+export const GetHumanReadableSummaryResponse = awsXmlStruct(
+  Schema.Struct({
+    SummaryContent: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(10000).annotate({
+          expected: "a string with at most 10000 code points",
+        }),
+      ),
     ),
-  ),
-  Locale: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(12).annotate({
-        expected: "a string with at most 12 code points",
-      }),
+    Locale: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(2).annotate({
+          expected: "a string with at least 2 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(12).annotate({
+          expected: "a string with at most 12 code points",
+        }),
+      ),
     ),
-  ),
-  SummaryState: Schema.optionalKey(SummaryStateType),
-});
+    SummaryState: Schema.optionalKey(SummaryStateType),
+  }),
+);
 
 export type GetInstanceProfileRequest = {
   readonly InstanceProfileName: string;
@@ -7275,25 +7616,29 @@ export const GetInstanceProfileResponse = Schema.Struct({
 
 export type GetLoginProfileRequest = { readonly UserName?: string };
 
-export const GetLoginProfileRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const GetLoginProfileRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-});
+    ),
+  }),
+);
 
 export type GetLoginProfileResponse = { readonly LoginProfile: LoginProfile };
 
@@ -7384,7 +7729,9 @@ export const GetMFADeviceResponse = Schema.Struct({
   EnableDate: Schema.optionalKey(
     Schema.String.annotate({ format: "date-time" }),
   ),
-  Certifications: Schema.optionalKey(CertificationMapType),
+  Certifications: Schema.optionalKey(
+    awsXmlMap(CertificationMapType, "key", "value", false, true),
+  ),
 });
 
 export type GetOpenIDConnectProviderRequest = {
@@ -7411,20 +7758,9 @@ export type GetOpenIDConnectProviderResponse = {
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const GetOpenIDConnectProviderResponse = Schema.Struct({
-  Url: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-  ClientIDList: Schema.optionalKey(
-    Schema.Array(
+export const GetOpenIDConnectProviderResponse = awsXmlStruct(
+  Schema.Struct({
+    Url: Schema.optionalKey(
       Schema.String.check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -7435,37 +7771,62 @@ export const GetOpenIDConnectProviderResponse = Schema.Struct({
         }),
       ),
     ),
-  ),
-  ThumbprintList: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinCodePoints(40).annotate({
-          expected: "a string with at least 40 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(40).annotate({
-          expected: "a string with at most 40 code points",
-        }),
+    ClientIDList: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinLength(1).annotate({
+              expected: "a value with a length of at least 1",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(255).annotate({
+              expected: "a string with at most 255 code points",
+            }),
+          ),
+        ),
+        "member",
+        true,
       ),
     ),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+    ThumbprintList: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(
+          Schema.String.check(
+            Schema.isMinCodePoints(40).annotate({
+              expected: "a string with at least 40 code points",
+            }),
+          ).check(
+            Schema.isMaxCodePoints(40).annotate({
+              expected: "a string with at most 40 code points",
+            }),
+          ),
+        ),
+        "member",
+        true,
       ),
-  ),
-});
+    ),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
+      ),
+    ),
+  }),
+);
 
 export type GetOrganizationsAccessReportRequest = {
   readonly JobId: string;
@@ -7537,7 +7898,9 @@ export const GetOrganizationsAccessReportResponse = Schema.Struct({
   ),
   NumberOfServicesAccessible: Schema.optionalKey(Schema.Finite),
   NumberOfServicesNotAccessed: Schema.optionalKey(Schema.Finite),
-  AccessDetails: Schema.optionalKey(Schema.Array(AccessDetail)),
+  AccessDetails: Schema.optionalKey(
+    awsXmlList(Schema.Array(AccessDetail), "member", true),
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(
     Schema.String.check(
@@ -7566,12 +7929,14 @@ export type GetOutboundWebIdentityFederationInfoResponse = {
   readonly JwtVendingEnabled?: boolean;
 };
 
-export const GetOutboundWebIdentityFederationInfoResponse = Schema.Struct({
-  IssuerIdentifier: Schema.optionalKey(Schema.String),
-  JwtVendingEnabled: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-});
+export const GetOutboundWebIdentityFederationInfoResponse = awsXmlStruct(
+  Schema.Struct({
+    IssuerIdentifier: Schema.optionalKey(Schema.String),
+    JwtVendingEnabled: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+  }),
+);
 
 export type GetPolicyRequest = { readonly PolicyArn: string };
 
@@ -7589,9 +7954,9 @@ export const GetPolicyRequest = Schema.Struct({
 
 export type GetPolicyResponse = { readonly Policy?: Policy };
 
-export const GetPolicyResponse = Schema.Struct({
-  Policy: Schema.optionalKey(Policy),
-});
+export const GetPolicyResponse = awsXmlStruct(
+  Schema.Struct({ Policy: Schema.optionalKey(Policy) }),
+);
 
 export type GetPolicyVersionRequest = {
   readonly PolicyArn: string;
@@ -7622,9 +7987,9 @@ export type GetPolicyVersionResponse = {
   readonly PolicyVersion?: PolicyVersion;
 };
 
-export const GetPolicyVersionResponse = Schema.Struct({
-  PolicyVersion: Schema.optionalKey(PolicyVersion),
-});
+export const GetPolicyVersionResponse = awsXmlStruct(
+  Schema.Struct({ PolicyVersion: Schema.optionalKey(PolicyVersion) }),
+);
 
 export type GetRoleRequest = { readonly RoleName: string };
 
@@ -7795,69 +8160,79 @@ export type GetSAMLProviderResponse = {
   readonly PrivateKeyList?: globalThis.ReadonlyArray<SAMLPrivateKey>;
 };
 
-export const GetSAMLProviderResponse = Schema.Struct({
-  SAMLProviderUUID: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(22).annotate({
-        expected: "a string with at least 22 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const GetSAMLProviderResponse = awsXmlStruct(
+  Schema.Struct({
+    SAMLProviderUUID: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(22).annotate({
+          expected: "a string with at least 22 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[A-Z0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^[A-Z0-9]+$",
-        }),
-      ),
-  ),
-  SAMLMetadataDocument: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(1000).annotate({
-        expected: "a string with at least 1000 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(10000000).annotate({
-        expected: "a string with at most 10000000 code points",
-      }),
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[A-Z0-9]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[A-Z0-9]+$",
+          }),
+        ),
     ),
-  ),
-  CreateDate: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  ValidUntil: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
+    SAMLMetadataDocument: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(1000).annotate({
+          expected: "a string with at least 1000 code points",
         }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
+      ).check(
+        Schema.isMaxCodePoints(10000000).annotate({
+          expected: "a string with at most 10000000 code points",
         }),
       ),
-  ),
-  AssertionEncryptionMode: Schema.optionalKey(AssertionEncryptionModeType),
-  PrivateKeyList: Schema.optionalKey(
-    Schema.Array(SAMLPrivateKey)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
+    ),
+    CreateDate: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    ValidUntil: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
       ),
-  ),
-});
+    ),
+    AssertionEncryptionMode: Schema.optionalKey(AssertionEncryptionModeType),
+    PrivateKeyList: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(SAMLPrivateKey)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(2).annotate({
+              expected: "a value with a length of at most 2",
+            }),
+          ),
+        "member",
+        true,
+      ),
+    ),
+  }),
+);
 
 export type GetSSHPublicKeyRequest = {
   readonly UserName: string;
@@ -7901,17 +8276,17 @@ export const GetSSHPublicKeyRequest = Schema.Struct({
 
 export type GetSSHPublicKeyResponse = { readonly SSHPublicKey?: SSHPublicKey };
 
-export const GetSSHPublicKeyResponse = Schema.Struct({
-  SSHPublicKey: Schema.optionalKey(SSHPublicKey),
-});
+export const GetSSHPublicKeyResponse = awsXmlStruct(
+  Schema.Struct({ SSHPublicKey: Schema.optionalKey(SSHPublicKey) }),
+);
 
 export type UnrecognizedPublicKeyEncodingException = {
   readonly message?: string;
 };
 
-export const UnrecognizedPublicKeyEncodingException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const UnrecognizedPublicKeyEncodingException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type GetServerCertificateRequest = {
   readonly ServerCertificateName: string;
@@ -8006,7 +8381,11 @@ export const GetServiceLastAccessedDetailsResponse = Schema.Struct({
   JobStatus: JobStatusType,
   JobType: Schema.optionalKey(AccessAdvisorUsageGranularityType),
   JobCreationDate: Schema.String.annotate({ format: "date-time" }),
-  ServicesLastAccessed: Schema.Array(ServiceLastAccessed),
+  ServicesLastAccessed: awsXmlList(
+    Schema.Array(ServiceLastAccessed),
+    "member",
+    true,
+  ),
   JobCompletionDate: Schema.String.annotate({ format: "date-time" }),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
@@ -8091,7 +8470,7 @@ export const GetServiceLastAccessedDetailsWithEntitiesResponse = Schema.Struct({
   JobStatus: JobStatusType,
   JobCreationDate: Schema.String.annotate({ format: "date-time" }),
   JobCompletionDate: Schema.String.annotate({ format: "date-time" }),
-  EntityDetailsList: Schema.Array(EntityDetails),
+  EntityDetailsList: awsXmlList(Schema.Array(EntityDetails), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
   Error: Schema.optionalKey(ErrorDetails),
@@ -8125,25 +8504,29 @@ export const GetServiceLinkedRoleDeletionStatusResponse = Schema.Struct({
 
 export type GetUserRequest = { readonly UserName?: string };
 
-export const GetUserRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const GetUserRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-});
+    ),
+  }),
+);
 
 export type GetUserResponse = { readonly User: User };
 
@@ -8250,55 +8633,59 @@ export type ListAccessKeysRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListAccessKeysRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const ListAccessKeysRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+    ),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
         }),
       ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
     ),
-  ),
-});
+  }),
+);
 
 export type ListAccessKeysResponse = {
   readonly AccessKeyMetadata: globalThis.ReadonlyArray<AccessKeyMetadata>;
@@ -8307,7 +8694,11 @@ export type ListAccessKeysResponse = {
 };
 
 export const ListAccessKeysResponse = Schema.Struct({
-  AccessKeyMetadata: Schema.Array(AccessKeyMetadata),
+  AccessKeyMetadata: awsXmlList(
+    Schema.Array(AccessKeyMetadata),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -8317,38 +8708,40 @@ export type ListAccountAliasesRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListAccountAliasesRequest = Schema.Struct({
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+export const ListAccountAliasesRequest = awsXmlStruct(
+  Schema.Struct({
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
         }),
       ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
     ),
-  ),
-});
+  }),
+);
 
 export type ListAccountAliasesResponse = {
   readonly AccountAliases: globalThis.ReadonlyArray<string>;
@@ -8357,28 +8750,32 @@ export type ListAccountAliasesResponse = {
 };
 
 export const ListAccountAliasesResponse = Schema.Struct({
-  AccountAliases: Schema.Array(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(63).annotate({
-          expected: "a string with at most 63 code points",
+  AccountAliases: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinCodePoints(3).annotate({
+          expected: "a string with at least 3 code points",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[a-z0-9]([a-z0-9]|-(?!-)){1,61}[a-z0-9]$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[a-z0-9]([a-z0-9]|-(?!-)){1,61}[a-z0-9]$",
-        }),
-      ),
+        .check(
+          Schema.isMaxCodePoints(63).annotate({
+            expected: "a string with at most 63 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^[a-z0-9]([a-z0-9]|-(?!-)){1,61}[a-z0-9]$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[a-z0-9]([a-z0-9]|-(?!-)){1,61}[a-z0-9]$",
+          }),
+        ),
+    ),
+    "member",
+    true,
   ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
@@ -8465,11 +8862,17 @@ export type ListAttachedGroupPoliciesResponse = {
   readonly Marker?: string;
 };
 
-export const ListAttachedGroupPoliciesResponse = Schema.Struct({
-  AttachedPolicies: Schema.optionalKey(Schema.Array(AttachedPolicy)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const ListAttachedGroupPoliciesResponse = awsXmlStruct(
+  Schema.Struct({
+    AttachedPolicies: Schema.optionalKey(
+      awsXmlList(Schema.Array(AttachedPolicy), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListAttachedRolePoliciesRequest = {
   readonly RoleName: string;
@@ -8552,11 +8955,17 @@ export type ListAttachedRolePoliciesResponse = {
   readonly Marker?: string;
 };
 
-export const ListAttachedRolePoliciesResponse = Schema.Struct({
-  AttachedPolicies: Schema.optionalKey(Schema.Array(AttachedPolicy)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const ListAttachedRolePoliciesResponse = awsXmlStruct(
+  Schema.Struct({
+    AttachedPolicies: Schema.optionalKey(
+      awsXmlList(Schema.Array(AttachedPolicy), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListAttachedUserPoliciesRequest = {
   readonly UserName: string;
@@ -8639,11 +9048,17 @@ export type ListAttachedUserPoliciesResponse = {
   readonly Marker?: string;
 };
 
-export const ListAttachedUserPoliciesResponse = Schema.Struct({
-  AttachedPolicies: Schema.optionalKey(Schema.Array(AttachedPolicy)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const ListAttachedUserPoliciesResponse = awsXmlStruct(
+  Schema.Struct({
+    AttachedPolicies: Schema.optionalKey(
+      awsXmlList(Schema.Array(AttachedPolicy), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListDelegationRequestsRequest = {
   readonly OwnerId?: string;
@@ -8651,57 +9066,59 @@ export type ListDelegationRequestsRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListDelegationRequestsRequest = Schema.Struct({
-  OwnerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
+export const ListDelegationRequestsRequest = awsXmlStruct(
+  Schema.Struct({
+    OwnerId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9:/+=,.@_-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9:/+=,.@_-]+$",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+        .check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[a-zA-Z0-9:/+=,.@_-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[a-zA-Z0-9:/+=,.@_-]+$",
+          }),
+        ),
     ),
-  ),
-});
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+  }),
+);
 
 export type ListDelegationRequestsResponse = {
   readonly DelegationRequests?: globalThis.ReadonlyArray<DelegationRequest>;
@@ -8709,29 +9126,35 @@ export type ListDelegationRequestsResponse = {
   readonly isTruncated?: boolean;
 };
 
-export const ListDelegationRequestsResponse = Schema.Struct({
-  DelegationRequests: Schema.optionalKey(Schema.Array(DelegationRequest)),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+export const ListDelegationRequestsResponse = awsXmlStruct(
+  Schema.Struct({
+    DelegationRequests: Schema.optionalKey(
+      awsXmlList(Schema.Array(DelegationRequest), "member", true),
+    ),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  isTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    isTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+  }),
+);
 
 export type ListEntitiesForPolicyRequest = {
   readonly PolicyArn: string;
@@ -8817,13 +9240,23 @@ export type ListEntitiesForPolicyResponse = {
   readonly Marker?: string;
 };
 
-export const ListEntitiesForPolicyResponse = Schema.Struct({
-  PolicyGroups: Schema.optionalKey(Schema.Array(PolicyGroup)),
-  PolicyUsers: Schema.optionalKey(Schema.Array(PolicyUser)),
-  PolicyRoles: Schema.optionalKey(Schema.Array(PolicyRole)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const ListEntitiesForPolicyResponse = awsXmlStruct(
+  Schema.Struct({
+    PolicyGroups: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyGroup), "member", true),
+    ),
+    PolicyUsers: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyUser), "member", true),
+    ),
+    PolicyRoles: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyRole), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListGroupPoliciesRequest = {
   readonly GroupName: string;
@@ -8886,22 +9319,28 @@ export type ListGroupPoliciesResponse = {
 };
 
 export const ListGroupPoliciesResponse = Schema.Struct({
-  PolicyNames: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+  PolicyNames: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
+    ),
+    "member",
+    true,
   ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
@@ -8913,57 +9352,60 @@ export type ListGroupsRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListGroupsRequest = Schema.Struct({
-  PathPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+export const ListGroupsRequest = awsXmlStruct(
+  Schema.Struct({
+    PathPrefix: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
+          }),
+        ),
     ),
-  ),
-});
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+  }),
+);
 
 export type ListGroupsResponse = {
   readonly Groups: globalThis.ReadonlyArray<Group>;
@@ -8972,7 +9414,7 @@ export type ListGroupsResponse = {
 };
 
 export const ListGroupsResponse = Schema.Struct({
-  Groups: Schema.Array(Group),
+  Groups: awsXmlList(Schema.Array(Group), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9038,7 +9480,7 @@ export type ListGroupsForUserResponse = {
 };
 
 export const ListGroupsForUserResponse = Schema.Struct({
-  Groups: Schema.Array(Group),
+  Groups: awsXmlList(Schema.Array(Group), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9104,17 +9546,21 @@ export type ListInstanceProfileTagsResponse = {
 };
 
 export const ListInstanceProfileTagsResponse = Schema.Struct({
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9125,57 +9571,60 @@ export type ListInstanceProfilesRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListInstanceProfilesRequest = Schema.Struct({
-  PathPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+export const ListInstanceProfilesRequest = awsXmlStruct(
+  Schema.Struct({
+    PathPrefix: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
+          }),
+        ),
     ),
-  ),
-});
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+  }),
+);
 
 export type ListInstanceProfilesResponse = {
   readonly InstanceProfiles: globalThis.ReadonlyArray<InstanceProfile>;
@@ -9184,7 +9633,7 @@ export type ListInstanceProfilesResponse = {
 };
 
 export const ListInstanceProfilesResponse = Schema.Struct({
-  InstanceProfiles: Schema.Array(InstanceProfile),
+  InstanceProfiles: awsXmlList(Schema.Array(InstanceProfile), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9250,7 +9699,7 @@ export type ListInstanceProfilesForRoleResponse = {
 };
 
 export const ListInstanceProfilesForRoleResponse = Schema.Struct({
-  InstanceProfiles: Schema.Array(InstanceProfile),
+  InstanceProfiles: awsXmlList(Schema.Array(InstanceProfile), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9316,17 +9765,21 @@ export type ListMFADeviceTagsResponse = {
 };
 
 export const ListMFADeviceTagsResponse = Schema.Struct({
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9337,55 +9790,59 @@ export type ListMFADevicesRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListMFADevicesRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const ListMFADevicesRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+    ),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
         }),
       ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
     ),
-  ),
-});
+  }),
+);
 
 export type ListMFADevicesResponse = {
   readonly MFADevices: globalThis.ReadonlyArray<MFADevice>;
@@ -9394,7 +9851,7 @@ export type ListMFADevicesResponse = {
 };
 
 export const ListMFADevicesResponse = Schema.Struct({
-  MFADevices: Schema.Array(MFADevice),
+  MFADevices: awsXmlList(Schema.Array(MFADevice), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9454,17 +9911,21 @@ export type ListOpenIDConnectProviderTagsResponse = {
 };
 
 export const ListOpenIDConnectProviderTagsResponse = Schema.Struct({
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9480,11 +9941,13 @@ export type ListOpenIDConnectProvidersResponse = {
   readonly OpenIDConnectProviderList?: globalThis.ReadonlyArray<OpenIDConnectProviderListEntry>;
 };
 
-export const ListOpenIDConnectProvidersResponse = Schema.Struct({
-  OpenIDConnectProviderList: Schema.optionalKey(
-    Schema.Array(OpenIDConnectProviderListEntry),
-  ),
-});
+export const ListOpenIDConnectProvidersResponse = awsXmlStruct(
+  Schema.Struct({
+    OpenIDConnectProviderList: Schema.optionalKey(
+      awsXmlList(Schema.Array(OpenIDConnectProviderListEntry), "member", true),
+    ),
+  }),
+);
 
 export type ListOrganizationsFeaturesRequest = { readonly [x: string]: never };
 
@@ -9498,28 +9961,32 @@ export type ListOrganizationsFeaturesResponse = {
   readonly EnabledFeatures?: globalThis.ReadonlyArray<FeatureType>;
 };
 
-export const ListOrganizationsFeaturesResponse = Schema.Struct({
-  OrganizationId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(34).annotate({
-          expected: "a string with at most 34 code points",
+export const ListOrganizationsFeaturesResponse = awsXmlStruct(
+  Schema.Struct({
+    OrganizationId: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^o-[a-z0-9]{10,32}$",
-        }),
-      ),
-  ),
-  EnabledFeatures: Schema.optionalKey(Schema.Array(FeatureType)),
-});
+        .check(
+          Schema.isMaxCodePoints(34).annotate({
+            expected: "a string with at most 34 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^o-[a-z0-9]{10,32}$",
+          }),
+        ),
+    ),
+    EnabledFeatures: Schema.optionalKey(
+      awsXmlList(Schema.Array(FeatureType), "member", true),
+    ),
+  }),
+);
 
 export type ListPoliciesRequest = {
   readonly Scope?: PolicyScopeType;
@@ -9530,61 +9997,65 @@ export type ListPoliciesRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListPoliciesRequest = Schema.Struct({
-  Scope: Schema.optionalKey(PolicyScopeType),
-  OnlyAttached: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  PathPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$",
-        }),
-      ),
-  ),
-  PolicyUsageFilter: Schema.optionalKey(PolicyUsageType),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+export const ListPoliciesRequest = awsXmlStruct(
+  Schema.Struct({
+    Scope: Schema.optionalKey(PolicyScopeType),
+    OnlyAttached: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
     ),
-  ),
-});
+    PathPrefix: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^((\\/[A-Za-z0-9\\.,\\+@=_-]+)*)\\/$",
+          }),
+        ),
+    ),
+    PolicyUsageFilter: Schema.optionalKey(PolicyUsageType),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+  }),
+);
 
 export type ListPoliciesResponse = {
   readonly Policies?: globalThis.ReadonlyArray<Policy>;
@@ -9592,11 +10063,17 @@ export type ListPoliciesResponse = {
   readonly Marker?: string;
 };
 
-export const ListPoliciesResponse = Schema.Struct({
-  Policies: Schema.optionalKey(Schema.Array(Policy)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const ListPoliciesResponse = awsXmlStruct(
+  Schema.Struct({
+    Policies: Schema.optionalKey(
+      awsXmlList(Schema.Array(Policy), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListPoliciesGrantingServiceAccessRequest = {
   readonly Marker?: string;
@@ -9633,33 +10110,37 @@ export const ListPoliciesGrantingServiceAccessRequest = Schema.Struct({
       expected: "a string with at most 2048 code points",
     }),
   ),
-  ServiceNamespaces: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  ServiceNamespaces: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[\\w-]*$", "u")).annotate({
+            expected: "a string matching the RegExp ^[\\w-]*$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w-]*$", "u")).annotate({
-          expected: "a string matching the RegExp ^[\\w-]*$",
+        Schema.isMaxLength(200).annotate({
+          expected: "a value with a length of at most 200",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(200).annotate({
-        expected: "a value with a length of at most 200",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type ListPoliciesGrantingServiceAccessResponse = {
@@ -9669,8 +10150,10 @@ export type ListPoliciesGrantingServiceAccessResponse = {
 };
 
 export const ListPoliciesGrantingServiceAccessResponse = Schema.Struct({
-  PoliciesGrantingServiceAccess: Schema.Array(
-    ListPoliciesGrantingServiceAccessEntry,
+  PoliciesGrantingServiceAccess: awsXmlList(
+    Schema.Array(ListPoliciesGrantingServiceAccessEntry),
+    "member",
+    true,
   ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
@@ -9731,17 +10214,21 @@ export type ListPolicyTagsResponse = {
 };
 
 export const ListPolicyTagsResponse = Schema.Struct({
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9800,11 +10287,17 @@ export type ListPolicyVersionsResponse = {
   readonly Marker?: string;
 };
 
-export const ListPolicyVersionsResponse = Schema.Struct({
-  Versions: Schema.optionalKey(Schema.Array(PolicyVersion)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const ListPolicyVersionsResponse = awsXmlStruct(
+  Schema.Struct({
+    Versions: Schema.optionalKey(
+      awsXmlList(Schema.Array(PolicyVersion), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListRolePoliciesRequest = {
   readonly RoleName: string;
@@ -9867,22 +10360,28 @@ export type ListRolePoliciesResponse = {
 };
 
 export const ListRolePoliciesResponse = Schema.Struct({
-  PolicyNames: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+  PolicyNames: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
+    ),
+    "member",
+    true,
   ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
@@ -9949,17 +10448,21 @@ export type ListRoleTagsResponse = {
 };
 
 export const ListRoleTagsResponse = Schema.Struct({
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -9970,57 +10473,60 @@ export type ListRolesRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListRolesRequest = Schema.Struct({
-  PathPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+export const ListRolesRequest = awsXmlStruct(
+  Schema.Struct({
+    PathPrefix: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
+          }),
+        ),
     ),
-  ),
-});
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+  }),
+);
 
 export type ListRolesResponse = {
   readonly Roles: globalThis.ReadonlyArray<Role>;
@@ -10029,7 +10535,7 @@ export type ListRolesResponse = {
 };
 
 export const ListRolesResponse = Schema.Struct({
-  Roles: Schema.Array(Role),
+  Roles: awsXmlList(Schema.Array(Role), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -10089,17 +10595,21 @@ export type ListSAMLProviderTagsResponse = {
 };
 
 export const ListSAMLProviderTagsResponse = Schema.Struct({
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -10115,9 +10625,13 @@ export type ListSAMLProvidersResponse = {
   readonly SAMLProviderList?: globalThis.ReadonlyArray<SAMLProviderListEntry>;
 };
 
-export const ListSAMLProvidersResponse = Schema.Struct({
-  SAMLProviderList: Schema.optionalKey(Schema.Array(SAMLProviderListEntry)),
-});
+export const ListSAMLProvidersResponse = awsXmlStruct(
+  Schema.Struct({
+    SAMLProviderList: Schema.optionalKey(
+      awsXmlList(Schema.Array(SAMLProviderListEntry), "member", true),
+    ),
+  }),
+);
 
 export type ListSSHPublicKeysRequest = {
   readonly UserName?: string;
@@ -10125,55 +10639,59 @@ export type ListSSHPublicKeysRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListSSHPublicKeysRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const ListSSHPublicKeysRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+    ),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
         }),
       ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
     ),
-  ),
-});
+  }),
+);
 
 export type ListSSHPublicKeysResponse = {
   readonly SSHPublicKeys?: globalThis.ReadonlyArray<SSHPublicKeyMetadata>;
@@ -10181,11 +10699,17 @@ export type ListSSHPublicKeysResponse = {
   readonly Marker?: string;
 };
 
-export const ListSSHPublicKeysResponse = Schema.Struct({
-  SSHPublicKeys: Schema.optionalKey(Schema.Array(SSHPublicKeyMetadata)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const ListSSHPublicKeysResponse = awsXmlStruct(
+  Schema.Struct({
+    SSHPublicKeys: Schema.optionalKey(
+      awsXmlList(Schema.Array(SSHPublicKeyMetadata), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListServerCertificateTagsRequest = {
   readonly ServerCertificateName: string;
@@ -10248,17 +10772,21 @@ export type ListServerCertificateTagsResponse = {
 };
 
 export const ListServerCertificateTagsResponse = Schema.Struct({
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -10269,57 +10797,60 @@ export type ListServerCertificatesRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListServerCertificatesRequest = Schema.Struct({
-  PathPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+export const ListServerCertificatesRequest = awsXmlStruct(
+  Schema.Struct({
+    PathPrefix: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
+          }),
+        ),
     ),
-  ),
-});
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+  }),
+);
 
 export type ListServerCertificatesResponse = {
   readonly ServerCertificateMetadataList: globalThis.ReadonlyArray<ServerCertificateMetadata>;
@@ -10328,7 +10859,11 @@ export type ListServerCertificatesResponse = {
 };
 
 export const ListServerCertificatesResponse = Schema.Struct({
-  ServerCertificateMetadataList: Schema.Array(ServerCertificateMetadata),
+  ServerCertificateMetadataList: awsXmlList(
+    Schema.Array(ServerCertificateMetadata),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -10341,57 +10876,61 @@ export type ListServiceSpecificCredentialsRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListServiceSpecificCredentialsRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+export const ListServiceSpecificCredentialsRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(64).annotate({
+            expected: "a string with at most 64 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  ServiceName: Schema.optionalKey(Schema.String),
-  AllUsers: Schema.optionalKey(Schema.Boolean),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+    ),
+    ServiceName: Schema.optionalKey(Schema.String),
+    AllUsers: Schema.optionalKey(Schema.Boolean),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
         }),
       ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
     ),
-  ),
-});
+  }),
+);
 
 export type ListServiceSpecificCredentialsResponse = {
   readonly ServiceSpecificCredentials?: globalThis.ReadonlyArray<ServiceSpecificCredentialMetadata>;
@@ -10399,13 +10938,21 @@ export type ListServiceSpecificCredentialsResponse = {
   readonly IsTruncated?: boolean;
 };
 
-export const ListServiceSpecificCredentialsResponse = Schema.Struct({
-  ServiceSpecificCredentials: Schema.optionalKey(
-    Schema.Array(ServiceSpecificCredentialMetadata),
-  ),
-  Marker: Schema.optionalKey(Schema.String),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
+export const ListServiceSpecificCredentialsResponse = awsXmlStruct(
+  Schema.Struct({
+    ServiceSpecificCredentials: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(ServiceSpecificCredentialMetadata),
+        "member",
+        true,
+      ),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+  }),
+);
 
 export type ListSigningCertificatesRequest = {
   readonly UserName?: string;
@@ -10413,55 +10960,59 @@ export type ListSigningCertificatesRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListSigningCertificatesRequest = Schema.Struct({
-  UserName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+export const ListSigningCertificatesRequest = awsXmlStruct(
+  Schema.Struct({
+    UserName: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+    ),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
         }),
       ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
     ),
-  ),
-});
+  }),
+);
 
 export type ListSigningCertificatesResponse = {
   readonly Certificates: globalThis.ReadonlyArray<SigningCertificate>;
@@ -10470,7 +11021,7 @@ export type ListSigningCertificatesResponse = {
 };
 
 export const ListSigningCertificatesResponse = Schema.Struct({
-  Certificates: Schema.Array(SigningCertificate),
+  Certificates: awsXmlList(Schema.Array(SigningCertificate), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -10536,22 +11087,28 @@ export type ListUserPoliciesResponse = {
 };
 
 export const ListUserPoliciesResponse = Schema.Struct({
-  PolicyNames: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+  PolicyNames: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")).annotate(
-          { expected: "a string matching the RegExp ^[\\w+=,.@-]+$" },
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\w+=,.@-]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
+          }),
         ),
-      ),
+    ),
+    "member",
+    true,
   ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
@@ -10618,17 +11175,21 @@ export type ListUserTagsResponse = {
 };
 
 export const ListUserTagsResponse = Schema.Struct({
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -10639,57 +11200,60 @@ export type ListUsersRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListUsersRequest = Schema.Struct({
-  PathPrefix: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
+export const ListUsersRequest = awsXmlStruct(
+  Schema.Struct({
+    PathPrefix: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
-        }),
-      ),
-  ),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
+        .check(
+          Schema.isMaxCodePoints(512).annotate({
+            expected: "a string with at most 512 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^\\u002F[\\u0021-\\u007F]*$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^\\u002F[\\u0021-\\u007F]*$",
+          }),
+        ),
     ),
-  ),
-});
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+  }),
+);
 
 export type ListUsersResponse = {
   readonly Users: globalThis.ReadonlyArray<User>;
@@ -10698,7 +11262,7 @@ export type ListUsersResponse = {
 };
 
 export const ListUsersResponse = Schema.Struct({
-  Users: Schema.Array(User),
+  Users: awsXmlList(Schema.Array(User), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -10709,39 +11273,41 @@ export type ListVirtualMFADevicesRequest = {
   readonly MaxItems?: number;
 };
 
-export const ListVirtualMFADevicesRequest = Schema.Struct({
-  AssignmentStatus: Schema.optionalKey(AssignmentStatusType),
-  Marker: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(320).annotate({
-          expected: "a string with at most 320 code points",
+export const ListVirtualMFADevicesRequest = awsXmlStruct(
+  Schema.Struct({
+    AssignmentStatus: Schema.optionalKey(AssignmentStatusType),
+    Marker: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+        .check(
+          Schema.isMaxCodePoints(320).annotate({
+            expected: "a string with at most 320 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\u0020-\\u00FF]+$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[\\u0020-\\u00FF]+$",
+          }),
+        ),
+    ),
+    MaxItems: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
         }),
       ),
-  ),
-  MaxItems: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1000).annotate({
-        expected: "a value less than or equal to 1000",
-      }),
     ),
-  ),
-});
+  }),
+);
 
 export type ListVirtualMFADevicesResponse = {
   readonly VirtualMFADevices: globalThis.ReadonlyArray<VirtualMFADevice>;
@@ -10750,7 +11316,7 @@ export type ListVirtualMFADevicesResponse = {
 };
 
 export const ListVirtualMFADevicesResponse = Schema.Struct({
-  VirtualMFADevices: Schema.Array(VirtualMFADevice),
+  VirtualMFADevices: awsXmlList(Schema.Array(VirtualMFADevice), "member", true),
   IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
   Marker: Schema.optionalKey(Schema.String),
 });
@@ -10760,7 +11326,7 @@ export type PutAccountPropertiesRequest = {
 };
 
 export const PutAccountPropertiesRequest = Schema.Struct({
-  Properties: AccountPropertiesMapType,
+  Properties: awsXmlMap(AccountPropertiesMapType, "key", "value", false, true),
 });
 
 export type PutAccountPropertiesResponse = {
@@ -11199,9 +11765,11 @@ export type ResetServiceSpecificCredentialResponse = {
   readonly ServiceSpecificCredential?: ServiceSpecificCredential;
 };
 
-export const ResetServiceSpecificCredentialResponse = Schema.Struct({
-  ServiceSpecificCredential: Schema.optionalKey(ServiceSpecificCredential),
-});
+export const ResetServiceSpecificCredentialResponse = awsXmlStruct(
+  Schema.Struct({
+    ServiceSpecificCredential: Schema.optionalKey(ServiceSpecificCredential),
+  }),
+);
 
 export type ResyncMFADeviceRequest = {
   readonly UserName: string;
@@ -11344,30 +11912,7 @@ export type SimulateCustomPolicyRequest = {
 };
 
 export const SimulateCustomPolicyRequest = Schema.Struct({
-  PolicyInputList: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(131072).annotate({
-          expected: "a string with at most 131072 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-        }),
-      ),
-  ),
-  PermissionsBoundaryPolicyInputList: Schema.optionalKey(
+  PolicyInputList: awsXmlList(
     Schema.Array(
       Schema.String.check(
         Schema.isMinLength(1).annotate({
@@ -11391,42 +11936,85 @@ export const SimulateCustomPolicyRequest = Schema.Struct({
           }),
         ),
     ),
+    "member",
+    true,
   ),
-  OrderedOrganizationPolicyInputList: Schema.optionalKey(
-    Schema.Array(OrderedOrganizationPolicyType)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(7).annotate({
-          expected: "a value with a length of at most 7",
-        }),
+  PermissionsBoundaryPolicyInputList: Schema.optionalKey(
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+          .check(
+            Schema.isMaxCodePoints(131072).annotate({
+              expected: "a string with at most 131072 code points",
+            }),
+          )
+          .check(
+            Schema.isPattern(
+              new globalThis.RegExp(
+                "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+                "u",
+              ),
+            ).annotate({
+              expected:
+                "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+            }),
+          ),
       ),
-  ),
-  ActionNames: Schema.Array(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
+      "member",
+      true,
     ),
   ),
-  ResourceArns: Schema.optionalKey(
+  OrderedOrganizationPolicyInputList: Schema.optionalKey(
+    awsXmlList(
+      Schema.Array(OrderedOrganizationPolicyType)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(7).annotate({
+            expected: "a value with a length of at most 7",
+          }),
+        ),
+      "member",
+      true,
+    ),
+  ),
+  ActionNames: awsXmlList(
     Schema.Array(
       Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
+        Schema.isMinCodePoints(3).annotate({
+          expected: "a string with at least 3 code points",
         }),
       ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
+        Schema.isMaxCodePoints(128).annotate({
+          expected: "a string with at most 128 code points",
         }),
       ),
+    ),
+    "member",
+    true,
+  ),
+  ResourceArns: Schema.optionalKey(
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ).check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        ),
+      ),
+      "member",
+      true,
     ),
   ),
   ResourcePolicy: Schema.optionalKey(
@@ -11474,7 +12062,9 @@ export const SimulateCustomPolicyRequest = Schema.Struct({
       }),
     ),
   ),
-  ContextEntries: Schema.optionalKey(Schema.Array(ContextEntry)),
+  ContextEntries: Schema.optionalKey(
+    awsXmlList(Schema.Array(ContextEntry), "member", true),
+  ),
   ResourceHandlingOption: Schema.optionalKey(
     Schema.String.check(
       Schema.isMinLength(1).annotate({
@@ -11524,17 +12114,23 @@ export type SimulatePolicyResponse = {
   readonly Marker?: string;
 };
 
-export const SimulatePolicyResponse = Schema.Struct({
-  EvaluationResults: Schema.optionalKey(Schema.Array(EvaluationResult)),
-  IsTruncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-  Marker: Schema.optionalKey(Schema.String),
-});
+export const SimulatePolicyResponse = awsXmlStruct(
+  Schema.Struct({
+    EvaluationResults: Schema.optionalKey(
+      awsXmlList(Schema.Array(EvaluationResult), "member", true),
+    ),
+    IsTruncated: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    Marker: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type PolicyEvaluationException = { readonly message?: string };
 
-export const PolicyEvaluationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const PolicyEvaluationException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type SimulatePrincipalPolicyRequest = {
   readonly PolicySourceArn: string;
@@ -11563,90 +12159,110 @@ export const SimulatePrincipalPolicyRequest = Schema.Struct({
     }),
   ),
   PolicyInputList: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(131072).annotate({
-            expected: "a string with at most 131072 code points",
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
           }),
         )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-          }),
-        ),
+          .check(
+            Schema.isMaxCodePoints(131072).annotate({
+              expected: "a string with at most 131072 code points",
+            }),
+          )
+          .check(
+            Schema.isPattern(
+              new globalThis.RegExp(
+                "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+                "u",
+              ),
+            ).annotate({
+              expected:
+                "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+            }),
+          ),
+      ),
+      "member",
+      true,
     ),
   ),
   PermissionsBoundaryPolicyInputList: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(131072).annotate({
-            expected: "a string with at most 131072 code points",
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
           }),
         )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
-          }),
-        ),
+          .check(
+            Schema.isMaxCodePoints(131072).annotate({
+              expected: "a string with at most 131072 code points",
+            }),
+          )
+          .check(
+            Schema.isPattern(
+              new globalThis.RegExp(
+                "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+                "u",
+              ),
+            ).annotate({
+              expected:
+                "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$",
+            }),
+          ),
+      ),
+      "member",
+      true,
     ),
   ),
   PolicyExclusionList: Schema.optionalKey(
-    Schema.Array(PolicyIdentifier)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(256).annotate({
-          expected: "a value with a length of at most 256",
-        }),
-      ),
-  ),
-  ActionNames: Schema.Array(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
+    awsXmlList(
+      Schema.Array(PolicyIdentifier)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(256).annotate({
+            expected: "a value with a length of at most 256",
+          }),
+        ),
+      "member",
+      true,
     ),
   ),
-  ResourceArns: Schema.optionalKey(
+  ActionNames: awsXmlList(
     Schema.Array(
       Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
+        Schema.isMinCodePoints(3).annotate({
+          expected: "a string with at least 3 code points",
         }),
       ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
+        Schema.isMaxCodePoints(128).annotate({
+          expected: "a string with at most 128 code points",
         }),
       ),
+    ),
+    "member",
+    true,
+  ),
+  ResourceArns: Schema.optionalKey(
+    awsXmlList(
+      Schema.Array(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ).check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        ),
+      ),
+      "member",
+      true,
     ),
   ),
   ResourcePolicy: Schema.optionalKey(
@@ -11694,7 +12310,9 @@ export const SimulatePrincipalPolicyRequest = Schema.Struct({
       }),
     ),
   ),
-  ContextEntries: Schema.optionalKey(Schema.Array(ContextEntry)),
+  ContextEntries: Schema.optionalKey(
+    awsXmlList(Schema.Array(ContextEntry), "member", true),
+  ),
   ResourceHandlingOption: Schema.optionalKey(
     Schema.String.check(
       Schema.isMinLength(1).annotate({
@@ -11759,17 +12377,21 @@ export const TagInstanceProfileRequest = Schema.Struct({
         expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
       }),
     ),
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
 });
 
 export type TagMFADeviceRequest = {
@@ -11793,17 +12415,21 @@ export const TagMFADeviceRequest = Schema.Struct({
         { expected: "a string matching the RegExp ^[\\w+=/:,.@-]+$" },
       ),
     ),
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
 });
 
 export type TagOpenIDConnectProviderRequest = {
@@ -11821,17 +12447,21 @@ export const TagOpenIDConnectProviderRequest = Schema.Struct({
       expected: "a string with at most 2048 code points",
     }),
   ),
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
 });
 
 export type TagPolicyRequest = {
@@ -11849,17 +12479,21 @@ export const TagPolicyRequest = Schema.Struct({
       expected: "a string with at most 2048 code points",
     }),
   ),
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
 });
 
 export type TagRoleRequest = {
@@ -11883,17 +12517,21 @@ export const TagRoleRequest = Schema.Struct({
         expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
       }),
     ),
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
 });
 
 export type TagSAMLProviderRequest = {
@@ -11911,17 +12549,21 @@ export const TagSAMLProviderRequest = Schema.Struct({
       expected: "a string with at most 2048 code points",
     }),
   ),
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
 });
 
 export type TagServerCertificateRequest = {
@@ -11945,17 +12587,21 @@ export const TagServerCertificateRequest = Schema.Struct({
         expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
       }),
     ),
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
 });
 
 export type TagUserRequest = {
@@ -11979,17 +12625,21 @@ export const TagUserRequest = Schema.Struct({
         expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
       }),
     ),
-  Tags: Schema.Array(Tag)
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+  Tags: awsXmlList(
+    Schema.Array(Tag)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+    "member",
+    true,
+  ),
 });
 
 export type UntagInstanceProfileRequest = {
@@ -12013,36 +12663,40 @@ export const UntagInstanceProfileRequest = Schema.Struct({
         expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
       }),
     ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type UntagMFADeviceRequest = {
@@ -12066,36 +12720,40 @@ export const UntagMFADeviceRequest = Schema.Struct({
         { expected: "a string matching the RegExp ^[\\w+=/:,.@-]+$" },
       ),
     ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type UntagOpenIDConnectProviderRequest = {
@@ -12113,36 +12771,40 @@ export const UntagOpenIDConnectProviderRequest = Schema.Struct({
       expected: "a string with at most 2048 code points",
     }),
   ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type UntagPolicyRequest = {
@@ -12160,36 +12822,40 @@ export const UntagPolicyRequest = Schema.Struct({
       expected: "a string with at most 2048 code points",
     }),
   ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type UntagRoleRequest = {
@@ -12213,36 +12879,40 @@ export const UntagRoleRequest = Schema.Struct({
         expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
       }),
     ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type UntagSAMLProviderRequest = {
@@ -12260,36 +12930,40 @@ export const UntagSAMLProviderRequest = Schema.Struct({
       expected: "a string with at most 2048 code points",
     }),
   ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type UntagServerCertificateRequest = {
@@ -12313,36 +12987,40 @@ export const UntagServerCertificateRequest = Schema.Struct({
         expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
       }),
     ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type UntagUserRequest = {
@@ -12366,36 +13044,40 @@ export const UntagUserRequest = Schema.Struct({
         expected: "a string matching the RegExp ^[\\w+=,.@-]+$",
       }),
     ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+          }),
+        ),
     )
       .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
         }),
       ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    "member",
+    true,
+  ),
 });
 
 export type UpdateAccessKeyRequest = {
@@ -12452,57 +13134,59 @@ export type UpdateAccountPasswordPolicyRequest = {
   readonly HardExpiry?: boolean;
 };
 
-export const UpdateAccountPasswordPolicyRequest = Schema.Struct({
-  MinimumPasswordLength: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(6).annotate({
-        expected: "a value greater than or equal to 6",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(128).annotate({
-        expected: "a value less than or equal to 128",
-      }),
+export const UpdateAccountPasswordPolicyRequest = awsXmlStruct(
+  Schema.Struct({
+    MinimumPasswordLength: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(6).annotate({
+          expected: "a value greater than or equal to 6",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(128).annotate({
+          expected: "a value less than or equal to 128",
+        }),
+      ),
     ),
-  ),
-  RequireSymbols: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  RequireNumbers: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  RequireUppercaseCharacters: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  RequireLowercaseCharacters: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  AllowUsersToChangePassword: Schema.optionalKey(
-    Schema.Boolean.annotate({ default: false }),
-  ),
-  MaxPasswordAge: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(1095).annotate({
-        expected: "a value less than or equal to 1095",
-      }),
+    RequireSymbols: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
     ),
-  ),
-  PasswordReusePrevention: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(24).annotate({
-        expected: "a value less than or equal to 24",
-      }),
+    RequireNumbers: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
     ),
-  ),
-  HardExpiry: Schema.optionalKey(Schema.Boolean),
-});
+    RequireUppercaseCharacters: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    RequireLowercaseCharacters: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    AllowUsersToChangePassword: Schema.optionalKey(
+      Schema.Boolean.annotate({ default: false }),
+    ),
+    MaxPasswordAge: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(1095).annotate({
+          expected: "a value less than or equal to 1095",
+        }),
+      ),
+    ),
+    PasswordReusePrevention: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(24).annotate({
+          expected: "a value less than or equal to 24",
+        }),
+      ),
+    ),
+    HardExpiry: Schema.optionalKey(Schema.Boolean),
+  }),
+);
 
 export type UpdateAssumeRolePolicyRequest = {
   readonly RoleName: string;
@@ -12719,16 +13403,20 @@ export const UpdateOpenIDConnectProviderThumbprintRequest = Schema.Struct({
       expected: "a string with at most 2048 code points",
     }),
   ),
-  ThumbprintList: Schema.Array(
-    Schema.String.check(
-      Schema.isMinCodePoints(40).annotate({
-        expected: "a string with at least 40 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(40).annotate({
-        expected: "a string with at most 40 code points",
-      }),
+  ThumbprintList: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinCodePoints(40).annotate({
+          expected: "a string with at least 40 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(40).annotate({
+          expected: "a string with at most 40 code points",
+        }),
+      ),
     ),
+    "member",
+    true,
   ),
 });
 
@@ -12843,9 +13531,9 @@ export const UpdateRoleDescriptionRequest = Schema.Struct({
 
 export type UpdateRoleDescriptionResponse = { readonly Role?: Role };
 
-export const UpdateRoleDescriptionResponse = Schema.Struct({
-  Role: Schema.optionalKey(Role),
-});
+export const UpdateRoleDescriptionResponse = awsXmlStruct(
+  Schema.Struct({ Role: Schema.optionalKey(Role) }),
+);
 
 export type UpdateSAMLProviderRequest = {
   readonly SAMLMetadataDocument?: string;
@@ -12922,19 +13610,21 @@ export const UpdateSAMLProviderRequest = Schema.Struct({
 
 export type UpdateSAMLProviderResponse = { readonly SAMLProviderArn?: string };
 
-export const UpdateSAMLProviderResponse = Schema.Struct({
-  SAMLProviderArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
+export const UpdateSAMLProviderResponse = awsXmlStruct(
+  Schema.Struct({
+    SAMLProviderArn: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
     ),
-  ),
-});
+  }),
+);
 
 export type UpdateSSHPublicKeyRequest = {
   readonly UserName: string;
@@ -13233,21 +13923,21 @@ export type UploadSSHPublicKeyResponse = {
   readonly SSHPublicKey?: SSHPublicKey;
 };
 
-export const UploadSSHPublicKeyResponse = Schema.Struct({
-  SSHPublicKey: Schema.optionalKey(SSHPublicKey),
-});
+export const UploadSSHPublicKeyResponse = awsXmlStruct(
+  Schema.Struct({ SSHPublicKey: Schema.optionalKey(SSHPublicKey) }),
+);
 
 export type DuplicateSSHPublicKeyException = { readonly message?: string };
 
-export const DuplicateSSHPublicKeyException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const DuplicateSSHPublicKeyException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InvalidPublicKeyException = { readonly message?: string };
 
-export const InvalidPublicKeyException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidPublicKeyException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type UploadServerCertificateRequest = {
   readonly Path?: string;
@@ -13358,17 +14048,21 @@ export const UploadServerCertificateRequest = Schema.Struct({
       ),
   ),
   Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    awsXmlList(
+      Schema.Array(Tag)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(50).annotate({
+            expected: "a value with a length of at most 50",
+          }),
+        ),
+      "member",
+      true,
+    ),
   ),
 });
 
@@ -13377,34 +14071,40 @@ export type UploadServerCertificateResponse = {
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const UploadServerCertificateResponse = Schema.Struct({
-  ServerCertificateMetadata: Schema.optionalKey(ServerCertificateMetadata),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
+export const UploadServerCertificateResponse = awsXmlStruct(
+  Schema.Struct({
+    ServerCertificateMetadata: Schema.optionalKey(ServerCertificateMetadata),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag)
+          .check(
+            Schema.isMinLength(0).annotate({
+              expected: "a value with a length of at least 0",
+            }),
+          )
+          .check(
+            Schema.isMaxLength(50).annotate({
+              expected: "a value with a length of at most 50",
+            }),
+          ),
+        "member",
+        true,
       ),
-  ),
-});
+    ),
+  }),
+);
 
 export type KeyPairMismatchException = { readonly message?: string };
 
-export const KeyPairMismatchException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const KeyPairMismatchException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type MalformedCertificateException = { readonly message?: string };
 
-export const MalformedCertificateException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const MalformedCertificateException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type UploadSigningCertificateRequest = {
   readonly UserName?: string;
@@ -13459,12 +14159,12 @@ export const UploadSigningCertificateResponse = Schema.Struct({
 
 export type DuplicateCertificateException = { readonly message?: string };
 
-export const DuplicateCertificateException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const DuplicateCertificateException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InvalidCertificateException = { readonly message?: string };
 
-export const InvalidCertificateException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidCertificateException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);

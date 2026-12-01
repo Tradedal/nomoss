@@ -166,23 +166,21 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         output: ts.Expression,
         names: Readonly<Record<string, string>>,
         prefix: Option.Option<XmlPrefixHeaders>,
-      ) => {
-        const members = Record.keys(names);
-        const pick = call(access(access("Fx", "Struct"), "pick"), [
-          strings(members),
-        ]);
-        const selected = call(access(output, "mapFields"), [pick]);
-        const ordinary = call(access(selected, "pipe"), [
-          call(access(effectSchema, "encodeKeys"), [jsonExpression(names)]),
-        ]);
+      ) =>
+        Option.match(prefix, {
+          onNone: () => {
+            const pick = call(access(access("Fx", "Struct"), "pick"), [
+              strings(Record.keys(names)),
+            ]);
+            const selected = call(access(output, "mapFields"), [pick]);
+            const ordinary = call(access(selected, "pipe"), [
+              call(access(effectSchema, "encodeKeys"), [jsonExpression(names)]),
+            ]);
 
-        return Option.match(prefix, {
-          onNone: () =>
-            call(access(effectSchema, "toCodecStringTree"), [ordinary]),
-          onSome: (binding) =>
-            operations.prefixHeaders(output, ordinary, members, binding),
+            return call(access(effectSchema, "toCodecStringTree"), [ordinary]);
+          },
+          onSome: (binding) => operations.prefixHeaders(output, names, binding),
         });
-      };
 
       /**
        * The bodylessResponse helper reads only the headers of a response such

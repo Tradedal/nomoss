@@ -32,17 +32,39 @@ const Tag = Schema.Struct({
   Key: Schema.String,
 }).annotate({ identifier: "Tag" });
 
-export interface AWSCertificateProps {
+interface ResourceInputProperties {
   readonly CertificateAuthorityArn?: string;
   readonly CertificateExport?: string;
-  readonly DomainValidationOptions?: ReadonlyArray<DomainValidationOption>;
+  readonly DomainValidationOptions?: globalThis.ReadonlyArray<DomainValidationOption>;
   readonly CertificateTransparencyLoggingPreference?: string;
   readonly DomainName: string;
   readonly ValidationMethod?: string;
-  readonly SubjectAlternativeNames?: ReadonlyArray<string>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly SubjectAlternativeNames?: globalThis.ReadonlyArray<string>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly KeyAlgorithm?: string;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  CertificateAuthorityArn: Schema.optionalKey(Schema.String),
+  CertificateExport: Schema.optionalKey(Schema.String),
+  DomainValidationOptions: Schema.optionalKey(
+    Schema.Array(DomainValidationOption).check(
+      Schema.isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+  ),
+  CertificateTransparencyLoggingPreference: Schema.optionalKey(Schema.String),
+  DomainName: Schema.String,
+  ValidationMethod: Schema.optionalKey(Schema.String),
+  SubjectAlternativeNames: Schema.optionalKey(
+    Schema.Array(Schema.String).check(
+      Schema.isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+  ),
+  Tags: Schema.optionalKey(Schema.Array(Tag)),
+  KeyAlgorithm: Schema.optionalKey(Schema.String),
+});
+
+export type AWSCertificateProps = ResourceInputProperties;
 
 export const AWSCertificateResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
@@ -67,25 +89,7 @@ export const AWSCertificateResourceSchema = ResourceSchemaAnnotationSchema.make(
 );
 
 export const AWSCertificatePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    CertificateAuthorityArn: Schema.optionalKey(Schema.String),
-    CertificateExport: Schema.optionalKey(Schema.String),
-    DomainValidationOptions: Schema.optionalKey(
-      Schema.Array(DomainValidationOption).check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-    ),
-    CertificateTransparencyLoggingPreference: Schema.optionalKey(Schema.String),
-    DomainName: Schema.String,
-    ValidationMethod: Schema.optionalKey(Schema.String),
-    SubjectAlternativeNames: Schema.optionalKey(
-      Schema.Array(Schema.String).check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-    ),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    KeyAlgorithm: Schema.optionalKey(Schema.String),
-  }),
+  ResourceInputProperties,
   AWSCertificateResourceSchema,
 );
 
@@ -97,37 +101,9 @@ export const AWSCertificateOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
 });
 
-export interface AWSCertificateRequest {
-  readonly CertificateAuthorityArn?: string;
-  readonly CertificateExport?: string;
-  readonly DomainValidationOptions?: ReadonlyArray<DomainValidationOption>;
-  readonly CertificateTransparencyLoggingPreference?: string;
-  readonly DomainName: string;
-  readonly ValidationMethod?: string;
-  readonly SubjectAlternativeNames?: ReadonlyArray<string>;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly KeyAlgorithm?: string;
-}
+export type AWSCertificateRequest = ResourceInputProperties;
 
-export const AWSCertificateRequestSchema = Schema.Struct({
-  CertificateAuthorityArn: Schema.optionalKey(Schema.String),
-  CertificateExport: Schema.optionalKey(Schema.String),
-  DomainValidationOptions: Schema.optionalKey(
-    Schema.Array(DomainValidationOption).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  CertificateTransparencyLoggingPreference: Schema.optionalKey(Schema.String),
-  DomainName: Schema.String,
-  ValidationMethod: Schema.optionalKey(Schema.String),
-  SubjectAlternativeNames: Schema.optionalKey(
-    Schema.Array(Schema.String).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-  KeyAlgorithm: Schema.optionalKey(Schema.String),
-});
+export const AWSCertificateRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSCertificateRelationshipIssues array lists inputs that can use several outputs

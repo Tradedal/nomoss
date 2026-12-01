@@ -12,7 +12,7 @@ import {
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
 interface CachingConfig {
-  readonly CachingKeys?: ReadonlyArray<string>;
+  readonly CachingKeys?: globalThis.ReadonlyArray<string>;
   readonly Ttl: number;
 }
 
@@ -34,7 +34,7 @@ const CachingConfig = Schema.Struct({
 });
 
 interface PipelineConfig {
-  readonly Functions?: ReadonlyArray<
+  readonly Functions?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "appsync";
@@ -113,22 +113,6 @@ const LambdaConflictHandlerConfig = Schema.Struct({
   identifier: "LambdaConflictHandlerConfig",
 });
 
-interface PipelineConfig_1 {
-  readonly Functions?: ReadonlyArray<string>;
-}
-
-const PipelineConfig_1 = Schema.Struct({
-  Functions: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description: "A list of ``Function`` objects.",
-    }),
-  ),
-}).annotate({
-  description:
-    "Use the ``PipelineConfig`` property type to specify ``PipelineConfig`` for an APSYlong resolver.\n ``PipelineConfig`` is a property of the [AWS::AppSync::Resolver](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-appsync-resolver.html) resource.",
-  identifier: "PipelineConfig_1",
-});
-
 interface SyncConfig {
   readonly ConflictHandler?: string;
   readonly ConflictDetection: string;
@@ -151,6 +135,32 @@ const SyncConfig = Schema.Struct({
   description:
     "Describes a Sync configuration for a resolver.\n Specifies which Conflict Detection strategy and Resolution strategy to use when the resolver is invoked.",
   identifier: "SyncConfig",
+});
+
+type ResourceInputAlternatives = "ENABLED" | "DISABLED";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "ENABLED",
+  "DISABLED",
+]).annotate({
+  description:
+    "Enables or disables enhanced resolver metrics for specified resolvers. Note that ``MetricsConfig`` won't be used unless the ``resolverLevelMetricsBehavior`` value is set to ``PER_RESOLVER_METRICS``. If the ``resolverLevelMetricsBehavior`` is set to ``FULL_REQUEST_RESOLVER_METRICS`` instead, ``MetricsConfig`` will be ignored. However, you can still set its value.",
+});
+
+interface PipelineConfig_1 {
+  readonly Functions?: globalThis.ReadonlyArray<string>;
+}
+
+const PipelineConfig_1 = Schema.Struct({
+  Functions: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description: "A list of ``Function`` objects.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Use the ``PipelineConfig`` property type to specify ``PipelineConfig`` for an APSYlong resolver.\n ``PipelineConfig`` is a property of the [AWS::AppSync::Resolver](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-appsync-resolver.html) resource.",
+  identifier: "PipelineConfig_1",
 });
 
 export interface AWSResolverProps {
@@ -182,7 +192,7 @@ export interface AWSResolverProps {
   readonly Runtime?: AppSyncRuntime;
   readonly SyncConfig?: SyncConfig;
   readonly TypeName: string;
-  readonly MetricsConfig?: "ENABLED" | "DISABLED";
+  readonly MetricsConfig?: ResourceInputAlternatives;
 }
 
 export const AWSResolverResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -301,12 +311,7 @@ export const AWSResolverPropsSchema = annotateResourceSchema(
     TypeName: Schema.String.annotate({
       description: "The GraphQL type that invokes this resolver.",
     }),
-    MetricsConfig: Schema.optionalKey(
-      Schema.Literals(["ENABLED", "DISABLED"]).annotate({
-        description:
-          "Enables or disables enhanced resolver metrics for specified resolvers. Note that ``MetricsConfig`` won't be used unless the ``resolverLevelMetricsBehavior`` value is set to ``PER_RESOLVER_METRICS``. If the ``resolverLevelMetricsBehavior`` is set to ``FULL_REQUEST_RESOLVER_METRICS`` instead, ``MetricsConfig`` will be ignored. However, you can still set its value.",
-      }),
-    ),
+    MetricsConfig: Schema.optionalKey(ResourceInputAlternatives),
   }),
   AWSResolverResourceSchema,
 );
@@ -336,7 +341,7 @@ export interface AWSResolverRequest {
   readonly Runtime?: AppSyncRuntime;
   readonly SyncConfig?: SyncConfig;
   readonly TypeName: string;
-  readonly MetricsConfig?: "ENABLED" | "DISABLED";
+  readonly MetricsConfig?: ResourceInputAlternatives;
 }
 
 export const AWSResolverRequestSchema = Schema.Struct({
@@ -399,12 +404,7 @@ export const AWSResolverRequestSchema = Schema.Struct({
   TypeName: Schema.String.annotate({
     description: "The GraphQL type that invokes this resolver.",
   }),
-  MetricsConfig: Schema.optionalKey(
-    Schema.Literals(["ENABLED", "DISABLED"]).annotate({
-      description:
-        "Enables or disables enhanced resolver metrics for specified resolvers. Note that ``MetricsConfig`` won't be used unless the ``resolverLevelMetricsBehavior`` value is set to ``PER_RESOLVER_METRICS``. If the ``resolverLevelMetricsBehavior`` is set to ``FULL_REQUEST_RESOLVER_METRICS`` instead, ``MetricsConfig`` will be ignored. However, you can still set its value.",
-    }),
-  ),
+  MetricsConfig: Schema.optionalKey(ResourceInputAlternatives),
 });
 
 /**

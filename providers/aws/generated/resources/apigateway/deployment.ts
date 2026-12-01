@@ -136,39 +136,6 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-interface DeploymentCanarySettings {
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string;
-  };
-  readonly PercentTraffic?: number;
-  readonly UseStageCache?: boolean;
-}
-
-const DeploymentCanarySettings = Schema.Struct({
-  StageVariableOverrides: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
-  PercentTraffic: Schema.optionalKey(
-    Schema.Number.annotate({ description: "" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ),
-  UseStageCache: Schema.optionalKey(
-    Schema.Boolean.annotate({ description: "" }),
-  ),
-}).annotate({
-  description:
-    "The ``DeploymentCanarySettings`` property type specifies settings for the canary deployment.",
-  identifier: "DeploymentCanarySettings",
-});
-
 interface StageDescription {
   readonly CacheTtlInSeconds?: number;
   readonly Description?: string;
@@ -185,11 +152,11 @@ interface StageDescription {
   readonly ThrottlingBurstLimit?: number;
   readonly CachingEnabled?: boolean;
   readonly TracingEnabled?: boolean;
-  readonly MethodSettings?: ReadonlyArray<MethodSetting>;
+  readonly MethodSettings?: globalThis.ReadonlyArray<MethodSetting>;
   readonly AccessLogSetting?: AccessLogSetting;
   readonly CacheClusterSize?: string;
   readonly MetricsEnabled?: boolean;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly CacheClusterEnabled?: boolean;
 }
 
@@ -306,6 +273,39 @@ const StageDescription = Schema.Struct({
   description:
     "``StageDescription`` is a property of the [AWS::ApiGateway::Deployment](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-deployment.html) resource that configures a deployment stage.",
   identifier: "StageDescription",
+});
+
+interface DeploymentCanarySettings {
+  readonly StageVariableOverrides?: {
+    readonly [x: string]: string;
+  };
+  readonly PercentTraffic?: number;
+  readonly UseStageCache?: boolean;
+}
+
+const DeploymentCanarySettings = Schema.Struct({
+  StageVariableOverrides: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(
+        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+          expected: "a string matching the RegExp [a-zA-Z0-9]+",
+        }),
+      ),
+      Schema.String,
+    ).annotate({ description: "" }),
+  ),
+  PercentTraffic: Schema.optionalKey(
+    Schema.Number.annotate({ description: "" }).check(
+      Schema.isFinite().annotate({ expected: "a finite number" }),
+    ),
+  ),
+  UseStageCache: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: "" }),
+  ),
+}).annotate({
+  description:
+    "The ``DeploymentCanarySettings`` property type specifies settings for the canary deployment.",
+  identifier: "DeploymentCanarySettings",
 });
 
 export interface AWSDeploymentProps {

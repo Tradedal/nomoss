@@ -11,6 +11,10 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives = "EVENTUAL" | "STRONG";
+
+const ResourceInputAlternatives = Schema.Literals(["EVENTUAL", "STRONG"]);
+
 interface SSESpecification {
   readonly SSEEnabled: boolean;
   readonly SSEType?: string;
@@ -70,6 +74,14 @@ const WarmThroughput = Schema.Union([
   }),
 ]).annotate({ identifier: "WarmThroughput" });
 
+type ResourceInputAlternatives_1 = string | string | string;
+
+const ResourceInputAlternatives_1 = Schema.Union([
+  Schema.String,
+  Schema.String,
+  Schema.String,
+]);
+
 interface ReplicaSSESpecification {
   readonly KMSMasterKeyId:
     | ResourceEntity<{
@@ -77,9 +89,7 @@ interface ReplicaSSESpecification {
         readonly service: "kms";
         readonly resource: "alias";
       }>
-    | string
-    | string
-    | string;
+    | ResourceInputAlternatives_1;
 }
 
 const ReplicaSSESpecification = Schema.Struct({
@@ -102,7 +112,7 @@ const ReplicaSSESpecification = Schema.Struct({
         },
       ).annotate({ expected: "ResourceEntity" }),
     ]),
-    Schema.Union([Schema.String, Schema.String, Schema.String]),
+    ResourceInputAlternatives_1,
   ]),
 }).annotate({ identifier: "ReplicaSSESpecification" });
 
@@ -129,6 +139,10 @@ const ContributorInsightsSpecification = Schema.Struct({
   ),
   Enabled: Schema.Boolean,
 }).annotate({ identifier: "ContributorInsightsSpecification" });
+
+type ResourceInputAlternatives_2 = "ENABLED" | "DISABLED";
+
+const ResourceInputAlternatives_2 = Schema.Literals(["ENABLED", "DISABLED"]);
 
 type PointInTimeRecoverySpecification =
   | {
@@ -188,6 +202,14 @@ const ResourcePolicy = Schema.Struct({
   ),
 }).annotate({ identifier: "ResourcePolicy" });
 
+interface ReplicaStreamSpecification {
+  readonly ResourcePolicy: ResourcePolicy;
+}
+
+const ReplicaStreamSpecification = Schema.Struct({
+  ResourcePolicy: ResourcePolicy,
+}).annotate({ identifier: "ReplicaStreamSpecification" });
+
 interface TargetTrackingScalingPolicyConfiguration {
   readonly ScaleOutCooldown?: number;
   readonly TargetValue: number;
@@ -216,6 +238,53 @@ const TargetTrackingScalingPolicyConfiguration = Schema.Struct({
   ),
 }).annotate({ identifier: "TargetTrackingScalingPolicyConfiguration" });
 
+interface CapacityAutoScalingSettings {
+  readonly MinCapacity: number;
+  readonly SeedCapacity?: number;
+  readonly TargetTrackingScalingPolicyConfiguration: TargetTrackingScalingPolicyConfiguration;
+  readonly MaxCapacity: number;
+}
+
+const CapacityAutoScalingSettings = Schema.Struct({
+  MinCapacity: Schema.Int.check(
+    Schema.isGreaterThanOrEqualTo(1).annotate({
+      expected: "a value greater than or equal to 1",
+    }),
+  ),
+  SeedCapacity: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ),
+  ),
+  TargetTrackingScalingPolicyConfiguration:
+    TargetTrackingScalingPolicyConfiguration,
+  MaxCapacity: Schema.Int.check(
+    Schema.isGreaterThanOrEqualTo(1).annotate({
+      expected: "a value greater than or equal to 1",
+    }),
+  ),
+}).annotate({ identifier: "CapacityAutoScalingSettings" });
+
+interface ReadProvisionedThroughputSettings {
+  readonly ReadCapacityUnits?: number;
+  readonly ReadCapacityAutoScalingSettings?: CapacityAutoScalingSettings;
+}
+
+const ReadProvisionedThroughputSettings = Schema.Struct({
+  ReadCapacityUnits: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ),
+  ),
+  ReadCapacityAutoScalingSettings: Schema.optionalKey(
+    CapacityAutoScalingSettings,
+  ),
+}).annotate({ identifier: "ReadProvisionedThroughputSettings" });
+
 interface ReadOnDemandThroughputSettings {
   readonly MaxReadRequestUnits?: number;
 }
@@ -230,6 +299,41 @@ const ReadOnDemandThroughputSettings = Schema.Struct({
   ),
 }).annotate({ identifier: "ReadOnDemandThroughputSettings" });
 
+interface ReplicaGlobalSecondaryIndexSpecification {
+  readonly IndexName: string;
+  readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
+  readonly ReadProvisionedThroughputSettings?: ReadProvisionedThroughputSettings;
+  readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
+}
+
+const ReplicaGlobalSecondaryIndexSpecification = Schema.Struct({
+  IndexName: Schema.String.check(
+    Schema.isMinCodePoints(3).annotate({
+      expected: "a string with at least 3 code points",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(255).annotate({
+      expected: "a string with at most 255 code points",
+    }),
+  ),
+  ContributorInsightsSpecification: Schema.optionalKey(
+    ContributorInsightsSpecification,
+  ),
+  ReadProvisionedThroughputSettings: Schema.optionalKey(
+    ReadProvisionedThroughputSettings,
+  ),
+  ReadOnDemandThroughputSettings: Schema.optionalKey(
+    ReadOnDemandThroughputSettings,
+  ),
+}).annotate({ identifier: "ReplicaGlobalSecondaryIndexSpecification" });
+
+type ResourceInputItems =
+  globalThis.ReadonlyArray<ReplicaGlobalSecondaryIndexSpecification>;
+
+const ResourceInputItems = Schema.Array(
+  ReplicaGlobalSecondaryIndexSpecification,
+).check(Schema.isUnique().annotate({ expected: "an array with unique items" }));
+
 interface Tag {
   readonly Value: string;
   readonly Key: string;
@@ -239,6 +343,66 @@ const Tag = Schema.Struct({
   Value: Schema.String,
   Key: Schema.String,
 }).annotate({ identifier: "Tag" });
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_1 = Schema.Array(Tag).check(
+  Schema.isUnique().annotate({ expected: "an array with unique items" }),
+);
+
+interface ReplicaSpecification {
+  readonly SSESpecification?: ReplicaSSESpecification;
+  readonly KinesisStreamSpecification?: KinesisStreamSpecification;
+  readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
+  readonly GlobalTableSettingsReplicationMode?: ResourceInputAlternatives_2;
+  readonly PointInTimeRecoverySpecification?: PointInTimeRecoverySpecification;
+  readonly ReplicaStreamSpecification?: ReplicaStreamSpecification;
+  readonly GlobalSecondaryIndexes?: ResourceInputItems;
+  readonly Region: string;
+  readonly ResourcePolicy?: ResourcePolicy;
+  readonly ReadProvisionedThroughputSettings?: ReadProvisionedThroughputSettings;
+  readonly TableClass?: string;
+  readonly DeletionProtectionEnabled?: boolean;
+  readonly Tags?: ResourceInputItems_1;
+  readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
+}
+
+const ReplicaSpecification = Schema.Struct({
+  SSESpecification: Schema.optionalKey(ReplicaSSESpecification),
+  KinesisStreamSpecification: Schema.optionalKey(KinesisStreamSpecification),
+  ContributorInsightsSpecification: Schema.optionalKey(
+    ContributorInsightsSpecification,
+  ),
+  GlobalTableSettingsReplicationMode: Schema.optionalKey(
+    ResourceInputAlternatives_2,
+  ),
+  PointInTimeRecoverySpecification: Schema.optionalKey(
+    PointInTimeRecoverySpecification,
+  ),
+  ReplicaStreamSpecification: Schema.optionalKey(ReplicaStreamSpecification),
+  GlobalSecondaryIndexes: Schema.optionalKey(ResourceInputItems),
+  Region: Schema.String,
+  ResourcePolicy: Schema.optionalKey(ResourcePolicy),
+  ReadProvisionedThroughputSettings: Schema.optionalKey(
+    ReadProvisionedThroughputSettings,
+  ),
+  TableClass: Schema.optionalKey(Schema.String),
+  DeletionProtectionEnabled: Schema.optionalKey(Schema.Boolean),
+  Tags: Schema.optionalKey(ResourceInputItems_1),
+  ReadOnDemandThroughputSettings: Schema.optionalKey(
+    ReadOnDemandThroughputSettings,
+  ),
+}).annotate({ identifier: "ReplicaSpecification" });
+
+interface WriteProvisionedThroughputSettings {
+  readonly WriteCapacityAutoScalingSettings?: CapacityAutoScalingSettings;
+}
+
+const WriteProvisionedThroughputSettings = Schema.Struct({
+  WriteCapacityAutoScalingSettings: Schema.optionalKey(
+    CapacityAutoScalingSettings,
+  ),
+}).annotate({ identifier: "WriteProvisionedThroughputSettings" });
 
 interface WriteOnDemandThroughputSettings {
   readonly MaxWriteRequestUnits?: number;
@@ -262,6 +426,23 @@ const GlobalTableWitness = Schema.Struct({
   Region: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "GlobalTableWitness" });
 
+type ResourceInputItems_2 = globalThis.ReadonlyArray<GlobalTableWitness>;
+
+const ResourceInputItems_2 = Schema.Array(GlobalTableWitness)
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(1).annotate({
+      expected: "a value with a length of at most 1",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface AttributeDefinition {
   readonly AttributeType: string;
   readonly AttributeName: string;
@@ -280,8 +461,20 @@ const AttributeDefinition = Schema.Struct({
   ),
 }).annotate({ identifier: "AttributeDefinition" });
 
+type ResourceInputItems_3 = globalThis.ReadonlyArray<AttributeDefinition>;
+
+const ResourceInputItems_3 = Schema.Array(AttributeDefinition)
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface Projection {
-  readonly NonKeyAttributes?: ReadonlyArray<string>;
+  readonly NonKeyAttributes?: globalThis.ReadonlyArray<string>;
   readonly ProjectionType?: string;
 }
 
@@ -332,149 +525,10 @@ const GlobalReadProvisionedThroughputSettings = Schema.Struct({
   ),
 }).annotate({ identifier: "GlobalReadProvisionedThroughputSettings" });
 
-interface TimeToLiveSpecification {
-  readonly Enabled: boolean;
-  readonly AttributeName?: string;
-}
-
-const TimeToLiveSpecification = Schema.Struct({
-  Enabled: Schema.Boolean,
-  AttributeName: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "TimeToLiveSpecification" });
-
-interface ReplicaSSESpecification_1 {
-  readonly KMSMasterKeyId: string | string | string;
-}
-
-const ReplicaSSESpecification_1 = Schema.Struct({
-  KMSMasterKeyId: Schema.Union([Schema.String, Schema.String, Schema.String]),
-}).annotate({ identifier: "ReplicaSSESpecification_1" });
-
-interface ReplicaStreamSpecification {
-  readonly ResourcePolicy: ResourcePolicy;
-}
-
-const ReplicaStreamSpecification = Schema.Struct({
-  ResourcePolicy: ResourcePolicy,
-}).annotate({ identifier: "ReplicaStreamSpecification" });
-
-interface CapacityAutoScalingSettings {
-  readonly MinCapacity: number;
-  readonly SeedCapacity?: number;
-  readonly TargetTrackingScalingPolicyConfiguration: TargetTrackingScalingPolicyConfiguration;
-  readonly MaxCapacity: number;
-}
-
-const CapacityAutoScalingSettings = Schema.Struct({
-  MinCapacity: Schema.Int.check(
-    Schema.isGreaterThanOrEqualTo(1).annotate({
-      expected: "a value greater than or equal to 1",
-    }),
-  ),
-  SeedCapacity: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ),
-  ),
-  TargetTrackingScalingPolicyConfiguration:
-    TargetTrackingScalingPolicyConfiguration,
-  MaxCapacity: Schema.Int.check(
-    Schema.isGreaterThanOrEqualTo(1).annotate({
-      expected: "a value greater than or equal to 1",
-    }),
-  ),
-}).annotate({ identifier: "CapacityAutoScalingSettings" });
-
-interface LocalSecondaryIndex {
-  readonly IndexName: string;
-  readonly Projection: Projection;
-  readonly KeySchema: ReadonlyArray<KeySchema>;
-}
-
-const LocalSecondaryIndex = Schema.Struct({
-  IndexName: Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  Projection: Projection,
-  KeySchema: Schema.Array(KeySchema)
-    .check(
-      Schema.isMaxLength(2).annotate({
-        expected: "a value with a length of at most 2",
-      }),
-    )
-    .check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-}).annotate({ identifier: "LocalSecondaryIndex" });
-
-interface ReadProvisionedThroughputSettings {
-  readonly ReadCapacityUnits?: number;
-  readonly ReadCapacityAutoScalingSettings?: CapacityAutoScalingSettings;
-}
-
-const ReadProvisionedThroughputSettings = Schema.Struct({
-  ReadCapacityUnits: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ),
-  ),
-  ReadCapacityAutoScalingSettings: Schema.optionalKey(
-    CapacityAutoScalingSettings,
-  ),
-}).annotate({ identifier: "ReadProvisionedThroughputSettings" });
-
-interface WriteProvisionedThroughputSettings {
-  readonly WriteCapacityAutoScalingSettings?: CapacityAutoScalingSettings;
-}
-
-const WriteProvisionedThroughputSettings = Schema.Struct({
-  WriteCapacityAutoScalingSettings: Schema.optionalKey(
-    CapacityAutoScalingSettings,
-  ),
-}).annotate({ identifier: "WriteProvisionedThroughputSettings" });
-
-interface ReplicaGlobalSecondaryIndexSpecification {
-  readonly IndexName: string;
-  readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
-  readonly ReadProvisionedThroughputSettings?: ReadProvisionedThroughputSettings;
-  readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
-}
-
-const ReplicaGlobalSecondaryIndexSpecification = Schema.Struct({
-  IndexName: Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
-  ),
-  ContributorInsightsSpecification: Schema.optionalKey(
-    ContributorInsightsSpecification,
-  ),
-  ReadProvisionedThroughputSettings: Schema.optionalKey(
-    ReadProvisionedThroughputSettings,
-  ),
-  ReadOnDemandThroughputSettings: Schema.optionalKey(
-    ReadOnDemandThroughputSettings,
-  ),
-}).annotate({ identifier: "ReplicaGlobalSecondaryIndexSpecification" });
-
 interface GlobalSecondaryIndex {
   readonly IndexName: string;
   readonly Projection: Projection;
-  readonly KeySchema: ReadonlyArray<KeySchema>;
+  readonly KeySchema: globalThis.ReadonlyArray<KeySchema>;
   readonly WarmThroughput?: WarmThroughput;
   readonly ReadProvisionedThroughputSettings?: GlobalReadProvisionedThroughputSettings;
   readonly WriteProvisionedThroughputSettings?: WriteProvisionedThroughputSettings;
@@ -522,72 +576,95 @@ const GlobalSecondaryIndex = Schema.Struct({
   ),
 }).annotate({ identifier: "GlobalSecondaryIndex" });
 
-interface ReplicaSpecification {
-  readonly SSESpecification?: ReplicaSSESpecification;
-  readonly KinesisStreamSpecification?: KinesisStreamSpecification;
-  readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
-  readonly GlobalTableSettingsReplicationMode?: "ENABLED" | "DISABLED";
-  readonly PointInTimeRecoverySpecification?: PointInTimeRecoverySpecification;
-  readonly ReplicaStreamSpecification?: ReplicaStreamSpecification;
-  readonly GlobalSecondaryIndexes?: ReadonlyArray<ReplicaGlobalSecondaryIndexSpecification>;
-  readonly Region: string;
-  readonly ResourcePolicy?: ResourcePolicy;
-  readonly ReadProvisionedThroughputSettings?: ReadProvisionedThroughputSettings;
-  readonly TableClass?: string;
-  readonly DeletionProtectionEnabled?: boolean;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
+type ResourceInputItems_4 = globalThis.ReadonlyArray<GlobalSecondaryIndex>;
+
+const ResourceInputItems_4 = Schema.Array(GlobalSecondaryIndex).check(
+  Schema.isUnique().annotate({ expected: "an array with unique items" }),
+);
+
+type ResourceInputItems_5 = globalThis.ReadonlyArray<KeySchema>;
+
+const ResourceInputItems_5 = Schema.Array(KeySchema)
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(2).annotate({
+      expected: "a value with a length of at most 2",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+interface LocalSecondaryIndex {
+  readonly IndexName: string;
+  readonly Projection: Projection;
+  readonly KeySchema: globalThis.ReadonlyArray<KeySchema>;
 }
 
-const ReplicaSpecification = Schema.Struct({
-  SSESpecification: Schema.optionalKey(ReplicaSSESpecification),
-  KinesisStreamSpecification: Schema.optionalKey(KinesisStreamSpecification),
-  ContributorInsightsSpecification: Schema.optionalKey(
-    ContributorInsightsSpecification,
+const LocalSecondaryIndex = Schema.Struct({
+  IndexName: Schema.String.check(
+    Schema.isMinCodePoints(3).annotate({
+      expected: "a string with at least 3 code points",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(255).annotate({
+      expected: "a string with at most 255 code points",
+    }),
   ),
-  GlobalTableSettingsReplicationMode: Schema.optionalKey(
-    Schema.Literals(["ENABLED", "DISABLED"]),
-  ),
-  PointInTimeRecoverySpecification: Schema.optionalKey(
-    PointInTimeRecoverySpecification,
-  ),
-  ReplicaStreamSpecification: Schema.optionalKey(ReplicaStreamSpecification),
-  GlobalSecondaryIndexes: Schema.optionalKey(
-    Schema.Array(ReplicaGlobalSecondaryIndexSpecification).check(
+  Projection: Projection,
+  KeySchema: Schema.Array(KeySchema)
+    .check(
+      Schema.isMaxLength(2).annotate({
+        expected: "a value with a length of at most 2",
+      }),
+    )
+    .check(
       Schema.isUnique().annotate({ expected: "an array with unique items" }),
     ),
-  ),
-  Region: Schema.String,
-  ResourcePolicy: Schema.optionalKey(ResourcePolicy),
-  ReadProvisionedThroughputSettings: Schema.optionalKey(
-    ReadProvisionedThroughputSettings,
-  ),
-  TableClass: Schema.optionalKey(Schema.String),
-  DeletionProtectionEnabled: Schema.optionalKey(Schema.Boolean),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  ReadOnDemandThroughputSettings: Schema.optionalKey(
-    ReadOnDemandThroughputSettings,
-  ),
-}).annotate({ identifier: "ReplicaSpecification" });
+}).annotate({ identifier: "LocalSecondaryIndex" });
+
+type ResourceInputItems_6 = globalThis.ReadonlyArray<LocalSecondaryIndex>;
+
+const ResourceInputItems_6 = Schema.Array(LocalSecondaryIndex).check(
+  Schema.isUnique().annotate({ expected: "an array with unique items" }),
+);
+
+interface TimeToLiveSpecification {
+  readonly Enabled: boolean;
+  readonly AttributeName?: string;
+}
+
+const TimeToLiveSpecification = Schema.Struct({
+  Enabled: Schema.Boolean,
+  AttributeName: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "TimeToLiveSpecification" });
+
+interface ReplicaSSESpecification_1 {
+  readonly KMSMasterKeyId: ResourceInputAlternatives_1;
+}
+
+const ReplicaSSESpecification_1 = Schema.Struct({
+  KMSMasterKeyId: ResourceInputAlternatives_1,
+}).annotate({ identifier: "ReplicaSSESpecification_1" });
 
 interface ReplicaSpecification_1 {
   readonly SSESpecification?: ReplicaSSESpecification_1;
   readonly KinesisStreamSpecification?: KinesisStreamSpecification;
   readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
-  readonly GlobalTableSettingsReplicationMode?: "ENABLED" | "DISABLED";
+  readonly GlobalTableSettingsReplicationMode?: ResourceInputAlternatives_2;
   readonly PointInTimeRecoverySpecification?: PointInTimeRecoverySpecification;
   readonly ReplicaStreamSpecification?: ReplicaStreamSpecification;
-  readonly GlobalSecondaryIndexes?: ReadonlyArray<ReplicaGlobalSecondaryIndexSpecification>;
+  readonly GlobalSecondaryIndexes?: ResourceInputItems;
   readonly Region: string;
   readonly ResourcePolicy?: ResourcePolicy;
   readonly ReadProvisionedThroughputSettings?: ReadProvisionedThroughputSettings;
   readonly TableClass?: string;
   readonly DeletionProtectionEnabled?: boolean;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
 }
 
@@ -598,17 +675,13 @@ const ReplicaSpecification_1 = Schema.Struct({
     ContributorInsightsSpecification,
   ),
   GlobalTableSettingsReplicationMode: Schema.optionalKey(
-    Schema.Literals(["ENABLED", "DISABLED"]),
+    ResourceInputAlternatives_2,
   ),
   PointInTimeRecoverySpecification: Schema.optionalKey(
     PointInTimeRecoverySpecification,
   ),
   ReplicaStreamSpecification: Schema.optionalKey(ReplicaStreamSpecification),
-  GlobalSecondaryIndexes: Schema.optionalKey(
-    Schema.Array(ReplicaGlobalSecondaryIndexSpecification).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
+  GlobalSecondaryIndexes: Schema.optionalKey(ResourceInputItems),
   Region: Schema.String,
   ResourcePolicy: Schema.optionalKey(ResourcePolicy),
   ReadProvisionedThroughputSettings: Schema.optionalKey(
@@ -616,32 +689,28 @@ const ReplicaSpecification_1 = Schema.Struct({
   ),
   TableClass: Schema.optionalKey(Schema.String),
   DeletionProtectionEnabled: Schema.optionalKey(Schema.Boolean),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_1),
   ReadOnDemandThroughputSettings: Schema.optionalKey(
     ReadOnDemandThroughputSettings,
   ),
 }).annotate({ identifier: "ReplicaSpecification_1" });
 
 export interface AWSGlobalTableProps {
-  readonly MultiRegionConsistency?: "EVENTUAL" | "STRONG";
+  readonly MultiRegionConsistency?: ResourceInputAlternatives;
   readonly SSESpecification?: SSESpecification;
   readonly StreamSpecification?: StreamSpecification;
   readonly WarmThroughput?: WarmThroughput;
-  readonly Replicas: ReadonlyArray<ReplicaSpecification>;
+  readonly Replicas: globalThis.ReadonlyArray<ReplicaSpecification>;
   readonly WriteProvisionedThroughputSettings?: WriteProvisionedThroughputSettings;
   readonly GlobalTableSourceArn?: string;
   readonly WriteOnDemandThroughputSettings?: WriteOnDemandThroughputSettings;
-  readonly GlobalTableWitnesses?: ReadonlyArray<GlobalTableWitness>;
+  readonly GlobalTableWitnesses?: ResourceInputItems_2;
   readonly TableName?: string;
-  readonly AttributeDefinitions?: ReadonlyArray<AttributeDefinition>;
+  readonly AttributeDefinitions?: ResourceInputItems_3;
   readonly BillingMode?: string;
-  readonly GlobalSecondaryIndexes?: ReadonlyArray<GlobalSecondaryIndex>;
-  readonly KeySchema?: ReadonlyArray<KeySchema>;
-  readonly LocalSecondaryIndexes?: ReadonlyArray<LocalSecondaryIndex>;
+  readonly GlobalSecondaryIndexes?: ResourceInputItems_4;
+  readonly KeySchema?: ResourceInputItems_5;
+  readonly LocalSecondaryIndexes?: ResourceInputItems_6;
   readonly ReadProvisionedThroughputSettings?: GlobalReadProvisionedThroughputSettings;
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
   readonly TimeToLiveSpecification?: TimeToLiveSpecification;
@@ -664,9 +733,7 @@ export const AWSGlobalTableResourceSchema = ResourceSchemaAnnotationSchema.make(
 
 export const AWSGlobalTablePropsSchema = annotateResourceSchema(
   Schema.Struct({
-    MultiRegionConsistency: Schema.optionalKey(
-      Schema.Literals(["EVENTUAL", "STRONG"]),
-    ),
+    MultiRegionConsistency: Schema.optionalKey(ResourceInputAlternatives),
     SSESpecification: Schema.optionalKey(SSESpecification),
     StreamSpecification: Schema.optionalKey(StreamSpecification),
     WarmThroughput: Schema.optionalKey(WarmThroughput),
@@ -686,67 +753,13 @@ export const AWSGlobalTablePropsSchema = annotateResourceSchema(
     WriteOnDemandThroughputSettings: Schema.optionalKey(
       WriteOnDemandThroughputSettings,
     ),
-    GlobalTableWitnesses: Schema.optionalKey(
-      Schema.Array(GlobalTableWitness)
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    GlobalTableWitnesses: Schema.optionalKey(ResourceInputItems_2),
     TableName: Schema.optionalKey(Schema.String),
-    AttributeDefinitions: Schema.optionalKey(
-      Schema.Array(AttributeDefinition)
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    AttributeDefinitions: Schema.optionalKey(ResourceInputItems_3),
     BillingMode: Schema.optionalKey(Schema.String),
-    GlobalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(GlobalSecondaryIndex).check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-    ),
-    KeySchema: Schema.optionalKey(
-      Schema.Array(KeySchema)
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(2).annotate({
-            expected: "a value with a length of at most 2",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
-    LocalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(LocalSecondaryIndex).check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-    ),
+    GlobalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_4),
+    KeySchema: Schema.optionalKey(ResourceInputItems_5),
+    LocalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_6),
     ReadProvisionedThroughputSettings: Schema.optionalKey(
       GlobalReadProvisionedThroughputSettings,
     ),
@@ -773,30 +786,28 @@ export const AWSGlobalTableOutputsSchema = Schema.Struct({
 });
 
 export interface AWSGlobalTableRequest {
-  readonly MultiRegionConsistency?: "EVENTUAL" | "STRONG";
+  readonly MultiRegionConsistency?: ResourceInputAlternatives;
   readonly SSESpecification?: SSESpecification;
   readonly StreamSpecification?: StreamSpecification;
   readonly WarmThroughput?: WarmThroughput;
-  readonly Replicas: ReadonlyArray<ReplicaSpecification_1>;
+  readonly Replicas: globalThis.ReadonlyArray<ReplicaSpecification_1>;
   readonly WriteProvisionedThroughputSettings?: WriteProvisionedThroughputSettings;
   readonly GlobalTableSourceArn?: string;
   readonly WriteOnDemandThroughputSettings?: WriteOnDemandThroughputSettings;
-  readonly GlobalTableWitnesses?: ReadonlyArray<GlobalTableWitness>;
+  readonly GlobalTableWitnesses?: ResourceInputItems_2;
   readonly TableName?: string;
-  readonly AttributeDefinitions?: ReadonlyArray<AttributeDefinition>;
+  readonly AttributeDefinitions?: ResourceInputItems_3;
   readonly BillingMode?: string;
-  readonly GlobalSecondaryIndexes?: ReadonlyArray<GlobalSecondaryIndex>;
-  readonly KeySchema?: ReadonlyArray<KeySchema>;
-  readonly LocalSecondaryIndexes?: ReadonlyArray<LocalSecondaryIndex>;
+  readonly GlobalSecondaryIndexes?: ResourceInputItems_4;
+  readonly KeySchema?: ResourceInputItems_5;
+  readonly LocalSecondaryIndexes?: ResourceInputItems_6;
   readonly ReadProvisionedThroughputSettings?: GlobalReadProvisionedThroughputSettings;
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
   readonly TimeToLiveSpecification?: TimeToLiveSpecification;
 }
 
 export const AWSGlobalTableRequestSchema = Schema.Struct({
-  MultiRegionConsistency: Schema.optionalKey(
-    Schema.Literals(["EVENTUAL", "STRONG"]),
-  ),
+  MultiRegionConsistency: Schema.optionalKey(ResourceInputAlternatives),
   SSESpecification: Schema.optionalKey(SSESpecification),
   StreamSpecification: Schema.optionalKey(StreamSpecification),
   WarmThroughput: Schema.optionalKey(WarmThroughput),
@@ -816,61 +827,13 @@ export const AWSGlobalTableRequestSchema = Schema.Struct({
   WriteOnDemandThroughputSettings: Schema.optionalKey(
     WriteOnDemandThroughputSettings,
   ),
-  GlobalTableWitnesses: Schema.optionalKey(
-    Schema.Array(GlobalTableWitness)
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  GlobalTableWitnesses: Schema.optionalKey(ResourceInputItems_2),
   TableName: Schema.optionalKey(Schema.String),
-  AttributeDefinitions: Schema.optionalKey(
-    Schema.Array(AttributeDefinition)
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  AttributeDefinitions: Schema.optionalKey(ResourceInputItems_3),
   BillingMode: Schema.optionalKey(Schema.String),
-  GlobalSecondaryIndexes: Schema.optionalKey(
-    Schema.Array(GlobalSecondaryIndex).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  KeySchema: Schema.optionalKey(
-    Schema.Array(KeySchema)
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  LocalSecondaryIndexes: Schema.optionalKey(
-    Schema.Array(LocalSecondaryIndex).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
+  GlobalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_4),
+  KeySchema: Schema.optionalKey(ResourceInputItems_5),
+  LocalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_6),
   ReadProvisionedThroughputSettings: Schema.optionalKey(
     GlobalReadProvisionedThroughputSettings,
   ),

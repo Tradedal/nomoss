@@ -2,7 +2,7 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
 import { AwsClient } from "@nomoss/aws";
-import { optionalRestJsonMember } from "@nomoss/aws/http-operation";
+import { optionalRestJsonMember } from "@nomoss/aws/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
 import * as Schema from "effect/Schema";

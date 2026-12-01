@@ -2,7 +2,6 @@ import {
   Array as Arr,
   Context,
   Effect,
-  type JsonSchema,
   Match,
   Option,
   Record,
@@ -67,26 +66,18 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
       };
 
       /**
-       * The collectSchemaDefinitions service method lets operations share a
-       * component and its Query bindings. It rejects conflicting definitions
-       * because each name refers to one declaration in a generated client.
+       * A component name identifies one schema across all operations in a
+       * generated client. Conflicting definitions fail before compilation.
        */
       const collectSchemaDefinitions = Effect.fn(
         "AwsOpenApi.collectSchemaDefinitions",
-      )(function* (documents: ReadonlyArray<AwsOpenApiDocument>) {
-        const definitions: JsonSchema.Definitions = yield* collectDefinitions(
+      )((documents: ReadonlyArray<AwsOpenApiDocument>) =>
+        collectDefinitions(
           Arr.flatMap(documents, (document) =>
             Record.toEntries(document.components.schemas),
           ),
-        );
-        const queryShapes = yield* collectDefinitions(
-          Arr.flatMap(documents, (document) =>
-            Record.toEntries(document["x-aws-query-shapes"] ?? {}),
-          ),
-        );
-
-        return { definitions, queryShapes };
-      });
+        ),
+      );
 
       /**
        * The readRpcErrorReferences operation reads modeled errors from the

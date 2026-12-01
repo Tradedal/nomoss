@@ -19,7 +19,7 @@ export interface AWSUserToGroupAdditionProps {
         readonly resource: "group";
       }>
     | string;
-  readonly Users: ReadonlyArray<
+  readonly Users: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "iam";
@@ -99,7 +99,7 @@ export const AWSUserToGroupAdditionOutputsSchema = Schema.Struct({
 
 export interface AWSUserToGroupAdditionRequest {
   readonly GroupName: string;
-  readonly Users: ReadonlyArray<string>;
+  readonly Users: globalThis.ReadonlyArray<string>;
 }
 
 export const AWSUserToGroupAdditionRequestSchema = Schema.Struct({

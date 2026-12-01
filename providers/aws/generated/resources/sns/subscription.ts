@@ -11,12 +11,76 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | {
+      readonly [x: string]: Schema.Json;
+    }
+  | string;
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  Schema.String,
+]).annotate({
+  description:
+    "Specifies whether Amazon SNS resends the notification to the subscription when a message's attribute changes.",
+});
+
+type ResourceInputAlternatives_1 =
+  | {
+      readonly [x: string]: Schema.Json;
+    }
+  | string;
+
+const ResourceInputAlternatives_1 = Schema.Union([
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  Schema.String,
+]).annotate({
+  description:
+    "The filter policy JSON assigned to the subscription. Enables the subscriber to filter out unwanted messages.",
+});
+
+type ResourceInputAlternatives_2 =
+  | {
+      readonly [x: string]: Schema.Json;
+    }
+  | string;
+
+const ResourceInputAlternatives_2 = Schema.Union([
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  Schema.String,
+]).annotate({
+  description:
+    "When specified, sends undeliverable messages to the specified Amazon SQS dead-letter queue. Messages that can't be delivered due to client errors are held in the dead-letter queue for further analysis or reprocessing.",
+});
+
+type ResourceInputAlternatives_3 =
+  | {
+      readonly [x: string]: Schema.Json;
+    }
+  | string;
+
+const ResourceInputAlternatives_3 = Schema.Union([
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  Schema.String,
+]).annotate({
+  description:
+    "The delivery policy JSON assigned to the subscription. Enables the subscriber to define the message delivery retry strategy in the case of an HTTP/S endpoint subscribed to the topic.",
+});
+
 export interface AWSSubscriptionProps {
-  readonly ReplayPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly ReplayPolicy?: ResourceInputAlternatives;
   readonly RawMessageDelivery?: boolean;
   readonly Endpoint?:
     | ResourceEntity<{
@@ -45,11 +109,7 @@ export interface AWSSubscriptionProps {
         readonly resource: "version";
       }>
     | string;
-  readonly FilterPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly FilterPolicy?: ResourceInputAlternatives_1;
   readonly TopicArn:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -57,16 +117,8 @@ export interface AWSSubscriptionProps {
         readonly resource: "topic";
       }>
     | string;
-  readonly RedrivePolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly DeliveryPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly RedrivePolicy?: ResourceInputAlternatives_2;
+  readonly DeliveryPolicy?: ResourceInputAlternatives_3;
   readonly Region?: string;
   readonly SubscriptionRoleArn?:
     | ResourceEntity<{
@@ -95,18 +147,7 @@ export const AWSSubscriptionResourceSchema =
 
 export const AWSSubscriptionPropsSchema = annotateResourceSchema(
   Schema.Struct({
-    ReplayPolicy: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-        Schema.String,
-      ]).annotate({
-        description:
-          "Specifies whether Amazon SNS resends the notification to the subscription when a message's attribute changes.",
-      }),
-    ),
+    ReplayPolicy: Schema.optionalKey(ResourceInputAlternatives),
     RawMessageDelivery: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -203,18 +244,7 @@ export const AWSSubscriptionPropsSchema = annotateResourceSchema(
         }),
       ]),
     ),
-    FilterPolicy: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-        Schema.String,
-      ]).annotate({
-        description:
-          "The filter policy JSON assigned to the subscription. Enables the subscriber to filter out unwanted messages.",
-      }),
-    ),
+    FilterPolicy: Schema.optionalKey(ResourceInputAlternatives_1),
     TopicArn: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -238,30 +268,8 @@ export const AWSSubscriptionPropsSchema = annotateResourceSchema(
         description: "The ARN of the topic to subscribe to.",
       }),
     ]),
-    RedrivePolicy: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-        Schema.String,
-      ]).annotate({
-        description:
-          "When specified, sends undeliverable messages to the specified Amazon SQS dead-letter queue. Messages that can't be delivered due to client errors are held in the dead-letter queue for further analysis or reprocessing.",
-      }),
-    ),
-    DeliveryPolicy: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-        Schema.String,
-      ]).annotate({
-        description:
-          "The delivery policy JSON assigned to the subscription. Enables the subscriber to define the message delivery retry strategy in the case of an HTTP/S endpoint subscribed to the topic.",
-      }),
-    ),
+    RedrivePolicy: Schema.optionalKey(ResourceInputAlternatives_2),
+    DeliveryPolicy: Schema.optionalKey(ResourceInputAlternatives_3),
     Region: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -318,29 +326,13 @@ export const AWSSubscriptionOutputsSchema = Schema.Struct({
 });
 
 export interface AWSSubscriptionRequest {
-  readonly ReplayPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly ReplayPolicy?: ResourceInputAlternatives;
   readonly RawMessageDelivery?: boolean;
   readonly Endpoint?: string;
-  readonly FilterPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly FilterPolicy?: ResourceInputAlternatives_1;
   readonly TopicArn: string;
-  readonly RedrivePolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly DeliveryPolicy?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly RedrivePolicy?: ResourceInputAlternatives_2;
+  readonly DeliveryPolicy?: ResourceInputAlternatives_3;
   readonly Region?: string;
   readonly SubscriptionRoleArn?: string;
   readonly FilterPolicyScope?: string;
@@ -348,18 +340,7 @@ export interface AWSSubscriptionRequest {
 }
 
 export const AWSSubscriptionRequestSchema = Schema.Struct({
-  ReplayPolicy: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "Specifies whether Amazon SNS resends the notification to the subscription when a message's attribute changes.",
-    }),
-  ),
+  ReplayPolicy: Schema.optionalKey(ResourceInputAlternatives),
   RawMessageDelivery: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -372,45 +353,12 @@ export const AWSSubscriptionRequestSchema = Schema.Struct({
         "The subscription's endpoint. The endpoint value depends on the protocol that you specify. ",
     }),
   ),
-  FilterPolicy: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "The filter policy JSON assigned to the subscription. Enables the subscriber to filter out unwanted messages.",
-    }),
-  ),
+  FilterPolicy: Schema.optionalKey(ResourceInputAlternatives_1),
   TopicArn: Schema.String.annotate({
     description: "The ARN of the topic to subscribe to.",
   }),
-  RedrivePolicy: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "When specified, sends undeliverable messages to the specified Amazon SQS dead-letter queue. Messages that can't be delivered due to client errors are held in the dead-letter queue for further analysis or reprocessing.",
-    }),
-  ),
-  DeliveryPolicy: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "The delivery policy JSON assigned to the subscription. Enables the subscriber to define the message delivery retry strategy in the case of an HTTP/S endpoint subscribed to the topic.",
-    }),
-  ),
+  RedrivePolicy: Schema.optionalKey(ResourceInputAlternatives_2),
+  DeliveryPolicy: Schema.optionalKey(ResourceInputAlternatives_3),
   Region: Schema.optionalKey(
     Schema.String.annotate({
       description:

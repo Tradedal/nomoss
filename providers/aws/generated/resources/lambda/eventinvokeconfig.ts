@@ -217,6 +217,20 @@ const OnSuccess = Schema.Struct({
   identifier: "OnSuccess",
 });
 
+interface DestinationConfig {
+  readonly OnFailure?: OnFailure;
+  readonly OnSuccess?: OnSuccess;
+}
+
+const DestinationConfig = Schema.Struct({
+  OnFailure: Schema.optionalKey(OnFailure),
+  OnSuccess: Schema.optionalKey(OnSuccess),
+}).annotate({
+  description:
+    "A destination for events after they have been sent to a function for processing.",
+  identifier: "DestinationConfig",
+});
+
 interface OnFailure_1 {
   readonly Destination: string;
 }
@@ -283,20 +297,6 @@ const OnSuccess_1 = Schema.Struct({
 }).annotate({
   description: "The destination configuration for successful invocations.",
   identifier: "OnSuccess_1",
-});
-
-interface DestinationConfig {
-  readonly OnFailure?: OnFailure;
-  readonly OnSuccess?: OnSuccess;
-}
-
-const DestinationConfig = Schema.Struct({
-  OnFailure: Schema.optionalKey(OnFailure),
-  OnSuccess: Schema.optionalKey(OnSuccess),
-}).annotate({
-  description:
-    "A destination for events after they have been sent to a function for processing.",
-  identifier: "DestinationConfig",
 });
 
 interface DestinationConfig_1 {

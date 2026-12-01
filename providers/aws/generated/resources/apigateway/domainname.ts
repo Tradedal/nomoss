@@ -11,7 +11,7 @@ import {
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
 interface EndpointConfiguration {
-  readonly Types?: ReadonlyArray<string>;
+  readonly Types?: globalThis.ReadonlyArray<string>;
   readonly IpAddressType?: string;
 }
 
@@ -65,7 +65,7 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-export interface AWSDomainNameProps {
+interface ResourceInputProperties {
   readonly DomainName?: string;
   readonly EndpointConfiguration?: EndpointConfiguration;
   readonly MutualTlsAuthentication?: MutualTlsAuthentication;
@@ -78,8 +78,42 @@ export interface AWSDomainNameProps {
     | "BASE_PATH_MAPPING_ONLY"
     | "ROUTING_RULE_THEN_BASE_PATH_MAPPING"
     | "ROUTING_RULE_ONLY";
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
+  EndpointConfiguration: Schema.optionalKey(EndpointConfiguration),
+  MutualTlsAuthentication: Schema.optionalKey(MutualTlsAuthentication),
+  CertificateArn: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  RegionalCertificateArn: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  OwnershipVerificationCertificateArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The ARN of the public certificate issued by ACM to validate ownership of your custom domain. Only required when configuring mutual TLS and using an ACM imported or private CA certificate ARN as the RegionalCertificateArn.",
+    }),
+  ),
+  SecurityPolicy: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  EndpointAccessMode: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  RoutingMode: Schema.optionalKey(
+    Schema.Literals([
+      "BASE_PATH_MAPPING_ONLY",
+      "ROUTING_RULE_THEN_BASE_PATH_MAPPING",
+      "ROUTING_RULE_ONLY",
+    ]).annotate({ description: "" }),
+  ),
+  Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
+});
+
+export type AWSDomainNameProps = ResourceInputProperties;
 
 export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -95,37 +129,7 @@ export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSDomainNamePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-    EndpointConfiguration: Schema.optionalKey(EndpointConfiguration),
-    MutualTlsAuthentication: Schema.optionalKey(MutualTlsAuthentication),
-    CertificateArn: Schema.optionalKey(
-      Schema.String.annotate({ description: "" }),
-    ),
-    RegionalCertificateArn: Schema.optionalKey(
-      Schema.String.annotate({ description: "" }),
-    ),
-    OwnershipVerificationCertificateArn: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The ARN of the public certificate issued by ACM to validate ownership of your custom domain. Only required when configuring mutual TLS and using an ACM imported or private CA certificate ARN as the RegionalCertificateArn.",
-      }),
-    ),
-    SecurityPolicy: Schema.optionalKey(
-      Schema.String.annotate({ description: "" }),
-    ),
-    EndpointAccessMode: Schema.optionalKey(
-      Schema.String.annotate({ description: "" }),
-    ),
-    RoutingMode: Schema.optionalKey(
-      Schema.Literals([
-        "BASE_PATH_MAPPING_ONLY",
-        "ROUTING_RULE_THEN_BASE_PATH_MAPPING",
-        "ROUTING_RULE_ONLY",
-      ]).annotate({ description: "" }),
-    ),
-    Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
-  }),
+  ResourceInputProperties,
   AWSDomainNameResourceSchema,
 );
 
@@ -157,53 +161,9 @@ export const AWSDomainNameOutputsSchema = Schema.Struct({
   DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export interface AWSDomainNameRequest {
-  readonly DomainName?: string;
-  readonly EndpointConfiguration?: EndpointConfiguration;
-  readonly MutualTlsAuthentication?: MutualTlsAuthentication;
-  readonly CertificateArn?: string;
-  readonly RegionalCertificateArn?: string;
-  readonly OwnershipVerificationCertificateArn?: string;
-  readonly SecurityPolicy?: string;
-  readonly EndpointAccessMode?: string;
-  readonly RoutingMode?:
-    | "BASE_PATH_MAPPING_ONLY"
-    | "ROUTING_RULE_THEN_BASE_PATH_MAPPING"
-    | "ROUTING_RULE_ONLY";
-  readonly Tags?: ReadonlyArray<Tag>;
-}
+export type AWSDomainNameRequest = ResourceInputProperties;
 
-export const AWSDomainNameRequestSchema = Schema.Struct({
-  DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-  EndpointConfiguration: Schema.optionalKey(EndpointConfiguration),
-  MutualTlsAuthentication: Schema.optionalKey(MutualTlsAuthentication),
-  CertificateArn: Schema.optionalKey(
-    Schema.String.annotate({ description: "" }),
-  ),
-  RegionalCertificateArn: Schema.optionalKey(
-    Schema.String.annotate({ description: "" }),
-  ),
-  OwnershipVerificationCertificateArn: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The ARN of the public certificate issued by ACM to validate ownership of your custom domain. Only required when configuring mutual TLS and using an ACM imported or private CA certificate ARN as the RegionalCertificateArn.",
-    }),
-  ),
-  SecurityPolicy: Schema.optionalKey(
-    Schema.String.annotate({ description: "" }),
-  ),
-  EndpointAccessMode: Schema.optionalKey(
-    Schema.String.annotate({ description: "" }),
-  ),
-  RoutingMode: Schema.optionalKey(
-    Schema.Literals([
-      "BASE_PATH_MAPPING_ONLY",
-      "ROUTING_RULE_THEN_BASE_PATH_MAPPING",
-      "ROUTING_RULE_ONLY",
-    ]).annotate({ description: "" }),
-  ),
-  Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
-});
+export const AWSDomainNameRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSDomainNameRelationshipIssues array lists inputs that can use several outputs

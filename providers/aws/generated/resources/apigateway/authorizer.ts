@@ -32,7 +32,7 @@ export interface AWSAuthorizerProps {
   readonly IdentitySource?: string;
   readonly IdentityValidationExpression?: string;
   readonly Name: string;
-  readonly ProviderARNs?: ReadonlyArray<
+  readonly ProviderARNs?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "cognito";
@@ -173,7 +173,7 @@ export interface AWSAuthorizerRequest {
   readonly IdentitySource?: string;
   readonly IdentityValidationExpression?: string;
   readonly Name: string;
-  readonly ProviderARNs?: ReadonlyArray<string>;
+  readonly ProviderARNs?: globalThis.ReadonlyArray<string>;
   readonly Type: string;
 }
 

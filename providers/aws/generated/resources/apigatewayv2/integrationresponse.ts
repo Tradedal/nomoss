@@ -11,14 +11,34 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.",
+});
+
+interface ResourceInputProperties_1 {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of ``method.response.header.{name}``, where name is a valid and unique header name. The mapped non-static value must match the pattern of ``integration.response.header.{name}`` or ``integration.response.body.{JSON-expression}``, where ``{name}`` is a valid and unique response header name and ``{JSON-expression}`` is a valid JSON expression without the ``$`` prefix.",
+});
+
 export interface AWSIntegrationResponseProps {
-  readonly ResponseTemplates?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly ResponseTemplates?: ResourceInputProperties;
   readonly TemplateSelectionExpression?: string;
-  readonly ResponseParameters?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly ResponseParameters?: ResourceInputProperties_1;
   readonly ContentHandlingStrategy?: string;
   readonly IntegrationId:
     | ResourceEntity<{
@@ -57,30 +77,14 @@ export const AWSIntegrationResponseResourceSchema =
 
 export const AWSIntegrationResponsePropsSchema = annotateResourceSchema(
   Schema.Struct({
-    ResponseTemplates: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.",
-      }),
-    ),
+    ResponseTemplates: Schema.optionalKey(ResourceInputProperties),
     TemplateSelectionExpression: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The template selection expression for the integration response. Supported only for WebSocket APIs.",
       }),
     ),
-    ResponseParameters: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of ``method.response.header.{name}``, where name is a valid and unique header name. The mapped non-static value must match the pattern of ``integration.response.header.{name}`` or ``integration.response.body.{JSON-expression}``, where ``{name}`` is a valid and unique response header name and ``{JSON-expression}`` is a valid JSON expression without the ``$`` prefix.",
-      }),
-    ),
+    ResponseParameters: Schema.optionalKey(ResourceInputProperties_1),
     ContentHandlingStrategy: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -151,13 +155,9 @@ export const AWSIntegrationResponseOutputsSchema = Schema.Struct({
 });
 
 export interface AWSIntegrationResponseRequest {
-  readonly ResponseTemplates?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly ResponseTemplates?: ResourceInputProperties;
   readonly TemplateSelectionExpression?: string;
-  readonly ResponseParameters?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly ResponseParameters?: ResourceInputProperties_1;
   readonly ContentHandlingStrategy?: string;
   readonly IntegrationId: string;
   readonly IntegrationResponseKey: string;
@@ -165,30 +165,14 @@ export interface AWSIntegrationResponseRequest {
 }
 
 export const AWSIntegrationResponseRequestSchema = Schema.Struct({
-  ResponseTemplates: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.",
-    }),
-  ),
+  ResponseTemplates: Schema.optionalKey(ResourceInputProperties),
   TemplateSelectionExpression: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The template selection expression for the integration response. Supported only for WebSocket APIs.",
     }),
   ),
-  ResponseParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of ``method.response.header.{name}``, where name is a valid and unique header name. The mapped non-static value must match the pattern of ``integration.response.header.{name}`` or ``integration.response.body.{JSON-expression}``, where ``{name}`` is a valid and unique response header name and ``{JSON-expression}`` is a valid JSON expression without the ``$`` prefix.",
-    }),
-  ),
+  ResponseParameters: Schema.optionalKey(ResourceInputProperties_1),
   ContentHandlingStrategy: Schema.optionalKey(
     Schema.String.annotate({
       description:

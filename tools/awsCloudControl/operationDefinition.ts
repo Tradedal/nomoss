@@ -11,15 +11,7 @@ import {
 } from "effect";
 import { ts } from "ts-morph";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
-import {
-  access,
-  call,
-  expressionArrow,
-  identifier,
-  literal,
-  property,
-  strings,
-} from "../codegen/typeScriptNodes.js";
+import { call, identifier, literal } from "../codegen/typeScriptNodes.js";
 import type { AwsClientModel } from "./clientModelReader.js";
 import type { AwsOpenApiInvocation } from "./model.js";
 import type {
@@ -114,74 +106,24 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
       };
 
       /**
-       * The prefixHeaders method gives request and response declarations the
-       * same codec for a Smithy header map. The application sees the map
-       * under its modeled name and can omit it when the member is optional.
-       * The generated client factory supplies AwsClient to the expression.
+       * The prefixHeaders method emits the Smithy names needed to match both
+       * explicit headers and the map. The codec uses the original schema for
+       * the map's validation and optionality.
        *
-       * @see Smithy HTTP bindings (httpPrefixHeaders).
-       * @see Effect Schema guide (Deriving Structs and Key Transformations).
+       * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPrefixHeaders)
+       * @see ../../refs/effect/packages/effect/src/Schema.ts (encodeKeys)
        */
       const prefixHeaders = (
         schema: ts.Expression,
-        ordinary: ts.Expression,
-        members: ReadonlyArray<string>,
+        names: Readonly<Record<string, string>>,
         [member, binding]: XmlPrefixHeaders,
-      ) => {
-        const map = access(access(schema, "fields"), member);
-        const mapSchema = Match.value(binding.required).pipe(
-          Match.when(true, () => map),
-          Match.orElse(() => access(map, "schema")),
-        );
-
-        const struct = access("Fx", "Struct");
-        const pick = call(access(struct, "pick"), [
-          strings(Arr.append(members, member)),
-        ]);
-        const logical = call(access(schema, "mapFields"), [pick]);
-
-        const mapField = property(member, access("fields", "prefixed"));
-        const decode = expressionArrow(
-          "fields",
-          call(access(struct, "assign"), [
-            access("fields", "ordinary"),
-            factory.createObjectLiteralExpression([mapField]),
-          ]),
-        );
-
-        const otherHeaders = call(access(struct, "omit"), [
-          identifier("headers"),
-          strings([member]),
-        ]);
-        const mapEntries = factory.createBinaryExpression(
-          access("headers", member),
-          ts.SyntaxKind.QuestionQuestionToken,
-          factory.createObjectLiteralExpression(),
-        );
-        const encode = expressionArrow(
-          "headers",
-          factory.createObjectLiteralExpression(
-            [
-              property("ordinary", otherHeaders),
-              property("prefixed", mapEntries),
-            ],
-            true,
-          ),
-        );
-
-        const transformation = factory.createObjectLiteralExpression(
-          [property("decode", decode), property("encode", encode)],
-          true,
-        );
-
-        return call(access("aws", "prefixHeaders"), [
-          ordinary,
+      ) =>
+        call(identifier("awsPrefixHeaders"), [
+          schema,
+          jsonExpression(names),
+          literal(member),
           literal(Str.toLowerCase(binding.name)),
-          mapSchema,
-          logical,
-          transformation,
         ]);
-      };
 
       /**
        * The declaration method supplies the operation for the generated
@@ -198,7 +140,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           readonly response: ts.Expression;
           readonly errors: ts.Expression;
         },
-        requestFields: ts.Expression,
+        requestFields: Option.Option<ts.Expression>,
       ) => {
         const rest = Option.map(
           Option.fromUndefinedOr(operation.rest),
@@ -210,9 +152,12 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           (xml) => restXmlExpression(xml, operation),
         );
 
-        const fields = Struct.assign(transportProperties(operation), {
+        const transport = transportProperties(operation);
+        const fields = Struct.assign(transport, {
+          method: Option.andThen(requestFields, transport.method),
+          path: Option.andThen(requestFields, transport.path),
           rest,
-          requestFields: Option.some(requestFields),
+          requestFields,
           restXml,
           input: Option.some(references.input),
           output: Option.some(references.response),

@@ -11,10 +11,17 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+);
+
 export interface AWSRegistryPolicyProps {
-  readonly Policy: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly Policy: ResourceInputProperties;
   readonly RegistryName:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -37,10 +44,7 @@ export const AWSRegistryPolicyResourceSchema =
 
 export const AWSRegistryPolicyPropsSchema = annotateResourceSchema(
   Schema.Struct({
-    Policy: Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
+    Policy: ResourceInputProperties,
     RegistryName: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -76,18 +80,13 @@ export const AWSRegistryPolicyOutputsSchema = Schema.Struct({
 });
 
 export interface AWSRegistryPolicyRequest {
-  readonly Policy: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly Policy: ResourceInputProperties;
   readonly RegistryName: string;
   readonly RevisionId?: string;
 }
 
 export const AWSRegistryPolicyRequestSchema = Schema.Struct({
-  Policy: Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
+  Policy: ResourceInputProperties,
   RegistryName: Schema.String,
   RevisionId: Schema.optionalKey(Schema.String),
 });

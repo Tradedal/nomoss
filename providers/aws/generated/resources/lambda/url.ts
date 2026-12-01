@@ -11,7 +11,26 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-type AllowHeaders = ReadonlyArray<string>;
+type ResourceInputAlternatives = "AWS_IAM" | "NONE";
+
+const ResourceInputAlternatives = Schema.Literals(["AWS_IAM", "NONE"]).annotate(
+  {
+    description:
+      "Can be either AWS_IAM if the requests are authorized via IAM, or NONE if no authorization is configured on the Function URL.",
+  },
+);
+
+type ResourceInputAlternatives_1 = "BUFFERED" | "RESPONSE_STREAM";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "BUFFERED",
+  "RESPONSE_STREAM",
+]).annotate({
+  description:
+    "The invocation mode for the function's URL. Set to BUFFERED if you want to buffer responses before returning them to the client. Set to RESPONSE_STREAM if you want to stream responses, allowing faster time to first byte and larger response payload sizes. If not set, defaults to BUFFERED.",
+});
+
+type AllowHeaders = globalThis.ReadonlyArray<string>;
 
 const AllowHeaders = Schema.Array(
   Schema.String.check(
@@ -36,7 +55,7 @@ const AllowHeaders = Schema.Array(
     }),
   );
 
-type AllowMethods = ReadonlyArray<
+type AllowMethods = globalThis.ReadonlyArray<
   "GET" | "PUT" | "HEAD" | "POST" | "PATCH" | "DELETE" | "*"
 >;
 
@@ -55,7 +74,7 @@ const AllowMethods = Schema.Array(
     }),
   );
 
-type AllowOrigins = ReadonlyArray<string>;
+type AllowOrigins = globalThis.ReadonlyArray<string>;
 
 const AllowOrigins = Schema.Array(
   Schema.String.check(
@@ -80,7 +99,7 @@ const AllowOrigins = Schema.Array(
     }),
   );
 
-type ExposeHeaders = ReadonlyArray<string>;
+type ExposeHeaders = globalThis.ReadonlyArray<string>;
 
 const ExposeHeaders = Schema.Array(
   Schema.String.check(
@@ -147,8 +166,8 @@ export interface AWSUrlProps {
       }>
     | string;
   readonly Qualifier?: string;
-  readonly AuthType: "AWS_IAM" | "NONE";
-  readonly InvokeMode?: "BUFFERED" | "RESPONSE_STREAM";
+  readonly AuthType: ResourceInputAlternatives;
+  readonly InvokeMode?: ResourceInputAlternatives_1;
   readonly Cors?: Cors;
 }
 
@@ -225,16 +244,8 @@ export const AWSUrlPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    AuthType: Schema.Literals(["AWS_IAM", "NONE"]).annotate({
-      description:
-        "Can be either AWS_IAM if the requests are authorized via IAM, or NONE if no authorization is configured on the Function URL.",
-    }),
-    InvokeMode: Schema.optionalKey(
-      Schema.Literals(["BUFFERED", "RESPONSE_STREAM"]).annotate({
-        description:
-          "The invocation mode for the function's URL. Set to BUFFERED if you want to buffer responses before returning them to the client. Set to RESPONSE_STREAM if you want to stream responses, allowing faster time to first byte and larger response payload sizes. If not set, defaults to BUFFERED.",
-      }),
-    ),
+    AuthType: ResourceInputAlternatives,
+    InvokeMode: Schema.optionalKey(ResourceInputAlternatives_1),
     Cors: Schema.optionalKey(Cors),
   }),
   AWSUrlResourceSchema,
@@ -272,8 +283,8 @@ export const AWSUrlOutputsSchema = Schema.Struct({
 export interface AWSUrlRequest {
   readonly TargetFunctionArn: string;
   readonly Qualifier?: string;
-  readonly AuthType: "AWS_IAM" | "NONE";
-  readonly InvokeMode?: "BUFFERED" | "RESPONSE_STREAM";
+  readonly AuthType: ResourceInputAlternatives;
+  readonly InvokeMode?: ResourceInputAlternatives_1;
   readonly Cors?: Cors;
 }
 
@@ -316,16 +327,8 @@ export const AWSUrlRequestSchema = Schema.Struct({
         }),
       ),
   ),
-  AuthType: Schema.Literals(["AWS_IAM", "NONE"]).annotate({
-    description:
-      "Can be either AWS_IAM if the requests are authorized via IAM, or NONE if no authorization is configured on the Function URL.",
-  }),
-  InvokeMode: Schema.optionalKey(
-    Schema.Literals(["BUFFERED", "RESPONSE_STREAM"]).annotate({
-      description:
-        "The invocation mode for the function's URL. Set to BUFFERED if you want to buffer responses before returning them to the client. Set to RESPONSE_STREAM if you want to stream responses, allowing faster time to first byte and larger response payload sizes. If not set, defaults to BUFFERED.",
-    }),
-  ),
+  AuthType: ResourceInputAlternatives,
+  InvokeMode: Schema.optionalKey(ResourceInputAlternatives_1),
   Cors: Schema.optionalKey(Cors),
 });
 

@@ -32,7 +32,7 @@ type RouteParameters =
   | {
       readonly [x: string]: ParameterConstraints;
     }
-  | ReadonlyArray<Schema.Json>;
+  | globalThis.ReadonlyArray<Schema.Json>;
 
 const RouteParameters = Schema.Union([
   Schema.Null,
@@ -49,6 +49,15 @@ const RouteParameters = Schema.Union([
   ),
   Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
 ]).annotate({ identifier: "RouteParameters" });
+
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({ description: "The response models for the route response." });
 
 export interface AWSRouteResponseProps {
   readonly RouteResponseKey: string;
@@ -68,9 +77,7 @@ export interface AWSRouteResponseProps {
         readonly resource: "api";
       }>
     | string;
-  readonly ResponseModels?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly ResponseModels?: ResourceInputProperties;
 }
 
 export const AWSRouteResponseResourceSchema =
@@ -145,14 +152,7 @@ export const AWSRouteResponsePropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({ description: "The API identifier." }),
     ]),
-    ResponseModels: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description: "The response models for the route response.",
-      }),
-    ),
+    ResponseModels: Schema.optionalKey(ResourceInputProperties),
   }),
   AWSRouteResponseResourceSchema,
 );
@@ -177,9 +177,7 @@ export interface AWSRouteResponseRequest {
   readonly RouteId: string;
   readonly ModelSelectionExpression?: string;
   readonly ApiId: string;
-  readonly ResponseModels?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly ResponseModels?: ResourceInputProperties;
 }
 
 export const AWSRouteResponseRequestSchema = Schema.Struct({
@@ -195,12 +193,7 @@ export const AWSRouteResponseRequestSchema = Schema.Struct({
     }),
   ),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
-  ResponseModels: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({ description: "The response models for the route response." }),
-  ),
+  ResponseModels: Schema.optionalKey(ResourceInputProperties),
 });
 
 /**

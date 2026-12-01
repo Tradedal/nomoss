@@ -1,41 +1,6 @@
 import { Data, Schema } from "effect";
 import type { HttpMethod } from "effect/http";
-import type { HttpApiSchema } from "effect/http-api";
-
-const AwsQueryMember = Schema.Struct({
-  name: Schema.NonEmptyString,
-  target: Schema.optionalKey(Schema.NonEmptyString),
-  xmlName: Schema.optionalKey(Schema.NonEmptyString),
-  xmlFlattened: Schema.optionalKey(Schema.Literal(true)),
-  xmlAttribute: Schema.optionalKey(Schema.Literal(true)),
-});
-
-/**
- * The AwsQueryShapes schema checks the wire bindings before code generation.
- * A list has one item binding, and a map has separate key and value bindings.
- * A target name allows operations to share an aggregate without repeating its members.
- *
- * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Query key resolution)
- */
-export const AwsQueryShapes = Schema.Record(
-  Schema.String,
-  Schema.Union([
-    Schema.Struct({
-      type: Schema.Literals(["structure", "union"]),
-      members: Schema.Array(AwsQueryMember),
-    }),
-    Schema.Struct({
-      type: Schema.Literal("list"),
-      members: Schema.Tuple([AwsQueryMember]),
-    }),
-    Schema.Struct({
-      type: Schema.Literal("map"),
-      members: Schema.Tuple([AwsQueryMember, AwsQueryMember]),
-    }),
-  ]),
-);
-
-export type AwsQueryShapes = typeof AwsQueryShapes.Type;
+import { HttpApiSchema } from "effect/http-api";
 
 /**
  * The AwsCompiledRoute schema lets regions share a result from Smithy's
@@ -49,6 +14,24 @@ const AwsCompiledRoute = Schema.Struct({
   signingRegion: Schema.optionalKey(Schema.NonEmptyString),
   disableDoubleEncoding: Schema.optionalKey(Schema.Boolean),
 });
+
+const AwsRouteTable = Schema.Record(
+  Schema.String,
+  Schema.Array(AwsCompiledRoute),
+);
+
+/**
+ * Each group in AwsOperationRoutes supplies the table for operations with the
+ * same Smithy static context. The requested mode must exist in that table.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (staticContextParams)
+ */
+const AwsOperationRoutes = Schema.NonEmptyArray(
+  Schema.Struct({
+    operations: Schema.NonEmptyArray(Schema.NonEmptyString),
+    routes: AwsRouteTable,
+  }),
+);
 
 /**
  * The AwsRuleSet schema keeps older generated service descriptions valid
@@ -102,9 +85,7 @@ export const AwsServiceDefinition = Schema.Struct({
   restXml: Schema.optionalKey(Schema.JsonObject),
   signingName: Schema.NonEmptyString,
 
-  routes: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.Array(AwsCompiledRoute)),
-  ),
+  routes: Schema.optionalKey(Schema.Union([AwsRouteTable, AwsOperationRoutes])),
   awsQueryCompatible: Schema.optionalKey(Schema.Literal(true)),
   endpointRules: Schema.optionalKey(AwsRuleSet),
   xmlNamespace: Schema.optionalKey(Schema.NonEmptyString),
@@ -134,6 +115,18 @@ export interface AwsHttpRequestFields {
   readonly query?: Schema.Codec<unknown, unknown>;
   readonly headers?: Schema.Codec<unknown, unknown>;
   readonly payload?: Schema.Codec<unknown, unknown>;
+  /**
+   * A streamPayload declaration applies when the caller passes a stream
+   * to its modeled member. Effect accepts one payload encoding per media
+   * type, so the buffered request uses the ordinary payload declaration.
+   *
+   * @see Effect HttpApiEndpoint (PayloadMap)
+   */
+  readonly streamPayload?: {
+    readonly member: string;
+    readonly input: Schema.Decoder<unknown>;
+    readonly schema: HttpApiSchema.StreamUint8Array;
+  };
 }
 
 /**
@@ -144,16 +137,17 @@ export interface AwsHttpRequestFields {
  */
 export interface AwsHttpOperation {
   readonly hostPrefix?: string;
+  readonly greedyLabelIndex?: number;
   readonly name: string;
   readonly unsigned?: boolean;
   readonly method: HttpMethod.HttpMethod;
   readonly path: `/${string}`;
-  readonly headers: Readonly<Record<string, string>>;
+  readonly headers?: Readonly<Record<string, string>>;
   readonly requestFields?: AwsHttpRequestFields;
   readonly requestChecksum?: { readonly algorithmHeader?: string };
 
-  readonly idempotencyTokens: ReadonlyArray<string>;
-  readonly pagination: Readonly<Record<string, Schema.Json>>;
+  readonly idempotencyTokens?: ReadonlyArray<string>;
+  readonly pagination?: Readonly<Record<string, Schema.Json>>;
 
   /**
    * The errors property lets the response decoder use a separate schema for
@@ -190,17 +184,7 @@ export interface AwsJsonRpcOperation extends AwsHttpOperation {
 export interface AwsRestJsonOperation extends AwsHttpOperation {
   readonly restXml?: never;
   readonly rest: {
-    readonly bindings?: Readonly<
-      Record<
-        string,
-        {
-          readonly location: "LABEL" | "QUERY" | "HEADER";
-          readonly name: string;
-        }
-      >
-    >;
     readonly status: number | readonly number[];
-    readonly body: boolean;
   };
 }
 
@@ -225,12 +209,13 @@ export const AwsXmlBindings = Schema.Record(
 );
 
 /**
- * The AwsXmlMembers schema lets two fields of the same Smithy type use
- * different element names through `xmlName`. A member with `xmlFlattened`
- * puts its collection entries directly in the parent element. The
- * generator rejects that layout when it builds the codec.
+ * The AwsXmlMembers schema keeps XML names with the members that use them.
+ * Smithy can place a list's entries directly under one member and give a
+ * different member a wrapper. An `eventPayload` member occupies the whole
+ * event body, so its target determines whether to read XML, text, or bytes.
  *
  * @see Smithy XML bindings, "List serialization" and "Map serialization".
+ * @see Smithy IDL, Streaming (eventPayload trait).
  */
 export const AwsXmlMembers = Schema.Record(
   Schema.String,
@@ -261,6 +246,12 @@ export const AwsXmlMembers = Schema.Record(
     ),
     timestampFormat: Schema.optionalKey(
       Schema.Literals(["date-time", "http-date", "epoch-seconds"]),
+    ),
+    eventPayload: Schema.optionalKey(
+      Schema.Struct({
+        type: Schema.NonEmptyString,
+        root: Schema.NonEmptyString,
+      }),
     ),
   }),
 );
@@ -300,9 +291,27 @@ export interface AwsRestXmlOperation extends AwsHttpOperation {
       | "empty"
       | "headers"
       | "application/xml"
+      | "payload"
       | "text/plain";
   };
 }
+
+/**
+ * The AwsDownloadBody schema gives callers access to the bytes as AWS sends
+ * them. The caller can stop reading before the full body arrives.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (StreamUint8Array)
+ */
+export const AwsDownloadBody = HttpApiSchema.StreamUint8Array();
+
+/**
+ * The AwsUploadBody schema accepts a buffer or a stream as the raw request
+ * body. An operation that models a content length still takes it separately.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/streaming.rst (streaming and requiresLength traits)
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (StreamUint8Array)
+ */
+export const AwsUploadBody = Schema.Union([Schema.Uint8Array, AwsDownloadBody]);
 
 /**
  * An application can use Content-Type to decide whether to download an
@@ -342,16 +351,6 @@ export type AwsOperation =
   | AwsRestXmlStreamOperation
   | AwsJsonRpcOperation
   | AwsRestJsonOperation;
-
-/**
- * The AwsJsonRpcPayload schema checks encoded input before the client
- * separates a JSON document from the HTTP bindings. A value such as a
- * stream fails that check; a binding for a streaming payload needs its
- * own request codec.
- */
-export const AwsJsonRpcPayload = Schema.Record(Schema.String, Schema.Json);
-
-export type AwsJsonRpcPayload = typeof AwsJsonRpcPayload.Type;
 
 /**
  * The AwsRequestError class identifies a preparation failure before any

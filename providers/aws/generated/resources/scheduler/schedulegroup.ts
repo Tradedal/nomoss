@@ -43,6 +43,49 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+interface ResourceInputProperties {
+  readonly Name?: string;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+}
+
+const ResourceInputProperties = Schema.Struct({
+  Name: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(64).annotate({
+          expected: "a string with at most 64 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
+        }),
+      ),
+  ),
+  Tags: Schema.optionalKey(
+    Schema.Array(Tag)
+      .annotate({
+        description: "The list of tags to associate with the schedule group.",
+      })
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(200).annotate({
+          expected: "a value with a length of at most 200",
+        }),
+      ),
+  ),
+});
+
 type ScheduleGroupState = "ACTIVE" | "DELETING";
 
 const ScheduleGroupState = Schema.Literals(["ACTIVE", "DELETING"]).annotate({
@@ -50,10 +93,7 @@ const ScheduleGroupState = Schema.Literals(["ACTIVE", "DELETING"]).annotate({
   identifier: "ScheduleGroupState",
 });
 
-export interface AWSScheduleGroupProps {
-  readonly Name?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
+export type AWSScheduleGroupProps = ResourceInputProperties;
 
 export const AWSScheduleGroupResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -70,43 +110,7 @@ export const AWSScheduleGroupResourceSchema =
   });
 
 export const AWSScheduleGroupPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Name: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
-          }),
-        ),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description: "The list of tags to associate with the schedule group.",
-        })
-        .check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(200).annotate({
-            expected: "a value with a length of at most 200",
-          }),
-        ),
-    ),
-  }),
+  ResourceInputProperties,
   AWSScheduleGroupResourceSchema,
 );
 
@@ -179,48 +183,9 @@ export const AWSScheduleGroupOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSScheduleGroupRequest {
-  readonly Name?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
+export type AWSScheduleGroupRequest = ResourceInputProperties;
 
-export const AWSScheduleGroupRequestSchema = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
-        }),
-      ),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description: "The list of tags to associate with the schedule group.",
-      })
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-});
+export const AWSScheduleGroupRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSScheduleGroupRelationshipIssues array lists inputs that can use several outputs

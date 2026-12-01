@@ -49,107 +49,14 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-export interface AWSVirtualMFADeviceProps {
+interface ResourceInputProperties {
   readonly VirtualMfaDeviceName?: string;
   readonly Path?: string;
-  readonly Users: ReadonlyArray<string>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Users: globalThis.ReadonlyArray<string>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
 
-export const AWSVirtualMFADeviceResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "iam",
-    resource: "virtualmfadevice",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["VirtualMfaDeviceName"], ["Path"]],
-    },
-    primaryIdentifier: ["/properties/SerialNumber"],
-  });
-
-export const AWSVirtualMFADevicePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    VirtualMfaDeviceName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(226).annotate({
-            expected: "a string with at most 226 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("[\\w+=,.@-]+", "u")).annotate(
-            { expected: "a string matching the RegExp [\\w+=,.@-]+" },
-          ),
-        ),
-    ),
-    Path: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(512).annotate({
-            expected: "a string with at most 512 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "(\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp (\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)",
-          }),
-        ),
-    ),
-    Users: Schema.Array(Schema.String),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-  }),
-  AWSVirtualMFADeviceResourceSchema,
-);
-
-export interface AWSVirtualMFADeviceOutputs {
-  readonly SerialNumber?: string;
-}
-
-export const AWSVirtualMFADeviceOutputsSchema = Schema.Struct({
-  SerialNumber: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(9).annotate({
-        expected: "a string with at least 9 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("[\\w+=/:,.@-]+", "u")).annotate(
-          { expected: "a string matching the RegExp [\\w+=/:,.@-]+" },
-        ),
-      ),
-  ),
-});
-
-export interface AWSVirtualMFADeviceRequest {
-  readonly VirtualMfaDeviceName?: string;
-  readonly Path?: string;
-  readonly Users: ReadonlyArray<string>;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
-
-export const AWSVirtualMFADeviceRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   VirtualMfaDeviceName: Schema.optionalKey(
     Schema.String.check(
       Schema.isMinLength(1).annotate({
@@ -193,6 +100,55 @@ export const AWSVirtualMFADeviceRequestSchema = Schema.Struct({
   Users: Schema.Array(Schema.String),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
 });
+
+export type AWSVirtualMFADeviceProps = ResourceInputProperties;
+
+export const AWSVirtualMFADeviceResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "iam",
+    resource: "virtualmfadevice",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["VirtualMfaDeviceName"], ["Path"]],
+    },
+    primaryIdentifier: ["/properties/SerialNumber"],
+  });
+
+export const AWSVirtualMFADevicePropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSVirtualMFADeviceResourceSchema,
+);
+
+export interface AWSVirtualMFADeviceOutputs {
+  readonly SerialNumber?: string;
+}
+
+export const AWSVirtualMFADeviceOutputsSchema = Schema.Struct({
+  SerialNumber: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(9).annotate({
+        expected: "a string with at least 9 code points",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(new globalThis.RegExp("[\\w+=/:,.@-]+", "u")).annotate(
+          { expected: "a string matching the RegExp [\\w+=/:,.@-]+" },
+        ),
+      ),
+  ),
+});
+
+export type AWSVirtualMFADeviceRequest = ResourceInputProperties;
+
+export const AWSVirtualMFADeviceRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSVirtualMFADeviceRelationshipIssues array lists inputs that can use several outputs

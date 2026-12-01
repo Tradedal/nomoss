@@ -41,7 +41,7 @@ const Condition = Schema.Struct({
   identifier: "Condition",
 });
 
-export interface AWSEventBusPolicyProps {
+interface ResourceInputProperties {
   readonly EventBusName?: string;
   readonly Condition?: Condition;
   readonly Action?: string;
@@ -52,186 +52,7 @@ export interface AWSEventBusPolicyProps {
   readonly Principal?: string;
 }
 
-export const AWSEventBusPolicyResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "events",
-    resource: "eventbuspolicy",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["EventBusName"], ["StatementId"]],
-    },
-    primaryIdentifier: ["/properties/EventBusName", "/properties/StatementId"],
-  });
-
-export const AWSEventBusPolicyPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    EventBusName: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The name of the event bus associated with the rule. If you omit this, the default event bus is used.",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-          }),
-        ),
-    ),
-    Condition: Schema.optionalKey(Condition),
-    Action: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The action that you are enabling the other account to perform.",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("events:[a-zA-Z]+", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp events:[a-zA-Z]+",
-          }),
-        ),
-    ),
-    StatementId: Schema.String.annotate({
-      description:
-        "An identifier string for the external account that you are granting permissions to",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9-_]+", "u")).annotate(
-          { expected: "a string matching the RegExp [a-zA-Z0-9-_]+" },
-        ),
-      ),
-    Statement: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "A JSON string that describes the permission policy statement. You can include a Policy parameter in the request instead of using the StatementId, Action, Principal, or Condition parameters.",
-      }),
-    ),
-    Principal: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          'The 12-digit AWS account ID that you are permitting to put events to your default event bus. Specify "*" to permit any account to put events to your default event bus.',
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(12).annotate({
-            expected: "a string with at most 12 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("(\\d{12}|\\*)", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp (\\d{12}|\\*)",
-          }),
-        ),
-    ),
-  }),
-  AWSEventBusPolicyResourceSchema,
-);
-
-export interface AWSEventBusPolicyOutputs {
-  readonly EventBusName?: string;
-  readonly StatementId: string;
-}
-
-export const AWSEventBusPolicyOutputsSchema = Schema.Struct({
-  EventBusName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the event bus associated with the rule. If you omit this, the default event bus is used.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
-        }),
-      ),
-  ),
-  StatementId: Schema.String.annotate({
-    description:
-      "An identifier string for the external account that you are granting permissions to",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9-_]+", "u")).annotate({
-        expected: "a string matching the RegExp [a-zA-Z0-9-_]+",
-      }),
-    ),
-});
-
-export interface AWSEventBusPolicyRequest {
-  readonly EventBusName?: string;
-  readonly Condition?: Condition;
-  readonly Action?: string;
-  readonly StatementId: string;
-  readonly Statement?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly Principal?: string;
-}
-
-export const AWSEventBusPolicyRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   EventBusName: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -329,6 +150,81 @@ export const AWSEventBusPolicyRequestSchema = Schema.Struct({
       ),
   ),
 });
+
+export type AWSEventBusPolicyProps = ResourceInputProperties;
+
+export const AWSEventBusPolicyResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "events",
+    resource: "eventbuspolicy",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["EventBusName"], ["StatementId"]],
+    },
+    primaryIdentifier: ["/properties/EventBusName", "/properties/StatementId"],
+  });
+
+export const AWSEventBusPolicyPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSEventBusPolicyResourceSchema,
+);
+
+export interface AWSEventBusPolicyOutputs {
+  readonly EventBusName?: string;
+  readonly StatementId: string;
+}
+
+export const AWSEventBusPolicyOutputsSchema = Schema.Struct({
+  EventBusName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the event bus associated with the rule. If you omit this, the default event bus is used.",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("[\\.\\-_A-Za-z0-9]+", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp [\\.\\-_A-Za-z0-9]+",
+        }),
+      ),
+  ),
+  StatementId: Schema.String.annotate({
+    description:
+      "An identifier string for the external account that you are granting permissions to",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(64).annotate({
+        expected: "a string with at most 64 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9-_]+", "u")).annotate({
+        expected: "a string matching the RegExp [a-zA-Z0-9-_]+",
+      }),
+    ),
+});
+
+export type AWSEventBusPolicyRequest = ResourceInputProperties;
+
+export const AWSEventBusPolicyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSEventBusPolicyRelationshipIssues array lists inputs that can use several outputs

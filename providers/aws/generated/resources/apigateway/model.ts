@@ -11,6 +11,20 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | {
+      readonly [x: string]: Schema.Json;
+    }
+  | string;
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  Schema.String,
+]).annotate({ description: "" });
+
 export interface AWSModelProps {
   readonly ContentType?: string;
   readonly Description?: string;
@@ -22,11 +36,7 @@ export interface AWSModelProps {
         readonly resource: "restapi";
       }>
     | string;
-  readonly Schema?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly Schema?: ResourceInputAlternatives;
 }
 
 export const AWSModelResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -77,15 +87,7 @@ export const AWSModelPropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({ description: "" }),
     ]),
-    Schema: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-        Schema.String,
-      ]).annotate({ description: "" }),
-    ),
+    Schema: Schema.optionalKey(ResourceInputAlternatives),
   }),
   AWSModelResourceSchema,
 );
@@ -110,11 +112,7 @@ export interface AWSModelRequest {
   readonly Description?: string;
   readonly Name?: string;
   readonly RestApiId: string;
-  readonly Schema?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly Schema?: ResourceInputAlternatives;
 }
 
 export const AWSModelRequestSchema = Schema.Struct({
@@ -127,15 +125,7 @@ export const AWSModelRequestSchema = Schema.Struct({
     }),
   ),
   RestApiId: Schema.String.annotate({ description: "" }),
-  Schema: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({ description: "" }),
-  ),
+  Schema: Schema.optionalKey(ResourceInputAlternatives),
 });
 
 /**

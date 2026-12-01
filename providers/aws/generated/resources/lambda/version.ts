@@ -102,7 +102,7 @@ const FunctionScalingConfig = Schema.Struct({
   identifier: "FunctionScalingConfig",
 });
 
-export interface AWSVersionProps {
+interface ResourceInputProperties {
   readonly CodeSha256?: string;
   readonly Description?: string;
   readonly FunctionName: string;
@@ -111,116 +111,7 @@ export interface AWSVersionProps {
   readonly FunctionScalingConfig?: FunctionScalingConfig;
 }
 
-export const AWSVersionResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "lambda",
-  resource: "version",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [
-      ["FunctionName"],
-      ["Description"],
-      ["CodeSha256"],
-      ["ProvisionedConcurrencyConfig"],
-      ["RuntimePolicy"],
-    ],
-  },
-  primaryIdentifier: ["/properties/FunctionArn"],
-});
-
-export const AWSVersionPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    CodeSha256: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "Only publish a version if the hash value matches the value that's specified. Use this option to avoid publishing a version if the function code has changed since you last updated it. Updates are not supported for this property.",
-      }),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "A description for the version to override the description in the function configuration. Updates are not supported for this property.",
-      })
-        .check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        ),
-    ),
-    FunctionName: Schema.String.annotate({
-      description: "The name of the Lambda function.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(140).annotate({
-          expected: "a string with at most 140 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-        }),
-      ),
-    ProvisionedConcurrencyConfig: Schema.optionalKey(
-      ProvisionedConcurrencyConfiguration,
-    ),
-    RuntimePolicy: Schema.optionalKey(RuntimePolicy),
-    FunctionScalingConfig: Schema.optionalKey(FunctionScalingConfig),
-  }),
-  AWSVersionResourceSchema,
-);
-
-export interface AWSVersionOutputs {
-  readonly Version?: string;
-  readonly FunctionArn?: string;
-}
-
-export const AWSVersionOutputsSchema = Schema.Struct({
-  Version: Schema.optionalKey(
-    Schema.String.annotate({ description: "The version number." }),
-  ),
-  FunctionArn: Schema.optionalKey(
-    Schema.String.annotate({ description: "The ARN of the version." }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-      }),
-    ),
-  ),
-});
-
-export interface AWSVersionRequest {
-  readonly CodeSha256?: string;
-  readonly Description?: string;
-  readonly FunctionName: string;
-  readonly ProvisionedConcurrencyConfig?: ProvisionedConcurrencyConfiguration;
-  readonly RuntimePolicy?: RuntimePolicy;
-  readonly FunctionScalingConfig?: FunctionScalingConfig;
-}
-
-export const AWSVersionRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   CodeSha256: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -273,6 +164,60 @@ export const AWSVersionRequestSchema = Schema.Struct({
   RuntimePolicy: Schema.optionalKey(RuntimePolicy),
   FunctionScalingConfig: Schema.optionalKey(FunctionScalingConfig),
 });
+
+export type AWSVersionProps = ResourceInputProperties;
+
+export const AWSVersionResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "lambda",
+  resource: "version",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [
+      ["FunctionName"],
+      ["Description"],
+      ["CodeSha256"],
+      ["ProvisionedConcurrencyConfig"],
+      ["RuntimePolicy"],
+    ],
+  },
+  primaryIdentifier: ["/properties/FunctionArn"],
+});
+
+export const AWSVersionPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSVersionResourceSchema,
+);
+
+export interface AWSVersionOutputs {
+  readonly Version?: string;
+  readonly FunctionArn?: string;
+}
+
+export const AWSVersionOutputsSchema = Schema.Struct({
+  Version: Schema.optionalKey(
+    Schema.String.annotate({ description: "The version number." }),
+  ),
+  FunctionArn: Schema.optionalKey(
+    Schema.String.annotate({ description: "The ARN of the version." }).check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
+      }),
+    ),
+  ),
+});
+
+export type AWSVersionRequest = ResourceInputProperties;
+
+export const AWSVersionRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSVersionRelationshipIssues array lists inputs that can use several outputs

@@ -178,21 +178,16 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         return Option.match(requestPrefixHeaders, {
           onNone: () => fields,
           onSome: (prefixHeaders) => {
-            const ordinary =
-              fields.headers ??
-              call(access(effectSchema, "Struct"), [
-                factory.createObjectLiteralExpression(),
-              ]);
-            const members = Record.keys(
+            const names = Record.map(
               Record.filter(
                 bindings.request,
                 ({ location }) => location === "HEADER",
               ),
+              ({ name }) => name,
             );
             const headers = operations.prefixHeaders(
               inputStruct(input, withRest),
-              ordinary,
-              members,
+              names,
               prefixHeaders,
             );
 

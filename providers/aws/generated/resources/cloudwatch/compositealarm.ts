@@ -11,6 +11,33 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(
+  Schema.String.annotate({
+    description: "Amazon Resource Name (ARN) of the action",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(1024).annotate({
+        expected: "a string with at most 1024 code points",
+      }),
+    ),
+)
+  .annotate({
+    description:
+      "The actions to execute when this alarm transitions to the INSUFFICIENT_DATA state from any other state. Each action is specified as an Amazon Resource Name (ARN).",
+  })
+  .check(
+    Schema.isMaxLength(5).annotate({
+      expected: "a value with a length of at most 5",
+    }),
+  );
+
 interface Tag {
   readonly Key: string;
   readonly Value: string;
@@ -50,12 +77,28 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_1 = Schema.Array(Tag)
+  .annotate({
+    description:
+      "A list of key-value pairs to associate with the composite alarm. You can associate as many as 50 tags with an alarm.",
+  })
+  .check(
+    Schema.isMaxLength(50).annotate({
+      expected: "a value with a length of at most 50",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 export interface AWSCompositeAlarmProps {
   readonly AlarmName?: string;
   readonly AlarmRule: string;
   readonly AlarmDescription?: string;
   readonly ActionsEnabled?: boolean;
-  readonly OKActions?: ReadonlyArray<
+  readonly OKActions?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "sns";
@@ -63,7 +106,7 @@ export interface AWSCompositeAlarmProps {
       }>
     | string
   >;
-  readonly AlarmActions?: ReadonlyArray<
+  readonly AlarmActions?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "sns";
@@ -71,7 +114,7 @@ export interface AWSCompositeAlarmProps {
       }>
     | string
   >;
-  readonly InsufficientDataActions?: ReadonlyArray<string>;
+  readonly InsufficientDataActions?: ResourceInputItems;
   readonly ActionsSuppressor?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -86,7 +129,7 @@ export interface AWSCompositeAlarmProps {
     | string;
   readonly ActionsSuppressorWaitPeriod?: number;
   readonly ActionsSuppressorExtensionPeriod?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
 }
 
 export const AWSCompositeAlarmResourceSchema =
@@ -243,32 +286,7 @@ export const AWSCompositeAlarmPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    InsufficientDataActions: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.annotate({
-          description: "Amazon Resource Name (ARN) of the action",
-        })
-          .check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-          )
-          .check(
-            Schema.isMaxCodePoints(1024).annotate({
-              expected: "a string with at most 1024 code points",
-            }),
-          ),
-      )
-        .annotate({
-          description:
-            "The actions to execute when this alarm transitions to the INSUFFICIENT_DATA state from any other state. Each action is specified as an Amazon Resource Name (ARN).",
-        })
-        .check(
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
-        ),
-    ),
+    InsufficientDataActions: Schema.optionalKey(ResourceInputItems),
     ActionsSuppressor: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -345,23 +363,7 @@ export const AWSCompositeAlarmPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description:
-            "A list of key-value pairs to associate with the composite alarm. You can associate as many as 50 tags with an alarm.",
-        })
-        .check(
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSCompositeAlarmResourceSchema,
 );
@@ -407,13 +409,13 @@ export interface AWSCompositeAlarmRequest {
   readonly AlarmRule: string;
   readonly AlarmDescription?: string;
   readonly ActionsEnabled?: boolean;
-  readonly OKActions?: ReadonlyArray<string>;
-  readonly AlarmActions?: ReadonlyArray<string>;
-  readonly InsufficientDataActions?: ReadonlyArray<string>;
+  readonly OKActions?: globalThis.ReadonlyArray<string>;
+  readonly AlarmActions?: globalThis.ReadonlyArray<string>;
+  readonly InsufficientDataActions?: ResourceInputItems;
   readonly ActionsSuppressor?: string;
   readonly ActionsSuppressorWaitPeriod?: number;
   readonly ActionsSuppressorExtensionPeriod?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
 }
 
 export const AWSCompositeAlarmRequestSchema = Schema.Struct({
@@ -515,32 +517,7 @@ export const AWSCompositeAlarmRequestSchema = Schema.Struct({
         }),
       ),
   ),
-  InsufficientDataActions: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.annotate({
-        description: "Amazon Resource Name (ARN) of the action",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
-        ),
-    )
-      .annotate({
-        description:
-          "The actions to execute when this alarm transitions to the INSUFFICIENT_DATA state from any other state. Each action is specified as an Amazon Resource Name (ARN).",
-      })
-      .check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
-  ),
+  InsufficientDataActions: Schema.optionalKey(ResourceInputItems),
   ActionsSuppressor: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -581,21 +558,7 @@ export const AWSCompositeAlarmRequestSchema = Schema.Struct({
         }),
       ),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description:
-          "A list of key-value pairs to associate with the composite alarm. You can associate as many as 50 tags with an alarm.",
-      })
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**

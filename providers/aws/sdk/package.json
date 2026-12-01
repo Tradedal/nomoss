@@ -38,7 +38,7 @@
     "./credentials": "./credentials/index.ts",
     "./decoder": "./client-core/awsResponseDecoder.ts",
     "./event-stream": "./client-core/awsEventStream.ts",
-    "./http-operation": "./client-core/awsHttpOperation.ts",
+    "./json-codecs": "./client-core/awsJsonCodecs.ts",
     "./model": "./client-core/awsClientModel.ts",
     "./rest-xml-codecs": "./client-core/awsRestXmlCodecs.ts",
     "./retry": "./client-core/awsRetryPolicy.ts",
@@ -187,9 +187,9 @@
         "types": "./dist/client-core/awsEventStream.d.ts",
         "default": "./dist/client-core/awsEventStream.js"
       },
-      "./http-operation": {
-        "types": "./dist/client-core/awsHttpOperation.d.ts",
-        "default": "./dist/client-core/awsHttpOperation.js"
+      "./json-codecs": {
+        "types": "./dist/client-core/awsJsonCodecs.d.ts",
+        "default": "./dist/client-core/awsJsonCodecs.js"
       },
       "./model": {
         "types": "./dist/client-core/awsClientModel.d.ts",

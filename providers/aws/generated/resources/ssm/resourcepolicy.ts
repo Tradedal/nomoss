@@ -10,7 +10,7 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSResourcePolicyProps {
+interface ResourceInputProperties {
   readonly ResourceArn: string;
   readonly Policy:
     | {
@@ -18,6 +18,21 @@ export interface AWSResourcePolicyProps {
       }
     | string;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  ResourceArn: Schema.String.annotate({
+    description: "Arn of OpsItemGroup etc.",
+  }),
+  Policy: Schema.Union([
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+    Schema.String,
+  ]).annotate({ description: "Actual policy statement." }),
+});
+
+export type AWSResourcePolicyProps = ResourceInputProperties;
 
 export const AWSResourcePolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -34,18 +49,7 @@ export const AWSResourcePolicyResourceSchema =
   });
 
 export const AWSResourcePolicyPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    ResourceArn: Schema.String.annotate({
-      description: "Arn of OpsItemGroup etc.",
-    }),
-    Policy: Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({ description: "Actual policy statement." }),
-  }),
+  ResourceInputProperties,
   AWSResourcePolicyResourceSchema,
 );
 
@@ -71,27 +75,9 @@ export const AWSResourcePolicyOutputsSchema = Schema.Struct({
   }),
 });
 
-export interface AWSResourcePolicyRequest {
-  readonly ResourceArn: string;
-  readonly Policy:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-}
+export type AWSResourcePolicyRequest = ResourceInputProperties;
 
-export const AWSResourcePolicyRequestSchema = Schema.Struct({
-  ResourceArn: Schema.String.annotate({
-    description: "Arn of OpsItemGroup etc.",
-  }),
-  Policy: Schema.Union([
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-    Schema.String,
-  ]).annotate({ description: "Actual policy statement." }),
-});
+export const AWSResourcePolicyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSResourcePolicyRelationshipIssues array lists inputs that can use several outputs

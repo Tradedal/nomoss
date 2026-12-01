@@ -11,6 +11,18 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The body of the policy document you want to use for this topic.\n You can only add one policy per topic.\n The policy must be in JSON string format.\n Length Constraints: Maximum length of 30,720.",
+});
+
 interface Subscription {
   readonly Endpoint:
     | ResourceEntity<{
@@ -78,6 +90,18 @@ const Subscription = Schema.Struct({
   identifier: "Subscription",
 });
 
+interface ResourceInputProperties_1 {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The archive policy determines the number of days SNS retains messages. You can set a retention period from 1 to 365 days.",
+});
+
 interface Tag {
   readonly Key: string;
   readonly Value: string;
@@ -93,6 +117,13 @@ const Tag = Schema.Struct({
 }).annotate({
   description: "The list of tags to be added to the specified topic.",
   identifier: "Tag",
+});
+
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description:
+    "The list of tags to add to a new topic.\n  To be able to tag a topic on creation, you must have the ``sns:CreateTopic`` and ``sns:TagResource`` permissions.",
 });
 
 interface LoggingConfig {
@@ -137,6 +168,17 @@ const LoggingConfig = Schema.Struct({
   identifier: "LoggingConfig",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<LoggingConfig>;
+
+const ResourceInputItems_1 = Schema.Array(LoggingConfig)
+  .annotate({
+    description:
+      "The ``DeliveryStatusLogging`` configuration enables you to log the delivery status of messages sent from your Amazon SNS topic to subscribed endpoints with the following supported delivery protocols:\n  +  HTTP \n  +  Amazon Kinesis Data Firehose\n  +   AWS Lambda\n  +  Platform application endpoint\n  +  Amazon Simple Queue Service\n  \n Once configured, log entries are sent to Amazon CloudWatch Logs.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface Subscription_1 {
   readonly Endpoint: string;
   readonly Protocol: string;
@@ -166,21 +208,17 @@ export interface AWSTopicProps {
         readonly resource: "alias";
       }>
     | string;
-  readonly DataProtectionPolicy?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly Subscription?: ReadonlyArray<Subscription>;
+  readonly DataProtectionPolicy?: ResourceInputProperties;
+  readonly Subscription?: globalThis.ReadonlyArray<Subscription>;
   readonly FifoTopic?: boolean;
   readonly ContentBasedDeduplication?: boolean;
-  readonly ArchivePolicy?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly ArchivePolicy?: ResourceInputProperties_1;
   readonly FifoThroughputScope?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly TopicName?: string;
   readonly SignatureVersion?: string;
   readonly TracingConfig?: string;
-  readonly DeliveryStatusLogging?: ReadonlyArray<LoggingConfig>;
+  readonly DeliveryStatusLogging?: ResourceInputItems_1;
 }
 
 export const AWSTopicResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -230,15 +268,7 @@ export const AWSTopicPropsSchema = annotateResourceSchema(
         }),
       ]),
     ),
-    DataProtectionPolicy: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "The body of the policy document you want to use for this topic.\n You can only add one policy per topic.\n The policy must be in JSON string format.\n Length Constraints: Maximum length of 30,720.",
-      }),
-    ),
+    DataProtectionPolicy: Schema.optionalKey(ResourceInputProperties),
     Subscription: Schema.optionalKey(
       Schema.Array(Subscription).annotate({
         description:
@@ -256,24 +286,11 @@ export const AWSTopicPropsSchema = annotateResourceSchema(
           "Enables content-based deduplication for FIFO topics.\n  +  By default, ``ContentBasedDeduplication`` is set to ``false``. If you create a FIFO topic and this attribute is ``false``, you must specify a value for the ``MessageDeduplicationId`` parameter for the [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html) action. \n  +  When you set ``ContentBasedDeduplication`` to ``true``, SNS uses a SHA-256 hash to generate the ``MessageDeduplicationId`` using the body of the message (but not the attributes of the message).\n (Optional) To override the generated value, you can specify a value for the the ``MessageDeduplicationId`` parameter for the ``Publish`` action.",
       }),
     ),
-    ArchivePolicy: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "The archive policy determines the number of days SNS retains messages. You can set a retention period from 1 to 365 days.",
-      }),
-    ),
+    ArchivePolicy: Schema.optionalKey(ResourceInputProperties_1),
     FifoThroughputScope: Schema.optionalKey(
       Schema.String.annotate({ description: "" }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "The list of tags to add to a new topic.\n  To be able to tag a topic on creation, you must have the ``sns:CreateTopic`` and ``sns:TagResource`` permissions.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
     TopicName: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -292,18 +309,7 @@ export const AWSTopicPropsSchema = annotateResourceSchema(
           "Tracing mode of an SNS topic. By default ``TracingConfig`` is set to ``PassThrough``, and the topic passes through the tracing header it receives from an SNS publisher to its subscriptions. If set to ``Active``, SNS will vend X-Ray segment data to topic owner account if the sampled flag in the tracing header is true.",
       }),
     ),
-    DeliveryStatusLogging: Schema.optionalKey(
-      Schema.Array(LoggingConfig)
-        .annotate({
-          description:
-            "The ``DeliveryStatusLogging`` configuration enables you to log the delivery status of messages sent from your Amazon SNS topic to subscribed endpoints with the following supported delivery protocols:\n  +  HTTP \n  +  Amazon Kinesis Data Firehose\n  +   AWS Lambda\n  +  Platform application endpoint\n  +  Amazon Simple Queue Service\n  \n Once configured, log entries are sent to Amazon CloudWatch Logs.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    DeliveryStatusLogging: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSTopicResourceSchema,
 );
@@ -319,21 +325,17 @@ export const AWSTopicOutputsSchema = Schema.Struct({
 export interface AWSTopicRequest {
   readonly DisplayName?: string;
   readonly KmsMasterKeyId?: string;
-  readonly DataProtectionPolicy?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly Subscription?: ReadonlyArray<Subscription_1>;
+  readonly DataProtectionPolicy?: ResourceInputProperties;
+  readonly Subscription?: globalThis.ReadonlyArray<Subscription_1>;
   readonly FifoTopic?: boolean;
   readonly ContentBasedDeduplication?: boolean;
-  readonly ArchivePolicy?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly ArchivePolicy?: ResourceInputProperties_1;
   readonly FifoThroughputScope?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly TopicName?: string;
   readonly SignatureVersion?: string;
   readonly TracingConfig?: string;
-  readonly DeliveryStatusLogging?: ReadonlyArray<LoggingConfig>;
+  readonly DeliveryStatusLogging?: ResourceInputItems_1;
 }
 
 export const AWSTopicRequestSchema = Schema.Struct({
@@ -349,15 +351,7 @@ export const AWSTopicRequestSchema = Schema.Struct({
         "The ID of an AWS managed customer master key (CMK) for SNS or a custom CMK. For more information, see [Key terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms). For more examples, see ``KeyId`` in the *API Reference*.\n This property applies only to [server-side-encryption](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html).",
     }),
   ),
-  DataProtectionPolicy: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The body of the policy document you want to use for this topic.\n You can only add one policy per topic.\n The policy must be in JSON string format.\n Length Constraints: Maximum length of 30,720.",
-    }),
-  ),
+  DataProtectionPolicy: Schema.optionalKey(ResourceInputProperties),
   Subscription: Schema.optionalKey(
     Schema.Array(Subscription_1).annotate({
       description:
@@ -375,24 +369,11 @@ export const AWSTopicRequestSchema = Schema.Struct({
         "Enables content-based deduplication for FIFO topics.\n  +  By default, ``ContentBasedDeduplication`` is set to ``false``. If you create a FIFO topic and this attribute is ``false``, you must specify a value for the ``MessageDeduplicationId`` parameter for the [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html) action. \n  +  When you set ``ContentBasedDeduplication`` to ``true``, SNS uses a SHA-256 hash to generate the ``MessageDeduplicationId`` using the body of the message (but not the attributes of the message).\n (Optional) To override the generated value, you can specify a value for the the ``MessageDeduplicationId`` parameter for the ``Publish`` action.",
     }),
   ),
-  ArchivePolicy: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The archive policy determines the number of days SNS retains messages. You can set a retention period from 1 to 365 days.",
-    }),
-  ),
+  ArchivePolicy: Schema.optionalKey(ResourceInputProperties_1),
   FifoThroughputScope: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "The list of tags to add to a new topic.\n  To be able to tag a topic on creation, you must have the ``sns:CreateTopic`` and ``sns:TagResource`` permissions.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
   TopicName: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -411,16 +392,7 @@ export const AWSTopicRequestSchema = Schema.Struct({
         "Tracing mode of an SNS topic. By default ``TracingConfig`` is set to ``PassThrough``, and the topic passes through the tracing header it receives from an SNS publisher to its subscriptions. If set to ``Active``, SNS will vend X-Ray segment data to topic owner account if the sampled flag in the tracing header is true.",
     }),
   ),
-  DeliveryStatusLogging: Schema.optionalKey(
-    Schema.Array(LoggingConfig)
-      .annotate({
-        description:
-          "The ``DeliveryStatusLogging`` configuration enables you to log the delivery status of messages sent from your Amazon SNS topic to subscribed endpoints with the following supported delivery protocols:\n  +  HTTP \n  +  Amazon Kinesis Data Firehose\n  +   AWS Lambda\n  +  Platform application endpoint\n  +  Amazon Simple Queue Service\n  \n Once configured, log entries are sent to Amazon CloudWatch Logs.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  DeliveryStatusLogging: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**

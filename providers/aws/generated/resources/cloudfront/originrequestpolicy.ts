@@ -12,7 +12,7 @@ import { ResourceOutputBinding } from "../../../../../src/core/resource/resource
 
 interface CookiesConfig {
   readonly CookieBehavior: string;
-  readonly Cookies?: ReadonlyArray<string>;
+  readonly Cookies?: globalThis.ReadonlyArray<string>;
 }
 
 const CookiesConfig = Schema.Struct({
@@ -39,7 +39,7 @@ const CookiesConfig = Schema.Struct({
 
 interface HeadersConfig {
   readonly HeaderBehavior: string;
-  readonly Headers?: ReadonlyArray<string>;
+  readonly Headers?: globalThis.ReadonlyArray<string>;
 }
 
 const HeadersConfig = Schema.Struct({
@@ -70,7 +70,7 @@ const HeadersConfig = Schema.Struct({
 
 interface QueryStringsConfig {
   readonly QueryStringBehavior: string;
-  readonly QueryStrings?: ReadonlyArray<string>;
+  readonly QueryStrings?: globalThis.ReadonlyArray<string>;
 }
 
 const QueryStringsConfig = Schema.Struct({
@@ -122,9 +122,15 @@ const OriginRequestPolicyConfig = Schema.Struct({
   identifier: "OriginRequestPolicyConfig",
 });
 
-export interface AWSOriginRequestPolicyProps {
+interface ResourceInputProperties {
   readonly OriginRequestPolicyConfig: OriginRequestPolicyConfig;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  OriginRequestPolicyConfig: OriginRequestPolicyConfig,
+});
+
+export type AWSOriginRequestPolicyProps = ResourceInputProperties;
 
 export const AWSOriginRequestPolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -137,7 +143,7 @@ export const AWSOriginRequestPolicyResourceSchema =
   });
 
 export const AWSOriginRequestPolicyPropsSchema = annotateResourceSchema(
-  Schema.Struct({ OriginRequestPolicyConfig: OriginRequestPolicyConfig }),
+  ResourceInputProperties,
   AWSOriginRequestPolicyResourceSchema,
 );
 
@@ -153,13 +159,9 @@ export const AWSOriginRequestPolicyOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSOriginRequestPolicyRequest {
-  readonly OriginRequestPolicyConfig: OriginRequestPolicyConfig;
-}
+export type AWSOriginRequestPolicyRequest = ResourceInputProperties;
 
-export const AWSOriginRequestPolicyRequestSchema = Schema.Struct({
-  OriginRequestPolicyConfig: OriginRequestPolicyConfig,
-});
+export const AWSOriginRequestPolicyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSOriginRequestPolicyRelationshipIssues array lists inputs that can use several outputs

@@ -19,6 +19,36 @@ const FlexibleTimeWindowMode = Schema.Literals(["OFF", "FLEXIBLE"]).annotate({
   identifier: "FlexibleTimeWindowMode",
 });
 
+interface FlexibleTimeWindow {
+  readonly Mode: FlexibleTimeWindowMode;
+  readonly MaximumWindowInMinutes?: number;
+}
+
+const FlexibleTimeWindow = Schema.Struct({
+  Mode: FlexibleTimeWindowMode,
+  MaximumWindowInMinutes: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The maximum time window during which a schedule can be invoked.",
+    })
+      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      )
+      .check(
+        Schema.isLessThanOrEqualTo(1440).annotate({
+          expected: "a value less than or equal to 1440",
+        }),
+      ),
+  ),
+}).annotate({
+  description:
+    "Flexible time window allows configuration of a window within which a schedule can be invoked",
+  identifier: "FlexibleTimeWindow",
+});
+
 type ScheduleState = "ENABLED" | "DISABLED";
 
 const ScheduleState = Schema.Literals(["ENABLED", "DISABLED"]).annotate({
@@ -152,333 +182,9 @@ const AssignPublicIp = Schema.Literals(["ENABLED", "DISABLED"]).annotate({
   identifier: "AssignPublicIp",
 });
 
-interface CapacityProviderStrategyItem {
-  readonly CapacityProvider: string;
-  readonly Weight?: number;
-  readonly Base?: number;
-}
-
-const CapacityProviderStrategyItem = Schema.Struct({
-  CapacityProvider: Schema.String.annotate({
-    description: "The short name of the capacity provider.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  Weight: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The weight value designates the relative percentage of the total number of tasks launched that should use the specified capacity provider. The weight value is taken into consideration after the base value, if defined, is satisfied.",
-    })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-  ),
-  Base: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The base value designates how many tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. If no value is specified, the default value of 0 is used.",
-    })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(100000).annotate({
-          expected: "a value less than or equal to 100000",
-        }),
-      ),
-  ),
-}).annotate({
-  description: "The details of a capacity provider strategy.",
-  identifier: "CapacityProviderStrategyItem",
-});
-
-type PlacementConstraintType = "distinctInstance" | "memberOf";
-
-const PlacementConstraintType = Schema.Literals([
-  "distinctInstance",
-  "memberOf",
-]).annotate({
-  description:
-    "The type of constraint. Use distinctInstance to ensure that each task in a particular group is running on a different container instance. Use memberOf to restrict the selection to a group of valid candidates.",
-  identifier: "PlacementConstraintType",
-});
-
-type PlacementStrategyType = "random" | "spread" | "binpack";
-
-const PlacementStrategyType = Schema.Literals([
-  "random",
-  "spread",
-  "binpack",
-]).annotate({
-  description:
-    "The type of placement strategy. The random placement strategy randomly places tasks on available candidates. The spread placement strategy spreads placement across available candidates evenly based on the field parameter. The binpack strategy places tasks on available candidates that have the least available amount of the resource that is specified with the field parameter. For example, if you binpack on memory, a task is placed on the instance with the least amount of remaining memory (but still enough to run the task).",
-  identifier: "PlacementStrategyType",
-});
-
-type PropagateTags = "TASK_DEFINITION";
-
-const PropagateTags = Schema.Literal("TASK_DEFINITION").annotate({
-  description:
-    "Specifies whether to propagate the tags from the task definition to the task. If no value is specified, the tags are not propagated. Tags can only be propagated to the task during task creation. To add tags to a task after task creation, use the TagResource API action.",
-  identifier: "PropagateTags",
-});
-
-interface TagMap {
-  readonly [x: string]: string;
-}
-
-const TagMap = Schema.Record(
-  Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp(".+", "u")).annotate({
-      expected: "a string matching the RegExp .+",
-    }),
-  ),
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-).annotate({ identifier: "TagMap" });
-
-interface EventBridgeParameters {
-  readonly DetailType: string;
-  readonly Source: string;
-}
-
-const EventBridgeParameters = Schema.Struct({
-  DetailType: Schema.String.annotate({
-    description:
-      "Free-form string, with a maximum of 128 characters, used to decide what fields to expect in the event detail.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  Source: Schema.String.annotate({ description: "The source of the event." })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
-      }),
-    ),
-}).annotate({
-  description: "EventBridge PutEvent predefined target type.",
-  identifier: "EventBridgeParameters",
-});
-
-interface KinesisParameters {
-  readonly PartitionKey: string;
-}
-
-const KinesisParameters = Schema.Struct({
-  PartitionKey: Schema.String.annotate({
-    description:
-      "The custom parameter used as the Kinesis partition key. For more information, see Amazon Kinesis Streams Key Concepts in the Amazon Kinesis Streams Developer Guide.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-}).annotate({
-  description:
-    "The custom parameter you can use to control the shard to which EventBridge Scheduler sends the event.",
-  identifier: "KinesisParameters",
-});
-
-interface SageMakerPipelineParameter {
-  readonly Name: string;
-  readonly Value: string;
-}
-
-const SageMakerPipelineParameter = Schema.Struct({
-  Name: Schema.String.annotate({
-    description:
-      "Name of parameter to start execution of a SageMaker Model Building Pipeline.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[A-Za-z0-9\\-_]*$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[A-Za-z0-9\\-_]*$",
-      }),
-    ),
-  Value: Schema.String.annotate({
-    description:
-      "Value of parameter to start execution of a SageMaker Model Building Pipeline.",
-  })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-}).annotate({
-  description:
-    "Name/Value pair of a parameter to start execution of a SageMaker Model Building Pipeline.",
-  identifier: "SageMakerPipelineParameter",
-});
-
-interface SqsParameters {
-  readonly MessageGroupId?: string;
-}
-
-const SqsParameters = Schema.Struct({
-  MessageGroupId: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The FIFO message group ID to use as the target.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      ),
-  ),
-}).annotate({
-  description:
-    "Contains the message group ID to use when the target is a FIFO queue. If you specify an SQS FIFO queue as a target, the queue must have content-based deduplication enabled.",
-  identifier: "SqsParameters",
-});
-
-interface DeadLetterConfig_1 {
-  readonly Arn?: string;
-}
-
-const DeadLetterConfig_1 = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The ARN of the SQS queue specified as the target for the dead-letter queue.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(1600).annotate({
-          expected: "a string with at most 1600 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
-        }),
-      ),
-  ),
-}).annotate({
-  description:
-    "A DeadLetterConfig object that contains information about a dead-letter queue configuration.",
-  identifier: "DeadLetterConfig_1",
-});
-
-interface FlexibleTimeWindow {
-  readonly Mode: FlexibleTimeWindowMode;
-  readonly MaximumWindowInMinutes?: number;
-}
-
-const FlexibleTimeWindow = Schema.Struct({
-  Mode: FlexibleTimeWindowMode,
-  MaximumWindowInMinutes: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The maximum time window during which a schedule can be invoked.",
-    })
-      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
-      .check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      )
-      .check(
-        Schema.isLessThanOrEqualTo(1440).annotate({
-          expected: "a value less than or equal to 1440",
-        }),
-      ),
-  ),
-}).annotate({
-  description:
-    "Flexible time window allows configuration of a window within which a schedule can be invoked",
-  identifier: "FlexibleTimeWindow",
-});
-
 interface AwsVpcConfiguration {
-  readonly Subnets: ReadonlyArray<string>;
-  readonly SecurityGroups?: ReadonlyArray<string>;
+  readonly Subnets: globalThis.ReadonlyArray<string>;
+  readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
   readonly AssignPublicIp?: AssignPublicIp;
 }
 
@@ -550,6 +256,88 @@ const AwsVpcConfiguration = Schema.Struct({
   identifier: "AwsVpcConfiguration",
 });
 
+interface NetworkConfiguration {
+  readonly AwsvpcConfiguration?: AwsVpcConfiguration;
+}
+
+const NetworkConfiguration = Schema.Struct({
+  AwsvpcConfiguration: Schema.optionalKey(AwsVpcConfiguration),
+}).annotate({
+  description:
+    "This structure specifies the network configuration for an ECS task.",
+  identifier: "NetworkConfiguration",
+});
+
+interface CapacityProviderStrategyItem {
+  readonly CapacityProvider: string;
+  readonly Weight?: number;
+  readonly Base?: number;
+}
+
+const CapacityProviderStrategyItem = Schema.Struct({
+  CapacityProvider: Schema.String.annotate({
+    description: "The short name of the capacity provider.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(255).annotate({
+        expected: "a string with at most 255 code points",
+      }),
+    ),
+  Weight: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The weight value designates the relative percentage of the total number of tasks launched that should use the specified capacity provider. The weight value is taken into consideration after the base value, if defined, is satisfied.",
+    })
+      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      )
+      .check(
+        Schema.isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+  ),
+  Base: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The base value designates how many tasks, at a minimum, to run on the specified capacity provider. Only one capacity provider in a capacity provider strategy can have a base defined. If no value is specified, the default value of 0 is used.",
+    })
+      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      )
+      .check(
+        Schema.isLessThanOrEqualTo(100000).annotate({
+          expected: "a value less than or equal to 100000",
+        }),
+      ),
+  ),
+}).annotate({
+  description: "The details of a capacity provider strategy.",
+  identifier: "CapacityProviderStrategyItem",
+});
+
+type PlacementConstraintType = "distinctInstance" | "memberOf";
+
+const PlacementConstraintType = Schema.Literals([
+  "distinctInstance",
+  "memberOf",
+]).annotate({
+  description:
+    "The type of constraint. Use distinctInstance to ensure that each task in a particular group is running on a different container instance. Use memberOf to restrict the selection to a group of valid candidates.",
+  identifier: "PlacementConstraintType",
+});
+
 interface PlacementConstraint {
   readonly Type?: PlacementConstraintType;
   readonly Expression?: string;
@@ -570,6 +358,18 @@ const PlacementConstraint = Schema.Struct({
 }).annotate({
   description: "An object representing a constraint on task placement.",
   identifier: "PlacementConstraint",
+});
+
+type PlacementStrategyType = "random" | "spread" | "binpack";
+
+const PlacementStrategyType = Schema.Literals([
+  "random",
+  "spread",
+  "binpack",
+]).annotate({
+  description:
+    "The type of placement strategy. The random placement strategy randomly places tasks on available candidates. The spread placement strategy spreads placement across available candidates evenly based on the field parameter. The binpack strategy places tasks on available candidates that have the least available amount of the resource that is specified with the field parameter. For example, if you binpack on memory, a task is placed on the instance with the least amount of remaining memory (but still enough to run the task).",
+  identifier: "PlacementStrategyType",
 });
 
 interface PlacementStrategy {
@@ -594,45 +394,34 @@ const PlacementStrategy = Schema.Struct({
   identifier: "PlacementStrategy",
 });
 
-interface SageMakerPipelineParameters {
-  readonly PipelineParameterList?: ReadonlyArray<SageMakerPipelineParameter>;
+type PropagateTags = "TASK_DEFINITION";
+
+const PropagateTags = Schema.Literal("TASK_DEFINITION").annotate({
+  description:
+    "Specifies whether to propagate the tags from the task definition to the task. If no value is specified, the tags are not propagated. Tags can only be propagated to the task during task creation. To add tags to a task after task creation, use the TagResource API action.",
+  identifier: "PropagateTags",
+});
+
+interface TagMap {
+  readonly [x: string]: string;
 }
 
-const SageMakerPipelineParameters = Schema.Struct({
-  PipelineParameterList: Schema.optionalKey(
-    Schema.Array(SageMakerPipelineParameter)
-      .annotate({
-        description:
-          "List of Parameter names and values for SageMaker Model Building Pipeline execution.",
-      })
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
+const TagMap = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp(".+", "u")).annotate({
+      expected: "a string matching the RegExp .+",
+    }),
   ),
-}).annotate({
-  description:
-    "These are custom parameters to use when the target is a SageMaker Model Building Pipeline that starts based on AWS EventBridge Scheduler schedules.",
-  identifier: "SageMakerPipelineParameters",
-});
-
-interface NetworkConfiguration {
-  readonly AwsvpcConfiguration?: AwsVpcConfiguration;
-}
-
-const NetworkConfiguration = Schema.Struct({
-  AwsvpcConfiguration: Schema.optionalKey(AwsVpcConfiguration),
-}).annotate({
-  description:
-    "This structure specifies the network configuration for an ECS task.",
-  identifier: "NetworkConfiguration",
-});
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+).annotate({ identifier: "TagMap" });
 
 interface EcsParameters {
   readonly TaskDefinitionArn: string;
@@ -641,14 +430,14 @@ interface EcsParameters {
   readonly NetworkConfiguration?: NetworkConfiguration;
   readonly PlatformVersion?: string;
   readonly Group?: string;
-  readonly CapacityProviderStrategy?: ReadonlyArray<CapacityProviderStrategyItem>;
+  readonly CapacityProviderStrategy?: globalThis.ReadonlyArray<CapacityProviderStrategyItem>;
   readonly EnableECSManagedTags?: boolean;
   readonly EnableExecuteCommand?: boolean;
-  readonly PlacementConstraints?: ReadonlyArray<PlacementConstraint>;
-  readonly PlacementStrategy?: ReadonlyArray<PlacementStrategy>;
+  readonly PlacementConstraints?: globalThis.ReadonlyArray<PlacementConstraint>;
+  readonly PlacementStrategy?: globalThis.ReadonlyArray<PlacementStrategy>;
   readonly PropagateTags?: PropagateTags;
   readonly ReferenceId?: string;
-  readonly Tags?: ReadonlyArray<TagMap>;
+  readonly Tags?: globalThis.ReadonlyArray<TagMap>;
 }
 
 const EcsParameters = Schema.Struct({
@@ -795,6 +584,179 @@ const EcsParameters = Schema.Struct({
   description:
     "The custom parameters to be used when the target is an Amazon ECS task.",
   identifier: "EcsParameters",
+});
+
+interface EventBridgeParameters {
+  readonly DetailType: string;
+  readonly Source: string;
+}
+
+const EventBridgeParameters = Schema.Struct({
+  DetailType: Schema.String.annotate({
+    description:
+      "Free-form string, with a maximum of 128 characters, used to decide what fields to expect in the event detail.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(128).annotate({
+        expected: "a string with at most 128 code points",
+      }),
+    ),
+  Source: Schema.String.annotate({ description: "The source of the event." })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
+      }),
+    ),
+}).annotate({
+  description: "EventBridge PutEvent predefined target type.",
+  identifier: "EventBridgeParameters",
+});
+
+interface KinesisParameters {
+  readonly PartitionKey: string;
+}
+
+const KinesisParameters = Schema.Struct({
+  PartitionKey: Schema.String.annotate({
+    description:
+      "The custom parameter used as the Kinesis partition key. For more information, see Amazon Kinesis Streams Key Concepts in the Amazon Kinesis Streams Developer Guide.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    ),
+}).annotate({
+  description:
+    "The custom parameter you can use to control the shard to which EventBridge Scheduler sends the event.",
+  identifier: "KinesisParameters",
+});
+
+interface SageMakerPipelineParameter {
+  readonly Name: string;
+  readonly Value: string;
+}
+
+const SageMakerPipelineParameter = Schema.Struct({
+  Name: Schema.String.annotate({
+    description:
+      "Name of parameter to start execution of a SageMaker Model Building Pipeline.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp("^[A-Za-z0-9\\-_]*$", "u"),
+      ).annotate({
+        expected: "a string matching the RegExp ^[A-Za-z0-9\\-_]*$",
+      }),
+    ),
+  Value: Schema.String.annotate({
+    description:
+      "Value of parameter to start execution of a SageMaker Model Building Pipeline.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(1024).annotate({
+        expected: "a string with at most 1024 code points",
+      }),
+    ),
+}).annotate({
+  description:
+    "Name/Value pair of a parameter to start execution of a SageMaker Model Building Pipeline.",
+  identifier: "SageMakerPipelineParameter",
+});
+
+interface SageMakerPipelineParameters {
+  readonly PipelineParameterList?: globalThis.ReadonlyArray<SageMakerPipelineParameter>;
+}
+
+const SageMakerPipelineParameters = Schema.Struct({
+  PipelineParameterList: Schema.optionalKey(
+    Schema.Array(SageMakerPipelineParameter)
+      .annotate({
+        description:
+          "List of Parameter names and values for SageMaker Model Building Pipeline execution.",
+      })
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(200).annotate({
+          expected: "a value with a length of at most 200",
+        }),
+      ),
+  ),
+}).annotate({
+  description:
+    "These are custom parameters to use when the target is a SageMaker Model Building Pipeline that starts based on AWS EventBridge Scheduler schedules.",
+  identifier: "SageMakerPipelineParameters",
+});
+
+interface SqsParameters {
+  readonly MessageGroupId?: string;
+}
+
+const SqsParameters = Schema.Struct({
+  MessageGroupId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The FIFO message group ID to use as the target.",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(128).annotate({
+          expected: "a string with at most 128 code points",
+        }),
+      ),
+  ),
+}).annotate({
+  description:
+    "Contains the message group ID to use when the target is a FIFO queue. If you specify an SQS FIFO queue as a target, the queue must have content-based deduplication enabled.",
+  identifier: "SqsParameters",
 });
 
 interface Target {
@@ -982,6 +944,44 @@ const Target = Schema.Struct({
   SageMakerPipelineParameters: Schema.optionalKey(SageMakerPipelineParameters),
   SqsParameters: Schema.optionalKey(SqsParameters),
 }).annotate({ description: "The schedule target.", identifier: "Target" });
+
+interface DeadLetterConfig_1 {
+  readonly Arn?: string;
+}
+
+const DeadLetterConfig_1 = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The ARN of the SQS queue specified as the target for the dead-letter queue.",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(1600).annotate({
+          expected: "a string with at most 1600 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
+        }),
+      ),
+  ),
+}).annotate({
+  description:
+    "A DeadLetterConfig object that contains information about a dead-letter queue configuration.",
+  identifier: "DeadLetterConfig_1",
+});
 
 interface Target_1 {
   readonly Arn: string;

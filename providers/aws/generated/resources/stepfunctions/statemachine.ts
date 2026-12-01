@@ -11,6 +11,19 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives = "STANDARD" | "EXPRESS";
+
+const ResourceInputAlternatives = Schema.Literals(["STANDARD", "EXPRESS"]);
+
+type ResourceInputAlternatives_1 = "ALL" | "ERROR" | "FATAL" | "OFF";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "ALL",
+  "ERROR",
+  "FATAL",
+  "OFF",
+]);
+
 interface CloudWatchLogsLogGroup {
   readonly LogGroupArn?:
     | ResourceEntity<{
@@ -54,6 +67,32 @@ const CloudWatchLogsLogGroup = Schema.Struct({
     ]),
   ),
 }).annotate({ identifier: "CloudWatchLogsLogGroup" });
+
+interface LogDestination {
+  readonly CloudWatchLogsLogGroup?: CloudWatchLogsLogGroup;
+}
+
+const LogDestination = Schema.Struct({
+  CloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup),
+}).annotate({ identifier: "LogDestination" });
+
+interface LoggingConfiguration {
+  readonly Level?: ResourceInputAlternatives_1;
+  readonly IncludeExecutionData?: boolean;
+  readonly Destinations?: globalThis.ReadonlyArray<LogDestination>;
+}
+
+const LoggingConfiguration = Schema.Struct({
+  Level: Schema.optionalKey(ResourceInputAlternatives_1),
+  IncludeExecutionData: Schema.optionalKey(Schema.Boolean),
+  Destinations: Schema.optionalKey(
+    Schema.Array(LogDestination).check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ),
+  ),
+}).annotate({ identifier: "LoggingConfiguration" });
 
 interface TracingConfiguration {
   readonly Enabled?: boolean;
@@ -165,6 +204,10 @@ const TagsEntry = Schema.Struct({
   ),
 }).annotate({ identifier: "TagsEntry" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<TagsEntry>;
+
+const ResourceInputItems = Schema.Array(TagsEntry);
+
 interface CloudWatchLogsLogGroup_1 {
   readonly LogGroupArn?: string;
 }
@@ -183,14 +226,6 @@ const CloudWatchLogsLogGroup_1 = Schema.Struct({
   ),
 }).annotate({ identifier: "CloudWatchLogsLogGroup_1" });
 
-interface LogDestination {
-  readonly CloudWatchLogsLogGroup?: CloudWatchLogsLogGroup;
-}
-
-const LogDestination = Schema.Struct({
-  CloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup),
-}).annotate({ identifier: "LogDestination" });
-
 interface LogDestination_1 {
   readonly CloudWatchLogsLogGroup?: CloudWatchLogsLogGroup_1;
 }
@@ -199,32 +234,14 @@ const LogDestination_1 = Schema.Struct({
   CloudWatchLogsLogGroup: Schema.optionalKey(CloudWatchLogsLogGroup_1),
 }).annotate({ identifier: "LogDestination_1" });
 
-interface LoggingConfiguration {
-  readonly Level?: "ALL" | "ERROR" | "FATAL" | "OFF";
-  readonly IncludeExecutionData?: boolean;
-  readonly Destinations?: ReadonlyArray<LogDestination>;
-}
-
-const LoggingConfiguration = Schema.Struct({
-  Level: Schema.optionalKey(Schema.Literals(["ALL", "ERROR", "FATAL", "OFF"])),
-  IncludeExecutionData: Schema.optionalKey(Schema.Boolean),
-  Destinations: Schema.optionalKey(
-    Schema.Array(LogDestination).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "LoggingConfiguration" });
-
 interface LoggingConfiguration_1 {
-  readonly Level?: "ALL" | "ERROR" | "FATAL" | "OFF";
+  readonly Level?: ResourceInputAlternatives_1;
   readonly IncludeExecutionData?: boolean;
-  readonly Destinations?: ReadonlyArray<LogDestination_1>;
+  readonly Destinations?: globalThis.ReadonlyArray<LogDestination_1>;
 }
 
 const LoggingConfiguration_1 = Schema.Struct({
-  Level: Schema.optionalKey(Schema.Literals(["ALL", "ERROR", "FATAL", "OFF"])),
+  Level: Schema.optionalKey(ResourceInputAlternatives_1),
   IncludeExecutionData: Schema.optionalKey(Schema.Boolean),
   Destinations: Schema.optionalKey(
     Schema.Array(LogDestination_1).check(
@@ -276,14 +293,14 @@ export interface AWSStateMachineProps {
       }>
     | string;
   readonly StateMachineName?: string;
-  readonly StateMachineType?: "STANDARD" | "EXPRESS";
+  readonly StateMachineType?: ResourceInputAlternatives;
   readonly LoggingConfiguration?: LoggingConfiguration;
   readonly TracingConfiguration?: TracingConfiguration;
   readonly EncryptionConfiguration?: EncryptionConfiguration;
   readonly DefinitionS3Location?: S3Location;
   readonly DefinitionSubstitutions?: DefinitionSubstitutions;
   readonly Definition?: Definition;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSStateMachineResourceSchema =
@@ -453,16 +470,14 @@ export const AWSStateMachinePropsSchema = annotateResourceSchema(
         }),
       ),
     ),
-    StateMachineType: Schema.optionalKey(
-      Schema.Literals(["STANDARD", "EXPRESS"]),
-    ),
+    StateMachineType: Schema.optionalKey(ResourceInputAlternatives),
     LoggingConfiguration: Schema.optionalKey(LoggingConfiguration),
     TracingConfiguration: Schema.optionalKey(TracingConfiguration),
     EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
     DefinitionS3Location: Schema.optionalKey(S3Location),
     DefinitionSubstitutions: Schema.optionalKey(DefinitionSubstitutions),
     Definition: Schema.optionalKey(Definition),
-    Tags: Schema.optionalKey(Schema.Array(TagsEntry)),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSStateMachineResourceSchema,
 );
@@ -513,14 +528,14 @@ export interface AWSStateMachineRequest {
   readonly DefinitionString?: string;
   readonly RoleArn: string;
   readonly StateMachineName?: string;
-  readonly StateMachineType?: "STANDARD" | "EXPRESS";
+  readonly StateMachineType?: ResourceInputAlternatives;
   readonly LoggingConfiguration?: LoggingConfiguration_1;
   readonly TracingConfiguration?: TracingConfiguration;
   readonly EncryptionConfiguration?: EncryptionConfiguration;
   readonly DefinitionS3Location?: S3Location;
   readonly DefinitionSubstitutions?: DefinitionSubstitutions;
   readonly Definition?: Definition;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSStateMachineRequestSchema = Schema.Struct({
@@ -555,16 +570,14 @@ export const AWSStateMachineRequestSchema = Schema.Struct({
       }),
     ),
   ),
-  StateMachineType: Schema.optionalKey(
-    Schema.Literals(["STANDARD", "EXPRESS"]),
-  ),
+  StateMachineType: Schema.optionalKey(ResourceInputAlternatives),
   LoggingConfiguration: Schema.optionalKey(LoggingConfiguration_1),
   TracingConfiguration: Schema.optionalKey(TracingConfiguration),
   EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
   DefinitionS3Location: Schema.optionalKey(S3Location),
   DefinitionSubstitutions: Schema.optionalKey(DefinitionSubstitutions),
   Definition: Schema.optionalKey(Definition),
-  Tags: Schema.optionalKey(Schema.Array(TagsEntry)),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

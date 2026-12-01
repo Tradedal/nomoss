@@ -21,6 +21,14 @@ const InferenceAccelerator = Schema.Struct({
   DeviceName: Schema.optionalKey(Schema.String),
 }).annotate({ description: "", identifier: "InferenceAccelerator" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<InferenceAccelerator>;
+
+const ResourceInputItems = Schema.Array(InferenceAccelerator)
+  .annotate({ description: "" })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface TaskDefinitionPlacementConstraint {
   readonly Type: string;
   readonly Expression?: string;
@@ -42,6 +50,29 @@ const TaskDefinitionPlacementConstraint = Schema.Struct({
     "The constraint on task placement in the task definition. For more information, see [Task placement constraints](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement-constraints.html) in the *Amazon Elastic Container Service Developer Guide*.\n  Task placement constraints aren't supported for tasks run on FARGATElong.",
   identifier: "TaskDefinitionPlacementConstraint",
 });
+
+type ResourceInputItems_1 =
+  globalThis.ReadonlyArray<TaskDefinitionPlacementConstraint>;
+
+const ResourceInputItems_1 = Schema.Array(TaskDefinitionPlacementConstraint)
+  .annotate({
+    description:
+      "An array of placement constraint objects to use for tasks.\n  This parameter isn't supported for tasks run on FARGATElong.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_2 = Schema.Array(Schema.String)
+  .annotate({
+    description:
+      "The task launch types the task definition was validated against. The valid values are ``MANAGED_INSTANCES``, ``EC2``, ``FARGATE``, and ``EXTERNAL``. For more information, see [Amazon ECS launch types](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) in the *Amazon Elastic Container Service Developer Guide*.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
 
 interface RuntimePlatform {
   readonly OperatingSystemFamily?: string;
@@ -87,8 +118,60 @@ const KeyValuePair = Schema.Struct({
   identifier: "KeyValuePair",
 });
 
+interface ProxyConfiguration {
+  readonly ProxyConfigurationProperties?: globalThis.ReadonlyArray<KeyValuePair>;
+  readonly Type?: string;
+  readonly ContainerName: string;
+}
+
+const ProxyConfiguration = Schema.Struct({
+  ProxyConfigurationProperties: Schema.optionalKey(
+    Schema.Array(KeyValuePair)
+      .annotate({
+        description:
+          "The set of network configuration parameters to provide the Container Network Interface (CNI) plugin, specified as key-value pairs.\n  +  ``IgnoredUID`` - (Required) The user ID (UID) of the proxy container as defined by the ``user`` parameter in a container definition. This is used to ensure the proxy ignores its own traffic. If ``IgnoredGID`` is specified, this field can be empty.\n  +  ``IgnoredGID`` - (Required) The group ID (GID) of the proxy container as defined by the ``user`` parameter in a container definition. This is used to ensure the proxy ignores its own traffic. If ``IgnoredUID`` is specified, this field can be empty.\n  +  ``AppPorts`` - (Required) The list of ports that the application uses. Network traffic to these ports is forwarded to the ``ProxyIngressPort`` and ``ProxyEgressPort``.\n  +  ``ProxyIngressPort`` - (Required) Specifies the port that incoming traffic to the ``AppPorts`` is directed to.\n  +  ``ProxyEgressPort`` - (Required) Specifies the port that outgoing traffic from the ``AppPorts`` is directed to.\n  +  ``EgressIgnoredPorts`` - (Required) The egress traffic going to the specified ports is ignored and not redirected to the ``ProxyEgressPort``. It can be an empty list.\n  +  ``EgressIgnoredIPs`` - (Required) The egress traffic going to the specified IP addresses is ignored and not redirected to the ``ProxyEgressPort``. It can be an empty list.",
+      })
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+  Type: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The proxy type. The only supported value is ``APPMESH``.",
+    }),
+  ),
+  ContainerName: Schema.String.annotate({
+    description:
+      "The name of the container that will serve as the App Mesh proxy.",
+  }),
+}).annotate({
+  description:
+    "The configuration details for the App Mesh proxy.\n For tasks that use the EC2 launch type, the container instances require at least version 1.26.0 of the container agent and at least version 1.26.0-1 of the ``ecs-init`` package to use a proxy configuration. If your container instances are launched from the Amazon ECS optimized AMI version ``20190301`` or later, then they contain the required versions of the container agent and ``ecs-init``. For more information, see [Amazon ECS-optimized Linux AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html)",
+  identifier: "ProxyConfiguration",
+});
+
+type ResourceInputAlternatives = "ENABLED" | "DISABLED";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "ENABLED",
+  "DISABLED",
+]).annotate({
+  description:
+    "Determines whether to use encryption for Amazon EFS data in transit between the Amazon ECS host and the Amazon EFS server. Transit encryption must be turned on if Amazon EFS IAM authorization is used. If this parameter is omitted, the default value of ``DISABLED`` is used. For more information, see [Encrypting data in transit](https://docs.aws.amazon.com/efs/latest/ug/encryption-in-transit.html) in the *Amazon Elastic File System User Guide*.",
+});
+
+type ResourceInputAlternatives_1 = "ENABLED" | "DISABLED";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "ENABLED",
+  "DISABLED",
+]).annotate({
+  description:
+    "Determines whether to use the Amazon ECS task role defined in a task definition when mounting the Amazon EFS file system. If it is turned on, transit encryption must be turned on in the ``EFSVolumeConfiguration``. If this parameter is omitted, the default value of ``DISABLED`` is used. For more information, see [Using Amazon EFS access points](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html#efs-volume-accesspoints) in the *Amazon Elastic Container Service Developer Guide*.",
+});
+
 interface AuthorizationConfig {
-  readonly IAM?: "ENABLED" | "DISABLED";
+  readonly IAM?: ResourceInputAlternatives_1;
   readonly AccessPointId?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -99,12 +182,7 @@ interface AuthorizationConfig {
 }
 
 const AuthorizationConfig = Schema.Struct({
-  IAM: Schema.optionalKey(
-    Schema.Literals(["ENABLED", "DISABLED"]).annotate({
-      description:
-        "Determines whether to use the Amazon ECS task role defined in a task definition when mounting the Amazon EFS file system. If it is turned on, transit encryption must be turned on in the ``EFSVolumeConfiguration``. If this parameter is omitted, the default value of ``DISABLED`` is used. For more information, see [Using Amazon EFS access points](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html#efs-volume-accesspoints) in the *Amazon Elastic Container Service Developer Guide*.",
-    }),
-  ),
+  IAM: Schema.optionalKey(ResourceInputAlternatives_1),
   AccessPointId: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -135,6 +213,64 @@ const AuthorizationConfig = Schema.Struct({
   description:
     "The authorization configuration details for the Amazon EFS file system.",
   identifier: "AuthorizationConfig",
+});
+
+interface EFSVolumeConfiguration {
+  readonly FilesystemId:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "efs";
+        readonly resource: "filesystem";
+      }>
+    | string;
+  readonly TransitEncryption?: ResourceInputAlternatives;
+  readonly AuthorizationConfig?: AuthorizationConfig;
+  readonly RootDirectory?: string;
+  readonly TransitEncryptionPort?: number;
+}
+
+const EFSVolumeConfiguration = Schema.Struct({
+  FilesystemId: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("efs"),
+          resource: Schema.Literal("filesystem"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["FileSystemId"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({
+      description: "The Amazon EFS file system ID to use.",
+    }),
+  ]),
+  TransitEncryption: Schema.optionalKey(ResourceInputAlternatives),
+  AuthorizationConfig: Schema.optionalKey(AuthorizationConfig),
+  RootDirectory: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The directory within the Amazon EFS file system to mount as the root directory inside the host. If this parameter is omitted, the root of the Amazon EFS volume will be used. Specifying ``/`` will have the same effect as omitting this parameter.\n  If an EFS access point is specified in the ``authorizationConfig``, the root directory parameter must either be omitted or set to ``/`` which will enforce the path set on the EFS access point.",
+    }),
+  ),
+  TransitEncryptionPort: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The port to use when sending encrypted data between the Amazon ECS host and the Amazon EFS server. If you do not specify a transit encryption port, it will use the port selection strategy that the Amazon EFS mount helper uses. For more information, see [EFS mount helper](https://docs.aws.amazon.com/efs/latest/ug/efs-mount-helper.html) in the *Amazon Elastic File System User Guide*.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+}).annotate({
+  description:
+    "This parameter is specified when you're using an Amazon Elastic File System file system for task storage. For more information, see [Amazon EFS volumes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html) in the *Amazon Elastic Container Service Developer Guide*.",
+  identifier: "EFSVolumeConfiguration",
 });
 
 interface S3FilesVolumeConfiguration {
@@ -272,6 +408,64 @@ const FSxAuthorizationConfig = Schema.Struct({
   identifier: "FSxAuthorizationConfig",
 });
 
+interface FSxWindowsFileServerVolumeConfiguration {
+  readonly AuthorizationConfig?: FSxAuthorizationConfig;
+  readonly FileSystemId: string;
+  readonly RootDirectory: string;
+}
+
+const FSxWindowsFileServerVolumeConfiguration = Schema.Struct({
+  AuthorizationConfig: Schema.optionalKey(FSxAuthorizationConfig),
+  FileSystemId: Schema.String.annotate({
+    description:
+      "The Amazon FSx for Windows File Server file system ID to use.",
+  }),
+  RootDirectory: Schema.String.annotate({
+    description:
+      "The directory within the Amazon FSx for Windows File Server file system to mount as the root directory inside the host.",
+  }),
+}).annotate({
+  description:
+    "This parameter is specified when you're using [Amazon FSx for Windows File Server](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html) file system for task storage.\n For more information and the input format, see [Amazon FSx for Windows File Server volumes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/wfsx-volumes.html) in the *Amazon Elastic Container Service Developer Guide*.",
+  identifier: "FSxWindowsFileServerVolumeConfiguration",
+});
+
+interface Volume {
+  readonly EFSVolumeConfiguration?: EFSVolumeConfiguration;
+  readonly S3FilesVolumeConfiguration?: S3FilesVolumeConfiguration;
+  readonly Host?: HostVolumeProperties;
+  readonly ConfiguredAtLaunch?: boolean;
+  readonly DockerVolumeConfiguration?: DockerVolumeConfiguration;
+  readonly FSxWindowsFileServerVolumeConfiguration?: FSxWindowsFileServerVolumeConfiguration;
+  readonly Name?: string;
+}
+
+const Volume = Schema.Struct({
+  EFSVolumeConfiguration: Schema.optionalKey(EFSVolumeConfiguration),
+  S3FilesVolumeConfiguration: Schema.optionalKey(S3FilesVolumeConfiguration),
+  Host: Schema.optionalKey(HostVolumeProperties),
+  ConfiguredAtLaunch: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Indicates whether the volume should be configured at launch time. This is used to create Amazon EBS volumes for standalone tasks or tasks created as part of a service. Each task definition revision may only have one volume configured at launch in the volume configuration.\n To configure a volume at launch time, use this task definition revision and specify a ``volumeConfigurations`` object when calling the ``CreateService``, ``UpdateService``, ``RunTask`` or ``StartTask`` APIs.",
+    }),
+  ),
+  DockerVolumeConfiguration: Schema.optionalKey(DockerVolumeConfiguration),
+  FSxWindowsFileServerVolumeConfiguration: Schema.optionalKey(
+    FSxWindowsFileServerVolumeConfiguration,
+  ),
+  Name: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the volume. Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.\n When using a volume configured at launch, the ``name`` is required and must also be specified as the volume name in the ``ServiceVolumeConfiguration`` or ``TaskVolumeConfiguration`` parameter when creating your service or standalone task.\n For all other types of volumes, this name is referenced in the ``sourceVolume`` parameter of the ``mountPoints`` object in the container definition.\n When a volume is using the ``efsVolumeConfiguration``, the name is required.\n When a volume is using the ``s3filesVolumeConfiguration``, the name is required.",
+    }),
+  ),
+}).annotate({
+  description:
+    "The data volume configuration for tasks launched using this task definition. Specifying a volume configuration in a task definition is optional. The volume configuration may contain multiple volumes but only one volume configured at launch is supported. Each volume defined in the volume configuration may only specify a ``name`` and one of either ``configuredAtLaunch``, ``dockerVolumeConfiguration``, ``efsVolumeConfiguration``, ``s3filesVolumeConfiguration``, ``fsxWindowsFileServerVolumeConfiguration``, or ``host``. If an empty volume configuration is specified, by default Amazon ECS uses a host volume. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html).",
+  identifier: "Volume",
+});
+
 interface Secret {
   readonly ValueFrom: string;
   readonly Name: string;
@@ -290,7 +484,7 @@ const Secret = Schema.Struct({
 });
 
 interface HealthCheck {
-  readonly Command?: ReadonlyArray<string>;
+  readonly Command?: globalThis.ReadonlyArray<string>;
   readonly Timeout?: number;
   readonly Retries?: number;
   readonly Interval?: number;
@@ -356,6 +550,44 @@ const VolumeFrom = Schema.Struct({
   description:
     "Details on a data volume from another container in the same task definition.",
   identifier: "VolumeFrom",
+});
+
+interface LogConfiguration {
+  readonly SecretOptions?: globalThis.ReadonlyArray<Secret>;
+  readonly Options?: {
+    readonly [x: string]: string;
+  };
+  readonly LogDriver: string;
+}
+
+const LogConfiguration = Schema.Struct({
+  SecretOptions: Schema.optionalKey(
+    Schema.Array(Secret).annotate({
+      description:
+        "The secrets to pass to the log configuration. For more information, see [Specifying sensitive data](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html) in the *Amazon Elastic Container Service Developer Guide*.",
+    }),
+  ),
+  Options: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(
+        Schema.isPattern(new globalThis.RegExp(".{1,}", "u")).annotate({
+          expected: "a string matching the RegExp .{1,}",
+        }),
+      ),
+      Schema.String,
+    ).annotate({
+      description:
+        "The configuration options to send to the log driver.\n The options you can specify depend on the log driver. Some of the options you can specify when you use the ``awslogs`` log driver to route logs to Amazon CloudWatch include the following:\n  + awslogs-create-group Required: No Specify whether you want the log group to be created automatically. If this option isn't specified, it defaults to false. Your IAM policy must include the logs:CreateLogGroup permission before you attempt to use awslogs-create-group. + awslogs-region Required: Yes Specify the Region that the awslogs log driver is to send your Docker logs to. You can choose to send all of your logs from clusters in different Regions to a single region in CloudWatch Logs. This is so that they're all visible in one location. Otherwise, you can separate them by Region for more granularity. Make sure that the specified log group exists in the Region that you specify with this option. + awslogs-group Required: Yes Make sure to specify a log group that the awslogs log driver sends its log streams to. + awslogs-stream-prefix Required: Yes, when using Fargate.Optional when using EC2. Use the awslogs-stream-prefix option to associate a log stream with the specified prefix, the container name, and the ID of the Amazon ECS task that the container belongs to. If you specify a prefix with this option, then the log stream takes the format prefix-name/container-name/ecs-task-id. If you don't specify a prefix with this option, then the log stream is named after the container ID that's assigned by the Docker daemon on the container instance. Because it's difficult to trace logs back to the container that sent them with just the Docker container ID (which is only available on the container instance), we recommend that you specify a prefix with this option. For Amazon ECS services, you can use the service name as the prefix. Doing so, you can trace log streams to the service that the container belongs to, the name of the container that sent them, and the ID of the task that the container belongs to. You must specify a stream-prefix for your logs to have your logs appear in the Log pane when using the Amazon ECS console. + awslogs-datetime-format Required: No This option defines a multiline start pattern in Python strftime format. A log message consists of a line that matches the pattern and any following lines that don’t match the pattern. The matched line is the delimiter between log messages. One example of a use case for using this format is for parsing output such as a stack dump, which might otherwise be logged in multiple entries. The correct pattern allows it to be captured in a single entry. For more information, see awslogs-datetime-format. You cannot configure both the awslogs-datetime-format and awslogs-multiline-pattern options. Multiline logging performs regular expression parsing and matching of all log messages. This might have a negative impact on logging performance. + awslogs-multiline-pattern Required: No This option defines a multiline start pattern that uses a regular expression. A log message consists of a line that matches the pattern and any following lines that don’t match the pattern. The matched line is the delimiter between log messages. For more information, see awslogs-multiline-pattern. This option is ignored if awslogs-datetime-format is also configured. You cannot configure both the awslogs-datetime-format and awslogs-multiline-pattern options. Multiline logging performs regular expression parsing and matching of all log messages. This might have a negative impact on logging performance. \n The following options apply to all supported log drivers.\n  + mode Required: No Valid values: non-blocking | blocking This option defines the delivery mode of log messages from the container to the log driver specified using logDriver. The delivery mode you choose affects application availability when the flow of logs from container is interrupted. If you use the blocking mode and the flow of logs is interrupted, calls from container code to write to the stdout and stderr streams will block. The logging thread of the application will block as a result. This may cause the application to become unresponsive and lead to container healthcheck failure. If you use the non-blocking mode, the container's logs are instead stored in an in-memory intermediate buffer configured with the max-buffer-size option. This prevents the application from becoming unresponsive when logs cannot be sent. We recommend using this mode if you want to ensure service availability and are okay with some log loss. For more information, see Preventing log loss with non-blocking mode in the awslogs container log driver. You can set a default mode for all containers in a specific Region by using the defaultLogDriverMode account setting. If you don't specify the mode option or configure the account setting, Amazon ECS will default to the non-blocking mode. For more information about the account setting, see Default log driver mode in the Amazon Elastic Container Service Developer Guide. On June 25, 2025, Amazon ECS changed the default log driver mode from blocking to non-blocking to prioritize task availability over logging. To continue using the blocking mode after this change, do one of the following: Set the mode option in your container definition's logConfiguration as blocking. Set the defaultLogDriverMode account setting to blocking. + max-buffer-size Required: No Default value: 10m When non-blocking mode is used, the max-buffer-size log option controls the size of the buffer that's used for intermediate message storage. Make sure to specify an adequate buffer size based on your application. When the buffer fills up, further logs cannot be stored. Logs that cannot be stored are lost. \n To route logs using the ``splunk`` log router, you need to specify a ``splunk-token`` and a ``splunk-url``.\n When you use the ``awsfirelens`` log router to route logs to an AWS Service or AWS Partner Network destination for log storage and analytics, you can set the ``log-driver-buffer-limit`` option to limit the number of events that are buffered in memory, before being sent to the log router container. It can help to resolve potential log loss issue because high throughput might result in memory running out for the buffer inside of Docker.\n Other options you can specify when using ``awsfirelens`` to route logs depend on the destination. When you export logs to Amazon Data Firehose, you can specify the AWS Region with ``region`` and a name for the log stream with ``delivery_stream``.\n When you export logs to Amazon Kinesis Data Streams, you can specify an AWS Region with ``region`` and a data stream name with ``stream``.\n  When you export logs to Amazon OpenSearch Service, you can specify options like ``Name``, ``Host`` (OpenSearch Service endpoint without protocol), ``Port``, ``Index``, ``Type``, ``Aws_auth``, ``Aws_region``, ``Suppress_Type_Name``, and ``tls``. For more information, see [Under the hood: FireLens for Amazon ECS Tasks](https://docs.aws.amazon.com/containers/under-the-hood-firelens-for-amazon-ecs-tasks/).\n When you export logs to Amazon S3, you can specify the bucket using the ``bucket`` option. You can also specify ``region``, ``total_file_size``, ``upload_timeout``, and ``use_put_object`` as options.\n This parameter requires version 1.19 of the Docker Remote API or greater on your container instance. To check the Docker Remote API version on your container instance, log in to your container instance and run the following command: ``sudo docker version --format '{{.Server.APIVersion}}'``",
+    }),
+  ),
+  LogDriver: Schema.String.annotate({
+    description:
+      "The log driver to use for the container.\n For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.\n For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.\n For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.\n For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).\n  If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.",
+  }),
+}).annotate({
+  description:
+    "The ``LogConfiguration`` property specifies log configuration options to send to a custom log driver for the container.",
+  identifier: "LogConfiguration",
 });
 
 interface ResourceRequirement {
@@ -521,8 +753,8 @@ const HostEntry = Schema.Struct({
 });
 
 interface KernelCapabilities {
-  readonly Add?: ReadonlyArray<string>;
-  readonly Drop?: ReadonlyArray<string>;
+  readonly Add?: globalThis.ReadonlyArray<string>;
+  readonly Drop?: globalThis.ReadonlyArray<string>;
 }
 
 const KernelCapabilities = Schema.Struct({
@@ -547,7 +779,7 @@ const KernelCapabilities = Schema.Struct({
 interface Tmpfs {
   readonly Size: number;
   readonly ContainerPath?: string;
-  readonly MountOptions?: ReadonlyArray<string>;
+  readonly MountOptions?: globalThis.ReadonlyArray<string>;
 }
 
 const Tmpfs = Schema.Struct({
@@ -574,7 +806,7 @@ const Tmpfs = Schema.Struct({
 
 interface Device {
   readonly HostPath?: string;
-  readonly Permissions?: ReadonlyArray<string>;
+  readonly Permissions?: globalThis.ReadonlyArray<string>;
   readonly ContainerPath?: string;
 }
 
@@ -606,8 +838,62 @@ const Device = Schema.Struct({
   identifier: "Device",
 });
 
+interface LinuxParameters {
+  readonly Capabilities?: KernelCapabilities;
+  readonly Swappiness?: number;
+  readonly Tmpfs?: globalThis.ReadonlyArray<Tmpfs>;
+  readonly SharedMemorySize?: number;
+  readonly Devices?: globalThis.ReadonlyArray<Device>;
+  readonly InitProcessEnabled?: boolean;
+  readonly MaxSwap?: number;
+}
+
+const LinuxParameters = Schema.Struct({
+  Capabilities: Schema.optionalKey(KernelCapabilities),
+  Swappiness: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "This allows you to tune a container's memory swappiness behavior. A ``swappiness`` value of ``0`` will cause swapping to not happen unless absolutely necessary. A ``swappiness`` value of ``100`` will cause pages to be swapped very aggressively. Accepted values are whole numbers between ``0`` and ``100``. If the ``swappiness`` parameter is not specified, a default value of ``60`` is used. If a value is not specified for ``maxSwap`` then this parameter is ignored. This parameter maps to the ``--memory-swappiness`` option to docker run.\n  If you're using tasks that use the Fargate launch type, the ``swappiness`` parameter isn't supported.\n If you're using tasks on Amazon Linux 2023 the ``swappiness`` parameter isn't supported.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Tmpfs: Schema.optionalKey(
+    Schema.Array(Tmpfs).annotate({
+      description:
+        "The container path, mount options, and size (in MiB) of the tmpfs mount. This parameter maps to the ``--tmpfs`` option to docker run.",
+    }),
+  ),
+  SharedMemorySize: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The value for the size (in MiB) of the ``/dev/shm`` volume. This parameter maps to the ``--shm-size`` option to docker run.\n  If you are using tasks that use the Fargate launch type, the ``sharedMemorySize`` parameter is not supported.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+  Devices: Schema.optionalKey(
+    Schema.Array(Device).annotate({
+      description:
+        "Any host devices to expose to the container. This parameter maps to ``Devices`` in the docker container create command and the ``--device`` option to docker run.\n  If you're using tasks that use the Fargate launch type, the ``devices`` parameter isn't supported.",
+    }),
+  ),
+  InitProcessEnabled: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Run an ``init`` process inside the container that forwards signals and reaps processes. This parameter maps to the ``--init`` option to docker run. This parameter requires version 1.25 of the Docker Remote API or greater on your container instance. To check the Docker Remote API version on your container instance, log in to your container instance and run the following command: ``sudo docker version --format '{{.Server.APIVersion}}'``",
+    }),
+  ),
+  MaxSwap: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The total amount of swap memory (in MiB) a container can use. This parameter will be translated to the ``--memory-swap`` option to docker run where the value would be the sum of the container memory plus the ``maxSwap`` value.\n If a ``maxSwap`` value of ``0`` is specified, the container will not use swap. Accepted values are ``0`` or any positive integer. If the ``maxSwap`` parameter is omitted, the container will use the swap configuration for the container instance it is running on. A ``maxSwap`` value must be set for the ``swappiness`` parameter to be used.\n  If you're using tasks that use the Fargate launch type, the ``maxSwap`` parameter isn't supported.\n If you're using tasks on Amazon Linux 2023 the ``swappiness`` parameter isn't supported.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+}).annotate({
+  description:
+    "The Linux-specific options that are applied to the container, such as Linux [KernelCapabilities](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_KernelCapabilities.html).",
+  identifier: "LinuxParameters",
+});
+
 interface RestartPolicy {
-  readonly IgnoredExitCodes?: ReadonlyArray<number>;
+  readonly IgnoredExitCodes?: globalThis.ReadonlyArray<number>;
   readonly RestartAttemptPeriod?: number;
   readonly Enabled?: boolean;
 }
@@ -740,398 +1026,51 @@ const PortMapping = Schema.Struct({
   identifier: "PortMapping",
 });
 
-interface EphemeralStorage {
-  readonly SizeInGiB?: number;
-}
-
-const EphemeralStorage = Schema.Struct({
-  SizeInGiB: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The total amount, in GiB, of ephemeral storage to set for the task. The minimum supported value is ``21`` GiB and the maximum supported value is ``200`` GiB.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-}).annotate({
-  description:
-    "The amount of ephemeral storage to allocate for the task. This parameter is used to expand the total amount of ephemeral storage available, beyond the default amount, for tasks hosted on FARGATElong. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon ECS Developer Guide;*.\n  For tasks using the Fargate launch type, the task requires the following platforms:\n  +  Linux platform version ``1.4.0`` or later.\n  +  Windows platform version ``1.0.0`` or later.",
-  identifier: "EphemeralStorage",
-});
-
-interface Tag {
-  readonly Value?: string;
-  readonly Key?: string;
-}
-
-const Tag = Schema.Struct({
-  Value: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The optional part of a key-value pair that make up a tag. A ``value`` acts as a descriptor within a tag category (key).",
-    }),
-  ),
-  Key: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "One part of a key-value pair that make up a tag. A ``key`` is a general label that acts like a category for more specific tag values.",
-    }),
-  ),
-}).annotate({
-  description:
-    "The metadata that you apply to a resource to help you categorize and organize them. Each tag consists of a key and an optional value. You define them.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
-  identifier: "Tag",
-});
-
-interface AuthorizationConfig_1 {
-  readonly IAM?: "ENABLED" | "DISABLED";
-  readonly AccessPointId?: string;
-}
-
-const AuthorizationConfig_1 = Schema.Struct({
-  IAM: Schema.optionalKey(
-    Schema.Literals(["ENABLED", "DISABLED"]).annotate({
-      description:
-        "Determines whether to use the Amazon ECS task role defined in a task definition when mounting the Amazon EFS file system. If it is turned on, transit encryption must be turned on in the ``EFSVolumeConfiguration``. If this parameter is omitted, the default value of ``DISABLED`` is used. For more information, see [Using Amazon EFS access points](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html#efs-volume-accesspoints) in the *Amazon Elastic Container Service Developer Guide*.",
-    }),
-  ),
-  AccessPointId: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Amazon EFS access point ID to use. If an access point is specified, the root directory value specified in the ``EFSVolumeConfiguration`` must either be omitted or set to ``/`` which will enforce the path set on the EFS access point. If an access point is used, transit encryption must be on in the ``EFSVolumeConfiguration``. For more information, see [Working with Amazon EFS access points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html) in the *Amazon Elastic File System User Guide*.",
-    }),
-  ),
-}).annotate({
-  description:
-    "The authorization configuration details for the Amazon EFS file system.",
-  identifier: "AuthorizationConfig_1",
-});
-
-interface ProxyConfiguration {
-  readonly ProxyConfigurationProperties?: ReadonlyArray<KeyValuePair>;
-  readonly Type?: string;
-  readonly ContainerName: string;
-}
-
-const ProxyConfiguration = Schema.Struct({
-  ProxyConfigurationProperties: Schema.optionalKey(
-    Schema.Array(KeyValuePair)
-      .annotate({
-        description:
-          "The set of network configuration parameters to provide the Container Network Interface (CNI) plugin, specified as key-value pairs.\n  +  ``IgnoredUID`` - (Required) The user ID (UID) of the proxy container as defined by the ``user`` parameter in a container definition. This is used to ensure the proxy ignores its own traffic. If ``IgnoredGID`` is specified, this field can be empty.\n  +  ``IgnoredGID`` - (Required) The group ID (GID) of the proxy container as defined by the ``user`` parameter in a container definition. This is used to ensure the proxy ignores its own traffic. If ``IgnoredUID`` is specified, this field can be empty.\n  +  ``AppPorts`` - (Required) The list of ports that the application uses. Network traffic to these ports is forwarded to the ``ProxyIngressPort`` and ``ProxyEgressPort``.\n  +  ``ProxyIngressPort`` - (Required) Specifies the port that incoming traffic to the ``AppPorts`` is directed to.\n  +  ``ProxyEgressPort`` - (Required) Specifies the port that outgoing traffic from the ``AppPorts`` is directed to.\n  +  ``EgressIgnoredPorts`` - (Required) The egress traffic going to the specified ports is ignored and not redirected to the ``ProxyEgressPort``. It can be an empty list.\n  +  ``EgressIgnoredIPs`` - (Required) The egress traffic going to the specified IP addresses is ignored and not redirected to the ``ProxyEgressPort``. It can be an empty list.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  Type: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The proxy type. The only supported value is ``APPMESH``.",
-    }),
-  ),
-  ContainerName: Schema.String.annotate({
-    description:
-      "The name of the container that will serve as the App Mesh proxy.",
-  }),
-}).annotate({
-  description:
-    "The configuration details for the App Mesh proxy.\n For tasks that use the EC2 launch type, the container instances require at least version 1.26.0 of the container agent and at least version 1.26.0-1 of the ``ecs-init`` package to use a proxy configuration. If your container instances are launched from the Amazon ECS optimized AMI version ``20190301`` or later, then they contain the required versions of the container agent and ``ecs-init``. For more information, see [Amazon ECS-optimized Linux AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html)",
-  identifier: "ProxyConfiguration",
-});
-
-interface EFSVolumeConfiguration {
-  readonly FilesystemId:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "efs";
-        readonly resource: "filesystem";
-      }>
-    | string;
-  readonly TransitEncryption?: "ENABLED" | "DISABLED";
-  readonly AuthorizationConfig?: AuthorizationConfig;
-  readonly RootDirectory?: string;
-  readonly TransitEncryptionPort?: number;
-}
-
-const EFSVolumeConfiguration = Schema.Struct({
-  FilesystemId: Schema.Union([
-    Schema.Union([
-      ResourceReferenceSchema(
-        Schema.Struct({
-          provider: Schema.Literal("aws"),
-          service: Schema.Literal("efs"),
-          resource: Schema.Literal("filesystem"),
-        }),
-        {
-          value: null,
-          outputs: [
-            {
-              source: ["FileSystemId"],
-              target: [],
-            },
-          ],
-        },
-      ).annotate({ expected: "ResourceEntity" }),
-    ]),
-    Schema.String.annotate({
-      description: "The Amazon EFS file system ID to use.",
-    }),
-  ]),
-  TransitEncryption: Schema.optionalKey(
-    Schema.Literals(["ENABLED", "DISABLED"]).annotate({
-      description:
-        "Determines whether to use encryption for Amazon EFS data in transit between the Amazon ECS host and the Amazon EFS server. Transit encryption must be turned on if Amazon EFS IAM authorization is used. If this parameter is omitted, the default value of ``DISABLED`` is used. For more information, see [Encrypting data in transit](https://docs.aws.amazon.com/efs/latest/ug/encryption-in-transit.html) in the *Amazon Elastic File System User Guide*.",
-    }),
-  ),
-  AuthorizationConfig: Schema.optionalKey(AuthorizationConfig),
-  RootDirectory: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The directory within the Amazon EFS file system to mount as the root directory inside the host. If this parameter is omitted, the root of the Amazon EFS volume will be used. Specifying ``/`` will have the same effect as omitting this parameter.\n  If an EFS access point is specified in the ``authorizationConfig``, the root directory parameter must either be omitted or set to ``/`` which will enforce the path set on the EFS access point.",
-    }),
-  ),
-  TransitEncryptionPort: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The port to use when sending encrypted data between the Amazon ECS host and the Amazon EFS server. If you do not specify a transit encryption port, it will use the port selection strategy that the Amazon EFS mount helper uses. For more information, see [EFS mount helper](https://docs.aws.amazon.com/efs/latest/ug/efs-mount-helper.html) in the *Amazon Elastic File System User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-}).annotate({
-  description:
-    "This parameter is specified when you're using an Amazon Elastic File System file system for task storage. For more information, see [Amazon EFS volumes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html) in the *Amazon Elastic Container Service Developer Guide*.",
-  identifier: "EFSVolumeConfiguration",
-});
-
-interface FSxWindowsFileServerVolumeConfiguration {
-  readonly AuthorizationConfig?: FSxAuthorizationConfig;
-  readonly FileSystemId: string;
-  readonly RootDirectory: string;
-}
-
-const FSxWindowsFileServerVolumeConfiguration = Schema.Struct({
-  AuthorizationConfig: Schema.optionalKey(FSxAuthorizationConfig),
-  FileSystemId: Schema.String.annotate({
-    description:
-      "The Amazon FSx for Windows File Server file system ID to use.",
-  }),
-  RootDirectory: Schema.String.annotate({
-    description:
-      "The directory within the Amazon FSx for Windows File Server file system to mount as the root directory inside the host.",
-  }),
-}).annotate({
-  description:
-    "This parameter is specified when you're using [Amazon FSx for Windows File Server](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html) file system for task storage.\n For more information and the input format, see [Amazon FSx for Windows File Server volumes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/wfsx-volumes.html) in the *Amazon Elastic Container Service Developer Guide*.",
-  identifier: "FSxWindowsFileServerVolumeConfiguration",
-});
-
-interface LogConfiguration {
-  readonly SecretOptions?: ReadonlyArray<Secret>;
-  readonly Options?: {
-    readonly [x: string]: string;
-  };
-  readonly LogDriver: string;
-}
-
-const LogConfiguration = Schema.Struct({
-  SecretOptions: Schema.optionalKey(
-    Schema.Array(Secret).annotate({
-      description:
-        "The secrets to pass to the log configuration. For more information, see [Specifying sensitive data](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html) in the *Amazon Elastic Container Service Developer Guide*.",
-    }),
-  ),
-  Options: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp(".{1,}", "u")).annotate({
-          expected: "a string matching the RegExp .{1,}",
-        }),
-      ),
-      Schema.String,
-    ).annotate({
-      description:
-        "The configuration options to send to the log driver.\n The options you can specify depend on the log driver. Some of the options you can specify when you use the ``awslogs`` log driver to route logs to Amazon CloudWatch include the following:\n  + awslogs-create-group Required: No Specify whether you want the log group to be created automatically. If this option isn't specified, it defaults to false. Your IAM policy must include the logs:CreateLogGroup permission before you attempt to use awslogs-create-group. + awslogs-region Required: Yes Specify the Region that the awslogs log driver is to send your Docker logs to. You can choose to send all of your logs from clusters in different Regions to a single region in CloudWatch Logs. This is so that they're all visible in one location. Otherwise, you can separate them by Region for more granularity. Make sure that the specified log group exists in the Region that you specify with this option. + awslogs-group Required: Yes Make sure to specify a log group that the awslogs log driver sends its log streams to. + awslogs-stream-prefix Required: Yes, when using Fargate.Optional when using EC2. Use the awslogs-stream-prefix option to associate a log stream with the specified prefix, the container name, and the ID of the Amazon ECS task that the container belongs to. If you specify a prefix with this option, then the log stream takes the format prefix-name/container-name/ecs-task-id. If you don't specify a prefix with this option, then the log stream is named after the container ID that's assigned by the Docker daemon on the container instance. Because it's difficult to trace logs back to the container that sent them with just the Docker container ID (which is only available on the container instance), we recommend that you specify a prefix with this option. For Amazon ECS services, you can use the service name as the prefix. Doing so, you can trace log streams to the service that the container belongs to, the name of the container that sent them, and the ID of the task that the container belongs to. You must specify a stream-prefix for your logs to have your logs appear in the Log pane when using the Amazon ECS console. + awslogs-datetime-format Required: No This option defines a multiline start pattern in Python strftime format. A log message consists of a line that matches the pattern and any following lines that don’t match the pattern. The matched line is the delimiter between log messages. One example of a use case for using this format is for parsing output such as a stack dump, which might otherwise be logged in multiple entries. The correct pattern allows it to be captured in a single entry. For more information, see awslogs-datetime-format. You cannot configure both the awslogs-datetime-format and awslogs-multiline-pattern options. Multiline logging performs regular expression parsing and matching of all log messages. This might have a negative impact on logging performance. + awslogs-multiline-pattern Required: No This option defines a multiline start pattern that uses a regular expression. A log message consists of a line that matches the pattern and any following lines that don’t match the pattern. The matched line is the delimiter between log messages. For more information, see awslogs-multiline-pattern. This option is ignored if awslogs-datetime-format is also configured. You cannot configure both the awslogs-datetime-format and awslogs-multiline-pattern options. Multiline logging performs regular expression parsing and matching of all log messages. This might have a negative impact on logging performance. \n The following options apply to all supported log drivers.\n  + mode Required: No Valid values: non-blocking | blocking This option defines the delivery mode of log messages from the container to the log driver specified using logDriver. The delivery mode you choose affects application availability when the flow of logs from container is interrupted. If you use the blocking mode and the flow of logs is interrupted, calls from container code to write to the stdout and stderr streams will block. The logging thread of the application will block as a result. This may cause the application to become unresponsive and lead to container healthcheck failure. If you use the non-blocking mode, the container's logs are instead stored in an in-memory intermediate buffer configured with the max-buffer-size option. This prevents the application from becoming unresponsive when logs cannot be sent. We recommend using this mode if you want to ensure service availability and are okay with some log loss. For more information, see Preventing log loss with non-blocking mode in the awslogs container log driver. You can set a default mode for all containers in a specific Region by using the defaultLogDriverMode account setting. If you don't specify the mode option or configure the account setting, Amazon ECS will default to the non-blocking mode. For more information about the account setting, see Default log driver mode in the Amazon Elastic Container Service Developer Guide. On June 25, 2025, Amazon ECS changed the default log driver mode from blocking to non-blocking to prioritize task availability over logging. To continue using the blocking mode after this change, do one of the following: Set the mode option in your container definition's logConfiguration as blocking. Set the defaultLogDriverMode account setting to blocking. + max-buffer-size Required: No Default value: 10m When non-blocking mode is used, the max-buffer-size log option controls the size of the buffer that's used for intermediate message storage. Make sure to specify an adequate buffer size based on your application. When the buffer fills up, further logs cannot be stored. Logs that cannot be stored are lost. \n To route logs using the ``splunk`` log router, you need to specify a ``splunk-token`` and a ``splunk-url``.\n When you use the ``awsfirelens`` log router to route logs to an AWS Service or AWS Partner Network destination for log storage and analytics, you can set the ``log-driver-buffer-limit`` option to limit the number of events that are buffered in memory, before being sent to the log router container. It can help to resolve potential log loss issue because high throughput might result in memory running out for the buffer inside of Docker.\n Other options you can specify when using ``awsfirelens`` to route logs depend on the destination. When you export logs to Amazon Data Firehose, you can specify the AWS Region with ``region`` and a name for the log stream with ``delivery_stream``.\n When you export logs to Amazon Kinesis Data Streams, you can specify an AWS Region with ``region`` and a data stream name with ``stream``.\n  When you export logs to Amazon OpenSearch Service, you can specify options like ``Name``, ``Host`` (OpenSearch Service endpoint without protocol), ``Port``, ``Index``, ``Type``, ``Aws_auth``, ``Aws_region``, ``Suppress_Type_Name``, and ``tls``. For more information, see [Under the hood: FireLens for Amazon ECS Tasks](https://docs.aws.amazon.com/containers/under-the-hood-firelens-for-amazon-ecs-tasks/).\n When you export logs to Amazon S3, you can specify the bucket using the ``bucket`` option. You can also specify ``region``, ``total_file_size``, ``upload_timeout``, and ``use_put_object`` as options.\n This parameter requires version 1.19 of the Docker Remote API or greater on your container instance. To check the Docker Remote API version on your container instance, log in to your container instance and run the following command: ``sudo docker version --format '{{.Server.APIVersion}}'``",
-    }),
-  ),
-  LogDriver: Schema.String.annotate({
-    description:
-      "The log driver to use for the container.\n For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.\n For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.\n For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.\n For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).\n  If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.",
-  }),
-}).annotate({
-  description:
-    "The ``LogConfiguration`` property specifies log configuration options to send to a custom log driver for the container.",
-  identifier: "LogConfiguration",
-});
-
-interface LinuxParameters {
-  readonly Capabilities?: KernelCapabilities;
-  readonly Swappiness?: number;
-  readonly Tmpfs?: ReadonlyArray<Tmpfs>;
-  readonly SharedMemorySize?: number;
-  readonly Devices?: ReadonlyArray<Device>;
-  readonly InitProcessEnabled?: boolean;
-  readonly MaxSwap?: number;
-}
-
-const LinuxParameters = Schema.Struct({
-  Capabilities: Schema.optionalKey(KernelCapabilities),
-  Swappiness: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "This allows you to tune a container's memory swappiness behavior. A ``swappiness`` value of ``0`` will cause swapping to not happen unless absolutely necessary. A ``swappiness`` value of ``100`` will cause pages to be swapped very aggressively. Accepted values are whole numbers between ``0`` and ``100``. If the ``swappiness`` parameter is not specified, a default value of ``60`` is used. If a value is not specified for ``maxSwap`` then this parameter is ignored. This parameter maps to the ``--memory-swappiness`` option to docker run.\n  If you're using tasks that use the Fargate launch type, the ``swappiness`` parameter isn't supported.\n If you're using tasks on Amazon Linux 2023 the ``swappiness`` parameter isn't supported.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Tmpfs: Schema.optionalKey(
-    Schema.Array(Tmpfs).annotate({
-      description:
-        "The container path, mount options, and size (in MiB) of the tmpfs mount. This parameter maps to the ``--tmpfs`` option to docker run.",
-    }),
-  ),
-  SharedMemorySize: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The value for the size (in MiB) of the ``/dev/shm`` volume. This parameter maps to the ``--shm-size`` option to docker run.\n  If you are using tasks that use the Fargate launch type, the ``sharedMemorySize`` parameter is not supported.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-  Devices: Schema.optionalKey(
-    Schema.Array(Device).annotate({
-      description:
-        "Any host devices to expose to the container. This parameter maps to ``Devices`` in the docker container create command and the ``--device`` option to docker run.\n  If you're using tasks that use the Fargate launch type, the ``devices`` parameter isn't supported.",
-    }),
-  ),
-  InitProcessEnabled: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Run an ``init`` process inside the container that forwards signals and reaps processes. This parameter maps to the ``--init`` option to docker run. This parameter requires version 1.25 of the Docker Remote API or greater on your container instance. To check the Docker Remote API version on your container instance, log in to your container instance and run the following command: ``sudo docker version --format '{{.Server.APIVersion}}'``",
-    }),
-  ),
-  MaxSwap: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The total amount of swap memory (in MiB) a container can use. This parameter will be translated to the ``--memory-swap`` option to docker run where the value would be the sum of the container memory plus the ``maxSwap`` value.\n If a ``maxSwap`` value of ``0`` is specified, the container will not use swap. Accepted values are ``0`` or any positive integer. If the ``maxSwap`` parameter is omitted, the container will use the swap configuration for the container instance it is running on. A ``maxSwap`` value must be set for the ``swappiness`` parameter to be used.\n  If you're using tasks that use the Fargate launch type, the ``maxSwap`` parameter isn't supported.\n If you're using tasks on Amazon Linux 2023 the ``swappiness`` parameter isn't supported.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-}).annotate({
-  description:
-    "The Linux-specific options that are applied to the container, such as Linux [KernelCapabilities](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_KernelCapabilities.html).",
-  identifier: "LinuxParameters",
-});
-
-interface EFSVolumeConfiguration_1 {
-  readonly FilesystemId: string;
-  readonly TransitEncryption?: "ENABLED" | "DISABLED";
-  readonly AuthorizationConfig?: AuthorizationConfig_1;
-  readonly RootDirectory?: string;
-  readonly TransitEncryptionPort?: number;
-}
-
-const EFSVolumeConfiguration_1 = Schema.Struct({
-  FilesystemId: Schema.String.annotate({
-    description: "The Amazon EFS file system ID to use.",
-  }),
-  TransitEncryption: Schema.optionalKey(
-    Schema.Literals(["ENABLED", "DISABLED"]).annotate({
-      description:
-        "Determines whether to use encryption for Amazon EFS data in transit between the Amazon ECS host and the Amazon EFS server. Transit encryption must be turned on if Amazon EFS IAM authorization is used. If this parameter is omitted, the default value of ``DISABLED`` is used. For more information, see [Encrypting data in transit](https://docs.aws.amazon.com/efs/latest/ug/encryption-in-transit.html) in the *Amazon Elastic File System User Guide*.",
-    }),
-  ),
-  AuthorizationConfig: Schema.optionalKey(AuthorizationConfig_1),
-  RootDirectory: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The directory within the Amazon EFS file system to mount as the root directory inside the host. If this parameter is omitted, the root of the Amazon EFS volume will be used. Specifying ``/`` will have the same effect as omitting this parameter.\n  If an EFS access point is specified in the ``authorizationConfig``, the root directory parameter must either be omitted or set to ``/`` which will enforce the path set on the EFS access point.",
-    }),
-  ),
-  TransitEncryptionPort: Schema.optionalKey(
-    Schema.Number.annotate({
-      description:
-        "The port to use when sending encrypted data between the Amazon ECS host and the Amazon EFS server. If you do not specify a transit encryption port, it will use the port selection strategy that the Amazon EFS mount helper uses. For more information, see [EFS mount helper](https://docs.aws.amazon.com/efs/latest/ug/efs-mount-helper.html) in the *Amazon Elastic File System User Guide*.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  ),
-}).annotate({
-  description:
-    "This parameter is specified when you're using an Amazon Elastic File System file system for task storage. For more information, see [Amazon EFS volumes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html) in the *Amazon Elastic Container Service Developer Guide*.",
-  identifier: "EFSVolumeConfiguration_1",
-});
-
-interface Volume {
-  readonly EFSVolumeConfiguration?: EFSVolumeConfiguration;
-  readonly S3FilesVolumeConfiguration?: S3FilesVolumeConfiguration;
-  readonly Host?: HostVolumeProperties;
-  readonly ConfiguredAtLaunch?: boolean;
-  readonly DockerVolumeConfiguration?: DockerVolumeConfiguration;
-  readonly FSxWindowsFileServerVolumeConfiguration?: FSxWindowsFileServerVolumeConfiguration;
-  readonly Name?: string;
-}
-
-const Volume = Schema.Struct({
-  EFSVolumeConfiguration: Schema.optionalKey(EFSVolumeConfiguration),
-  S3FilesVolumeConfiguration: Schema.optionalKey(S3FilesVolumeConfiguration),
-  Host: Schema.optionalKey(HostVolumeProperties),
-  ConfiguredAtLaunch: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Indicates whether the volume should be configured at launch time. This is used to create Amazon EBS volumes for standalone tasks or tasks created as part of a service. Each task definition revision may only have one volume configured at launch in the volume configuration.\n To configure a volume at launch time, use this task definition revision and specify a ``volumeConfigurations`` object when calling the ``CreateService``, ``UpdateService``, ``RunTask`` or ``StartTask`` APIs.",
-    }),
-  ),
-  DockerVolumeConfiguration: Schema.optionalKey(DockerVolumeConfiguration),
-  FSxWindowsFileServerVolumeConfiguration: Schema.optionalKey(
-    FSxWindowsFileServerVolumeConfiguration,
-  ),
-  Name: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the volume. Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.\n When using a volume configured at launch, the ``name`` is required and must also be specified as the volume name in the ``ServiceVolumeConfiguration`` or ``TaskVolumeConfiguration`` parameter when creating your service or standalone task.\n For all other types of volumes, this name is referenced in the ``sourceVolume`` parameter of the ``mountPoints`` object in the container definition.\n When a volume is using the ``efsVolumeConfiguration``, the name is required.\n When a volume is using the ``s3filesVolumeConfiguration``, the name is required.",
-    }),
-  ),
-}).annotate({
-  description:
-    "The data volume configuration for tasks launched using this task definition. Specifying a volume configuration in a task definition is optional. The volume configuration may contain multiple volumes but only one volume configured at launch is supported. Each volume defined in the volume configuration may only specify a ``name`` and one of either ``configuredAtLaunch``, ``dockerVolumeConfiguration``, ``efsVolumeConfiguration``, ``s3filesVolumeConfiguration``, ``fsxWindowsFileServerVolumeConfiguration``, or ``host``. If an empty volume configuration is specified, by default Amazon ECS uses a host volume. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html).",
-  identifier: "Volume",
-});
-
 interface ContainerDefinition {
   readonly User?: string;
-  readonly Secrets?: ReadonlyArray<Secret>;
+  readonly Secrets?: globalThis.ReadonlyArray<Secret>;
   readonly Memory?: number;
   readonly Privileged?: boolean;
   readonly HealthCheck?: HealthCheck;
   readonly StartTimeout?: number;
-  readonly VolumesFrom?: ReadonlyArray<VolumeFrom>;
+  readonly VolumesFrom?: globalThis.ReadonlyArray<VolumeFrom>;
   readonly Cpu?: number;
-  readonly EntryPoint?: ReadonlyArray<string>;
-  readonly DnsServers?: ReadonlyArray<string>;
+  readonly EntryPoint?: globalThis.ReadonlyArray<string>;
+  readonly DnsServers?: globalThis.ReadonlyArray<string>;
   readonly ReadonlyRootFilesystem?: boolean;
   readonly Image: string;
   readonly Essential?: boolean;
   readonly LogConfiguration?: LogConfiguration;
-  readonly ResourceRequirements?: ReadonlyArray<ResourceRequirement>;
-  readonly EnvironmentFiles?: ReadonlyArray<EnvironmentFile>;
+  readonly ResourceRequirements?: globalThis.ReadonlyArray<ResourceRequirement>;
+  readonly EnvironmentFiles?: globalThis.ReadonlyArray<EnvironmentFile>;
   readonly Name: string;
   readonly FirelensConfiguration?: FirelensConfiguration;
-  readonly DockerSecurityOptions?: ReadonlyArray<string>;
-  readonly SystemControls?: ReadonlyArray<SystemControl>;
+  readonly DockerSecurityOptions?: globalThis.ReadonlyArray<string>;
+  readonly SystemControls?: globalThis.ReadonlyArray<SystemControl>;
   readonly Interactive?: boolean;
-  readonly DnsSearchDomains?: ReadonlyArray<string>;
-  readonly CredentialSpecs?: ReadonlyArray<string>;
-  readonly Ulimits?: ReadonlyArray<Ulimit>;
+  readonly DnsSearchDomains?: globalThis.ReadonlyArray<string>;
+  readonly CredentialSpecs?: globalThis.ReadonlyArray<string>;
+  readonly Ulimits?: globalThis.ReadonlyArray<Ulimit>;
   readonly StopTimeout?: number;
   readonly WorkingDirectory?: string;
   readonly MemoryReservation?: number;
   readonly RepositoryCredentials?: RepositoryCredentials;
-  readonly ExtraHosts?: ReadonlyArray<HostEntry>;
+  readonly ExtraHosts?: globalThis.ReadonlyArray<HostEntry>;
   readonly Hostname?: string;
   readonly LinuxParameters?: LinuxParameters;
   readonly VersionConsistency?: "enabled" | "disabled";
   readonly RestartPolicy?: RestartPolicy;
   readonly DisableNetworking?: boolean;
   readonly PseudoTerminal?: boolean;
-  readonly MountPoints?: ReadonlyArray<MountPoint>;
-  readonly DependsOn?: ReadonlyArray<ContainerDependency>;
+  readonly MountPoints?: globalThis.ReadonlyArray<MountPoint>;
+  readonly DependsOn?: globalThis.ReadonlyArray<ContainerDependency>;
   readonly DockerLabels?: {
     readonly [x: string]: string;
   };
-  readonly PortMappings?: ReadonlyArray<PortMapping>;
-  readonly Command?: ReadonlyArray<string>;
-  readonly Environment?: ReadonlyArray<KeyValuePair>;
-  readonly Links?: ReadonlyArray<string>;
+  readonly PortMappings?: globalThis.ReadonlyArray<PortMapping>;
+  readonly Command?: globalThis.ReadonlyArray<string>;
+  readonly Environment?: globalThis.ReadonlyArray<KeyValuePair>;
+  readonly Links?: globalThis.ReadonlyArray<string>;
 }
 
 const ContainerDefinition = Schema.Struct({
@@ -1386,6 +1325,116 @@ const ContainerDefinition = Schema.Struct({
   identifier: "ContainerDefinition",
 });
 
+type ResourceInputItems_3 = globalThis.ReadonlyArray<ContainerDefinition>;
+
+const ResourceInputItems_3 = Schema.Array(ContainerDefinition)
+  .annotate({
+    description:
+      "A list of container definitions in JSON format that describe the different containers that make up your task. For more information about container definition parameters and defaults, see [Amazon ECS Task Definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html) in the *Amazon Elastic Container Service Developer Guide*.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+interface EphemeralStorage {
+  readonly SizeInGiB?: number;
+}
+
+const EphemeralStorage = Schema.Struct({
+  SizeInGiB: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The total amount, in GiB, of ephemeral storage to set for the task. The minimum supported value is ``21`` GiB and the maximum supported value is ``200`` GiB.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+}).annotate({
+  description:
+    "The amount of ephemeral storage to allocate for the task. This parameter is used to expand the total amount of ephemeral storage available, beyond the default amount, for tasks hosted on FARGATElong. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon ECS Developer Guide;*.\n  For tasks using the Fargate launch type, the task requires the following platforms:\n  +  Linux platform version ``1.4.0`` or later.\n  +  Windows platform version ``1.0.0`` or later.",
+  identifier: "EphemeralStorage",
+});
+
+interface Tag {
+  readonly Value?: string;
+  readonly Key?: string;
+}
+
+const Tag = Schema.Struct({
+  Value: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The optional part of a key-value pair that make up a tag. A ``value`` acts as a descriptor within a tag category (key).",
+    }),
+  ),
+  Key: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "One part of a key-value pair that make up a tag. A ``key`` is a general label that acts like a category for more specific tag values.",
+    }),
+  ),
+}).annotate({
+  description:
+    "The metadata that you apply to a resource to help you categorize and organize them. Each tag consists of a key and an optional value. You define them.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
+  identifier: "Tag",
+});
+
+type ResourceInputItems_4 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_4 = Schema.Array(Tag).annotate({
+  description:
+    "The metadata that you apply to the task definition to help you categorize and organize them. Each tag consists of a key and an optional value. You define both of them.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
+});
+
+interface AuthorizationConfig_1 {
+  readonly IAM?: ResourceInputAlternatives_1;
+  readonly AccessPointId?: string;
+}
+
+const AuthorizationConfig_1 = Schema.Struct({
+  IAM: Schema.optionalKey(ResourceInputAlternatives_1),
+  AccessPointId: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The Amazon EFS access point ID to use. If an access point is specified, the root directory value specified in the ``EFSVolumeConfiguration`` must either be omitted or set to ``/`` which will enforce the path set on the EFS access point. If an access point is used, transit encryption must be on in the ``EFSVolumeConfiguration``. For more information, see [Working with Amazon EFS access points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html) in the *Amazon Elastic File System User Guide*.",
+    }),
+  ),
+}).annotate({
+  description:
+    "The authorization configuration details for the Amazon EFS file system.",
+  identifier: "AuthorizationConfig_1",
+});
+
+interface EFSVolumeConfiguration_1 {
+  readonly FilesystemId: string;
+  readonly TransitEncryption?: ResourceInputAlternatives;
+  readonly AuthorizationConfig?: AuthorizationConfig_1;
+  readonly RootDirectory?: string;
+  readonly TransitEncryptionPort?: number;
+}
+
+const EFSVolumeConfiguration_1 = Schema.Struct({
+  FilesystemId: Schema.String.annotate({
+    description: "The Amazon EFS file system ID to use.",
+  }),
+  TransitEncryption: Schema.optionalKey(ResourceInputAlternatives),
+  AuthorizationConfig: Schema.optionalKey(AuthorizationConfig_1),
+  RootDirectory: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The directory within the Amazon EFS file system to mount as the root directory inside the host. If this parameter is omitted, the root of the Amazon EFS volume will be used. Specifying ``/`` will have the same effect as omitting this parameter.\n  If an EFS access point is specified in the ``authorizationConfig``, the root directory parameter must either be omitted or set to ``/`` which will enforce the path set on the EFS access point.",
+    }),
+  ),
+  TransitEncryptionPort: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The port to use when sending encrypted data between the Amazon ECS host and the Amazon EFS server. If you do not specify a transit encryption port, it will use the port selection strategy that the Amazon EFS mount helper uses. For more information, see [EFS mount helper](https://docs.aws.amazon.com/efs/latest/ug/efs-mount-helper.html) in the *Amazon Elastic File System User Guide*.",
+    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+  ),
+}).annotate({
+  description:
+    "This parameter is specified when you're using an Amazon Elastic File System file system for task storage. For more information, see [Amazon EFS volumes](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html) in the *Amazon Elastic Container Service Developer Guide*.",
+  identifier: "EFSVolumeConfiguration_1",
+});
+
 interface Volume_1 {
   readonly EFSVolumeConfiguration?: EFSVolumeConfiguration_1;
   readonly S3FilesVolumeConfiguration?: S3FilesVolumeConfiguration;
@@ -1425,11 +1474,11 @@ const Volume_1 = Schema.Struct({
 export interface AWSTaskDefinitionProps {
   readonly TaskRoleArn?: string;
   readonly IpcMode?: string;
-  readonly InferenceAccelerators?: ReadonlyArray<InferenceAccelerator>;
+  readonly InferenceAccelerators?: ResourceInputItems;
   readonly Memory?: string;
-  readonly PlacementConstraints?: ReadonlyArray<TaskDefinitionPlacementConstraint>;
+  readonly PlacementConstraints?: ResourceInputItems_1;
   readonly Cpu?: string;
-  readonly RequiresCompatibilities?: ReadonlyArray<string>;
+  readonly RequiresCompatibilities?: ResourceInputItems_2;
   readonly NetworkMode?: string;
   readonly PidMode?: string;
   readonly EnableFaultInjection?: boolean;
@@ -1442,11 +1491,11 @@ export interface AWSTaskDefinitionProps {
     | string;
   readonly RuntimePlatform?: RuntimePlatform;
   readonly ProxyConfiguration?: ProxyConfiguration;
-  readonly Volumes?: ReadonlyArray<Volume>;
-  readonly ContainerDefinitions?: ReadonlyArray<ContainerDefinition>;
+  readonly Volumes?: globalThis.ReadonlyArray<Volume>;
+  readonly ContainerDefinitions?: ResourceInputItems_3;
   readonly Family?: string;
   readonly EphemeralStorage?: EphemeralStorage;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_4;
 }
 
 export const AWSTaskDefinitionResourceSchema =
@@ -1495,51 +1544,21 @@ export const AWSTaskDefinitionPropsSchema = annotateResourceSchema(
           "The IPC resource namespace to use for the containers in the task. The valid values are ``host``, ``task``, or ``none``. If ``host`` is specified, then all containers within the tasks that specified the ``host`` IPC mode on the same container instance share the same IPC resources with the host Amazon EC2 instance. If ``task`` is specified, all containers within the specified task share the same IPC resources. If ``none`` is specified, then IPC resources within the containers of a task are private and not shared with other containers in a task or on the container instance. If no value is specified, then the IPC resource namespace sharing depends on the Docker daemon setting on the container instance.\n If the ``host`` IPC mode is used, be aware that there is a heightened risk of undesired IPC namespace expose.\n If you are setting namespaced kernel parameters using ``systemControls`` for the containers in the task, the following will apply to your IPC resource namespace. For more information, see [System Controls](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html) in the *Amazon Elastic Container Service Developer Guide*.\n  +  For tasks that use the ``host`` IPC mode, IPC namespace related ``systemControls`` are not supported.\n  +  For tasks that use the ``task`` IPC mode, IPC namespace related ``systemControls`` will apply to all containers within a task.\n  \n  This parameter is not supported for Windows containers or tasks run on FARGATElong.",
       }),
     ),
-    InferenceAccelerators: Schema.optionalKey(
-      Schema.Array(InferenceAccelerator)
-        .annotate({ description: "" })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    InferenceAccelerators: Schema.optionalKey(ResourceInputItems),
     Memory: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The amount (in MiB) of memory used by the task.\n If your tasks runs on Amazon EC2 instances, you must specify either a task-level memory value or a container-level memory value. This field is optional and any value can be used. If a task-level memory value is specified, the container-level memory value is optional. For more information regarding container-level memory and memory reservation, see [ContainerDefinition](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ContainerDefinition.html).\n If your tasks runs on FARGATElong, this field is required. You must use one of the following values. The value you choose determines your range of valid values for the ``cpu`` parameter.\n  +  512 (0.5 GB), 1024 (1 GB), 2048 (2 GB) - Available ``cpu`` values: 256 (.25 vCPU)\n  +  1024 (1 GB), 2048 (2 GB), 3072 (3 GB), 4096 (4 GB) - Available ``cpu`` values: 512 (.5 vCPU)\n  +  2048 (2 GB), 3072 (3 GB), 4096 (4 GB), 5120 (5 GB), 6144 (6 GB), 7168 (7 GB), 8192 (8 GB) - Available ``cpu`` values: 1024 (1 vCPU)\n  +  Between 4096 (4 GB) and 16384 (16 GB) in increments of 1024 (1 GB) - Available ``cpu`` values: 2048 (2 vCPU)\n  +  Between 8192 (8 GB) and 30720 (30 GB) in increments of 1024 (1 GB) - Available ``cpu`` values: 4096 (4 vCPU)\n  +  Between 16 GB and 60 GB in 4 GB increments - Available ``cpu`` values: 8192 (8 vCPU)\n This option requires Linux platform ``1.4.0`` or later.\n  +  Between 32GB and 120 GB in 8 GB increments - Available ``cpu`` values: 16384 (16 vCPU)\n This option requires Linux platform ``1.4.0`` or later.",
       }),
     ),
-    PlacementConstraints: Schema.optionalKey(
-      Schema.Array(TaskDefinitionPlacementConstraint)
-        .annotate({
-          description:
-            "An array of placement constraint objects to use for tasks.\n  This parameter isn't supported for tasks run on FARGATElong.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    PlacementConstraints: Schema.optionalKey(ResourceInputItems_1),
     Cpu: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The number of ``cpu`` units used by the task. If you use the EC2 launch type, this field is optional. Any value can be used. If you use the Fargate launch type, this field is required. You must use one of the following values. The value that you choose determines your range of valid values for the ``memory`` parameter.\n If you're using the EC2 launch type or the external launch type, this field is optional. Supported values are between ``128`` CPU units (``0.125`` vCPUs) and ``196608`` CPU units (``192`` vCPUs). \n This field is required for Fargate. For information about the valid values, see [Task size](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#task_size) in the *Amazon Elastic Container Service Developer Guide*.",
       }),
     ),
-    RequiresCompatibilities: Schema.optionalKey(
-      Schema.Array(Schema.String)
-        .annotate({
-          description:
-            "The task launch types the task definition was validated against. The valid values are ``MANAGED_INSTANCES``, ``EC2``, ``FARGATE``, and ``EXTERNAL``. For more information, see [Amazon ECS launch types](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) in the *Amazon Elastic Container Service Developer Guide*.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    RequiresCompatibilities: Schema.optionalKey(ResourceInputItems_2),
     NetworkMode: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -1598,18 +1617,7 @@ export const AWSTaskDefinitionPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    ContainerDefinitions: Schema.optionalKey(
-      Schema.Array(ContainerDefinition)
-        .annotate({
-          description:
-            "A list of container definitions in JSON format that describe the different containers that make up your task. For more information about container definition parameters and defaults, see [Amazon ECS Task Definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html) in the *Amazon Elastic Container Service Developer Guide*.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    ContainerDefinitions: Schema.optionalKey(ResourceInputItems_3),
     Family: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -1617,12 +1625,7 @@ export const AWSTaskDefinitionPropsSchema = annotateResourceSchema(
       }),
     ),
     EphemeralStorage: Schema.optionalKey(EphemeralStorage),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "The metadata that you apply to the task definition to help you categorize and organize them. Each tag consists of a key and an optional value. You define both of them.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_4),
   }),
   AWSTaskDefinitionResourceSchema,
 );
@@ -1640,22 +1643,22 @@ export const AWSTaskDefinitionOutputsSchema = Schema.Struct({
 export interface AWSTaskDefinitionRequest {
   readonly TaskRoleArn?: string;
   readonly IpcMode?: string;
-  readonly InferenceAccelerators?: ReadonlyArray<InferenceAccelerator>;
+  readonly InferenceAccelerators?: ResourceInputItems;
   readonly Memory?: string;
-  readonly PlacementConstraints?: ReadonlyArray<TaskDefinitionPlacementConstraint>;
+  readonly PlacementConstraints?: ResourceInputItems_1;
   readonly Cpu?: string;
-  readonly RequiresCompatibilities?: ReadonlyArray<string>;
+  readonly RequiresCompatibilities?: ResourceInputItems_2;
   readonly NetworkMode?: string;
   readonly PidMode?: string;
   readonly EnableFaultInjection?: boolean;
   readonly ExecutionRoleArn?: string;
   readonly RuntimePlatform?: RuntimePlatform;
   readonly ProxyConfiguration?: ProxyConfiguration;
-  readonly Volumes?: ReadonlyArray<Volume_1>;
-  readonly ContainerDefinitions?: ReadonlyArray<ContainerDefinition>;
+  readonly Volumes?: globalThis.ReadonlyArray<Volume_1>;
+  readonly ContainerDefinitions?: ResourceInputItems_3;
   readonly Family?: string;
   readonly EphemeralStorage?: EphemeralStorage;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_4;
 }
 
 export const AWSTaskDefinitionRequestSchema = Schema.Struct({
@@ -1671,45 +1674,21 @@ export const AWSTaskDefinitionRequestSchema = Schema.Struct({
         "The IPC resource namespace to use for the containers in the task. The valid values are ``host``, ``task``, or ``none``. If ``host`` is specified, then all containers within the tasks that specified the ``host`` IPC mode on the same container instance share the same IPC resources with the host Amazon EC2 instance. If ``task`` is specified, all containers within the specified task share the same IPC resources. If ``none`` is specified, then IPC resources within the containers of a task are private and not shared with other containers in a task or on the container instance. If no value is specified, then the IPC resource namespace sharing depends on the Docker daemon setting on the container instance.\n If the ``host`` IPC mode is used, be aware that there is a heightened risk of undesired IPC namespace expose.\n If you are setting namespaced kernel parameters using ``systemControls`` for the containers in the task, the following will apply to your IPC resource namespace. For more information, see [System Controls](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html) in the *Amazon Elastic Container Service Developer Guide*.\n  +  For tasks that use the ``host`` IPC mode, IPC namespace related ``systemControls`` are not supported.\n  +  For tasks that use the ``task`` IPC mode, IPC namespace related ``systemControls`` will apply to all containers within a task.\n  \n  This parameter is not supported for Windows containers or tasks run on FARGATElong.",
     }),
   ),
-  InferenceAccelerators: Schema.optionalKey(
-    Schema.Array(InferenceAccelerator)
-      .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  InferenceAccelerators: Schema.optionalKey(ResourceInputItems),
   Memory: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The amount (in MiB) of memory used by the task.\n If your tasks runs on Amazon EC2 instances, you must specify either a task-level memory value or a container-level memory value. This field is optional and any value can be used. If a task-level memory value is specified, the container-level memory value is optional. For more information regarding container-level memory and memory reservation, see [ContainerDefinition](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ContainerDefinition.html).\n If your tasks runs on FARGATElong, this field is required. You must use one of the following values. The value you choose determines your range of valid values for the ``cpu`` parameter.\n  +  512 (0.5 GB), 1024 (1 GB), 2048 (2 GB) - Available ``cpu`` values: 256 (.25 vCPU)\n  +  1024 (1 GB), 2048 (2 GB), 3072 (3 GB), 4096 (4 GB) - Available ``cpu`` values: 512 (.5 vCPU)\n  +  2048 (2 GB), 3072 (3 GB), 4096 (4 GB), 5120 (5 GB), 6144 (6 GB), 7168 (7 GB), 8192 (8 GB) - Available ``cpu`` values: 1024 (1 vCPU)\n  +  Between 4096 (4 GB) and 16384 (16 GB) in increments of 1024 (1 GB) - Available ``cpu`` values: 2048 (2 vCPU)\n  +  Between 8192 (8 GB) and 30720 (30 GB) in increments of 1024 (1 GB) - Available ``cpu`` values: 4096 (4 vCPU)\n  +  Between 16 GB and 60 GB in 4 GB increments - Available ``cpu`` values: 8192 (8 vCPU)\n This option requires Linux platform ``1.4.0`` or later.\n  +  Between 32GB and 120 GB in 8 GB increments - Available ``cpu`` values: 16384 (16 vCPU)\n This option requires Linux platform ``1.4.0`` or later.",
     }),
   ),
-  PlacementConstraints: Schema.optionalKey(
-    Schema.Array(TaskDefinitionPlacementConstraint)
-      .annotate({
-        description:
-          "An array of placement constraint objects to use for tasks.\n  This parameter isn't supported for tasks run on FARGATElong.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  PlacementConstraints: Schema.optionalKey(ResourceInputItems_1),
   Cpu: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The number of ``cpu`` units used by the task. If you use the EC2 launch type, this field is optional. Any value can be used. If you use the Fargate launch type, this field is required. You must use one of the following values. The value that you choose determines your range of valid values for the ``memory`` parameter.\n If you're using the EC2 launch type or the external launch type, this field is optional. Supported values are between ``128`` CPU units (``0.125`` vCPUs) and ``196608`` CPU units (``192`` vCPUs). \n This field is required for Fargate. For information about the valid values, see [Task size](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#task_size) in the *Amazon Elastic Container Service Developer Guide*.",
     }),
   ),
-  RequiresCompatibilities: Schema.optionalKey(
-    Schema.Array(Schema.String)
-      .annotate({
-        description:
-          "The task launch types the task definition was validated against. The valid values are ``MANAGED_INSTANCES``, ``EC2``, ``FARGATE``, and ``EXTERNAL``. For more information, see [Amazon ECS launch types](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) in the *Amazon Elastic Container Service Developer Guide*.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  RequiresCompatibilities: Schema.optionalKey(ResourceInputItems_2),
   NetworkMode: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1746,16 +1725,7 @@ export const AWSTaskDefinitionRequestSchema = Schema.Struct({
         Schema.isUnique().annotate({ expected: "an array with unique items" }),
       ),
   ),
-  ContainerDefinitions: Schema.optionalKey(
-    Schema.Array(ContainerDefinition)
-      .annotate({
-        description:
-          "A list of container definitions in JSON format that describe the different containers that make up your task. For more information about container definition parameters and defaults, see [Amazon ECS Task Definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html) in the *Amazon Elastic Container Service Developer Guide*.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  ContainerDefinitions: Schema.optionalKey(ResourceInputItems_3),
   Family: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1763,12 +1733,7 @@ export const AWSTaskDefinitionRequestSchema = Schema.Struct({
     }),
   ),
   EphemeralStorage: Schema.optionalKey(EphemeralStorage),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "The metadata that you apply to the task definition to help you categorize and organize them. Each tag consists of a key and an optional value. You define both of them.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_4),
 });
 
 /**

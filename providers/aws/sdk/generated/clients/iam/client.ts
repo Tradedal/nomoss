@@ -1,324 +1,7 @@
 import { AwsClient } from "@nomoss/aws";
-import {
-  awsQueryEmptyOutput,
-  awsQueryForm,
-  awsQueryOutput,
-} from "@nomoss/aws/http-operation";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
-import { Schema } from "effect";
-import {
-  AcceptDelegationRequestRequest,
-  AccountNotManagementOrDelegatedAdministratorException,
-  AcquireRoleRequest,
-  AcquireRoleResponse,
-  AddClientIDToOpenIDConnectProviderRequest,
-  AddRoleToInstanceProfileRequest,
-  AddUserToGroupRequest,
-  AssociateDelegationRequestRequest,
-  AttachGroupPolicyRequest,
-  AttachRolePolicyRequest,
-  AttachUserPolicyRequest,
-  CallerIsNotManagementAccountException,
-  ChangePasswordRequest,
-  ConcurrentModificationException,
-  CreateAccessKeyRequest,
-  CreateAccessKeyResponse,
-  CreateAccountAliasRequest,
-  CreateDelegationRequestRequest,
-  CreateDelegationRequestResponse,
-  CreateGroupRequest,
-  CreateGroupResponse,
-  CreateInstanceProfileRequest,
-  CreateInstanceProfileResponse,
-  CreateLoginProfileRequest,
-  CreateLoginProfileResponse,
-  CreateOpenIDConnectProviderRequest,
-  CreateOpenIDConnectProviderResponse,
-  CreatePolicyRequest,
-  CreatePolicyResponse,
-  CreatePolicyVersionRequest,
-  CreatePolicyVersionResponse,
-  CreateRoleRequest,
-  CreateRoleResponse,
-  CreateSAMLProviderRequest,
-  CreateSAMLProviderResponse,
-  CreateServiceLinkedRoleRequest,
-  CreateServiceLinkedRoleResponse,
-  CreateServiceSpecificCredentialRequest,
-  CreateServiceSpecificCredentialResponse,
-  CreateUserRequest,
-  CreateUserResponse,
-  CreateVirtualMFADeviceRequest,
-  CreateVirtualMFADeviceResponse,
-  CredentialReportExpiredException,
-  CredentialReportNotPresentException,
-  CredentialReportNotReadyException,
-  DeactivateMFADeviceRequest,
-  DeleteAccessKeyRequest,
-  DeleteAccountAliasRequest,
-  DeleteConflictException,
-  DeleteGroupPolicyRequest,
-  DeleteGroupRequest,
-  DeleteInstanceProfileRequest,
-  DeleteLoginProfileRequest,
-  DeleteOpenIDConnectProviderRequest,
-  DeletePolicyRequest,
-  DeletePolicyVersionRequest,
-  DeleteRolePermissionsBoundaryRequest,
-  DeleteRolePolicyRequest,
-  DeleteRoleRequest,
-  DeleteSAMLProviderRequest,
-  DeleteServerCertificateRequest,
-  DeleteServiceLinkedRoleRequest,
-  DeleteServiceLinkedRoleResponse,
-  DeleteServiceSpecificCredentialRequest,
-  DeleteSigningCertificateRequest,
-  DeleteSSHPublicKeyRequest,
-  DeleteUserPermissionsBoundaryRequest,
-  DeleteUserPolicyRequest,
-  DeleteUserRequest,
-  DeleteVirtualMFADeviceRequest,
-  DetachGroupPolicyRequest,
-  DetachRolePolicyRequest,
-  DetachUserPolicyRequest,
-  DisableOrganizationsRootCredentialsManagementRequest,
-  DisableOrganizationsRootCredentialsManagementResponse,
-  DisableOrganizationsRootSessionsRequest,
-  DisableOrganizationsRootSessionsResponse,
-  DuplicateCertificateException,
-  DuplicateSSHPublicKeyException,
-  EnableMFADeviceRequest,
-  EnableOrganizationsRootCredentialsManagementRequest,
-  EnableOrganizationsRootCredentialsManagementResponse,
-  EnableOrganizationsRootSessionsRequest,
-  EnableOrganizationsRootSessionsResponse,
-  EnableOutboundWebIdentityFederationResponse,
-  EntityAlreadyExistsException,
-  EntityTemporarilyUnmodifiableException,
-  FeatureDisabledException,
-  FeatureEnabledException,
-  GenerateCredentialReportResponse,
-  GenerateOrganizationsAccessReportRequest,
-  GenerateOrganizationsAccessReportResponse,
-  GenerateServiceLastAccessedDetailsRequest,
-  GenerateServiceLastAccessedDetailsResponse,
-  GetAccessKeyLastUsedRequest,
-  GetAccessKeyLastUsedResponse,
-  GetAccountAuthorizationDetailsRequest,
-  GetAccountAuthorizationDetailsResponse,
-  GetAccountPasswordPolicyResponse,
-  GetAccountPropertiesRequest,
-  GetAccountPropertiesResponse,
-  GetAccountSummaryResponse,
-  GetContextKeysForCustomPolicyRequest,
-  GetContextKeysForPolicyResponse,
-  GetContextKeysForPrincipalPolicyRequest,
-  GetCredentialReportResponse,
-  GetDelegationRequestRequest,
-  GetDelegationRequestResponse,
-  GetGroupPolicyRequest,
-  GetGroupPolicyResponse,
-  GetGroupRequest,
-  GetGroupResponse,
-  GetHumanReadableSummaryRequest,
-  GetHumanReadableSummaryResponse,
-  GetInstanceProfileRequest,
-  GetInstanceProfileResponse,
-  GetLoginProfileRequest,
-  GetLoginProfileResponse,
-  GetMFADeviceRequest,
-  GetMFADeviceResponse,
-  GetOpenIDConnectProviderRequest,
-  GetOpenIDConnectProviderResponse,
-  GetOrganizationsAccessReportRequest,
-  GetOrganizationsAccessReportResponse,
-  GetOutboundWebIdentityFederationInfoResponse,
-  GetPolicyRequest,
-  GetPolicyResponse,
-  GetPolicyVersionRequest,
-  GetPolicyVersionResponse,
-  GetRolePolicyRequest,
-  GetRolePolicyResponse,
-  GetRoleRequest,
-  GetRoleResponse,
-  GetRoleTemplateVersionRequest,
-  GetRoleTemplateVersionResponse,
-  GetSAMLProviderRequest,
-  GetSAMLProviderResponse,
-  GetServerCertificateRequest,
-  GetServerCertificateResponse,
-  GetServiceLastAccessedDetailsRequest,
-  GetServiceLastAccessedDetailsResponse,
-  GetServiceLastAccessedDetailsWithEntitiesRequest,
-  GetServiceLastAccessedDetailsWithEntitiesResponse,
-  GetServiceLinkedRoleDeletionStatusRequest,
-  GetServiceLinkedRoleDeletionStatusResponse,
-  GetSSHPublicKeyRequest,
-  GetSSHPublicKeyResponse,
-  GetUserPolicyRequest,
-  GetUserPolicyResponse,
-  GetUserRequest,
-  GetUserResponse,
-  InvalidAuthenticationCodeException,
-  InvalidCertificateException,
-  InvalidInputException,
-  InvalidPublicKeyException,
-  InvalidUserTypeException,
-  KeyPairMismatchException,
-  LimitExceededException,
-  ListAccessKeysRequest,
-  ListAccessKeysResponse,
-  ListAccountAliasesRequest,
-  ListAccountAliasesResponse,
-  ListAttachedGroupPoliciesRequest,
-  ListAttachedGroupPoliciesResponse,
-  ListAttachedRolePoliciesRequest,
-  ListAttachedRolePoliciesResponse,
-  ListAttachedUserPoliciesRequest,
-  ListAttachedUserPoliciesResponse,
-  ListDelegationRequestsRequest,
-  ListDelegationRequestsResponse,
-  ListEntitiesForPolicyRequest,
-  ListEntitiesForPolicyResponse,
-  ListGroupPoliciesRequest,
-  ListGroupPoliciesResponse,
-  ListGroupsForUserRequest,
-  ListGroupsForUserResponse,
-  ListGroupsRequest,
-  ListGroupsResponse,
-  ListInstanceProfilesForRoleRequest,
-  ListInstanceProfilesForRoleResponse,
-  ListInstanceProfilesRequest,
-  ListInstanceProfilesResponse,
-  ListInstanceProfileTagsRequest,
-  ListInstanceProfileTagsResponse,
-  ListMFADevicesRequest,
-  ListMFADevicesResponse,
-  ListMFADeviceTagsRequest,
-  ListMFADeviceTagsResponse,
-  ListOpenIDConnectProvidersRequest,
-  ListOpenIDConnectProvidersResponse,
-  ListOpenIDConnectProviderTagsRequest,
-  ListOpenIDConnectProviderTagsResponse,
-  ListOrganizationsFeaturesRequest,
-  ListOrganizationsFeaturesResponse,
-  ListPoliciesGrantingServiceAccessRequest,
-  ListPoliciesGrantingServiceAccessResponse,
-  ListPoliciesRequest,
-  ListPoliciesResponse,
-  ListPolicyTagsRequest,
-  ListPolicyTagsResponse,
-  ListPolicyVersionsRequest,
-  ListPolicyVersionsResponse,
-  ListRolePoliciesRequest,
-  ListRolePoliciesResponse,
-  ListRolesRequest,
-  ListRolesResponse,
-  ListRoleTagsRequest,
-  ListRoleTagsResponse,
-  ListSAMLProvidersRequest,
-  ListSAMLProvidersResponse,
-  ListSAMLProviderTagsRequest,
-  ListSAMLProviderTagsResponse,
-  ListServerCertificatesRequest,
-  ListServerCertificatesResponse,
-  ListServerCertificateTagsRequest,
-  ListServerCertificateTagsResponse,
-  ListServiceSpecificCredentialsRequest,
-  ListServiceSpecificCredentialsResponse,
-  ListSigningCertificatesRequest,
-  ListSigningCertificatesResponse,
-  ListSSHPublicKeysRequest,
-  ListSSHPublicKeysResponse,
-  ListUserPoliciesRequest,
-  ListUserPoliciesResponse,
-  ListUsersRequest,
-  ListUsersResponse,
-  ListUserTagsRequest,
-  ListUserTagsResponse,
-  ListVirtualMFADevicesRequest,
-  ListVirtualMFADevicesResponse,
-  MalformedCertificateException,
-  MalformedPolicyDocumentException,
-  NameConflictException,
-  NoSuchEntityException,
-  OpenIdIdpCommunicationErrorException,
-  OrganizationNotFoundException,
-  OrganizationNotInAllFeaturesModeException,
-  PasswordPolicyViolationException,
-  PolicyEvaluationException,
-  PolicyNotAttachableException,
-  PutAccountPropertiesRequest,
-  PutAccountPropertiesResponse,
-  PutGroupPolicyRequest,
-  PutRolePermissionsBoundaryRequest,
-  PutRolePolicyRequest,
-  PutUserPermissionsBoundaryRequest,
-  PutUserPolicyRequest,
-  RejectDelegationRequestRequest,
-  RemoveClientIDFromOpenIDConnectProviderRequest,
-  RemoveRoleFromInstanceProfileRequest,
-  RemoveUserFromGroupRequest,
-  ReportGenerationLimitExceededException,
-  ResetServiceSpecificCredentialRequest,
-  ResetServiceSpecificCredentialResponse,
-  ResyncMFADeviceRequest,
-  RoleModifiedException,
-  RoleTemplateDisabledException,
-  SendDelegationTokenRequest,
-  ServiceAccessNotEnabledException,
-  ServiceFailureException,
-  ServiceNotSupportedException,
-  SetDefaultPolicyVersionRequest,
-  SetSecurityTokenServicePreferencesRequest,
-  SimulateCustomPolicyRequest,
-  SimulatePolicyResponse,
-  SimulatePrincipalPolicyRequest,
-  TagInstanceProfileRequest,
-  TagMFADeviceRequest,
-  TagOpenIDConnectProviderRequest,
-  TagPolicyRequest,
-  TagRoleRequest,
-  TagSAMLProviderRequest,
-  TagServerCertificateRequest,
-  TagUserRequest,
-  Unit,
-  UnmodifiableEntityException,
-  UnrecognizedPublicKeyEncodingException,
-  UntagInstanceProfileRequest,
-  UntagMFADeviceRequest,
-  UntagOpenIDConnectProviderRequest,
-  UntagPolicyRequest,
-  UntagRoleRequest,
-  UntagSAMLProviderRequest,
-  UntagServerCertificateRequest,
-  UntagUserRequest,
-  UpdateAccessKeyRequest,
-  UpdateAccountPasswordPolicyRequest,
-  UpdateAssumeRolePolicyRequest,
-  UpdateDelegationRequestRequest,
-  UpdateGroupRequest,
-  UpdateLoginProfileRequest,
-  UpdateOpenIDConnectProviderThumbprintRequest,
-  UpdateRoleDescriptionRequest,
-  UpdateRoleDescriptionResponse,
-  UpdateRoleRequest,
-  UpdateRoleResponse,
-  UpdateSAMLProviderRequest,
-  UpdateSAMLProviderResponse,
-  UpdateServerCertificateRequest,
-  UpdateServiceSpecificCredentialRequest,
-  UpdateSigningCertificateRequest,
-  UpdateSSHPublicKeyRequest,
-  UpdateUserRequest,
-  UploadServerCertificateRequest,
-  UploadServerCertificateResponse,
-  UploadSigningCertificateRequest,
-  UploadSigningCertificateResponse,
-  UploadSSHPublicKeyRequest,
-  UploadSSHPublicKeyResponse,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 
 export const iamService: AwsServiceDefinition = {
   service: "com.amazonaws.iam#AWSIdentityManagementV20100508",
@@ -526,15260 +209,2166 @@ const iamErrors = {
   ConcurrentModificationException: {
     name: "ConcurrentModificationException",
     code: "ConcurrentModification",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: ConcurrentModificationException,
+    schema: Schemas.ConcurrentModificationException,
   },
   NoSuchEntityException: {
     name: "NoSuchEntityException",
     code: "NoSuchEntity",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchEntityException,
+    schema: Schemas.NoSuchEntityException,
   },
   ServiceFailureException: {
     name: "ServiceFailureException",
     code: "ServiceFailure",
-    fault: "server",
-    httpStatus: 500,
     retryable: null,
-    schema: ServiceFailureException,
+    schema: Schemas.ServiceFailureException,
   },
   EntityAlreadyExistsException: {
     name: "EntityAlreadyExistsException",
     code: "EntityAlreadyExists",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: EntityAlreadyExistsException,
+    schema: Schemas.EntityAlreadyExistsException,
   },
   InvalidInputException: {
     name: "InvalidInputException",
     code: "InvalidInput",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidInputException,
+    schema: Schemas.InvalidInputException,
   },
   LimitExceededException: {
     name: "LimitExceededException",
     code: "LimitExceeded",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: LimitExceededException,
+    schema: Schemas.LimitExceededException,
   },
   MalformedPolicyDocumentException: {
     name: "MalformedPolicyDocumentException",
     code: "MalformedPolicyDocument",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: MalformedPolicyDocumentException,
+    schema: Schemas.MalformedPolicyDocumentException,
   },
   NameConflictException: {
     name: "NameConflictException",
     code: "NameConflict",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: NameConflictException,
+    schema: Schemas.NameConflictException,
   },
   RoleModifiedException: {
     name: "RoleModifiedException",
     code: "RoleModified",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: RoleModifiedException,
+    schema: Schemas.RoleModifiedException,
   },
   RoleTemplateDisabledException: {
     name: "RoleTemplateDisabledException",
     code: "RoleTemplateDisabled",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: RoleTemplateDisabledException,
+    schema: Schemas.RoleTemplateDisabledException,
   },
   UnmodifiableEntityException: {
     name: "UnmodifiableEntityException",
     code: "UnmodifiableEntity",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: UnmodifiableEntityException,
+    schema: Schemas.UnmodifiableEntityException,
   },
   PolicyNotAttachableException: {
     name: "PolicyNotAttachableException",
     code: "PolicyNotAttachable",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: PolicyNotAttachableException,
+    schema: Schemas.PolicyNotAttachableException,
   },
   EntityTemporarilyUnmodifiableException: {
     name: "EntityTemporarilyUnmodifiableException",
     code: "EntityTemporarilyUnmodifiable",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: EntityTemporarilyUnmodifiableException,
+    schema: Schemas.EntityTemporarilyUnmodifiableException,
   },
   InvalidUserTypeException: {
     name: "InvalidUserTypeException",
     code: "InvalidUserType",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidUserTypeException,
+    schema: Schemas.InvalidUserTypeException,
   },
   PasswordPolicyViolationException: {
     name: "PasswordPolicyViolationException",
     code: "PasswordPolicyViolation",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: PasswordPolicyViolationException,
+    schema: Schemas.PasswordPolicyViolationException,
   },
   OpenIdIdpCommunicationErrorException: {
     name: "OpenIdIdpCommunicationErrorException",
     code: "OpenIdIdpCommunicationError",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: OpenIdIdpCommunicationErrorException,
+    schema: Schemas.OpenIdIdpCommunicationErrorException,
   },
   ServiceNotSupportedException: {
     name: "ServiceNotSupportedException",
     code: "NotSupportedService",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: ServiceNotSupportedException,
+    schema: Schemas.ServiceNotSupportedException,
   },
   DeleteConflictException: {
     name: "DeleteConflictException",
     code: "DeleteConflict",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: DeleteConflictException,
+    schema: Schemas.DeleteConflictException,
   },
   AccountNotManagementOrDelegatedAdministratorException: {
     name: "AccountNotManagementOrDelegatedAdministratorException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AccountNotManagementOrDelegatedAdministratorException,
+    schema: Schemas.AccountNotManagementOrDelegatedAdministratorException,
   },
   OrganizationNotFoundException: {
     name: "OrganizationNotFoundException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: OrganizationNotFoundException,
+    schema: Schemas.OrganizationNotFoundException,
   },
   OrganizationNotInAllFeaturesModeException: {
     name: "OrganizationNotInAllFeaturesModeException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: OrganizationNotInAllFeaturesModeException,
+    schema: Schemas.OrganizationNotInAllFeaturesModeException,
   },
   ServiceAccessNotEnabledException: {
     name: "ServiceAccessNotEnabledException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ServiceAccessNotEnabledException,
+    schema: Schemas.ServiceAccessNotEnabledException,
   },
   FeatureDisabledException: {
     name: "FeatureDisabledException",
     code: "FeatureDisabled",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: FeatureDisabledException,
+    schema: Schemas.FeatureDisabledException,
   },
   InvalidAuthenticationCodeException: {
     name: "InvalidAuthenticationCodeException",
     code: "InvalidAuthenticationCode",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: InvalidAuthenticationCodeException,
+    schema: Schemas.InvalidAuthenticationCodeException,
   },
   CallerIsNotManagementAccountException: {
     name: "CallerIsNotManagementAccountException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CallerIsNotManagementAccountException,
+    schema: Schemas.CallerIsNotManagementAccountException,
   },
   FeatureEnabledException: {
     name: "FeatureEnabledException",
     code: "FeatureEnabled",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: FeatureEnabledException,
+    schema: Schemas.FeatureEnabledException,
   },
   ReportGenerationLimitExceededException: {
     name: "ReportGenerationLimitExceededException",
     code: "ReportGenerationLimitExceeded",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: ReportGenerationLimitExceededException,
+    schema: Schemas.ReportGenerationLimitExceededException,
   },
   CredentialReportExpiredException: {
     name: "CredentialReportExpiredException",
     code: "ReportExpired",
-    fault: "client",
-    httpStatus: 410,
     retryable: null,
-    schema: CredentialReportExpiredException,
+    schema: Schemas.CredentialReportExpiredException,
   },
   CredentialReportNotPresentException: {
     name: "CredentialReportNotPresentException",
     code: "ReportNotPresent",
-    fault: "client",
-    httpStatus: 410,
     retryable: null,
-    schema: CredentialReportNotPresentException,
+    schema: Schemas.CredentialReportNotPresentException,
   },
   CredentialReportNotReadyException: {
     name: "CredentialReportNotReadyException",
     code: "ReportInProgress",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: CredentialReportNotReadyException,
+    schema: Schemas.CredentialReportNotReadyException,
   },
   UnrecognizedPublicKeyEncodingException: {
     name: "UnrecognizedPublicKeyEncodingException",
     code: "UnrecognizedPublicKeyEncoding",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: UnrecognizedPublicKeyEncodingException,
+    schema: Schemas.UnrecognizedPublicKeyEncodingException,
   },
   PolicyEvaluationException: {
     name: "PolicyEvaluationException",
     code: "PolicyEvaluation",
-    fault: "server",
-    httpStatus: 500,
     retryable: null,
-    schema: PolicyEvaluationException,
+    schema: Schemas.PolicyEvaluationException,
   },
   DuplicateSSHPublicKeyException: {
     name: "DuplicateSSHPublicKeyException",
     code: "DuplicateSSHPublicKey",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: DuplicateSSHPublicKeyException,
+    schema: Schemas.DuplicateSSHPublicKeyException,
   },
   InvalidPublicKeyException: {
     name: "InvalidPublicKeyException",
     code: "InvalidPublicKey",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidPublicKeyException,
+    schema: Schemas.InvalidPublicKeyException,
   },
   KeyPairMismatchException: {
     name: "KeyPairMismatchException",
     code: "KeyPairMismatch",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KeyPairMismatchException,
+    schema: Schemas.KeyPairMismatchException,
   },
   MalformedCertificateException: {
     name: "MalformedCertificateException",
     code: "MalformedCertificate",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: MalformedCertificateException,
+    schema: Schemas.MalformedCertificateException,
   },
   DuplicateCertificateException: {
     name: "DuplicateCertificateException",
     code: "DuplicateCertificate",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: DuplicateCertificateException,
+    schema: Schemas.DuplicateCertificateException,
   },
   InvalidCertificateException: {
     name: "InvalidCertificateException",
     code: "InvalidCertificate",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidCertificateException,
+    schema: Schemas.InvalidCertificateException,
   },
 };
-
-const acceptDelegationRequestOperation = {
-  name: "AcceptDelegationRequest",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AcceptDelegationRequestRequest,
-      "AcceptDelegationRequest",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "DelegationRequestId",
-              String(_value.DelegationRequestId),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: AcceptDelegationRequestRequest,
-  output: awsQueryEmptyOutput("AcceptDelegationRequest"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const acquireRoleOperation = {
-  name: "AcquireRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AcquireRoleRequest,
-      "AcquireRole",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TemplateArn", String(_value.TemplateArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.TemplateMinorVersion),
-              (_field) => [
-                Fx.Tuple.make("TemplateMinorVersion", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ReplacementValues),
-              (_field) =>
-                Fx.Array.flatMap(
-                  Fx.Record.toEntries(_field),
-                  (entry1, index1) =>
-                    Fx.Array.prepend(
-                      Fx.Array.flatten([
-                        Fx.Array.match(entry1[1].Values, {
-                          onEmpty: () => [
-                            Fx.Tuple.make(
-                              "ReplacementValues" +
-                                "." +
-                                "entry" +
-                                "." +
-                                (index1 + 1) +
-                                "." +
-                                "value" +
-                                "." +
-                                "Values",
-                              "",
-                            ),
-                          ],
-                          onNonEmpty: (items) =>
-                            Fx.Array.flatMap(items, (_item3, index3) => [
-                              Fx.Tuple.make(
-                                "ReplacementValues" +
-                                  "." +
-                                  "entry" +
-                                  "." +
-                                  (index1 + 1) +
-                                  "." +
-                                  "value" +
-                                  "." +
-                                  "Values" +
-                                  "." +
-                                  "member" +
-                                  "." +
-                                  (index3 + 1),
-                                String(_item3),
-                              ),
-                            ]),
-                        }),
-                      ]),
-                      Fx.Tuple.make(
-                        "ReplacementValues" +
-                          "." +
-                          "entry" +
-                          "." +
-                          (index1 + 1) +
-                          "." +
-                          "key",
-                        entry1[0],
-                      ),
-                    ),
-                ),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: AcquireRoleRequest,
-  output: awsQueryOutput(
-    "AcquireRole",
-    AcquireRoleResponse.mapFields(
-      Fx.Struct.evolve({
-        Role: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              MaxSessionDuration: (field) =>
-                Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-              PermissionsBoundary: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.schema,
-                  ]),
-                ),
-              Tags: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Struct({
-                      member: Schema.ArrayEnsure(field.schema.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ member: content }) => content,
-                          encode: (content) => ({
-                            member: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-                ),
-              RoleLastUsed: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.schema,
-                  ]),
-                ),
-              SourceRoleTemplate: (field) =>
-                Schema.optionalKey(
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      TemplateMinorVersion: (field) =>
-                        Schema.toCodecStringTree(field),
-                    }),
-                  ),
-                ),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.NameConflictException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.RoleModifiedException,
-    iamErrors.RoleTemplateDisabledException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const addClientIDToOpenIDConnectProviderOperation = {
-  name: "AddClientIDToOpenIDConnectProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AddClientIDToOpenIDConnectProviderRequest,
-      "AddClientIDToOpenIDConnectProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "OpenIDConnectProviderArn",
-              String(_value.OpenIDConnectProviderArn),
-            ),
-          ],
-          [Fx.Tuple.make("ClientID", String(_value.ClientID))],
-        ]),
-    ),
-  },
-  input: AddClientIDToOpenIDConnectProviderRequest,
-  output: awsQueryEmptyOutput("AddClientIDToOpenIDConnectProvider"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const addRoleToInstanceProfileOperation = {
-  name: "AddRoleToInstanceProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AddRoleToInstanceProfileRequest,
-      "AddRoleToInstanceProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "InstanceProfileName",
-              String(_value.InstanceProfileName),
-            ),
-          ],
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-        ]),
-    ),
-  },
-  input: AddRoleToInstanceProfileRequest,
-  output: awsQueryEmptyOutput("AddRoleToInstanceProfile"),
-  errors: [
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const addUserToGroupOperation = {
-  name: "AddUserToGroup",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AddUserToGroupRequest,
-      "AddUserToGroup",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-        ]),
-    ),
-  },
-  input: AddUserToGroupRequest,
-  output: awsQueryEmptyOutput("AddUserToGroup"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const associateDelegationRequestOperation = {
-  name: "AssociateDelegationRequest",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AssociateDelegationRequestRequest,
-      "AssociateDelegationRequest",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "DelegationRequestId",
-              String(_value.DelegationRequestId),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: AssociateDelegationRequestRequest,
-  output: awsQueryEmptyOutput("AssociateDelegationRequest"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const attachGroupPolicyOperation = {
-  name: "AttachGroupPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AttachGroupPolicyRequest,
-      "AttachGroupPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-        ]),
-    ),
-  },
-  input: AttachGroupPolicyRequest,
-  output: awsQueryEmptyOutput("AttachGroupPolicy"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PolicyNotAttachableException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const attachRolePolicyOperation = {
-  name: "AttachRolePolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AttachRolePolicyRequest,
-      "AttachRolePolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-        ]),
-    ),
-  },
-  input: AttachRolePolicyRequest,
-  output: awsQueryEmptyOutput("AttachRolePolicy"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PolicyNotAttachableException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const attachUserPolicyOperation = {
-  name: "AttachUserPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AttachUserPolicyRequest,
-      "AttachUserPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-        ]),
-    ),
-  },
-  input: AttachUserPolicyRequest,
-  output: awsQueryEmptyOutput("AttachUserPolicy"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PolicyNotAttachableException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const changePasswordOperation = {
-  name: "ChangePassword",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ChangePasswordRequest,
-      "ChangePassword",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("OldPassword", String(_value.OldPassword))],
-          [Fx.Tuple.make("NewPassword", String(_value.NewPassword))],
-        ]),
-    ),
-  },
-  input: ChangePasswordRequest,
-  output: awsQueryEmptyOutput("ChangePassword"),
-  errors: [
-    iamErrors.EntityTemporarilyUnmodifiableException,
-    iamErrors.InvalidUserTypeException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PasswordPolicyViolationException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createAccessKeyOperation = {
-  name: "CreateAccessKey",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateAccessKeyRequest,
-      "CreateAccessKey",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateAccessKeyRequest,
-  output: awsQueryOutput("CreateAccessKey", CreateAccessKeyResponse),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createAccountAliasOperation = {
-  name: "CreateAccountAlias",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateAccountAliasRequest,
-      "CreateAccountAlias",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("AccountAlias", String(_value.AccountAlias))],
-        ]),
-    ),
-  },
-  input: CreateAccountAliasRequest,
-  output: awsQueryEmptyOutput("CreateAccountAlias"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.LimitExceededException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createDelegationRequestOperation = {
-  name: "CreateDelegationRequest",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateDelegationRequestRequest,
-      "CreateDelegationRequest",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.OwnerAccountId),
-              (_field) => [Fx.Tuple.make("OwnerAccountId", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("Description", String(_value.Description))],
-          Fx.Array.flatten([
-            Fx.Option.getOrElse(
-              Fx.Option.map(
-                Fx.Option.fromUndefinedOr(_value.Permissions.PolicyTemplateArn),
-                (_field) => [
-                  Fx.Tuple.make(
-                    "Permissions" + "." + "PolicyTemplateArn",
-                    String(_field),
-                  ),
-                ],
-              ),
-              Fx.Array.empty,
-            ),
-            Fx.Option.getOrElse(
-              Fx.Option.map(
-                Fx.Option.fromUndefinedOr(_value.Permissions.Parameters),
-                (_field) =>
-                  Fx.Array.match(_field, {
-                    onEmpty: () => [
-                      Fx.Tuple.make("Permissions" + "." + "Parameters", ""),
-                    ],
-                    onNonEmpty: (items) =>
-                      Fx.Array.flatMap(items, (_item2, index2) =>
-                        Fx.Array.flatten([
-                          Fx.Option.getOrElse(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_item2.Name),
-                              (_field) => [
-                                Fx.Tuple.make(
-                                  "Permissions" +
-                                    "." +
-                                    "Parameters" +
-                                    "." +
-                                    "member" +
-                                    "." +
-                                    (index2 + 1) +
-                                    "." +
-                                    "Name",
-                                  String(_field),
-                                ),
-                              ],
-                            ),
-                            Fx.Array.empty,
-                          ),
-                          Fx.Option.getOrElse(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_item2.Values),
-                              (_field) =>
-                                Fx.Array.match(_field, {
-                                  onEmpty: () => [
-                                    Fx.Tuple.make(
-                                      "Permissions" +
-                                        "." +
-                                        "Parameters" +
-                                        "." +
-                                        "member" +
-                                        "." +
-                                        (index2 + 1) +
-                                        "." +
-                                        "Values",
-                                      "",
-                                    ),
-                                  ],
-                                  onNonEmpty: (items) =>
-                                    Fx.Array.flatMap(
-                                      items,
-                                      (_item4, index4) => [
-                                        Fx.Tuple.make(
-                                          "Permissions" +
-                                            "." +
-                                            "Parameters" +
-                                            "." +
-                                            "member" +
-                                            "." +
-                                            (index2 + 1) +
-                                            "." +
-                                            "Values" +
-                                            "." +
-                                            "member" +
-                                            "." +
-                                            (index4 + 1),
-                                          String(_item4),
-                                        ),
-                                      ],
-                                    ),
-                                }),
-                            ),
-                            Fx.Array.empty,
-                          ),
-                          Fx.Option.getOrElse(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_item2.Type),
-                              (_field) => [
-                                Fx.Tuple.make(
-                                  "Permissions" +
-                                    "." +
-                                    "Parameters" +
-                                    "." +
-                                    "member" +
-                                    "." +
-                                    (index2 + 1) +
-                                    "." +
-                                    "Type",
-                                  String(_field),
-                                ),
-                              ],
-                            ),
-                            Fx.Array.empty,
-                          ),
-                        ]),
-                      ),
-                  }),
-              ),
-              Fx.Array.empty,
-            ),
-          ]),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.RequestMessage),
-              (_field) => [Fx.Tuple.make("RequestMessage", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [
-            Fx.Tuple.make(
-              "RequestorWorkflowId",
-              String(_value.RequestorWorkflowId),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.RedirectUrl),
-              (_field) => [Fx.Tuple.make("RedirectUrl", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [
-            Fx.Tuple.make(
-              "NotificationChannel",
-              String(_value.NotificationChannel),
-            ),
-          ],
-          [Fx.Tuple.make("SessionDuration", String(_value.SessionDuration))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.OnlySendByOwner),
-              (_field) => [Fx.Tuple.make("OnlySendByOwner", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateDelegationRequestRequest,
-  output: awsQueryOutput(
-    "CreateDelegationRequest",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateDelegationRequestResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateDelegationRequestResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createGroupOperation = {
-  name: "CreateGroup",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateGroupRequest,
-      "CreateGroup",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Path), (_field) => [
-              Fx.Tuple.make("Path", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-        ]),
-    ),
-  },
-  input: CreateGroupRequest,
-  output: awsQueryOutput("CreateGroup", CreateGroupResponse),
-  errors: [
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createInstanceProfileOperation = {
-  name: "CreateInstanceProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateInstanceProfileRequest,
-      "CreateInstanceProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "InstanceProfileName",
-              String(_value.InstanceProfileName),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Path), (_field) => [
-              Fx.Tuple.make("Path", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateInstanceProfileRequest,
-  output: awsQueryOutput(
-    "CreateInstanceProfile",
-    CreateInstanceProfileResponse.mapFields(
-      Fx.Struct.evolve({
-        InstanceProfile: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              Roles: (field) =>
-                Schema.Union([
-                  Schema.Struct({
-                    member: Schema.ArrayEnsure(
-                      field.value.mapFields(
-                        Fx.Struct.evolve({
-                          MaxSessionDuration: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          PermissionsBoundary: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                          Tags: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          RoleLastUsed: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                          SourceRoleTemplate: (field) =>
-                            Schema.optionalKey(
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  TemplateMinorVersion: (field) =>
-                                    Schema.toCodecStringTree(field),
-                                }),
-                              ),
-                            ),
-                        }),
-                      ),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ member: content }) => content,
-                        encode: (content) => ({
-                          member: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              Tags: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Struct({
-                      member: Schema.ArrayEnsure(field.schema.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ member: content }) => content,
-                          encode: (content) => ({
-                            member: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-                ),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createLoginProfileOperation = {
-  name: "CreateLoginProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateLoginProfileRequest,
-      "CreateLoginProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Password),
-              (_field) => [Fx.Tuple.make("Password", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PasswordResetRequired),
-              (_field) => [
-                Fx.Tuple.make("PasswordResetRequired", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateLoginProfileRequest,
-  output: awsQueryOutput(
-    "CreateLoginProfile",
-    CreateLoginProfileResponse.mapFields(
-      Fx.Struct.evolve({
-        LoginProfile: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              PasswordResetRequired: (field) =>
-                Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PasswordPolicyViolationException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createOpenIDConnectProviderOperation = {
-  name: "CreateOpenIDConnectProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateOpenIDConnectProviderRequest,
-      "CreateOpenIDConnectProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("Url", String(_value.Url))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ClientIDList),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("ClientIDList", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "ClientIDList" + "." + "member" + "." + (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ThumbprintList),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("ThumbprintList", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "ThumbprintList" + "." + "member" + "." + (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateOpenIDConnectProviderRequest,
-  output: awsQueryOutput(
-    "CreateOpenIDConnectProvider",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateOpenIDConnectProviderResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateOpenIDConnectProviderResponse.mapFields(
-        Fx.Struct.evolve({
-          Tags: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.OpenIdIdpCommunicationErrorException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createPolicyOperation = {
-  name: "CreatePolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreatePolicyRequest,
-      "CreatePolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Path), (_field) => [
-              Fx.Tuple.make("Path", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("PolicyDocument", String(_value.PolicyDocument))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Description),
-              (_field) => [Fx.Tuple.make("Description", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreatePolicyRequest,
-  output: awsQueryOutput(
-    "CreatePolicy",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreatePolicyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreatePolicyResponse.mapFields(
-        Fx.Struct.evolve({
-          Policy: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                field.schema.mapFields(
-                  Fx.Struct.evolve({
-                    AttachmentCount: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    PermissionsBoundaryUsageCount: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    IsAttachable: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    Tags: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createPolicyVersionOperation = {
-  name: "CreatePolicyVersion",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreatePolicyVersionRequest,
-      "CreatePolicyVersion",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          [Fx.Tuple.make("PolicyDocument", String(_value.PolicyDocument))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.SetAsDefault),
-              (_field) => [Fx.Tuple.make("SetAsDefault", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreatePolicyVersionRequest,
-  output: awsQueryOutput(
-    "CreatePolicyVersion",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreatePolicyVersionResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreatePolicyVersionResponse.mapFields(
-        Fx.Struct.evolve({
-          PolicyVersion: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                field.schema.mapFields(
-                  Fx.Struct.evolve({
-                    IsDefaultVersion: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                  }),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createRoleOperation = {
-  name: "CreateRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateRoleRequest,
-      "CreateRole",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Path), (_field) => [
-              Fx.Tuple.make("Path", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [
-            Fx.Tuple.make(
-              "AssumeRolePolicyDocument",
-              String(_value.AssumeRolePolicyDocument),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Description),
-              (_field) => [Fx.Tuple.make("Description", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxSessionDuration),
-              (_field) => [Fx.Tuple.make("MaxSessionDuration", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PermissionsBoundary),
-              (_field) => [
-                Fx.Tuple.make("PermissionsBoundary", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateRoleRequest,
-  output: awsQueryOutput(
-    "CreateRole",
-    CreateRoleResponse.mapFields(
-      Fx.Struct.evolve({
-        Role: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              MaxSessionDuration: (field) =>
-                Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-              PermissionsBoundary: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.schema,
-                  ]),
-                ),
-              Tags: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Struct({
-                      member: Schema.ArrayEnsure(field.schema.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ member: content }) => content,
-                          encode: (content) => ({
-                            member: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-                ),
-              RoleLastUsed: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.schema,
-                  ]),
-                ),
-              SourceRoleTemplate: (field) =>
-                Schema.optionalKey(
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      TemplateMinorVersion: (field) =>
-                        Schema.toCodecStringTree(field),
-                    }),
-                  ),
-                ),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createSAMLProviderOperation = {
-  name: "CreateSAMLProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateSAMLProviderRequest,
-      "CreateSAMLProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "SAMLMetadataDocument",
-              String(_value.SAMLMetadataDocument),
-            ),
-          ],
-          [Fx.Tuple.make("Name", String(_value.Name))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AssertionEncryptionMode),
-              (_field) => [
-                Fx.Tuple.make("AssertionEncryptionMode", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AddPrivateKey),
-              (_field) => [Fx.Tuple.make("AddPrivateKey", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateSAMLProviderRequest,
-  output: awsQueryOutput(
-    "CreateSAMLProvider",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateSAMLProviderResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateSAMLProviderResponse.mapFields(
-        Fx.Struct.evolve({
-          Tags: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createServiceLinkedRoleOperation = {
-  name: "CreateServiceLinkedRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateServiceLinkedRoleRequest,
-      "CreateServiceLinkedRole",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("AWSServiceName", String(_value.AWSServiceName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Description),
-              (_field) => [Fx.Tuple.make("Description", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.CustomSuffix),
-              (_field) => [Fx.Tuple.make("CustomSuffix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateServiceLinkedRoleRequest,
-  output: awsQueryOutput(
-    "CreateServiceLinkedRole",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateServiceLinkedRoleResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateServiceLinkedRoleResponse.mapFields(
-        Fx.Struct.evolve({
-          Role: (field) =>
-            Schema.optionalKey(
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  MaxSessionDuration: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  PermissionsBoundary: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema,
-                      ]),
-                    ),
-                  Tags: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Struct({
-                          member: Schema.ArrayEnsure(field.schema.value),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ member: content }) => content,
-                              encode: (content) => ({
-                                member: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                    ),
-                  RoleLastUsed: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema,
-                      ]),
-                    ),
-                  SourceRoleTemplate: (field) =>
-                    Schema.optionalKey(
-                      field.schema.mapFields(
-                        Fx.Struct.evolve({
-                          TemplateMinorVersion: (field) =>
-                            Schema.toCodecStringTree(field),
-                        }),
-                      ),
-                    ),
-                }),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createServiceSpecificCredentialOperation = {
-  name: "CreateServiceSpecificCredential",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateServiceSpecificCredentialRequest,
-      "CreateServiceSpecificCredential",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("ServiceName", String(_value.ServiceName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.CredentialAgeDays),
-              (_field) => [Fx.Tuple.make("CredentialAgeDays", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateServiceSpecificCredentialRequest,
-  output: awsQueryOutput(
-    "CreateServiceSpecificCredential",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateServiceSpecificCredentialResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateServiceSpecificCredentialResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceNotSupportedException,
-  ],
-} as const;
-
-const createUserOperation = {
-  name: "CreateUser",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateUserRequest,
-      "CreateUser",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Path), (_field) => [
-              Fx.Tuple.make("Path", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PermissionsBoundary),
-              (_field) => [
-                Fx.Tuple.make("PermissionsBoundary", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateUserRequest,
-  output: awsQueryOutput(
-    "CreateUser",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateUserResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateUserResponse.mapFields(
-        Fx.Struct.evolve({
-          User: (field) =>
-            Schema.optionalKey(
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  PermissionsBoundary: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema,
-                      ]),
-                    ),
-                  Tags: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Struct({
-                          member: Schema.ArrayEnsure(field.schema.value),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ member: content }) => content,
-                              encode: (content) => ({
-                                member: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                    ),
-                }),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const createVirtualMFADeviceOperation = {
-  name: "CreateVirtualMFADevice",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateVirtualMFADeviceRequest,
-      "CreateVirtualMFADevice",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Path), (_field) => [
-              Fx.Tuple.make("Path", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-          [
-            Fx.Tuple.make(
-              "VirtualMFADeviceName",
-              String(_value.VirtualMFADeviceName),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateVirtualMFADeviceRequest,
-  output: awsQueryOutput(
-    "CreateVirtualMFADevice",
-    CreateVirtualMFADeviceResponse.mapFields(
-      Fx.Struct.evolve({
-        VirtualMFADevice: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              User: (field) =>
-                Schema.optionalKey(
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      PermissionsBoundary: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                      Tags: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              member: Schema.ArrayEnsure(field.schema.value),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ member: content }) => content,
-                                  encode: (content) => ({
-                                    member: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ),
-              Tags: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Struct({
-                      member: Schema.ArrayEnsure(field.schema.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ member: content }) => content,
-                          encode: (content) => ({
-                            member: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-                ),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deactivateMFADeviceOperation = {
-  name: "DeactivateMFADevice",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeactivateMFADeviceRequest,
-      "DeactivateMFADevice",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("SerialNumber", String(_value.SerialNumber))],
-        ]),
-    ),
-  },
-  input: DeactivateMFADeviceRequest,
-  output: awsQueryEmptyOutput("DeactivateMFADevice"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityTemporarilyUnmodifiableException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteAccessKeyOperation = {
-  name: "DeleteAccessKey",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteAccessKeyRequest,
-      "DeleteAccessKey",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("AccessKeyId", String(_value.AccessKeyId))],
-        ]),
-    ),
-  },
-  input: DeleteAccessKeyRequest,
-  output: awsQueryEmptyOutput("DeleteAccessKey"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteAccountAliasOperation = {
-  name: "DeleteAccountAlias",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteAccountAliasRequest,
-      "DeleteAccountAlias",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("AccountAlias", String(_value.AccountAlias))],
-        ]),
-    ),
-  },
-  input: DeleteAccountAliasRequest,
-  output: awsQueryEmptyOutput("DeleteAccountAlias"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteAccountPasswordPolicyOperation = {
-  name: "DeleteAccountPasswordPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      Unit,
-      "DeleteAccountPasswordPolicy",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: Unit,
-  output: awsQueryEmptyOutput("DeleteAccountPasswordPolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteGroupOperation = {
-  name: "DeleteGroup",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteGroupRequest,
-      "DeleteGroup",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-        ]),
-    ),
-  },
-  input: DeleteGroupRequest,
-  output: awsQueryEmptyOutput("DeleteGroup"),
-  errors: [
-    iamErrors.DeleteConflictException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteGroupPolicyOperation = {
-  name: "DeleteGroupPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteGroupPolicyRequest,
-      "DeleteGroupPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-        ]),
-    ),
-  },
-  input: DeleteGroupPolicyRequest,
-  output: awsQueryEmptyOutput("DeleteGroupPolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteInstanceProfileOperation = {
-  name: "DeleteInstanceProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteInstanceProfileRequest,
-      "DeleteInstanceProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "InstanceProfileName",
-              String(_value.InstanceProfileName),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: DeleteInstanceProfileRequest,
-  output: awsQueryEmptyOutput("DeleteInstanceProfile"),
-  errors: [
-    iamErrors.DeleteConflictException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteLoginProfileOperation = {
-  name: "DeleteLoginProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteLoginProfileRequest,
-      "DeleteLoginProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: DeleteLoginProfileRequest,
-  output: awsQueryEmptyOutput("DeleteLoginProfile"),
-  errors: [
-    iamErrors.EntityTemporarilyUnmodifiableException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteOpenIDConnectProviderOperation = {
-  name: "DeleteOpenIDConnectProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteOpenIDConnectProviderRequest,
-      "DeleteOpenIDConnectProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "OpenIDConnectProviderArn",
-              String(_value.OpenIDConnectProviderArn),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: DeleteOpenIDConnectProviderRequest,
-  output: awsQueryEmptyOutput("DeleteOpenIDConnectProvider"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deletePolicyOperation = {
-  name: "DeletePolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeletePolicyRequest,
-      "DeletePolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-        ]),
-    ),
-  },
-  input: DeletePolicyRequest,
-  output: awsQueryEmptyOutput("DeletePolicy"),
-  errors: [
-    iamErrors.DeleteConflictException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deletePolicyVersionOperation = {
-  name: "DeletePolicyVersion",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeletePolicyVersionRequest,
-      "DeletePolicyVersion",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          [Fx.Tuple.make("VersionId", String(_value.VersionId))],
-        ]),
-    ),
-  },
-  input: DeletePolicyVersionRequest,
-  output: awsQueryEmptyOutput("DeletePolicyVersion"),
-  errors: [
-    iamErrors.DeleteConflictException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteRoleOperation = {
-  name: "DeleteRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteRoleRequest,
-      "DeleteRole",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-        ]),
-    ),
-  },
-  input: DeleteRoleRequest,
-  output: awsQueryEmptyOutput("DeleteRole"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.DeleteConflictException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const deleteRolePermissionsBoundaryOperation = {
-  name: "DeleteRolePermissionsBoundary",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteRolePermissionsBoundaryRequest,
-      "DeleteRolePermissionsBoundary",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-        ]),
-    ),
-  },
-  input: DeleteRolePermissionsBoundaryRequest,
-  output: awsQueryEmptyOutput("DeleteRolePermissionsBoundary"),
-  errors: [
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const deleteRolePolicyOperation = {
-  name: "DeleteRolePolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteRolePolicyRequest,
-      "DeleteRolePolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-        ]),
-    ),
-  },
-  input: DeleteRolePolicyRequest,
-  output: awsQueryEmptyOutput("DeleteRolePolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const deleteSAMLProviderOperation = {
-  name: "DeleteSAMLProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteSAMLProviderRequest,
-      "DeleteSAMLProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SAMLProviderArn", String(_value.SAMLProviderArn))],
-        ]),
-    ),
-  },
-  input: DeleteSAMLProviderRequest,
-  output: awsQueryEmptyOutput("DeleteSAMLProvider"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteSSHPublicKeyOperation = {
-  name: "DeleteSSHPublicKey",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteSSHPublicKeyRequest,
-      "DeleteSSHPublicKey",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("SSHPublicKeyId", String(_value.SSHPublicKeyId))],
-        ]),
-    ),
-  },
-  input: DeleteSSHPublicKeyRequest,
-  output: awsQueryEmptyOutput("DeleteSSHPublicKey"),
-  errors: [iamErrors.NoSuchEntityException],
-} as const;
-
-const deleteServerCertificateOperation = {
-  name: "DeleteServerCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteServerCertificateRequest,
-      "DeleteServerCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "ServerCertificateName",
-              String(_value.ServerCertificateName),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: DeleteServerCertificateRequest,
-  output: awsQueryEmptyOutput("DeleteServerCertificate"),
-  errors: [
-    iamErrors.DeleteConflictException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteServiceLinkedRoleOperation = {
-  name: "DeleteServiceLinkedRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteServiceLinkedRoleRequest,
-      "DeleteServiceLinkedRole",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-        ]),
-    ),
-  },
-  input: DeleteServiceLinkedRoleRequest,
-  output: awsQueryOutput(
-    "DeleteServiceLinkedRole",
-    DeleteServiceLinkedRoleResponse,
-  ),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteServiceSpecificCredentialOperation = {
-  name: "DeleteServiceSpecificCredential",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteServiceSpecificCredentialRequest,
-      "DeleteServiceSpecificCredential",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [
-            Fx.Tuple.make(
-              "ServiceSpecificCredentialId",
-              String(_value.ServiceSpecificCredentialId),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: DeleteServiceSpecificCredentialRequest,
-  output: awsQueryEmptyOutput("DeleteServiceSpecificCredential"),
-  errors: [iamErrors.NoSuchEntityException],
-} as const;
-
-const deleteSigningCertificateOperation = {
-  name: "DeleteSigningCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteSigningCertificateRequest,
-      "DeleteSigningCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("CertificateId", String(_value.CertificateId))],
-        ]),
-    ),
-  },
-  input: DeleteSigningCertificateRequest,
-  output: awsQueryEmptyOutput("DeleteSigningCertificate"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteUserOperation = {
-  name: "DeleteUser",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteUserRequest,
-      "DeleteUser",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-        ]),
-    ),
-  },
-  input: DeleteUserRequest,
-  output: awsQueryEmptyOutput("DeleteUser"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.DeleteConflictException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteUserPermissionsBoundaryOperation = {
-  name: "DeleteUserPermissionsBoundary",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteUserPermissionsBoundaryRequest,
-      "DeleteUserPermissionsBoundary",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-        ]),
-    ),
-  },
-  input: DeleteUserPermissionsBoundaryRequest,
-  output: awsQueryEmptyOutput("DeleteUserPermissionsBoundary"),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const deleteUserPolicyOperation = {
-  name: "DeleteUserPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteUserPolicyRequest,
-      "DeleteUserPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-        ]),
-    ),
-  },
-  input: DeleteUserPolicyRequest,
-  output: awsQueryEmptyOutput("DeleteUserPolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const deleteVirtualMFADeviceOperation = {
-  name: "DeleteVirtualMFADevice",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteVirtualMFADeviceRequest,
-      "DeleteVirtualMFADevice",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SerialNumber", String(_value.SerialNumber))],
-        ]),
-    ),
-  },
-  input: DeleteVirtualMFADeviceRequest,
-  output: awsQueryEmptyOutput("DeleteVirtualMFADevice"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.DeleteConflictException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const detachGroupPolicyOperation = {
-  name: "DetachGroupPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DetachGroupPolicyRequest,
-      "DetachGroupPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-        ]),
-    ),
-  },
-  input: DetachGroupPolicyRequest,
-  output: awsQueryEmptyOutput("DetachGroupPolicy"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const detachRolePolicyOperation = {
-  name: "DetachRolePolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DetachRolePolicyRequest,
-      "DetachRolePolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-        ]),
-    ),
-  },
-  input: DetachRolePolicyRequest,
-  output: awsQueryEmptyOutput("DetachRolePolicy"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const detachUserPolicyOperation = {
-  name: "DetachUserPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DetachUserPolicyRequest,
-      "DetachUserPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-        ]),
-    ),
-  },
-  input: DetachUserPolicyRequest,
-  output: awsQueryEmptyOutput("DetachUserPolicy"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const disableOrganizationsRootCredentialsManagementOperation = {
-  name: "DisableOrganizationsRootCredentialsManagement",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DisableOrganizationsRootCredentialsManagementRequest,
-      "DisableOrganizationsRootCredentialsManagement",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: DisableOrganizationsRootCredentialsManagementRequest,
-  output: awsQueryOutput(
-    "DisableOrganizationsRootCredentialsManagement",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(DisableOrganizationsRootCredentialsManagementResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      DisableOrganizationsRootCredentialsManagementResponse.mapFields(
-        Fx.Struct.evolve({
-          EnabledFeatures: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.AccountNotManagementOrDelegatedAdministratorException,
-    iamErrors.OrganizationNotFoundException,
-    iamErrors.OrganizationNotInAllFeaturesModeException,
-    iamErrors.ServiceAccessNotEnabledException,
-  ],
-} as const;
-
-const disableOrganizationsRootSessionsOperation = {
-  name: "DisableOrganizationsRootSessions",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DisableOrganizationsRootSessionsRequest,
-      "DisableOrganizationsRootSessions",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: DisableOrganizationsRootSessionsRequest,
-  output: awsQueryOutput(
-    "DisableOrganizationsRootSessions",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(DisableOrganizationsRootSessionsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      DisableOrganizationsRootSessionsResponse.mapFields(
-        Fx.Struct.evolve({
-          EnabledFeatures: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.AccountNotManagementOrDelegatedAdministratorException,
-    iamErrors.OrganizationNotFoundException,
-    iamErrors.OrganizationNotInAllFeaturesModeException,
-    iamErrors.ServiceAccessNotEnabledException,
-  ],
-} as const;
-
-const disableOutboundWebIdentityFederationOperation = {
-  name: "DisableOutboundWebIdentityFederation",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      Unit,
-      "DisableOutboundWebIdentityFederation",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: Unit,
-  output: awsQueryEmptyOutput("DisableOutboundWebIdentityFederation"),
-  errors: [iamErrors.FeatureDisabledException],
-} as const;
-
-const enableMFADeviceOperation = {
-  name: "EnableMFADevice",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      EnableMFADeviceRequest,
-      "EnableMFADevice",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("SerialNumber", String(_value.SerialNumber))],
-          [
-            Fx.Tuple.make(
-              "AuthenticationCode1",
-              String(_value.AuthenticationCode1),
-            ),
-          ],
-          [
-            Fx.Tuple.make(
-              "AuthenticationCode2",
-              String(_value.AuthenticationCode2),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: EnableMFADeviceRequest,
-  output: awsQueryEmptyOutput("EnableMFADevice"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.EntityTemporarilyUnmodifiableException,
-    iamErrors.InvalidAuthenticationCodeException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const enableOrganizationsRootCredentialsManagementOperation = {
-  name: "EnableOrganizationsRootCredentialsManagement",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      EnableOrganizationsRootCredentialsManagementRequest,
-      "EnableOrganizationsRootCredentialsManagement",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: EnableOrganizationsRootCredentialsManagementRequest,
-  output: awsQueryOutput(
-    "EnableOrganizationsRootCredentialsManagement",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(EnableOrganizationsRootCredentialsManagementResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      EnableOrganizationsRootCredentialsManagementResponse.mapFields(
-        Fx.Struct.evolve({
-          EnabledFeatures: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.AccountNotManagementOrDelegatedAdministratorException,
-    iamErrors.CallerIsNotManagementAccountException,
-    iamErrors.OrganizationNotFoundException,
-    iamErrors.OrganizationNotInAllFeaturesModeException,
-    iamErrors.ServiceAccessNotEnabledException,
-  ],
-} as const;
-
-const enableOrganizationsRootSessionsOperation = {
-  name: "EnableOrganizationsRootSessions",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      EnableOrganizationsRootSessionsRequest,
-      "EnableOrganizationsRootSessions",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: EnableOrganizationsRootSessionsRequest,
-  output: awsQueryOutput(
-    "EnableOrganizationsRootSessions",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(EnableOrganizationsRootSessionsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      EnableOrganizationsRootSessionsResponse.mapFields(
-        Fx.Struct.evolve({
-          EnabledFeatures: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.AccountNotManagementOrDelegatedAdministratorException,
-    iamErrors.CallerIsNotManagementAccountException,
-    iamErrors.OrganizationNotFoundException,
-    iamErrors.OrganizationNotInAllFeaturesModeException,
-    iamErrors.ServiceAccessNotEnabledException,
-  ],
-} as const;
-
-const enableOutboundWebIdentityFederationOperation = {
-  name: "EnableOutboundWebIdentityFederation",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      Unit,
-      "EnableOutboundWebIdentityFederation",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: Unit,
-  output: awsQueryOutput(
-    "EnableOutboundWebIdentityFederation",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(EnableOutboundWebIdentityFederationResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      EnableOutboundWebIdentityFederationResponse,
-    ]),
-  ),
-  errors: [iamErrors.FeatureEnabledException],
-} as const;
-
-const generateCredentialReportOperation = {
-  name: "GenerateCredentialReport",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      Unit,
-      "GenerateCredentialReport",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: Unit,
-  output: awsQueryOutput(
-    "GenerateCredentialReport",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GenerateCredentialReportResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GenerateCredentialReportResponse,
-    ]),
-  ),
-  errors: [iamErrors.LimitExceededException, iamErrors.ServiceFailureException],
-} as const;
-
-const generateOrganizationsAccessReportOperation = {
-  name: "GenerateOrganizationsAccessReport",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GenerateOrganizationsAccessReportRequest,
-      "GenerateOrganizationsAccessReport",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("EntityPath", String(_value.EntityPath))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.OrganizationsPolicyId),
-              (_field) => [
-                Fx.Tuple.make("OrganizationsPolicyId", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GenerateOrganizationsAccessReportRequest,
-  output: awsQueryOutput(
-    "GenerateOrganizationsAccessReport",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GenerateOrganizationsAccessReportResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GenerateOrganizationsAccessReportResponse,
-    ]),
-  ),
-  errors: [iamErrors.ReportGenerationLimitExceededException],
-} as const;
-
-const generateServiceLastAccessedDetailsOperation = {
-  name: "GenerateServiceLastAccessedDetails",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GenerateServiceLastAccessedDetailsRequest,
-      "GenerateServiceLastAccessedDetails",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("Arn", String(_value.Arn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Granularity),
-              (_field) => [Fx.Tuple.make("Granularity", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GenerateServiceLastAccessedDetailsRequest,
-  output: awsQueryOutput(
-    "GenerateServiceLastAccessedDetails",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GenerateServiceLastAccessedDetailsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GenerateServiceLastAccessedDetailsResponse,
-    ]),
-  ),
-  errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
-} as const;
-
-const getAccessKeyLastUsedOperation = {
-  name: "GetAccessKeyLastUsed",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetAccessKeyLastUsedRequest,
-      "GetAccessKeyLastUsed",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("AccessKeyId", String(_value.AccessKeyId))],
-        ]),
-    ),
-  },
-  input: GetAccessKeyLastUsedRequest,
-  output: awsQueryOutput(
-    "GetAccessKeyLastUsed",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetAccessKeyLastUsedResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetAccessKeyLastUsedResponse,
-    ]),
-  ),
-  errors: [],
-} as const;
-
-const getAccountAuthorizationDetailsOperation = {
-  name: "GetAccountAuthorizationDetails",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      GetAccountAuthorizationDetailsRequest,
-      "GetAccountAuthorizationDetails",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Filter), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Filter", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) => [
-                    Fx.Tuple.make(
-                      "Filter" + "." + "member" + "." + (index1 + 1),
-                      String(_item1),
-                    ),
-                  ]),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetAccountAuthorizationDetailsRequest,
-  output: awsQueryOutput(
-    "GetAccountAuthorizationDetails",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetAccountAuthorizationDetailsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetAccountAuthorizationDetailsResponse.mapFields(
-        Fx.Struct.evolve({
-          UserDetailList: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          UserPolicyList: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value,
-                                    ]),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          GroupList: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          AttachedManagedPolicies: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value,
-                                    ]),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          PermissionsBoundary: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                          Tags: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          GroupDetailList: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          GroupPolicyList: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value,
-                                    ]),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          AttachedManagedPolicies: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value,
-                                    ]),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          RoleDetailList: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          InstanceProfileList: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value.mapFields(
-                                      Fx.Struct.evolve({
-                                        Roles: (field) =>
-                                          Schema.Union([
-                                            Schema.Struct({
-                                              member: Schema.ArrayEnsure(
-                                                field.value.mapFields(
-                                                  Fx.Struct.evolve({
-                                                    MaxSessionDuration: (
-                                                      field,
-                                                    ) =>
-                                                      Schema.optionalKey(
-                                                        Schema.toCodecStringTree(
-                                                          field.schema,
-                                                        ),
-                                                      ),
-                                                    PermissionsBoundary: (
-                                                      field,
-                                                    ) =>
-                                                      Schema.optionalKey(
-                                                        Schema.Union([
-                                                          Schema.Literal(
-                                                            "",
-                                                          ).pipe(
-                                                            Schema.decodeTo(
-                                                              Schema.toType(
-                                                                field.schema,
-                                                              ),
-                                                              Fx.SchemaTransformation.transform(
-                                                                {
-                                                                  decode:
-                                                                    () => ({}),
-                                                                  encode: () =>
-                                                                    "",
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          field.schema,
-                                                        ]),
-                                                      ),
-                                                    Tags: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.Union([
-                                                          Schema.Struct({
-                                                            member:
-                                                              Schema.ArrayEnsure(
-                                                                field.schema
-                                                                  .value,
-                                                              ),
-                                                          }).pipe(
-                                                            Schema.decodeTo(
-                                                              Schema.toType(
-                                                                field.schema,
-                                                              ),
-                                                              Fx.SchemaTransformation.transform(
-                                                                {
-                                                                  decode: ({
-                                                                    member:
-                                                                      content,
-                                                                  }) => content,
-                                                                  encode: (
-                                                                    content,
-                                                                  ) => ({
-                                                                    member:
-                                                                      content,
-                                                                  }),
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          Schema.Trim.check(
-                                                            Schema.isMaxLength(
-                                                              0,
-                                                            ),
-                                                          ).pipe(
-                                                            Schema.decodeTo(
-                                                              Schema.Tuple([]),
-                                                              Fx.SchemaTransformation.transform(
-                                                                {
-                                                                  decode: () =>
-                                                                    [] as const,
-                                                                  encode: () =>
-                                                                    "",
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ]),
-                                                      ),
-                                                    RoleLastUsed: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.Union([
-                                                          Schema.Literal(
-                                                            "",
-                                                          ).pipe(
-                                                            Schema.decodeTo(
-                                                              Schema.toType(
-                                                                field.schema,
-                                                              ),
-                                                              Fx.SchemaTransformation.transform(
-                                                                {
-                                                                  decode:
-                                                                    () => ({}),
-                                                                  encode: () =>
-                                                                    "",
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          field.schema,
-                                                        ]),
-                                                      ),
-                                                    SourceRoleTemplate: (
-                                                      field,
-                                                    ) =>
-                                                      Schema.optionalKey(
-                                                        field.schema.mapFields(
-                                                          Fx.Struct.evolve({
-                                                            TemplateMinorVersion:
-                                                              (field) =>
-                                                                Schema.toCodecStringTree(
-                                                                  field,
-                                                                ),
-                                                          }),
-                                                        ),
-                                                      ),
-                                                  }),
-                                                ),
-                                              ),
-                                            }).pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: ({
-                                                      member: content,
-                                                    }) => content,
-                                                    encode: (content) => ({
-                                                      member: content,
-                                                    }),
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            Schema.Trim.check(
-                                              Schema.isMaxLength(0),
-                                            ).pipe(
-                                              Schema.decodeTo(
-                                                Schema.Tuple([]),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => [] as const,
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                          ]),
-                                        Tags: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.Union([
-                                              Schema.Struct({
-                                                member: Schema.ArrayEnsure(
-                                                  field.schema.value,
-                                                ),
-                                              }).pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: ({
-                                                        member: content,
-                                                      }) => content,
-                                                      encode: (content) => ({
-                                                        member: content,
-                                                      }),
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                              Schema.Trim.check(
-                                                Schema.isMaxLength(0),
-                                              ).pipe(
-                                                Schema.decodeTo(
-                                                  Schema.Tuple([]),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: () => [] as const,
-                                                      encode: () => "",
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                            ]),
-                                          ),
-                                      }),
-                                    ),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          RolePolicyList: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value,
-                                    ]),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          AttachedManagedPolicies: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value,
-                                    ]),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          PermissionsBoundary: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                          Tags: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          RoleLastUsed: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          Policies: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          AttachmentCount: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          PermissionsBoundaryUsageCount: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          IsAttachable: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          PolicyVersionList: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value.mapFields(
-                                        Fx.Struct.evolve({
-                                          IsDefaultVersion: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const getAccountPasswordPolicyOperation = {
-  name: "GetAccountPasswordPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      Unit,
-      "GetAccountPasswordPolicy",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: Unit,
-  output: awsQueryOutput(
-    "GetAccountPasswordPolicy",
-    GetAccountPasswordPolicyResponse.mapFields(
-      Fx.Struct.evolve({
-        PasswordPolicy: (field) =>
-          Schema.Union([
-            Schema.Literal("").pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: () => ({}),
-                  encode: () => "",
-                }),
-              ),
-            ),
-            field.mapFields(
-              Fx.Struct.evolve({
-                MinimumPasswordLength: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                RequireSymbols: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                RequireNumbers: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                RequireUppercaseCharacters: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                RequireLowercaseCharacters: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                AllowUsersToChangePassword: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                ExpirePasswords: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                MaxPasswordAge: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                PasswordReusePrevention: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                HardExpiry: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-              }),
-            ),
-          ]),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getAccountPropertiesOperation = {
-  name: "GetAccountProperties",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetAccountPropertiesRequest,
-      "GetAccountProperties",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: GetAccountPropertiesRequest,
-  output: awsQueryOutput(
-    "GetAccountProperties",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetAccountPropertiesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetAccountPropertiesResponse.mapFields(
-        Fx.Struct.evolve({
-          Properties: (field) =>
-            Schema.optionalKey(
-              Schema.Struct({
-                entry: Schema.ArrayEnsure(
-                  Schema.Struct({
-                    key: field.schema.key,
-                    value: field.schema.value,
-                  }),
-                ).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: (rows) =>
-                        Fx.Record.fromEntries(
-                          Fx.Array.map(rows, (row) =>
-                            Fx.Tuple.make(row.key, row.value),
-                          ),
-                        ),
-                      encode: (value) =>
-                        Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                          key: pair[0],
-                          value: pair[1],
-                        })),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ entry: content }) => content,
-                    encode: (content) => ({
-                      entry: content,
-                    }),
-                  }),
-                ),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.InvalidInputException, iamErrors.ServiceFailureException],
-} as const;
-
-const getAccountSummaryOperation = {
-  name: "GetAccountSummary",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(Unit, "GetAccountSummary", "2010-05-08", (_value) =>
-      Fx.Array.flatten([]),
-    ),
-  },
-  input: Unit,
-  output: awsQueryOutput(
-    "GetAccountSummary",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetAccountSummaryResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetAccountSummaryResponse.mapFields(
-        Fx.Struct.evolve({
-          SummaryMap: (field) =>
-            Schema.optionalKey(
-              Schema.Struct({
-                entry: Schema.ArrayEnsure(
-                  Schema.Struct({
-                    key: field.schema.key,
-                    value: Schema.toCodecStringTree(field.schema.value),
-                  }),
-                ).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: (rows) =>
-                        Fx.Record.fromEntries(
-                          Fx.Array.map(rows, (row) =>
-                            Fx.Tuple.make(row.key, row.value),
-                          ),
-                        ),
-                      encode: (value) =>
-                        Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                          key: pair[0],
-                          value: pair[1],
-                        })),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ entry: content }) => content,
-                    encode: (content) => ({
-                      entry: content,
-                    }),
-                  }),
-                ),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const getContextKeysForCustomPolicyOperation = {
-  name: "GetContextKeysForCustomPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetContextKeysForCustomPolicyRequest,
-      "GetContextKeysForCustomPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Array.match(_value.PolicyInputList, {
-            onEmpty: () => [Fx.Tuple.make("PolicyInputList", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "PolicyInputList" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: GetContextKeysForCustomPolicyRequest,
-  output: awsQueryOutput(
-    "GetContextKeysForCustomPolicy",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetContextKeysForPolicyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetContextKeysForPolicyResponse.mapFields(
-        Fx.Struct.evolve({
-          ContextKeyNames: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.InvalidInputException],
-} as const;
-
-const getContextKeysForPrincipalPolicyOperation = {
-  name: "GetContextKeysForPrincipalPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetContextKeysForPrincipalPolicyRequest,
-      "GetContextKeysForPrincipalPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicySourceArn", String(_value.PolicySourceArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PolicyInputList),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("PolicyInputList", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "PolicyInputList" + "." + "member" + "." + (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetContextKeysForPrincipalPolicyRequest,
-  output: awsQueryOutput(
-    "GetContextKeysForPrincipalPolicy",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetContextKeysForPolicyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetContextKeysForPolicyResponse.mapFields(
-        Fx.Struct.evolve({
-          ContextKeyNames: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
-} as const;
-
-const getCredentialReportOperation = {
-  name: "GetCredentialReport",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(Unit, "GetCredentialReport", "2010-05-08", (_value) =>
-      Fx.Array.flatten([]),
-    ),
-  },
-  input: Unit,
-  output: awsQueryOutput(
-    "GetCredentialReport",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetCredentialReportResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetCredentialReportResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.CredentialReportExpiredException,
-    iamErrors.CredentialReportNotPresentException,
-    iamErrors.CredentialReportNotReadyException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const getDelegationRequestOperation = {
-  name: "GetDelegationRequest",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetDelegationRequestRequest,
-      "GetDelegationRequest",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "DelegationRequestId",
-              String(_value.DelegationRequestId),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.DelegationPermissionCheck),
-              (_field) => [
-                Fx.Tuple.make("DelegationPermissionCheck", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetDelegationRequestRequest,
-  output: awsQueryOutput(
-    "GetDelegationRequest",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetDelegationRequestResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetDelegationRequestResponse.mapFields(
-        Fx.Struct.evolve({
-          DelegationRequest: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                field.schema.mapFields(
-                  Fx.Struct.evolve({
-                    Permissions: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              Parameters: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Struct({
-                                      member: Schema.ArrayEnsure(
-                                        Schema.Union([
-                                          Schema.Literal("").pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema.value),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => ({}),
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          field.schema.value.mapFields(
-                                            Fx.Struct.evolve({
-                                              Values: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Struct({
-                                                      member:
-                                                        Schema.ArrayEnsure(
-                                                          field.schema.value,
-                                                        ),
-                                                    }).pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: ({
-                                                              member: content,
-                                                            }) => content,
-                                                            encode: (
-                                                              content,
-                                                            ) => ({
-                                                              member: content,
-                                                            }),
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Schema.Trim.check(
-                                                      Schema.isMaxLength(0),
-                                                    ).pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.Tuple([]),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () =>
-                                                              [] as const,
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ]),
-                                                ),
-                                            }),
-                                          ),
-                                        ]),
-                                      ),
-                                    }).pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: ({ member: content }) =>
-                                            content,
-                                          encode: (content) => ({
-                                            member: content,
-                                          }),
-                                        }),
-                                      ),
-                                    ),
-                                    Schema.Trim.check(
-                                      Schema.isMaxLength(0),
-                                    ).pipe(
-                                      Schema.decodeTo(
-                                        Schema.Tuple([]),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => [] as const,
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ]),
-                      ),
-                    RolePermissionRestrictionArns: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                    SessionDuration: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    OnlySendByOwner: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                  }),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getGroupOperation = {
-  name: "GetGroup",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Users",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(GetGroupRequest, "GetGroup", "2010-05-08", (_value) =>
-      Fx.Array.flatten([
-        [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-        Fx.Option.getOrElse(
-          Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Marker), (_field) => [
-            Fx.Tuple.make("Marker", String(_field)),
-          ]),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.MaxItems),
-            (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-          ),
-          Fx.Array.empty,
-        ),
-      ]),
-    ),
-  },
-  input: GetGroupRequest,
-  output: awsQueryOutput(
-    "GetGroup",
-    GetGroupResponse.mapFields(
-      Fx.Struct.evolve({
-        Users: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                field.value.mapFields(
-                  Fx.Struct.evolve({
-                    PermissionsBoundary: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema,
-                        ]),
-                      ),
-                    Tags: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getGroupPolicyOperation = {
-  name: "GetGroupPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetGroupPolicyRequest,
-      "GetGroupPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-        ]),
-    ),
-  },
-  input: GetGroupPolicyRequest,
-  output: awsQueryOutput("GetGroupPolicy", GetGroupPolicyResponse),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getHumanReadableSummaryOperation = {
-  name: "GetHumanReadableSummary",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetHumanReadableSummaryRequest,
-      "GetHumanReadableSummary",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("EntityArn", String(_value.EntityArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Locale),
-              (_field) => [Fx.Tuple.make("Locale", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetHumanReadableSummaryRequest,
-  output: awsQueryOutput(
-    "GetHumanReadableSummary",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetHumanReadableSummaryResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetHumanReadableSummaryResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const getInstanceProfileOperation = {
-  name: "GetInstanceProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetInstanceProfileRequest,
-      "GetInstanceProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "InstanceProfileName",
-              String(_value.InstanceProfileName),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: GetInstanceProfileRequest,
-  output: awsQueryOutput(
-    "GetInstanceProfile",
-    GetInstanceProfileResponse.mapFields(
-      Fx.Struct.evolve({
-        InstanceProfile: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              Roles: (field) =>
-                Schema.Union([
-                  Schema.Struct({
-                    member: Schema.ArrayEnsure(
-                      field.value.mapFields(
-                        Fx.Struct.evolve({
-                          MaxSessionDuration: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          PermissionsBoundary: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                          Tags: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          RoleLastUsed: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                          SourceRoleTemplate: (field) =>
-                            Schema.optionalKey(
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  TemplateMinorVersion: (field) =>
-                                    Schema.toCodecStringTree(field),
-                                }),
-                              ),
-                            ),
-                        }),
-                      ),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ member: content }) => content,
-                        encode: (content) => ({
-                          member: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              Tags: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Struct({
-                      member: Schema.ArrayEnsure(field.schema.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ member: content }) => content,
-                          encode: (content) => ({
-                            member: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-                ),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getLoginProfileOperation = {
-  name: "GetLoginProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetLoginProfileRequest,
-      "GetLoginProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetLoginProfileRequest,
-  output: awsQueryOutput(
-    "GetLoginProfile",
-    GetLoginProfileResponse.mapFields(
-      Fx.Struct.evolve({
-        LoginProfile: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              PasswordResetRequired: (field) =>
-                Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getMFADeviceOperation = {
-  name: "GetMFADevice",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetMFADeviceRequest,
-      "GetMFADevice",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SerialNumber", String(_value.SerialNumber))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetMFADeviceRequest,
-  output: awsQueryOutput(
-    "GetMFADevice",
-    GetMFADeviceResponse.mapFields(
-      Fx.Struct.evolve({
-        Certifications: (field) =>
-          Schema.optionalKey(
-            Schema.Struct({
-              entry: Schema.ArrayEnsure(
-                Schema.Struct({
-                  key: field.schema.key,
-                  value: field.schema.value,
-                }),
-              ).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: (rows) =>
-                      Fx.Record.fromEntries(
-                        Fx.Array.map(rows, (row) =>
-                          Fx.Tuple.make(row.key, row.value),
-                        ),
-                      ),
-                    encode: (value) =>
-                      Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                        key: pair[0],
-                        value: pair[1],
-                      })),
-                  }),
-                ),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field.schema),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ entry: content }) => content,
-                  encode: (content) => ({
-                    entry: content,
-                  }),
-                }),
-              ),
-            ),
-          ),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getOpenIDConnectProviderOperation = {
-  name: "GetOpenIDConnectProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetOpenIDConnectProviderRequest,
-      "GetOpenIDConnectProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "OpenIDConnectProviderArn",
-              String(_value.OpenIDConnectProviderArn),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: GetOpenIDConnectProviderRequest,
-  output: awsQueryOutput(
-    "GetOpenIDConnectProvider",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetOpenIDConnectProviderResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetOpenIDConnectProviderResponse.mapFields(
-        Fx.Struct.evolve({
-          ClientIDList: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          ThumbprintList: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          Tags: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const getOrganizationsAccessReportOperation = {
-  name: "GetOrganizationsAccessReport",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetOrganizationsAccessReportRequest,
-      "GetOrganizationsAccessReport",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("JobId", String(_value.JobId))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.SortKey),
-              (_field) => [Fx.Tuple.make("SortKey", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetOrganizationsAccessReportRequest,
-  output: awsQueryOutput(
-    "GetOrganizationsAccessReport",
-    GetOrganizationsAccessReportResponse.mapFields(
-      Fx.Struct.evolve({
-        NumberOfServicesAccessible: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        NumberOfServicesNotAccessed: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        AccessDetails: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Struct({
-                member: Schema.ArrayEnsure(
-                  field.schema.value.mapFields(
-                    Fx.Struct.evolve({
-                      TotalAuthenticatedEntities: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ member: content }) => content,
-                    encode: (content) => ({
-                      member: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-          ),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException],
-} as const;
-
-const getOutboundWebIdentityFederationInfoOperation = {
-  name: "GetOutboundWebIdentityFederationInfo",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      Unit,
-      "GetOutboundWebIdentityFederationInfo",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: Unit,
-  output: awsQueryOutput(
-    "GetOutboundWebIdentityFederationInfo",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetOutboundWebIdentityFederationInfoResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetOutboundWebIdentityFederationInfoResponse.mapFields(
-        Fx.Struct.evolve({
-          JwtVendingEnabled: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.FeatureDisabledException],
-} as const;
-
-const getPolicyOperation = {
-  name: "GetPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetPolicyRequest,
-      "GetPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-        ]),
-    ),
-  },
-  input: GetPolicyRequest,
-  output: awsQueryOutput(
-    "GetPolicy",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetPolicyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetPolicyResponse.mapFields(
-        Fx.Struct.evolve({
-          Policy: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                field.schema.mapFields(
-                  Fx.Struct.evolve({
-                    AttachmentCount: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    PermissionsBoundaryUsageCount: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    IsAttachable: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    Tags: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const getPolicyVersionOperation = {
-  name: "GetPolicyVersion",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetPolicyVersionRequest,
-      "GetPolicyVersion",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          [Fx.Tuple.make("VersionId", String(_value.VersionId))],
-        ]),
-    ),
-  },
-  input: GetPolicyVersionRequest,
-  output: awsQueryOutput(
-    "GetPolicyVersion",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetPolicyVersionResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetPolicyVersionResponse.mapFields(
-        Fx.Struct.evolve({
-          PolicyVersion: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                field.schema.mapFields(
-                  Fx.Struct.evolve({
-                    IsDefaultVersion: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                  }),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const getRoleOperation = {
-  name: "GetRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(GetRoleRequest, "GetRole", "2010-05-08", (_value) =>
-      Fx.Array.flatten([[Fx.Tuple.make("RoleName", String(_value.RoleName))]]),
-    ),
-  },
-  input: GetRoleRequest,
-  output: awsQueryOutput(
-    "GetRole",
-    GetRoleResponse.mapFields(
-      Fx.Struct.evolve({
-        Role: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              MaxSessionDuration: (field) =>
-                Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-              PermissionsBoundary: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.schema,
-                  ]),
-                ),
-              Tags: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Struct({
-                      member: Schema.ArrayEnsure(field.schema.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ member: content }) => content,
-                          encode: (content) => ({
-                            member: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-                ),
-              RoleLastUsed: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.schema,
-                  ]),
-                ),
-              SourceRoleTemplate: (field) =>
-                Schema.optionalKey(
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      TemplateMinorVersion: (field) =>
-                        Schema.toCodecStringTree(field),
-                    }),
-                  ),
-                ),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getRolePolicyOperation = {
-  name: "GetRolePolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetRolePolicyRequest,
-      "GetRolePolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-        ]),
-    ),
-  },
-  input: GetRolePolicyRequest,
-  output: awsQueryOutput("GetRolePolicy", GetRolePolicyResponse),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getRoleTemplateVersionOperation = {
-  name: "GetRoleTemplateVersion",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetRoleTemplateVersionRequest,
-      "GetRoleTemplateVersion",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TemplateArn", String(_value.TemplateArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MinorVersion),
-              (_field) => [Fx.Tuple.make("MinorVersion", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetRoleTemplateVersionRequest,
-  output: awsQueryOutput(
-    "GetRoleTemplateVersion",
-    GetRoleTemplateVersionResponse.mapFields(
-      Fx.Struct.evolve({
-        RoleTemplateVersion: (field) =>
-          Schema.Union([
-            Schema.Literal("").pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: () => ({}),
-                  encode: () => "",
-                }),
-              ),
-            ),
-            field.mapFields(
-              Fx.Struct.evolve({
-                MajorVersion: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                DefaultMinorVersion: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                Enabled: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                MinorVersion: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                InlinePolicyTemplates: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Struct({
-                        member: Schema.ArrayEnsure(field.schema.value),
-                      }).pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: ({ member: content }) => content,
-                            encode: (content) => ({
-                              member: content,
-                            }),
-                          }),
-                        ),
-                      ),
-                      Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                        Schema.decodeTo(
-                          Schema.Tuple([]),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => [] as const,
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                    ]),
-                  ),
-                ManagedPolicyArns: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Struct({
-                        member: Schema.ArrayEnsure(field.schema.value),
-                      }).pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: ({ member: content }) => content,
-                            encode: (content) => ({
-                              member: content,
-                            }),
-                          }),
-                        ),
-                      ),
-                      Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                        Schema.decodeTo(
-                          Schema.Tuple([]),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => [] as const,
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                    ]),
-                  ),
-                ParametersDefinition: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Struct({
-                        member: Schema.ArrayEnsure(
-                          field.schema.value.mapFields(
-                            Fx.Struct.evolve({
-                              IsRequired: (field) =>
-                                Schema.optionalKey(
-                                  Schema.toCodecStringTree(field.schema),
-                                ),
-                              Immutable: (field) =>
-                                Schema.optionalKey(
-                                  Schema.toCodecStringTree(field.schema),
-                                ),
-                            }),
-                          ),
-                        ),
-                      }).pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: ({ member: content }) => content,
-                            encode: (content) => ({
-                              member: content,
-                            }),
-                          }),
-                        ),
-                      ),
-                      Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                        Schema.decodeTo(
-                          Schema.Tuple([]),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => [] as const,
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                    ]),
-                  ),
-                RoleTagsTemplate: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Struct({
-                        member: Schema.ArrayEnsure(field.schema.value),
-                      }).pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: ({ member: content }) => content,
-                            encode: (content) => ({
-                              member: content,
-                            }),
-                          }),
-                        ),
-                      ),
-                      Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                        Schema.decodeTo(
-                          Schema.Tuple([]),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => [] as const,
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                    ]),
-                  ),
-                MaxSessionDuration: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                VersionEnabled: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-              }),
-            ),
-          ]),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const getSAMLProviderOperation = {
-  name: "GetSAMLProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetSAMLProviderRequest,
-      "GetSAMLProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SAMLProviderArn", String(_value.SAMLProviderArn))],
-        ]),
-    ),
-  },
-  input: GetSAMLProviderRequest,
-  output: awsQueryOutput(
-    "GetSAMLProvider",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetSAMLProviderResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetSAMLProviderResponse.mapFields(
-        Fx.Struct.evolve({
-          Tags: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          PrivateKeyList: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const getSSHPublicKeyOperation = {
-  name: "GetSSHPublicKey",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetSSHPublicKeyRequest,
-      "GetSSHPublicKey",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("SSHPublicKeyId", String(_value.SSHPublicKeyId))],
-          [Fx.Tuple.make("Encoding", String(_value.Encoding))],
-        ]),
-    ),
-  },
-  input: GetSSHPublicKeyRequest,
-  output: awsQueryOutput(
-    "GetSSHPublicKey",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetSSHPublicKeyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetSSHPublicKeyResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.NoSuchEntityException,
-    iamErrors.UnrecognizedPublicKeyEncodingException,
-  ],
-} as const;
-
-const getServerCertificateOperation = {
-  name: "GetServerCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetServerCertificateRequest,
-      "GetServerCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "ServerCertificateName",
-              String(_value.ServerCertificateName),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: GetServerCertificateRequest,
-  output: awsQueryOutput(
-    "GetServerCertificate",
-    GetServerCertificateResponse.mapFields(
-      Fx.Struct.evolve({
-        ServerCertificate: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              Tags: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Struct({
-                      member: Schema.ArrayEnsure(field.schema.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ member: content }) => content,
-                          encode: (content) => ({
-                            member: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-                ),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getServiceLastAccessedDetailsOperation = {
-  name: "GetServiceLastAccessedDetails",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetServiceLastAccessedDetailsRequest,
-      "GetServiceLastAccessedDetails",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("JobId", String(_value.JobId))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetServiceLastAccessedDetailsRequest,
-  output: awsQueryOutput(
-    "GetServiceLastAccessedDetails",
-    GetServiceLastAccessedDetailsResponse.mapFields(
-      Fx.Struct.evolve({
-        ServicesLastAccessed: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                field.value.mapFields(
-                  Fx.Struct.evolve({
-                    TotalAuthenticatedEntities: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    TrackedActionsLastAccessed: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema.value),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.value,
-                              ]),
-                            ),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
-} as const;
-
-const getServiceLastAccessedDetailsWithEntitiesOperation = {
-  name: "GetServiceLastAccessedDetailsWithEntities",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetServiceLastAccessedDetailsWithEntitiesRequest,
-      "GetServiceLastAccessedDetailsWithEntities",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("JobId", String(_value.JobId))],
-          [Fx.Tuple.make("ServiceNamespace", String(_value.ServiceNamespace))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetServiceLastAccessedDetailsWithEntitiesRequest,
-  output: awsQueryOutput(
-    "GetServiceLastAccessedDetailsWithEntities",
-    GetServiceLastAccessedDetailsWithEntitiesResponse.mapFields(
-      Fx.Struct.evolve({
-        EntityDetailsList: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
-} as const;
-
-const getServiceLinkedRoleDeletionStatusOperation = {
-  name: "GetServiceLinkedRoleDeletionStatus",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetServiceLinkedRoleDeletionStatusRequest,
-      "GetServiceLinkedRoleDeletionStatus",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("DeletionTaskId", String(_value.DeletionTaskId))],
-        ]),
-    ),
-  },
-  input: GetServiceLinkedRoleDeletionStatusRequest,
-  output: awsQueryOutput(
-    "GetServiceLinkedRoleDeletionStatus",
-    GetServiceLinkedRoleDeletionStatusResponse.mapFields(
-      Fx.Struct.evolve({
-        Reason: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  RoleUsageList: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Struct({
-                          member: Schema.ArrayEnsure(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema.value),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.value.mapFields(
-                                Fx.Struct.evolve({
-                                  Resources: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Struct({
-                                          member: Schema.ArrayEnsure(
-                                            field.schema.value,
-                                          ),
-                                        }).pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: ({ member: content }) =>
-                                                content,
-                                              encode: (content) => ({
-                                                member: content,
-                                              }),
-                                            }),
-                                          ),
-                                        ),
-                                        Schema.Trim.check(
-                                          Schema.isMaxLength(0),
-                                        ).pipe(
-                                          Schema.decodeTo(
-                                            Schema.Tuple([]),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => [] as const,
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ member: content }) => content,
-                              encode: (content) => ({
-                                member: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                    ),
-                }),
-              ),
-            ]),
-          ),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const getUserOperation = {
-  name: "GetUser",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(GetUserRequest, "GetUser", "2010-05-08", (_value) =>
-      Fx.Array.flatten([
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.UserName),
-            (_field) => [Fx.Tuple.make("UserName", String(_field))],
-          ),
-          Fx.Array.empty,
-        ),
-      ]),
-    ),
-  },
-  input: GetUserRequest,
-  output: awsQueryOutput(
-    "GetUser",
-    GetUserResponse.mapFields(
-      Fx.Struct.evolve({
-        User: (field) =>
-          field.mapFields(
-            Fx.Struct.evolve({
-              PermissionsBoundary: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.schema,
-                  ]),
-                ),
-              Tags: (field) =>
-                Schema.optionalKey(
-                  Schema.Union([
-                    Schema.Struct({
-                      member: Schema.ArrayEnsure(field.schema.value),
-                    }).pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.schema),
-                        Fx.SchemaTransformation.transform({
-                          decode: ({ member: content }) => content,
-                          encode: (content) => ({
-                            member: content,
-                          }),
-                        }),
-                      ),
-                    ),
-                    Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                      Schema.decodeTo(
-                        Schema.Tuple([]),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => [] as const,
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                  ]),
-                ),
-            }),
-          ),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const getUserPolicyOperation = {
-  name: "GetUserPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetUserPolicyRequest,
-      "GetUserPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-        ]),
-    ),
-  },
-  input: GetUserPolicyRequest,
-  output: awsQueryOutput("GetUserPolicy", GetUserPolicyResponse),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listAccessKeysOperation = {
-  name: "ListAccessKeys",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "AccessKeyMetadata",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListAccessKeysRequest,
-      "ListAccessKeys",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListAccessKeysRequest,
-  output: awsQueryOutput(
-    "ListAccessKeys",
-    ListAccessKeysResponse.mapFields(
-      Fx.Struct.evolve({
-        AccessKeyMetadata: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.value),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.value,
-                ]),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listAccountAliasesOperation = {
-  name: "ListAccountAliases",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "AccountAliases",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListAccountAliasesRequest,
-      "ListAccountAliases",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListAccountAliasesRequest,
-  output: awsQueryOutput(
-    "ListAccountAliases",
-    ListAccountAliasesResponse.mapFields(
-      Fx.Struct.evolve({
-        AccountAliases: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listAttachedGroupPoliciesOperation = {
-  name: "ListAttachedGroupPolicies",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "AttachedPolicies",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListAttachedGroupPoliciesRequest,
-      "ListAttachedGroupPolicies",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListAttachedGroupPoliciesRequest,
-  output: awsQueryOutput(
-    "ListAttachedGroupPolicies",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListAttachedGroupPoliciesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListAttachedGroupPoliciesResponse.mapFields(
-        Fx.Struct.evolve({
-          AttachedPolicies: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listAttachedRolePoliciesOperation = {
-  name: "ListAttachedRolePolicies",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "AttachedPolicies",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListAttachedRolePoliciesRequest,
-      "ListAttachedRolePolicies",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListAttachedRolePoliciesRequest,
-  output: awsQueryOutput(
-    "ListAttachedRolePolicies",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListAttachedRolePoliciesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListAttachedRolePoliciesResponse.mapFields(
-        Fx.Struct.evolve({
-          AttachedPolicies: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listAttachedUserPoliciesOperation = {
-  name: "ListAttachedUserPolicies",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "AttachedPolicies",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListAttachedUserPoliciesRequest,
-      "ListAttachedUserPolicies",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListAttachedUserPoliciesRequest,
-  output: awsQueryOutput(
-    "ListAttachedUserPolicies",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListAttachedUserPoliciesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListAttachedUserPoliciesResponse.mapFields(
-        Fx.Struct.evolve({
-          AttachedPolicies: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listDelegationRequestsOperation = {
-  name: "ListDelegationRequests",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ListDelegationRequestsRequest,
-      "ListDelegationRequests",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.OwnerId),
-              (_field) => [Fx.Tuple.make("OwnerId", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListDelegationRequestsRequest,
-  output: awsQueryOutput(
-    "ListDelegationRequests",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListDelegationRequestsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListDelegationRequestsResponse.mapFields(
-        Fx.Struct.evolve({
-          DelegationRequests: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          Permissions: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.mapFields(
-                                  Fx.Struct.evolve({
-                                    Parameters: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.Union([
-                                          Schema.Struct({
-                                            member: Schema.ArrayEnsure(
-                                              Schema.Union([
-                                                Schema.Literal("").pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(
-                                                      field.schema.value,
-                                                    ),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () => ({}),
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                field.schema.value.mapFields(
-                                                  Fx.Struct.evolve({
-                                                    Values: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.Union([
-                                                          Schema.Struct({
-                                                            member:
-                                                              Schema.ArrayEnsure(
-                                                                field.schema
-                                                                  .value,
-                                                              ),
-                                                          }).pipe(
-                                                            Schema.decodeTo(
-                                                              Schema.toType(
-                                                                field.schema,
-                                                              ),
-                                                              Fx.SchemaTransformation.transform(
-                                                                {
-                                                                  decode: ({
-                                                                    member:
-                                                                      content,
-                                                                  }) => content,
-                                                                  encode: (
-                                                                    content,
-                                                                  ) => ({
-                                                                    member:
-                                                                      content,
-                                                                  }),
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          Schema.Trim.check(
-                                                            Schema.isMaxLength(
-                                                              0,
-                                                            ),
-                                                          ).pipe(
-                                                            Schema.decodeTo(
-                                                              Schema.Tuple([]),
-                                                              Fx.SchemaTransformation.transform(
-                                                                {
-                                                                  decode: () =>
-                                                                    [] as const,
-                                                                  encode: () =>
-                                                                    "",
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ]),
-                                                      ),
-                                                  }),
-                                                ),
-                                              ]),
-                                            ),
-                                          }).pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: ({
-                                                    member: content,
-                                                  }) => content,
-                                                  encode: (content) => ({
-                                                    member: content,
-                                                  }),
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          Schema.Trim.check(
-                                            Schema.isMaxLength(0),
-                                          ).pipe(
-                                            Schema.decodeTo(
-                                              Schema.Tuple([]),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => [] as const,
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                        ]),
-                                      ),
-                                  }),
-                                ),
-                              ]),
-                            ),
-                          RolePermissionRestrictionArns: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          SessionDuration: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          OnlySendByOwner: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          isTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listEntitiesForPolicyOperation = {
-  name: "ListEntitiesForPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListEntitiesForPolicyRequest,
-      "ListEntitiesForPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.EntityFilter),
-              (_field) => [Fx.Tuple.make("EntityFilter", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PolicyUsageFilter),
-              (_field) => [Fx.Tuple.make("PolicyUsageFilter", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListEntitiesForPolicyRequest,
-  output: awsQueryOutput(
-    "ListEntitiesForPolicy",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListEntitiesForPolicyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListEntitiesForPolicyResponse.mapFields(
-        Fx.Struct.evolve({
-          PolicyGroups: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          PolicyUsers: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          PolicyRoles: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listGroupPoliciesOperation = {
-  name: "ListGroupPolicies",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "PolicyNames",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListGroupPoliciesRequest,
-      "ListGroupPolicies",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListGroupPoliciesRequest,
-  output: awsQueryOutput(
-    "ListGroupPolicies",
-    ListGroupPoliciesResponse.mapFields(
-      Fx.Struct.evolve({
-        PolicyNames: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listGroupsOperation = {
-  name: "ListGroups",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Groups",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListGroupsRequest,
-      "ListGroups",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListGroupsRequest,
-  output: awsQueryOutput(
-    "ListGroups",
-    ListGroupsResponse.mapFields(
-      Fx.Struct.evolve({
-        Groups: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listGroupsForUserOperation = {
-  name: "ListGroupsForUser",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Groups",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListGroupsForUserRequest,
-      "ListGroupsForUser",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListGroupsForUserRequest,
-  output: awsQueryOutput(
-    "ListGroupsForUser",
-    ListGroupsForUserResponse.mapFields(
-      Fx.Struct.evolve({
-        Groups: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listInstanceProfileTagsOperation = {
-  name: "ListInstanceProfileTags",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Tags",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListInstanceProfileTagsRequest,
-      "ListInstanceProfileTags",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "InstanceProfileName",
-              String(_value.InstanceProfileName),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListInstanceProfileTagsRequest,
-  output: awsQueryOutput(
-    "ListInstanceProfileTags",
-    ListInstanceProfileTagsResponse.mapFields(
-      Fx.Struct.evolve({
-        Tags: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listInstanceProfilesOperation = {
-  name: "ListInstanceProfiles",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "InstanceProfiles",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListInstanceProfilesRequest,
-      "ListInstanceProfiles",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListInstanceProfilesRequest,
-  output: awsQueryOutput(
-    "ListInstanceProfiles",
-    ListInstanceProfilesResponse.mapFields(
-      Fx.Struct.evolve({
-        InstanceProfiles: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                field.value.mapFields(
-                  Fx.Struct.evolve({
-                    Roles: (field) =>
-                      Schema.Union([
-                        Schema.Struct({
-                          member: Schema.ArrayEnsure(
-                            field.value.mapFields(
-                              Fx.Struct.evolve({
-                                MaxSessionDuration: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                PermissionsBoundary: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                Tags: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Struct({
-                                        member: Schema.ArrayEnsure(
-                                          field.schema.value,
-                                        ),
-                                      }).pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: ({ member: content }) =>
-                                              content,
-                                            encode: (content) => ({
-                                              member: content,
-                                            }),
-                                          }),
-                                        ),
-                                      ),
-                                      Schema.Trim.check(
-                                        Schema.isMaxLength(0),
-                                      ).pipe(
-                                        Schema.decodeTo(
-                                          Schema.Tuple([]),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => [] as const,
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                    ]),
-                                  ),
-                                RoleLastUsed: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                SourceRoleTemplate: (field) =>
-                                  Schema.optionalKey(
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        TemplateMinorVersion: (field) =>
-                                          Schema.toCodecStringTree(field),
-                                      }),
-                                    ),
-                                  ),
-                              }),
-                            ),
-                          ),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ member: content }) => content,
-                              encode: (content) => ({
-                                member: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                    Tags: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listInstanceProfilesForRoleOperation = {
-  name: "ListInstanceProfilesForRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "InstanceProfiles",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListInstanceProfilesForRoleRequest,
-      "ListInstanceProfilesForRole",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListInstanceProfilesForRoleRequest,
-  output: awsQueryOutput(
-    "ListInstanceProfilesForRole",
-    ListInstanceProfilesForRoleResponse.mapFields(
-      Fx.Struct.evolve({
-        InstanceProfiles: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                field.value.mapFields(
-                  Fx.Struct.evolve({
-                    Roles: (field) =>
-                      Schema.Union([
-                        Schema.Struct({
-                          member: Schema.ArrayEnsure(
-                            field.value.mapFields(
-                              Fx.Struct.evolve({
-                                MaxSessionDuration: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                PermissionsBoundary: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                Tags: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Struct({
-                                        member: Schema.ArrayEnsure(
-                                          field.schema.value,
-                                        ),
-                                      }).pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: ({ member: content }) =>
-                                              content,
-                                            encode: (content) => ({
-                                              member: content,
-                                            }),
-                                          }),
-                                        ),
-                                      ),
-                                      Schema.Trim.check(
-                                        Schema.isMaxLength(0),
-                                      ).pipe(
-                                        Schema.decodeTo(
-                                          Schema.Tuple([]),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => [] as const,
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                    ]),
-                                  ),
-                                RoleLastUsed: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                SourceRoleTemplate: (field) =>
-                                  Schema.optionalKey(
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        TemplateMinorVersion: (field) =>
-                                          Schema.toCodecStringTree(field),
-                                      }),
-                                    ),
-                                  ),
-                              }),
-                            ),
-                          ),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ member: content }) => content,
-                              encode: (content) => ({
-                                member: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                    Tags: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listMFADeviceTagsOperation = {
-  name: "ListMFADeviceTags",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Tags",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListMFADeviceTagsRequest,
-      "ListMFADeviceTags",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SerialNumber", String(_value.SerialNumber))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListMFADeviceTagsRequest,
-  output: awsQueryOutput(
-    "ListMFADeviceTags",
-    ListMFADeviceTagsResponse.mapFields(
-      Fx.Struct.evolve({
-        Tags: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listMFADevicesOperation = {
-  name: "ListMFADevices",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "MFADevices",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListMFADevicesRequest,
-      "ListMFADevices",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListMFADevicesRequest,
-  output: awsQueryOutput(
-    "ListMFADevices",
-    ListMFADevicesResponse.mapFields(
-      Fx.Struct.evolve({
-        MFADevices: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listOpenIDConnectProviderTagsOperation = {
-  name: "ListOpenIDConnectProviderTags",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Tags",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListOpenIDConnectProviderTagsRequest,
-      "ListOpenIDConnectProviderTags",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "OpenIDConnectProviderArn",
-              String(_value.OpenIDConnectProviderArn),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListOpenIDConnectProviderTagsRequest,
-  output: awsQueryOutput(
-    "ListOpenIDConnectProviderTags",
-    ListOpenIDConnectProviderTagsResponse.mapFields(
-      Fx.Struct.evolve({
-        Tags: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listOpenIDConnectProvidersOperation = {
-  name: "ListOpenIDConnectProviders",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ListOpenIDConnectProvidersRequest,
-      "ListOpenIDConnectProviders",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: ListOpenIDConnectProvidersRequest,
-  output: awsQueryOutput(
-    "ListOpenIDConnectProviders",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListOpenIDConnectProvidersResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListOpenIDConnectProvidersResponse.mapFields(
-        Fx.Struct.evolve({
-          OpenIDConnectProviderList: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listOrganizationsFeaturesOperation = {
-  name: "ListOrganizationsFeatures",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ListOrganizationsFeaturesRequest,
-      "ListOrganizationsFeatures",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: ListOrganizationsFeaturesRequest,
-  output: awsQueryOutput(
-    "ListOrganizationsFeatures",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListOrganizationsFeaturesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListOrganizationsFeaturesResponse.mapFields(
-        Fx.Struct.evolve({
-          EnabledFeatures: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.AccountNotManagementOrDelegatedAdministratorException,
-    iamErrors.OrganizationNotFoundException,
-    iamErrors.OrganizationNotInAllFeaturesModeException,
-    iamErrors.ServiceAccessNotEnabledException,
-  ],
-} as const;
-
-const listPoliciesOperation = {
-  name: "ListPolicies",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Policies",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListPoliciesRequest,
-      "ListPolicies",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Scope), (_field) => [
-              Fx.Tuple.make("Scope", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.OnlyAttached),
-              (_field) => [Fx.Tuple.make("OnlyAttached", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PolicyUsageFilter),
-              (_field) => [Fx.Tuple.make("PolicyUsageFilter", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListPoliciesRequest,
-  output: awsQueryOutput(
-    "ListPolicies",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListPoliciesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListPoliciesResponse.mapFields(
-        Fx.Struct.evolve({
-          Policies: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          AttachmentCount: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          PermissionsBoundaryUsageCount: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          IsAttachable: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                          Tags: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listPoliciesGrantingServiceAccessOperation = {
-  name: "ListPoliciesGrantingServiceAccess",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ListPoliciesGrantingServiceAccessRequest,
-      "ListPoliciesGrantingServiceAccess",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("Arn", String(_value.Arn))],
-          Fx.Array.match(_value.ServiceNamespaces, {
-            onEmpty: () => [Fx.Tuple.make("ServiceNamespaces", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "ServiceNamespaces" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: ListPoliciesGrantingServiceAccessRequest,
-  output: awsQueryOutput(
-    "ListPoliciesGrantingServiceAccess",
-    ListPoliciesGrantingServiceAccessResponse.mapFields(
-      Fx.Struct.evolve({
-        PoliciesGrantingServiceAccess: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.value),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.value.mapFields(
-                    Fx.Struct.evolve({
-                      Policies: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              member: Schema.ArrayEnsure(field.schema.value),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ member: content }) => content,
-                                  encode: (content) => ({
-                                    member: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
-} as const;
-
-const listPolicyTagsOperation = {
-  name: "ListPolicyTags",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Tags",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListPolicyTagsRequest,
-      "ListPolicyTags",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListPolicyTagsRequest,
-  output: awsQueryOutput(
-    "ListPolicyTags",
-    ListPolicyTagsResponse.mapFields(
-      Fx.Struct.evolve({
-        Tags: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listPolicyVersionsOperation = {
-  name: "ListPolicyVersions",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Versions",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListPolicyVersionsRequest,
-      "ListPolicyVersions",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListPolicyVersionsRequest,
-  output: awsQueryOutput(
-    "ListPolicyVersions",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListPolicyVersionsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListPolicyVersionsResponse.mapFields(
-        Fx.Struct.evolve({
-          Versions: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          IsDefaultVersion: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listRolePoliciesOperation = {
-  name: "ListRolePolicies",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "PolicyNames",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListRolePoliciesRequest,
-      "ListRolePolicies",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListRolePoliciesRequest,
-  output: awsQueryOutput(
-    "ListRolePolicies",
-    ListRolePoliciesResponse.mapFields(
-      Fx.Struct.evolve({
-        PolicyNames: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listRoleTagsOperation = {
-  name: "ListRoleTags",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Tags",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListRoleTagsRequest,
-      "ListRoleTags",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListRoleTagsRequest,
-  output: awsQueryOutput(
-    "ListRoleTags",
-    ListRoleTagsResponse.mapFields(
-      Fx.Struct.evolve({
-        Tags: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listRolesOperation = {
-  name: "ListRoles",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Roles",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListRolesRequest,
-      "ListRoles",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListRolesRequest,
-  output: awsQueryOutput(
-    "ListRoles",
-    ListRolesResponse.mapFields(
-      Fx.Struct.evolve({
-        Roles: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                field.value.mapFields(
-                  Fx.Struct.evolve({
-                    MaxSessionDuration: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    PermissionsBoundary: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema,
-                        ]),
-                      ),
-                    Tags: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                    RoleLastUsed: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema,
-                        ]),
-                      ),
-                    SourceRoleTemplate: (field) =>
-                      Schema.optionalKey(
-                        field.schema.mapFields(
-                          Fx.Struct.evolve({
-                            TemplateMinorVersion: (field) =>
-                              Schema.toCodecStringTree(field),
-                          }),
-                        ),
-                      ),
-                  }),
-                ),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listSAMLProviderTagsOperation = {
-  name: "ListSAMLProviderTags",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Tags",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListSAMLProviderTagsRequest,
-      "ListSAMLProviderTags",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SAMLProviderArn", String(_value.SAMLProviderArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListSAMLProviderTagsRequest,
-  output: awsQueryOutput(
-    "ListSAMLProviderTags",
-    ListSAMLProviderTagsResponse.mapFields(
-      Fx.Struct.evolve({
-        Tags: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const listSAMLProvidersOperation = {
-  name: "ListSAMLProviders",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ListSAMLProvidersRequest,
-      "ListSAMLProviders",
-      "2010-05-08",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: ListSAMLProvidersRequest,
-  output: awsQueryOutput(
-    "ListSAMLProviders",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListSAMLProvidersResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListSAMLProvidersResponse.mapFields(
-        Fx.Struct.evolve({
-          SAMLProviderList: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listSSHPublicKeysOperation = {
-  name: "ListSSHPublicKeys",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "SSHPublicKeys",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListSSHPublicKeysRequest,
-      "ListSSHPublicKeys",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListSSHPublicKeysRequest,
-  output: awsQueryOutput(
-    "ListSSHPublicKeys",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListSSHPublicKeysResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListSSHPublicKeysResponse.mapFields(
-        Fx.Struct.evolve({
-          SSHPublicKeys: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [iamErrors.NoSuchEntityException],
-} as const;
-
-const listServerCertificateTagsOperation = {
-  name: "ListServerCertificateTags",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Tags",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListServerCertificateTagsRequest,
-      "ListServerCertificateTags",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "ServerCertificateName",
-              String(_value.ServerCertificateName),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListServerCertificateTagsRequest,
-  output: awsQueryOutput(
-    "ListServerCertificateTags",
-    ListServerCertificateTagsResponse.mapFields(
-      Fx.Struct.evolve({
-        Tags: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listServerCertificatesOperation = {
-  name: "ListServerCertificates",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "ServerCertificateMetadataList",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListServerCertificatesRequest,
-      "ListServerCertificates",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListServerCertificatesRequest,
-  output: awsQueryOutput(
-    "ListServerCertificates",
-    ListServerCertificatesResponse.mapFields(
-      Fx.Struct.evolve({
-        ServerCertificateMetadataList: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listServiceSpecificCredentialsOperation = {
-  name: "ListServiceSpecificCredentials",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ListServiceSpecificCredentialsRequest,
-      "ListServiceSpecificCredentials",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ServiceName),
-              (_field) => [Fx.Tuple.make("ServiceName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AllUsers),
-              (_field) => [Fx.Tuple.make("AllUsers", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListServiceSpecificCredentialsRequest,
-  output: awsQueryOutput(
-    "ListServiceSpecificCredentials",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListServiceSpecificCredentialsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListServiceSpecificCredentialsResponse.mapFields(
-        Fx.Struct.evolve({
-          ServiceSpecificCredentials: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceNotSupportedException,
-  ],
-} as const;
-
-const listSigningCertificatesOperation = {
-  name: "ListSigningCertificates",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Certificates",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListSigningCertificatesRequest,
-      "ListSigningCertificates",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListSigningCertificatesRequest,
-  output: awsQueryOutput(
-    "ListSigningCertificates",
-    ListSigningCertificatesResponse.mapFields(
-      Fx.Struct.evolve({
-        Certificates: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listUserPoliciesOperation = {
-  name: "ListUserPolicies",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "PolicyNames",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListUserPoliciesRequest,
-      "ListUserPolicies",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListUserPoliciesRequest,
-  output: awsQueryOutput(
-    "ListUserPolicies",
-    ListUserPoliciesResponse.mapFields(
-      Fx.Struct.evolve({
-        PolicyNames: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listUserTagsOperation = {
-  name: "ListUserTags",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Tags",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListUserTagsRequest,
-      "ListUserTags",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListUserTagsRequest,
-  output: awsQueryOutput(
-    "ListUserTags",
-    ListUserTagsResponse.mapFields(
-      Fx.Struct.evolve({
-        Tags: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(field.value),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.NoSuchEntityException, iamErrors.ServiceFailureException],
-} as const;
-
-const listUsersOperation = {
-  name: "ListUsers",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "Users",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListUsersRequest,
-      "ListUsers",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PathPrefix),
-              (_field) => [Fx.Tuple.make("PathPrefix", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListUsersRequest,
-  output: awsQueryOutput(
-    "ListUsers",
-    ListUsersResponse.mapFields(
-      Fx.Struct.evolve({
-        Users: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                field.value.mapFields(
-                  Fx.Struct.evolve({
-                    PermissionsBoundary: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.schema,
-                        ]),
-                      ),
-                    Tags: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const listVirtualMFADevicesOperation = {
-  name: "ListVirtualMFADevices",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "VirtualMFADevices",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListVirtualMFADevicesRequest,
-      "ListVirtualMFADevices",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AssignmentStatus),
-              (_field) => [Fx.Tuple.make("AssignmentStatus", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListVirtualMFADevicesRequest,
-  output: awsQueryOutput(
-    "ListVirtualMFADevices",
-    ListVirtualMFADevicesResponse.mapFields(
-      Fx.Struct.evolve({
-        VirtualMFADevices: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                field.value.mapFields(
-                  Fx.Struct.evolve({
-                    User: (field) =>
-                      Schema.optionalKey(
-                        field.schema.mapFields(
-                          Fx.Struct.evolve({
-                            PermissionsBoundary: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema,
-                                ]),
-                              ),
-                            Tags: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Struct({
-                                    member: Schema.ArrayEnsure(
-                                      field.schema.value,
-                                    ),
-                                  }).pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: ({ member: content }) =>
-                                          content,
-                                        encode: (content) => ({
-                                          member: content,
-                                        }),
-                                      }),
-                                    ),
-                                  ),
-                                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                    Schema.decodeTo(
-                                      Schema.Tuple([]),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => [] as const,
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                      ),
-                    Tags: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            member: Schema.ArrayEnsure(field.schema.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ member: content }) => content,
-                                encode: (content) => ({
-                                  member: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-        IsTruncated: (field) =>
-          Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-      }),
-    ),
-  ),
-  errors: [],
-} as const;
-
-const putAccountPropertiesOperation = {
-  name: "PutAccountProperties",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      PutAccountPropertiesRequest,
-      "PutAccountProperties",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Array.flatMap(
-            Fx.Record.toEntries(_value.Properties),
-            (entry1, index1) =>
-              Fx.Array.prepend(
-                [
-                  Fx.Tuple.make(
-                    "Properties" +
-                      "." +
-                      "entry" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "value",
-                    String(entry1[1]),
-                  ),
-                ],
-                Fx.Tuple.make(
-                  "Properties" +
-                    "." +
-                    "entry" +
-                    "." +
-                    (index1 + 1) +
-                    "." +
-                    "key",
-                  entry1[0],
-                ),
-              ),
-          ),
-        ]),
-    ),
-  },
-  input: PutAccountPropertiesRequest,
-  output: awsQueryOutput(
-    "PutAccountProperties",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(PutAccountPropertiesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      PutAccountPropertiesResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const putGroupPolicyOperation = {
-  name: "PutGroupPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      PutGroupPolicyRequest,
-      "PutGroupPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-          [Fx.Tuple.make("PolicyDocument", String(_value.PolicyDocument))],
-        ]),
-    ),
-  },
-  input: PutGroupPolicyRequest,
-  output: awsQueryEmptyOutput("PutGroupPolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const putRolePermissionsBoundaryOperation = {
-  name: "PutRolePermissionsBoundary",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      PutRolePermissionsBoundaryRequest,
-      "PutRolePermissionsBoundary",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [
-            Fx.Tuple.make(
-              "PermissionsBoundary",
-              String(_value.PermissionsBoundary),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: PutRolePermissionsBoundaryRequest,
-  output: awsQueryEmptyOutput("PutRolePermissionsBoundary"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PolicyNotAttachableException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const putRolePolicyOperation = {
-  name: "PutRolePolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      PutRolePolicyRequest,
-      "PutRolePolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-          [Fx.Tuple.make("PolicyDocument", String(_value.PolicyDocument))],
-        ]),
-    ),
-  },
-  input: PutRolePolicyRequest,
-  output: awsQueryEmptyOutput("PutRolePolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const putUserPermissionsBoundaryOperation = {
-  name: "PutUserPermissionsBoundary",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      PutUserPermissionsBoundaryRequest,
-      "PutUserPermissionsBoundary",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [
-            Fx.Tuple.make(
-              "PermissionsBoundary",
-              String(_value.PermissionsBoundary),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: PutUserPermissionsBoundaryRequest,
-  output: awsQueryEmptyOutput("PutUserPermissionsBoundary"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PolicyNotAttachableException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const putUserPolicyOperation = {
-  name: "PutUserPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      PutUserPolicyRequest,
-      "PutUserPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("PolicyName", String(_value.PolicyName))],
-          [Fx.Tuple.make("PolicyDocument", String(_value.PolicyDocument))],
-        ]),
-    ),
-  },
-  input: PutUserPolicyRequest,
-  output: awsQueryEmptyOutput("PutUserPolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const rejectDelegationRequestOperation = {
-  name: "RejectDelegationRequest",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      RejectDelegationRequestRequest,
-      "RejectDelegationRequest",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "DelegationRequestId",
-              String(_value.DelegationRequestId),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Notes), (_field) => [
-              Fx.Tuple.make("Notes", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: RejectDelegationRequestRequest,
-  output: awsQueryEmptyOutput("RejectDelegationRequest"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const removeClientIDFromOpenIDConnectProviderOperation = {
-  name: "RemoveClientIDFromOpenIDConnectProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      RemoveClientIDFromOpenIDConnectProviderRequest,
-      "RemoveClientIDFromOpenIDConnectProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "OpenIDConnectProviderArn",
-              String(_value.OpenIDConnectProviderArn),
-            ),
-          ],
-          [Fx.Tuple.make("ClientID", String(_value.ClientID))],
-        ]),
-    ),
-  },
-  input: RemoveClientIDFromOpenIDConnectProviderRequest,
-  output: awsQueryEmptyOutput("RemoveClientIDFromOpenIDConnectProvider"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const removeRoleFromInstanceProfileOperation = {
-  name: "RemoveRoleFromInstanceProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      RemoveRoleFromInstanceProfileRequest,
-      "RemoveRoleFromInstanceProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "InstanceProfileName",
-              String(_value.InstanceProfileName),
-            ),
-          ],
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-        ]),
-    ),
-  },
-  input: RemoveRoleFromInstanceProfileRequest,
-  output: awsQueryEmptyOutput("RemoveRoleFromInstanceProfile"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const removeUserFromGroupOperation = {
-  name: "RemoveUserFromGroup",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      RemoveUserFromGroupRequest,
-      "RemoveUserFromGroup",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-        ]),
-    ),
-  },
-  input: RemoveUserFromGroupRequest,
-  output: awsQueryEmptyOutput("RemoveUserFromGroup"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const resetServiceSpecificCredentialOperation = {
-  name: "ResetServiceSpecificCredential",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ResetServiceSpecificCredentialRequest,
-      "ResetServiceSpecificCredential",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [
-            Fx.Tuple.make(
-              "ServiceSpecificCredentialId",
-              String(_value.ServiceSpecificCredentialId),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: ResetServiceSpecificCredentialRequest,
-  output: awsQueryOutput(
-    "ResetServiceSpecificCredential",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ResetServiceSpecificCredentialResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ResetServiceSpecificCredentialResponse,
-    ]),
-  ),
-  errors: [iamErrors.NoSuchEntityException],
-} as const;
-
-const resyncMFADeviceOperation = {
-  name: "ResyncMFADevice",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ResyncMFADeviceRequest,
-      "ResyncMFADevice",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("SerialNumber", String(_value.SerialNumber))],
-          [
-            Fx.Tuple.make(
-              "AuthenticationCode1",
-              String(_value.AuthenticationCode1),
-            ),
-          ],
-          [
-            Fx.Tuple.make(
-              "AuthenticationCode2",
-              String(_value.AuthenticationCode2),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: ResyncMFADeviceRequest,
-  output: awsQueryEmptyOutput("ResyncMFADevice"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidAuthenticationCodeException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const sendDelegationTokenOperation = {
-  name: "SendDelegationToken",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      SendDelegationTokenRequest,
-      "SendDelegationToken",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "DelegationRequestId",
-              String(_value.DelegationRequestId),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: SendDelegationTokenRequest,
-  output: awsQueryEmptyOutput("SendDelegationToken"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const setDefaultPolicyVersionOperation = {
-  name: "SetDefaultPolicyVersion",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      SetDefaultPolicyVersionRequest,
-      "SetDefaultPolicyVersion",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          [Fx.Tuple.make("VersionId", String(_value.VersionId))],
-        ]),
-    ),
-  },
-  input: SetDefaultPolicyVersionRequest,
-  output: awsQueryEmptyOutput("SetDefaultPolicyVersion"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const setSecurityTokenServicePreferencesOperation = {
-  name: "SetSecurityTokenServicePreferences",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      SetSecurityTokenServicePreferencesRequest,
-      "SetSecurityTokenServicePreferences",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "GlobalEndpointTokenVersion",
-              String(_value.GlobalEndpointTokenVersion),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: SetSecurityTokenServicePreferencesRequest,
-  output: awsQueryEmptyOutput("SetSecurityTokenServicePreferences"),
-  errors: [iamErrors.ServiceFailureException],
-} as const;
-
-const simulateCustomPolicyOperation = {
-  name: "SimulateCustomPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "EvaluationResults",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      SimulateCustomPolicyRequest,
-      "SimulateCustomPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Array.match(_value.PolicyInputList, {
-            onEmpty: () => [Fx.Tuple.make("PolicyInputList", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "PolicyInputList" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(
-                _value.PermissionsBoundaryPolicyInputList,
-              ),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [
-                    Fx.Tuple.make("PermissionsBoundaryPolicyInputList", ""),
-                  ],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "PermissionsBoundaryPolicyInputList" +
-                          "." +
-                          "member" +
-                          "." +
-                          (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(
-                _value.OrderedOrganizationPolicyInputList,
-              ),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [
-                    Fx.Tuple.make("OrderedOrganizationPolicyInputList", ""),
-                  ],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) =>
-                      Fx.Array.flatten([
-                        Fx.Option.getOrElse(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _item1.ServiceControlPolicyInputList,
-                            ),
-                            (_field) =>
-                              Fx.Array.match(_field, {
-                                onEmpty: () => [
-                                  Fx.Tuple.make(
-                                    "OrderedOrganizationPolicyInputList" +
-                                      "." +
-                                      "member" +
-                                      "." +
-                                      (index1 + 1) +
-                                      "." +
-                                      "ServiceControlPolicyInputList",
-                                    "",
-                                  ),
-                                ],
-                                onNonEmpty: (items) =>
-                                  Fx.Array.flatMap(items, (_item3, index3) => [
-                                    Fx.Tuple.make(
-                                      "OrderedOrganizationPolicyInputList" +
-                                        "." +
-                                        "member" +
-                                        "." +
-                                        (index1 + 1) +
-                                        "." +
-                                        "ServiceControlPolicyInputList" +
-                                        "." +
-                                        "member" +
-                                        "." +
-                                        (index3 + 1),
-                                      String(_item3),
-                                    ),
-                                  ]),
-                              }),
-                          ),
-                          Fx.Array.empty,
-                        ),
-                      ]),
-                    ),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Array.match(_value.ActionNames, {
-            onEmpty: () => [Fx.Tuple.make("ActionNames", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "ActionNames" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ResourceArns),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("ResourceArns", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "ResourceArns" + "." + "member" + "." + (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ResourcePolicy),
-              (_field) => [Fx.Tuple.make("ResourcePolicy", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ResourceOwner),
-              (_field) => [Fx.Tuple.make("ResourceOwner", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.CallerArn),
-              (_field) => [Fx.Tuple.make("CallerArn", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ContextEntries),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("ContextEntries", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) =>
-                      Fx.Array.flatten([
-                        Fx.Option.getOrElse(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_item1.ContextKeyName),
-                            (_field) => [
-                              Fx.Tuple.make(
-                                "ContextEntries" +
-                                  "." +
-                                  "member" +
-                                  "." +
-                                  (index1 + 1) +
-                                  "." +
-                                  "ContextKeyName",
-                                String(_field),
-                              ),
-                            ],
-                          ),
-                          Fx.Array.empty,
-                        ),
-                        Fx.Option.getOrElse(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_item1.ContextKeyValues),
-                            (_field) =>
-                              Fx.Array.match(_field, {
-                                onEmpty: () => [
-                                  Fx.Tuple.make(
-                                    "ContextEntries" +
-                                      "." +
-                                      "member" +
-                                      "." +
-                                      (index1 + 1) +
-                                      "." +
-                                      "ContextKeyValues",
-                                    "",
-                                  ),
-                                ],
-                                onNonEmpty: (items) =>
-                                  Fx.Array.flatMap(items, (_item3, index3) => [
-                                    Fx.Tuple.make(
-                                      "ContextEntries" +
-                                        "." +
-                                        "member" +
-                                        "." +
-                                        (index1 + 1) +
-                                        "." +
-                                        "ContextKeyValues" +
-                                        "." +
-                                        "member" +
-                                        "." +
-                                        (index3 + 1),
-                                      String(_item3),
-                                    ),
-                                  ]),
-                              }),
-                          ),
-                          Fx.Array.empty,
-                        ),
-                        Fx.Option.getOrElse(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_item1.ContextKeyType),
-                            (_field) => [
-                              Fx.Tuple.make(
-                                "ContextEntries" +
-                                  "." +
-                                  "member" +
-                                  "." +
-                                  (index1 + 1) +
-                                  "." +
-                                  "ContextKeyType",
-                                String(_field),
-                              ),
-                            ],
-                          ),
-                          Fx.Array.empty,
-                        ),
-                      ]),
-                    ),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ResourceHandlingOption),
-              (_field) => [
-                Fx.Tuple.make("ResourceHandlingOption", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: SimulateCustomPolicyRequest,
-  output: awsQueryOutput(
-    "SimulateCustomPolicy",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(SimulatePolicyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      SimulatePolicyResponse.mapFields(
-        Fx.Struct.evolve({
-          EvaluationResults: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    field.schema.value.mapFields(
-                      Fx.Struct.evolve({
-                        MatchedStatements: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                member: Schema.ArrayEnsure(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema.value),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.value.mapFields(
-                                      Fx.Struct.evolve({
-                                        StartPosition: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.Union([
-                                              Schema.Literal("").pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: () => ({}),
-                                                      encode: () => "",
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                              field.schema.mapFields(
-                                                Fx.Struct.evolve({
-                                                  Line: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                  Column: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                }),
-                                              ),
-                                            ]),
-                                          ),
-                                        EndPosition: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.Union([
-                                              Schema.Literal("").pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: () => ({}),
-                                                      encode: () => "",
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                              field.schema.mapFields(
-                                                Fx.Struct.evolve({
-                                                  Line: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                  Column: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                }),
-                                              ),
-                                            ]),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ member: content }) => content,
-                                    encode: (content) => ({
-                                      member: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                        MissingContextValues: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                member: Schema.ArrayEnsure(field.schema.value),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ member: content }) => content,
-                                    encode: (content) => ({
-                                      member: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                        OrganizationsDecisionDetail: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  AllowedByOrganizations: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.toCodecStringTree(field.schema),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        PermissionsBoundaryDecisionDetail: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  AllowedByPermissionsBoundary: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.toCodecStringTree(field.schema),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        EvalDecisionDetails: (field) =>
-                          Schema.optionalKey(
-                            Schema.Struct({
-                              entry: Schema.ArrayEnsure(
-                                Schema.Struct({
-                                  key: field.schema.key,
-                                  value: field.schema.value,
-                                }),
-                              ).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: (rows) =>
-                                      Fx.Record.fromEntries(
-                                        Fx.Array.map(rows, (row) =>
-                                          Fx.Tuple.make(row.key, row.value),
-                                        ),
-                                      ),
-                                    encode: (value) =>
-                                      Fx.Array.map(
-                                        Fx.Record.toEntries(value),
-                                        (pair) => ({
-                                          key: pair[0],
-                                          value: pair[1],
-                                        }),
-                                      ),
-                                  }),
-                                ),
-                              ),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ entry: content }) => content,
-                                  encode: (content) => ({
-                                    entry: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                          ),
-                        ResourceSpecificResults: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                member: Schema.ArrayEnsure(
-                                  field.schema.value.mapFields(
-                                    Fx.Struct.evolve({
-                                      MatchedStatements: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Struct({
-                                              member: Schema.ArrayEnsure(
-                                                Schema.Union([
-                                                  Schema.Literal("").pipe(
-                                                    Schema.decodeTo(
-                                                      Schema.toType(
-                                                        field.schema.value,
-                                                      ),
-                                                      Fx.SchemaTransformation.transform(
-                                                        {
-                                                          decode: () => ({}),
-                                                          encode: () => "",
-                                                        },
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  field.schema.value.mapFields(
-                                                    Fx.Struct.evolve({
-                                                      StartPosition: (field) =>
-                                                        Schema.optionalKey(
-                                                          Schema.Union([
-                                                            Schema.Literal(
-                                                              "",
-                                                            ).pipe(
-                                                              Schema.decodeTo(
-                                                                Schema.toType(
-                                                                  field.schema,
-                                                                ),
-                                                                Fx.SchemaTransformation.transform(
-                                                                  {
-                                                                    decode:
-                                                                      () => ({}),
-                                                                    encode:
-                                                                      () => "",
-                                                                  },
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            field.schema.mapFields(
-                                                              Fx.Struct.evolve({
-                                                                Line: (field) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                                Column: (
-                                                                  field,
-                                                                ) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                              }),
-                                                            ),
-                                                          ]),
-                                                        ),
-                                                      EndPosition: (field) =>
-                                                        Schema.optionalKey(
-                                                          Schema.Union([
-                                                            Schema.Literal(
-                                                              "",
-                                                            ).pipe(
-                                                              Schema.decodeTo(
-                                                                Schema.toType(
-                                                                  field.schema,
-                                                                ),
-                                                                Fx.SchemaTransformation.transform(
-                                                                  {
-                                                                    decode:
-                                                                      () => ({}),
-                                                                    encode:
-                                                                      () => "",
-                                                                  },
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            field.schema.mapFields(
-                                                              Fx.Struct.evolve({
-                                                                Line: (field) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                                Column: (
-                                                                  field,
-                                                                ) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                              }),
-                                                            ),
-                                                          ]),
-                                                        ),
-                                                    }),
-                                                  ),
-                                                ]),
-                                              ),
-                                            }).pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: ({
-                                                      member: content,
-                                                    }) => content,
-                                                    encode: (content) => ({
-                                                      member: content,
-                                                    }),
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            Schema.Trim.check(
-                                              Schema.isMaxLength(0),
-                                            ).pipe(
-                                              Schema.decodeTo(
-                                                Schema.Tuple([]),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => [] as const,
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                          ]),
-                                        ),
-                                      MissingContextValues: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Struct({
-                                              member: Schema.ArrayEnsure(
-                                                field.schema.value,
-                                              ),
-                                            }).pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: ({
-                                                      member: content,
-                                                    }) => content,
-                                                    encode: (content) => ({
-                                                      member: content,
-                                                    }),
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            Schema.Trim.check(
-                                              Schema.isMaxLength(0),
-                                            ).pipe(
-                                              Schema.decodeTo(
-                                                Schema.Tuple([]),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => [] as const,
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                          ]),
-                                        ),
-                                      EvalDecisionDetails: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Struct({
-                                            entry: Schema.ArrayEnsure(
-                                              Schema.Struct({
-                                                key: field.schema.key,
-                                                value: field.schema.value,
-                                              }),
-                                            ).pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: (rows) =>
-                                                      Fx.Record.fromEntries(
-                                                        Fx.Array.map(
-                                                          rows,
-                                                          (row) =>
-                                                            Fx.Tuple.make(
-                                                              row.key,
-                                                              row.value,
-                                                            ),
-                                                        ),
-                                                      ),
-                                                    encode: (value) =>
-                                                      Fx.Array.map(
-                                                        Fx.Record.toEntries(
-                                                          value,
-                                                        ),
-                                                        (pair) => ({
-                                                          key: pair[0],
-                                                          value: pair[1],
-                                                        }),
-                                                      ),
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                          }).pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: ({
-                                                    entry: content,
-                                                  }) => content,
-                                                  encode: (content) => ({
-                                                    entry: content,
-                                                  }),
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      PermissionsBoundaryDecisionDetail: (
-                                        field,
-                                      ) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Literal("").pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => ({}),
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            field.schema.mapFields(
-                                              Fx.Struct.evolve({
-                                                AllowedByPermissionsBoundary: (
-                                                  field,
-                                                ) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                              }),
-                                            ),
-                                          ]),
-                                        ),
-                                    }),
-                                  ),
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ member: content }) => content,
-                                    encode: (content) => ({
-                                      member: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.PolicyEvaluationException,
-  ],
-} as const;
-
-const simulatePrincipalPolicyOperation = {
-  name: "SimulatePrincipalPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "Marker",
-    outputToken: "Marker",
-    items: "EvaluationResults",
-    pageSize: "MaxItems",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      SimulatePrincipalPolicyRequest,
-      "SimulatePrincipalPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicySourceArn", String(_value.PolicySourceArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PolicyInputList),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("PolicyInputList", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "PolicyInputList" + "." + "member" + "." + (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(
-                _value.PermissionsBoundaryPolicyInputList,
-              ),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [
-                    Fx.Tuple.make("PermissionsBoundaryPolicyInputList", ""),
-                  ],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "PermissionsBoundaryPolicyInputList" +
-                          "." +
-                          "member" +
-                          "." +
-                          (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PolicyExclusionList),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("PolicyExclusionList", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) =>
-                      Fx.Match.value(_item1).pipe(
-                        Fx.Match.when({ PolicyType: Fx.Match.any }, (variant) =>
-                          Fx.Array.flatten([
-                            [
-                              Fx.Tuple.make(
-                                "PolicyExclusionList" +
-                                  "." +
-                                  "member" +
-                                  "." +
-                                  (index1 + 1) +
-                                  "." +
-                                  "PolicyType",
-                                String(variant.PolicyType),
-                              ),
-                            ],
-                          ]),
-                        ),
-                        Fx.Match.when({ PolicyArn: Fx.Match.any }, (variant) =>
-                          Fx.Array.flatten([
-                            [
-                              Fx.Tuple.make(
-                                "PolicyExclusionList" +
-                                  "." +
-                                  "member" +
-                                  "." +
-                                  (index1 + 1) +
-                                  "." +
-                                  "PolicyArn",
-                                String(variant.PolicyArn),
-                              ),
-                            ],
-                          ]),
-                        ),
-                        Fx.Match.when(
-                          { InlinePolicyIdentifier: Fx.Match.any },
-                          (variant) =>
-                            Fx.Array.flatten([
-                              Fx.Array.flatten([
-                                [
-                                  Fx.Tuple.make(
-                                    "PolicyExclusionList" +
-                                      "." +
-                                      "member" +
-                                      "." +
-                                      (index1 + 1) +
-                                      "." +
-                                      "InlinePolicyIdentifier" +
-                                      "." +
-                                      "PolicyName",
-                                    String(
-                                      variant.InlinePolicyIdentifier.PolicyName,
-                                    ),
-                                  ),
-                                ],
-                                [
-                                  Fx.Tuple.make(
-                                    "PolicyExclusionList" +
-                                      "." +
-                                      "member" +
-                                      "." +
-                                      (index1 + 1) +
-                                      "." +
-                                      "InlinePolicyIdentifier" +
-                                      "." +
-                                      "AttachmentType",
-                                    String(
-                                      variant.InlinePolicyIdentifier
-                                        .AttachmentType,
-                                    ),
-                                  ),
-                                ],
-                                [
-                                  Fx.Tuple.make(
-                                    "PolicyExclusionList" +
-                                      "." +
-                                      "member" +
-                                      "." +
-                                      (index1 + 1) +
-                                      "." +
-                                      "InlinePolicyIdentifier" +
-                                      "." +
-                                      "AttachmentName",
-                                    String(
-                                      variant.InlinePolicyIdentifier
-                                        .AttachmentName,
-                                    ),
-                                  ),
-                                ],
-                              ]),
-                            ]),
-                        ),
-                        Fx.Match.exhaustive,
-                      ),
-                    ),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Array.match(_value.ActionNames, {
-            onEmpty: () => [Fx.Tuple.make("ActionNames", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "ActionNames" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ResourceArns),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("ResourceArns", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "ResourceArns" + "." + "member" + "." + (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ResourcePolicy),
-              (_field) => [Fx.Tuple.make("ResourcePolicy", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ResourceOwner),
-              (_field) => [Fx.Tuple.make("ResourceOwner", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.CallerArn),
-              (_field) => [Fx.Tuple.make("CallerArn", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ContextEntries),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("ContextEntries", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) =>
-                      Fx.Array.flatten([
-                        Fx.Option.getOrElse(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_item1.ContextKeyName),
-                            (_field) => [
-                              Fx.Tuple.make(
-                                "ContextEntries" +
-                                  "." +
-                                  "member" +
-                                  "." +
-                                  (index1 + 1) +
-                                  "." +
-                                  "ContextKeyName",
-                                String(_field),
-                              ),
-                            ],
-                          ),
-                          Fx.Array.empty,
-                        ),
-                        Fx.Option.getOrElse(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_item1.ContextKeyValues),
-                            (_field) =>
-                              Fx.Array.match(_field, {
-                                onEmpty: () => [
-                                  Fx.Tuple.make(
-                                    "ContextEntries" +
-                                      "." +
-                                      "member" +
-                                      "." +
-                                      (index1 + 1) +
-                                      "." +
-                                      "ContextKeyValues",
-                                    "",
-                                  ),
-                                ],
-                                onNonEmpty: (items) =>
-                                  Fx.Array.flatMap(items, (_item3, index3) => [
-                                    Fx.Tuple.make(
-                                      "ContextEntries" +
-                                        "." +
-                                        "member" +
-                                        "." +
-                                        (index1 + 1) +
-                                        "." +
-                                        "ContextKeyValues" +
-                                        "." +
-                                        "member" +
-                                        "." +
-                                        (index3 + 1),
-                                      String(_item3),
-                                    ),
-                                  ]),
-                              }),
-                          ),
-                          Fx.Array.empty,
-                        ),
-                        Fx.Option.getOrElse(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_item1.ContextKeyType),
-                            (_field) => [
-                              Fx.Tuple.make(
-                                "ContextEntries" +
-                                  "." +
-                                  "member" +
-                                  "." +
-                                  (index1 + 1) +
-                                  "." +
-                                  "ContextKeyType",
-                                String(_field),
-                              ),
-                            ],
-                          ),
-                          Fx.Array.empty,
-                        ),
-                      ]),
-                    ),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.ResourceHandlingOption),
-              (_field) => [
-                Fx.Tuple.make("ResourceHandlingOption", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxItems),
-              (_field) => [Fx.Tuple.make("MaxItems", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Marker),
-              (_field) => [Fx.Tuple.make("Marker", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: SimulatePrincipalPolicyRequest,
-  output: awsQueryOutput(
-    "SimulatePrincipalPolicy",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(SimulatePolicyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      SimulatePolicyResponse.mapFields(
-        Fx.Struct.evolve({
-          EvaluationResults: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    field.schema.value.mapFields(
-                      Fx.Struct.evolve({
-                        MatchedStatements: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                member: Schema.ArrayEnsure(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema.value),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.value.mapFields(
-                                      Fx.Struct.evolve({
-                                        StartPosition: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.Union([
-                                              Schema.Literal("").pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: () => ({}),
-                                                      encode: () => "",
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                              field.schema.mapFields(
-                                                Fx.Struct.evolve({
-                                                  Line: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                  Column: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                }),
-                                              ),
-                                            ]),
-                                          ),
-                                        EndPosition: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.Union([
-                                              Schema.Literal("").pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: () => ({}),
-                                                      encode: () => "",
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                              field.schema.mapFields(
-                                                Fx.Struct.evolve({
-                                                  Line: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                  Column: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                }),
-                                              ),
-                                            ]),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ member: content }) => content,
-                                    encode: (content) => ({
-                                      member: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                        MissingContextValues: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                member: Schema.ArrayEnsure(field.schema.value),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ member: content }) => content,
-                                    encode: (content) => ({
-                                      member: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                        OrganizationsDecisionDetail: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  AllowedByOrganizations: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.toCodecStringTree(field.schema),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        PermissionsBoundaryDecisionDetail: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  AllowedByPermissionsBoundary: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.toCodecStringTree(field.schema),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        EvalDecisionDetails: (field) =>
-                          Schema.optionalKey(
-                            Schema.Struct({
-                              entry: Schema.ArrayEnsure(
-                                Schema.Struct({
-                                  key: field.schema.key,
-                                  value: field.schema.value,
-                                }),
-                              ).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: (rows) =>
-                                      Fx.Record.fromEntries(
-                                        Fx.Array.map(rows, (row) =>
-                                          Fx.Tuple.make(row.key, row.value),
-                                        ),
-                                      ),
-                                    encode: (value) =>
-                                      Fx.Array.map(
-                                        Fx.Record.toEntries(value),
-                                        (pair) => ({
-                                          key: pair[0],
-                                          value: pair[1],
-                                        }),
-                                      ),
-                                  }),
-                                ),
-                              ),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ entry: content }) => content,
-                                  encode: (content) => ({
-                                    entry: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                          ),
-                        ResourceSpecificResults: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                member: Schema.ArrayEnsure(
-                                  field.schema.value.mapFields(
-                                    Fx.Struct.evolve({
-                                      MatchedStatements: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Struct({
-                                              member: Schema.ArrayEnsure(
-                                                Schema.Union([
-                                                  Schema.Literal("").pipe(
-                                                    Schema.decodeTo(
-                                                      Schema.toType(
-                                                        field.schema.value,
-                                                      ),
-                                                      Fx.SchemaTransformation.transform(
-                                                        {
-                                                          decode: () => ({}),
-                                                          encode: () => "",
-                                                        },
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  field.schema.value.mapFields(
-                                                    Fx.Struct.evolve({
-                                                      StartPosition: (field) =>
-                                                        Schema.optionalKey(
-                                                          Schema.Union([
-                                                            Schema.Literal(
-                                                              "",
-                                                            ).pipe(
-                                                              Schema.decodeTo(
-                                                                Schema.toType(
-                                                                  field.schema,
-                                                                ),
-                                                                Fx.SchemaTransformation.transform(
-                                                                  {
-                                                                    decode:
-                                                                      () => ({}),
-                                                                    encode:
-                                                                      () => "",
-                                                                  },
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            field.schema.mapFields(
-                                                              Fx.Struct.evolve({
-                                                                Line: (field) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                                Column: (
-                                                                  field,
-                                                                ) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                              }),
-                                                            ),
-                                                          ]),
-                                                        ),
-                                                      EndPosition: (field) =>
-                                                        Schema.optionalKey(
-                                                          Schema.Union([
-                                                            Schema.Literal(
-                                                              "",
-                                                            ).pipe(
-                                                              Schema.decodeTo(
-                                                                Schema.toType(
-                                                                  field.schema,
-                                                                ),
-                                                                Fx.SchemaTransformation.transform(
-                                                                  {
-                                                                    decode:
-                                                                      () => ({}),
-                                                                    encode:
-                                                                      () => "",
-                                                                  },
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            field.schema.mapFields(
-                                                              Fx.Struct.evolve({
-                                                                Line: (field) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                                Column: (
-                                                                  field,
-                                                                ) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                              }),
-                                                            ),
-                                                          ]),
-                                                        ),
-                                                    }),
-                                                  ),
-                                                ]),
-                                              ),
-                                            }).pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: ({
-                                                      member: content,
-                                                    }) => content,
-                                                    encode: (content) => ({
-                                                      member: content,
-                                                    }),
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            Schema.Trim.check(
-                                              Schema.isMaxLength(0),
-                                            ).pipe(
-                                              Schema.decodeTo(
-                                                Schema.Tuple([]),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => [] as const,
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                          ]),
-                                        ),
-                                      MissingContextValues: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Struct({
-                                              member: Schema.ArrayEnsure(
-                                                field.schema.value,
-                                              ),
-                                            }).pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: ({
-                                                      member: content,
-                                                    }) => content,
-                                                    encode: (content) => ({
-                                                      member: content,
-                                                    }),
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            Schema.Trim.check(
-                                              Schema.isMaxLength(0),
-                                            ).pipe(
-                                              Schema.decodeTo(
-                                                Schema.Tuple([]),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => [] as const,
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                          ]),
-                                        ),
-                                      EvalDecisionDetails: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Struct({
-                                            entry: Schema.ArrayEnsure(
-                                              Schema.Struct({
-                                                key: field.schema.key,
-                                                value: field.schema.value,
-                                              }),
-                                            ).pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: (rows) =>
-                                                      Fx.Record.fromEntries(
-                                                        Fx.Array.map(
-                                                          rows,
-                                                          (row) =>
-                                                            Fx.Tuple.make(
-                                                              row.key,
-                                                              row.value,
-                                                            ),
-                                                        ),
-                                                      ),
-                                                    encode: (value) =>
-                                                      Fx.Array.map(
-                                                        Fx.Record.toEntries(
-                                                          value,
-                                                        ),
-                                                        (pair) => ({
-                                                          key: pair[0],
-                                                          value: pair[1],
-                                                        }),
-                                                      ),
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                          }).pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: ({
-                                                    entry: content,
-                                                  }) => content,
-                                                  encode: (content) => ({
-                                                    entry: content,
-                                                  }),
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      PermissionsBoundaryDecisionDetail: (
-                                        field,
-                                      ) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Literal("").pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => ({}),
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            field.schema.mapFields(
-                                              Fx.Struct.evolve({
-                                                AllowedByPermissionsBoundary: (
-                                                  field,
-                                                ) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                              }),
-                                            ),
-                                          ]),
-                                        ),
-                                    }),
-                                  ),
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ member: content }) => content,
-                                    encode: (content) => ({
-                                      member: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          IsTruncated: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PolicyEvaluationException,
-  ],
-} as const;
-
-const tagInstanceProfileOperation = {
-  name: "TagInstanceProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      TagInstanceProfileRequest,
-      "TagInstanceProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "InstanceProfileName",
-              String(_value.InstanceProfileName),
-            ),
-          ],
-          Fx.Array.match(_value.Tags, {
-            onEmpty: () => [Fx.Tuple.make("Tags", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) =>
-                Fx.Array.flatten([
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Key",
-                      String(_item1.Key),
-                    ),
-                  ],
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Value",
-                      String(_item1.Value),
-                    ),
-                  ],
-                ]),
-              ),
-          }),
-        ]),
-    ),
-  },
-  input: TagInstanceProfileRequest,
-  output: awsQueryEmptyOutput("TagInstanceProfile"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const tagMFADeviceOperation = {
-  name: "TagMFADevice",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      TagMFADeviceRequest,
-      "TagMFADevice",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SerialNumber", String(_value.SerialNumber))],
-          Fx.Array.match(_value.Tags, {
-            onEmpty: () => [Fx.Tuple.make("Tags", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) =>
-                Fx.Array.flatten([
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Key",
-                      String(_item1.Key),
-                    ),
-                  ],
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Value",
-                      String(_item1.Value),
-                    ),
-                  ],
-                ]),
-              ),
-          }),
-        ]),
-    ),
-  },
-  input: TagMFADeviceRequest,
-  output: awsQueryEmptyOutput("TagMFADevice"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const tagOpenIDConnectProviderOperation = {
-  name: "TagOpenIDConnectProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      TagOpenIDConnectProviderRequest,
-      "TagOpenIDConnectProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "OpenIDConnectProviderArn",
-              String(_value.OpenIDConnectProviderArn),
-            ),
-          ],
-          Fx.Array.match(_value.Tags, {
-            onEmpty: () => [Fx.Tuple.make("Tags", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) =>
-                Fx.Array.flatten([
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Key",
-                      String(_item1.Key),
-                    ),
-                  ],
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Value",
-                      String(_item1.Value),
-                    ),
-                  ],
-                ]),
-              ),
-          }),
-        ]),
-    ),
-  },
-  input: TagOpenIDConnectProviderRequest,
-  output: awsQueryEmptyOutput("TagOpenIDConnectProvider"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const tagPolicyOperation = {
-  name: "TagPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      TagPolicyRequest,
-      "TagPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          Fx.Array.match(_value.Tags, {
-            onEmpty: () => [Fx.Tuple.make("Tags", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) =>
-                Fx.Array.flatten([
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Key",
-                      String(_item1.Key),
-                    ),
-                  ],
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Value",
-                      String(_item1.Value),
-                    ),
-                  ],
-                ]),
-              ),
-          }),
-        ]),
-    ),
-  },
-  input: TagPolicyRequest,
-  output: awsQueryEmptyOutput("TagPolicy"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const tagRoleOperation = {
-  name: "TagRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(TagRoleRequest, "TagRole", "2010-05-08", (_value) =>
-      Fx.Array.flatten([
-        [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-        Fx.Array.match(_value.Tags, {
-          onEmpty: () => [Fx.Tuple.make("Tags", "")],
-          onNonEmpty: (items) =>
-            Fx.Array.flatMap(items, (_item1, index1) =>
-              Fx.Array.flatten([
-                [
-                  Fx.Tuple.make(
-                    "Tags" + "." + "member" + "." + (index1 + 1) + "." + "Key",
-                    String(_item1.Key),
-                  ),
-                ],
-                [
-                  Fx.Tuple.make(
-                    "Tags" +
-                      "." +
-                      "member" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "Value",
-                    String(_item1.Value),
-                  ),
-                ],
-              ]),
-            ),
-        }),
-      ]),
-    ),
-  },
-  input: TagRoleRequest,
-  output: awsQueryEmptyOutput("TagRole"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const tagSAMLProviderOperation = {
-  name: "TagSAMLProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      TagSAMLProviderRequest,
-      "TagSAMLProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SAMLProviderArn", String(_value.SAMLProviderArn))],
-          Fx.Array.match(_value.Tags, {
-            onEmpty: () => [Fx.Tuple.make("Tags", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) =>
-                Fx.Array.flatten([
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Key",
-                      String(_item1.Key),
-                    ),
-                  ],
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Value",
-                      String(_item1.Value),
-                    ),
-                  ],
-                ]),
-              ),
-          }),
-        ]),
-    ),
-  },
-  input: TagSAMLProviderRequest,
-  output: awsQueryEmptyOutput("TagSAMLProvider"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const tagServerCertificateOperation = {
-  name: "TagServerCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      TagServerCertificateRequest,
-      "TagServerCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "ServerCertificateName",
-              String(_value.ServerCertificateName),
-            ),
-          ],
-          Fx.Array.match(_value.Tags, {
-            onEmpty: () => [Fx.Tuple.make("Tags", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) =>
-                Fx.Array.flatten([
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Key",
-                      String(_item1.Key),
-                    ),
-                  ],
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Value",
-                      String(_item1.Value),
-                    ),
-                  ],
-                ]),
-              ),
-          }),
-        ]),
-    ),
-  },
-  input: TagServerCertificateRequest,
-  output: awsQueryEmptyOutput("TagServerCertificate"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const tagUserOperation = {
-  name: "TagUser",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(TagUserRequest, "TagUser", "2010-05-08", (_value) =>
-      Fx.Array.flatten([
-        [Fx.Tuple.make("UserName", String(_value.UserName))],
-        Fx.Array.match(_value.Tags, {
-          onEmpty: () => [Fx.Tuple.make("Tags", "")],
-          onNonEmpty: (items) =>
-            Fx.Array.flatMap(items, (_item1, index1) =>
-              Fx.Array.flatten([
-                [
-                  Fx.Tuple.make(
-                    "Tags" + "." + "member" + "." + (index1 + 1) + "." + "Key",
-                    String(_item1.Key),
-                  ),
-                ],
-                [
-                  Fx.Tuple.make(
-                    "Tags" +
-                      "." +
-                      "member" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "Value",
-                    String(_item1.Value),
-                  ),
-                ],
-              ]),
-            ),
-        }),
-      ]),
-    ),
-  },
-  input: TagUserRequest,
-  output: awsQueryEmptyOutput("TagUser"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const untagInstanceProfileOperation = {
-  name: "UntagInstanceProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagInstanceProfileRequest,
-      "UntagInstanceProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "InstanceProfileName",
-              String(_value.InstanceProfileName),
-            ),
-          ],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagInstanceProfileRequest,
-  output: awsQueryEmptyOutput("UntagInstanceProfile"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const untagMFADeviceOperation = {
-  name: "UntagMFADevice",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagMFADeviceRequest,
-      "UntagMFADevice",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SerialNumber", String(_value.SerialNumber))],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagMFADeviceRequest,
-  output: awsQueryEmptyOutput("UntagMFADevice"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const untagOpenIDConnectProviderOperation = {
-  name: "UntagOpenIDConnectProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagOpenIDConnectProviderRequest,
-      "UntagOpenIDConnectProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "OpenIDConnectProviderArn",
-              String(_value.OpenIDConnectProviderArn),
-            ),
-          ],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagOpenIDConnectProviderRequest,
-  output: awsQueryEmptyOutput("UntagOpenIDConnectProvider"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const untagPolicyOperation = {
-  name: "UntagPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagPolicyRequest,
-      "UntagPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PolicyArn", String(_value.PolicyArn))],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagPolicyRequest,
-  output: awsQueryEmptyOutput("UntagPolicy"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const untagRoleOperation = {
-  name: "UntagRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagRoleRequest,
-      "UntagRole",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagRoleRequest,
-  output: awsQueryEmptyOutput("UntagRole"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const untagSAMLProviderOperation = {
-  name: "UntagSAMLProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagSAMLProviderRequest,
-      "UntagSAMLProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SAMLProviderArn", String(_value.SAMLProviderArn))],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagSAMLProviderRequest,
-  output: awsQueryEmptyOutput("UntagSAMLProvider"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const untagServerCertificateOperation = {
-  name: "UntagServerCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagServerCertificateRequest,
-      "UntagServerCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "ServerCertificateName",
-              String(_value.ServerCertificateName),
-            ),
-          ],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagServerCertificateRequest,
-  output: awsQueryEmptyOutput("UntagServerCertificate"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const untagUserOperation = {
-  name: "UntagUser",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagUserRequest,
-      "UntagUser",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagUserRequest,
-  output: awsQueryEmptyOutput("UntagUser"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateAccessKeyOperation = {
-  name: "UpdateAccessKey",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateAccessKeyRequest,
-      "UpdateAccessKey",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("AccessKeyId", String(_value.AccessKeyId))],
-          [Fx.Tuple.make("Status", String(_value.Status))],
-        ]),
-    ),
-  },
-  input: UpdateAccessKeyRequest,
-  output: awsQueryEmptyOutput("UpdateAccessKey"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateAccountPasswordPolicyOperation = {
-  name: "UpdateAccountPasswordPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateAccountPasswordPolicyRequest,
-      "UpdateAccountPasswordPolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MinimumPasswordLength),
-              (_field) => [
-                Fx.Tuple.make("MinimumPasswordLength", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.RequireSymbols),
-              (_field) => [Fx.Tuple.make("RequireSymbols", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.RequireNumbers),
-              (_field) => [Fx.Tuple.make("RequireNumbers", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.RequireUppercaseCharacters),
-              (_field) => [
-                Fx.Tuple.make("RequireUppercaseCharacters", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.RequireLowercaseCharacters),
-              (_field) => [
-                Fx.Tuple.make("RequireLowercaseCharacters", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AllowUsersToChangePassword),
-              (_field) => [
-                Fx.Tuple.make("AllowUsersToChangePassword", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxPasswordAge),
-              (_field) => [Fx.Tuple.make("MaxPasswordAge", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PasswordReusePrevention),
-              (_field) => [
-                Fx.Tuple.make("PasswordReusePrevention", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.HardExpiry),
-              (_field) => [Fx.Tuple.make("HardExpiry", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UpdateAccountPasswordPolicyRequest,
-  output: awsQueryEmptyOutput("UpdateAccountPasswordPolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateAssumeRolePolicyOperation = {
-  name: "UpdateAssumeRolePolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateAssumeRolePolicyRequest,
-      "UpdateAssumeRolePolicy",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [Fx.Tuple.make("PolicyDocument", String(_value.PolicyDocument))],
-        ]),
-    ),
-  },
-  input: UpdateAssumeRolePolicyRequest,
-  output: awsQueryEmptyOutput("UpdateAssumeRolePolicy"),
-  errors: [
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedPolicyDocumentException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const updateDelegationRequestOperation = {
-  name: "UpdateDelegationRequest",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateDelegationRequestRequest,
-      "UpdateDelegationRequest",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "DelegationRequestId",
-              String(_value.DelegationRequestId),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Notes), (_field) => [
-              Fx.Tuple.make("Notes", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UpdateDelegationRequestRequest,
-  output: awsQueryEmptyOutput("UpdateDelegationRequest"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateGroupOperation = {
-  name: "UpdateGroup",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateGroupRequest,
-      "UpdateGroup",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("GroupName", String(_value.GroupName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NewPath),
-              (_field) => [Fx.Tuple.make("NewPath", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NewGroupName),
-              (_field) => [Fx.Tuple.make("NewGroupName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UpdateGroupRequest,
-  output: awsQueryEmptyOutput("UpdateGroup"),
-  errors: [
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateLoginProfileOperation = {
-  name: "UpdateLoginProfile",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateLoginProfileRequest,
-      "UpdateLoginProfile",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Password),
-              (_field) => [Fx.Tuple.make("Password", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.PasswordResetRequired),
-              (_field) => [
-                Fx.Tuple.make("PasswordResetRequired", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UpdateLoginProfileRequest,
-  output: awsQueryEmptyOutput("UpdateLoginProfile"),
-  errors: [
-    iamErrors.EntityTemporarilyUnmodifiableException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.PasswordPolicyViolationException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateOpenIDConnectProviderThumbprintOperation = {
-  name: "UpdateOpenIDConnectProviderThumbprint",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateOpenIDConnectProviderThumbprintRequest,
-      "UpdateOpenIDConnectProviderThumbprint",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "OpenIDConnectProviderArn",
-              String(_value.OpenIDConnectProviderArn),
-            ),
-          ],
-          Fx.Array.match(_value.ThumbprintList, {
-            onEmpty: () => [Fx.Tuple.make("ThumbprintList", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "ThumbprintList" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UpdateOpenIDConnectProviderThumbprintRequest,
-  output: awsQueryEmptyOutput("UpdateOpenIDConnectProviderThumbprint"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateRoleOperation = {
-  name: "UpdateRole",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateRoleRequest,
-      "UpdateRole",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Description),
-              (_field) => [Fx.Tuple.make("Description", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxSessionDuration),
-              (_field) => [Fx.Tuple.make("MaxSessionDuration", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UpdateRoleRequest,
-  output: awsQueryOutput(
-    "UpdateRole",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(UpdateRoleResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      UpdateRoleResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const updateRoleDescriptionOperation = {
-  name: "UpdateRoleDescription",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateRoleDescriptionRequest,
-      "UpdateRoleDescription",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("RoleName", String(_value.RoleName))],
-          [Fx.Tuple.make("Description", String(_value.Description))],
-        ]),
-    ),
-  },
-  input: UpdateRoleDescriptionRequest,
-  output: awsQueryOutput(
-    "UpdateRoleDescription",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(UpdateRoleDescriptionResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      UpdateRoleDescriptionResponse.mapFields(
-        Fx.Struct.evolve({
-          Role: (field) =>
-            Schema.optionalKey(
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  MaxSessionDuration: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  PermissionsBoundary: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema,
-                      ]),
-                    ),
-                  Tags: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Struct({
-                          member: Schema.ArrayEnsure(field.schema.value),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ member: content }) => content,
-                              encode: (content) => ({
-                                member: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                    ),
-                  RoleLastUsed: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema,
-                      ]),
-                    ),
-                  SourceRoleTemplate: (field) =>
-                    Schema.optionalKey(
-                      field.schema.mapFields(
-                        Fx.Struct.evolve({
-                          TemplateMinorVersion: (field) =>
-                            Schema.toCodecStringTree(field),
-                        }),
-                      ),
-                    ),
-                }),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-    iamErrors.UnmodifiableEntityException,
-  ],
-} as const;
-
-const updateSAMLProviderOperation = {
-  name: "UpdateSAMLProvider",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateSAMLProviderRequest,
-      "UpdateSAMLProvider",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.SAMLMetadataDocument),
-              (_field) => [
-                Fx.Tuple.make("SAMLMetadataDocument", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("SAMLProviderArn", String(_value.SAMLProviderArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AssertionEncryptionMode),
-              (_field) => [
-                Fx.Tuple.make("AssertionEncryptionMode", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AddPrivateKey),
-              (_field) => [Fx.Tuple.make("AddPrivateKey", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.RemovePrivateKey),
-              (_field) => [Fx.Tuple.make("RemovePrivateKey", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UpdateSAMLProviderRequest,
-  output: awsQueryOutput(
-    "UpdateSAMLProvider",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(UpdateSAMLProviderResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      UpdateSAMLProviderResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateSSHPublicKeyOperation = {
-  name: "UpdateSSHPublicKey",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateSSHPublicKeyRequest,
-      "UpdateSSHPublicKey",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("SSHPublicKeyId", String(_value.SSHPublicKeyId))],
-          [Fx.Tuple.make("Status", String(_value.Status))],
-        ]),
-    ),
-  },
-  input: UpdateSSHPublicKeyRequest,
-  output: awsQueryEmptyOutput("UpdateSSHPublicKey"),
-  errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
-} as const;
-
-const updateServerCertificateOperation = {
-  name: "UpdateServerCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateServerCertificateRequest,
-      "UpdateServerCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "ServerCertificateName",
-              String(_value.ServerCertificateName),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NewPath),
-              (_field) => [Fx.Tuple.make("NewPath", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NewServerCertificateName),
-              (_field) => [
-                Fx.Tuple.make("NewServerCertificateName", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UpdateServerCertificateRequest,
-  output: awsQueryEmptyOutput("UpdateServerCertificate"),
-  errors: [
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateServiceSpecificCredentialOperation = {
-  name: "UpdateServiceSpecificCredential",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateServiceSpecificCredentialRequest,
-      "UpdateServiceSpecificCredential",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [
-            Fx.Tuple.make(
-              "ServiceSpecificCredentialId",
-              String(_value.ServiceSpecificCredentialId),
-            ),
-          ],
-          [Fx.Tuple.make("Status", String(_value.Status))],
-        ]),
-    ),
-  },
-  input: UpdateServiceSpecificCredentialRequest,
-  output: awsQueryEmptyOutput("UpdateServiceSpecificCredential"),
-  errors: [iamErrors.NoSuchEntityException],
-} as const;
-
-const updateSigningCertificateOperation = {
-  name: "UpdateSigningCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateSigningCertificateRequest,
-      "UpdateSigningCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("CertificateId", String(_value.CertificateId))],
-          [Fx.Tuple.make("Status", String(_value.Status))],
-        ]),
-    ),
-  },
-  input: UpdateSigningCertificateRequest,
-  output: awsQueryEmptyOutput("UpdateSigningCertificate"),
-  errors: [
-    iamErrors.InvalidInputException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const updateUserOperation = {
-  name: "UpdateUser",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UpdateUserRequest,
-      "UpdateUser",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NewPath),
-              (_field) => [Fx.Tuple.make("NewPath", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NewUserName),
-              (_field) => [Fx.Tuple.make("NewUserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UpdateUserRequest,
-  output: awsQueryEmptyOutput("UpdateUser"),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.EntityTemporarilyUnmodifiableException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const uploadSSHPublicKeyOperation = {
-  name: "UploadSSHPublicKey",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UploadSSHPublicKeyRequest,
-      "UploadSSHPublicKey",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("UserName", String(_value.UserName))],
-          [Fx.Tuple.make("SSHPublicKeyBody", String(_value.SSHPublicKeyBody))],
-        ]),
-    ),
-  },
-  input: UploadSSHPublicKeyRequest,
-  output: awsQueryOutput(
-    "UploadSSHPublicKey",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(UploadSSHPublicKeyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      UploadSSHPublicKeyResponse,
-    ]),
-  ),
-  errors: [
-    iamErrors.DuplicateSSHPublicKeyException,
-    iamErrors.InvalidPublicKeyException,
-    iamErrors.LimitExceededException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.UnrecognizedPublicKeyEncodingException,
-  ],
-} as const;
-
-const uploadServerCertificateOperation = {
-  name: "UploadServerCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UploadServerCertificateRequest,
-      "UploadServerCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Path), (_field) => [
-              Fx.Tuple.make("Path", String(_field)),
-            ]),
-            Fx.Array.empty,
-          ),
-          [
-            Fx.Tuple.make(
-              "ServerCertificateName",
-              String(_value.ServerCertificateName),
-            ),
-          ],
-          [Fx.Tuple.make("CertificateBody", String(_value.CertificateBody))],
-          [Fx.Tuple.make("PrivateKey", String(_value.PrivateKey))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.CertificateChain),
-              (_field) => [Fx.Tuple.make("CertificateChain", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: UploadServerCertificateRequest,
-  output: awsQueryOutput(
-    "UploadServerCertificate",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(UploadServerCertificateResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      UploadServerCertificateResponse.mapFields(
-        Fx.Struct.evolve({
-          Tags: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidInputException,
-    iamErrors.KeyPairMismatchException,
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedCertificateException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
-
-const uploadSigningCertificateOperation = {
-  name: "UploadSigningCertificate",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UploadSigningCertificateRequest,
-      "UploadSigningCertificate",
-      "2010-05-08",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.UserName),
-              (_field) => [Fx.Tuple.make("UserName", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          [Fx.Tuple.make("CertificateBody", String(_value.CertificateBody))],
-        ]),
-    ),
-  },
-  input: UploadSigningCertificateRequest,
-  output: awsQueryOutput(
-    "UploadSigningCertificate",
-    UploadSigningCertificateResponse,
-  ),
-  errors: [
-    iamErrors.ConcurrentModificationException,
-    iamErrors.DuplicateCertificateException,
-    iamErrors.EntityAlreadyExistsException,
-    iamErrors.InvalidCertificateException,
-    iamErrors.LimitExceededException,
-    iamErrors.MalformedCertificateException,
-    iamErrors.NoSuchEntityException,
-    iamErrors.ServiceFailureException,
-  ],
-} as const;
 
 /** The makeIAMClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
 export const makeIAMClient = Fx.Effect.map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(iamService);
   const bindOperationPages = aws.bindOperationPages(iamService);
+  const queryOperation = aws.queryCodec.operation(iamService.version);
+  const acceptDelegationRequestOperation = queryOperation({
+    name: "AcceptDelegationRequest",
+    input: Schemas.AcceptDelegationRequestRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const acquireRoleOperation = queryOperation({
+    name: "AcquireRole",
+    input: Schemas.AcquireRoleRequest,
+    output: Schemas.AcquireRoleResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.NameConflictException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.RoleModifiedException,
+      iamErrors.RoleTemplateDisabledException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const addClientIDToOpenIDConnectProviderOperation = queryOperation({
+    name: "AddClientIDToOpenIDConnectProvider",
+    input: Schemas.AddClientIDToOpenIDConnectProviderRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const addRoleToInstanceProfileOperation = queryOperation({
+    name: "AddRoleToInstanceProfile",
+    input: Schemas.AddRoleToInstanceProfileRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const addUserToGroupOperation = queryOperation({
+    name: "AddUserToGroup",
+    input: Schemas.AddUserToGroupRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const associateDelegationRequestOperation = queryOperation({
+    name: "AssociateDelegationRequest",
+    input: Schemas.AssociateDelegationRequestRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const attachGroupPolicyOperation = queryOperation({
+    name: "AttachGroupPolicy",
+    input: Schemas.AttachGroupPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PolicyNotAttachableException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const attachRolePolicyOperation = queryOperation({
+    name: "AttachRolePolicy",
+    input: Schemas.AttachRolePolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PolicyNotAttachableException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const attachUserPolicyOperation = queryOperation({
+    name: "AttachUserPolicy",
+    input: Schemas.AttachUserPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PolicyNotAttachableException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const changePasswordOperation = queryOperation({
+    name: "ChangePassword",
+    input: Schemas.ChangePasswordRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.EntityTemporarilyUnmodifiableException,
+      iamErrors.InvalidUserTypeException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PasswordPolicyViolationException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createAccessKeyOperation = queryOperation({
+    name: "CreateAccessKey",
+    input: Schemas.CreateAccessKeyRequest,
+    output: Schemas.CreateAccessKeyResponse,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createAccountAliasOperation = queryOperation({
+    name: "CreateAccountAlias",
+    input: Schemas.CreateAccountAliasRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.LimitExceededException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createDelegationRequestOperation = queryOperation({
+    name: "CreateDelegationRequest",
+    input: Schemas.CreateDelegationRequestRequest,
+    output: Schemas.CreateDelegationRequestResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createGroupOperation = queryOperation({
+    name: "CreateGroup",
+    input: Schemas.CreateGroupRequest,
+    output: Schemas.CreateGroupResponse,
+    errors: [
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createInstanceProfileOperation = queryOperation({
+    name: "CreateInstanceProfile",
+    input: Schemas.CreateInstanceProfileRequest,
+    output: Schemas.CreateInstanceProfileResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createLoginProfileOperation = queryOperation({
+    name: "CreateLoginProfile",
+    input: Schemas.CreateLoginProfileRequest,
+    output: Schemas.CreateLoginProfileResponse,
+    errors: [
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PasswordPolicyViolationException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createOpenIDConnectProviderOperation = queryOperation({
+    name: "CreateOpenIDConnectProvider",
+    input: Schemas.CreateOpenIDConnectProviderRequest,
+    output: Schemas.CreateOpenIDConnectProviderResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.OpenIdIdpCommunicationErrorException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createPolicyOperation = queryOperation({
+    name: "CreatePolicy",
+    input: Schemas.CreatePolicyRequest,
+    output: Schemas.CreatePolicyResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createPolicyVersionOperation = queryOperation({
+    name: "CreatePolicyVersion",
+    input: Schemas.CreatePolicyVersionRequest,
+    output: Schemas.CreatePolicyVersionResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createRoleOperation = queryOperation({
+    name: "CreateRole",
+    input: Schemas.CreateRoleRequest,
+    output: Schemas.CreateRoleResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createSAMLProviderOperation = queryOperation({
+    name: "CreateSAMLProvider",
+    input: Schemas.CreateSAMLProviderRequest,
+    output: Schemas.CreateSAMLProviderResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createServiceLinkedRoleOperation = queryOperation({
+    name: "CreateServiceLinkedRole",
+    input: Schemas.CreateServiceLinkedRoleRequest,
+    output: Schemas.CreateServiceLinkedRoleResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createServiceSpecificCredentialOperation = queryOperation({
+    name: "CreateServiceSpecificCredential",
+    input: Schemas.CreateServiceSpecificCredentialRequest,
+    output: Schemas.CreateServiceSpecificCredentialResponse,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceNotSupportedException,
+    ],
+  } as const);
+  const createUserOperation = queryOperation({
+    name: "CreateUser",
+    input: Schemas.CreateUserRequest,
+    output: Schemas.CreateUserResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const createVirtualMFADeviceOperation = queryOperation({
+    name: "CreateVirtualMFADevice",
+    input: Schemas.CreateVirtualMFADeviceRequest,
+    output: Schemas.CreateVirtualMFADeviceResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deactivateMFADeviceOperation = queryOperation({
+    name: "DeactivateMFADevice",
+    input: Schemas.DeactivateMFADeviceRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityTemporarilyUnmodifiableException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteAccessKeyOperation = queryOperation({
+    name: "DeleteAccessKey",
+    input: Schemas.DeleteAccessKeyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteAccountAliasOperation = queryOperation({
+    name: "DeleteAccountAlias",
+    input: Schemas.DeleteAccountAliasRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteAccountPasswordPolicyOperation = queryOperation({
+    name: "DeleteAccountPasswordPolicy",
+    input: Schemas.Unit,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteGroupOperation = queryOperation({
+    name: "DeleteGroup",
+    input: Schemas.DeleteGroupRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.DeleteConflictException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteGroupPolicyOperation = queryOperation({
+    name: "DeleteGroupPolicy",
+    input: Schemas.DeleteGroupPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteInstanceProfileOperation = queryOperation({
+    name: "DeleteInstanceProfile",
+    input: Schemas.DeleteInstanceProfileRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.DeleteConflictException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteLoginProfileOperation = queryOperation({
+    name: "DeleteLoginProfile",
+    input: Schemas.DeleteLoginProfileRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.EntityTemporarilyUnmodifiableException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteOpenIDConnectProviderOperation = queryOperation({
+    name: "DeleteOpenIDConnectProvider",
+    input: Schemas.DeleteOpenIDConnectProviderRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deletePolicyOperation = queryOperation({
+    name: "DeletePolicy",
+    input: Schemas.DeletePolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.DeleteConflictException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deletePolicyVersionOperation = queryOperation({
+    name: "DeletePolicyVersion",
+    input: Schemas.DeletePolicyVersionRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.DeleteConflictException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteRoleOperation = queryOperation({
+    name: "DeleteRole",
+    input: Schemas.DeleteRoleRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.DeleteConflictException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const deleteRolePermissionsBoundaryOperation = queryOperation({
+    name: "DeleteRolePermissionsBoundary",
+    input: Schemas.DeleteRolePermissionsBoundaryRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const deleteRolePolicyOperation = queryOperation({
+    name: "DeleteRolePolicy",
+    input: Schemas.DeleteRolePolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const deleteSAMLProviderOperation = queryOperation({
+    name: "DeleteSAMLProvider",
+    input: Schemas.DeleteSAMLProviderRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteSSHPublicKeyOperation = queryOperation({
+    name: "DeleteSSHPublicKey",
+    input: Schemas.DeleteSSHPublicKeyRequest,
+    output: Fx.Schema.Void,
+    errors: [iamErrors.NoSuchEntityException],
+  } as const);
+  const deleteServerCertificateOperation = queryOperation({
+    name: "DeleteServerCertificate",
+    input: Schemas.DeleteServerCertificateRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.DeleteConflictException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteServiceLinkedRoleOperation = queryOperation({
+    name: "DeleteServiceLinkedRole",
+    input: Schemas.DeleteServiceLinkedRoleRequest,
+    output: Schemas.DeleteServiceLinkedRoleResponse,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteServiceSpecificCredentialOperation = queryOperation({
+    name: "DeleteServiceSpecificCredential",
+    input: Schemas.DeleteServiceSpecificCredentialRequest,
+    output: Fx.Schema.Void,
+    errors: [iamErrors.NoSuchEntityException],
+  } as const);
+  const deleteSigningCertificateOperation = queryOperation({
+    name: "DeleteSigningCertificate",
+    input: Schemas.DeleteSigningCertificateRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteUserOperation = queryOperation({
+    name: "DeleteUser",
+    input: Schemas.DeleteUserRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.DeleteConflictException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteUserPermissionsBoundaryOperation = queryOperation({
+    name: "DeleteUserPermissionsBoundary",
+    input: Schemas.DeleteUserPermissionsBoundaryRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteUserPolicyOperation = queryOperation({
+    name: "DeleteUserPolicy",
+    input: Schemas.DeleteUserPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const deleteVirtualMFADeviceOperation = queryOperation({
+    name: "DeleteVirtualMFADevice",
+    input: Schemas.DeleteVirtualMFADeviceRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.DeleteConflictException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const detachGroupPolicyOperation = queryOperation({
+    name: "DetachGroupPolicy",
+    input: Schemas.DetachGroupPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const detachRolePolicyOperation = queryOperation({
+    name: "DetachRolePolicy",
+    input: Schemas.DetachRolePolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const detachUserPolicyOperation = queryOperation({
+    name: "DetachUserPolicy",
+    input: Schemas.DetachUserPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const disableOrganizationsRootCredentialsManagementOperation = queryOperation(
+    {
+      name: "DisableOrganizationsRootCredentialsManagement",
+      input: Schemas.DisableOrganizationsRootCredentialsManagementRequest,
+      output: Schemas.DisableOrganizationsRootCredentialsManagementResponse,
+      errors: [
+        iamErrors.AccountNotManagementOrDelegatedAdministratorException,
+        iamErrors.OrganizationNotFoundException,
+        iamErrors.OrganizationNotInAllFeaturesModeException,
+        iamErrors.ServiceAccessNotEnabledException,
+      ],
+    } as const,
+  );
+  const disableOrganizationsRootSessionsOperation = queryOperation({
+    name: "DisableOrganizationsRootSessions",
+    input: Schemas.DisableOrganizationsRootSessionsRequest,
+    output: Schemas.DisableOrganizationsRootSessionsResponse,
+    errors: [
+      iamErrors.AccountNotManagementOrDelegatedAdministratorException,
+      iamErrors.OrganizationNotFoundException,
+      iamErrors.OrganizationNotInAllFeaturesModeException,
+      iamErrors.ServiceAccessNotEnabledException,
+    ],
+  } as const);
+  const disableOutboundWebIdentityFederationOperation = queryOperation({
+    name: "DisableOutboundWebIdentityFederation",
+    input: Schemas.Unit,
+    output: Fx.Schema.Void,
+    errors: [iamErrors.FeatureDisabledException],
+  } as const);
+  const enableMFADeviceOperation = queryOperation({
+    name: "EnableMFADevice",
+    input: Schemas.EnableMFADeviceRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.EntityTemporarilyUnmodifiableException,
+      iamErrors.InvalidAuthenticationCodeException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const enableOrganizationsRootCredentialsManagementOperation = queryOperation({
+    name: "EnableOrganizationsRootCredentialsManagement",
+    input: Schemas.EnableOrganizationsRootCredentialsManagementRequest,
+    output: Schemas.EnableOrganizationsRootCredentialsManagementResponse,
+    errors: [
+      iamErrors.AccountNotManagementOrDelegatedAdministratorException,
+      iamErrors.CallerIsNotManagementAccountException,
+      iamErrors.OrganizationNotFoundException,
+      iamErrors.OrganizationNotInAllFeaturesModeException,
+      iamErrors.ServiceAccessNotEnabledException,
+    ],
+  } as const);
+  const enableOrganizationsRootSessionsOperation = queryOperation({
+    name: "EnableOrganizationsRootSessions",
+    input: Schemas.EnableOrganizationsRootSessionsRequest,
+    output: Schemas.EnableOrganizationsRootSessionsResponse,
+    errors: [
+      iamErrors.AccountNotManagementOrDelegatedAdministratorException,
+      iamErrors.CallerIsNotManagementAccountException,
+      iamErrors.OrganizationNotFoundException,
+      iamErrors.OrganizationNotInAllFeaturesModeException,
+      iamErrors.ServiceAccessNotEnabledException,
+    ],
+  } as const);
+  const enableOutboundWebIdentityFederationOperation = queryOperation({
+    name: "EnableOutboundWebIdentityFederation",
+    input: Schemas.Unit,
+    output: Schemas.EnableOutboundWebIdentityFederationResponse,
+    errors: [iamErrors.FeatureEnabledException],
+  } as const);
+  const generateCredentialReportOperation = queryOperation({
+    name: "GenerateCredentialReport",
+    input: Schemas.Unit,
+    output: Schemas.GenerateCredentialReportResponse,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const generateOrganizationsAccessReportOperation = queryOperation({
+    name: "GenerateOrganizationsAccessReport",
+    input: Schemas.GenerateOrganizationsAccessReportRequest,
+    output: Schemas.GenerateOrganizationsAccessReportResponse,
+    errors: [iamErrors.ReportGenerationLimitExceededException],
+  } as const);
+  const generateServiceLastAccessedDetailsOperation = queryOperation({
+    name: "GenerateServiceLastAccessedDetails",
+    input: Schemas.GenerateServiceLastAccessedDetailsRequest,
+    output: Schemas.GenerateServiceLastAccessedDetailsResponse,
+    errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
+  } as const);
+  const getAccessKeyLastUsedOperation = queryOperation({
+    name: "GetAccessKeyLastUsed",
+    input: Schemas.GetAccessKeyLastUsedRequest,
+    output: Schemas.GetAccessKeyLastUsedResponse,
+    errors: [],
+  } as const);
+  const getAccountAuthorizationDetailsOperation = queryOperation({
+    name: "GetAccountAuthorizationDetails",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.GetAccountAuthorizationDetailsRequest,
+    output: Schemas.GetAccountAuthorizationDetailsResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const getAccountPasswordPolicyOperation = queryOperation({
+    name: "GetAccountPasswordPolicy",
+    input: Schemas.Unit,
+    output: Schemas.GetAccountPasswordPolicyResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getAccountPropertiesOperation = queryOperation({
+    name: "GetAccountProperties",
+    input: Schemas.GetAccountPropertiesRequest,
+    output: Schemas.GetAccountPropertiesResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getAccountSummaryOperation = queryOperation({
+    name: "GetAccountSummary",
+    input: Schemas.Unit,
+    output: Schemas.GetAccountSummaryResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const getContextKeysForCustomPolicyOperation = queryOperation({
+    name: "GetContextKeysForCustomPolicy",
+    input: Schemas.GetContextKeysForCustomPolicyRequest,
+    output: Schemas.GetContextKeysForPolicyResponse,
+    errors: [iamErrors.InvalidInputException],
+  } as const);
+  const getContextKeysForPrincipalPolicyOperation = queryOperation({
+    name: "GetContextKeysForPrincipalPolicy",
+    input: Schemas.GetContextKeysForPrincipalPolicyRequest,
+    output: Schemas.GetContextKeysForPolicyResponse,
+    errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
+  } as const);
+  const getCredentialReportOperation = queryOperation({
+    name: "GetCredentialReport",
+    input: Schemas.Unit,
+    output: Schemas.GetCredentialReportResponse,
+    errors: [
+      iamErrors.CredentialReportExpiredException,
+      iamErrors.CredentialReportNotPresentException,
+      iamErrors.CredentialReportNotReadyException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getDelegationRequestOperation = queryOperation({
+    name: "GetDelegationRequest",
+    input: Schemas.GetDelegationRequestRequest,
+    output: Schemas.GetDelegationRequestResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getGroupOperation = queryOperation({
+    name: "GetGroup",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.GetGroupRequest,
+    output: Schemas.GetGroupResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getGroupPolicyOperation = queryOperation({
+    name: "GetGroupPolicy",
+    input: Schemas.GetGroupPolicyRequest,
+    output: Schemas.GetGroupPolicyResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getHumanReadableSummaryOperation = queryOperation({
+    name: "GetHumanReadableSummary",
+    input: Schemas.GetHumanReadableSummaryRequest,
+    output: Schemas.GetHumanReadableSummaryResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getInstanceProfileOperation = queryOperation({
+    name: "GetInstanceProfile",
+    input: Schemas.GetInstanceProfileRequest,
+    output: Schemas.GetInstanceProfileResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getLoginProfileOperation = queryOperation({
+    name: "GetLoginProfile",
+    input: Schemas.GetLoginProfileRequest,
+    output: Schemas.GetLoginProfileResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getMFADeviceOperation = queryOperation({
+    name: "GetMFADevice",
+    input: Schemas.GetMFADeviceRequest,
+    output: Schemas.GetMFADeviceResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getOpenIDConnectProviderOperation = queryOperation({
+    name: "GetOpenIDConnectProvider",
+    input: Schemas.GetOpenIDConnectProviderRequest,
+    output: Schemas.GetOpenIDConnectProviderResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getOrganizationsAccessReportOperation = queryOperation({
+    name: "GetOrganizationsAccessReport",
+    input: Schemas.GetOrganizationsAccessReportRequest,
+    output: Schemas.GetOrganizationsAccessReportResponse,
+    errors: [iamErrors.NoSuchEntityException],
+  } as const);
+  const getOutboundWebIdentityFederationInfoOperation = queryOperation({
+    name: "GetOutboundWebIdentityFederationInfo",
+    input: Schemas.Unit,
+    output: Schemas.GetOutboundWebIdentityFederationInfoResponse,
+    errors: [iamErrors.FeatureDisabledException],
+  } as const);
+  const getPolicyOperation = queryOperation({
+    name: "GetPolicy",
+    input: Schemas.GetPolicyRequest,
+    output: Schemas.GetPolicyResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getPolicyVersionOperation = queryOperation({
+    name: "GetPolicyVersion",
+    input: Schemas.GetPolicyVersionRequest,
+    output: Schemas.GetPolicyVersionResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getRoleOperation = queryOperation({
+    name: "GetRole",
+    input: Schemas.GetRoleRequest,
+    output: Schemas.GetRoleResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getRolePolicyOperation = queryOperation({
+    name: "GetRolePolicy",
+    input: Schemas.GetRolePolicyRequest,
+    output: Schemas.GetRolePolicyResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getRoleTemplateVersionOperation = queryOperation({
+    name: "GetRoleTemplateVersion",
+    input: Schemas.GetRoleTemplateVersionRequest,
+    output: Schemas.GetRoleTemplateVersionResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getSAMLProviderOperation = queryOperation({
+    name: "GetSAMLProvider",
+    input: Schemas.GetSAMLProviderRequest,
+    output: Schemas.GetSAMLProviderResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getSSHPublicKeyOperation = queryOperation({
+    name: "GetSSHPublicKey",
+    input: Schemas.GetSSHPublicKeyRequest,
+    output: Schemas.GetSSHPublicKeyResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.UnrecognizedPublicKeyEncodingException,
+    ],
+  } as const);
+  const getServerCertificateOperation = queryOperation({
+    name: "GetServerCertificate",
+    input: Schemas.GetServerCertificateRequest,
+    output: Schemas.GetServerCertificateResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getServiceLastAccessedDetailsOperation = queryOperation({
+    name: "GetServiceLastAccessedDetails",
+    input: Schemas.GetServiceLastAccessedDetailsRequest,
+    output: Schemas.GetServiceLastAccessedDetailsResponse,
+    errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
+  } as const);
+  const getServiceLastAccessedDetailsWithEntitiesOperation = queryOperation({
+    name: "GetServiceLastAccessedDetailsWithEntities",
+    input: Schemas.GetServiceLastAccessedDetailsWithEntitiesRequest,
+    output: Schemas.GetServiceLastAccessedDetailsWithEntitiesResponse,
+    errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
+  } as const);
+  const getServiceLinkedRoleDeletionStatusOperation = queryOperation({
+    name: "GetServiceLinkedRoleDeletionStatus",
+    input: Schemas.GetServiceLinkedRoleDeletionStatusRequest,
+    output: Schemas.GetServiceLinkedRoleDeletionStatusResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getUserOperation = queryOperation({
+    name: "GetUser",
+    input: Schemas.GetUserRequest,
+    output: Schemas.GetUserResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const getUserPolicyOperation = queryOperation({
+    name: "GetUserPolicy",
+    input: Schemas.GetUserPolicyRequest,
+    output: Schemas.GetUserPolicyResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listAccessKeysOperation = queryOperation({
+    name: "ListAccessKeys",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListAccessKeysRequest,
+    output: Schemas.ListAccessKeysResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listAccountAliasesOperation = queryOperation({
+    name: "ListAccountAliases",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListAccountAliasesRequest,
+    output: Schemas.ListAccountAliasesResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listAttachedGroupPoliciesOperation = queryOperation({
+    name: "ListAttachedGroupPolicies",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListAttachedGroupPoliciesRequest,
+    output: Schemas.ListAttachedGroupPoliciesResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listAttachedRolePoliciesOperation = queryOperation({
+    name: "ListAttachedRolePolicies",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListAttachedRolePoliciesRequest,
+    output: Schemas.ListAttachedRolePoliciesResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listAttachedUserPoliciesOperation = queryOperation({
+    name: "ListAttachedUserPolicies",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListAttachedUserPoliciesRequest,
+    output: Schemas.ListAttachedUserPoliciesResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listDelegationRequestsOperation = queryOperation({
+    name: "ListDelegationRequests",
+    input: Schemas.ListDelegationRequestsRequest,
+    output: Schemas.ListDelegationRequestsResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listEntitiesForPolicyOperation = queryOperation({
+    name: "ListEntitiesForPolicy",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListEntitiesForPolicyRequest,
+    output: Schemas.ListEntitiesForPolicyResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listGroupPoliciesOperation = queryOperation({
+    name: "ListGroupPolicies",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListGroupPoliciesRequest,
+    output: Schemas.ListGroupPoliciesResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listGroupsOperation = queryOperation({
+    name: "ListGroups",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListGroupsRequest,
+    output: Schemas.ListGroupsResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listGroupsForUserOperation = queryOperation({
+    name: "ListGroupsForUser",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListGroupsForUserRequest,
+    output: Schemas.ListGroupsForUserResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listInstanceProfileTagsOperation = queryOperation({
+    name: "ListInstanceProfileTags",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListInstanceProfileTagsRequest,
+    output: Schemas.ListInstanceProfileTagsResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listInstanceProfilesOperation = queryOperation({
+    name: "ListInstanceProfiles",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListInstanceProfilesRequest,
+    output: Schemas.ListInstanceProfilesResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listInstanceProfilesForRoleOperation = queryOperation({
+    name: "ListInstanceProfilesForRole",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListInstanceProfilesForRoleRequest,
+    output: Schemas.ListInstanceProfilesForRoleResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listMFADeviceTagsOperation = queryOperation({
+    name: "ListMFADeviceTags",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListMFADeviceTagsRequest,
+    output: Schemas.ListMFADeviceTagsResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listMFADevicesOperation = queryOperation({
+    name: "ListMFADevices",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListMFADevicesRequest,
+    output: Schemas.ListMFADevicesResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listOpenIDConnectProviderTagsOperation = queryOperation({
+    name: "ListOpenIDConnectProviderTags",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListOpenIDConnectProviderTagsRequest,
+    output: Schemas.ListOpenIDConnectProviderTagsResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listOpenIDConnectProvidersOperation = queryOperation({
+    name: "ListOpenIDConnectProviders",
+    input: Schemas.ListOpenIDConnectProvidersRequest,
+    output: Schemas.ListOpenIDConnectProvidersResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listOrganizationsFeaturesOperation = queryOperation({
+    name: "ListOrganizationsFeatures",
+    input: Schemas.ListOrganizationsFeaturesRequest,
+    output: Schemas.ListOrganizationsFeaturesResponse,
+    errors: [
+      iamErrors.AccountNotManagementOrDelegatedAdministratorException,
+      iamErrors.OrganizationNotFoundException,
+      iamErrors.OrganizationNotInAllFeaturesModeException,
+      iamErrors.ServiceAccessNotEnabledException,
+    ],
+  } as const);
+  const listPoliciesOperation = queryOperation({
+    name: "ListPolicies",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListPoliciesRequest,
+    output: Schemas.ListPoliciesResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listPoliciesGrantingServiceAccessOperation = queryOperation({
+    name: "ListPoliciesGrantingServiceAccess",
+    input: Schemas.ListPoliciesGrantingServiceAccessRequest,
+    output: Schemas.ListPoliciesGrantingServiceAccessResponse,
+    errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
+  } as const);
+  const listPolicyTagsOperation = queryOperation({
+    name: "ListPolicyTags",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListPolicyTagsRequest,
+    output: Schemas.ListPolicyTagsResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listPolicyVersionsOperation = queryOperation({
+    name: "ListPolicyVersions",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListPolicyVersionsRequest,
+    output: Schemas.ListPolicyVersionsResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listRolePoliciesOperation = queryOperation({
+    name: "ListRolePolicies",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListRolePoliciesRequest,
+    output: Schemas.ListRolePoliciesResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listRoleTagsOperation = queryOperation({
+    name: "ListRoleTags",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListRoleTagsRequest,
+    output: Schemas.ListRoleTagsResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listRolesOperation = queryOperation({
+    name: "ListRoles",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListRolesRequest,
+    output: Schemas.ListRolesResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listSAMLProviderTagsOperation = queryOperation({
+    name: "ListSAMLProviderTags",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListSAMLProviderTagsRequest,
+    output: Schemas.ListSAMLProviderTagsResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listSAMLProvidersOperation = queryOperation({
+    name: "ListSAMLProviders",
+    input: Schemas.ListSAMLProvidersRequest,
+    output: Schemas.ListSAMLProvidersResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listSSHPublicKeysOperation = queryOperation({
+    name: "ListSSHPublicKeys",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListSSHPublicKeysRequest,
+    output: Schemas.ListSSHPublicKeysResponse,
+    errors: [iamErrors.NoSuchEntityException],
+  } as const);
+  const listServerCertificateTagsOperation = queryOperation({
+    name: "ListServerCertificateTags",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListServerCertificateTagsRequest,
+    output: Schemas.ListServerCertificateTagsResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listServerCertificatesOperation = queryOperation({
+    name: "ListServerCertificates",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListServerCertificatesRequest,
+    output: Schemas.ListServerCertificatesResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listServiceSpecificCredentialsOperation = queryOperation({
+    name: "ListServiceSpecificCredentials",
+    input: Schemas.ListServiceSpecificCredentialsRequest,
+    output: Schemas.ListServiceSpecificCredentialsResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceNotSupportedException,
+    ],
+  } as const);
+  const listSigningCertificatesOperation = queryOperation({
+    name: "ListSigningCertificates",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListSigningCertificatesRequest,
+    output: Schemas.ListSigningCertificatesResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listUserPoliciesOperation = queryOperation({
+    name: "ListUserPolicies",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListUserPoliciesRequest,
+    output: Schemas.ListUserPoliciesResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listUserTagsOperation = queryOperation({
+    name: "ListUserTags",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListUserTagsRequest,
+    output: Schemas.ListUserTagsResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const listUsersOperation = queryOperation({
+    name: "ListUsers",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListUsersRequest,
+    output: Schemas.ListUsersResponse,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const listVirtualMFADevicesOperation = queryOperation({
+    name: "ListVirtualMFADevices",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.ListVirtualMFADevicesRequest,
+    output: Schemas.ListVirtualMFADevicesResponse,
+    errors: [],
+  } as const);
+  const putAccountPropertiesOperation = queryOperation({
+    name: "PutAccountProperties",
+    input: Schemas.PutAccountPropertiesRequest,
+    output: Schemas.PutAccountPropertiesResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const putGroupPolicyOperation = queryOperation({
+    name: "PutGroupPolicy",
+    input: Schemas.PutGroupPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const putRolePermissionsBoundaryOperation = queryOperation({
+    name: "PutRolePermissionsBoundary",
+    input: Schemas.PutRolePermissionsBoundaryRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PolicyNotAttachableException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const putRolePolicyOperation = queryOperation({
+    name: "PutRolePolicy",
+    input: Schemas.PutRolePolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const putUserPermissionsBoundaryOperation = queryOperation({
+    name: "PutUserPermissionsBoundary",
+    input: Schemas.PutUserPermissionsBoundaryRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PolicyNotAttachableException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const putUserPolicyOperation = queryOperation({
+    name: "PutUserPolicy",
+    input: Schemas.PutUserPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const rejectDelegationRequestOperation = queryOperation({
+    name: "RejectDelegationRequest",
+    input: Schemas.RejectDelegationRequestRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const removeClientIDFromOpenIDConnectProviderOperation = queryOperation({
+    name: "RemoveClientIDFromOpenIDConnectProvider",
+    input: Schemas.RemoveClientIDFromOpenIDConnectProviderRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const removeRoleFromInstanceProfileOperation = queryOperation({
+    name: "RemoveRoleFromInstanceProfile",
+    input: Schemas.RemoveRoleFromInstanceProfileRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const removeUserFromGroupOperation = queryOperation({
+    name: "RemoveUserFromGroup",
+    input: Schemas.RemoveUserFromGroupRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const resetServiceSpecificCredentialOperation = queryOperation({
+    name: "ResetServiceSpecificCredential",
+    input: Schemas.ResetServiceSpecificCredentialRequest,
+    output: Schemas.ResetServiceSpecificCredentialResponse,
+    errors: [iamErrors.NoSuchEntityException],
+  } as const);
+  const resyncMFADeviceOperation = queryOperation({
+    name: "ResyncMFADevice",
+    input: Schemas.ResyncMFADeviceRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidAuthenticationCodeException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const sendDelegationTokenOperation = queryOperation({
+    name: "SendDelegationToken",
+    input: Schemas.SendDelegationTokenRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const setDefaultPolicyVersionOperation = queryOperation({
+    name: "SetDefaultPolicyVersion",
+    input: Schemas.SetDefaultPolicyVersionRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const setSecurityTokenServicePreferencesOperation = queryOperation({
+    name: "SetSecurityTokenServicePreferences",
+    input: Schemas.SetSecurityTokenServicePreferencesRequest,
+    output: Fx.Schema.Void,
+    errors: [iamErrors.ServiceFailureException],
+  } as const);
+  const simulateCustomPolicyOperation = queryOperation({
+    name: "SimulateCustomPolicy",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.SimulateCustomPolicyRequest,
+    output: Schemas.SimulatePolicyResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.PolicyEvaluationException,
+    ],
+  } as const);
+  const simulatePrincipalPolicyOperation = queryOperation({
+    name: "SimulatePrincipalPolicy",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "Marker",
+    },
+    input: Schemas.SimulatePrincipalPolicyRequest,
+    output: Schemas.SimulatePolicyResponse,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PolicyEvaluationException,
+    ],
+  } as const);
+  const tagInstanceProfileOperation = queryOperation({
+    name: "TagInstanceProfile",
+    input: Schemas.TagInstanceProfileRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const tagMFADeviceOperation = queryOperation({
+    name: "TagMFADevice",
+    input: Schemas.TagMFADeviceRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const tagOpenIDConnectProviderOperation = queryOperation({
+    name: "TagOpenIDConnectProvider",
+    input: Schemas.TagOpenIDConnectProviderRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const tagPolicyOperation = queryOperation({
+    name: "TagPolicy",
+    input: Schemas.TagPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const tagRoleOperation = queryOperation({
+    name: "TagRole",
+    input: Schemas.TagRoleRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const tagSAMLProviderOperation = queryOperation({
+    name: "TagSAMLProvider",
+    input: Schemas.TagSAMLProviderRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const tagServerCertificateOperation = queryOperation({
+    name: "TagServerCertificate",
+    input: Schemas.TagServerCertificateRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const tagUserOperation = queryOperation({
+    name: "TagUser",
+    input: Schemas.TagUserRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const untagInstanceProfileOperation = queryOperation({
+    name: "UntagInstanceProfile",
+    input: Schemas.UntagInstanceProfileRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const untagMFADeviceOperation = queryOperation({
+    name: "UntagMFADevice",
+    input: Schemas.UntagMFADeviceRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const untagOpenIDConnectProviderOperation = queryOperation({
+    name: "UntagOpenIDConnectProvider",
+    input: Schemas.UntagOpenIDConnectProviderRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const untagPolicyOperation = queryOperation({
+    name: "UntagPolicy",
+    input: Schemas.UntagPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const untagRoleOperation = queryOperation({
+    name: "UntagRole",
+    input: Schemas.UntagRoleRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const untagSAMLProviderOperation = queryOperation({
+    name: "UntagSAMLProvider",
+    input: Schemas.UntagSAMLProviderRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const untagServerCertificateOperation = queryOperation({
+    name: "UntagServerCertificate",
+    input: Schemas.UntagServerCertificateRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const untagUserOperation = queryOperation({
+    name: "UntagUser",
+    input: Schemas.UntagUserRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateAccessKeyOperation = queryOperation({
+    name: "UpdateAccessKey",
+    input: Schemas.UpdateAccessKeyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateAccountPasswordPolicyOperation = queryOperation({
+    name: "UpdateAccountPasswordPolicy",
+    input: Schemas.UpdateAccountPasswordPolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateAssumeRolePolicyOperation = queryOperation({
+    name: "UpdateAssumeRolePolicy",
+    input: Schemas.UpdateAssumeRolePolicyRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedPolicyDocumentException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const updateDelegationRequestOperation = queryOperation({
+    name: "UpdateDelegationRequest",
+    input: Schemas.UpdateDelegationRequestRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateGroupOperation = queryOperation({
+    name: "UpdateGroup",
+    input: Schemas.UpdateGroupRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateLoginProfileOperation = queryOperation({
+    name: "UpdateLoginProfile",
+    input: Schemas.UpdateLoginProfileRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.EntityTemporarilyUnmodifiableException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.PasswordPolicyViolationException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateOpenIDConnectProviderThumbprintOperation = queryOperation({
+    name: "UpdateOpenIDConnectProviderThumbprint",
+    input: Schemas.UpdateOpenIDConnectProviderThumbprintRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateRoleOperation = queryOperation({
+    name: "UpdateRole",
+    input: Schemas.UpdateRoleRequest,
+    output: Schemas.UpdateRoleResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const updateRoleDescriptionOperation = queryOperation({
+    name: "UpdateRoleDescription",
+    input: Schemas.UpdateRoleDescriptionRequest,
+    output: Schemas.UpdateRoleDescriptionResponse,
+    errors: [
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+      iamErrors.UnmodifiableEntityException,
+    ],
+  } as const);
+  const updateSAMLProviderOperation = queryOperation({
+    name: "UpdateSAMLProvider",
+    input: Schemas.UpdateSAMLProviderRequest,
+    output: Schemas.UpdateSAMLProviderResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateSSHPublicKeyOperation = queryOperation({
+    name: "UpdateSSHPublicKey",
+    input: Schemas.UpdateSSHPublicKeyRequest,
+    output: Fx.Schema.Void,
+    errors: [iamErrors.InvalidInputException, iamErrors.NoSuchEntityException],
+  } as const);
+  const updateServerCertificateOperation = queryOperation({
+    name: "UpdateServerCertificate",
+    input: Schemas.UpdateServerCertificateRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateServiceSpecificCredentialOperation = queryOperation({
+    name: "UpdateServiceSpecificCredential",
+    input: Schemas.UpdateServiceSpecificCredentialRequest,
+    output: Fx.Schema.Void,
+    errors: [iamErrors.NoSuchEntityException],
+  } as const);
+  const updateSigningCertificateOperation = queryOperation({
+    name: "UpdateSigningCertificate",
+    input: Schemas.UpdateSigningCertificateRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.InvalidInputException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const updateUserOperation = queryOperation({
+    name: "UpdateUser",
+    input: Schemas.UpdateUserRequest,
+    output: Fx.Schema.Void,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.EntityTemporarilyUnmodifiableException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const uploadSSHPublicKeyOperation = queryOperation({
+    name: "UploadSSHPublicKey",
+    input: Schemas.UploadSSHPublicKeyRequest,
+    output: Schemas.UploadSSHPublicKeyResponse,
+    errors: [
+      iamErrors.DuplicateSSHPublicKeyException,
+      iamErrors.InvalidPublicKeyException,
+      iamErrors.LimitExceededException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.UnrecognizedPublicKeyEncodingException,
+    ],
+  } as const);
+  const uploadServerCertificateOperation = queryOperation({
+    name: "UploadServerCertificate",
+    input: Schemas.UploadServerCertificateRequest,
+    output: Schemas.UploadServerCertificateResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidInputException,
+      iamErrors.KeyPairMismatchException,
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedCertificateException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
+  const uploadSigningCertificateOperation = queryOperation({
+    name: "UploadSigningCertificate",
+    input: Schemas.UploadSigningCertificateRequest,
+    output: Schemas.UploadSigningCertificateResponse,
+    errors: [
+      iamErrors.ConcurrentModificationException,
+      iamErrors.DuplicateCertificateException,
+      iamErrors.EntityAlreadyExistsException,
+      iamErrors.InvalidCertificateException,
+      iamErrors.LimitExceededException,
+      iamErrors.MalformedCertificateException,
+      iamErrors.NoSuchEntityException,
+      iamErrors.ServiceFailureException,
+    ],
+  } as const);
   return {
     /** Accepts a delegation request, granting the requested temporary access. Success means AWS accepted the request. */
     acceptDelegationRequest: bindOperation(acceptDelegationRequestOperation),

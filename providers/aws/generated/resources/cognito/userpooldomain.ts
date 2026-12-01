@@ -36,13 +36,23 @@ const RoutingType = Schema.Struct({
   Failover: Schema.optionalKey(FailoverType),
 }).annotate({ identifier: "RoutingType" });
 
-export interface AWSUserPoolDomainProps {
+interface ResourceInputProperties {
   readonly UserPoolId: string;
   readonly Domain: string;
   readonly CustomDomainConfig?: CustomDomainConfigType;
   readonly ManagedLoginVersion?: number;
   readonly Routing?: RoutingType;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  UserPoolId: Schema.String,
+  Domain: Schema.String,
+  CustomDomainConfig: Schema.optionalKey(CustomDomainConfigType),
+  ManagedLoginVersion: Schema.optionalKey(Schema.Int),
+  Routing: Schema.optionalKey(RoutingType),
+});
+
+export type AWSUserPoolDomainProps = ResourceInputProperties;
 
 export const AWSUserPoolDomainResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -59,13 +69,7 @@ export const AWSUserPoolDomainResourceSchema =
   });
 
 export const AWSUserPoolDomainPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    UserPoolId: Schema.String,
-    Domain: Schema.String,
-    CustomDomainConfig: Schema.optionalKey(CustomDomainConfigType),
-    ManagedLoginVersion: Schema.optionalKey(Schema.Int),
-    Routing: Schema.optionalKey(RoutingType),
-  }),
+  ResourceInputProperties,
   AWSUserPoolDomainResourceSchema,
 );
 
@@ -81,21 +85,9 @@ export const AWSUserPoolDomainOutputsSchema = Schema.Struct({
   Domain: Schema.String,
 });
 
-export interface AWSUserPoolDomainRequest {
-  readonly UserPoolId: string;
-  readonly Domain: string;
-  readonly CustomDomainConfig?: CustomDomainConfigType;
-  readonly ManagedLoginVersion?: number;
-  readonly Routing?: RoutingType;
-}
+export type AWSUserPoolDomainRequest = ResourceInputProperties;
 
-export const AWSUserPoolDomainRequestSchema = Schema.Struct({
-  UserPoolId: Schema.String,
-  Domain: Schema.String,
-  CustomDomainConfig: Schema.optionalKey(CustomDomainConfigType),
-  ManagedLoginVersion: Schema.optionalKey(Schema.Int),
-  Routing: Schema.optionalKey(RoutingType),
-});
+export const AWSUserPoolDomainRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSUserPoolDomainRelationshipIssues array lists inputs that can use several outputs

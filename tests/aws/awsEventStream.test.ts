@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
-import { expect, layer } from "@effect/vitest";
-import { AwsClient, awsClientLayer } from "@nomoss/aws";
+import { expect, it, layer } from "@effect/vitest";
+import { awsClientLayer } from "@nomoss/aws";
 import {
   AwsCredentials,
   AwsRegion,
@@ -8,16 +8,12 @@ import {
   awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
 import { AwsEventStream } from "@nomoss/aws/event-stream";
-import {
-  AwsRegionName,
-  type AwsRestXmlStreamOperation,
-  AwsServiceError,
-} from "@nomoss/aws/model";
-import { s3Service } from "@nomoss/aws/s3";
+import { AwsRegionName, AwsServiceError } from "@nomoss/aws/model";
+import { makeS3Client } from "@nomoss/aws/s3";
+import { s3Service } from "@nomoss/aws/s3/service";
 import { EventStreamCodec } from "@smithy/core/event-streams";
 import { Effect, Layer, Option, Ref, Schema, Stream } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import { HttpApiSchema } from "effect/http-api";
 
 const codec = new EventStreamCodec(
   (bytes) => new TextDecoder().decode(bytes),
@@ -43,31 +39,14 @@ const rejected = codec.encode({
   body: new Uint8Array(),
 });
 
-const selectionInput = Schema.Struct({
-  Bucket: Schema.String,
-  Key: Schema.String,
-});
-
-const selectObjectContent = {
-  name: "SelectObjectContent",
-  method: "POST",
-  path: "/{Bucket}/{Key}",
-  headers: {},
-  errors: [],
-  idempotencyTokens: [],
-  pagination: {},
-  input: selectionInput,
-  requestFields: { params: selectionInput },
-  output: HttpApiSchema.StreamUint8Array({
-    contentType: "application/vnd.amazon.eventstream",
-  }),
-  restXml: {
-    status: 200,
-    body: false,
-    successBody: "stream",
-    query: { select: "", "select-type": "2" },
-  },
-} satisfies AwsRestXmlStreamOperation;
+const selectionInput = {
+  Bucket: "reports",
+  Key: "inventory.csv",
+  Expression: "SELECT * FROM S3Object",
+  ExpressionType: "SQL",
+  InputSerialization: { CSV: {} },
+  OutputSerialization: { CSV: {} },
+} as const;
 
 const selection = HttpClientRequest.post(
   "https://s3.us-west-2.amazonaws.com/reports/inventory.csv?select&select-type=2",
@@ -107,46 +86,12 @@ const readSelection = Effect.fnUntraced(function* (
 
   return reader.read(
     s3Service,
-    selectObjectContent,
+    "SelectObjectContent",
     eventResponse(selection, body),
   );
 }, Stream.unwrap);
 
 layer(AwsEventStream.layer)("Amazon Event Stream", (it) => {
-  it.effect(
-    "An import keeps complete records when the service rejects later messages",
-    () =>
-      Effect.gen(function* () {
-        const received = yield* Ref.make("");
-
-        const reply = Buffer.concat([records, rejected]);
-        const split = records.byteLength - 2;
-
-        const failure = yield* readSelection(
-          Stream.make(
-            reply.subarray(0, 2),
-            reply.subarray(2, split),
-            reply.subarray(split),
-          ),
-        ).pipe(
-          Stream.runForEach(({ payload }) =>
-            Ref.set(received, new TextDecoder().decode(payload)),
-          ),
-          Effect.flip,
-        );
-
-        expect(yield* Ref.get(received)).toBe("SKU-001\n");
-        expect(AwsServiceError.hasCode("InternalError")(failure)).toBe(true);
-        expect(failure).toMatchObject({
-          statusCode: 200,
-          operation: "SelectObjectContent",
-          requestId: "inventory-17",
-          message: "Query interrupted",
-          retryable: false,
-        });
-      }),
-  );
-
   it.effect(
     "An import sees a decoding failure when the response cuts off the next message",
     () =>
@@ -246,50 +191,132 @@ layer(AwsEventStream.layer)("Amazon Event Stream", (it) => {
         expect(yield* Ref.get(released)).toBe(true);
       }),
   );
-
-  it.effect(
-    "Taking one inventory record closes the AWS query response before the server finishes",
-    () =>
-      Effect.gen(function* () {
-        const responseSignal = yield* Ref.make(Option.none<AbortSignal>());
-
-        const http = HttpClient.make((request, _, signal) =>
-          Effect.gen(function* () {
-            yield* Ref.set(responseSignal, Option.some(signal));
-
-            const unfinishedBody = new ReadableStream<Uint8Array>({
-              start: (controller) => controller.enqueue(records),
-            });
-
-            return eventResponse(request, unfinishedBody);
-          }),
-        );
-
-        const preview = yield* AwsClient.use((client) =>
-          client
-            .bindEventStreamOperation(s3Service)(selectObjectContent)({
-              Bucket: "reports",
-              Key: "inventory.csv",
-            })
-            .pipe(Stream.runHead),
-        ).pipe(
-          Effect.provide(
-            Layer.provide(awsClientLayer, [
-              inventoryConfiguration,
-              Layer.succeed(HttpClient.HttpClient, http),
-            ]),
-          ),
-        );
-
-        expect(preview).toEqual(
-          Option.some({ eventType: "Records", payload: csvRow }),
-        );
-        expect(
-          Option.exists(
-            yield* Ref.get(responseSignal),
-            (signal) => signal.aborted,
-          ),
-        ).toBe(true);
-      }),
-  );
 });
+
+const readInventory = (http: HttpClient.HttpClient) =>
+  makeS3Client.pipe(
+    Effect.map(({ selectObjectContent }) =>
+      selectObjectContent(selectionInput),
+    ),
+    Effect.provide(
+      Layer.provide(awsClientLayer, [
+        inventoryConfiguration,
+        Layer.succeed(HttpClient.HttpClient, http),
+      ]),
+    ),
+    Stream.unwrap,
+  );
+
+it.effect(
+  "An S3 selection reports bytes scanned before final bytes returned",
+  () =>
+    Effect.gen(function* () {
+      const event = (name: string, payload: string) =>
+        codec.encode({
+          headers: {
+            ":message-type": { type: "string", value: "event" },
+            ":event-type": { type: "string", value: name },
+          },
+          body: new TextEncoder().encode(payload),
+        });
+
+      const messages = Stream.make(
+        event(
+          "Progress",
+          "<Progress><BytesScanned>12</BytesScanned></Progress>",
+        ),
+        event("Stats", "<Stats><BytesReturned>8</BytesReturned></Stats>"),
+      );
+      const http = HttpClient.make((request) =>
+        messages.pipe(
+          Stream.toReadableStreamEffect<Uint8Array>(),
+          Effect.map((body) => eventResponse(request, body)),
+        ),
+      );
+
+      expect(yield* readInventory(http).pipe(Stream.runCollect)).toEqual([
+        { eventType: "Progress", payload: { BytesScanned: 12 } },
+        { eventType: "Stats", payload: { BytesReturned: 8 } },
+      ]);
+    }),
+);
+
+it.effect(
+  "An import keeps complete records when the service rejects later messages",
+  () =>
+    Effect.gen(function* () {
+      const received = yield* Ref.make("");
+
+      const reply = Buffer.concat([records, rejected]);
+      const split = records.byteLength - 2;
+
+      const http = HttpClient.make((request) =>
+        Stream.make(
+          reply.subarray(0, 2),
+          reply.subarray(2, split),
+          reply.subarray(split),
+        ).pipe(
+          Stream.toReadableStreamEffect<Uint8Array>(),
+          Effect.map((body) => eventResponse(request, body)),
+        ),
+      );
+
+      const failure = yield* readInventory(http).pipe(
+        Stream.runForEach((event) =>
+          Option.liftPredicate(
+            event,
+            (message) => message.eventType === "Records",
+          ).pipe(
+            Option.map(({ payload }) =>
+              Ref.set(received, new TextDecoder().decode(payload)),
+            ),
+            Effect.transposeOption,
+            Effect.asVoid,
+          ),
+        ),
+        Effect.flip,
+      );
+
+      expect(yield* Ref.get(received)).toBe("SKU-001\n");
+      expect(AwsServiceError.hasCode("InternalError")(failure)).toBe(true);
+      expect(failure).toMatchObject({
+        statusCode: 200,
+        operation: "SelectObjectContent",
+        requestId: "inventory-17",
+        message: "Query interrupted",
+        retryable: false,
+      });
+    }),
+);
+
+it.effect(
+  "Taking one inventory record closes the AWS query response before the server finishes",
+  () =>
+    Effect.gen(function* () {
+      const responseSignal = yield* Ref.make(Option.none<AbortSignal>());
+
+      const http = HttpClient.make((request, _, signal) =>
+        Effect.gen(function* () {
+          yield* Ref.set(responseSignal, Option.some(signal));
+
+          const unfinishedBody = new ReadableStream<Uint8Array>({
+            start: (controller) => controller.enqueue(records),
+          });
+
+          return eventResponse(request, unfinishedBody);
+        }),
+      );
+
+      const preview = yield* readInventory(http).pipe(Stream.runHead);
+
+      expect(preview).toEqual(
+        Option.some({ eventType: "Records", payload: csvRow }),
+      );
+      expect(
+        Option.exists(
+          yield* Ref.get(responseSignal),
+          (signal) => signal.aborted,
+        ),
+      ).toBe(true);
+    }),
+);

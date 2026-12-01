@@ -38,9 +38,19 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-export interface AWSInternetGatewayProps {
-  readonly Tags?: ReadonlyArray<Tag>;
+interface ResourceInputProperties {
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  Tags: Schema.optionalKey(
+    Schema.Array(Tag).annotate({
+      description: "Any tags to assign to the internet gateway.",
+    }),
+  ),
+});
+
+export type AWSInternetGatewayProps = ResourceInputProperties;
 
 export const AWSInternetGatewayResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -53,13 +63,7 @@ export const AWSInternetGatewayResourceSchema =
   });
 
 export const AWSInternetGatewayPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "Any tags to assign to the internet gateway.",
-      }),
-    ),
-  }),
+  ResourceInputProperties,
   AWSInternetGatewayResourceSchema,
 );
 
@@ -73,17 +77,9 @@ export const AWSInternetGatewayOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSInternetGatewayRequest {
-  readonly Tags?: ReadonlyArray<Tag>;
-}
+export type AWSInternetGatewayRequest = ResourceInputProperties;
 
-export const AWSInternetGatewayRequestSchema = Schema.Struct({
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "Any tags to assign to the internet gateway.",
-    }),
-  ),
-});
+export const AWSInternetGatewayRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSInternetGatewayRelationshipIssues array lists inputs that can use several outputs

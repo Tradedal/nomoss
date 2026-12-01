@@ -18,10 +18,19 @@ const Certificate = Schema.Struct({
   CertificateArn: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "Certificate" });
 
-export interface AWSListenerCertificateProps {
+interface ResourceInputProperties {
   readonly ListenerArn: string;
-  readonly Certificates: ReadonlyArray<Certificate>;
+  readonly Certificates: globalThis.ReadonlyArray<Certificate>;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  ListenerArn: Schema.String,
+  Certificates: Schema.Array(Certificate).check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  ),
+});
+
+export type AWSListenerCertificateProps = ResourceInputProperties;
 
 export const AWSListenerCertificateResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -38,12 +47,7 @@ export const AWSListenerCertificateResourceSchema =
   });
 
 export const AWSListenerCertificatePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    ListenerArn: Schema.String,
-    Certificates: Schema.Array(Certificate).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  }),
+  ResourceInputProperties,
   AWSListenerCertificateResourceSchema,
 );
 
@@ -55,17 +59,9 @@ export const AWSListenerCertificateOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
 });
 
-export interface AWSListenerCertificateRequest {
-  readonly ListenerArn: string;
-  readonly Certificates: ReadonlyArray<Certificate>;
-}
+export type AWSListenerCertificateRequest = ResourceInputProperties;
 
-export const AWSListenerCertificateRequestSchema = Schema.Struct({
-  ListenerArn: Schema.String,
-  Certificates: Schema.Array(Certificate).check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  ),
-});
+export const AWSListenerCertificateRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSListenerCertificateRelationshipIssues array lists inputs that can use several outputs

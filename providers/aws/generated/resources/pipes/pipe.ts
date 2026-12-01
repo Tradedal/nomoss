@@ -95,11 +95,71 @@ const QueryStringParametersMap = Schema.Record(
     ),
 ).annotate({ identifier: "QueryStringParametersMap" });
 
+interface PipeEnrichmentHttpParameters {
+  readonly PathParameterValues?: globalThis.ReadonlyArray<string>;
+  readonly HeaderParameters?: HeaderParametersMap;
+  readonly QueryStringParameters?: QueryStringParametersMap;
+}
+
+const PipeEnrichmentHttpParameters = Schema.Struct({
+  PathParameterValues: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        }),
+      ),
+    ),
+  ),
+  HeaderParameters: Schema.optionalKey(HeaderParametersMap),
+  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap),
+}).annotate({ identifier: "PipeEnrichmentHttpParameters" });
+
+interface PipeEnrichmentParameters {
+  readonly InputTemplate?: string;
+  readonly HttpParameters?: PipeEnrichmentHttpParameters;
+}
+
+const PipeEnrichmentParameters = Schema.Struct({
+  InputTemplate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(8192).annotate({
+        expected: "a string with at most 8192 code points",
+      }),
+    ),
+  ),
+  HttpParameters: Schema.optionalKey(PipeEnrichmentHttpParameters),
+}).annotate({ identifier: "PipeEnrichmentParameters" });
+
 type S3OutputFormat = "json" | "plain" | "w3c";
 
 const S3OutputFormat = Schema.Literals(["json", "plain", "w3c"]).annotate({
   identifier: "S3OutputFormat",
 });
+
+interface S3LogDestination {
+  readonly BucketName?: string;
+  readonly Prefix?: string;
+  readonly BucketOwner?: string;
+  readonly OutputFormat?: S3OutputFormat;
+}
+
+const S3LogDestination = Schema.Struct({
+  BucketName: Schema.optionalKey(Schema.String),
+  Prefix: Schema.optionalKey(Schema.String),
+  BucketOwner: Schema.optionalKey(Schema.String),
+  OutputFormat: Schema.optionalKey(S3OutputFormat),
+}).annotate({ identifier: "S3LogDestination" });
 
 interface FirehoseLogDestination {
   readonly DeliveryStreamArn?: string;
@@ -173,6 +233,28 @@ const IncludeExecutionDataOption = Schema.Literal("ALL").annotate({
   identifier: "IncludeExecutionDataOption",
 });
 
+interface PipeLogConfiguration {
+  readonly S3LogDestination?: S3LogDestination;
+  readonly FirehoseLogDestination?: FirehoseLogDestination;
+  readonly CloudwatchLogsLogDestination?: CloudwatchLogsLogDestination;
+  readonly Level?: LogLevel;
+  readonly IncludeExecutionData?: globalThis.ReadonlyArray<IncludeExecutionDataOption>;
+}
+
+const PipeLogConfiguration = Schema.Struct({
+  S3LogDestination: Schema.optionalKey(S3LogDestination),
+  FirehoseLogDestination: Schema.optionalKey(FirehoseLogDestination),
+  CloudwatchLogsLogDestination: Schema.optionalKey(
+    CloudwatchLogsLogDestination,
+  ),
+  Level: Schema.optionalKey(LogLevel),
+  IncludeExecutionData: Schema.optionalKey(
+    Schema.Array(IncludeExecutionDataOption).check(
+      Schema.isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+  ),
+}).annotate({ identifier: "PipeLogConfiguration" });
+
 interface Filter {
   readonly Pattern?: string;
 }
@@ -190,6 +272,26 @@ const Filter = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "Filter" });
+
+interface FilterCriteria {
+  readonly Filters?: globalThis.ReadonlyArray<Filter>;
+}
+
+const FilterCriteria = Schema.Struct({
+  Filters: Schema.optionalKey(
+    Schema.Array(Filter)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(5).annotate({
+          expected: "a value with a length of at most 5",
+        }),
+      ),
+  ),
+}).annotate({ identifier: "FilterCriteria" });
 
 interface DeadLetterConfig {
   readonly Arn?:
@@ -261,6 +363,84 @@ const KinesisStreamStartPosition = Schema.Literals([
   "AT_TIMESTAMP",
 ]).annotate({ identifier: "KinesisStreamStartPosition" });
 
+interface PipeSourceKinesisStreamParameters {
+  readonly BatchSize?: number;
+  readonly DeadLetterConfig?: DeadLetterConfig;
+  readonly OnPartialBatchItemFailure?: OnPartialBatchItemFailureStreams;
+  readonly MaximumBatchingWindowInSeconds?: number;
+  readonly MaximumRecordAgeInSeconds?: number;
+  readonly MaximumRetryAttempts?: number;
+  readonly ParallelizationFactor?: number;
+  readonly StartingPosition: KinesisStreamStartPosition;
+  readonly StartingPositionTimestamp?: string;
+}
+
+const PipeSourceKinesisStreamParameters = Schema.Struct({
+  BatchSize: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10000).annotate({
+        expected: "a value less than or equal to 10000",
+      }),
+    ),
+  ),
+  DeadLetterConfig: Schema.optionalKey(DeadLetterConfig),
+  OnPartialBatchItemFailure: Schema.optionalKey(
+    OnPartialBatchItemFailureStreams,
+  ),
+  MaximumBatchingWindowInSeconds: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(300).annotate({
+        expected: "a value less than or equal to 300",
+      }),
+    ),
+  ),
+  MaximumRecordAgeInSeconds: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(-1).annotate({
+        expected: "a value greater than or equal to -1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(604800).annotate({
+        expected: "a value less than or equal to 604800",
+      }),
+    ),
+  ),
+  MaximumRetryAttempts: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(-1).annotate({
+        expected: "a value greater than or equal to -1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10000).annotate({
+        expected: "a value less than or equal to 10000",
+      }),
+    ),
+  ),
+  ParallelizationFactor: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10).annotate({
+        expected: "a value less than or equal to 10",
+      }),
+    ),
+  ),
+  StartingPosition: KinesisStreamStartPosition,
+  StartingPositionTimestamp: Schema.optionalKey(
+    Schema.String.annotate({ format: "date-time" }),
+  ),
+}).annotate({ identifier: "PipeSourceKinesisStreamParameters" });
+
 interface DeadLetterConfig_1 {
   readonly Arn?:
     | ResourceEntity<{
@@ -323,6 +503,80 @@ const DynamoDBStreamStartPosition = Schema.Literals([
   "TRIM_HORIZON",
   "LATEST",
 ]).annotate({ identifier: "DynamoDBStreamStartPosition" });
+
+interface PipeSourceDynamoDBStreamParameters {
+  readonly BatchSize?: number;
+  readonly DeadLetterConfig?: DeadLetterConfig_1;
+  readonly OnPartialBatchItemFailure?: OnPartialBatchItemFailureStreams;
+  readonly MaximumBatchingWindowInSeconds?: number;
+  readonly MaximumRecordAgeInSeconds?: number;
+  readonly MaximumRetryAttempts?: number;
+  readonly ParallelizationFactor?: number;
+  readonly StartingPosition: DynamoDBStreamStartPosition;
+}
+
+const PipeSourceDynamoDBStreamParameters = Schema.Struct({
+  BatchSize: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10000).annotate({
+        expected: "a value less than or equal to 10000",
+      }),
+    ),
+  ),
+  DeadLetterConfig: Schema.optionalKey(DeadLetterConfig_1),
+  OnPartialBatchItemFailure: Schema.optionalKey(
+    OnPartialBatchItemFailureStreams,
+  ),
+  MaximumBatchingWindowInSeconds: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(300).annotate({
+        expected: "a value less than or equal to 300",
+      }),
+    ),
+  ),
+  MaximumRecordAgeInSeconds: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(-1).annotate({
+        expected: "a value greater than or equal to -1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(604800).annotate({
+        expected: "a value less than or equal to 604800",
+      }),
+    ),
+  ),
+  MaximumRetryAttempts: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(-1).annotate({
+        expected: "a value greater than or equal to -1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10000).annotate({
+        expected: "a value less than or equal to 10000",
+      }),
+    ),
+  ),
+  ParallelizationFactor: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10).annotate({
+        expected: "a value less than or equal to 10",
+      }),
+    ),
+  ),
+  StartingPosition: DynamoDBStreamStartPosition,
+}).annotate({ identifier: "PipeSourceDynamoDBStreamParameters" });
 
 interface PipeSourceSqsQueueParameters {
   readonly BatchSize?: number;
@@ -390,6 +644,122 @@ const MQBrokerAccessCredentials = Schema.Union(
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "MQBrokerAccessCredentials" });
+
+interface PipeSourceActiveMQBrokerParameters {
+  readonly Credentials: MQBrokerAccessCredentials;
+  readonly QueueName: string;
+  readonly BatchSize?: number;
+  readonly MaximumBatchingWindowInSeconds?: number;
+}
+
+const PipeSourceActiveMQBrokerParameters = Schema.Struct({
+  Credentials: MQBrokerAccessCredentials,
+  QueueName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(1000).annotate({
+        expected: "a string with at most 1000 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
+        expected: "a string matching the RegExp ^[\\s\\S]*$",
+      }),
+    ),
+  BatchSize: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10000).annotate({
+        expected: "a value less than or equal to 10000",
+      }),
+    ),
+  ),
+  MaximumBatchingWindowInSeconds: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(300).annotate({
+        expected: "a value less than or equal to 300",
+      }),
+    ),
+  ),
+}).annotate({ identifier: "PipeSourceActiveMQBrokerParameters" });
+
+interface PipeSourceRabbitMQBrokerParameters {
+  readonly Credentials: MQBrokerAccessCredentials;
+  readonly QueueName: string;
+  readonly VirtualHost?: string;
+  readonly BatchSize?: number;
+  readonly MaximumBatchingWindowInSeconds?: number;
+}
+
+const PipeSourceRabbitMQBrokerParameters = Schema.Struct({
+  Credentials: MQBrokerAccessCredentials,
+  QueueName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(1000).annotate({
+        expected: "a string with at most 1000 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
+        expected: "a string matching the RegExp ^[\\s\\S]*$",
+      }),
+    ),
+  VirtualHost: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(200).annotate({
+          expected: "a string with at most 200 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
+        }),
+      ),
+  ),
+  BatchSize: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10000).annotate({
+        expected: "a value less than or equal to 10000",
+      }),
+    ),
+  ),
+  MaximumBatchingWindowInSeconds: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(300).annotate({
+        expected: "a value less than or equal to 300",
+      }),
+    ),
+  ),
+}).annotate({ identifier: "PipeSourceRabbitMQBrokerParameters" });
 
 type MSKStartPosition = "TRIM_HORIZON" | "LATEST";
 
@@ -464,6 +834,78 @@ const MSKAccessCredentials = Schema.Union(
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "MSKAccessCredentials" });
+
+interface PipeSourceManagedStreamingKafkaParameters {
+  readonly TopicName: string;
+  readonly StartingPosition?: MSKStartPosition;
+  readonly BatchSize?: number;
+  readonly MaximumBatchingWindowInSeconds?: number;
+  readonly ConsumerGroupID?: string;
+  readonly Credentials?: MSKAccessCredentials;
+}
+
+const PipeSourceManagedStreamingKafkaParameters = Schema.Struct({
+  TopicName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(249).annotate({
+        expected: "a string with at most 249 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)$", "u"),
+      ).annotate({
+        expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)$",
+      }),
+    ),
+  StartingPosition: Schema.optionalKey(MSKStartPosition),
+  BatchSize: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10000).annotate({
+        expected: "a value less than or equal to 10000",
+      }),
+    ),
+  ),
+  MaximumBatchingWindowInSeconds: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(300).annotate({
+        expected: "a value less than or equal to 300",
+      }),
+    ),
+  ),
+  ConsumerGroupID: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(200).annotate({
+          expected: "a string with at most 200 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
+        }),
+      ),
+  ),
+  Credentials: Schema.optionalKey(MSKAccessCredentials),
+}).annotate({ identifier: "PipeSourceManagedStreamingKafkaParameters" });
 
 type SelfManagedKafkaStartPosition = "TRIM_HORIZON" | "LATEST";
 
@@ -601,8 +1043,8 @@ const SelfManagedKafkaAccessConfigurationCredentials = Schema.Union(
 ).annotate({ identifier: "SelfManagedKafkaAccessConfigurationCredentials" });
 
 interface SelfManagedKafkaAccessConfigurationVpc {
-  readonly Subnets?: ReadonlyArray<string>;
-  readonly SecurityGroup?: ReadonlyArray<string>;
+  readonly Subnets?: globalThis.ReadonlyArray<string>;
+  readonly SecurityGroup?: globalThis.ReadonlyArray<string>;
 }
 
 const SelfManagedKafkaAccessConfigurationVpc = Schema.Struct({
@@ -672,6 +1114,180 @@ const SelfManagedKafkaAccessConfigurationVpc = Schema.Struct({
   ),
 }).annotate({ identifier: "SelfManagedKafkaAccessConfigurationVpc" });
 
+interface PipeSourceSelfManagedKafkaParameters {
+  readonly TopicName: string;
+  readonly StartingPosition?: SelfManagedKafkaStartPosition;
+  readonly AdditionalBootstrapServers?: globalThis.ReadonlyArray<string>;
+  readonly BatchSize?: number;
+  readonly MaximumBatchingWindowInSeconds?: number;
+  readonly ConsumerGroupID?: string;
+  readonly Credentials?: SelfManagedKafkaAccessConfigurationCredentials;
+  readonly ServerRootCaCertificate?: string;
+  readonly Vpc?: SelfManagedKafkaAccessConfigurationVpc;
+}
+
+const PipeSourceSelfManagedKafkaParameters = Schema.Struct({
+  TopicName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(249).annotate({
+        expected: "a string with at most 249 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)$", "u"),
+      ).annotate({
+        expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)$",
+      }),
+    ),
+  StartingPosition: Schema.optionalKey(SelfManagedKafkaStartPosition),
+  AdditionalBootstrapServers: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(300).annotate({
+            expected: "a string with at most 300 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}$",
+          }),
+        ),
+    )
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(2).annotate({
+          expected: "a value with a length of at most 2",
+        }),
+      ),
+  ),
+  BatchSize: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(10000).annotate({
+        expected: "a value less than or equal to 10000",
+      }),
+    ),
+  ),
+  MaximumBatchingWindowInSeconds: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(300).annotate({
+        expected: "a value less than or equal to 300",
+      }),
+    ),
+  ),
+  ConsumerGroupID: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(200).annotate({
+          expected: "a string with at most 200 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
+        }),
+      ),
+  ),
+  Credentials: Schema.optionalKey(
+    SelfManagedKafkaAccessConfigurationCredentials,
+  ),
+  ServerRootCaCertificate: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Optional SecretManager ARN which stores the database credentials",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(1600).annotate({
+          expected: "a string with at most 1600 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+        }),
+      ),
+  ),
+  Vpc: Schema.optionalKey(SelfManagedKafkaAccessConfigurationVpc),
+}).annotate({ identifier: "PipeSourceSelfManagedKafkaParameters" });
+
+interface PipeSourceParameters {
+  readonly FilterCriteria?: FilterCriteria;
+  readonly KinesisStreamParameters?: PipeSourceKinesisStreamParameters;
+  readonly DynamoDBStreamParameters?: PipeSourceDynamoDBStreamParameters;
+  readonly SqsQueueParameters?: PipeSourceSqsQueueParameters;
+  readonly ActiveMQBrokerParameters?: PipeSourceActiveMQBrokerParameters;
+  readonly RabbitMQBrokerParameters?: PipeSourceRabbitMQBrokerParameters;
+  readonly ManagedStreamingKafkaParameters?: PipeSourceManagedStreamingKafkaParameters;
+  readonly SelfManagedKafkaParameters?: PipeSourceSelfManagedKafkaParameters;
+}
+
+const PipeSourceParameters = Schema.Struct({
+  FilterCriteria: Schema.optionalKey(FilterCriteria),
+  KinesisStreamParameters: Schema.optionalKey(
+    PipeSourceKinesisStreamParameters,
+  ),
+  DynamoDBStreamParameters: Schema.optionalKey(
+    PipeSourceDynamoDBStreamParameters,
+  ),
+  SqsQueueParameters: Schema.optionalKey(PipeSourceSqsQueueParameters),
+  ActiveMQBrokerParameters: Schema.optionalKey(
+    PipeSourceActiveMQBrokerParameters,
+  ),
+  RabbitMQBrokerParameters: Schema.optionalKey(
+    PipeSourceRabbitMQBrokerParameters,
+  ),
+  ManagedStreamingKafkaParameters: Schema.optionalKey(
+    PipeSourceManagedStreamingKafkaParameters,
+  ),
+  SelfManagedKafkaParameters: Schema.optionalKey(
+    PipeSourceSelfManagedKafkaParameters,
+  ),
+}).annotate({ identifier: "PipeSourceParameters" });
+
 interface TagMap {
   readonly [x: string]: string;
 }
@@ -711,6 +1327,22 @@ const PipeTargetInvocationType = Schema.Literals([
   "FIRE_AND_FORGET",
 ]).annotate({ identifier: "PipeTargetInvocationType" });
 
+interface PipeTargetLambdaFunctionParameters {
+  readonly InvocationType?: PipeTargetInvocationType;
+}
+
+const PipeTargetLambdaFunctionParameters = Schema.Struct({
+  InvocationType: Schema.optionalKey(PipeTargetInvocationType),
+}).annotate({ identifier: "PipeTargetLambdaFunctionParameters" });
+
+interface PipeTargetStateMachineParameters {
+  readonly InvocationType?: PipeTargetInvocationType;
+}
+
+const PipeTargetStateMachineParameters = Schema.Struct({
+  InvocationType: Schema.optionalKey(PipeTargetInvocationType),
+}).annotate({ identifier: "PipeTargetStateMachineParameters" });
+
 interface PipeTargetKinesisStreamParameters {
   readonly PartitionKey: string;
 }
@@ -738,6 +1370,92 @@ type AssignPublicIp = "ENABLED" | "DISABLED";
 const AssignPublicIp = Schema.Literals(["ENABLED", "DISABLED"]).annotate({
   identifier: "AssignPublicIp",
 });
+
+interface AwsVpcConfiguration {
+  readonly Subnets: globalThis.ReadonlyArray<string>;
+  readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
+  readonly AssignPublicIp?: AssignPublicIp;
+}
+
+const AwsVpcConfiguration = Schema.Struct({
+  Subnets: Schema.Array(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(1024).annotate({
+          expected: "a string with at most 1024 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^subnet-[0-9a-z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^subnet-[0-9a-z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        }),
+      ),
+  )
+    .check(
+      Schema.isMinLength(0).annotate({
+        expected: "a value with a length of at least 0",
+      }),
+    )
+    .check(
+      Schema.isMaxLength(16).annotate({
+        expected: "a value with a length of at most 16",
+      }),
+    ),
+  SecurityGroups: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(1024).annotate({
+            expected: "a string with at most 1024 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^sg-[0-9a-zA-Z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^sg-[0-9a-zA-Z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+          }),
+        ),
+    )
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(5).annotate({
+          expected: "a value with a length of at most 5",
+        }),
+      ),
+  ),
+  AssignPublicIp: Schema.optionalKey(AssignPublicIp),
+}).annotate({ identifier: "AwsVpcConfiguration" });
+
+interface NetworkConfiguration {
+  readonly AwsvpcConfiguration?: AwsVpcConfiguration;
+}
+
+const NetworkConfiguration = Schema.Struct({
+  AwsvpcConfiguration: Schema.optionalKey(AwsVpcConfiguration),
+}).annotate({ identifier: "NetworkConfiguration" });
 
 interface CapacityProviderStrategyItem {
   readonly CapacityProvider: string;
@@ -786,6 +1504,26 @@ const PlacementConstraintType = Schema.Literals([
   "memberOf",
 ]).annotate({ identifier: "PlacementConstraintType" });
 
+interface PlacementConstraint {
+  readonly Type?: PlacementConstraintType;
+  readonly Expression?: string;
+}
+
+const PlacementConstraint = Schema.Struct({
+  Type: Schema.optionalKey(PlacementConstraintType),
+  Expression: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(2000).annotate({
+        expected: "a string with at most 2000 code points",
+      }),
+    ),
+  ),
+}).annotate({ identifier: "PlacementConstraint" });
+
 type PlacementStrategyType = "random" | "spread" | "binpack";
 
 const PlacementStrategyType = Schema.Literals([
@@ -793,6 +1531,26 @@ const PlacementStrategyType = Schema.Literals([
   "spread",
   "binpack",
 ]).annotate({ identifier: "PlacementStrategyType" });
+
+interface PlacementStrategy {
+  readonly Type?: PlacementStrategyType;
+  readonly Field?: string;
+}
+
+const PlacementStrategy = Schema.Struct({
+  Type: Schema.optionalKey(PlacementStrategyType),
+  Field: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(255).annotate({
+        expected: "a string with at most 255 code points",
+      }),
+    ),
+  ),
+}).annotate({ identifier: "PlacementStrategy" });
 
 type PropagateTags = "TASK_DEFINITION";
 
@@ -816,12 +1574,56 @@ const EcsEnvironmentFileType = Schema.Literal("s3").annotate({
   identifier: "EcsEnvironmentFileType",
 });
 
+interface EcsEnvironmentFile {
+  readonly Type: EcsEnvironmentFileType;
+  readonly Value: string;
+}
+
+const EcsEnvironmentFile = Schema.Struct({
+  Type: EcsEnvironmentFileType,
+  Value: Schema.String,
+}).annotate({ identifier: "EcsEnvironmentFile" });
+
 type EcsResourceRequirementType = "GPU" | "InferenceAccelerator";
 
 const EcsResourceRequirementType = Schema.Literals([
   "GPU",
   "InferenceAccelerator",
 ]).annotate({ identifier: "EcsResourceRequirementType" });
+
+interface EcsResourceRequirement {
+  readonly Type: EcsResourceRequirementType;
+  readonly Value: string;
+}
+
+const EcsResourceRequirement = Schema.Struct({
+  Type: EcsResourceRequirementType,
+  Value: Schema.String,
+}).annotate({ identifier: "EcsResourceRequirement" });
+
+interface EcsContainerOverride {
+  readonly Command?: globalThis.ReadonlyArray<string>;
+  readonly Cpu?: number;
+  readonly Environment?: globalThis.ReadonlyArray<EcsEnvironmentVariable>;
+  readonly EnvironmentFiles?: globalThis.ReadonlyArray<EcsEnvironmentFile>;
+  readonly Memory?: number;
+  readonly MemoryReservation?: number;
+  readonly Name?: string;
+  readonly ResourceRequirements?: globalThis.ReadonlyArray<EcsResourceRequirement>;
+}
+
+const EcsContainerOverride = Schema.Struct({
+  Command: Schema.optionalKey(Schema.Array(Schema.String)),
+  Cpu: Schema.optionalKey(Schema.Int),
+  Environment: Schema.optionalKey(Schema.Array(EcsEnvironmentVariable)),
+  EnvironmentFiles: Schema.optionalKey(Schema.Array(EcsEnvironmentFile)),
+  Memory: Schema.optionalKey(Schema.Int),
+  MemoryReservation: Schema.optionalKey(Schema.Int),
+  Name: Schema.optionalKey(Schema.String),
+  ResourceRequirements: Schema.optionalKey(
+    Schema.Array(EcsResourceRequirement),
+  ),
+}).annotate({ identifier: "EcsContainerOverride" });
 
 interface EcsEphemeralStorage {
   readonly SizeInGiB: number;
@@ -849,6 +1651,72 @@ const EcsInferenceAcceleratorOverride = Schema.Struct({
   DeviceType: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "EcsInferenceAcceleratorOverride" });
 
+interface EcsTaskOverride {
+  readonly ContainerOverrides?: globalThis.ReadonlyArray<EcsContainerOverride>;
+  readonly Cpu?: string;
+  readonly EphemeralStorage?: EcsEphemeralStorage;
+  readonly ExecutionRoleArn?: string;
+  readonly InferenceAcceleratorOverrides?: globalThis.ReadonlyArray<EcsInferenceAcceleratorOverride>;
+  readonly Memory?: string;
+  readonly TaskRoleArn?: string;
+}
+
+const EcsTaskOverride = Schema.Struct({
+  ContainerOverrides: Schema.optionalKey(Schema.Array(EcsContainerOverride)),
+  Cpu: Schema.optionalKey(Schema.String),
+  EphemeralStorage: Schema.optionalKey(EcsEphemeralStorage),
+  ExecutionRoleArn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(1600).annotate({
+          expected: "a string with at most 1600 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        }),
+      ),
+  ),
+  InferenceAcceleratorOverrides: Schema.optionalKey(
+    Schema.Array(EcsInferenceAcceleratorOverride),
+  ),
+  Memory: Schema.optionalKey(Schema.String),
+  TaskRoleArn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(1600).annotate({
+          expected: "a string with at most 1600 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        }),
+      ),
+  ),
+}).annotate({ identifier: "EcsTaskOverride" });
+
 interface Tag {
   readonly Key: string;
   readonly Value: string;
@@ -874,6 +1742,114 @@ const Tag = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "Tag" });
+
+interface PipeTargetEcsTaskParameters {
+  readonly TaskDefinitionArn: string;
+  readonly TaskCount?: number;
+  readonly LaunchType?: LaunchType;
+  readonly NetworkConfiguration?: NetworkConfiguration;
+  readonly PlatformVersion?: string;
+  readonly Group?: string;
+  readonly CapacityProviderStrategy?: globalThis.ReadonlyArray<CapacityProviderStrategyItem>;
+  readonly EnableECSManagedTags?: boolean;
+  readonly EnableExecuteCommand?: boolean;
+  readonly PlacementConstraints?: globalThis.ReadonlyArray<PlacementConstraint>;
+  readonly PlacementStrategy?: globalThis.ReadonlyArray<PlacementStrategy>;
+  readonly PropagateTags?: PropagateTags;
+  readonly ReferenceId?: string;
+  readonly Overrides?: EcsTaskOverride;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+}
+
+const PipeTargetEcsTaskParameters = Schema.Struct({
+  TaskDefinitionArn: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(1600).annotate({
+        expected: "a string with at most 1600 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+      }),
+    ),
+  TaskCount: Schema.optionalKey(
+    Schema.Int.check(
+      Schema.isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+    ),
+  ),
+  LaunchType: Schema.optionalKey(LaunchType),
+  NetworkConfiguration: Schema.optionalKey(NetworkConfiguration),
+  PlatformVersion: Schema.optionalKey(Schema.String),
+  Group: Schema.optionalKey(Schema.String),
+  CapacityProviderStrategy: Schema.optionalKey(
+    Schema.Array(CapacityProviderStrategyItem)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(6).annotate({
+          expected: "a value with a length of at most 6",
+        }),
+      ),
+  ),
+  EnableECSManagedTags: Schema.optionalKey(Schema.Boolean),
+  EnableExecuteCommand: Schema.optionalKey(Schema.Boolean),
+  PlacementConstraints: Schema.optionalKey(
+    Schema.Array(PlacementConstraint)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(10).annotate({
+          expected: "a value with a length of at most 10",
+        }),
+      ),
+  ),
+  PlacementStrategy: Schema.optionalKey(
+    Schema.Array(PlacementStrategy)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(5).annotate({
+          expected: "a value with a length of at most 5",
+        }),
+      ),
+  ),
+  PropagateTags: Schema.optionalKey(PropagateTags),
+  ReferenceId: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(1024).annotate({
+        expected: "a string with at most 1024 code points",
+      }),
+    ),
+  ),
+  Overrides: Schema.optionalKey(EcsTaskOverride),
+  Tags: Schema.optionalKey(Schema.Array(Tag)),
+}).annotate({ identifier: "PipeTargetEcsTaskParameters" });
 
 interface BatchArrayProperties {
   readonly Size?: number;
@@ -929,12 +1905,48 @@ const BatchResourceRequirementType = Schema.Literals([
   "VCPU",
 ]).annotate({ identifier: "BatchResourceRequirementType" });
 
+interface BatchResourceRequirement {
+  readonly Type: BatchResourceRequirementType;
+  readonly Value: string;
+}
+
+const BatchResourceRequirement = Schema.Struct({
+  Type: BatchResourceRequirementType,
+  Value: Schema.String,
+}).annotate({ identifier: "BatchResourceRequirement" });
+
+interface BatchContainerOverrides {
+  readonly Command?: globalThis.ReadonlyArray<string>;
+  readonly Environment?: globalThis.ReadonlyArray<BatchEnvironmentVariable>;
+  readonly InstanceType?: string;
+  readonly ResourceRequirements?: globalThis.ReadonlyArray<BatchResourceRequirement>;
+}
+
+const BatchContainerOverrides = Schema.Struct({
+  Command: Schema.optionalKey(Schema.Array(Schema.String)),
+  Environment: Schema.optionalKey(Schema.Array(BatchEnvironmentVariable)),
+  InstanceType: Schema.optionalKey(Schema.String),
+  ResourceRequirements: Schema.optionalKey(
+    Schema.Array(BatchResourceRequirement),
+  ),
+}).annotate({ identifier: "BatchContainerOverrides" });
+
 type BatchJobDependencyType = "N_TO_N" | "SEQUENTIAL";
 
 const BatchJobDependencyType = Schema.Literals([
   "N_TO_N",
   "SEQUENTIAL",
 ]).annotate({ identifier: "BatchJobDependencyType" });
+
+interface BatchJobDependency {
+  readonly JobId?: string;
+  readonly Type?: BatchJobDependencyType;
+}
+
+const BatchJobDependency = Schema.Struct({
+  JobId: Schema.optionalKey(Schema.String),
+  Type: Schema.optionalKey(BatchJobDependencyType),
+}).annotate({ identifier: "BatchJobDependency" });
 
 interface BatchParametersMap {
   readonly [x: string]: string;
@@ -948,6 +1960,38 @@ const BatchParametersMap = Schema.Record(
   ),
   Schema.String,
 ).annotate({ identifier: "BatchParametersMap" });
+
+interface PipeTargetBatchJobParameters {
+  readonly JobDefinition: string;
+  readonly JobName: string;
+  readonly ArrayProperties?: BatchArrayProperties;
+  readonly RetryStrategy?: BatchRetryStrategy;
+  readonly ContainerOverrides?: BatchContainerOverrides;
+  readonly DependsOn?: globalThis.ReadonlyArray<BatchJobDependency>;
+  readonly Parameters?: BatchParametersMap;
+}
+
+const PipeTargetBatchJobParameters = Schema.Struct({
+  JobDefinition: Schema.String,
+  JobName: Schema.String,
+  ArrayProperties: Schema.optionalKey(BatchArrayProperties),
+  RetryStrategy: Schema.optionalKey(BatchRetryStrategy),
+  ContainerOverrides: Schema.optionalKey(BatchContainerOverrides),
+  DependsOn: Schema.optionalKey(
+    Schema.Array(BatchJobDependency)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(20).annotate({
+          expected: "a value with a length of at most 20",
+        }),
+      ),
+  ),
+  Parameters: Schema.optionalKey(BatchParametersMap),
+}).annotate({ identifier: "PipeTargetBatchJobParameters" });
 
 interface PipeTargetSqsQueueParameters {
   readonly MessageGroupId?: string;
@@ -979,13 +2023,39 @@ const PipeTargetSqsQueueParameters = Schema.Struct({
   ),
 }).annotate({ identifier: "PipeTargetSqsQueueParameters" });
 
+interface PipeTargetHttpParameters {
+  readonly PathParameterValues?: globalThis.ReadonlyArray<string>;
+  readonly HeaderParameters?: HeaderParametersMap;
+  readonly QueryStringParameters?: QueryStringParametersMap;
+}
+
+const PipeTargetHttpParameters = Schema.Struct({
+  PathParameterValues: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+        }),
+      ),
+    ),
+  ),
+  HeaderParameters: Schema.optionalKey(HeaderParametersMap),
+  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap),
+}).annotate({ identifier: "PipeTargetHttpParameters" });
+
 interface PipeTargetRedshiftDataParameters {
   readonly SecretManagerArn?: string;
   readonly Database: string;
   readonly DbUser?: string;
   readonly StatementName?: string;
   readonly WithEvent?: boolean;
-  readonly Sqls: ReadonlyArray<string>;
+  readonly Sqls: globalThis.ReadonlyArray<string>;
 }
 
 const PipeTargetRedshiftDataParameters = Schema.Struct({
@@ -1121,11 +2191,31 @@ const SageMakerPipelineParameter = Schema.Struct({
   ),
 }).annotate({ identifier: "SageMakerPipelineParameter" });
 
+interface PipeTargetSageMakerPipelineParameters {
+  readonly PipelineParameterList?: globalThis.ReadonlyArray<SageMakerPipelineParameter>;
+}
+
+const PipeTargetSageMakerPipelineParameters = Schema.Struct({
+  PipelineParameterList: Schema.optionalKey(
+    Schema.Array(SageMakerPipelineParameter)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(200).annotate({
+          expected: "a value with a length of at most 200",
+        }),
+      ),
+  ),
+}).annotate({ identifier: "PipeTargetSageMakerPipelineParameters" });
+
 interface PipeTargetEventBridgeEventBusParameters {
   readonly EndpointId?: string;
   readonly DetailType?: string;
   readonly Source?: string;
-  readonly Resources?: ReadonlyArray<string>;
+  readonly Resources?: globalThis.ReadonlyArray<string>;
   readonly Time?: string;
 }
 
@@ -1305,6 +2395,34 @@ const DimensionValueType = Schema.Literal("VARCHAR").annotate({
   identifier: "DimensionValueType",
 });
 
+interface DimensionMapping {
+  readonly DimensionValue: string;
+  readonly DimensionValueType: DimensionValueType;
+  readonly DimensionName: string;
+}
+
+const DimensionMapping = Schema.Struct({
+  DimensionValue: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  ),
+  DimensionValueType: DimensionValueType,
+  DimensionName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+}).annotate({ identifier: "DimensionMapping" });
+
 type MeasureValueType =
   | "DOUBLE"
   | "BIGINT"
@@ -1319,6 +2437,226 @@ const MeasureValueType = Schema.Literals([
   "BOOLEAN",
   "TIMESTAMP",
 ]).annotate({ identifier: "MeasureValueType" });
+
+interface SingleMeasureMapping {
+  readonly MeasureValue: string;
+  readonly MeasureValueType: MeasureValueType;
+  readonly MeasureName: string;
+}
+
+const SingleMeasureMapping = Schema.Struct({
+  MeasureValue: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  ),
+  MeasureValueType: MeasureValueType,
+  MeasureName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(1024).annotate({
+      expected: "a string with at most 1024 code points",
+    }),
+  ),
+}).annotate({ identifier: "SingleMeasureMapping" });
+
+interface MultiMeasureAttributeMapping {
+  readonly MeasureValue: string;
+  readonly MeasureValueType: MeasureValueType;
+  readonly MultiMeasureAttributeName: string;
+}
+
+const MultiMeasureAttributeMapping = Schema.Struct({
+  MeasureValue: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  ),
+  MeasureValueType: MeasureValueType,
+  MultiMeasureAttributeName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+}).annotate({ identifier: "MultiMeasureAttributeMapping" });
+
+interface MultiMeasureMapping {
+  readonly MultiMeasureName: string;
+  readonly MultiMeasureAttributeMappings: globalThis.ReadonlyArray<MultiMeasureAttributeMapping>;
+}
+
+const MultiMeasureMapping = Schema.Struct({
+  MultiMeasureName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  MultiMeasureAttributeMappings: Schema.Array(MultiMeasureAttributeMapping)
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxLength(256).annotate({
+        expected: "a value with a length of at most 256",
+      }),
+    ),
+}).annotate({ identifier: "MultiMeasureMapping" });
+
+interface PipeTargetTimestreamParameters {
+  readonly TimeValue: string;
+  readonly EpochTimeUnit?: EpochTimeUnit;
+  readonly TimeFieldType?: TimeFieldType;
+  readonly TimestampFormat?: string;
+  readonly VersionValue: string;
+  readonly DimensionMappings: globalThis.ReadonlyArray<DimensionMapping>;
+  readonly SingleMeasureMappings?: globalThis.ReadonlyArray<SingleMeasureMapping>;
+  readonly MultiMeasureMappings?: globalThis.ReadonlyArray<MultiMeasureMapping>;
+}
+
+const PipeTargetTimestreamParameters = Schema.Struct({
+  TimeValue: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  EpochTimeUnit: Schema.optionalKey(EpochTimeUnit),
+  TimeFieldType: Schema.optionalKey(TimeFieldType),
+  TimestampFormat: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    ),
+  ),
+  VersionValue: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+  DimensionMappings: Schema.Array(DimensionMapping)
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxLength(128).annotate({
+        expected: "a value with a length of at most 128",
+      }),
+    ),
+  SingleMeasureMappings: Schema.optionalKey(
+    Schema.Array(SingleMeasureMapping)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(8192).annotate({
+          expected: "a value with a length of at most 8192",
+        }),
+      ),
+  ),
+  MultiMeasureMappings: Schema.optionalKey(
+    Schema.Array(MultiMeasureMapping)
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(1024).annotate({
+          expected: "a value with a length of at most 1024",
+        }),
+      ),
+  ),
+}).annotate({ identifier: "PipeTargetTimestreamParameters" });
+
+interface PipeTargetParameters {
+  readonly InputTemplate?: string;
+  readonly LambdaFunctionParameters?: PipeTargetLambdaFunctionParameters;
+  readonly StepFunctionStateMachineParameters?: PipeTargetStateMachineParameters;
+  readonly KinesisStreamParameters?: PipeTargetKinesisStreamParameters;
+  readonly EcsTaskParameters?: PipeTargetEcsTaskParameters;
+  readonly BatchJobParameters?: PipeTargetBatchJobParameters;
+  readonly SqsQueueParameters?: PipeTargetSqsQueueParameters;
+  readonly HttpParameters?: PipeTargetHttpParameters;
+  readonly RedshiftDataParameters?: PipeTargetRedshiftDataParameters;
+  readonly SageMakerPipelineParameters?: PipeTargetSageMakerPipelineParameters;
+  readonly EventBridgeEventBusParameters?: PipeTargetEventBridgeEventBusParameters;
+  readonly CloudWatchLogsParameters?: PipeTargetCloudWatchLogsParameters;
+  readonly TimestreamParameters?: PipeTargetTimestreamParameters;
+}
+
+const PipeTargetParameters = Schema.Struct({
+  InputTemplate: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(8192).annotate({
+        expected: "a string with at most 8192 code points",
+      }),
+    ),
+  ),
+  LambdaFunctionParameters: Schema.optionalKey(
+    PipeTargetLambdaFunctionParameters,
+  ),
+  StepFunctionStateMachineParameters: Schema.optionalKey(
+    PipeTargetStateMachineParameters,
+  ),
+  KinesisStreamParameters: Schema.optionalKey(
+    PipeTargetKinesisStreamParameters,
+  ),
+  EcsTaskParameters: Schema.optionalKey(PipeTargetEcsTaskParameters),
+  BatchJobParameters: Schema.optionalKey(PipeTargetBatchJobParameters),
+  SqsQueueParameters: Schema.optionalKey(PipeTargetSqsQueueParameters),
+  HttpParameters: Schema.optionalKey(PipeTargetHttpParameters),
+  RedshiftDataParameters: Schema.optionalKey(PipeTargetRedshiftDataParameters),
+  SageMakerPipelineParameters: Schema.optionalKey(
+    PipeTargetSageMakerPipelineParameters,
+  ),
+  EventBridgeEventBusParameters: Schema.optionalKey(
+    PipeTargetEventBridgeEventBusParameters,
+  ),
+  CloudWatchLogsParameters: Schema.optionalKey(
+    PipeTargetCloudWatchLogsParameters,
+  ),
+  TimestreamParameters: Schema.optionalKey(PipeTargetTimestreamParameters),
+}).annotate({ identifier: "PipeTargetParameters" });
 
 type PipeState =
   | "RUNNING"
@@ -1384,850 +2722,6 @@ const DeadLetterConfig_2 = Schema.Struct({
       ),
   ),
 }).annotate({ identifier: "DeadLetterConfig_2" });
-
-interface PipeEnrichmentHttpParameters {
-  readonly PathParameterValues?: ReadonlyArray<string>;
-  readonly HeaderParameters?: HeaderParametersMap;
-  readonly QueryStringParameters?: QueryStringParametersMap;
-}
-
-const PipeEnrichmentHttpParameters = Schema.Struct({
-  PathParameterValues: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-        }),
-      ),
-    ),
-  ),
-  HeaderParameters: Schema.optionalKey(HeaderParametersMap),
-  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap),
-}).annotate({ identifier: "PipeEnrichmentHttpParameters" });
-
-interface PipeTargetHttpParameters {
-  readonly PathParameterValues?: ReadonlyArray<string>;
-  readonly HeaderParameters?: HeaderParametersMap;
-  readonly QueryStringParameters?: QueryStringParametersMap;
-}
-
-const PipeTargetHttpParameters = Schema.Struct({
-  PathParameterValues: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(?!\\s*$).+|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-        }),
-      ),
-    ),
-  ),
-  HeaderParameters: Schema.optionalKey(HeaderParametersMap),
-  QueryStringParameters: Schema.optionalKey(QueryStringParametersMap),
-}).annotate({ identifier: "PipeTargetHttpParameters" });
-
-interface S3LogDestination {
-  readonly BucketName?: string;
-  readonly Prefix?: string;
-  readonly BucketOwner?: string;
-  readonly OutputFormat?: S3OutputFormat;
-}
-
-const S3LogDestination = Schema.Struct({
-  BucketName: Schema.optionalKey(Schema.String),
-  Prefix: Schema.optionalKey(Schema.String),
-  BucketOwner: Schema.optionalKey(Schema.String),
-  OutputFormat: Schema.optionalKey(S3OutputFormat),
-}).annotate({ identifier: "S3LogDestination" });
-
-interface FilterCriteria {
-  readonly Filters?: ReadonlyArray<Filter>;
-}
-
-const FilterCriteria = Schema.Struct({
-  Filters: Schema.optionalKey(
-    Schema.Array(Filter)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "FilterCriteria" });
-
-interface PipeSourceKinesisStreamParameters {
-  readonly BatchSize?: number;
-  readonly DeadLetterConfig?: DeadLetterConfig;
-  readonly OnPartialBatchItemFailure?: OnPartialBatchItemFailureStreams;
-  readonly MaximumBatchingWindowInSeconds?: number;
-  readonly MaximumRecordAgeInSeconds?: number;
-  readonly MaximumRetryAttempts?: number;
-  readonly ParallelizationFactor?: number;
-  readonly StartingPosition: KinesisStreamStartPosition;
-  readonly StartingPositionTimestamp?: string;
-}
-
-const PipeSourceKinesisStreamParameters = Schema.Struct({
-  BatchSize: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
-    ),
-  ),
-  DeadLetterConfig: Schema.optionalKey(DeadLetterConfig),
-  OnPartialBatchItemFailure: Schema.optionalKey(
-    OnPartialBatchItemFailureStreams,
-  ),
-  MaximumBatchingWindowInSeconds: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(300).annotate({
-        expected: "a value less than or equal to 300",
-      }),
-    ),
-  ),
-  MaximumRecordAgeInSeconds: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(-1).annotate({
-        expected: "a value greater than or equal to -1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(604800).annotate({
-        expected: "a value less than or equal to 604800",
-      }),
-    ),
-  ),
-  MaximumRetryAttempts: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(-1).annotate({
-        expected: "a value greater than or equal to -1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
-    ),
-  ),
-  ParallelizationFactor: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10).annotate({
-        expected: "a value less than or equal to 10",
-      }),
-    ),
-  ),
-  StartingPosition: KinesisStreamStartPosition,
-  StartingPositionTimestamp: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-}).annotate({ identifier: "PipeSourceKinesisStreamParameters" });
-
-interface PipeSourceDynamoDBStreamParameters {
-  readonly BatchSize?: number;
-  readonly DeadLetterConfig?: DeadLetterConfig_1;
-  readonly OnPartialBatchItemFailure?: OnPartialBatchItemFailureStreams;
-  readonly MaximumBatchingWindowInSeconds?: number;
-  readonly MaximumRecordAgeInSeconds?: number;
-  readonly MaximumRetryAttempts?: number;
-  readonly ParallelizationFactor?: number;
-  readonly StartingPosition: DynamoDBStreamStartPosition;
-}
-
-const PipeSourceDynamoDBStreamParameters = Schema.Struct({
-  BatchSize: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
-    ),
-  ),
-  DeadLetterConfig: Schema.optionalKey(DeadLetterConfig_1),
-  OnPartialBatchItemFailure: Schema.optionalKey(
-    OnPartialBatchItemFailureStreams,
-  ),
-  MaximumBatchingWindowInSeconds: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(300).annotate({
-        expected: "a value less than or equal to 300",
-      }),
-    ),
-  ),
-  MaximumRecordAgeInSeconds: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(-1).annotate({
-        expected: "a value greater than or equal to -1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(604800).annotate({
-        expected: "a value less than or equal to 604800",
-      }),
-    ),
-  ),
-  MaximumRetryAttempts: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(-1).annotate({
-        expected: "a value greater than or equal to -1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
-    ),
-  ),
-  ParallelizationFactor: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10).annotate({
-        expected: "a value less than or equal to 10",
-      }),
-    ),
-  ),
-  StartingPosition: DynamoDBStreamStartPosition,
-}).annotate({ identifier: "PipeSourceDynamoDBStreamParameters" });
-
-interface PipeSourceActiveMQBrokerParameters {
-  readonly Credentials: MQBrokerAccessCredentials;
-  readonly QueueName: string;
-  readonly BatchSize?: number;
-  readonly MaximumBatchingWindowInSeconds?: number;
-}
-
-const PipeSourceActiveMQBrokerParameters = Schema.Struct({
-  Credentials: MQBrokerAccessCredentials,
-  QueueName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1000).annotate({
-        expected: "a string with at most 1000 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-        expected: "a string matching the RegExp ^[\\s\\S]*$",
-      }),
-    ),
-  BatchSize: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
-    ),
-  ),
-  MaximumBatchingWindowInSeconds: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(300).annotate({
-        expected: "a value less than or equal to 300",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "PipeSourceActiveMQBrokerParameters" });
-
-interface PipeSourceRabbitMQBrokerParameters {
-  readonly Credentials: MQBrokerAccessCredentials;
-  readonly QueueName: string;
-  readonly VirtualHost?: string;
-  readonly BatchSize?: number;
-  readonly MaximumBatchingWindowInSeconds?: number;
-}
-
-const PipeSourceRabbitMQBrokerParameters = Schema.Struct({
-  Credentials: MQBrokerAccessCredentials,
-  QueueName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1000).annotate({
-        expected: "a string with at most 1000 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")).annotate({
-        expected: "a string matching the RegExp ^[\\s\\S]*$",
-      }),
-    ),
-  VirtualHost: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
-        }),
-      ),
-  ),
-  BatchSize: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
-    ),
-  ),
-  MaximumBatchingWindowInSeconds: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(300).annotate({
-        expected: "a value less than or equal to 300",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "PipeSourceRabbitMQBrokerParameters" });
-
-interface PipeSourceManagedStreamingKafkaParameters {
-  readonly TopicName: string;
-  readonly StartingPosition?: MSKStartPosition;
-  readonly BatchSize?: number;
-  readonly MaximumBatchingWindowInSeconds?: number;
-  readonly ConsumerGroupID?: string;
-  readonly Credentials?: MSKAccessCredentials;
-}
-
-const PipeSourceManagedStreamingKafkaParameters = Schema.Struct({
-  TopicName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(249).annotate({
-        expected: "a string with at most 249 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)$",
-      }),
-    ),
-  StartingPosition: Schema.optionalKey(MSKStartPosition),
-  BatchSize: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
-    ),
-  ),
-  MaximumBatchingWindowInSeconds: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(300).annotate({
-        expected: "a value less than or equal to 300",
-      }),
-    ),
-  ),
-  ConsumerGroupID: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
-        }),
-      ),
-  ),
-  Credentials: Schema.optionalKey(MSKAccessCredentials),
-}).annotate({ identifier: "PipeSourceManagedStreamingKafkaParameters" });
-
-interface PipeSourceSelfManagedKafkaParameters {
-  readonly TopicName: string;
-  readonly StartingPosition?: SelfManagedKafkaStartPosition;
-  readonly AdditionalBootstrapServers?: ReadonlyArray<string>;
-  readonly BatchSize?: number;
-  readonly MaximumBatchingWindowInSeconds?: number;
-  readonly ConsumerGroupID?: string;
-  readonly Credentials?: SelfManagedKafkaAccessConfigurationCredentials;
-  readonly ServerRootCaCertificate?: string;
-  readonly Vpc?: SelfManagedKafkaAccessConfigurationVpc;
-}
-
-const PipeSourceSelfManagedKafkaParameters = Schema.Struct({
-  TopicName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(249).annotate({
-        expected: "a string with at most 249 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)$",
-      }),
-    ),
-  StartingPosition: Schema.optionalKey(SelfManagedKafkaStartPosition),
-  AdditionalBootstrapServers: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(300).annotate({
-            expected: "a string with at most 300 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]):[0-9]{1,5}$",
-          }),
-        ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      ),
-  ),
-  BatchSize: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10000).annotate({
-        expected: "a value less than or equal to 10000",
-      }),
-    ),
-  ),
-  MaximumBatchingWindowInSeconds: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(300).annotate({
-        expected: "a value less than or equal to 300",
-      }),
-    ),
-  ),
-  ConsumerGroupID: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9-\\/*:_+=.@-]*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9-\\/*:_+=.@-]*$",
-        }),
-      ),
-  ),
-  Credentials: Schema.optionalKey(
-    SelfManagedKafkaAccessConfigurationCredentials,
-  ),
-  ServerRootCaCertificate: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Optional SecretManager ARN which stores the database credentials",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(1600).annotate({
-          expected: "a string with at most 1600 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
-        }),
-      ),
-  ),
-  Vpc: Schema.optionalKey(SelfManagedKafkaAccessConfigurationVpc),
-}).annotate({ identifier: "PipeSourceSelfManagedKafkaParameters" });
-
-interface PipeTargetLambdaFunctionParameters {
-  readonly InvocationType?: PipeTargetInvocationType;
-}
-
-const PipeTargetLambdaFunctionParameters = Schema.Struct({
-  InvocationType: Schema.optionalKey(PipeTargetInvocationType),
-}).annotate({ identifier: "PipeTargetLambdaFunctionParameters" });
-
-interface PipeTargetStateMachineParameters {
-  readonly InvocationType?: PipeTargetInvocationType;
-}
-
-const PipeTargetStateMachineParameters = Schema.Struct({
-  InvocationType: Schema.optionalKey(PipeTargetInvocationType),
-}).annotate({ identifier: "PipeTargetStateMachineParameters" });
-
-interface AwsVpcConfiguration {
-  readonly Subnets: ReadonlyArray<string>;
-  readonly SecurityGroups?: ReadonlyArray<string>;
-  readonly AssignPublicIp?: AssignPublicIp;
-}
-
-const AwsVpcConfiguration = Schema.Struct({
-  Subnets: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^subnet-[0-9a-z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^subnet-[0-9a-z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-        }),
-      ),
-  )
-    .check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(16).annotate({
-        expected: "a value with a length of at most 16",
-      }),
-    ),
-  SecurityGroups: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^sg-[0-9a-zA-Z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^sg-[0-9a-zA-Z]*|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-          }),
-        ),
-    )
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
-  ),
-  AssignPublicIp: Schema.optionalKey(AssignPublicIp),
-}).annotate({ identifier: "AwsVpcConfiguration" });
-
-interface PlacementConstraint {
-  readonly Type?: PlacementConstraintType;
-  readonly Expression?: string;
-}
-
-const PlacementConstraint = Schema.Struct({
-  Type: Schema.optionalKey(PlacementConstraintType),
-  Expression: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2000).annotate({
-        expected: "a string with at most 2000 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "PlacementConstraint" });
-
-interface PlacementStrategy {
-  readonly Type?: PlacementStrategyType;
-  readonly Field?: string;
-}
-
-const PlacementStrategy = Schema.Struct({
-  Type: Schema.optionalKey(PlacementStrategyType),
-  Field: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(255).annotate({
-        expected: "a string with at most 255 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "PlacementStrategy" });
-
-interface EcsEnvironmentFile {
-  readonly Type: EcsEnvironmentFileType;
-  readonly Value: string;
-}
-
-const EcsEnvironmentFile = Schema.Struct({
-  Type: EcsEnvironmentFileType,
-  Value: Schema.String,
-}).annotate({ identifier: "EcsEnvironmentFile" });
-
-interface EcsResourceRequirement {
-  readonly Type: EcsResourceRequirementType;
-  readonly Value: string;
-}
-
-const EcsResourceRequirement = Schema.Struct({
-  Type: EcsResourceRequirementType,
-  Value: Schema.String,
-}).annotate({ identifier: "EcsResourceRequirement" });
-
-interface BatchResourceRequirement {
-  readonly Type: BatchResourceRequirementType;
-  readonly Value: string;
-}
-
-const BatchResourceRequirement = Schema.Struct({
-  Type: BatchResourceRequirementType,
-  Value: Schema.String,
-}).annotate({ identifier: "BatchResourceRequirement" });
-
-interface BatchJobDependency {
-  readonly JobId?: string;
-  readonly Type?: BatchJobDependencyType;
-}
-
-const BatchJobDependency = Schema.Struct({
-  JobId: Schema.optionalKey(Schema.String),
-  Type: Schema.optionalKey(BatchJobDependencyType),
-}).annotate({ identifier: "BatchJobDependency" });
-
-interface PipeTargetSageMakerPipelineParameters {
-  readonly PipelineParameterList?: ReadonlyArray<SageMakerPipelineParameter>;
-}
-
-const PipeTargetSageMakerPipelineParameters = Schema.Struct({
-  PipelineParameterList: Schema.optionalKey(
-    Schema.Array(SageMakerPipelineParameter)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "PipeTargetSageMakerPipelineParameters" });
-
-interface DimensionMapping {
-  readonly DimensionValue: string;
-  readonly DimensionValueType: DimensionValueType;
-  readonly DimensionName: string;
-}
-
-const DimensionMapping = Schema.Struct({
-  DimensionValue: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  DimensionValueType: DimensionValueType,
-  DimensionName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-}).annotate({ identifier: "DimensionMapping" });
-
-interface SingleMeasureMapping {
-  readonly MeasureValue: string;
-  readonly MeasureValueType: MeasureValueType;
-  readonly MeasureName: string;
-}
-
-const SingleMeasureMapping = Schema.Struct({
-  MeasureValue: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  MeasureValueType: MeasureValueType,
-  MeasureName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
-  ),
-}).annotate({ identifier: "SingleMeasureMapping" });
-
-interface MultiMeasureAttributeMapping {
-  readonly MeasureValue: string;
-  readonly MeasureValueType: MeasureValueType;
-  readonly MultiMeasureAttributeName: string;
-}
-
-const MultiMeasureAttributeMapping = Schema.Struct({
-  MeasureValue: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-  ),
-  MeasureValueType: MeasureValueType,
-  MultiMeasureAttributeName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-}).annotate({ identifier: "MultiMeasureAttributeMapping" });
 
 interface PipeSourceKinesisStreamParameters_1 {
   readonly BatchSize?: number;
@@ -2381,158 +2875,6 @@ const PipeSourceDynamoDBStreamParameters_1 = Schema.Struct({
   StartingPosition: DynamoDBStreamStartPosition,
 }).annotate({ identifier: "PipeSourceDynamoDBStreamParameters_1" });
 
-interface PipeEnrichmentParameters {
-  readonly InputTemplate?: string;
-  readonly HttpParameters?: PipeEnrichmentHttpParameters;
-}
-
-const PipeEnrichmentParameters = Schema.Struct({
-  InputTemplate: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  ),
-  HttpParameters: Schema.optionalKey(PipeEnrichmentHttpParameters),
-}).annotate({ identifier: "PipeEnrichmentParameters" });
-
-interface PipeLogConfiguration {
-  readonly S3LogDestination?: S3LogDestination;
-  readonly FirehoseLogDestination?: FirehoseLogDestination;
-  readonly CloudwatchLogsLogDestination?: CloudwatchLogsLogDestination;
-  readonly Level?: LogLevel;
-  readonly IncludeExecutionData?: ReadonlyArray<IncludeExecutionDataOption>;
-}
-
-const PipeLogConfiguration = Schema.Struct({
-  S3LogDestination: Schema.optionalKey(S3LogDestination),
-  FirehoseLogDestination: Schema.optionalKey(FirehoseLogDestination),
-  CloudwatchLogsLogDestination: Schema.optionalKey(
-    CloudwatchLogsLogDestination,
-  ),
-  Level: Schema.optionalKey(LogLevel),
-  IncludeExecutionData: Schema.optionalKey(
-    Schema.Array(IncludeExecutionDataOption).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-}).annotate({ identifier: "PipeLogConfiguration" });
-
-interface PipeSourceParameters {
-  readonly FilterCriteria?: FilterCriteria;
-  readonly KinesisStreamParameters?: PipeSourceKinesisStreamParameters;
-  readonly DynamoDBStreamParameters?: PipeSourceDynamoDBStreamParameters;
-  readonly SqsQueueParameters?: PipeSourceSqsQueueParameters;
-  readonly ActiveMQBrokerParameters?: PipeSourceActiveMQBrokerParameters;
-  readonly RabbitMQBrokerParameters?: PipeSourceRabbitMQBrokerParameters;
-  readonly ManagedStreamingKafkaParameters?: PipeSourceManagedStreamingKafkaParameters;
-  readonly SelfManagedKafkaParameters?: PipeSourceSelfManagedKafkaParameters;
-}
-
-const PipeSourceParameters = Schema.Struct({
-  FilterCriteria: Schema.optionalKey(FilterCriteria),
-  KinesisStreamParameters: Schema.optionalKey(
-    PipeSourceKinesisStreamParameters,
-  ),
-  DynamoDBStreamParameters: Schema.optionalKey(
-    PipeSourceDynamoDBStreamParameters,
-  ),
-  SqsQueueParameters: Schema.optionalKey(PipeSourceSqsQueueParameters),
-  ActiveMQBrokerParameters: Schema.optionalKey(
-    PipeSourceActiveMQBrokerParameters,
-  ),
-  RabbitMQBrokerParameters: Schema.optionalKey(
-    PipeSourceRabbitMQBrokerParameters,
-  ),
-  ManagedStreamingKafkaParameters: Schema.optionalKey(
-    PipeSourceManagedStreamingKafkaParameters,
-  ),
-  SelfManagedKafkaParameters: Schema.optionalKey(
-    PipeSourceSelfManagedKafkaParameters,
-  ),
-}).annotate({ identifier: "PipeSourceParameters" });
-
-interface NetworkConfiguration {
-  readonly AwsvpcConfiguration?: AwsVpcConfiguration;
-}
-
-const NetworkConfiguration = Schema.Struct({
-  AwsvpcConfiguration: Schema.optionalKey(AwsVpcConfiguration),
-}).annotate({ identifier: "NetworkConfiguration" });
-
-interface EcsContainerOverride {
-  readonly Command?: ReadonlyArray<string>;
-  readonly Cpu?: number;
-  readonly Environment?: ReadonlyArray<EcsEnvironmentVariable>;
-  readonly EnvironmentFiles?: ReadonlyArray<EcsEnvironmentFile>;
-  readonly Memory?: number;
-  readonly MemoryReservation?: number;
-  readonly Name?: string;
-  readonly ResourceRequirements?: ReadonlyArray<EcsResourceRequirement>;
-}
-
-const EcsContainerOverride = Schema.Struct({
-  Command: Schema.optionalKey(Schema.Array(Schema.String)),
-  Cpu: Schema.optionalKey(Schema.Int),
-  Environment: Schema.optionalKey(Schema.Array(EcsEnvironmentVariable)),
-  EnvironmentFiles: Schema.optionalKey(Schema.Array(EcsEnvironmentFile)),
-  Memory: Schema.optionalKey(Schema.Int),
-  MemoryReservation: Schema.optionalKey(Schema.Int),
-  Name: Schema.optionalKey(Schema.String),
-  ResourceRequirements: Schema.optionalKey(
-    Schema.Array(EcsResourceRequirement),
-  ),
-}).annotate({ identifier: "EcsContainerOverride" });
-
-interface BatchContainerOverrides {
-  readonly Command?: ReadonlyArray<string>;
-  readonly Environment?: ReadonlyArray<BatchEnvironmentVariable>;
-  readonly InstanceType?: string;
-  readonly ResourceRequirements?: ReadonlyArray<BatchResourceRequirement>;
-}
-
-const BatchContainerOverrides = Schema.Struct({
-  Command: Schema.optionalKey(Schema.Array(Schema.String)),
-  Environment: Schema.optionalKey(Schema.Array(BatchEnvironmentVariable)),
-  InstanceType: Schema.optionalKey(Schema.String),
-  ResourceRequirements: Schema.optionalKey(
-    Schema.Array(BatchResourceRequirement),
-  ),
-}).annotate({ identifier: "BatchContainerOverrides" });
-
-interface MultiMeasureMapping {
-  readonly MultiMeasureName: string;
-  readonly MultiMeasureAttributeMappings: ReadonlyArray<MultiMeasureAttributeMapping>;
-}
-
-const MultiMeasureMapping = Schema.Struct({
-  MultiMeasureName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-  MultiMeasureAttributeMappings: Schema.Array(MultiMeasureAttributeMapping)
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(256).annotate({
-        expected: "a value with a length of at most 256",
-      }),
-    ),
-}).annotate({ identifier: "MultiMeasureMapping" });
-
 interface PipeSourceParameters_1 {
   readonly FilterCriteria?: FilterCriteria;
   readonly KinesisStreamParameters?: PipeSourceKinesisStreamParameters_1;
@@ -2566,348 +2908,6 @@ const PipeSourceParameters_1 = Schema.Struct({
     PipeSourceSelfManagedKafkaParameters,
   ),
 }).annotate({ identifier: "PipeSourceParameters_1" });
-
-interface EcsTaskOverride {
-  readonly ContainerOverrides?: ReadonlyArray<EcsContainerOverride>;
-  readonly Cpu?: string;
-  readonly EphemeralStorage?: EcsEphemeralStorage;
-  readonly ExecutionRoleArn?: string;
-  readonly InferenceAcceleratorOverrides?: ReadonlyArray<EcsInferenceAcceleratorOverride>;
-  readonly Memory?: string;
-  readonly TaskRoleArn?: string;
-}
-
-const EcsTaskOverride = Schema.Struct({
-  ContainerOverrides: Schema.optionalKey(Schema.Array(EcsContainerOverride)),
-  Cpu: Schema.optionalKey(Schema.String),
-  EphemeralStorage: Schema.optionalKey(EcsEphemeralStorage),
-  ExecutionRoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1600).annotate({
-          expected: "a string with at most 1600 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-        }),
-      ),
-  ),
-  InferenceAcceleratorOverrides: Schema.optionalKey(
-    Schema.Array(EcsInferenceAcceleratorOverride),
-  ),
-  Memory: Schema.optionalKey(Schema.String),
-  TaskRoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(1600).annotate({
-          expected: "a string with at most 1600 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "EcsTaskOverride" });
-
-interface PipeTargetBatchJobParameters {
-  readonly JobDefinition: string;
-  readonly JobName: string;
-  readonly ArrayProperties?: BatchArrayProperties;
-  readonly RetryStrategy?: BatchRetryStrategy;
-  readonly ContainerOverrides?: BatchContainerOverrides;
-  readonly DependsOn?: ReadonlyArray<BatchJobDependency>;
-  readonly Parameters?: BatchParametersMap;
-}
-
-const PipeTargetBatchJobParameters = Schema.Struct({
-  JobDefinition: Schema.String,
-  JobName: Schema.String,
-  ArrayProperties: Schema.optionalKey(BatchArrayProperties),
-  RetryStrategy: Schema.optionalKey(BatchRetryStrategy),
-  ContainerOverrides: Schema.optionalKey(BatchContainerOverrides),
-  DependsOn: Schema.optionalKey(
-    Schema.Array(BatchJobDependency)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
-      ),
-  ),
-  Parameters: Schema.optionalKey(BatchParametersMap),
-}).annotate({ identifier: "PipeTargetBatchJobParameters" });
-
-interface PipeTargetTimestreamParameters {
-  readonly TimeValue: string;
-  readonly EpochTimeUnit?: EpochTimeUnit;
-  readonly TimeFieldType?: TimeFieldType;
-  readonly TimestampFormat?: string;
-  readonly VersionValue: string;
-  readonly DimensionMappings: ReadonlyArray<DimensionMapping>;
-  readonly SingleMeasureMappings?: ReadonlyArray<SingleMeasureMapping>;
-  readonly MultiMeasureMappings?: ReadonlyArray<MultiMeasureMapping>;
-}
-
-const PipeTargetTimestreamParameters = Schema.Struct({
-  TimeValue: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-  EpochTimeUnit: Schema.optionalKey(EpochTimeUnit),
-  TimeFieldType: Schema.optionalKey(TimeFieldType),
-  TimestampFormat: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-  VersionValue: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
-  DimensionMappings: Schema.Array(DimensionMapping)
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(128).annotate({
-        expected: "a value with a length of at most 128",
-      }),
-    ),
-  SingleMeasureMappings: Schema.optionalKey(
-    Schema.Array(SingleMeasureMapping)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(8192).annotate({
-          expected: "a value with a length of at most 8192",
-        }),
-      ),
-  ),
-  MultiMeasureMappings: Schema.optionalKey(
-    Schema.Array(MultiMeasureMapping)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(1024).annotate({
-          expected: "a value with a length of at most 1024",
-        }),
-      ),
-  ),
-}).annotate({ identifier: "PipeTargetTimestreamParameters" });
-
-interface PipeTargetEcsTaskParameters {
-  readonly TaskDefinitionArn: string;
-  readonly TaskCount?: number;
-  readonly LaunchType?: LaunchType;
-  readonly NetworkConfiguration?: NetworkConfiguration;
-  readonly PlatformVersion?: string;
-  readonly Group?: string;
-  readonly CapacityProviderStrategy?: ReadonlyArray<CapacityProviderStrategyItem>;
-  readonly EnableECSManagedTags?: boolean;
-  readonly EnableExecuteCommand?: boolean;
-  readonly PlacementConstraints?: ReadonlyArray<PlacementConstraint>;
-  readonly PlacementStrategy?: ReadonlyArray<PlacementStrategy>;
-  readonly PropagateTags?: PropagateTags;
-  readonly ReferenceId?: string;
-  readonly Overrides?: EcsTaskOverride;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
-
-const PipeTargetEcsTaskParameters = Schema.Struct({
-  TaskDefinitionArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(1600).annotate({
-        expected: "a string with at most 1600 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-]+):([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
-      }),
-    ),
-  TaskCount: Schema.optionalKey(
-    Schema.Int.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ),
-  ),
-  LaunchType: Schema.optionalKey(LaunchType),
-  NetworkConfiguration: Schema.optionalKey(NetworkConfiguration),
-  PlatformVersion: Schema.optionalKey(Schema.String),
-  Group: Schema.optionalKey(Schema.String),
-  CapacityProviderStrategy: Schema.optionalKey(
-    Schema.Array(CapacityProviderStrategyItem)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(6).annotate({
-          expected: "a value with a length of at most 6",
-        }),
-      ),
-  ),
-  EnableECSManagedTags: Schema.optionalKey(Schema.Boolean),
-  EnableExecuteCommand: Schema.optionalKey(Schema.Boolean),
-  PlacementConstraints: Schema.optionalKey(
-    Schema.Array(PlacementConstraint)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  PlacementStrategy: Schema.optionalKey(
-    Schema.Array(PlacementStrategy)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
-  ),
-  PropagateTags: Schema.optionalKey(PropagateTags),
-  ReferenceId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
-  Overrides: Schema.optionalKey(EcsTaskOverride),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-}).annotate({ identifier: "PipeTargetEcsTaskParameters" });
-
-interface PipeTargetParameters {
-  readonly InputTemplate?: string;
-  readonly LambdaFunctionParameters?: PipeTargetLambdaFunctionParameters;
-  readonly StepFunctionStateMachineParameters?: PipeTargetStateMachineParameters;
-  readonly KinesisStreamParameters?: PipeTargetKinesisStreamParameters;
-  readonly EcsTaskParameters?: PipeTargetEcsTaskParameters;
-  readonly BatchJobParameters?: PipeTargetBatchJobParameters;
-  readonly SqsQueueParameters?: PipeTargetSqsQueueParameters;
-  readonly HttpParameters?: PipeTargetHttpParameters;
-  readonly RedshiftDataParameters?: PipeTargetRedshiftDataParameters;
-  readonly SageMakerPipelineParameters?: PipeTargetSageMakerPipelineParameters;
-  readonly EventBridgeEventBusParameters?: PipeTargetEventBridgeEventBusParameters;
-  readonly CloudWatchLogsParameters?: PipeTargetCloudWatchLogsParameters;
-  readonly TimestreamParameters?: PipeTargetTimestreamParameters;
-}
-
-const PipeTargetParameters = Schema.Struct({
-  InputTemplate: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  ),
-  LambdaFunctionParameters: Schema.optionalKey(
-    PipeTargetLambdaFunctionParameters,
-  ),
-  StepFunctionStateMachineParameters: Schema.optionalKey(
-    PipeTargetStateMachineParameters,
-  ),
-  KinesisStreamParameters: Schema.optionalKey(
-    PipeTargetKinesisStreamParameters,
-  ),
-  EcsTaskParameters: Schema.optionalKey(PipeTargetEcsTaskParameters),
-  BatchJobParameters: Schema.optionalKey(PipeTargetBatchJobParameters),
-  SqsQueueParameters: Schema.optionalKey(PipeTargetSqsQueueParameters),
-  HttpParameters: Schema.optionalKey(PipeTargetHttpParameters),
-  RedshiftDataParameters: Schema.optionalKey(PipeTargetRedshiftDataParameters),
-  SageMakerPipelineParameters: Schema.optionalKey(
-    PipeTargetSageMakerPipelineParameters,
-  ),
-  EventBridgeEventBusParameters: Schema.optionalKey(
-    PipeTargetEventBridgeEventBusParameters,
-  ),
-  CloudWatchLogsParameters: Schema.optionalKey(
-    PipeTargetCloudWatchLogsParameters,
-  ),
-  TimestreamParameters: Schema.optionalKey(PipeTargetTimestreamParameters),
-}).annotate({ identifier: "PipeTargetParameters" });
 
 export interface AWSPipeProps {
   readonly Description?: string;

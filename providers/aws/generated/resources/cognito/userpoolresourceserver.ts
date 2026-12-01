@@ -21,6 +21,10 @@ const ResourceServerScopeType = Schema.Struct({
   ScopeName: Schema.String,
 }).annotate({ identifier: "ResourceServerScopeType" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<ResourceServerScopeType>;
+
+const ResourceInputItems = Schema.Array(ResourceServerScopeType);
+
 export interface AWSUserPoolResourceServerProps {
   readonly UserPoolId:
     | ResourceEntity<{
@@ -31,7 +35,7 @@ export interface AWSUserPoolResourceServerProps {
     | string;
   readonly Identifier: string;
   readonly Name: string;
-  readonly Scopes?: ReadonlyArray<ResourceServerScopeType>;
+  readonly Scopes?: ResourceInputItems;
 }
 
 export const AWSUserPoolResourceServerResourceSchema =
@@ -73,7 +77,7 @@ export const AWSUserPoolResourceServerPropsSchema = annotateResourceSchema(
     ]),
     Identifier: Schema.String,
     Name: Schema.String,
-    Scopes: Schema.optionalKey(Schema.Array(ResourceServerScopeType)),
+    Scopes: Schema.optionalKey(ResourceInputItems),
   }),
   AWSUserPoolResourceServerResourceSchema,
 );
@@ -92,14 +96,14 @@ export interface AWSUserPoolResourceServerRequest {
   readonly UserPoolId: string;
   readonly Identifier: string;
   readonly Name: string;
-  readonly Scopes?: ReadonlyArray<ResourceServerScopeType>;
+  readonly Scopes?: ResourceInputItems;
 }
 
 export const AWSUserPoolResourceServerRequestSchema = Schema.Struct({
   UserPoolId: Schema.String,
   Identifier: Schema.String,
   Name: Schema.String,
-  Scopes: Schema.optionalKey(Schema.Array(ResourceServerScopeType)),
+  Scopes: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

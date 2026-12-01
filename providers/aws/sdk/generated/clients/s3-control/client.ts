@@ -1,247 +1,72 @@
 import { AwsClient } from "@nomoss/aws";
-import { awsRestXmlOutput } from "@nomoss/aws/http-operation";
+import * as AwsXml from "@nomoss/aws/rest-xml-codecs";
 import * as Fx from "effect";
-import { Schema } from "effect";
 import { HttpApiSchema } from "effect/http-api";
-import { XMLBuilder } from "fast-xml-parser";
-import {
-  AssociateAccessGrantsIdentityCenterRequest,
-  BadRequestException,
-  BucketAlreadyExists,
-  BucketAlreadyOwnedByYou,
-  CreateAccessGrantRequest,
-  CreateAccessGrantResult,
-  CreateAccessGrantsInstanceRequest,
-  CreateAccessGrantsInstanceResult,
-  CreateAccessGrantsLocationRequest,
-  CreateAccessGrantsLocationResult,
-  CreateAccessPointForObjectLambdaRequest,
-  CreateAccessPointForObjectLambdaResult,
-  CreateAccessPointRequest,
-  CreateAccessPointResult,
-  CreateBucketRequest,
-  CreateBucketResult,
-  CreateJobRequest,
-  CreateJobResult,
-  CreateMultiRegionAccessPointRequest,
-  CreateMultiRegionAccessPointResult,
-  CreateStorageLensGroupRequest,
-  DeleteAccessGrantRequest,
-  DeleteAccessGrantsInstanceRequest,
-  DeleteAccessGrantsInstanceResourcePolicyRequest,
-  DeleteAccessGrantsLocationRequest,
-  DeleteAccessPointForObjectLambdaRequest,
-  DeleteAccessPointPolicyForObjectLambdaRequest,
-  DeleteAccessPointPolicyRequest,
-  DeleteAccessPointRequest,
-  DeleteAccessPointScopeRequest,
-  DeleteBucketLifecycleConfigurationRequest,
-  DeleteBucketPolicyRequest,
-  DeleteBucketReplicationRequest,
-  DeleteBucketRequest,
-  DeleteBucketTaggingRequest,
-  DeleteJobTaggingRequest,
-  DeleteMultiRegionAccessPointRequest,
-  DeleteMultiRegionAccessPointResult,
-  DeletePublicAccessBlockRequest,
-  DeleteStorageLensConfigurationRequest,
-  DeleteStorageLensConfigurationTaggingRequest,
-  DeleteStorageLensGroupRequest,
-  DescribeJobRequest,
-  DescribeJobResult,
-  DescribeMultiRegionAccessPointOperationRequest,
-  DescribeMultiRegionAccessPointOperationResult,
-  DissociateAccessGrantsIdentityCenterRequest,
-  GetAccessGrantRequest,
-  GetAccessGrantResult,
-  GetAccessGrantsInstanceForPrefixRequest,
-  GetAccessGrantsInstanceForPrefixResult,
-  GetAccessGrantsInstanceRequest,
-  GetAccessGrantsInstanceResourcePolicyRequest,
-  GetAccessGrantsInstanceResourcePolicyResult,
-  GetAccessGrantsInstanceResult,
-  GetAccessGrantsLocationRequest,
-  GetAccessGrantsLocationResult,
-  GetAccessPointConfigurationForObjectLambdaRequest,
-  GetAccessPointConfigurationForObjectLambdaResult,
-  GetAccessPointForObjectLambdaRequest,
-  GetAccessPointForObjectLambdaResult,
-  GetAccessPointPolicyForObjectLambdaRequest,
-  GetAccessPointPolicyForObjectLambdaResult,
-  GetAccessPointPolicyRequest,
-  GetAccessPointPolicyResult,
-  GetAccessPointPolicyStatusForObjectLambdaRequest,
-  GetAccessPointPolicyStatusForObjectLambdaResult,
-  GetAccessPointPolicyStatusRequest,
-  GetAccessPointPolicyStatusResult,
-  GetAccessPointRequest,
-  GetAccessPointResult,
-  GetAccessPointScopeRequest,
-  GetAccessPointScopeResult,
-  GetBucketLifecycleConfigurationRequest,
-  GetBucketLifecycleConfigurationResult,
-  GetBucketPolicyRequest,
-  GetBucketPolicyResult,
-  GetBucketReplicationRequest,
-  GetBucketReplicationResult,
-  GetBucketRequest,
-  GetBucketResult,
-  GetBucketTaggingRequest,
-  GetBucketTaggingResult,
-  GetBucketVersioningRequest,
-  GetBucketVersioningResult,
-  GetDataAccessRequest,
-  GetDataAccessResult,
-  GetJobTaggingRequest,
-  GetJobTaggingResult,
-  GetMultiRegionAccessPointPolicyRequest,
-  GetMultiRegionAccessPointPolicyResult,
-  GetMultiRegionAccessPointPolicyStatusRequest,
-  GetMultiRegionAccessPointPolicyStatusResult,
-  GetMultiRegionAccessPointRequest,
-  GetMultiRegionAccessPointResult,
-  GetMultiRegionAccessPointRoutesRequest,
-  GetMultiRegionAccessPointRoutesResult,
-  GetPublicAccessBlockOutput,
-  GetPublicAccessBlockRequest,
-  GetStorageLensConfigurationRequest,
-  GetStorageLensConfigurationResult,
-  GetStorageLensConfigurationTaggingRequest,
-  GetStorageLensConfigurationTaggingResult,
-  GetStorageLensGroupRequest,
-  GetStorageLensGroupResult,
-  IdempotencyException,
-  InternalServiceException,
-  InvalidNextTokenException,
-  InvalidRequestException,
-  JobStatusException,
-  ListAccessGrantsInstancesRequest,
-  ListAccessGrantsInstancesResult,
-  ListAccessGrantsLocationsRequest,
-  ListAccessGrantsLocationsResult,
-  ListAccessGrantsRequest,
-  ListAccessGrantsResult,
-  ListAccessPointsForDirectoryBucketsRequest,
-  ListAccessPointsForDirectoryBucketsResult,
-  ListAccessPointsForObjectLambdaRequest,
-  ListAccessPointsForObjectLambdaResult,
-  ListAccessPointsRequest,
-  ListAccessPointsResult,
-  ListCallerAccessGrantsRequest,
-  ListCallerAccessGrantsResult,
-  ListJobsRequest,
-  ListJobsResult,
-  ListMultiRegionAccessPointsRequest,
-  ListMultiRegionAccessPointsResult,
-  ListRegionalBucketsRequest,
-  ListRegionalBucketsResult,
-  ListStorageLensConfigurationsRequest,
-  ListStorageLensConfigurationsResult,
-  ListStorageLensGroupsRequest,
-  ListStorageLensGroupsResult,
-  ListTagsForResourceRequest,
-  ListTagsForResourceResult,
-  NoSuchPublicAccessBlockConfiguration,
-  NotFoundException,
-  PutAccessGrantsInstanceResourcePolicyRequest,
-  PutAccessGrantsInstanceResourcePolicyResult,
-  PutAccessPointConfigurationForObjectLambdaRequest,
-  PutAccessPointPolicyForObjectLambdaRequest,
-  PutAccessPointPolicyRequest,
-  PutAccessPointScopeRequest,
-  PutBucketLifecycleConfigurationRequest,
-  PutBucketPolicyRequest,
-  PutBucketReplicationRequest,
-  PutBucketTaggingRequest,
-  PutBucketVersioningRequest,
-  PutJobTaggingRequest,
-  PutMultiRegionAccessPointPolicyRequest,
-  PutMultiRegionAccessPointPolicyResult,
-  PutPublicAccessBlockRequest,
-  PutStorageLensConfigurationRequest,
-  PutStorageLensConfigurationTaggingRequest,
-  SubmitMultiRegionAccessPointRoutesRequest,
-  TagResourceRequest,
-  TooManyRequestsException,
-  TooManyTagsException,
-  UntagResourceRequest,
-  UpdateAccessGrantsLocationRequest,
-  UpdateAccessGrantsLocationResult,
-  UpdateJobPriorityRequest,
-  UpdateJobPriorityResult,
-  UpdateJobStatusRequest,
-  UpdateJobStatusResult,
-  UpdateStorageLensGroupRequest,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 import { s3ControlService } from "./service.js";
 
 const s3ControlErrors = {
   BucketAlreadyExists: {
     name: "BucketAlreadyExists",
     retryable: null,
-    schema: BucketAlreadyExists,
+    schema: Schemas.BucketAlreadyExists,
   },
   BucketAlreadyOwnedByYou: {
     name: "BucketAlreadyOwnedByYou",
     retryable: null,
-    schema: BucketAlreadyOwnedByYou,
+    schema: Schemas.BucketAlreadyOwnedByYou,
   },
   BadRequestException: {
     name: "BadRequestException",
     retryable: null,
-    schema: BadRequestException,
+    schema: Schemas.BadRequestException,
   },
   IdempotencyException: {
     name: "IdempotencyException",
     retryable: null,
-    schema: IdempotencyException,
+    schema: Schemas.IdempotencyException,
   },
   InternalServiceException: {
     name: "InternalServiceException",
     retryable: null,
-    schema: InternalServiceException,
+    schema: Schemas.InternalServiceException,
   },
   TooManyRequestsException: {
     name: "TooManyRequestsException",
     retryable: null,
-    schema: TooManyRequestsException,
+    schema: Schemas.TooManyRequestsException,
   },
   NotFoundException: {
     name: "NotFoundException",
     retryable: null,
-    schema: NotFoundException,
+    schema: Schemas.NotFoundException,
   },
   NoSuchPublicAccessBlockConfiguration: {
     name: "NoSuchPublicAccessBlockConfiguration",
     retryable: null,
-    schema: NoSuchPublicAccessBlockConfiguration,
+    schema: Schemas.NoSuchPublicAccessBlockConfiguration,
   },
   InvalidNextTokenException: {
     name: "InvalidNextTokenException",
     retryable: null,
-    schema: InvalidNextTokenException,
+    schema: Schemas.InvalidNextTokenException,
   },
   InvalidRequestException: {
     name: "InvalidRequestException",
     retryable: null,
-    schema: InvalidRequestException,
+    schema: Schemas.InvalidRequestException,
   },
   TooManyTagsException: {
     name: "TooManyTagsException",
     retryable: null,
-    schema: TooManyTagsException,
+    schema: Schemas.TooManyTagsException,
   },
   JobStatusException: {
     name: "JobStatusException",
     retryable: null,
-    schema: JobStatusException,
+    schema: Schemas.JobStatusException,
   },
 };
-
-const xmlRequestWriter = new XMLBuilder({
-  ignoreAttributes: false,
-  attributeNamePrefix: "@_",
-});
 
 const associateAccessGrantsIdentityCenterOperation = {
   hostPrefix: "{AccountId}.",
@@ -250,41 +75,35 @@ const associateAccessGrantsIdentityCenterOperation = {
   path: "/v20180820/accessgrantsinstance/identitycenter",
   requestChecksum: {},
   requestFields: {
-    headers: AssociateAccessGrantsIdentityCenterRequest.mapFields(
+    headers: Schemas.AssociateAccessGrantsIdentityCenterRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: AssociateAccessGrantsIdentityCenterRequest.mapFields(
-      Fx.Struct.pick(["IdentityCenterArn"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              AssociateAccessGrantsIdentityCenterRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                IdentityCenterArn: value.IdentityCenterArn,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.AssociateAccessGrantsIdentityCenterRequest.mapFields(
+        Fx.Struct.pick(["IdentityCenterArn"]),
       ),
+      Schemas.AssociateAccessGrantsIdentityCenterRequest.xmlFields([
+        "IdentityCenterArn",
+      ]),
+      {
+        name: "AssociateAccessGrantsIdentityCenterRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: AssociateAccessGrantsIdentityCenterRequest,
+  input: Schemas.AssociateAccessGrantsIdentityCenterRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -296,15 +115,26 @@ const createAccessGrantOperation = {
   path: "/v20180820/accessgrantsinstance/grant",
   requestChecksum: {},
   requestFields: {
-    headers: CreateAccessGrantRequest.mapFields(
+    headers: Schemas.CreateAccessGrantRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: CreateAccessGrantRequest.mapFields(
-      Fx.Struct.pick([
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateAccessGrantRequest.mapFields(
+        Fx.Struct.pick([
+          "Grantee",
+          "AccessGrantsLocationConfiguration",
+          "ApplicationArn",
+          "Permission",
+          "S3PrefixType",
+          "Tags",
+          "AccessGrantsLocationId",
+        ]),
+      ),
+      Schemas.CreateAccessGrantRequest.xmlFields([
         "Grantee",
         "AccessGrantsLocationConfiguration",
         "ApplicationArn",
@@ -313,145 +143,24 @@ const createAccessGrantOperation = {
         "Tags",
         "AccessGrantsLocationId",
       ]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateAccessGrantRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                AccessGrantsLocationId: value.AccessGrantsLocationId,
-                AccessGrantsLocationConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.AccessGrantsLocationConfiguration,
-                    ),
-                    (_field) => ({
-                      S3SubPrefix: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.S3SubPrefix),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                Grantee: {
-                  GranteeType: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Grantee.GranteeType),
-                      (_field) => _field,
-                    ),
-                  ),
-                  GranteeIdentifier: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Grantee.GranteeIdentifier,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-                Permission: value.Permission,
-                ApplicationArn: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.ApplicationArn),
-                    (_field) => _field,
-                  ),
-                ),
-                S3PrefixType: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.S3PrefixType),
-                    (_field) => _field,
-                  ),
-                ),
-                Tags: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Tags),
-                    (_field) => ({
-                      Tag: Fx.Array.map(_field, (item) => ({
-                        Key: item.Key,
-                        Value: item.Value,
-                      })),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+      {
+        name: "CreateAccessGrantRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: CreateAccessGrantRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CreateAccessGrantResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(CreateAccessGrantResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        CreateAccessGrantResult.mapFields(
-          Fx.Struct.evolve({
-            Grantee: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-            AccessGrantsLocationConfiguration: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        CreateAccessGrantResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CreateAccessGrantResult: content }) => content,
-          encode: (content) => ({
-            CreateAccessGrantResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.CreateAccessGrantRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "CreateAccessGrantResult",
+    Schemas.CreateAccessGrantResult,
   ),
   errors: [],
 } as const;
@@ -463,82 +172,39 @@ const createAccessGrantsInstanceOperation = {
   path: "/v20180820/accessgrantsinstance",
   requestChecksum: {},
   requestFields: {
-    headers: CreateAccessGrantsInstanceRequest.mapFields(
+    headers: Schemas.CreateAccessGrantsInstanceRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: CreateAccessGrantsInstanceRequest.mapFields(
-      Fx.Struct.pick(["IdentityCenterArn", "Tags"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateAccessGrantsInstanceRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                IdentityCenterArn: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.IdentityCenterArn),
-                    (_field) => _field,
-                  ),
-                ),
-                Tags: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Tags),
-                    (_field) => ({
-                      Tag: Fx.Array.map(_field, (item) => ({
-                        Key: item.Key,
-                        Value: item.Value,
-                      })),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateAccessGrantsInstanceRequest.mapFields(
+        Fx.Struct.pick(["IdentityCenterArn", "Tags"]),
       ),
+      Schemas.CreateAccessGrantsInstanceRequest.xmlFields([
+        "IdentityCenterArn",
+        "Tags",
+      ]),
+      {
+        name: "CreateAccessGrantsInstanceRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: CreateAccessGrantsInstanceRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CreateAccessGrantsInstanceResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(CreateAccessGrantsInstanceResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        CreateAccessGrantsInstanceResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        CreateAccessGrantsInstanceResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CreateAccessGrantsInstanceResult: content }) => content,
-          encode: (content) => ({
-            CreateAccessGrantsInstanceResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.CreateAccessGrantsInstanceRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "CreateAccessGrantsInstanceResult",
+    Schemas.CreateAccessGrantsInstanceResult,
   ),
   errors: [],
 } as const;
@@ -550,78 +216,40 @@ const createAccessGrantsLocationOperation = {
   path: "/v20180820/accessgrantsinstance/location",
   requestChecksum: {},
   requestFields: {
-    headers: CreateAccessGrantsLocationRequest.mapFields(
+    headers: Schemas.CreateAccessGrantsLocationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: CreateAccessGrantsLocationRequest.mapFields(
-      Fx.Struct.pick(["LocationScope", "IAMRoleArn", "Tags"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateAccessGrantsLocationRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                LocationScope: value.LocationScope,
-                IAMRoleArn: value.IAMRoleArn,
-                Tags: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Tags),
-                    (_field) => ({
-                      Tag: Fx.Array.map(_field, (item) => ({
-                        Key: item.Key,
-                        Value: item.Value,
-                      })),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateAccessGrantsLocationRequest.mapFields(
+        Fx.Struct.pick(["LocationScope", "IAMRoleArn", "Tags"]),
       ),
+      Schemas.CreateAccessGrantsLocationRequest.xmlFields([
+        "LocationScope",
+        "IAMRoleArn",
+        "Tags",
+      ]),
+      {
+        name: "CreateAccessGrantsLocationRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: CreateAccessGrantsLocationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CreateAccessGrantsLocationResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(CreateAccessGrantsLocationResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        CreateAccessGrantsLocationResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        CreateAccessGrantsLocationResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CreateAccessGrantsLocationResult: content }) => content,
-          encode: (content) => ({
-            CreateAccessGrantsLocationResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.CreateAccessGrantsLocationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "CreateAccessGrantsLocationResult",
+    Schemas.CreateAccessGrantsLocationResult,
   ),
   errors: [],
 } as const;
@@ -632,16 +260,28 @@ const createAccessPointOperation = {
   method: "PUT",
   path: "/v20180820/accesspoint/:Name",
   requestFields: {
-    params: CreateAccessPointRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: CreateAccessPointRequest.mapFields(
+    params: Schemas.CreateAccessPointRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.CreateAccessPointRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: CreateAccessPointRequest.mapFields(
-      Fx.Struct.pick([
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateAccessPointRequest.mapFields(
+        Fx.Struct.pick([
+          "PublicAccessBlockConfiguration",
+          "Scope",
+          "Bucket",
+          "BucketAccountId",
+          "VpcConfiguration",
+          "Tags",
+        ]),
+      ),
+      Schemas.CreateAccessPointRequest.xmlFields([
         "PublicAccessBlockConfiguration",
         "Scope",
         "Bucket",
@@ -649,140 +289,24 @@ const createAccessPointOperation = {
         "VpcConfiguration",
         "Tags",
       ]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateAccessPointRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Bucket: value.Bucket,
-                VpcConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.VpcConfiguration),
-                    (_field) => ({
-                      VpcId: _field.VpcId,
-                    }),
-                  ),
-                ),
-                PublicAccessBlockConfiguration: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration,
-                    ),
-                    (_field) => ({
-                      BlockPublicAcls: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.BlockPublicAcls),
-                          (_field) => _field,
-                        ),
-                      ),
-                      IgnorePublicAcls: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.IgnorePublicAcls),
-                          (_field) => _field,
-                        ),
-                      ),
-                      BlockPublicPolicy: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.BlockPublicPolicy),
-                          (_field) => _field,
-                        ),
-                      ),
-                      RestrictPublicBuckets: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            _field.RestrictPublicBuckets,
-                          ),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                BucketAccountId: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.BucketAccountId),
-                    (_field) => _field,
-                  ),
-                ),
-                Scope: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Scope),
-                    (_field) => ({
-                      Prefixes: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Prefixes),
-                          (_field) => ({
-                            Prefix: Fx.Array.map(_field, (item) => item),
-                          }),
-                        ),
-                      ),
-                      Permissions: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Permissions),
-                          (_field) => ({
-                            Permission: Fx.Array.map(_field, (item) => item),
-                          }),
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                Tags: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Tags),
-                    (_field) => ({
-                      Tag: Fx.Array.map(_field, (item) => ({
-                        Key: item.Key,
-                        Value: item.Value,
-                      })),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+      {
+        name: "CreateAccessPointRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: CreateAccessPointRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CreateAccessPointResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(CreateAccessPointResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        CreateAccessPointResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        CreateAccessPointResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CreateAccessPointResult: content }) => content,
-          encode: (content) => ({
-            CreateAccessPointResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.CreateAccessPointRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "CreateAccessPointResult",
+    Schemas.CreateAccessPointResult,
   ),
   errors: [],
 } as const;
@@ -793,140 +317,41 @@ const createAccessPointForObjectLambdaOperation = {
   method: "PUT",
   path: "/v20180820/accesspointforobjectlambda/:Name",
   requestFields: {
-    params: CreateAccessPointForObjectLambdaRequest.mapFields(
+    params: Schemas.CreateAccessPointForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: CreateAccessPointForObjectLambdaRequest.mapFields(
+    headers: Schemas.CreateAccessPointForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: CreateAccessPointForObjectLambdaRequest.mapFields(
-      Fx.Struct.pick(["Configuration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateAccessPointForObjectLambdaRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Configuration: {
-                  SupportingAccessPoint:
-                    value.Configuration.SupportingAccessPoint,
-                  CloudWatchMetricsEnabled: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Configuration.CloudWatchMetricsEnabled,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  AllowedFeatures: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Configuration.AllowedFeatures,
-                      ),
-                      (_field) => ({
-                        AllowedFeature: Fx.Array.map(_field, (item) => item),
-                      }),
-                    ),
-                  ),
-                  TransformationConfigurations: {
-                    TransformationConfiguration: Fx.Array.map(
-                      value.Configuration.TransformationConfigurations,
-                      (item) => ({
-                        Actions: {
-                          Action: Fx.Array.map(item.Actions, (item) => item),
-                        },
-                        ContentTransformation: Fx.Match.value(
-                          item.ContentTransformation,
-                        ).pipe(
-                          Fx.Match.when(
-                            { AwsLambda: Fx.Match.any },
-                            (variant) => ({
-                              AwsLambda: {
-                                FunctionArn: variant.AwsLambda.FunctionArn,
-                                FunctionPayload: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      variant.AwsLambda.FunctionPayload,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              },
-                            }),
-                          ),
-                          Fx.Match.exhaustive,
-                        ),
-                      }),
-                    ),
-                  },
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateAccessPointForObjectLambdaRequest.mapFields(
+        Fx.Struct.pick(["Configuration"]),
       ),
+      Schemas.CreateAccessPointForObjectLambdaRequest.xmlFields([
+        "Configuration",
+      ]),
+      {
+        name: "CreateAccessPointForObjectLambdaRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: CreateAccessPointForObjectLambdaRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CreateAccessPointForObjectLambdaResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(CreateAccessPointForObjectLambdaResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        CreateAccessPointForObjectLambdaResult.mapFields(
-          Fx.Struct.evolve({
-            Alias: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        CreateAccessPointForObjectLambdaResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CreateAccessPointForObjectLambdaResult: content }) =>
-            content,
-          encode: (content) => ({
-            CreateAccessPointForObjectLambdaResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.CreateAccessPointForObjectLambdaRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "CreateAccessPointForObjectLambdaResult",
+    Schemas.CreateAccessPointForObjectLambdaResult,
   ),
   errors: [],
 } as const;
@@ -937,8 +362,8 @@ const createBucketOperation = {
   path: "/v20180820/bucket/:Bucket",
   requestChecksum: {},
   requestFields: {
-    params: CreateBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: CreateBucketRequest.mapFields(
+    params: Schemas.CreateBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.CreateBucketRequest.mapFields(
       Fx.Struct.pick([
         "GrantReadACP",
         "OutpostId",
@@ -950,7 +375,7 @@ const createBucketOperation = {
         "GrantWriteACP",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         GrantReadACP: "x-amz-grant-read-acp",
         OutpostId: "x-amz-outpost-id",
         GrantFullControl: "x-amz-grant-full-control",
@@ -961,81 +386,37 @@ const createBucketOperation = {
         GrantWriteACP: "x-amz-grant-write-acp",
       }),
     ),
-    payload: CreateBucketRequest.mapFields(
-      Fx.Struct.pick(["CreateBucketConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(
-              Fx.Option.fromUndefinedOr(value.CreateBucketConfiguration),
-              {
-                onNone: () => "",
-                onSome: (payload) =>
-                  xmlRequestWriter.build({
-                    CreateBucketConfiguration: {
-                      "@_xmlns":
-                        "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                      LocationConstraint: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.LocationConstraint),
-                          (_field) => _field,
-                        ),
-                      ),
-                    },
-                  }),
-              },
-            ),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateBucketRequest.mapFields(
+        Fx.Struct.pick(["CreateBucketConfiguration"]),
       ),
+      Schemas.CreateBucketRequest.fields.CreateBucketConfiguration,
+      {
+        name: "CreateBucketConfiguration",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+      (value) => value.CreateBucketConfiguration,
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: CreateBucketRequest,
-  output: CreateBucketResult.pipe(
+  input: Schemas.CreateBucketRequest,
+  output: Schemas.CreateBucketResult.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateBucketResult: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    CreateBucketResult.mapFields(Fx.Struct.pick(["BucketArn"])),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              CreateBucketResult.mapFields(Fx.Struct.pick(["BucketArn"])),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              CreateBucketResult.mapFields(Fx.Struct.pick(["BucketArn"])),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateBucketResult: content }) => content,
-                encode: (content) => ({
-                  CreateBucketResult: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateBucketResult",
+          Schemas.CreateBucketResult.xmlFields(["BucketArn"]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateBucketResult.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateBucketResult.fields.Location,
           ),
         },
       },
@@ -1069,13 +450,29 @@ const createJobOperation = {
   path: "/v20180820/jobs",
   idempotencyTokens: ["ClientRequestToken"],
   requestFields: {
-    headers: CreateJobRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    headers: Schemas.CreateJobRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: CreateJobRequest.mapFields(
-      Fx.Struct.pick([
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateJobRequest.mapFields(
+        Fx.Struct.pick([
+          "ClientRequestToken",
+          "Description",
+          "ManifestGenerator",
+          "Report",
+          "Priority",
+          "ConfirmationRequired",
+          "Operation",
+          "Manifest",
+          "RoleArn",
+          "Tags",
+        ]),
+      ),
+      Schemas.CreateJobRequest.xmlFields([
         "ClientRequestToken",
         "Description",
         "ManifestGenerator",
@@ -1087,1080 +484,22 @@ const createJobOperation = {
         "RoleArn",
         "Tags",
       ]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateJobRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                ConfirmationRequired: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.ConfirmationRequired),
-                    (_field) => _field,
-                  ),
-                ),
-                Operation: {
-                  LambdaInvoke: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Operation.LambdaInvoke),
-                      (_field) => ({
-                        FunctionArn: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.FunctionArn),
-                            (_field) => _field,
-                          ),
-                        ),
-                        InvocationSchemaVersion: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.InvocationSchemaVersion,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        UserArguments: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.UserArguments),
-                            (_field) => ({
-                              entry: Fx.Array.map(
-                                Fx.Record.toEntries(_field),
-                                (entry) => ({ key: entry[0], value: entry[1] }),
-                              ),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  S3PutObjectCopy: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3PutObjectCopy,
-                      ),
-                      (_field) => ({
-                        TargetResource: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.TargetResource),
-                            (_field) => _field,
-                          ),
-                        ),
-                        CannedAccessControlList: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.CannedAccessControlList,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        AccessControlGrants: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.AccessControlGrants,
-                            ),
-                            (_field) => ({
-                              member: Fx.Array.map(_field, (item) => ({
-                                Grantee: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(item.Grantee),
-                                    (_field) => ({
-                                      TypeIdentifier: Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.TypeIdentifier,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                      Identifier: Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.Identifier,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                      DisplayName: Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.DisplayName,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    }),
-                                  ),
-                                ),
-                                Permission: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(item.Permission),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              })),
-                            }),
-                          ),
-                        ),
-                        MetadataDirective: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.MetadataDirective),
-                            (_field) => _field,
-                          ),
-                        ),
-                        AnnotationDirective: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.AnnotationDirective,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ModifiedSinceConstraint: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.ModifiedSinceConstraint,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        NewObjectMetadata: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.NewObjectMetadata),
-                            (_field) => ({
-                              CacheControl: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.CacheControl,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              ContentDisposition: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.ContentDisposition,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              ContentEncoding: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.ContentEncoding,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              ContentLanguage: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.ContentLanguage,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              UserMetadata: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.UserMetadata,
-                                  ),
-                                  (_field) => ({
-                                    entry: Fx.Array.map(
-                                      Fx.Record.toEntries(_field),
-                                      (entry) => ({
-                                        key: entry[0],
-                                        value: entry[1],
-                                      }),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                              ContentLength: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.ContentLength,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              ContentMD5: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.ContentMD5),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              ContentType: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.ContentType),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              HttpExpiresDate: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.HttpExpiresDate,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              RequesterCharged: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.RequesterCharged,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              SSEAlgorithm: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.SSEAlgorithm,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        NewObjectTagging: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.NewObjectTagging),
-                            (_field) => ({
-                              member: Fx.Array.map(_field, (item) => ({
-                                Key: item.Key,
-                                Value: item.Value,
-                              })),
-                            }),
-                          ),
-                        ),
-                        RedirectLocation: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.RedirectLocation),
-                            (_field) => _field,
-                          ),
-                        ),
-                        RequesterPays: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.RequesterPays),
-                            (_field) => _field,
-                          ),
-                        ),
-                        StorageClass: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.StorageClass),
-                            (_field) => _field,
-                          ),
-                        ),
-                        UnModifiedSinceConstraint: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.UnModifiedSinceConstraint,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        SSEAwsKmsKeyId: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.SSEAwsKmsKeyId),
-                            (_field) => _field,
-                          ),
-                        ),
-                        TargetKeyPrefix: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.TargetKeyPrefix),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ObjectLockLegalHoldStatus: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.ObjectLockLegalHoldStatus,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ObjectLockMode: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.ObjectLockMode),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ObjectLockRetainUntilDate: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.ObjectLockRetainUntilDate,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        BucketKeyEnabled: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.BucketKeyEnabled),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ChecksumAlgorithm: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.ChecksumAlgorithm),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ObjectLockEventHold: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.ObjectLockEventHold,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ObjectLockEventHoldDuration: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.ObjectLockEventHoldDuration,
-                            ),
-                            (_field) => ({
-                              Days: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Days),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              Years: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Years),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  S3PutObjectAcl: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Operation.S3PutObjectAcl),
-                      (_field) => ({
-                        AccessControlPolicy: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.AccessControlPolicy,
-                            ),
-                            (_field) => ({
-                              AccessControlList: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.AccessControlList,
-                                  ),
-                                  (_field) => ({
-                                    Owner: {
-                                      ID: Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.Owner.ID,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                      DisplayName: Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.Owner.DisplayName,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    },
-                                    Grants: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.Grants,
-                                        ),
-                                        (_field) => ({
-                                          member: Fx.Array.map(
-                                            _field,
-                                            (item) => ({
-                                              Grantee: Fx.Option.getOrUndefined(
-                                                Fx.Option.map(
-                                                  Fx.Option.fromUndefinedOr(
-                                                    item.Grantee,
-                                                  ),
-                                                  (_field) => ({
-                                                    TypeIdentifier:
-                                                      Fx.Option.getOrUndefined(
-                                                        Fx.Option.map(
-                                                          Fx.Option.fromUndefinedOr(
-                                                            _field.TypeIdentifier,
-                                                          ),
-                                                          (_field) => _field,
-                                                        ),
-                                                      ),
-                                                    Identifier:
-                                                      Fx.Option.getOrUndefined(
-                                                        Fx.Option.map(
-                                                          Fx.Option.fromUndefinedOr(
-                                                            _field.Identifier,
-                                                          ),
-                                                          (_field) => _field,
-                                                        ),
-                                                      ),
-                                                    DisplayName:
-                                                      Fx.Option.getOrUndefined(
-                                                        Fx.Option.map(
-                                                          Fx.Option.fromUndefinedOr(
-                                                            _field.DisplayName,
-                                                          ),
-                                                          (_field) => _field,
-                                                        ),
-                                                      ),
-                                                  }),
-                                                ),
-                                              ),
-                                              Permission:
-                                                Fx.Option.getOrUndefined(
-                                                  Fx.Option.map(
-                                                    Fx.Option.fromUndefinedOr(
-                                                      item.Permission,
-                                                    ),
-                                                    (_field) => _field,
-                                                  ),
-                                                ),
-                                            }),
-                                          ),
-                                        }),
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                              CannedAccessControlList: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.CannedAccessControlList,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  S3PutObjectTagging: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3PutObjectTagging,
-                      ),
-                      (_field) => ({
-                        TagSet: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.TagSet),
-                            (_field) => ({
-                              member: Fx.Array.map(_field, (item) => ({
-                                Key: item.Key,
-                                Value: item.Value,
-                              })),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  S3DeleteObjectTagging: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3DeleteObjectTagging,
-                      ),
-                      (_field) => ({}),
-                    ),
-                  ),
-                  S3InitiateRestoreObject: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3InitiateRestoreObject,
-                      ),
-                      (_field) => ({
-                        ExpirationInDays: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.ExpirationInDays),
-                            (_field) => _field,
-                          ),
-                        ),
-                        GlacierJobTier: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.GlacierJobTier),
-                            (_field) => _field,
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  S3PutObjectLegalHold: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3PutObjectLegalHold,
-                      ),
-                      (_field) => ({
-                        LegalHold: {
-                          Status: _field.LegalHold.Status,
-                        },
-                      }),
-                    ),
-                  ),
-                  S3PutObjectRetention: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3PutObjectRetention,
-                      ),
-                      (_field) => ({
-                        BypassGovernanceRetention: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.BypassGovernanceRetention,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Retention: {
-                          RetainUntilDate: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                _field.Retention.RetainUntilDate,
-                              ),
-                              (_field) => _field,
-                            ),
-                          ),
-                          Mode: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.Retention.Mode),
-                              (_field) => _field,
-                            ),
-                          ),
-                          EventHold: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                _field.Retention.EventHold,
-                              ),
-                              (_field) => _field,
-                            ),
-                          ),
-                          EventHoldDuration: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                _field.Retention.EventHoldDuration,
-                              ),
-                              (_field) => ({
-                                Days: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(_field.Days),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                Years: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(_field.Years),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                        },
-                      }),
-                    ),
-                  ),
-                  S3ReplicateObject: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3ReplicateObject,
-                      ),
-                      (_field) => ({}),
-                    ),
-                  ),
-                  S3ComputeObjectChecksum: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3ComputeObjectChecksum,
-                      ),
-                      (_field) => ({
-                        ChecksumAlgorithm: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.ChecksumAlgorithm),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ChecksumType: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.ChecksumType),
-                            (_field) => _field,
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  S3UpdateObjectEncryption: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Operation.S3UpdateObjectEncryption,
-                      ),
-                      (_field) => ({
-                        ObjectEncryption: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.ObjectEncryption),
-                            (_field) => ({
-                              "SSE-KMS": Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.SSEKMS),
-                                  (_field) => ({
-                                    KMSKeyArn: _field.KMSKeyArn,
-                                    BucketKeyEnabled: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.BucketKeyEnabled,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                },
-                Report: {
-                  Bucket: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Report.Bucket),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Format: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Report.Format),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Enabled: value.Report.Enabled,
-                  Prefix: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Report.Prefix),
-                      (_field) => _field,
-                    ),
-                  ),
-                  ReportScope: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Report.ReportScope),
-                      (_field) => _field,
-                    ),
-                  ),
-                  ExpectedBucketOwner: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Report.ExpectedBucketOwner,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-                ClientRequestToken: value.ClientRequestToken,
-                Manifest: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Manifest),
-                    (_field) => ({
-                      Spec: {
-                        Format: _field.Spec.Format,
-                        Fields: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.Spec.Fields),
-                            (_field) => ({
-                              member: Fx.Array.map(_field, (item) => item),
-                            }),
-                          ),
-                        ),
-                      },
-                      Location: {
-                        ObjectArn: _field.Location.ObjectArn,
-                        ObjectVersionId: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.Location.ObjectVersionId,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ETag: _field.Location.ETag,
-                      },
-                    }),
-                  ),
-                ),
-                Description: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Description),
-                    (_field) => _field,
-                  ),
-                ),
-                Priority: value.Priority,
-                RoleArn: value.RoleArn,
-                Tags: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Tags),
-                    (_field) => ({
-                      member: Fx.Array.map(_field, (item) => ({
-                        Key: item.Key,
-                        Value: item.Value,
-                      })),
-                    }),
-                  ),
-                ),
-                ManifestGenerator: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.ManifestGenerator),
-                    (_field) =>
-                      Fx.Match.value(_field).pipe(
-                        Fx.Match.when(
-                          { S3JobManifestGenerator: Fx.Match.any },
-                          (variant) => ({
-                            S3JobManifestGenerator: {
-                              ExpectedBucketOwner: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    variant.S3JobManifestGenerator
-                                      .ExpectedBucketOwner,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              SourceBucket:
-                                variant.S3JobManifestGenerator.SourceBucket,
-                              ManifestOutputLocation: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    variant.S3JobManifestGenerator
-                                      .ManifestOutputLocation,
-                                  ),
-                                  (_field) => ({
-                                    ExpectedManifestBucketOwner:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ExpectedManifestBucketOwner,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    Bucket: _field.Bucket,
-                                    ManifestPrefix: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.ManifestPrefix,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    ManifestEncryption:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ManifestEncryption,
-                                          ),
-                                          (_field) => ({
-                                            "SSE-S3": Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  _field.SSES3,
-                                                ),
-                                                (_field) => ({}),
-                                              ),
-                                            ),
-                                            "SSE-KMS": Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  _field.SSEKMS,
-                                                ),
-                                                (_field) => ({
-                                                  KeyId: _field.KeyId,
-                                                }),
-                                              ),
-                                            ),
-                                          }),
-                                        ),
-                                      ),
-                                    ManifestFormat: _field.ManifestFormat,
-                                  }),
-                                ),
-                              ),
-                              Filter: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    variant.S3JobManifestGenerator.Filter,
-                                  ),
-                                  (_field) => ({
-                                    EligibleForReplication:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.EligibleForReplication,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    CreatedAfter: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.CreatedAfter,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    CreatedBefore: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.CreatedBefore,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    ObjectReplicationStatuses:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ObjectReplicationStatuses,
-                                          ),
-                                          (_field) => ({
-                                            member: Fx.Array.map(
-                                              _field,
-                                              (item) => item,
-                                            ),
-                                          }),
-                                        ),
-                                      ),
-                                    KeyNameConstraint: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.KeyNameConstraint,
-                                        ),
-                                        (_field) => ({
-                                          MatchAnyPrefix:
-                                            Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  _field.MatchAnyPrefix,
-                                                ),
-                                                (_field) => ({
-                                                  member: Fx.Array.map(
-                                                    _field,
-                                                    (item) => item,
-                                                  ),
-                                                }),
-                                              ),
-                                            ),
-                                          MatchAnySuffix:
-                                            Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  _field.MatchAnySuffix,
-                                                ),
-                                                (_field) => ({
-                                                  member: Fx.Array.map(
-                                                    _field,
-                                                    (item) => item,
-                                                  ),
-                                                }),
-                                              ),
-                                            ),
-                                          MatchAnySubstring:
-                                            Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  _field.MatchAnySubstring,
-                                                ),
-                                                (_field) => ({
-                                                  member: Fx.Array.map(
-                                                    _field,
-                                                    (item) => item,
-                                                  ),
-                                                }),
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ),
-                                    ObjectSizeGreaterThanBytes:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ObjectSizeGreaterThanBytes,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    ObjectSizeLessThanBytes:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ObjectSizeLessThanBytes,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    MatchAnyStorageClass:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.MatchAnyStorageClass,
-                                          ),
-                                          (_field) => ({
-                                            member: Fx.Array.map(
-                                              _field,
-                                              (item) => item,
-                                            ),
-                                          }),
-                                        ),
-                                      ),
-                                    MatchAnyObjectEncryption:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.MatchAnyObjectEncryption,
-                                          ),
-                                          (_field) => ({
-                                            ObjectEncryption: Fx.Array.map(
-                                              _field,
-                                              (item) =>
-                                                Fx.Match.value(item).pipe(
-                                                  Fx.Match.when(
-                                                    { SSES3: Fx.Match.any },
-                                                    () => ({
-                                                      "SSE-S3": {},
-                                                    }),
-                                                  ),
-                                                  Fx.Match.when(
-                                                    { SSEKMS: Fx.Match.any },
-                                                    (variant) => ({
-                                                      "SSE-KMS": {
-                                                        KmsKeyArn:
-                                                          Fx.Option.getOrUndefined(
-                                                            Fx.Option.map(
-                                                              Fx.Option.fromUndefinedOr(
-                                                                variant.SSEKMS
-                                                                  .KmsKeyArn,
-                                                              ),
-                                                              (_field) =>
-                                                                _field,
-                                                            ),
-                                                          ),
-                                                        BucketKeyEnabled:
-                                                          Fx.Option.getOrUndefined(
-                                                            Fx.Option.map(
-                                                              Fx.Option.fromUndefinedOr(
-                                                                variant.SSEKMS
-                                                                  .BucketKeyEnabled,
-                                                              ),
-                                                              (_field) =>
-                                                                _field,
-                                                            ),
-                                                          ),
-                                                      },
-                                                    }),
-                                                  ),
-                                                  Fx.Match.when(
-                                                    { DSSEKMS: Fx.Match.any },
-                                                    (variant) => ({
-                                                      "DSSE-KMS": {
-                                                        KmsKeyArn:
-                                                          Fx.Option.getOrUndefined(
-                                                            Fx.Option.map(
-                                                              Fx.Option.fromUndefinedOr(
-                                                                variant.DSSEKMS
-                                                                  .KmsKeyArn,
-                                                              ),
-                                                              (_field) =>
-                                                                _field,
-                                                            ),
-                                                          ),
-                                                      },
-                                                    }),
-                                                  ),
-                                                  Fx.Match.when(
-                                                    { SSEC: Fx.Match.any },
-                                                    () => ({
-                                                      "SSE-C": {},
-                                                    }),
-                                                  ),
-                                                  Fx.Match.when(
-                                                    { NOTSSE: Fx.Match.any },
-                                                    () => ({
-                                                      "NOT-SSE": {},
-                                                    }),
-                                                  ),
-                                                  Fx.Match.exhaustive,
-                                                ),
-                                            ),
-                                          }),
-                                        ),
-                                      ),
-                                  }),
-                                ),
-                              ),
-                              EnableManifestOutput:
-                                variant.S3JobManifestGenerator
-                                  .EnableManifestOutput,
-                            },
-                          }),
-                        ),
-                        Fx.Match.exhaustive,
-                      ),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+      {
+        name: "CreateJobRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: CreateJobRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CreateJobResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(CreateJobResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        CreateJobResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        CreateJobResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CreateJobResult: content }) => content,
-          encode: (content) => ({
-            CreateJobResult: content,
-          }),
-        }),
-      ),
-    ),
-  ),
+  input: Schemas.CreateJobRequest,
+  output: AwsXml.awsRestXmlDocument("CreateJobResult", Schemas.CreateJobResult),
   errors: [
     s3ControlErrors.BadRequestException,
     s3ControlErrors.IdempotencyException,
@@ -2177,115 +516,39 @@ const createMultiRegionAccessPointOperation = {
   requestChecksum: {},
   idempotencyTokens: ["ClientToken"],
   requestFields: {
-    headers: CreateMultiRegionAccessPointRequest.mapFields(
+    headers: Schemas.CreateMultiRegionAccessPointRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: CreateMultiRegionAccessPointRequest.mapFields(
-      Fx.Struct.pick(["Details", "ClientToken"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateMultiRegionAccessPointRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                ClientToken: value.ClientToken,
-                Details: {
-                  Name: value.Details.Name,
-                  PublicAccessBlock: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Details.PublicAccessBlock,
-                      ),
-                      (_field) => ({
-                        BlockPublicAcls: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.BlockPublicAcls),
-                            (_field) => _field,
-                          ),
-                        ),
-                        IgnorePublicAcls: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.IgnorePublicAcls),
-                            (_field) => _field,
-                          ),
-                        ),
-                        BlockPublicPolicy: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.BlockPublicPolicy),
-                            (_field) => _field,
-                          ),
-                        ),
-                        RestrictPublicBuckets: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.RestrictPublicBuckets,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  Regions: {
-                    Region: Fx.Array.map(value.Details.Regions, (item) => ({
-                      Bucket: item.Bucket,
-                      BucketAccountId: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(item.BucketAccountId),
-                          (_field) => _field,
-                        ),
-                      ),
-                    })),
-                  },
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateMultiRegionAccessPointRequest.mapFields(
+        Fx.Struct.pick(["Details", "ClientToken"]),
       ),
+      Schemas.CreateMultiRegionAccessPointRequest.xmlFields([
+        "Details",
+        "ClientToken",
+      ]),
+      {
+        name: "CreateMultiRegionAccessPointRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: CreateMultiRegionAccessPointRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CreateMultiRegionAccessPointResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(CreateMultiRegionAccessPointResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        CreateMultiRegionAccessPointResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        CreateMultiRegionAccessPointResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CreateMultiRegionAccessPointResult: content }) => content,
-          encode: (content) => ({
-            CreateMultiRegionAccessPointResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.CreateMultiRegionAccessPointRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "CreateMultiRegionAccessPointResult",
+    Schemas.CreateMultiRegionAccessPointResult,
   ),
   errors: [],
 } as const;
@@ -2296,305 +559,36 @@ const createStorageLensGroupOperation = {
   method: "POST",
   path: "/v20180820/storagelensgroup",
   requestFields: {
-    headers: CreateStorageLensGroupRequest.mapFields(
+    headers: Schemas.CreateStorageLensGroupRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: CreateStorageLensGroupRequest.mapFields(
-      Fx.Struct.pick(["StorageLensGroup", "Tags"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateStorageLensGroupRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                StorageLensGroup: {
-                  Name: value.StorageLensGroup.Name,
-                  Filter: {
-                    MatchAnyPrefix: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchAnyPrefix,
-                        ),
-                        (_field) => ({
-                          Prefix: Fx.Array.map(_field, (item) => item),
-                        }),
-                      ),
-                    ),
-                    MatchAnySuffix: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchAnySuffix,
-                        ),
-                        (_field) => ({
-                          Suffix: Fx.Array.map(_field, (item) => item),
-                        }),
-                      ),
-                    ),
-                    MatchAnyTag: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchAnyTag,
-                        ),
-                        (_field) => ({
-                          Tag: Fx.Array.map(_field, (item) => ({
-                            Key: item.Key,
-                            Value: item.Value,
-                          })),
-                        }),
-                      ),
-                    ),
-                    MatchObjectAge: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchObjectAge,
-                        ),
-                        (_field) => ({
-                          DaysGreaterThan: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.DaysGreaterThan),
-                              (_field) => _field,
-                            ),
-                          ),
-                          DaysLessThan: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.DaysLessThan),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    MatchObjectSize: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchObjectSize,
-                        ),
-                        (_field) => ({
-                          BytesGreaterThan: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                _field.BytesGreaterThan,
-                              ),
-                              (_field) => _field,
-                            ),
-                          ),
-                          BytesLessThan: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.BytesLessThan),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    And: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.And,
-                        ),
-                        (_field) => ({
-                          MatchAnyPrefix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnyPrefix),
-                              (_field) => ({
-                                Prefix: Fx.Array.map(_field, (item) => item),
-                              }),
-                            ),
-                          ),
-                          MatchAnySuffix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnySuffix),
-                              (_field) => ({
-                                Suffix: Fx.Array.map(_field, (item) => item),
-                              }),
-                            ),
-                          ),
-                          MatchAnyTag: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnyTag),
-                              (_field) => ({
-                                Tag: Fx.Array.map(_field, (item) => ({
-                                  Key: item.Key,
-                                  Value: item.Value,
-                                })),
-                              }),
-                            ),
-                          ),
-                          MatchObjectAge: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchObjectAge),
-                              (_field) => ({
-                                DaysGreaterThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysGreaterThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                DaysLessThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysLessThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                          MatchObjectSize: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchObjectSize),
-                              (_field) => ({
-                                BytesGreaterThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.BytesGreaterThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                BytesLessThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.BytesLessThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    Or: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.Or,
-                        ),
-                        (_field) => ({
-                          MatchAnyPrefix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnyPrefix),
-                              (_field) => ({
-                                Prefix: Fx.Array.map(_field, (item) => item),
-                              }),
-                            ),
-                          ),
-                          MatchAnySuffix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnySuffix),
-                              (_field) => ({
-                                Suffix: Fx.Array.map(_field, (item) => item),
-                              }),
-                            ),
-                          ),
-                          MatchAnyTag: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnyTag),
-                              (_field) => ({
-                                Tag: Fx.Array.map(_field, (item) => ({
-                                  Key: item.Key,
-                                  Value: item.Value,
-                                })),
-                              }),
-                            ),
-                          ),
-                          MatchObjectAge: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchObjectAge),
-                              (_field) => ({
-                                DaysGreaterThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysGreaterThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                DaysLessThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysLessThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                          MatchObjectSize: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchObjectSize),
-                              (_field) => ({
-                                BytesGreaterThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.BytesGreaterThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                BytesLessThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.BytesLessThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                  },
-                  StorageLensGroupArn: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensGroup.StorageLensGroupArn,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-                Tags: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Tags),
-                    (_field) => ({
-                      Tag: Fx.Array.map(_field, (item) => ({
-                        Key: item.Key,
-                        Value: item.Value,
-                      })),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateStorageLensGroupRequest.mapFields(
+        Fx.Struct.pick(["StorageLensGroup", "Tags"]),
       ),
+      Schemas.CreateStorageLensGroupRequest.xmlFields([
+        "StorageLensGroup",
+        "Tags",
+      ]),
+      {
+        name: "CreateStorageLensGroupRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 204,
   },
-  input: CreateStorageLensGroupRequest,
+  input: Schemas.CreateStorageLensGroupRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -2606,13 +600,13 @@ const deleteAccessGrantOperation = {
   path: "/v20180820/accessgrantsinstance/grant/:AccessGrantId",
   requestChecksum: {},
   requestFields: {
-    params: DeleteAccessGrantRequest.mapFields(
+    params: Schemas.DeleteAccessGrantRequest.mapFields(
       Fx.Struct.pick(["AccessGrantId"]),
     ),
-    headers: DeleteAccessGrantRequest.mapFields(
+    headers: Schemas.DeleteAccessGrantRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2622,7 +616,7 @@ const deleteAccessGrantOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessGrantRequest,
+  input: Schemas.DeleteAccessGrantRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2634,10 +628,10 @@ const deleteAccessGrantsInstanceOperation = {
   path: "/v20180820/accessgrantsinstance",
   requestChecksum: {},
   requestFields: {
-    headers: DeleteAccessGrantsInstanceRequest.mapFields(
+    headers: Schemas.DeleteAccessGrantsInstanceRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2647,7 +641,7 @@ const deleteAccessGrantsInstanceOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessGrantsInstanceRequest,
+  input: Schemas.DeleteAccessGrantsInstanceRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2659,10 +653,10 @@ const deleteAccessGrantsInstanceResourcePolicyOperation = {
   path: "/v20180820/accessgrantsinstance/resourcepolicy",
   requestChecksum: {},
   requestFields: {
-    headers: DeleteAccessGrantsInstanceResourcePolicyRequest.mapFields(
+    headers: Schemas.DeleteAccessGrantsInstanceResourcePolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2672,7 +666,7 @@ const deleteAccessGrantsInstanceResourcePolicyOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessGrantsInstanceResourcePolicyRequest,
+  input: Schemas.DeleteAccessGrantsInstanceResourcePolicyRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2684,13 +678,13 @@ const deleteAccessGrantsLocationOperation = {
   path: "/v20180820/accessgrantsinstance/location/:AccessGrantsLocationId",
   requestChecksum: {},
   requestFields: {
-    params: DeleteAccessGrantsLocationRequest.mapFields(
+    params: Schemas.DeleteAccessGrantsLocationRequest.mapFields(
       Fx.Struct.pick(["AccessGrantsLocationId"]),
     ),
-    headers: DeleteAccessGrantsLocationRequest.mapFields(
+    headers: Schemas.DeleteAccessGrantsLocationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2700,7 +694,7 @@ const deleteAccessGrantsLocationOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessGrantsLocationRequest,
+  input: Schemas.DeleteAccessGrantsLocationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2711,11 +705,13 @@ const deleteAccessPointOperation = {
   method: "DELETE",
   path: "/v20180820/accesspoint/:Name",
   requestFields: {
-    params: DeleteAccessPointRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: DeleteAccessPointRequest.mapFields(
+    params: Schemas.DeleteAccessPointRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.DeleteAccessPointRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2725,7 +721,7 @@ const deleteAccessPointOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessPointRequest,
+  input: Schemas.DeleteAccessPointRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2736,13 +732,13 @@ const deleteAccessPointForObjectLambdaOperation = {
   method: "DELETE",
   path: "/v20180820/accesspointforobjectlambda/:Name",
   requestFields: {
-    params: DeleteAccessPointForObjectLambdaRequest.mapFields(
+    params: Schemas.DeleteAccessPointForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: DeleteAccessPointForObjectLambdaRequest.mapFields(
+    headers: Schemas.DeleteAccessPointForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2752,7 +748,7 @@ const deleteAccessPointForObjectLambdaOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessPointForObjectLambdaRequest,
+  input: Schemas.DeleteAccessPointForObjectLambdaRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2763,11 +759,13 @@ const deleteAccessPointPolicyOperation = {
   method: "DELETE",
   path: "/v20180820/accesspoint/:Name/policy",
   requestFields: {
-    params: DeleteAccessPointPolicyRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: DeleteAccessPointPolicyRequest.mapFields(
+    params: Schemas.DeleteAccessPointPolicyRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.DeleteAccessPointPolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2777,7 +775,7 @@ const deleteAccessPointPolicyOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessPointPolicyRequest,
+  input: Schemas.DeleteAccessPointPolicyRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2788,13 +786,13 @@ const deleteAccessPointPolicyForObjectLambdaOperation = {
   method: "DELETE",
   path: "/v20180820/accesspointforobjectlambda/:Name/policy",
   requestFields: {
-    params: DeleteAccessPointPolicyForObjectLambdaRequest.mapFields(
+    params: Schemas.DeleteAccessPointPolicyForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: DeleteAccessPointPolicyForObjectLambdaRequest.mapFields(
+    headers: Schemas.DeleteAccessPointPolicyForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2804,7 +802,7 @@ const deleteAccessPointPolicyForObjectLambdaOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessPointPolicyForObjectLambdaRequest,
+  input: Schemas.DeleteAccessPointPolicyForObjectLambdaRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2814,11 +812,13 @@ const deleteAccessPointScopeOperation = {
   method: "DELETE",
   path: "/v20180820/accesspoint/:Name/scope",
   requestFields: {
-    params: DeleteAccessPointScopeRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: DeleteAccessPointScopeRequest.mapFields(
+    params: Schemas.DeleteAccessPointScopeRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.DeleteAccessPointScopeRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2828,7 +828,7 @@ const deleteAccessPointScopeOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteAccessPointScopeRequest,
+  input: Schemas.DeleteAccessPointScopeRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2839,9 +839,11 @@ const deleteBucketOperation = {
   method: "DELETE",
   path: "/v20180820/bucket/:Bucket",
   requestFields: {
-    params: DeleteBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.DeleteBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.DeleteBucketRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2851,7 +853,7 @@ const deleteBucketOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteBucketRequest,
+  input: Schemas.DeleteBucketRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2862,13 +864,13 @@ const deleteBucketLifecycleConfigurationOperation = {
   method: "DELETE",
   path: "/v20180820/bucket/:Bucket/lifecycleconfiguration",
   requestFields: {
-    params: DeleteBucketLifecycleConfigurationRequest.mapFields(
+    params: Schemas.DeleteBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: DeleteBucketLifecycleConfigurationRequest.mapFields(
+    headers: Schemas.DeleteBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2878,7 +880,7 @@ const deleteBucketLifecycleConfigurationOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteBucketLifecycleConfigurationRequest,
+  input: Schemas.DeleteBucketLifecycleConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2889,11 +891,13 @@ const deleteBucketPolicyOperation = {
   method: "DELETE",
   path: "/v20180820/bucket/:Bucket/policy",
   requestFields: {
-    params: DeleteBucketPolicyRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketPolicyRequest.mapFields(
+    params: Schemas.DeleteBucketPolicyRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.DeleteBucketPolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2903,7 +907,7 @@ const deleteBucketPolicyOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteBucketPolicyRequest,
+  input: Schemas.DeleteBucketPolicyRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2914,13 +918,13 @@ const deleteBucketReplicationOperation = {
   method: "DELETE",
   path: "/v20180820/bucket/:Bucket/replication",
   requestFields: {
-    params: DeleteBucketReplicationRequest.mapFields(
+    params: Schemas.DeleteBucketReplicationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: DeleteBucketReplicationRequest.mapFields(
+    headers: Schemas.DeleteBucketReplicationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2930,7 +934,7 @@ const deleteBucketReplicationOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteBucketReplicationRequest,
+  input: Schemas.DeleteBucketReplicationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -2941,11 +945,13 @@ const deleteBucketTaggingOperation = {
   method: "DELETE",
   path: "/v20180820/bucket/:Bucket/tagging",
   requestFields: {
-    params: DeleteBucketTaggingRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: DeleteBucketTaggingRequest.mapFields(
+    params: Schemas.DeleteBucketTaggingRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.DeleteBucketTaggingRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2955,7 +961,7 @@ const deleteBucketTaggingOperation = {
     successBody: "empty",
     status: 204,
   },
-  input: DeleteBucketTaggingRequest,
+  input: Schemas.DeleteBucketTaggingRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -2966,11 +972,13 @@ const deleteJobTaggingOperation = {
   method: "DELETE",
   path: "/v20180820/jobs/:JobId/tagging",
   requestFields: {
-    params: DeleteJobTaggingRequest.mapFields(Fx.Struct.pick(["JobId"])),
-    headers: DeleteJobTaggingRequest.mapFields(
+    params: Schemas.DeleteJobTaggingRequest.mapFields(
+      Fx.Struct.pick(["JobId"]),
+    ),
+    headers: Schemas.DeleteJobTaggingRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -2980,7 +988,7 @@ const deleteJobTaggingOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteJobTaggingRequest,
+  input: Schemas.DeleteJobTaggingRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     s3ControlErrors.InternalServiceException,
@@ -2997,69 +1005,39 @@ const deleteMultiRegionAccessPointOperation = {
   requestChecksum: {},
   idempotencyTokens: ["ClientToken"],
   requestFields: {
-    headers: DeleteMultiRegionAccessPointRequest.mapFields(
+    headers: Schemas.DeleteMultiRegionAccessPointRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: DeleteMultiRegionAccessPointRequest.mapFields(
-      Fx.Struct.pick(["Details", "ClientToken"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              DeleteMultiRegionAccessPointRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                ClientToken: value.ClientToken,
-                Details: {
-                  Name: value.Details.Name,
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.DeleteMultiRegionAccessPointRequest.mapFields(
+        Fx.Struct.pick(["Details", "ClientToken"]),
       ),
+      Schemas.DeleteMultiRegionAccessPointRequest.xmlFields([
+        "Details",
+        "ClientToken",
+      ]),
+      {
+        name: "DeleteMultiRegionAccessPointRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: DeleteMultiRegionAccessPointRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      DeleteMultiRegionAccessPointResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(DeleteMultiRegionAccessPointResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        DeleteMultiRegionAccessPointResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        DeleteMultiRegionAccessPointResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ DeleteMultiRegionAccessPointResult: content }) => content,
-          encode: (content) => ({
-            DeleteMultiRegionAccessPointResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.DeleteMultiRegionAccessPointRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "DeleteMultiRegionAccessPointResult",
+    Schemas.DeleteMultiRegionAccessPointResult,
   ),
   errors: [],
 } as const;
@@ -3070,10 +1048,10 @@ const deletePublicAccessBlockOperation = {
   method: "DELETE",
   path: "/v20180820/configuration/publicAccessBlock",
   requestFields: {
-    headers: DeletePublicAccessBlockRequest.mapFields(
+    headers: Schemas.DeletePublicAccessBlockRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -3083,7 +1061,7 @@ const deletePublicAccessBlockOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeletePublicAccessBlockRequest,
+  input: Schemas.DeletePublicAccessBlockRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -3094,13 +1072,13 @@ const deleteStorageLensConfigurationOperation = {
   method: "DELETE",
   path: "/v20180820/storagelens/:ConfigId",
   requestFields: {
-    params: DeleteStorageLensConfigurationRequest.mapFields(
+    params: Schemas.DeleteStorageLensConfigurationRequest.mapFields(
       Fx.Struct.pick(["ConfigId"]),
     ),
-    headers: DeleteStorageLensConfigurationRequest.mapFields(
+    headers: Schemas.DeleteStorageLensConfigurationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -3110,7 +1088,7 @@ const deleteStorageLensConfigurationOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteStorageLensConfigurationRequest,
+  input: Schemas.DeleteStorageLensConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -3121,13 +1099,13 @@ const deleteStorageLensConfigurationTaggingOperation = {
   method: "DELETE",
   path: "/v20180820/storagelens/:ConfigId/tagging",
   requestFields: {
-    params: DeleteStorageLensConfigurationTaggingRequest.mapFields(
+    params: Schemas.DeleteStorageLensConfigurationTaggingRequest.mapFields(
       Fx.Struct.pick(["ConfigId"]),
     ),
-    headers: DeleteStorageLensConfigurationTaggingRequest.mapFields(
+    headers: Schemas.DeleteStorageLensConfigurationTaggingRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -3137,7 +1115,7 @@ const deleteStorageLensConfigurationTaggingOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DeleteStorageLensConfigurationTaggingRequest,
+  input: Schemas.DeleteStorageLensConfigurationTaggingRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -3148,11 +1126,13 @@ const deleteStorageLensGroupOperation = {
   method: "DELETE",
   path: "/v20180820/storagelensgroup/:Name",
   requestFields: {
-    params: DeleteStorageLensGroupRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: DeleteStorageLensGroupRequest.mapFields(
+    params: Schemas.DeleteStorageLensGroupRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.DeleteStorageLensGroupRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -3162,7 +1142,7 @@ const deleteStorageLensGroupOperation = {
     successBody: "empty",
     status: 204,
   },
-  input: DeleteStorageLensGroupRequest,
+  input: Schemas.DeleteStorageLensGroupRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -3173,9 +1153,11 @@ const describeJobOperation = {
   method: "GET",
   path: "/v20180820/jobs/:JobId",
   requestFields: {
-    params: DescribeJobRequest.mapFields(Fx.Struct.pick(["JobId"])),
-    headers: DescribeJobRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.DescribeJobRequest.mapFields(Fx.Struct.pick(["JobId"])),
+    headers: Schemas.DescribeJobRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -3185,1720 +1167,10 @@ const describeJobOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: DescribeJobRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      DescribeJobResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(DescribeJobResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        DescribeJobResult.mapFields(
-          Fx.Struct.evolve({
-            Job: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      ConfirmationRequired: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      Manifest: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              Spec: (field) =>
-                                field.mapFields(
-                                  Fx.Struct.evolve({
-                                    Fields: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.Union([
-                                          Schema.Struct({
-                                            member: Schema.ArrayEnsure(
-                                              field.schema.value,
-                                            ),
-                                          }).pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: ({
-                                                    member: content,
-                                                  }) => content,
-                                                  encode: (content) => ({
-                                                    member: content,
-                                                  }),
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          Schema.Trim.check(
-                                            Schema.isMaxLength(0),
-                                          ).pipe(
-                                            Schema.decodeTo(
-                                              Schema.Tuple([]),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => [] as const,
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                        ]),
-                                      ),
-                                  }),
-                                ),
-                            }),
-                          ),
-                        ),
-                      Operation: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                LambdaInvoke: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          UserArguments: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Struct({
-                                                entry: Schema.ArrayEnsure(
-                                                  Schema.Struct({
-                                                    key: field.schema.key,
-                                                    value: field.schema.value,
-                                                  }),
-                                                ).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: (rows) =>
-                                                          Fx.Record.fromEntries(
-                                                            Fx.Array.map(
-                                                              rows,
-                                                              (row) =>
-                                                                Fx.Tuple.make(
-                                                                  row.key,
-                                                                  row.value,
-                                                                ),
-                                                            ),
-                                                          ),
-                                                        encode: (value) =>
-                                                          Fx.Array.map(
-                                                            Fx.Record.toEntries(
-                                                              value,
-                                                            ),
-                                                            (pair) => ({
-                                                              key: pair[0],
-                                                              value: pair[1],
-                                                            }),
-                                                          ),
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                              }).pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: ({
-                                                        entry: content,
-                                                      }) => content,
-                                                      encode: (content) => ({
-                                                        entry: content,
-                                                      }),
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                S3PutObjectCopy: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          AccessControlGrants: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Struct({
-                                                  member: Schema.ArrayEnsure(
-                                                    Schema.Union([
-                                                      Schema.Literal("").pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.toType(
-                                                            field.schema.value,
-                                                          ),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode:
-                                                                () => ({}),
-                                                              encode: () => "",
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      field.schema.value.mapFields(
-                                                        Fx.Struct.evolve({
-                                                          Grantee: (field) =>
-                                                            Schema.optionalKey(
-                                                              Schema.Union([
-                                                                Schema.Literal(
-                                                                  "",
-                                                                ).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.toType(
-                                                                      field.schema,
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          () => ({}),
-                                                                        encode:
-                                                                          () =>
-                                                                            "",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                field.schema,
-                                                              ]),
-                                                            ),
-                                                        }),
-                                                      ),
-                                                    ]),
-                                                  ),
-                                                }).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: ({
-                                                          member: content,
-                                                        }) => content,
-                                                        encode: (content) => ({
-                                                          member: content,
-                                                        }),
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                Schema.Trim.check(
-                                                  Schema.isMaxLength(0),
-                                                ).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.Tuple([]),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () =>
-                                                          [] as const,
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                              ]),
-                                            ),
-                                          NewObjectMetadata: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Literal("").pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () => ({}),
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                field.schema.mapFields(
-                                                  Fx.Struct.evolve({
-                                                    UserMetadata: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.Struct({
-                                                          entry:
-                                                            Schema.ArrayEnsure(
-                                                              Schema.Struct({
-                                                                key: field
-                                                                  .schema.key,
-                                                                value:
-                                                                  field.schema
-                                                                    .value,
-                                                              }),
-                                                            ).pipe(
-                                                              Schema.decodeTo(
-                                                                Schema.toType(
-                                                                  field.schema,
-                                                                ),
-                                                                Fx.SchemaTransformation.transform(
-                                                                  {
-                                                                    decode: (
-                                                                      rows,
-                                                                    ) =>
-                                                                      Fx.Record.fromEntries(
-                                                                        Fx.Array.map(
-                                                                          rows,
-                                                                          (
-                                                                            row,
-                                                                          ) =>
-                                                                            Fx.Tuple.make(
-                                                                              row.key,
-                                                                              row.value,
-                                                                            ),
-                                                                        ),
-                                                                      ),
-                                                                    encode: (
-                                                                      value,
-                                                                    ) =>
-                                                                      Fx.Array.map(
-                                                                        Fx.Record.toEntries(
-                                                                          value,
-                                                                        ),
-                                                                        (
-                                                                          pair,
-                                                                        ) => ({
-                                                                          key: pair[0],
-                                                                          value:
-                                                                            pair[1],
-                                                                        }),
-                                                                      ),
-                                                                  },
-                                                                ),
-                                                              ),
-                                                            ),
-                                                        }).pipe(
-                                                          Schema.decodeTo(
-                                                            Schema.toType(
-                                                              field.schema,
-                                                            ),
-                                                            Fx.SchemaTransformation.transform(
-                                                              {
-                                                                decode: ({
-                                                                  entry:
-                                                                    content,
-                                                                }) => content,
-                                                                encode: (
-                                                                  content,
-                                                                ) => ({
-                                                                  entry:
-                                                                    content,
-                                                                }),
-                                                              },
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ContentLength: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.toCodecStringTree(
-                                                          field.schema,
-                                                        ),
-                                                      ),
-                                                    RequesterCharged: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.toCodecStringTree(
-                                                          field.schema,
-                                                        ),
-                                                      ),
-                                                  }),
-                                                ),
-                                              ]),
-                                            ),
-                                          NewObjectTagging: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Struct({
-                                                  member: Schema.ArrayEnsure(
-                                                    field.schema.value,
-                                                  ),
-                                                }).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: ({
-                                                          member: content,
-                                                        }) => content,
-                                                        encode: (content) => ({
-                                                          member: content,
-                                                        }),
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                Schema.Trim.check(
-                                                  Schema.isMaxLength(0),
-                                                ).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.Tuple([]),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () =>
-                                                          [] as const,
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                              ]),
-                                            ),
-                                          RequesterPays: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                          BucketKeyEnabled: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                          ObjectLockEventHoldDuration: (
-                                            field,
-                                          ) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Literal("").pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () => ({}),
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                field.schema.mapFields(
-                                                  Fx.Struct.evolve({
-                                                    Days: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.toCodecStringTree(
-                                                          field.schema,
-                                                        ),
-                                                      ),
-                                                    Years: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.toCodecStringTree(
-                                                          field.schema,
-                                                        ),
-                                                      ),
-                                                  }),
-                                                ),
-                                              ]),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                S3PutObjectAcl: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          AccessControlPolicy: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Literal("").pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () => ({}),
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                field.schema.mapFields(
-                                                  Fx.Struct.evolve({
-                                                    AccessControlList: (
-                                                      field,
-                                                    ) =>
-                                                      Schema.optionalKey(
-                                                        field.schema.mapFields(
-                                                          Fx.Struct.evolve({
-                                                            Owner: (field) =>
-                                                              Schema.Union([
-                                                                Schema.Literal(
-                                                                  "",
-                                                                ).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.toType(
-                                                                      field,
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          () => ({}),
-                                                                        encode:
-                                                                          () =>
-                                                                            "",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                field,
-                                                              ]),
-                                                            Grants: (field) =>
-                                                              Schema.optionalKey(
-                                                                Schema.Union([
-                                                                  Schema.Struct(
-                                                                    {
-                                                                      member:
-                                                                        Schema.ArrayEnsure(
-                                                                          Schema.Union(
-                                                                            [
-                                                                              Schema.Literal(
-                                                                                "",
-                                                                              ).pipe(
-                                                                                Schema.decodeTo(
-                                                                                  Schema.toType(
-                                                                                    field
-                                                                                      .schema
-                                                                                      .value,
-                                                                                  ),
-                                                                                  Fx.SchemaTransformation.transform(
-                                                                                    {
-                                                                                      decode:
-                                                                                        () => ({}),
-                                                                                      encode:
-                                                                                        () =>
-                                                                                          "",
-                                                                                    },
-                                                                                  ),
-                                                                                ),
-                                                                              ),
-                                                                              field.schema.value.mapFields(
-                                                                                Fx.Struct.evolve(
-                                                                                  {
-                                                                                    Grantee:
-                                                                                      (
-                                                                                        field,
-                                                                                      ) =>
-                                                                                        Schema.optionalKey(
-                                                                                          Schema.Union(
-                                                                                            [
-                                                                                              Schema.Literal(
-                                                                                                "",
-                                                                                              ).pipe(
-                                                                                                Schema.decodeTo(
-                                                                                                  Schema.toType(
-                                                                                                    field.schema,
-                                                                                                  ),
-                                                                                                  Fx.SchemaTransformation.transform(
-                                                                                                    {
-                                                                                                      decode:
-                                                                                                        () => ({}),
-                                                                                                      encode:
-                                                                                                        () =>
-                                                                                                          "",
-                                                                                                    },
-                                                                                                  ),
-                                                                                                ),
-                                                                                              ),
-                                                                                              field.schema,
-                                                                                            ],
-                                                                                          ),
-                                                                                        ),
-                                                                                  },
-                                                                                ),
-                                                                              ),
-                                                                            ],
-                                                                          ),
-                                                                        ),
-                                                                    },
-                                                                  ).pipe(
-                                                                    Schema.decodeTo(
-                                                                      Schema.toType(
-                                                                        field.schema,
-                                                                      ),
-                                                                      Fx.SchemaTransformation.transform(
-                                                                        {
-                                                                          decode:
-                                                                            ({
-                                                                              member:
-                                                                                content,
-                                                                            }) =>
-                                                                              content,
-                                                                          encode:
-                                                                            (
-                                                                              content,
-                                                                            ) => ({
-                                                                              member:
-                                                                                content,
-                                                                            }),
-                                                                        },
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                  Schema.Trim.check(
-                                                                    Schema.isMaxLength(
-                                                                      0,
-                                                                    ),
-                                                                  ).pipe(
-                                                                    Schema.decodeTo(
-                                                                      Schema.Tuple(
-                                                                        [],
-                                                                      ),
-                                                                      Fx.SchemaTransformation.transform(
-                                                                        {
-                                                                          decode:
-                                                                            () =>
-                                                                              [] as const,
-                                                                          encode:
-                                                                            () =>
-                                                                              "",
-                                                                        },
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ]),
-                                                              ),
-                                                          }),
-                                                        ),
-                                                      ),
-                                                  }),
-                                                ),
-                                              ]),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                S3PutObjectTagging: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          TagSet: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Struct({
-                                                  member: Schema.ArrayEnsure(
-                                                    field.schema.value,
-                                                  ),
-                                                }).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: ({
-                                                          member: content,
-                                                        }) => content,
-                                                        encode: (content) => ({
-                                                          member: content,
-                                                        }),
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                Schema.Trim.check(
-                                                  Schema.isMaxLength(0),
-                                                ).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.Tuple([]),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () =>
-                                                          [] as const,
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                              ]),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                S3DeleteObjectTagging: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                S3InitiateRestoreObject: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          ExpirationInDays: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                S3PutObjectRetention: (field) =>
-                                  Schema.optionalKey(
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        BypassGovernanceRetention: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.toCodecStringTree(
-                                              field.schema,
-                                            ),
-                                          ),
-                                        Retention: (field) =>
-                                          Schema.Union([
-                                            Schema.Literal("").pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => ({}),
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            field.mapFields(
-                                              Fx.Struct.evolve({
-                                                EventHoldDuration: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.Union([
-                                                      Schema.Literal("").pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.toType(
-                                                            field.schema,
-                                                          ),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode:
-                                                                () => ({}),
-                                                              encode: () => "",
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      field.schema.mapFields(
-                                                        Fx.Struct.evolve({
-                                                          Days: (field) =>
-                                                            Schema.optionalKey(
-                                                              Schema.toCodecStringTree(
-                                                                field.schema,
-                                                              ),
-                                                            ),
-                                                          Years: (field) =>
-                                                            Schema.optionalKey(
-                                                              Schema.toCodecStringTree(
-                                                                field.schema,
-                                                              ),
-                                                            ),
-                                                        }),
-                                                      ),
-                                                    ]),
-                                                  ),
-                                              }),
-                                            ),
-                                          ]),
-                                      }),
-                                    ),
-                                  ),
-                                S3ReplicateObject: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                S3ComputeObjectChecksum: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                S3UpdateObjectEncryption: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          ObjectEncryption: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Literal("").pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () => ({}),
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                field.schema
-                                                  .mapFields(
-                                                    Fx.Struct.evolve({
-                                                      SSEKMS: (field) =>
-                                                        Schema.optionalKey(
-                                                          field.schema.mapFields(
-                                                            Fx.Struct.evolve({
-                                                              BucketKeyEnabled:
-                                                                (field) =>
-                                                                  Schema.optionalKey(
-                                                                    Schema.toCodecStringTree(
-                                                                      field.schema,
-                                                                    ),
-                                                                  ),
-                                                            }),
-                                                          ),
-                                                        ),
-                                                    }),
-                                                  )
-                                                  .pipe(
-                                                    Schema.encodeKeys({
-                                                      SSEKMS: "SSE-KMS",
-                                                    }),
-                                                  ),
-                                              ]),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      Priority: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      ProgressSummary: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                TotalNumberOfTasks: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                NumberOfTasksSucceeded: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                NumberOfTasksFailed: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                Timers: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          ElapsedTimeInActiveSeconds: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      FailureReasons: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              member: Schema.ArrayEnsure(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema.value),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema.value,
-                                ]),
-                              ),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ member: content }) => content,
-                                  encode: (content) => ({
-                                    member: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                      Report: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              Enabled: (field) =>
-                                Schema.toCodecStringTree(field),
-                            }),
-                          ),
-                        ),
-                      ManifestGenerator: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapMembers((members) => [
-                            members[0].mapFields(
-                              Fx.Struct.evolve({
-                                S3JobManifestGenerator: (field) =>
-                                  field.mapFields(
-                                    Fx.Struct.evolve({
-                                      ManifestOutputLocation: (field) =>
-                                        Schema.optionalKey(
-                                          field.schema.mapFields(
-                                            Fx.Struct.evolve({
-                                              ManifestEncryption: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Literal("").pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () => ({}),
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    field.schema
-                                                      .mapFields(
-                                                        Fx.Struct.evolve({
-                                                          SSES3: (field) =>
-                                                            Schema.optionalKey(
-                                                              Schema.Union([
-                                                                Schema.Literal(
-                                                                  "",
-                                                                ).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.toType(
-                                                                      field.schema,
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          () => ({}),
-                                                                        encode:
-                                                                          () =>
-                                                                            "",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                field.schema,
-                                                              ]),
-                                                            ),
-                                                        }),
-                                                      )
-                                                      .pipe(
-                                                        Schema.encodeKeys({
-                                                          SSES3: "SSE-S3",
-                                                          SSEKMS: "SSE-KMS",
-                                                        }),
-                                                      ),
-                                                  ]),
-                                                ),
-                                            }),
-                                          ),
-                                        ),
-                                      Filter: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Literal("").pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => ({}),
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            field.schema.mapFields(
-                                              Fx.Struct.evolve({
-                                                EligibleForReplication: (
-                                                  field,
-                                                ) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                                ObjectReplicationStatuses: (
-                                                  field,
-                                                ) =>
-                                                  Schema.optionalKey(
-                                                    Schema.Union([
-                                                      Schema.Struct({
-                                                        member:
-                                                          Schema.ArrayEnsure(
-                                                            field.schema.value,
-                                                          ),
-                                                      }).pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.toType(
-                                                            field.schema,
-                                                          ),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode: ({
-                                                                member: content,
-                                                              }) => content,
-                                                              encode: (
-                                                                content,
-                                                              ) => ({
-                                                                member: content,
-                                                              }),
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Schema.Trim.check(
-                                                        Schema.isMaxLength(0),
-                                                      ).pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.Tuple([]),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode: () =>
-                                                                [] as const,
-                                                              encode: () => "",
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ]),
-                                                  ),
-                                                KeyNameConstraint: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.Union([
-                                                      Schema.Literal("").pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.toType(
-                                                            field.schema,
-                                                          ),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode:
-                                                                () => ({}),
-                                                              encode: () => "",
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      field.schema.mapFields(
-                                                        Fx.Struct.evolve({
-                                                          MatchAnyPrefix: (
-                                                            field,
-                                                          ) =>
-                                                            Schema.optionalKey(
-                                                              Schema.Union([
-                                                                Schema.Struct({
-                                                                  member:
-                                                                    Schema.ArrayEnsure(
-                                                                      field
-                                                                        .schema
-                                                                        .value,
-                                                                    ),
-                                                                }).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.toType(
-                                                                      field.schema,
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          ({
-                                                                            member:
-                                                                              content,
-                                                                          }) =>
-                                                                            content,
-                                                                        encode:
-                                                                          (
-                                                                            content,
-                                                                          ) => ({
-                                                                            member:
-                                                                              content,
-                                                                          }),
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                Schema.Trim.check(
-                                                                  Schema.isMaxLength(
-                                                                    0,
-                                                                  ),
-                                                                ).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.Tuple(
-                                                                      [],
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          () =>
-                                                                            [] as const,
-                                                                        encode:
-                                                                          () =>
-                                                                            "",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ]),
-                                                            ),
-                                                          MatchAnySuffix: (
-                                                            field,
-                                                          ) =>
-                                                            Schema.optionalKey(
-                                                              Schema.Union([
-                                                                Schema.Struct({
-                                                                  member:
-                                                                    Schema.ArrayEnsure(
-                                                                      field
-                                                                        .schema
-                                                                        .value,
-                                                                    ),
-                                                                }).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.toType(
-                                                                      field.schema,
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          ({
-                                                                            member:
-                                                                              content,
-                                                                          }) =>
-                                                                            content,
-                                                                        encode:
-                                                                          (
-                                                                            content,
-                                                                          ) => ({
-                                                                            member:
-                                                                              content,
-                                                                          }),
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                Schema.Trim.check(
-                                                                  Schema.isMaxLength(
-                                                                    0,
-                                                                  ),
-                                                                ).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.Tuple(
-                                                                      [],
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          () =>
-                                                                            [] as const,
-                                                                        encode:
-                                                                          () =>
-                                                                            "",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ]),
-                                                            ),
-                                                          MatchAnySubstring: (
-                                                            field,
-                                                          ) =>
-                                                            Schema.optionalKey(
-                                                              Schema.Union([
-                                                                Schema.Struct({
-                                                                  member:
-                                                                    Schema.ArrayEnsure(
-                                                                      field
-                                                                        .schema
-                                                                        .value,
-                                                                    ),
-                                                                }).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.toType(
-                                                                      field.schema,
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          ({
-                                                                            member:
-                                                                              content,
-                                                                          }) =>
-                                                                            content,
-                                                                        encode:
-                                                                          (
-                                                                            content,
-                                                                          ) => ({
-                                                                            member:
-                                                                              content,
-                                                                          }),
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                Schema.Trim.check(
-                                                                  Schema.isMaxLength(
-                                                                    0,
-                                                                  ),
-                                                                ).pipe(
-                                                                  Schema.decodeTo(
-                                                                    Schema.Tuple(
-                                                                      [],
-                                                                    ),
-                                                                    Fx.SchemaTransformation.transform(
-                                                                      {
-                                                                        decode:
-                                                                          () =>
-                                                                            [] as const,
-                                                                        encode:
-                                                                          () =>
-                                                                            "",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ]),
-                                                            ),
-                                                        }),
-                                                      ),
-                                                    ]),
-                                                  ),
-                                                ObjectSizeGreaterThanBytes: (
-                                                  field,
-                                                ) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                                ObjectSizeLessThanBytes: (
-                                                  field,
-                                                ) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                                MatchAnyStorageClass: (field) =>
-                                                  Schema.optionalKey(
-                                                    Schema.Union([
-                                                      Schema.Struct({
-                                                        member:
-                                                          Schema.ArrayEnsure(
-                                                            field.schema.value,
-                                                          ),
-                                                      }).pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.toType(
-                                                            field.schema,
-                                                          ),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode: ({
-                                                                member: content,
-                                                              }) => content,
-                                                              encode: (
-                                                                content,
-                                                              ) => ({
-                                                                member: content,
-                                                              }),
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Schema.Trim.check(
-                                                        Schema.isMaxLength(0),
-                                                      ).pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.Tuple([]),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode: () =>
-                                                                [] as const,
-                                                              encode: () => "",
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ]),
-                                                  ),
-                                                MatchAnyObjectEncryption: (
-                                                  field,
-                                                ) =>
-                                                  Schema.optionalKey(
-                                                    Schema.Union([
-                                                      Schema.Struct({
-                                                        ObjectEncryption:
-                                                          Schema.ArrayEnsure(
-                                                            field.schema.value.mapMembers(
-                                                              (members) => [
-                                                                members[0]
-                                                                  .mapFields(
-                                                                    Fx.Struct.evolve(
-                                                                      {
-                                                                        SSES3: (
-                                                                          field,
-                                                                        ) =>
-                                                                          Schema.Union(
-                                                                            [
-                                                                              Schema.Literal(
-                                                                                "",
-                                                                              ).pipe(
-                                                                                Schema.decodeTo(
-                                                                                  Schema.toType(
-                                                                                    field,
-                                                                                  ),
-                                                                                  Fx.SchemaTransformation.transform(
-                                                                                    {
-                                                                                      decode:
-                                                                                        () => ({}),
-                                                                                      encode:
-                                                                                        () =>
-                                                                                          "",
-                                                                                    },
-                                                                                  ),
-                                                                                ),
-                                                                              ),
-                                                                              field,
-                                                                            ],
-                                                                          ),
-                                                                      },
-                                                                    ),
-                                                                  )
-                                                                  .pipe(
-                                                                    Schema.encodeKeys(
-                                                                      {
-                                                                        SSES3:
-                                                                          "SSE-S3",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                members[1]
-                                                                  .mapFields(
-                                                                    Fx.Struct.evolve(
-                                                                      {
-                                                                        SSEKMS:
-                                                                          (
-                                                                            field,
-                                                                          ) =>
-                                                                            Schema.Union(
-                                                                              [
-                                                                                Schema.Literal(
-                                                                                  "",
-                                                                                ).pipe(
-                                                                                  Schema.decodeTo(
-                                                                                    Schema.toType(
-                                                                                      field,
-                                                                                    ),
-                                                                                    Fx.SchemaTransformation.transform(
-                                                                                      {
-                                                                                        decode:
-                                                                                          () => ({}),
-                                                                                        encode:
-                                                                                          () =>
-                                                                                            "",
-                                                                                      },
-                                                                                    ),
-                                                                                  ),
-                                                                                ),
-                                                                                field.mapFields(
-                                                                                  Fx.Struct.evolve(
-                                                                                    {
-                                                                                      BucketKeyEnabled:
-                                                                                        (
-                                                                                          field,
-                                                                                        ) =>
-                                                                                          Schema.optionalKey(
-                                                                                            Schema.toCodecStringTree(
-                                                                                              field.schema,
-                                                                                            ),
-                                                                                          ),
-                                                                                    },
-                                                                                  ),
-                                                                                ),
-                                                                              ],
-                                                                            ),
-                                                                      },
-                                                                    ),
-                                                                  )
-                                                                  .pipe(
-                                                                    Schema.encodeKeys(
-                                                                      {
-                                                                        SSEKMS:
-                                                                          "SSE-KMS",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                members[2]
-                                                                  .mapFields(
-                                                                    Fx.Struct.evolve(
-                                                                      {
-                                                                        DSSEKMS:
-                                                                          (
-                                                                            field,
-                                                                          ) =>
-                                                                            Schema.Union(
-                                                                              [
-                                                                                Schema.Literal(
-                                                                                  "",
-                                                                                ).pipe(
-                                                                                  Schema.decodeTo(
-                                                                                    Schema.toType(
-                                                                                      field,
-                                                                                    ),
-                                                                                    Fx.SchemaTransformation.transform(
-                                                                                      {
-                                                                                        decode:
-                                                                                          () => ({}),
-                                                                                        encode:
-                                                                                          () =>
-                                                                                            "",
-                                                                                      },
-                                                                                    ),
-                                                                                  ),
-                                                                                ),
-                                                                                field,
-                                                                              ],
-                                                                            ),
-                                                                      },
-                                                                    ),
-                                                                  )
-                                                                  .pipe(
-                                                                    Schema.encodeKeys(
-                                                                      {
-                                                                        DSSEKMS:
-                                                                          "DSSE-KMS",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                members[3]
-                                                                  .mapFields(
-                                                                    Fx.Struct.evolve(
-                                                                      {
-                                                                        SSEC: (
-                                                                          field,
-                                                                        ) =>
-                                                                          Schema.Union(
-                                                                            [
-                                                                              Schema.Literal(
-                                                                                "",
-                                                                              ).pipe(
-                                                                                Schema.decodeTo(
-                                                                                  Schema.toType(
-                                                                                    field,
-                                                                                  ),
-                                                                                  Fx.SchemaTransformation.transform(
-                                                                                    {
-                                                                                      decode:
-                                                                                        () => ({}),
-                                                                                      encode:
-                                                                                        () =>
-                                                                                          "",
-                                                                                    },
-                                                                                  ),
-                                                                                ),
-                                                                              ),
-                                                                              field,
-                                                                            ],
-                                                                          ),
-                                                                      },
-                                                                    ),
-                                                                  )
-                                                                  .pipe(
-                                                                    Schema.encodeKeys(
-                                                                      {
-                                                                        SSEC: "SSE-C",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                                members[4]
-                                                                  .mapFields(
-                                                                    Fx.Struct.evolve(
-                                                                      {
-                                                                        NOTSSE:
-                                                                          (
-                                                                            field,
-                                                                          ) =>
-                                                                            Schema.Union(
-                                                                              [
-                                                                                Schema.Literal(
-                                                                                  "",
-                                                                                ).pipe(
-                                                                                  Schema.decodeTo(
-                                                                                    Schema.toType(
-                                                                                      field,
-                                                                                    ),
-                                                                                    Fx.SchemaTransformation.transform(
-                                                                                      {
-                                                                                        decode:
-                                                                                          () => ({}),
-                                                                                        encode:
-                                                                                          () =>
-                                                                                            "",
-                                                                                      },
-                                                                                    ),
-                                                                                  ),
-                                                                                ),
-                                                                                field,
-                                                                              ],
-                                                                            ),
-                                                                      },
-                                                                    ),
-                                                                  )
-                                                                  .pipe(
-                                                                    Schema.encodeKeys(
-                                                                      {
-                                                                        NOTSSE:
-                                                                          "NOT-SSE",
-                                                                      },
-                                                                    ),
-                                                                  ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                      }).pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.toType(
-                                                            field.schema,
-                                                          ),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode: ({
-                                                                ObjectEncryption:
-                                                                  content,
-                                                              }) => content,
-                                                              encode: (
-                                                                content,
-                                                              ) => ({
-                                                                ObjectEncryption:
-                                                                  content,
-                                                              }),
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Schema.Trim.check(
-                                                        Schema.isMaxLength(0),
-                                                      ).pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.Tuple([]),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode: () =>
-                                                                [] as const,
-                                                              encode: () => "",
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ]),
-                                                  ),
-                                              }),
-                                            ),
-                                          ]),
-                                        ),
-                                      EnableManifestOutput: (field) =>
-                                        Schema.toCodecStringTree(field),
-                                    }),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      GeneratedManifestDescriptor: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        DescribeJobResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ DescribeJobResult: content }) => content,
-          encode: (content) => ({
-            DescribeJobResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.DescribeJobRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "DescribeJobResult",
+    Schemas.DescribeJobResult,
   ),
   errors: [
     s3ControlErrors.BadRequestException,
@@ -4916,13 +1188,13 @@ const describeMultiRegionAccessPointOperationOperation = {
   path: "/v20180820/async-requests/mrap/:RequestTokenARN",
   requestChecksum: {},
   requestFields: {
-    params: DescribeMultiRegionAccessPointOperationRequest.mapFields(
+    params: Schemas.DescribeMultiRegionAccessPointOperationRequest.mapFields(
       Fx.Struct.pick(["RequestTokenARN"]),
     ),
-    headers: DescribeMultiRegionAccessPointOperationRequest.mapFields(
+    headers: Schemas.DescribeMultiRegionAccessPointOperationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -4932,266 +1204,10 @@ const describeMultiRegionAccessPointOperationOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: DescribeMultiRegionAccessPointOperationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      DescribeMultiRegionAccessPointOperationResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(DescribeMultiRegionAccessPointOperationResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        DescribeMultiRegionAccessPointOperationResult.mapFields(
-          Fx.Struct.evolve({
-            AsyncOperation: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      RequestParameters: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                CreateMultiRegionAccessPointRequest: (field) =>
-                                  Schema.optionalKey(
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        PublicAccessBlock: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.Union([
-                                              Schema.Literal("").pipe(
-                                                Schema.decodeTo(
-                                                  Schema.toType(field.schema),
-                                                  Fx.SchemaTransformation.transform(
-                                                    {
-                                                      decode: () => ({}),
-                                                      encode: () => "",
-                                                    },
-                                                  ),
-                                                ),
-                                              ),
-                                              field.schema.mapFields(
-                                                Fx.Struct.evolve({
-                                                  BlockPublicAcls: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                  IgnorePublicAcls: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                  BlockPublicPolicy: (field) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                  RestrictPublicBuckets: (
-                                                    field,
-                                                  ) =>
-                                                    Schema.optionalKey(
-                                                      Schema.toCodecStringTree(
-                                                        field.schema,
-                                                      ),
-                                                    ),
-                                                }),
-                                              ),
-                                            ]),
-                                          ),
-                                        Regions: (field) =>
-                                          Schema.Union([
-                                            Schema.Struct({
-                                              Region: Schema.ArrayEnsure(
-                                                field.value,
-                                              ),
-                                            }).pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: ({
-                                                      Region: content,
-                                                    }) => content,
-                                                    encode: (content) => ({
-                                                      Region: content,
-                                                    }),
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            Schema.Trim.check(
-                                              Schema.isMaxLength(0),
-                                            ).pipe(
-                                              Schema.decodeTo(
-                                                Schema.Tuple([]),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => [] as const,
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                          ]),
-                                      }),
-                                    ),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ResponseDetails: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                MultiRegionAccessPointDetails: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          Regions: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Struct({
-                                                  Region: Schema.ArrayEnsure(
-                                                    Schema.Union([
-                                                      Schema.Literal("").pipe(
-                                                        Schema.decodeTo(
-                                                          Schema.toType(
-                                                            field.schema.value,
-                                                          ),
-                                                          Fx.SchemaTransformation.transform(
-                                                            {
-                                                              decode:
-                                                                () => ({}),
-                                                              encode: () => "",
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      field.schema.value,
-                                                    ]),
-                                                  ),
-                                                }).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: ({
-                                                          Region: content,
-                                                        }) => content,
-                                                        encode: (content) => ({
-                                                          Region: content,
-                                                        }),
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                Schema.Trim.check(
-                                                  Schema.isMaxLength(0),
-                                                ).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.Tuple([]),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () =>
-                                                          [] as const,
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                              ]),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                ErrorDetails: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        DescribeMultiRegionAccessPointOperationResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({
-            DescribeMultiRegionAccessPointOperationResult: content,
-          }) => content,
-          encode: (content) => ({
-            DescribeMultiRegionAccessPointOperationResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.DescribeMultiRegionAccessPointOperationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "DescribeMultiRegionAccessPointOperationResult",
+    Schemas.DescribeMultiRegionAccessPointOperationResult,
   ),
   errors: [],
 } as const;
@@ -5203,10 +1219,10 @@ const dissociateAccessGrantsIdentityCenterOperation = {
   path: "/v20180820/accessgrantsinstance/identitycenter",
   requestChecksum: {},
   requestFields: {
-    headers: DissociateAccessGrantsIdentityCenterRequest.mapFields(
+    headers: Schemas.DissociateAccessGrantsIdentityCenterRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5216,7 +1232,7 @@ const dissociateAccessGrantsIdentityCenterOperation = {
     successBody: "empty",
     status: 200,
   },
-  input: DissociateAccessGrantsIdentityCenterRequest,
+  input: Schemas.DissociateAccessGrantsIdentityCenterRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -5228,11 +1244,13 @@ const getAccessGrantOperation = {
   path: "/v20180820/accessgrantsinstance/grant/:AccessGrantId",
   requestChecksum: {},
   requestFields: {
-    params: GetAccessGrantRequest.mapFields(Fx.Struct.pick(["AccessGrantId"])),
-    headers: GetAccessGrantRequest.mapFields(
+    params: Schemas.GetAccessGrantRequest.mapFields(
+      Fx.Struct.pick(["AccessGrantId"]),
+    ),
+    headers: Schemas.GetAccessGrantRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5242,65 +1260,10 @@ const getAccessGrantOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessGrantRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessGrantResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessGrantResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessGrantResult.mapFields(
-          Fx.Struct.evolve({
-            Grantee: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-            AccessGrantsLocationConfiguration: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessGrantResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessGrantResult: content }) => content,
-          encode: (content) => ({
-            GetAccessGrantResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessGrantRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessGrantResult",
+    Schemas.GetAccessGrantResult,
   ),
   errors: [],
 } as const;
@@ -5312,10 +1275,10 @@ const getAccessGrantsInstanceOperation = {
   path: "/v20180820/accessgrantsinstance",
   requestChecksum: {},
   requestFields: {
-    headers: GetAccessGrantsInstanceRequest.mapFields(
+    headers: Schemas.GetAccessGrantsInstanceRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5325,32 +1288,10 @@ const getAccessGrantsInstanceOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessGrantsInstanceRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessGrantsInstanceResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessGrantsInstanceResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessGrantsInstanceResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessGrantsInstanceResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessGrantsInstanceResult: content }) => content,
-          encode: (content) => ({
-            GetAccessGrantsInstanceResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessGrantsInstanceRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessGrantsInstanceResult",
+    Schemas.GetAccessGrantsInstanceResult,
   ),
   errors: [],
 } as const;
@@ -5362,17 +1303,17 @@ const getAccessGrantsInstanceForPrefixOperation = {
   path: "/v20180820/accessgrantsinstance/prefix",
   requestChecksum: {},
   requestFields: {
-    query: GetAccessGrantsInstanceForPrefixRequest.mapFields(
+    query: Schemas.GetAccessGrantsInstanceForPrefixRequest.mapFields(
       Fx.Struct.pick(["S3Prefix"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         S3Prefix: "s3prefix",
       }),
     ),
-    headers: GetAccessGrantsInstanceForPrefixRequest.mapFields(
+    headers: Schemas.GetAccessGrantsInstanceForPrefixRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5382,33 +1323,10 @@ const getAccessGrantsInstanceForPrefixOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessGrantsInstanceForPrefixRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessGrantsInstanceForPrefixResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessGrantsInstanceForPrefixResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessGrantsInstanceForPrefixResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessGrantsInstanceForPrefixResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessGrantsInstanceForPrefixResult: content }) =>
-            content,
-          encode: (content) => ({
-            GetAccessGrantsInstanceForPrefixResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessGrantsInstanceForPrefixRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessGrantsInstanceForPrefixResult",
+    Schemas.GetAccessGrantsInstanceForPrefixResult,
   ),
   errors: [],
 } as const;
@@ -5420,10 +1338,10 @@ const getAccessGrantsInstanceResourcePolicyOperation = {
   path: "/v20180820/accessgrantsinstance/resourcepolicy",
   requestChecksum: {},
   requestFields: {
-    headers: GetAccessGrantsInstanceResourcePolicyRequest.mapFields(
+    headers: Schemas.GetAccessGrantsInstanceResourcePolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5433,33 +1351,10 @@ const getAccessGrantsInstanceResourcePolicyOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessGrantsInstanceResourcePolicyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessGrantsInstanceResourcePolicyResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessGrantsInstanceResourcePolicyResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessGrantsInstanceResourcePolicyResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessGrantsInstanceResourcePolicyResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessGrantsInstanceResourcePolicyResult: content }) =>
-            content,
-          encode: (content) => ({
-            GetAccessGrantsInstanceResourcePolicyResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessGrantsInstanceResourcePolicyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessGrantsInstanceResourcePolicyResult",
+    Schemas.GetAccessGrantsInstanceResourcePolicyResult,
   ),
   errors: [],
 } as const;
@@ -5471,13 +1366,13 @@ const getAccessGrantsLocationOperation = {
   path: "/v20180820/accessgrantsinstance/location/:AccessGrantsLocationId",
   requestChecksum: {},
   requestFields: {
-    params: GetAccessGrantsLocationRequest.mapFields(
+    params: Schemas.GetAccessGrantsLocationRequest.mapFields(
       Fx.Struct.pick(["AccessGrantsLocationId"]),
     ),
-    headers: GetAccessGrantsLocationRequest.mapFields(
+    headers: Schemas.GetAccessGrantsLocationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5487,32 +1382,10 @@ const getAccessGrantsLocationOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessGrantsLocationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessGrantsLocationResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessGrantsLocationResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessGrantsLocationResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessGrantsLocationResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessGrantsLocationResult: content }) => content,
-          encode: (content) => ({
-            GetAccessGrantsLocationResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessGrantsLocationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessGrantsLocationResult",
+    Schemas.GetAccessGrantsLocationResult,
   ),
   errors: [],
 } as const;
@@ -5523,11 +1396,11 @@ const getAccessPointOperation = {
   method: "GET",
   path: "/v20180820/accesspoint/:Name",
   requestFields: {
-    params: GetAccessPointRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: GetAccessPointRequest.mapFields(
+    params: Schemas.GetAccessPointRequest.mapFields(Fx.Struct.pick(["Name"])),
+    headers: Schemas.GetAccessPointRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5537,107 +1410,10 @@ const getAccessPointOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessPointRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessPointResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessPointResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessPointResult.mapFields(
-          Fx.Struct.evolve({
-            PublicAccessBlockConfiguration: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      BlockPublicAcls: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      IgnorePublicAcls: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      BlockPublicPolicy: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      RestrictPublicBuckets: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-            Endpoints: (field) =>
-              Schema.optionalKey(
-                Schema.Struct({
-                  entry: Schema.ArrayEnsure(
-                    Schema.Struct({
-                      key: field.schema.key,
-                      value: field.schema.value,
-                    }),
-                  ).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: (rows) =>
-                          Fx.Record.fromEntries(
-                            Fx.Array.map(rows, (row) =>
-                              Fx.Tuple.make(row.key, row.value),
-                            ),
-                          ),
-                        encode: (value) =>
-                          Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                            key: pair[0],
-                            value: pair[1],
-                          })),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ entry: content }) => content,
-                      encode: (content) => ({
-                        entry: content,
-                      }),
-                    }),
-                  ),
-                ),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessPointResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessPointResult: content }) => content,
-          encode: (content) => ({
-            GetAccessPointResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessPointRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessPointResult",
+    Schemas.GetAccessPointResult,
   ),
   errors: [],
 } as const;
@@ -5648,156 +1424,27 @@ const getAccessPointConfigurationForObjectLambdaOperation = {
   method: "GET",
   path: "/v20180820/accesspointforobjectlambda/:Name/configuration",
   requestFields: {
-    params: GetAccessPointConfigurationForObjectLambdaRequest.mapFields(
+    params: Schemas.GetAccessPointConfigurationForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: GetAccessPointConfigurationForObjectLambdaRequest.mapFields(
-      Fx.Struct.pick(["AccountId"]),
-    ).pipe(
-      Schema.encodeKeys({
-        AccountId: "x-amz-account-id",
-      }),
-    ),
+    headers:
+      Schemas.GetAccessPointConfigurationForObjectLambdaRequest.mapFields(
+        Fx.Struct.pick(["AccountId"]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
+          AccountId: "x-amz-account-id",
+        }),
+      ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessPointConfigurationForObjectLambdaRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessPointConfigurationForObjectLambdaResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessPointConfigurationForObjectLambdaResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessPointConfigurationForObjectLambdaResult.mapFields(
-          Fx.Struct.evolve({
-            Configuration: (field) =>
-              Schema.optionalKey(
-                field.schema.mapFields(
-                  Fx.Struct.evolve({
-                    CloudWatchMetricsEnabled: (field) =>
-                      Schema.optionalKey(
-                        Schema.toCodecStringTree(field.schema),
-                      ),
-                    AllowedFeatures: (field) =>
-                      Schema.optionalKey(
-                        Schema.Union([
-                          Schema.Struct({
-                            AllowedFeature: Schema.ArrayEnsure(
-                              field.schema.value,
-                            ),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field.schema),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ AllowedFeature: content }) =>
-                                  content,
-                                encode: (content) => ({
-                                  AllowedFeature: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                      ),
-                    TransformationConfigurations: (field) =>
-                      Schema.Union([
-                        Schema.Struct({
-                          TransformationConfiguration: Schema.ArrayEnsure(
-                            field.value.mapFields(
-                              Fx.Struct.evolve({
-                                Actions: (field) =>
-                                  Schema.Union([
-                                    Schema.Struct({
-                                      Action: Schema.ArrayEnsure(field.value),
-                                    }).pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: ({ Action: content }) =>
-                                            content,
-                                          encode: (content) => ({
-                                            Action: content,
-                                          }),
-                                        }),
-                                      ),
-                                    ),
-                                    Schema.Trim.check(
-                                      Schema.isMaxLength(0),
-                                    ).pipe(
-                                      Schema.decodeTo(
-                                        Schema.Tuple([]),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => [] as const,
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                  ]),
-                                ContentTransformation: (field) =>
-                                  field.mapMembers((members) => [members[0]]),
-                              }),
-                            ),
-                          ),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({
-                                TransformationConfiguration: content,
-                              }) => content,
-                              encode: (content) => ({
-                                TransformationConfiguration: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                  }),
-                ),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessPointConfigurationForObjectLambdaResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({
-            GetAccessPointConfigurationForObjectLambdaResult: content,
-          }) => content,
-          encode: (content) => ({
-            GetAccessPointConfigurationForObjectLambdaResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessPointConfigurationForObjectLambdaRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessPointConfigurationForObjectLambdaResult",
+    Schemas.GetAccessPointConfigurationForObjectLambdaResult,
   ),
   errors: [],
 } as const;
@@ -5808,13 +1455,13 @@ const getAccessPointForObjectLambdaOperation = {
   method: "GET",
   path: "/v20180820/accesspointforobjectlambda/:Name",
   requestFields: {
-    params: GetAccessPointForObjectLambdaRequest.mapFields(
+    params: Schemas.GetAccessPointForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: GetAccessPointForObjectLambdaRequest.mapFields(
+    headers: Schemas.GetAccessPointForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5824,84 +1471,10 @@ const getAccessPointForObjectLambdaOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessPointForObjectLambdaRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessPointForObjectLambdaResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessPointForObjectLambdaResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessPointForObjectLambdaResult.mapFields(
-          Fx.Struct.evolve({
-            PublicAccessBlockConfiguration: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      BlockPublicAcls: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      IgnorePublicAcls: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      BlockPublicPolicy: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      RestrictPublicBuckets: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-            Alias: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessPointForObjectLambdaResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessPointForObjectLambdaResult: content }) => content,
-          encode: (content) => ({
-            GetAccessPointForObjectLambdaResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessPointForObjectLambdaRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessPointForObjectLambdaResult",
+    Schemas.GetAccessPointForObjectLambdaResult,
   ),
   errors: [],
 } as const;
@@ -5912,11 +1485,13 @@ const getAccessPointPolicyOperation = {
   method: "GET",
   path: "/v20180820/accesspoint/:Name/policy",
   requestFields: {
-    params: GetAccessPointPolicyRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: GetAccessPointPolicyRequest.mapFields(
+    params: Schemas.GetAccessPointPolicyRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.GetAccessPointPolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5926,32 +1501,10 @@ const getAccessPointPolicyOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessPointPolicyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessPointPolicyResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessPointPolicyResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessPointPolicyResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessPointPolicyResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessPointPolicyResult: content }) => content,
-          encode: (content) => ({
-            GetAccessPointPolicyResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessPointPolicyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessPointPolicyResult",
+    Schemas.GetAccessPointPolicyResult,
   ),
   errors: [],
 } as const;
@@ -5962,13 +1515,13 @@ const getAccessPointPolicyForObjectLambdaOperation = {
   method: "GET",
   path: "/v20180820/accesspointforobjectlambda/:Name/policy",
   requestFields: {
-    params: GetAccessPointPolicyForObjectLambdaRequest.mapFields(
+    params: Schemas.GetAccessPointPolicyForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: GetAccessPointPolicyForObjectLambdaRequest.mapFields(
+    headers: Schemas.GetAccessPointPolicyForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -5978,33 +1531,10 @@ const getAccessPointPolicyForObjectLambdaOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessPointPolicyForObjectLambdaRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessPointPolicyForObjectLambdaResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessPointPolicyForObjectLambdaResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessPointPolicyForObjectLambdaResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessPointPolicyForObjectLambdaResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessPointPolicyForObjectLambdaResult: content }) =>
-            content,
-          encode: (content) => ({
-            GetAccessPointPolicyForObjectLambdaResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessPointPolicyForObjectLambdaRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessPointPolicyForObjectLambdaResult",
+    Schemas.GetAccessPointPolicyForObjectLambdaResult,
   ),
   errors: [],
 } as const;
@@ -6015,13 +1545,13 @@ const getAccessPointPolicyStatusOperation = {
   method: "GET",
   path: "/v20180820/accesspoint/:Name/policyStatus",
   requestFields: {
-    params: GetAccessPointPolicyStatusRequest.mapFields(
+    params: Schemas.GetAccessPointPolicyStatusRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: GetAccessPointPolicyStatusRequest.mapFields(
+    headers: Schemas.GetAccessPointPolicyStatusRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -6031,57 +1561,10 @@ const getAccessPointPolicyStatusOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessPointPolicyStatusRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessPointPolicyStatusResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessPointPolicyStatusResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessPointPolicyStatusResult.mapFields(
-          Fx.Struct.evolve({
-            PolicyStatus: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      IsPublic: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessPointPolicyStatusResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessPointPolicyStatusResult: content }) => content,
-          encode: (content) => ({
-            GetAccessPointPolicyStatusResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessPointPolicyStatusRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessPointPolicyStatusResult",
+    Schemas.GetAccessPointPolicyStatusResult,
   ),
   errors: [],
 } as const;
@@ -6092,13 +1575,13 @@ const getAccessPointPolicyStatusForObjectLambdaOperation = {
   method: "GET",
   path: "/v20180820/accesspointforobjectlambda/:Name/policyStatus",
   requestFields: {
-    params: GetAccessPointPolicyStatusForObjectLambdaRequest.mapFields(
+    params: Schemas.GetAccessPointPolicyStatusForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: GetAccessPointPolicyStatusForObjectLambdaRequest.mapFields(
+    headers: Schemas.GetAccessPointPolicyStatusForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -6108,59 +1591,10 @@ const getAccessPointPolicyStatusForObjectLambdaOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessPointPolicyStatusForObjectLambdaRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessPointPolicyStatusForObjectLambdaResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessPointPolicyStatusForObjectLambdaResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessPointPolicyStatusForObjectLambdaResult.mapFields(
-          Fx.Struct.evolve({
-            PolicyStatus: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      IsPublic: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessPointPolicyStatusForObjectLambdaResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({
-            GetAccessPointPolicyStatusForObjectLambdaResult: content,
-          }) => content,
-          encode: (content) => ({
-            GetAccessPointPolicyStatusForObjectLambdaResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessPointPolicyStatusForObjectLambdaRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessPointPolicyStatusForObjectLambdaResult",
+    Schemas.GetAccessPointPolicyStatusForObjectLambdaResult,
   ),
   errors: [],
 } as const;
@@ -6170,11 +1604,13 @@ const getAccessPointScopeOperation = {
   method: "GET",
   path: "/v20180820/accesspoint/:Name/scope",
   requestFields: {
-    params: GetAccessPointScopeRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: GetAccessPointScopeRequest.mapFields(
+    params: Schemas.GetAccessPointScopeRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.GetAccessPointScopeRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -6184,109 +1620,10 @@ const getAccessPointScopeOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetAccessPointScopeRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccessPointScopeResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetAccessPointScopeResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetAccessPointScopeResult.mapFields(
-          Fx.Struct.evolve({
-            Scope: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      Prefixes: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              Prefix: Schema.ArrayEnsure(field.schema.value),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ Prefix: content }) => content,
-                                  encode: (content) => ({
-                                    Prefix: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                      Permissions: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              Permission: Schema.ArrayEnsure(
-                                field.schema.value,
-                              ),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ Permission: content }) => content,
-                                  encode: (content) => ({
-                                    Permission: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccessPointScopeResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccessPointScopeResult: content }) => content,
-          encode: (content) => ({
-            GetAccessPointScopeResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccessPointScopeRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccessPointScopeResult",
+    Schemas.GetAccessPointScopeResult,
   ),
   errors: [],
 } as const;
@@ -6297,9 +1634,11 @@ const getBucketOperation = {
   method: "GET",
   path: "/v20180820/bucket/:Bucket",
   requestFields: {
-    params: GetBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.GetBucketRequest.mapFields(Fx.Struct.pick(["Bucket"])),
+    headers: Schemas.GetBucketRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -6309,38 +1648,8 @@ const getBucketOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetBucketRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetBucketResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketResult.mapFields(
-          Fx.Struct.evolve({
-            PublicAccessBlockEnabled: (field) =>
-              Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetBucketResult: content }) => content,
-          encode: (content) => ({
-            GetBucketResult: content,
-          }),
-        }),
-      ),
-    ),
-  ),
+  input: Schemas.GetBucketRequest,
+  output: AwsXml.awsRestXmlDocument("GetBucketResult", Schemas.GetBucketResult),
   errors: [],
 } as const;
 
@@ -6350,13 +1659,13 @@ const getBucketLifecycleConfigurationOperation = {
   method: "GET",
   path: "/v20180820/bucket/:Bucket/lifecycleconfiguration",
   requestFields: {
-    params: GetBucketLifecycleConfigurationRequest.mapFields(
+    params: Schemas.GetBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: GetBucketLifecycleConfigurationRequest.mapFields(
+    headers: Schemas.GetBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -6366,345 +1675,10 @@ const getBucketLifecycleConfigurationOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetBucketLifecycleConfigurationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetBucketLifecycleConfigurationResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketLifecycleConfigurationResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketLifecycleConfigurationResult.mapFields(
-          Fx.Struct.evolve({
-            Rules: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    Rule: Schema.ArrayEnsure(
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          Expiration: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.mapFields(
-                                  Fx.Struct.evolve({
-                                    Days: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.toCodecStringTree(field.schema),
-                                      ),
-                                    ExpiredObjectDeleteMarker: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.toCodecStringTree(field.schema),
-                                      ),
-                                  }),
-                                ),
-                              ]),
-                            ),
-                          Filter: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.mapFields(
-                                  Fx.Struct.evolve({
-                                    And: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.Union([
-                                          Schema.Literal("").pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field.schema),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => ({}),
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          field.schema.mapFields(
-                                            Fx.Struct.evolve({
-                                              Tags: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Struct({
-                                                      member:
-                                                        Schema.ArrayEnsure(
-                                                          field.schema.value,
-                                                        ),
-                                                    }).pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: ({
-                                                              member: content,
-                                                            }) => content,
-                                                            encode: (
-                                                              content,
-                                                            ) => ({
-                                                              member: content,
-                                                            }),
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Schema.Trim.check(
-                                                      Schema.isMaxLength(0),
-                                                    ).pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.Tuple([]),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () =>
-                                                              [] as const,
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ]),
-                                                ),
-                                              ObjectSizeGreaterThan: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.toCodecStringTree(
-                                                    field.schema,
-                                                  ),
-                                                ),
-                                              ObjectSizeLessThan: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.toCodecStringTree(
-                                                    field.schema,
-                                                  ),
-                                                ),
-                                            }),
-                                          ),
-                                        ]),
-                                      ),
-                                    ObjectSizeGreaterThan: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.toCodecStringTree(field.schema),
-                                      ),
-                                    ObjectSizeLessThan: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.toCodecStringTree(field.schema),
-                                      ),
-                                  }),
-                                ),
-                              ]),
-                            ),
-                          Transitions: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  Transition: Schema.ArrayEnsure(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema.value),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.value.mapFields(
-                                        Fx.Struct.evolve({
-                                          Days: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.toCodecStringTree(
-                                                field.schema,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ Transition: content }) =>
-                                        content,
-                                      encode: (content) => ({
-                                        Transition: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          NoncurrentVersionTransitions: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  NoncurrentVersionTransition:
-                                    Schema.ArrayEnsure(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema.value),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema.value.mapFields(
-                                          Fx.Struct.evolve({
-                                            NoncurrentDays: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                          }),
-                                        ),
-                                      ]),
-                                    ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({
-                                        NoncurrentVersionTransition: content,
-                                      }) => content,
-                                      encode: (content) => ({
-                                        NoncurrentVersionTransition: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          NoncurrentVersionExpiration: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.mapFields(
-                                  Fx.Struct.evolve({
-                                    NoncurrentDays: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.toCodecStringTree(field.schema),
-                                      ),
-                                    NewerNoncurrentVersions: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.toCodecStringTree(field.schema),
-                                      ),
-                                  }),
-                                ),
-                              ]),
-                            ),
-                          AbortIncompleteMultipartUpload: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema.mapFields(
-                                  Fx.Struct.evolve({
-                                    DaysAfterInitiation: (field) =>
-                                      Schema.optionalKey(
-                                        Schema.toCodecStringTree(field.schema),
-                                      ),
-                                  }),
-                                ),
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ Rule: content }) => content,
-                        encode: (content) => ({
-                          Rule: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketLifecycleConfigurationResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetBucketLifecycleConfigurationResult: content }) =>
-            content,
-          encode: (content) => ({
-            GetBucketLifecycleConfigurationResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketLifecycleConfigurationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetBucketLifecycleConfigurationResult",
+    Schemas.GetBucketLifecycleConfigurationResult,
   ),
   errors: [],
 } as const;
@@ -6715,11 +1689,13 @@ const getBucketPolicyOperation = {
   method: "GET",
   path: "/v20180820/bucket/:Bucket/policy",
   requestFields: {
-    params: GetBucketPolicyRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketPolicyRequest.mapFields(
+    params: Schemas.GetBucketPolicyRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketPolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -6729,32 +1705,10 @@ const getBucketPolicyOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetBucketPolicyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetBucketPolicyResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketPolicyResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketPolicyResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketPolicyResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetBucketPolicyResult: content }) => content,
-          encode: (content) => ({
-            GetBucketPolicyResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketPolicyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetBucketPolicyResult",
+    Schemas.GetBucketPolicyResult,
   ),
   errors: [],
 } as const;
@@ -6765,11 +1719,13 @@ const getBucketReplicationOperation = {
   method: "GET",
   path: "/v20180820/bucket/:Bucket/replication",
   requestFields: {
-    params: GetBucketReplicationRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketReplicationRequest.mapFields(
+    params: Schemas.GetBucketReplicationRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketReplicationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -6779,266 +1735,10 @@ const getBucketReplicationOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetBucketReplicationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetBucketReplicationResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketReplicationResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketReplicationResult.mapFields(
-          Fx.Struct.evolve({
-            ReplicationConfiguration: (field) =>
-              Schema.optionalKey(
-                field.schema.mapFields(
-                  Fx.Struct.evolve({
-                    Rules: (field) =>
-                      Schema.Union([
-                        Schema.Struct({
-                          Rule: Schema.ArrayEnsure(
-                            field.value.mapFields(
-                              Fx.Struct.evolve({
-                                Priority: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                Filter: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          And: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Literal("").pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () => ({}),
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                field.schema.mapFields(
-                                                  Fx.Struct.evolve({
-                                                    Tags: (field) =>
-                                                      Schema.optionalKey(
-                                                        Schema.Union([
-                                                          Schema.Struct({
-                                                            member:
-                                                              Schema.ArrayEnsure(
-                                                                field.schema
-                                                                  .value,
-                                                              ),
-                                                          }).pipe(
-                                                            Schema.decodeTo(
-                                                              Schema.toType(
-                                                                field.schema,
-                                                              ),
-                                                              Fx.SchemaTransformation.transform(
-                                                                {
-                                                                  decode: ({
-                                                                    member:
-                                                                      content,
-                                                                  }) => content,
-                                                                  encode: (
-                                                                    content,
-                                                                  ) => ({
-                                                                    member:
-                                                                      content,
-                                                                  }),
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          Schema.Trim.check(
-                                                            Schema.isMaxLength(
-                                                              0,
-                                                            ),
-                                                          ).pipe(
-                                                            Schema.decodeTo(
-                                                              Schema.Tuple([]),
-                                                              Fx.SchemaTransformation.transform(
-                                                                {
-                                                                  decode: () =>
-                                                                    [] as const,
-                                                                  encode: () =>
-                                                                    "",
-                                                                },
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ]),
-                                                      ),
-                                                  }),
-                                                ),
-                                              ]),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                                SourceSelectionCriteria: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                                Destination: (field) =>
-                                  field.mapFields(
-                                    Fx.Struct.evolve({
-                                      ReplicationTime: (field) =>
-                                        Schema.optionalKey(
-                                          field.schema.mapFields(
-                                            Fx.Struct.evolve({
-                                              Time: (field) =>
-                                                Schema.Union([
-                                                  Schema.Literal("").pipe(
-                                                    Schema.decodeTo(
-                                                      Schema.toType(field),
-                                                      Fx.SchemaTransformation.transform(
-                                                        {
-                                                          decode: () => ({}),
-                                                          encode: () => "",
-                                                        },
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  field.mapFields(
-                                                    Fx.Struct.evolve({
-                                                      Minutes: (field) =>
-                                                        Schema.optionalKey(
-                                                          Schema.toCodecStringTree(
-                                                            field.schema,
-                                                          ),
-                                                        ),
-                                                    }),
-                                                  ),
-                                                ]),
-                                            }),
-                                          ),
-                                        ),
-                                      EncryptionConfiguration: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Literal("").pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => ({}),
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            field.schema,
-                                          ]),
-                                        ),
-                                      Metrics: (field) =>
-                                        Schema.optionalKey(
-                                          field.schema.mapFields(
-                                            Fx.Struct.evolve({
-                                              EventThreshold: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Literal("").pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () => ({}),
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    field.schema.mapFields(
-                                                      Fx.Struct.evolve({
-                                                        Minutes: (field) =>
-                                                          Schema.optionalKey(
-                                                            Schema.toCodecStringTree(
-                                                              field.schema,
-                                                            ),
-                                                          ),
-                                                      }),
-                                                    ),
-                                                  ]),
-                                                ),
-                                            }),
-                                          ),
-                                        ),
-                                    }),
-                                  ),
-                              }),
-                            ),
-                          ),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ Rule: content }) => content,
-                              encode: (content) => ({
-                                Rule: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                  }),
-                ),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketReplicationResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetBucketReplicationResult: content }) => content,
-          encode: (content) => ({
-            GetBucketReplicationResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketReplicationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetBucketReplicationResult",
+    Schemas.GetBucketReplicationResult,
   ),
   errors: [],
 } as const;
@@ -7049,11 +1749,13 @@ const getBucketTaggingOperation = {
   method: "GET",
   path: "/v20180820/bucket/:Bucket/tagging",
   requestFields: {
-    params: GetBucketTaggingRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketTaggingRequest.mapFields(
+    params: Schemas.GetBucketTaggingRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketTaggingRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7063,49 +1765,10 @@ const getBucketTaggingOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetBucketTaggingRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetBucketTaggingResult: GetBucketTaggingResult.mapFields(
-        Fx.Struct.evolve({
-          TagSet: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                member: Schema.ArrayEnsure(field.value),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ member: content }) => content,
-                    encode: (content) => ({
-                      member: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketTaggingResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetBucketTaggingResult: content }) => content,
-          encode: (content) => ({
-            GetBucketTaggingResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketTaggingRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetBucketTaggingResult",
+    Schemas.GetBucketTaggingResult,
   ),
   errors: [],
 } as const;
@@ -7116,11 +1779,13 @@ const getBucketVersioningOperation = {
   method: "GET",
   path: "/v20180820/bucket/:Bucket/versioning",
   requestFields: {
-    params: GetBucketVersioningRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: GetBucketVersioningRequest.mapFields(
+    params: Schemas.GetBucketVersioningRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.GetBucketVersioningRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7130,36 +1795,10 @@ const getBucketVersioningOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetBucketVersioningRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetBucketVersioningResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetBucketVersioningResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetBucketVersioningResult.pipe(
-          Schema.encodeKeys({
-            MFADelete: "MfaDelete",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetBucketVersioningResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetBucketVersioningResult: content }) => content,
-          encode: (content) => ({
-            GetBucketVersioningResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetBucketVersioningRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetBucketVersioningResult",
+    Schemas.GetBucketVersioningResult,
   ),
   errors: [],
 } as const;
@@ -7171,7 +1810,7 @@ const getDataAccessOperation = {
   path: "/v20180820/accessgrantsinstance/dataaccess",
   requestChecksum: {},
   requestFields: {
-    query: GetDataAccessRequest.mapFields(
+    query: Schemas.GetDataAccessRequest.mapFields(
       Fx.Struct.pick([
         "Target",
         "Permission",
@@ -7181,7 +1820,7 @@ const getDataAccessOperation = {
         "AuditContext",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Target: "target",
         Permission: "permission",
         TargetType: "targetType",
@@ -7190,8 +1829,10 @@ const getDataAccessOperation = {
         AuditContext: "auditContext",
       }),
     ),
-    headers: GetDataAccessRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    headers: Schemas.GetDataAccessRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7201,65 +1842,10 @@ const getDataAccessOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetDataAccessRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetDataAccessResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetDataAccessResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetDataAccessResult.mapFields(
-          Fx.Struct.evolve({
-            Credentials: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-            Grantee: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema,
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetDataAccessResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetDataAccessResult: content }) => content,
-          encode: (content) => ({
-            GetDataAccessResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetDataAccessRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetDataAccessResult",
+    Schemas.GetDataAccessResult,
   ),
   errors: [],
 } as const;
@@ -7270,9 +1856,11 @@ const getJobTaggingOperation = {
   method: "GET",
   path: "/v20180820/jobs/:JobId/tagging",
   requestFields: {
-    params: GetJobTaggingRequest.mapFields(Fx.Struct.pick(["JobId"])),
-    headers: GetJobTaggingRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.GetJobTaggingRequest.mapFields(Fx.Struct.pick(["JobId"])),
+    headers: Schemas.GetJobTaggingRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7282,62 +1870,10 @@ const getJobTaggingOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetJobTaggingRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetJobTaggingResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetJobTaggingResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetJobTaggingResult.mapFields(
-          Fx.Struct.evolve({
-            Tags: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    member: Schema.ArrayEnsure(field.schema.value),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ member: content }) => content,
-                        encode: (content) => ({
-                          member: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetJobTaggingResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetJobTaggingResult: content }) => content,
-          encode: (content) => ({
-            GetJobTaggingResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetJobTaggingRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetJobTaggingResult",
+    Schemas.GetJobTaggingResult,
   ),
   errors: [
     s3ControlErrors.InternalServiceException,
@@ -7354,13 +1890,13 @@ const getMultiRegionAccessPointOperation = {
   path: "/v20180820/mrap/instances/:Name",
   requestChecksum: {},
   requestFields: {
-    params: GetMultiRegionAccessPointRequest.mapFields(
+    params: Schemas.GetMultiRegionAccessPointRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: GetMultiRegionAccessPointRequest.mapFields(
+    headers: Schemas.GetMultiRegionAccessPointRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7370,127 +1906,10 @@ const getMultiRegionAccessPointOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetMultiRegionAccessPointRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetMultiRegionAccessPointResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetMultiRegionAccessPointResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetMultiRegionAccessPointResult.mapFields(
-          Fx.Struct.evolve({
-            AccessPoint: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      PublicAccessBlock: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                BlockPublicAcls: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                IgnorePublicAcls: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                BlockPublicPolicy: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                                RestrictPublicBuckets: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      Regions: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              Region: Schema.ArrayEnsure(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema.value),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema.value,
-                                ]),
-                              ),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ Region: content }) => content,
-                                  encode: (content) => ({
-                                    Region: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetMultiRegionAccessPointResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetMultiRegionAccessPointResult: content }) => content,
-          encode: (content) => ({
-            GetMultiRegionAccessPointResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetMultiRegionAccessPointRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetMultiRegionAccessPointResult",
+    Schemas.GetMultiRegionAccessPointResult,
   ),
   errors: [],
 } as const;
@@ -7503,13 +1922,13 @@ const getMultiRegionAccessPointPolicyOperation = {
   path: "/v20180820/mrap/instances/:Name/policy",
   requestChecksum: {},
   requestFields: {
-    params: GetMultiRegionAccessPointPolicyRequest.mapFields(
+    params: Schemas.GetMultiRegionAccessPointPolicyRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: GetMultiRegionAccessPointPolicyRequest.mapFields(
+    headers: Schemas.GetMultiRegionAccessPointPolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7519,84 +1938,10 @@ const getMultiRegionAccessPointPolicyOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetMultiRegionAccessPointPolicyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetMultiRegionAccessPointPolicyResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetMultiRegionAccessPointPolicyResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetMultiRegionAccessPointPolicyResult.mapFields(
-          Fx.Struct.evolve({
-            Policy: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      Established: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                      Proposed: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetMultiRegionAccessPointPolicyResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetMultiRegionAccessPointPolicyResult: content }) =>
-            content,
-          encode: (content) => ({
-            GetMultiRegionAccessPointPolicyResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetMultiRegionAccessPointPolicyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetMultiRegionAccessPointPolicyResult",
+    Schemas.GetMultiRegionAccessPointPolicyResult,
   ),
   errors: [],
 } as const;
@@ -7609,13 +1954,13 @@ const getMultiRegionAccessPointPolicyStatusOperation = {
   path: "/v20180820/mrap/instances/:Name/policystatus",
   requestChecksum: {},
   requestFields: {
-    params: GetMultiRegionAccessPointPolicyStatusRequest.mapFields(
+    params: Schemas.GetMultiRegionAccessPointPolicyStatusRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: GetMultiRegionAccessPointPolicyStatusRequest.mapFields(
+    headers: Schemas.GetMultiRegionAccessPointPolicyStatusRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7625,58 +1970,10 @@ const getMultiRegionAccessPointPolicyStatusOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetMultiRegionAccessPointPolicyStatusRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetMultiRegionAccessPointPolicyStatusResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetMultiRegionAccessPointPolicyStatusResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetMultiRegionAccessPointPolicyStatusResult.mapFields(
-          Fx.Struct.evolve({
-            Established: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.schema.mapFields(
-                    Fx.Struct.evolve({
-                      IsPublic: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                    }),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetMultiRegionAccessPointPolicyStatusResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetMultiRegionAccessPointPolicyStatusResult: content }) =>
-            content,
-          encode: (content) => ({
-            GetMultiRegionAccessPointPolicyStatusResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetMultiRegionAccessPointPolicyStatusRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetMultiRegionAccessPointPolicyStatusResult",
+    Schemas.GetMultiRegionAccessPointPolicyStatusResult,
   ),
   errors: [],
 } as const;
@@ -7689,13 +1986,13 @@ const getMultiRegionAccessPointRoutesOperation = {
   path: "/v20180820/mrap/instances/:Mrap/routes",
   requestChecksum: {},
   requestFields: {
-    params: GetMultiRegionAccessPointRoutesRequest.mapFields(
+    params: Schemas.GetMultiRegionAccessPointRoutesRequest.mapFields(
       Fx.Struct.pick(["Mrap"]),
     ),
-    headers: GetMultiRegionAccessPointRoutesRequest.mapFields(
+    headers: Schemas.GetMultiRegionAccessPointRoutesRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7705,70 +2002,10 @@ const getMultiRegionAccessPointRoutesOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetMultiRegionAccessPointRoutesRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetMultiRegionAccessPointRoutesResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetMultiRegionAccessPointRoutesResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetMultiRegionAccessPointRoutesResult.mapFields(
-          Fx.Struct.evolve({
-            Routes: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    Route: Schema.ArrayEnsure(
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          TrafficDialPercentage: (field) =>
-                            Schema.toCodecStringTree(field),
-                        }),
-                      ),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ Route: content }) => content,
-                        encode: (content) => ({
-                          Route: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetMultiRegionAccessPointRoutesResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetMultiRegionAccessPointRoutesResult: content }) =>
-            content,
-          encode: (content) => ({
-            GetMultiRegionAccessPointRoutesResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetMultiRegionAccessPointRoutesRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetMultiRegionAccessPointRoutesResult",
+    Schemas.GetMultiRegionAccessPointRoutesResult,
   ),
   errors: [],
 } as const;
@@ -7779,10 +2016,10 @@ const getPublicAccessBlockOperation = {
   method: "GET",
   path: "/v20180820/configuration/publicAccessBlock",
   requestFields: {
-    headers: GetPublicAccessBlockRequest.mapFields(
+    headers: Schemas.GetPublicAccessBlockRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7792,38 +2029,14 @@ const getPublicAccessBlockOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetPublicAccessBlockRequest,
-  output: awsRestXmlOutput(
-    GetPublicAccessBlockOutput.mapFields(
-      Fx.Struct.evolve({
-        PublicAccessBlockConfiguration: (field) =>
-          Schema.optionalKey(
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  BlockPublicAcls: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  IgnorePublicAcls: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  BlockPublicPolicy: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  RestrictPublicBuckets: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                }),
-              ),
-            ]),
-          ),
-      }),
+  input: Schemas.GetPublicAccessBlockRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "PublicAccessBlockConfiguration",
+    "PublicAccessBlockConfiguration",
+    Schemas.GetPublicAccessBlockOutput.mapFields(
+      Fx.Struct.pick(["PublicAccessBlockConfiguration"]),
     ),
+    false,
   ),
   errors: [s3ControlErrors.NoSuchPublicAccessBlockConfiguration],
 } as const;
@@ -7834,13 +2047,13 @@ const getStorageLensConfigurationOperation = {
   method: "GET",
   path: "/v20180820/storagelens/:ConfigId",
   requestFields: {
-    params: GetStorageLensConfigurationRequest.mapFields(
+    params: Schemas.GetStorageLensConfigurationRequest.mapFields(
       Fx.Struct.pick(["ConfigId"]),
     ),
-    headers: GetStorageLensConfigurationRequest.mapFields(
+    headers: Schemas.GetStorageLensConfigurationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -7850,850 +2063,14 @@ const getStorageLensConfigurationOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetStorageLensConfigurationRequest,
-  output: awsRestXmlOutput(
-    GetStorageLensConfigurationResult.mapFields(
-      Fx.Struct.evolve({
-        StorageLensConfiguration: (field) =>
-          Schema.optionalKey(
-            field.schema.mapFields(
-              Fx.Struct.evolve({
-                AccountLevel: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      ActivityMetrics: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                IsEnabled: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      BucketLevel: (field) =>
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field.mapFields(
-                            Fx.Struct.evolve({
-                              ActivityMetrics: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        IsEnabled: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.toCodecStringTree(
-                                              field.schema,
-                                            ),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                              PrefixLevel: (field) =>
-                                Schema.optionalKey(
-                                  field.schema.mapFields(
-                                    Fx.Struct.evolve({
-                                      StorageMetrics: (field) =>
-                                        Schema.Union([
-                                          Schema.Literal("").pipe(
-                                            Schema.decodeTo(
-                                              Schema.toType(field),
-                                              Fx.SchemaTransformation.transform(
-                                                {
-                                                  decode: () => ({}),
-                                                  encode: () => "",
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          field.mapFields(
-                                            Fx.Struct.evolve({
-                                              IsEnabled: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.toCodecStringTree(
-                                                    field.schema,
-                                                  ),
-                                                ),
-                                              SelectionCriteria: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Literal("").pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () => ({}),
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    field.schema.mapFields(
-                                                      Fx.Struct.evolve({
-                                                        MaxDepth: (field) =>
-                                                          Schema.optionalKey(
-                                                            Schema.toCodecStringTree(
-                                                              field.schema,
-                                                            ),
-                                                          ),
-                                                        MinStorageBytesPercentage:
-                                                          (field) =>
-                                                            Schema.optionalKey(
-                                                              Schema.toCodecStringTree(
-                                                                field.schema,
-                                                              ),
-                                                            ),
-                                                      }),
-                                                    ),
-                                                  ]),
-                                                ),
-                                            }),
-                                          ),
-                                        ]),
-                                    }),
-                                  ),
-                                ),
-                              AdvancedCostOptimizationMetrics: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        IsEnabled: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.toCodecStringTree(
-                                              field.schema,
-                                            ),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                              AdvancedDataProtectionMetrics: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        IsEnabled: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.toCodecStringTree(
-                                              field.schema,
-                                            ),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                              DetailedStatusCodesMetrics: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        IsEnabled: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.toCodecStringTree(
-                                              field.schema,
-                                            ),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                              AdvancedPerformanceMetrics: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.mapFields(
-                                      Fx.Struct.evolve({
-                                        IsEnabled: (field) =>
-                                          Schema.optionalKey(
-                                            Schema.toCodecStringTree(
-                                              field.schema,
-                                            ),
-                                          ),
-                                      }),
-                                    ),
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ]),
-                      AdvancedCostOptimizationMetrics: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                IsEnabled: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      AdvancedDataProtectionMetrics: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                IsEnabled: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      DetailedStatusCodesMetrics: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                IsEnabled: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      AdvancedPerformanceMetrics: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                IsEnabled: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      StorageLensGroupLevel: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                SelectionCriteria: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema.mapFields(
-                                        Fx.Struct.evolve({
-                                          Include: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Struct({
-                                                  Arn: Schema.ArrayEnsure(
-                                                    field.schema.value,
-                                                  ),
-                                                }).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: ({
-                                                          Arn: content,
-                                                        }) => content,
-                                                        encode: (content) => ({
-                                                          Arn: content,
-                                                        }),
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                Schema.Trim.check(
-                                                  Schema.isMaxLength(0),
-                                                ).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.Tuple([]),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () =>
-                                                          [] as const,
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                              ]),
-                                            ),
-                                          Exclude: (field) =>
-                                            Schema.optionalKey(
-                                              Schema.Union([
-                                                Schema.Struct({
-                                                  Arn: Schema.ArrayEnsure(
-                                                    field.schema.value,
-                                                  ),
-                                                }).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.toType(field.schema),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: ({
-                                                          Arn: content,
-                                                        }) => content,
-                                                        encode: (content) => ({
-                                                          Arn: content,
-                                                        }),
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                Schema.Trim.check(
-                                                  Schema.isMaxLength(0),
-                                                ).pipe(
-                                                  Schema.decodeTo(
-                                                    Schema.Tuple([]),
-                                                    Fx.SchemaTransformation.transform(
-                                                      {
-                                                        decode: () =>
-                                                          [] as const,
-                                                        encode: () => "",
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                              ]),
-                                            ),
-                                        }),
-                                      ),
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                Include: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.mapFields(
-                        Fx.Struct.evolve({
-                          Buckets: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  Arn: Schema.ArrayEnsure(field.schema.value),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ Arn: content }) => content,
-                                      encode: (content) => ({
-                                        Arn: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          Regions: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  Region: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ Region: content }) => content,
-                                      encode: (content) => ({
-                                        Region: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                Exclude: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.mapFields(
-                        Fx.Struct.evolve({
-                          Buckets: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  Arn: Schema.ArrayEnsure(field.schema.value),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ Arn: content }) => content,
-                                      encode: (content) => ({
-                                        Arn: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          Regions: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  Region: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ Region: content }) => content,
-                                      encode: (content) => ({
-                                        Region: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                DataExport: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.mapFields(
-                        Fx.Struct.evolve({
-                          S3BucketDestination: (field) =>
-                            Schema.optionalKey(
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  Encryption: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema
-                                          .mapFields(
-                                            Fx.Struct.evolve({
-                                              SSES3: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Literal("").pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () => ({}),
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    field.schema,
-                                                  ]),
-                                                ),
-                                            }),
-                                          )
-                                          .pipe(
-                                            Schema.encodeKeys({
-                                              SSES3: "SSE-S3",
-                                              SSEKMS: "SSE-KMS",
-                                            }),
-                                          ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                            ),
-                          CloudWatchMetrics: (field) =>
-                            Schema.optionalKey(
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  IsEnabled: (field) =>
-                                    Schema.toCodecStringTree(field),
-                                }),
-                              ),
-                            ),
-                          StorageLensTableDestination: (field) =>
-                            Schema.optionalKey(
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  IsEnabled: (field) =>
-                                    Schema.toCodecStringTree(field),
-                                  Encryption: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema
-                                          .mapFields(
-                                            Fx.Struct.evolve({
-                                              SSES3: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Literal("").pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () => ({}),
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    field.schema,
-                                                  ]),
-                                                ),
-                                            }),
-                                          )
-                                          .pipe(
-                                            Schema.encodeKeys({
-                                              SSES3: "SSE-S3",
-                                              SSEKMS: "SSE-KMS",
-                                            }),
-                                          ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                ExpandedPrefixesDataExport: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.mapFields(
-                        Fx.Struct.evolve({
-                          S3BucketDestination: (field) =>
-                            Schema.optionalKey(
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  Encryption: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema
-                                          .mapFields(
-                                            Fx.Struct.evolve({
-                                              SSES3: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Literal("").pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () => ({}),
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    field.schema,
-                                                  ]),
-                                                ),
-                                            }),
-                                          )
-                                          .pipe(
-                                            Schema.encodeKeys({
-                                              SSES3: "SSE-S3",
-                                              SSEKMS: "SSE-KMS",
-                                            }),
-                                          ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                            ),
-                          StorageLensTableDestination: (field) =>
-                            Schema.optionalKey(
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  IsEnabled: (field) =>
-                                    Schema.toCodecStringTree(field),
-                                  Encryption: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema
-                                          .mapFields(
-                                            Fx.Struct.evolve({
-                                              SSES3: (field) =>
-                                                Schema.optionalKey(
-                                                  Schema.Union([
-                                                    Schema.Literal("").pipe(
-                                                      Schema.decodeTo(
-                                                        Schema.toType(
-                                                          field.schema,
-                                                        ),
-                                                        Fx.SchemaTransformation.transform(
-                                                          {
-                                                            decode: () => ({}),
-                                                            encode: () => "",
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    field.schema,
-                                                  ]),
-                                                ),
-                                            }),
-                                          )
-                                          .pipe(
-                                            Schema.encodeKeys({
-                                              SSES3: "SSE-S3",
-                                              SSEKMS: "SSE-KMS",
-                                            }),
-                                          ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                IsEnabled: (field) => Schema.toCodecStringTree(field),
-              }),
-            ),
-          ),
-      }),
+  input: Schemas.GetStorageLensConfigurationRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "StorageLensConfiguration",
+    "StorageLensConfiguration",
+    Schemas.GetStorageLensConfigurationResult.mapFields(
+      Fx.Struct.pick(["StorageLensConfiguration"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -8704,13 +2081,13 @@ const getStorageLensConfigurationTaggingOperation = {
   method: "GET",
   path: "/v20180820/storagelens/:ConfigId/tagging",
   requestFields: {
-    params: GetStorageLensConfigurationTaggingRequest.mapFields(
+    params: Schemas.GetStorageLensConfigurationTaggingRequest.mapFields(
       Fx.Struct.pick(["ConfigId"]),
     ),
-    headers: GetStorageLensConfigurationTaggingRequest.mapFields(
+    headers: Schemas.GetStorageLensConfigurationTaggingRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -8720,63 +2097,10 @@ const getStorageLensConfigurationTaggingOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetStorageLensConfigurationTaggingRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetStorageLensConfigurationTaggingResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(GetStorageLensConfigurationTaggingResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        GetStorageLensConfigurationTaggingResult.mapFields(
-          Fx.Struct.evolve({
-            Tags: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    Tag: Schema.ArrayEnsure(field.schema.value),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ Tag: content }) => content,
-                        encode: (content) => ({
-                          Tag: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        GetStorageLensConfigurationTaggingResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetStorageLensConfigurationTaggingResult: content }) =>
-            content,
-          encode: (content) => ({
-            GetStorageLensConfigurationTaggingResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetStorageLensConfigurationTaggingRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetStorageLensConfigurationTaggingResult",
+    Schemas.GetStorageLensConfigurationTaggingResult,
   ),
   errors: [],
 } as const;
@@ -8787,11 +2111,13 @@ const getStorageLensGroupOperation = {
   method: "GET",
   path: "/v20180820/storagelensgroup/:Name",
   requestFields: {
-    params: GetStorageLensGroupRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: GetStorageLensGroupRequest.mapFields(
+    params: Schemas.GetStorageLensGroupRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.GetStorageLensGroupRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -8801,516 +2127,14 @@ const getStorageLensGroupOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: GetStorageLensGroupRequest,
-  output: awsRestXmlOutput(
-    GetStorageLensGroupResult.mapFields(
-      Fx.Struct.evolve({
-        StorageLensGroup: (field) =>
-          Schema.optionalKey(
-            field.schema.mapFields(
-              Fx.Struct.evolve({
-                Filter: (field) =>
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.mapFields(
-                      Fx.Struct.evolve({
-                        MatchAnyPrefix: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                Prefix: Schema.ArrayEnsure(field.schema.value),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ Prefix: content }) => content,
-                                    encode: (content) => ({
-                                      Prefix: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                        MatchAnySuffix: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                Suffix: Schema.ArrayEnsure(field.schema.value),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ Suffix: content }) => content,
-                                    encode: (content) => ({
-                                      Suffix: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                        MatchAnyTag: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                Tag: Schema.ArrayEnsure(field.schema.value),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ Tag: content }) => content,
-                                    encode: (content) => ({
-                                      Tag: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                        MatchObjectAge: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  DaysGreaterThan: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.toCodecStringTree(field.schema),
-                                    ),
-                                  DaysLessThan: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.toCodecStringTree(field.schema),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        MatchObjectSize: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  BytesGreaterThan: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.toCodecStringTree(field.schema),
-                                    ),
-                                  BytesLessThan: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.toCodecStringTree(field.schema),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        And: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  MatchAnyPrefix: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Struct({
-                                          Prefix: Schema.ArrayEnsure(
-                                            field.schema.value,
-                                          ),
-                                        }).pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: ({ Prefix: content }) =>
-                                                content,
-                                              encode: (content) => ({
-                                                Prefix: content,
-                                              }),
-                                            }),
-                                          ),
-                                        ),
-                                        Schema.Trim.check(
-                                          Schema.isMaxLength(0),
-                                        ).pipe(
-                                          Schema.decodeTo(
-                                            Schema.Tuple([]),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => [] as const,
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                      ]),
-                                    ),
-                                  MatchAnySuffix: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Struct({
-                                          Suffix: Schema.ArrayEnsure(
-                                            field.schema.value,
-                                          ),
-                                        }).pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: ({ Suffix: content }) =>
-                                                content,
-                                              encode: (content) => ({
-                                                Suffix: content,
-                                              }),
-                                            }),
-                                          ),
-                                        ),
-                                        Schema.Trim.check(
-                                          Schema.isMaxLength(0),
-                                        ).pipe(
-                                          Schema.decodeTo(
-                                            Schema.Tuple([]),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => [] as const,
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                      ]),
-                                    ),
-                                  MatchAnyTag: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Struct({
-                                          Tag: Schema.ArrayEnsure(
-                                            field.schema.value,
-                                          ),
-                                        }).pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: ({ Tag: content }) =>
-                                                content,
-                                              encode: (content) => ({
-                                                Tag: content,
-                                              }),
-                                            }),
-                                          ),
-                                        ),
-                                        Schema.Trim.check(
-                                          Schema.isMaxLength(0),
-                                        ).pipe(
-                                          Schema.decodeTo(
-                                            Schema.Tuple([]),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => [] as const,
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                      ]),
-                                    ),
-                                  MatchObjectAge: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema.mapFields(
-                                          Fx.Struct.evolve({
-                                            DaysGreaterThan: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                            DaysLessThan: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                          }),
-                                        ),
-                                      ]),
-                                    ),
-                                  MatchObjectSize: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema.mapFields(
-                                          Fx.Struct.evolve({
-                                            BytesGreaterThan: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                            BytesLessThan: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                          }),
-                                        ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                        Or: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.mapFields(
-                                Fx.Struct.evolve({
-                                  MatchAnyPrefix: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Struct({
-                                          Prefix: Schema.ArrayEnsure(
-                                            field.schema.value,
-                                          ),
-                                        }).pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: ({ Prefix: content }) =>
-                                                content,
-                                              encode: (content) => ({
-                                                Prefix: content,
-                                              }),
-                                            }),
-                                          ),
-                                        ),
-                                        Schema.Trim.check(
-                                          Schema.isMaxLength(0),
-                                        ).pipe(
-                                          Schema.decodeTo(
-                                            Schema.Tuple([]),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => [] as const,
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                      ]),
-                                    ),
-                                  MatchAnySuffix: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Struct({
-                                          Suffix: Schema.ArrayEnsure(
-                                            field.schema.value,
-                                          ),
-                                        }).pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: ({ Suffix: content }) =>
-                                                content,
-                                              encode: (content) => ({
-                                                Suffix: content,
-                                              }),
-                                            }),
-                                          ),
-                                        ),
-                                        Schema.Trim.check(
-                                          Schema.isMaxLength(0),
-                                        ).pipe(
-                                          Schema.decodeTo(
-                                            Schema.Tuple([]),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => [] as const,
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                      ]),
-                                    ),
-                                  MatchAnyTag: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Struct({
-                                          Tag: Schema.ArrayEnsure(
-                                            field.schema.value,
-                                          ),
-                                        }).pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: ({ Tag: content }) =>
-                                                content,
-                                              encode: (content) => ({
-                                                Tag: content,
-                                              }),
-                                            }),
-                                          ),
-                                        ),
-                                        Schema.Trim.check(
-                                          Schema.isMaxLength(0),
-                                        ).pipe(
-                                          Schema.decodeTo(
-                                            Schema.Tuple([]),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => [] as const,
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                      ]),
-                                    ),
-                                  MatchObjectAge: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema.mapFields(
-                                          Fx.Struct.evolve({
-                                            DaysGreaterThan: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                            DaysLessThan: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                          }),
-                                        ),
-                                      ]),
-                                    ),
-                                  MatchObjectSize: (field) =>
-                                    Schema.optionalKey(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema.mapFields(
-                                          Fx.Struct.evolve({
-                                            BytesGreaterThan: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                            BytesLessThan: (field) =>
-                                              Schema.optionalKey(
-                                                Schema.toCodecStringTree(
-                                                  field.schema,
-                                                ),
-                                              ),
-                                          }),
-                                        ),
-                                      ]),
-                                    ),
-                                }),
-                              ),
-                            ]),
-                          ),
-                      }),
-                    ),
-                  ]),
-              }),
-            ),
-          ),
-      }),
+  input: Schemas.GetStorageLensGroupRequest,
+  output: AwsXml.awsRestXmlPayload(
+    "StorageLensGroup",
+    "StorageLensGroup",
+    Schemas.GetStorageLensGroupResult.mapFields(
+      Fx.Struct.pick(["StorageLensGroup"]),
     ),
+    false,
   ),
   errors: [],
 } as const;
@@ -9326,7 +2150,7 @@ const listAccessGrantsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListAccessGrantsRequest.mapFields(
+    query: Schemas.ListAccessGrantsRequest.mapFields(
       Fx.Struct.pick([
         "GrantScope",
         "GranteeType",
@@ -9337,7 +2161,7 @@ const listAccessGrantsOperation = {
         "GranteeIdentifier",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         GrantScope: "grantscope",
         GranteeType: "granteetype",
         ApplicationArn: "application_arn",
@@ -9347,10 +2171,10 @@ const listAccessGrantsOperation = {
         GranteeIdentifier: "granteeidentifier",
       }),
     ),
-    headers: ListAccessGrantsRequest.mapFields(
+    headers: Schemas.ListAccessGrantsRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -9360,108 +2184,10 @@ const listAccessGrantsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListAccessGrantsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListAccessGrantsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListAccessGrantsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListAccessGrantsResult.mapFields(
-          Fx.Struct.evolve({
-            AccessGrantsList: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    AccessGrant: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value.mapFields(
-                          Fx.Struct.evolve({
-                            Grantee: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema,
-                                ]),
-                              ),
-                            AccessGrantsLocationConfiguration: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema,
-                                ]),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ AccessGrant: content }) => content,
-                        encode: (content) => ({
-                          AccessGrant: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListAccessGrantsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListAccessGrantsResult: content }) => content,
-          encode: (content) => ({
-            ListAccessGrantsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListAccessGrantsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListAccessGrantsResult",
+    Schemas.ListAccessGrantsResult,
   ),
   errors: [],
 } as const;
@@ -9477,18 +2203,18 @@ const listAccessGrantsInstancesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListAccessGrantsInstancesRequest.mapFields(
+    query: Schemas.ListAccessGrantsInstancesRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
         MaxResults: "maxResults",
       }),
     ),
-    headers: ListAccessGrantsInstancesRequest.mapFields(
+    headers: Schemas.ListAccessGrantsInstancesRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -9498,75 +2224,10 @@ const listAccessGrantsInstancesOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListAccessGrantsInstancesRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListAccessGrantsInstancesResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListAccessGrantsInstancesResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListAccessGrantsInstancesResult.mapFields(
-          Fx.Struct.evolve({
-            AccessGrantsInstancesList: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    AccessGrantsInstance: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value,
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ AccessGrantsInstance: content }) => content,
-                        encode: (content) => ({
-                          AccessGrantsInstance: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListAccessGrantsInstancesResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListAccessGrantsInstancesResult: content }) => content,
-          encode: (content) => ({
-            ListAccessGrantsInstancesResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListAccessGrantsInstancesRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListAccessGrantsInstancesResult",
+    Schemas.ListAccessGrantsInstancesResult,
   ),
   errors: [],
 } as const;
@@ -9582,19 +2243,19 @@ const listAccessGrantsLocationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListAccessGrantsLocationsRequest.mapFields(
+    query: Schemas.ListAccessGrantsLocationsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults", "LocationScope"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
         MaxResults: "maxResults",
         LocationScope: "locationscope",
       }),
     ),
-    headers: ListAccessGrantsLocationsRequest.mapFields(
+    headers: Schemas.ListAccessGrantsLocationsRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -9604,75 +2265,10 @@ const listAccessGrantsLocationsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListAccessGrantsLocationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListAccessGrantsLocationsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListAccessGrantsLocationsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListAccessGrantsLocationsResult.mapFields(
-          Fx.Struct.evolve({
-            AccessGrantsLocationsList: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    AccessGrantsLocation: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value,
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ AccessGrantsLocation: content }) => content,
-                        encode: (content) => ({
-                          AccessGrantsLocation: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListAccessGrantsLocationsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListAccessGrantsLocationsResult: content }) => content,
-          encode: (content) => ({
-            ListAccessGrantsLocationsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListAccessGrantsLocationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListAccessGrantsLocationsResult",
+    Schemas.ListAccessGrantsLocationsResult,
   ),
   errors: [],
 } as const;
@@ -9687,7 +2283,7 @@ const listAccessPointsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListAccessPointsRequest.mapFields(
+    query: Schemas.ListAccessPointsRequest.mapFields(
       Fx.Struct.pick([
         "NextToken",
         "Bucket",
@@ -9696,7 +2292,7 @@ const listAccessPointsOperation = {
         "DataSourceId",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
         Bucket: "bucket",
         MaxResults: "maxResults",
@@ -9704,10 +2300,10 @@ const listAccessPointsOperation = {
         DataSourceId: "dataSourceId",
       }),
     ),
-    headers: ListAccessPointsRequest.mapFields(
+    headers: Schemas.ListAccessPointsRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -9717,62 +2313,10 @@ const listAccessPointsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListAccessPointsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListAccessPointsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListAccessPointsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListAccessPointsResult.mapFields(
-          Fx.Struct.evolve({
-            AccessPointList: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    AccessPoint: Schema.ArrayEnsure(field.schema.value),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ AccessPoint: content }) => content,
-                        encode: (content) => ({
-                          AccessPoint: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListAccessPointsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListAccessPointsResult: content }) => content,
-          encode: (content) => ({
-            ListAccessPointsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListAccessPointsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListAccessPointsResult",
+    Schemas.ListAccessPointsResult,
   ),
   errors: [],
 } as const;
@@ -9786,19 +2330,19 @@ const listAccessPointsForDirectoryBucketsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListAccessPointsForDirectoryBucketsRequest.mapFields(
+    query: Schemas.ListAccessPointsForDirectoryBucketsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults", "DirectoryBucket"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
         MaxResults: "maxResults",
         DirectoryBucket: "directoryBucket",
       }),
     ),
-    headers: ListAccessPointsForDirectoryBucketsRequest.mapFields(
+    headers: Schemas.ListAccessPointsForDirectoryBucketsRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -9808,63 +2352,10 @@ const listAccessPointsForDirectoryBucketsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListAccessPointsForDirectoryBucketsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListAccessPointsForDirectoryBucketsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListAccessPointsForDirectoryBucketsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListAccessPointsForDirectoryBucketsResult.mapFields(
-          Fx.Struct.evolve({
-            AccessPointList: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    AccessPoint: Schema.ArrayEnsure(field.schema.value),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ AccessPoint: content }) => content,
-                        encode: (content) => ({
-                          AccessPoint: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListAccessPointsForDirectoryBucketsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListAccessPointsForDirectoryBucketsResult: content }) =>
-            content,
-          encode: (content) => ({
-            ListAccessPointsForDirectoryBucketsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListAccessPointsForDirectoryBucketsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListAccessPointsForDirectoryBucketsResult",
+    Schemas.ListAccessPointsForDirectoryBucketsResult,
   ),
   errors: [],
 } as const;
@@ -9879,18 +2370,18 @@ const listAccessPointsForObjectLambdaOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListAccessPointsForObjectLambdaRequest.mapFields(
+    query: Schemas.ListAccessPointsForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
         MaxResults: "maxResults",
       }),
     ),
-    headers: ListAccessPointsForObjectLambdaRequest.mapFields(
+    headers: Schemas.ListAccessPointsForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -9900,84 +2391,10 @@ const listAccessPointsForObjectLambdaOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListAccessPointsForObjectLambdaRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListAccessPointsForObjectLambdaResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListAccessPointsForObjectLambdaResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListAccessPointsForObjectLambdaResult.mapFields(
-          Fx.Struct.evolve({
-            ObjectLambdaAccessPointList: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    ObjectLambdaAccessPoint: Schema.ArrayEnsure(
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          Alias: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ ObjectLambdaAccessPoint: content }) =>
-                          content,
-                        encode: (content) => ({
-                          ObjectLambdaAccessPoint: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListAccessPointsForObjectLambdaResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListAccessPointsForObjectLambdaResult: content }) =>
-            content,
-          encode: (content) => ({
-            ListAccessPointsForObjectLambdaResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListAccessPointsForObjectLambdaRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListAccessPointsForObjectLambdaResult",
+    Schemas.ListAccessPointsForObjectLambdaResult,
   ),
   errors: [],
 } as const;
@@ -9993,7 +2410,7 @@ const listCallerAccessGrantsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListCallerAccessGrantsRequest.mapFields(
+    query: Schemas.ListCallerAccessGrantsRequest.mapFields(
       Fx.Struct.pick([
         "GrantScope",
         "NextToken",
@@ -10001,17 +2418,17 @@ const listCallerAccessGrantsOperation = {
         "AllowedByApplication",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         GrantScope: "grantscope",
         NextToken: "nextToken",
         MaxResults: "maxResults",
         AllowedByApplication: "allowedByApplication",
       }),
     ),
-    headers: ListCallerAccessGrantsRequest.mapFields(
+    headers: Schemas.ListCallerAccessGrantsRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -10021,75 +2438,10 @@ const listCallerAccessGrantsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListCallerAccessGrantsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListCallerAccessGrantsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListCallerAccessGrantsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListCallerAccessGrantsResult.mapFields(
-          Fx.Struct.evolve({
-            CallerAccessGrantsList: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    AccessGrant: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value,
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ AccessGrant: content }) => content,
-                        encode: (content) => ({
-                          AccessGrant: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListCallerAccessGrantsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListCallerAccessGrantsResult: content }) => content,
-          encode: (content) => ({
-            ListCallerAccessGrantsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListCallerAccessGrantsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListCallerAccessGrantsResult",
+    Schemas.ListCallerAccessGrantsResult,
   ),
   errors: [],
 } as const;
@@ -10104,17 +2456,19 @@ const listJobsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListJobsRequest.mapFields(
+    query: Schemas.ListJobsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "JobStatuses", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
         JobStatuses: "jobStatuses",
         MaxResults: "maxResults",
       }),
     ),
-    headers: ListJobsRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    headers: Schemas.ListJobsRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -10124,147 +2478,8 @@ const listJobsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListJobsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListJobsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListJobsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListJobsResult.mapFields(
-          Fx.Struct.evolve({
-            Jobs: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    member: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value.mapFields(
-                          Fx.Struct.evolve({
-                            Priority: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            ProgressSummary: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema.mapFields(
-                                    Fx.Struct.evolve({
-                                      TotalNumberOfTasks: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                      NumberOfTasksSucceeded: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                      NumberOfTasksFailed: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                      Timers: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.Union([
-                                            Schema.Literal("").pipe(
-                                              Schema.decodeTo(
-                                                Schema.toType(field.schema),
-                                                Fx.SchemaTransformation.transform(
-                                                  {
-                                                    decode: () => ({}),
-                                                    encode: () => "",
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            field.schema.mapFields(
-                                              Fx.Struct.evolve({
-                                                ElapsedTimeInActiveSeconds: (
-                                                  field,
-                                                ) =>
-                                                  Schema.optionalKey(
-                                                    Schema.toCodecStringTree(
-                                                      field.schema,
-                                                    ),
-                                                  ),
-                                              }),
-                                            ),
-                                          ]),
-                                        ),
-                                    }),
-                                  ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ member: content }) => content,
-                        encode: (content) => ({
-                          member: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListJobsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListJobsResult: content }) => content,
-          encode: (content) => ({
-            ListJobsResult: content,
-          }),
-        }),
-      ),
-    ),
-  ),
+  input: Schemas.ListJobsRequest,
+  output: AwsXml.awsRestXmlDocument("ListJobsResult", Schemas.ListJobsResult),
   errors: [
     s3ControlErrors.InternalServiceException,
     s3ControlErrors.InvalidNextTokenException,
@@ -10283,18 +2498,18 @@ const listMultiRegionAccessPointsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListMultiRegionAccessPointsRequest.mapFields(
+    query: Schemas.ListMultiRegionAccessPointsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
         MaxResults: "maxResults",
       }),
     ),
-    headers: ListMultiRegionAccessPointsRequest.mapFields(
+    headers: Schemas.ListMultiRegionAccessPointsRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -10304,161 +2519,10 @@ const listMultiRegionAccessPointsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListMultiRegionAccessPointsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListMultiRegionAccessPointsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListMultiRegionAccessPointsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListMultiRegionAccessPointsResult.mapFields(
-          Fx.Struct.evolve({
-            AccessPoints: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    AccessPoint: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value.mapFields(
-                          Fx.Struct.evolve({
-                            PublicAccessBlock: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema.mapFields(
-                                    Fx.Struct.evolve({
-                                      BlockPublicAcls: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                      IgnorePublicAcls: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                      BlockPublicPolicy: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                      RestrictPublicBuckets: (field) =>
-                                        Schema.optionalKey(
-                                          Schema.toCodecStringTree(
-                                            field.schema,
-                                          ),
-                                        ),
-                                    }),
-                                  ),
-                                ]),
-                              ),
-                            Regions: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Struct({
-                                    Region: Schema.ArrayEnsure(
-                                      Schema.Union([
-                                        Schema.Literal("").pipe(
-                                          Schema.decodeTo(
-                                            Schema.toType(field.schema.value),
-                                            Fx.SchemaTransformation.transform({
-                                              decode: () => ({}),
-                                              encode: () => "",
-                                            }),
-                                          ),
-                                        ),
-                                        field.schema.value,
-                                      ]),
-                                    ),
-                                  }).pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: ({ Region: content }) =>
-                                          content,
-                                        encode: (content) => ({
-                                          Region: content,
-                                        }),
-                                      }),
-                                    ),
-                                  ),
-                                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                    Schema.decodeTo(
-                                      Schema.Tuple([]),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => [] as const,
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ AccessPoint: content }) => content,
-                        encode: (content) => ({
-                          AccessPoint: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListMultiRegionAccessPointsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListMultiRegionAccessPointsResult: content }) => content,
-          encode: (content) => ({
-            ListMultiRegionAccessPointsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListMultiRegionAccessPointsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListMultiRegionAccessPointsResult",
+    Schemas.ListMultiRegionAccessPointsResult,
   ),
   errors: [],
 } as const;
@@ -10473,18 +2537,18 @@ const listRegionalBucketsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListRegionalBucketsRequest.mapFields(
+    query: Schemas.ListRegionalBucketsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
         MaxResults: "maxResults",
       }),
     ),
-    headers: ListRegionalBucketsRequest.mapFields(
+    headers: Schemas.ListRegionalBucketsRequest.mapFields(
       Fx.Struct.pick(["OutpostId", "AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         OutpostId: "x-amz-outpost-id",
         AccountId: "x-amz-account-id",
       }),
@@ -10495,69 +2559,10 @@ const listRegionalBucketsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListRegionalBucketsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListRegionalBucketsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListRegionalBucketsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListRegionalBucketsResult.mapFields(
-          Fx.Struct.evolve({
-            RegionalBucketList: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    RegionalBucket: Schema.ArrayEnsure(
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          PublicAccessBlockEnabled: (field) =>
-                            Schema.toCodecStringTree(field),
-                        }),
-                      ),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ RegionalBucket: content }) => content,
-                        encode: (content) => ({
-                          RegionalBucket: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListRegionalBucketsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListRegionalBucketsResult: content }) => content,
-          encode: (content) => ({
-            ListRegionalBucketsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListRegionalBucketsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListRegionalBucketsResult",
+    Schemas.ListRegionalBucketsResult,
   ),
   errors: [],
 } as const;
@@ -10572,17 +2577,17 @@ const listStorageLensConfigurationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListStorageLensConfigurationsRequest.mapFields(
+    query: Schemas.ListStorageLensConfigurationsRequest.mapFields(
       Fx.Struct.pick(["NextToken"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
       }),
     ),
-    headers: ListStorageLensConfigurationsRequest.mapFields(
+    headers: Schemas.ListStorageLensConfigurationsRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -10592,52 +2597,10 @@ const listStorageLensConfigurationsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListStorageLensConfigurationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListStorageLensConfigurationResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListStorageLensConfigurationsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListStorageLensConfigurationsResult.mapFields(
-          Fx.Struct.evolve({
-            StorageLensConfigurationList: (field) =>
-              Schema.optionalKey(
-                Schema.ArrayEnsure(
-                  field.schema.value.mapFields(
-                    Fx.Struct.evolve({
-                      IsEnabled: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                    }),
-                  ),
-                ),
-              ),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            StorageLensConfigurationList: "StorageLensConfiguration",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListStorageLensConfigurationsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListStorageLensConfigurationResult: content }) => content,
-          encode: (content) => ({
-            ListStorageLensConfigurationResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListStorageLensConfigurationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListStorageLensConfigurationResult",
+    Schemas.ListStorageLensConfigurationsResult,
   ),
   errors: [],
 } as const;
@@ -10652,17 +2615,17 @@ const listStorageLensGroupsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    query: ListStorageLensGroupsRequest.mapFields(
+    query: Schemas.ListStorageLensGroupsRequest.mapFields(
       Fx.Struct.pick(["NextToken"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nextToken",
       }),
     ),
-    headers: ListStorageLensGroupsRequest.mapFields(
+    headers: Schemas.ListStorageLensGroupsRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -10672,41 +2635,10 @@ const listStorageLensGroupsOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListStorageLensGroupsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListStorageLensGroupsResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListStorageLensGroupsResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListStorageLensGroupsResult.mapFields(
-          Fx.Struct.evolve({
-            StorageLensGroupList: (field) =>
-              Schema.optionalKey(Schema.ArrayEnsure(field.schema.value)),
-          }),
-        ).pipe(
-          Schema.encodeKeys({
-            StorageLensGroupList: "StorageLensGroup",
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListStorageLensGroupsResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListStorageLensGroupsResult: content }) => content,
-          encode: (content) => ({
-            ListStorageLensGroupsResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListStorageLensGroupsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListStorageLensGroupsResult",
+    Schemas.ListStorageLensGroupsResult,
   ),
   errors: [],
 } as const;
@@ -10718,13 +2650,13 @@ const listTagsForResourceOperation = {
   method: "GET",
   path: "/v20180820/tags/:ResourceArn",
   requestFields: {
-    params: ListTagsForResourceRequest.mapFields(
+    params: Schemas.ListTagsForResourceRequest.mapFields(
       Fx.Struct.pick(["ResourceArn"]),
     ),
-    headers: ListTagsForResourceRequest.mapFields(
+    headers: Schemas.ListTagsForResourceRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -10734,62 +2666,10 @@ const listTagsForResourceOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: ListTagsForResourceRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListTagsForResourceResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListTagsForResourceResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListTagsForResourceResult.mapFields(
-          Fx.Struct.evolve({
-            Tags: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    Tag: Schema.ArrayEnsure(field.schema.value),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ Tag: content }) => content,
-                        encode: (content) => ({
-                          Tag: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListTagsForResourceResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListTagsForResourceResult: content }) => content,
-          encode: (content) => ({
-            ListTagsForResourceResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListTagsForResourceRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListTagsForResourceResult",
+    Schemas.ListTagsForResourceResult,
   ),
   errors: [],
 } as const;
@@ -10801,73 +2681,39 @@ const putAccessGrantsInstanceResourcePolicyOperation = {
   path: "/v20180820/accessgrantsinstance/resourcepolicy",
   requestChecksum: {},
   requestFields: {
-    headers: PutAccessGrantsInstanceResourcePolicyRequest.mapFields(
+    headers: Schemas.PutAccessGrantsInstanceResourcePolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutAccessGrantsInstanceResourcePolicyRequest.mapFields(
-      Fx.Struct.pick(["Policy", "Organization"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutAccessGrantsInstanceResourcePolicyRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Policy: value.Policy,
-                Organization: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Organization),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutAccessGrantsInstanceResourcePolicyRequest.mapFields(
+        Fx.Struct.pick(["Policy", "Organization"]),
       ),
+      Schemas.PutAccessGrantsInstanceResourcePolicyRequest.xmlFields([
+        "Policy",
+        "Organization",
+      ]),
+      {
+        name: "PutAccessGrantsInstanceResourcePolicyRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: PutAccessGrantsInstanceResourcePolicyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      PutAccessGrantsInstanceResourcePolicyResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(PutAccessGrantsInstanceResourcePolicyResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        PutAccessGrantsInstanceResourcePolicyResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        PutAccessGrantsInstanceResourcePolicyResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ PutAccessGrantsInstanceResourcePolicyResult: content }) =>
-            content,
-          encode: (content) => ({
-            PutAccessGrantsInstanceResourcePolicyResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.PutAccessGrantsInstanceResourcePolicyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "PutAccessGrantsInstanceResourcePolicyResult",
+    Schemas.PutAccessGrantsInstanceResourcePolicyResult,
   ),
   errors: [],
 } as const;
@@ -10878,96 +2724,39 @@ const putAccessPointConfigurationForObjectLambdaOperation = {
   method: "PUT",
   path: "/v20180820/accesspointforobjectlambda/:Name/configuration",
   requestFields: {
-    params: PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
+    params: Schemas.PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
-      Fx.Struct.pick(["AccountId"]),
-    ).pipe(
-      Schema.encodeKeys({
-        AccountId: "x-amz-account-id",
-      }),
-    ),
-    payload: PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
-      Fx.Struct.pick(["Configuration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutAccessPointConfigurationForObjectLambdaRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Configuration: {
-                  SupportingAccessPoint:
-                    value.Configuration.SupportingAccessPoint,
-                  CloudWatchMetricsEnabled: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Configuration.CloudWatchMetricsEnabled,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  AllowedFeatures: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.Configuration.AllowedFeatures,
-                      ),
-                      (_field) => ({
-                        AllowedFeature: Fx.Array.map(_field, (item) => item),
-                      }),
-                    ),
-                  ),
-                  TransformationConfigurations: {
-                    TransformationConfiguration: Fx.Array.map(
-                      value.Configuration.TransformationConfigurations,
-                      (item) => ({
-                        Actions: {
-                          Action: Fx.Array.map(item.Actions, (item) => item),
-                        },
-                        ContentTransformation: Fx.Match.value(
-                          item.ContentTransformation,
-                        ).pipe(
-                          Fx.Match.when(
-                            { AwsLambda: Fx.Match.any },
-                            (variant) => ({
-                              AwsLambda: {
-                                FunctionArn: variant.AwsLambda.FunctionArn,
-                                FunctionPayload: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      variant.AwsLambda.FunctionPayload,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              },
-                            }),
-                          ),
-                          Fx.Match.exhaustive,
-                        ),
-                      }),
-                    ),
-                  },
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
+    headers:
+      Schemas.PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
+        Fx.Struct.pick(["AccountId"]),
+      ).pipe(
+        Fx.Schema.encodeKeys({
+          AccountId: "x-amz-account-id",
         }),
       ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutAccessPointConfigurationForObjectLambdaRequest.mapFields(
+        Fx.Struct.pick(["Configuration"]),
+      ),
+      Schemas.PutAccessPointConfigurationForObjectLambdaRequest.xmlFields([
+        "Configuration",
+      ]),
+      {
+        name: "PutAccessPointConfigurationForObjectLambdaRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutAccessPointConfigurationForObjectLambdaRequest,
+  input: Schemas.PutAccessPointConfigurationForObjectLambdaRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -10978,40 +2767,34 @@ const putAccessPointPolicyOperation = {
   method: "PUT",
   path: "/v20180820/accesspoint/:Name/policy",
   requestFields: {
-    params: PutAccessPointPolicyRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: PutAccessPointPolicyRequest.mapFields(
+    params: Schemas.PutAccessPointPolicyRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.PutAccessPointPolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutAccessPointPolicyRequest.mapFields(Fx.Struct.pick(["Policy"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutAccessPointPolicyRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Policy: value.Policy,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutAccessPointPolicyRequest.mapFields(Fx.Struct.pick(["Policy"])),
+      Schemas.PutAccessPointPolicyRequest.xmlFields(["Policy"]),
+      {
+        name: "PutAccessPointPolicyRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutAccessPointPolicyRequest,
+  input: Schemas.PutAccessPointPolicyRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11022,44 +2805,36 @@ const putAccessPointPolicyForObjectLambdaOperation = {
   method: "PUT",
   path: "/v20180820/accesspointforobjectlambda/:Name/policy",
   requestFields: {
-    params: PutAccessPointPolicyForObjectLambdaRequest.mapFields(
+    params: Schemas.PutAccessPointPolicyForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["Name"]),
     ),
-    headers: PutAccessPointPolicyForObjectLambdaRequest.mapFields(
+    headers: Schemas.PutAccessPointPolicyForObjectLambdaRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutAccessPointPolicyForObjectLambdaRequest.mapFields(
-      Fx.Struct.pick(["Policy"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutAccessPointPolicyForObjectLambdaRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Policy: value.Policy,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutAccessPointPolicyForObjectLambdaRequest.mapFields(
+        Fx.Struct.pick(["Policy"]),
       ),
+      Schemas.PutAccessPointPolicyForObjectLambdaRequest.xmlFields(["Policy"]),
+      {
+        name: "PutAccessPointPolicyForObjectLambdaRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutAccessPointPolicyForObjectLambdaRequest,
+  input: Schemas.PutAccessPointPolicyForObjectLambdaRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11069,57 +2844,34 @@ const putAccessPointScopeOperation = {
   method: "PUT",
   path: "/v20180820/accesspoint/:Name/scope",
   requestFields: {
-    params: PutAccessPointScopeRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: PutAccessPointScopeRequest.mapFields(
+    params: Schemas.PutAccessPointScopeRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.PutAccessPointScopeRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutAccessPointScopeRequest.mapFields(Fx.Struct.pick(["Scope"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutAccessPointScopeRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Scope: {
-                  Prefixes: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Scope.Prefixes),
-                      (_field) => ({
-                        Prefix: Fx.Array.map(_field, (item) => item),
-                      }),
-                    ),
-                  ),
-                  Permissions: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.Scope.Permissions),
-                      (_field) => ({
-                        Permission: Fx.Array.map(_field, (item) => item),
-                      }),
-                    ),
-                  ),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutAccessPointScopeRequest.mapFields(Fx.Struct.pick(["Scope"])),
+      Schemas.PutAccessPointScopeRequest.xmlFields(["Scope"]),
+      {
+        name: "PutAccessPointScopeRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutAccessPointScopeRequest,
+  input: Schemas.PutAccessPointScopeRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11131,301 +2883,38 @@ const putBucketLifecycleConfigurationOperation = {
   path: "/v20180820/bucket/:Bucket/lifecycleconfiguration",
   requestChecksum: {},
   requestFields: {
-    params: PutBucketLifecycleConfigurationRequest.mapFields(
+    params: Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
     ),
-    headers: PutBucketLifecycleConfigurationRequest.mapFields(
+    headers: Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutBucketLifecycleConfigurationRequest.mapFields(
-      Fx.Struct.pick(["LifecycleConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            Fx.Option.match(
-              Fx.Option.fromUndefinedOr(value.LifecycleConfiguration),
-              {
-                onNone: () => "",
-                onSome: (payload) =>
-                  xmlRequestWriter.build({
-                    LifecycleConfiguration: {
-                      "@_xmlns":
-                        "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                      Rules: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(payload.Rules),
-                          (_field) => ({
-                            Rule: Fx.Array.map(_field, (item) => ({
-                              Expiration: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Expiration),
-                                  (_field) => ({
-                                    Date: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.Date),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    Days: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.Days),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    ExpiredObjectDeleteMarker:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ExpiredObjectDeleteMarker,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                  }),
-                                ),
-                              ),
-                              ID: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.ID),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              Filter: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Filter),
-                                  (_field) => ({
-                                    Prefix: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.Prefix,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    Tag: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.Tag),
-                                        (_field) => ({
-                                          Key: _field.Key,
-                                          Value: _field.Value,
-                                        }),
-                                      ),
-                                    ),
-                                    And: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.And),
-                                        (_field) => ({
-                                          Prefix: Fx.Option.getOrUndefined(
-                                            Fx.Option.map(
-                                              Fx.Option.fromUndefinedOr(
-                                                _field.Prefix,
-                                              ),
-                                              (_field) => _field,
-                                            ),
-                                          ),
-                                          Tags: Fx.Option.getOrUndefined(
-                                            Fx.Option.map(
-                                              Fx.Option.fromUndefinedOr(
-                                                _field.Tags,
-                                              ),
-                                              (_field) => ({
-                                                member: Fx.Array.map(
-                                                  _field,
-                                                  (item) => ({
-                                                    Key: item.Key,
-                                                    Value: item.Value,
-                                                  }),
-                                                ),
-                                              }),
-                                            ),
-                                          ),
-                                          ObjectSizeGreaterThan:
-                                            Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  _field.ObjectSizeGreaterThan,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                          ObjectSizeLessThan:
-                                            Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  _field.ObjectSizeLessThan,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    ),
-                                    ObjectSizeGreaterThan:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ObjectSizeGreaterThan,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                    ObjectSizeLessThan:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.ObjectSizeLessThan,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                  }),
-                                ),
-                              ),
-                              Status: item.Status,
-                              Transitions: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(item.Transitions),
-                                  (_field) => ({
-                                    Transition: Fx.Array.map(
-                                      _field,
-                                      (item) => ({
-                                        Date: Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              item.Date,
-                                            ),
-                                            (_field) => _field,
-                                          ),
-                                        ),
-                                        Days: Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              item.Days,
-                                            ),
-                                            (_field) => _field,
-                                          ),
-                                        ),
-                                        StorageClass: Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              item.StorageClass,
-                                            ),
-                                            (_field) => _field,
-                                          ),
-                                        ),
-                                      }),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                              NoncurrentVersionTransitions:
-                                Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      item.NoncurrentVersionTransitions,
-                                    ),
-                                    (_field) => ({
-                                      NoncurrentVersionTransition: Fx.Array.map(
-                                        _field,
-                                        (item) => ({
-                                          NoncurrentDays:
-                                            Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  item.NoncurrentDays,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                          StorageClass:
-                                            Fx.Option.getOrUndefined(
-                                              Fx.Option.map(
-                                                Fx.Option.fromUndefinedOr(
-                                                  item.StorageClass,
-                                                ),
-                                                (_field) => _field,
-                                              ),
-                                            ),
-                                        }),
-                                      ),
-                                    }),
-                                  ),
-                                ),
-                              NoncurrentVersionExpiration:
-                                Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      item.NoncurrentVersionExpiration,
-                                    ),
-                                    (_field) => ({
-                                      NoncurrentDays: Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.NoncurrentDays,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                      NewerNoncurrentVersions:
-                                        Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              _field.NewerNoncurrentVersions,
-                                            ),
-                                            (_field) => _field,
-                                          ),
-                                        ),
-                                    }),
-                                  ),
-                                ),
-                              AbortIncompleteMultipartUpload:
-                                Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      item.AbortIncompleteMultipartUpload,
-                                    ),
-                                    (_field) => ({
-                                      DaysAfterInitiation:
-                                        Fx.Option.getOrUndefined(
-                                          Fx.Option.map(
-                                            Fx.Option.fromUndefinedOr(
-                                              _field.DaysAfterInitiation,
-                                            ),
-                                            (_field) => _field,
-                                          ),
-                                        ),
-                                    }),
-                                  ),
-                                ),
-                            })),
-                          }),
-                        ),
-                      ),
-                    },
-                  }),
-              },
-            ),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
+        Fx.Struct.pick(["LifecycleConfiguration"]),
       ),
+      Schemas.PutBucketLifecycleConfigurationRequest.fields
+        .LifecycleConfiguration,
+      {
+        name: "LifecycleConfiguration",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+      (value) => value.LifecycleConfiguration,
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutBucketLifecycleConfigurationRequest,
+  input: Schemas.PutBucketLifecycleConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11437,42 +2926,36 @@ const putBucketPolicyOperation = {
   path: "/v20180820/bucket/:Bucket/policy",
   requestChecksum: {},
   requestFields: {
-    params: PutBucketPolicyRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketPolicyRequest.mapFields(
+    params: Schemas.PutBucketPolicyRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketPolicyRequest.mapFields(
       Fx.Struct.pick(["ConfirmRemoveSelfBucketAccess", "AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ConfirmRemoveSelfBucketAccess:
           "x-amz-confirm-remove-self-bucket-access",
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutBucketPolicyRequest.mapFields(Fx.Struct.pick(["Policy"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutBucketPolicyRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Policy: value.Policy,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketPolicyRequest.mapFields(Fx.Struct.pick(["Policy"])),
+      Schemas.PutBucketPolicyRequest.xmlFields(["Policy"]),
+      {
+        name: "PutBucketPolicyRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutBucketPolicyRequest,
+  input: Schemas.PutBucketPolicyRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11484,256 +2967,37 @@ const putBucketReplicationOperation = {
   path: "/v20180820/bucket/:Bucket/replication",
   requestChecksum: {},
   requestFields: {
-    params: PutBucketReplicationRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketReplicationRequest.mapFields(
+    params: Schemas.PutBucketReplicationRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketReplicationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutBucketReplicationRequest.mapFields(
-      Fx.Struct.pick(["ReplicationConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              ReplicationConfiguration: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Role: value.ReplicationConfiguration.Role,
-                Rules: {
-                  Rule: Fx.Array.map(
-                    value.ReplicationConfiguration.Rules,
-                    (item) => ({
-                      ID: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(item.ID),
-                          (_field) => _field,
-                        ),
-                      ),
-                      Priority: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(item.Priority),
-                          (_field) => _field,
-                        ),
-                      ),
-                      Prefix: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(item.Prefix),
-                          (_field) => _field,
-                        ),
-                      ),
-                      Filter: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(item.Filter),
-                          (_field) => ({
-                            Prefix: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.Prefix),
-                                (_field) => _field,
-                              ),
-                            ),
-                            Tag: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.Tag),
-                                (_field) => ({
-                                  Key: _field.Key,
-                                  Value: _field.Value,
-                                }),
-                              ),
-                            ),
-                            And: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.And),
-                                (_field) => ({
-                                  Prefix: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(_field.Prefix),
-                                      (_field) => _field,
-                                    ),
-                                  ),
-                                  Tags: Fx.Option.getOrUndefined(
-                                    Fx.Option.map(
-                                      Fx.Option.fromUndefinedOr(_field.Tags),
-                                      (_field) => ({
-                                        member: Fx.Array.map(
-                                          _field,
-                                          (item) => ({
-                                            Key: item.Key,
-                                            Value: item.Value,
-                                          }),
-                                        ),
-                                      }),
-                                    ),
-                                  ),
-                                }),
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      Status: item.Status,
-                      SourceSelectionCriteria: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            item.SourceSelectionCriteria,
-                          ),
-                          (_field) => ({
-                            SseKmsEncryptedObjects: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.SseKmsEncryptedObjects,
-                                ),
-                                (_field) => ({
-                                  Status: _field.Status,
-                                }),
-                              ),
-                            ),
-                            ReplicaModifications: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(
-                                  _field.ReplicaModifications,
-                                ),
-                                (_field) => ({
-                                  Status: _field.Status,
-                                }),
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      ExistingObjectReplication: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            item.ExistingObjectReplication,
-                          ),
-                          (_field) => ({
-                            Status: _field.Status,
-                          }),
-                        ),
-                      ),
-                      Destination: {
-                        Account: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Destination.Account),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Bucket: item.Destination.Bucket,
-                        ReplicationTime: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.Destination.ReplicationTime,
-                            ),
-                            (_field) => ({
-                              Status: _field.Status,
-                              Time: {
-                                Minutes: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.Time.Minutes,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              },
-                            }),
-                          ),
-                        ),
-                        AccessControlTranslation: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.Destination.AccessControlTranslation,
-                            ),
-                            (_field) => ({
-                              Owner: _field.Owner,
-                            }),
-                          ),
-                        ),
-                        EncryptionConfiguration: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.Destination.EncryptionConfiguration,
-                            ),
-                            (_field) => ({
-                              ReplicaKmsKeyID: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.ReplicaKmsKeyID,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        Metrics: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Destination.Metrics),
-                            (_field) => ({
-                              Status: _field.Status,
-                              EventThreshold: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.EventThreshold,
-                                  ),
-                                  (_field) => ({
-                                    Minutes: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.Minutes,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        StorageClass: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.Destination.StorageClass,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                      },
-                      DeleteMarkerReplication: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            item.DeleteMarkerReplication,
-                          ),
-                          (_field) => ({
-                            Status: _field.Status,
-                          }),
-                        ),
-                      ),
-                      Bucket: item.Bucket,
-                    }),
-                  ),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketReplicationRequest.mapFields(
+        Fx.Struct.pick(["ReplicationConfiguration"]),
       ),
+      Schemas.PutBucketReplicationRequest.fields.ReplicationConfiguration,
+      {
+        name: "ReplicationConfiguration",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+      (value) => value.ReplicationConfiguration,
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutBucketReplicationRequest,
+  input: Schemas.PutBucketReplicationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11745,45 +3009,35 @@ const putBucketTaggingOperation = {
   path: "/v20180820/bucket/:Bucket/tagging",
   requestChecksum: {},
   requestFields: {
-    params: PutBucketTaggingRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketTaggingRequest.mapFields(
+    params: Schemas.PutBucketTaggingRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketTaggingRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutBucketTaggingRequest.mapFields(Fx.Struct.pick(["Tagging"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              Tagging: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                TagSet: {
-                  member: Fx.Array.map(value.Tagging.TagSet, (item) => ({
-                    Key: item.Key,
-                    Value: item.Value,
-                  })),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketTaggingRequest.mapFields(Fx.Struct.pick(["Tagging"])),
+      Schemas.PutBucketTaggingRequest.fields.Tagging,
+      {
+        name: "Tagging",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+      (value) => value.Tagging,
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutBucketTaggingRequest,
+  input: Schemas.PutBucketTaggingRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11795,58 +3049,38 @@ const putBucketVersioningOperation = {
   path: "/v20180820/bucket/:Bucket/versioning",
   requestChecksum: {},
   requestFields: {
-    params: PutBucketVersioningRequest.mapFields(Fx.Struct.pick(["Bucket"])),
-    headers: PutBucketVersioningRequest.mapFields(
+    params: Schemas.PutBucketVersioningRequest.mapFields(
+      Fx.Struct.pick(["Bucket"]),
+    ),
+    headers: Schemas.PutBucketVersioningRequest.mapFields(
       Fx.Struct.pick(["AccountId", "MFA"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
         MFA: "x-amz-mfa",
       }),
     ),
-    payload: PutBucketVersioningRequest.mapFields(
-      Fx.Struct.pick(["VersioningConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              VersioningConfiguration: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                MfaDelete: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.VersioningConfiguration.MFADelete,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                Status: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.VersioningConfiguration.Status,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutBucketVersioningRequest.mapFields(
+        Fx.Struct.pick(["VersioningConfiguration"]),
       ),
+      Schemas.PutBucketVersioningRequest.fields.VersioningConfiguration,
+      {
+        name: "VersioningConfiguration",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+      (value) => value.VersioningConfiguration,
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutBucketVersioningRequest,
+  input: Schemas.PutBucketVersioningRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -11857,43 +3091,32 @@ const putJobTaggingOperation = {
   method: "PUT",
   path: "/v20180820/jobs/:JobId/tagging",
   requestFields: {
-    params: PutJobTaggingRequest.mapFields(Fx.Struct.pick(["JobId"])),
-    headers: PutJobTaggingRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.PutJobTaggingRequest.mapFields(Fx.Struct.pick(["JobId"])),
+    headers: Schemas.PutJobTaggingRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutJobTaggingRequest.mapFields(Fx.Struct.pick(["Tags"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutJobTaggingRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Tags: {
-                  member: Fx.Array.map(value.Tags, (item) => ({
-                    Key: item.Key,
-                    Value: item.Value,
-                  })),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutJobTaggingRequest.mapFields(Fx.Struct.pick(["Tags"])),
+      Schemas.PutJobTaggingRequest.xmlFields(["Tags"]),
+      {
+        name: "PutJobTaggingRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutJobTaggingRequest,
+  input: Schemas.PutJobTaggingRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     s3ControlErrors.InternalServiceException,
@@ -11911,71 +3134,39 @@ const putMultiRegionAccessPointPolicyOperation = {
   requestChecksum: {},
   idempotencyTokens: ["ClientToken"],
   requestFields: {
-    headers: PutMultiRegionAccessPointPolicyRequest.mapFields(
+    headers: Schemas.PutMultiRegionAccessPointPolicyRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutMultiRegionAccessPointPolicyRequest.mapFields(
-      Fx.Struct.pick(["Details", "ClientToken"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutMultiRegionAccessPointPolicyRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                ClientToken: value.ClientToken,
-                Details: {
-                  Name: value.Details.Name,
-                  Policy: value.Details.Policy,
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutMultiRegionAccessPointPolicyRequest.mapFields(
+        Fx.Struct.pick(["Details", "ClientToken"]),
       ),
+      Schemas.PutMultiRegionAccessPointPolicyRequest.xmlFields([
+        "Details",
+        "ClientToken",
+      ]),
+      {
+        name: "PutMultiRegionAccessPointPolicyRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: PutMultiRegionAccessPointPolicyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      PutMultiRegionAccessPointPolicyResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(PutMultiRegionAccessPointPolicyResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        PutMultiRegionAccessPointPolicyResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        PutMultiRegionAccessPointPolicyResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ PutMultiRegionAccessPointPolicyResult: content }) =>
-            content,
-          encode: (content) => ({
-            PutMultiRegionAccessPointPolicyResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.PutMultiRegionAccessPointPolicyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "PutMultiRegionAccessPointPolicyResult",
+    Schemas.PutMultiRegionAccessPointPolicyResult,
   ),
   errors: [],
 } as const;
@@ -11986,73 +3177,34 @@ const putPublicAccessBlockOperation = {
   method: "PUT",
   path: "/v20180820/configuration/publicAccessBlock",
   requestFields: {
-    headers: PutPublicAccessBlockRequest.mapFields(
+    headers: Schemas.PutPublicAccessBlockRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutPublicAccessBlockRequest.mapFields(
-      Fx.Struct.pick(["PublicAccessBlockConfiguration"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PublicAccessBlockConfiguration: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                BlockPublicAcls: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration.BlockPublicAcls,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                IgnorePublicAcls: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration.IgnorePublicAcls,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                BlockPublicPolicy: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration.BlockPublicPolicy,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                RestrictPublicBuckets: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.PublicAccessBlockConfiguration
-                        .RestrictPublicBuckets,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutPublicAccessBlockRequest.mapFields(
+        Fx.Struct.pick(["PublicAccessBlockConfiguration"]),
       ),
+      Schemas.PutPublicAccessBlockRequest.fields.PublicAccessBlockConfiguration,
+      {
+        name: "PublicAccessBlockConfiguration",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+      (value) => value.PublicAccessBlockConfiguration,
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutPublicAccessBlockRequest,
+  input: Schemas.PutPublicAccessBlockRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -12063,564 +3215,39 @@ const putStorageLensConfigurationOperation = {
   method: "PUT",
   path: "/v20180820/storagelens/:ConfigId",
   requestFields: {
-    params: PutStorageLensConfigurationRequest.mapFields(
+    params: Schemas.PutStorageLensConfigurationRequest.mapFields(
       Fx.Struct.pick(["ConfigId"]),
     ),
-    headers: PutStorageLensConfigurationRequest.mapFields(
+    headers: Schemas.PutStorageLensConfigurationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutStorageLensConfigurationRequest.mapFields(
-      Fx.Struct.pick(["StorageLensConfiguration", "Tags"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutStorageLensConfigurationRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                StorageLensConfiguration: {
-                  Id: value.StorageLensConfiguration.Id,
-                  AccountLevel: {
-                    ActivityMetrics: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensConfiguration.AccountLevel
-                            .ActivityMetrics,
-                        ),
-                        (_field) => ({
-                          IsEnabled: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    BucketLevel: {
-                      ActivityMetrics: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            value.StorageLensConfiguration.AccountLevel
-                              .BucketLevel.ActivityMetrics,
-                          ),
-                          (_field) => ({
-                            IsEnabled: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      PrefixLevel: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            value.StorageLensConfiguration.AccountLevel
-                              .BucketLevel.PrefixLevel,
-                          ),
-                          (_field) => ({
-                            StorageMetrics: {
-                              IsEnabled: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.StorageMetrics.IsEnabled,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              SelectionCriteria: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.StorageMetrics.SelectionCriteria,
-                                  ),
-                                  (_field) => ({
-                                    Delimiter: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.Delimiter,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    MaxDepth: Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.MaxDepth,
-                                        ),
-                                        (_field) => _field,
-                                      ),
-                                    ),
-                                    MinStorageBytesPercentage:
-                                      Fx.Option.getOrUndefined(
-                                        Fx.Option.map(
-                                          Fx.Option.fromUndefinedOr(
-                                            _field.MinStorageBytesPercentage,
-                                          ),
-                                          (_field) => _field,
-                                        ),
-                                      ),
-                                  }),
-                                ),
-                              ),
-                            },
-                          }),
-                        ),
-                      ),
-                      AdvancedCostOptimizationMetrics: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            value.StorageLensConfiguration.AccountLevel
-                              .BucketLevel.AdvancedCostOptimizationMetrics,
-                          ),
-                          (_field) => ({
-                            IsEnabled: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      AdvancedDataProtectionMetrics: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            value.StorageLensConfiguration.AccountLevel
-                              .BucketLevel.AdvancedDataProtectionMetrics,
-                          ),
-                          (_field) => ({
-                            IsEnabled: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      DetailedStatusCodesMetrics: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            value.StorageLensConfiguration.AccountLevel
-                              .BucketLevel.DetailedStatusCodesMetrics,
-                          ),
-                          (_field) => ({
-                            IsEnabled: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                      AdvancedPerformanceMetrics: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(
-                            value.StorageLensConfiguration.AccountLevel
-                              .BucketLevel.AdvancedPerformanceMetrics,
-                          ),
-                          (_field) => ({
-                            IsEnabled: Fx.Option.getOrUndefined(
-                              Fx.Option.map(
-                                Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                                (_field) => _field,
-                              ),
-                            ),
-                          }),
-                        ),
-                      ),
-                    },
-                    AdvancedCostOptimizationMetrics: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensConfiguration.AccountLevel
-                            .AdvancedCostOptimizationMetrics,
-                        ),
-                        (_field) => ({
-                          IsEnabled: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    AdvancedDataProtectionMetrics: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensConfiguration.AccountLevel
-                            .AdvancedDataProtectionMetrics,
-                        ),
-                        (_field) => ({
-                          IsEnabled: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    DetailedStatusCodesMetrics: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensConfiguration.AccountLevel
-                            .DetailedStatusCodesMetrics,
-                        ),
-                        (_field) => ({
-                          IsEnabled: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    AdvancedPerformanceMetrics: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensConfiguration.AccountLevel
-                            .AdvancedPerformanceMetrics,
-                        ),
-                        (_field) => ({
-                          IsEnabled: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.IsEnabled),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    StorageLensGroupLevel: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensConfiguration.AccountLevel
-                            .StorageLensGroupLevel,
-                        ),
-                        (_field) => ({
-                          SelectionCriteria: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                _field.SelectionCriteria,
-                              ),
-                              (_field) => ({
-                                Include: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(_field.Include),
-                                    (_field) => ({
-                                      Arn: Fx.Array.map(_field, (item) => item),
-                                    }),
-                                  ),
-                                ),
-                                Exclude: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(_field.Exclude),
-                                    (_field) => ({
-                                      Arn: Fx.Array.map(_field, (item) => item),
-                                    }),
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                  },
-                  Include: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensConfiguration.Include,
-                      ),
-                      (_field) => ({
-                        Buckets: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.Buckets),
-                            (_field) => ({
-                              Arn: Fx.Array.map(_field, (item) => item),
-                            }),
-                          ),
-                        ),
-                        Regions: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.Regions),
-                            (_field) => ({
-                              Region: Fx.Array.map(_field, (item) => item),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  Exclude: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensConfiguration.Exclude,
-                      ),
-                      (_field) => ({
-                        Buckets: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.Buckets),
-                            (_field) => ({
-                              Arn: Fx.Array.map(_field, (item) => item),
-                            }),
-                          ),
-                        ),
-                        Regions: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.Regions),
-                            (_field) => ({
-                              Region: Fx.Array.map(_field, (item) => item),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  DataExport: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensConfiguration.DataExport,
-                      ),
-                      (_field) => ({
-                        S3BucketDestination: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.S3BucketDestination,
-                            ),
-                            (_field) => ({
-                              Format: _field.Format,
-                              OutputSchemaVersion: _field.OutputSchemaVersion,
-                              AccountId: _field.AccountId,
-                              Arn: _field.Arn,
-                              Prefix: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Prefix),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              Encryption: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Encryption),
-                                  (_field) => ({
-                                    "SSE-S3": Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.SSES3),
-                                        (_field) => ({}),
-                                      ),
-                                    ),
-                                    "SSE-KMS": Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.SSEKMS,
-                                        ),
-                                        (_field) => ({
-                                          KeyId: _field.KeyId,
-                                        }),
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        CloudWatchMetrics: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(_field.CloudWatchMetrics),
-                            (_field) => ({
-                              IsEnabled: _field.IsEnabled,
-                            }),
-                          ),
-                        ),
-                        StorageLensTableDestination: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.StorageLensTableDestination,
-                            ),
-                            (_field) => ({
-                              IsEnabled: _field.IsEnabled,
-                              Encryption: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Encryption),
-                                  (_field) => ({
-                                    "SSE-S3": Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.SSES3),
-                                        (_field) => ({}),
-                                      ),
-                                    ),
-                                    "SSE-KMS": Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.SSEKMS,
-                                        ),
-                                        (_field) => ({
-                                          KeyId: _field.KeyId,
-                                        }),
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  ExpandedPrefixesDataExport: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensConfiguration
-                          .ExpandedPrefixesDataExport,
-                      ),
-                      (_field) => ({
-                        S3BucketDestination: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.S3BucketDestination,
-                            ),
-                            (_field) => ({
-                              Format: _field.Format,
-                              OutputSchemaVersion: _field.OutputSchemaVersion,
-                              AccountId: _field.AccountId,
-                              Arn: _field.Arn,
-                              Prefix: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Prefix),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              Encryption: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Encryption),
-                                  (_field) => ({
-                                    "SSE-S3": Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.SSES3),
-                                        (_field) => ({}),
-                                      ),
-                                    ),
-                                    "SSE-KMS": Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.SSEKMS,
-                                        ),
-                                        (_field) => ({
-                                          KeyId: _field.KeyId,
-                                        }),
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        StorageLensTableDestination: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              _field.StorageLensTableDestination,
-                            ),
-                            (_field) => ({
-                              IsEnabled: _field.IsEnabled,
-                              Encryption: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Encryption),
-                                  (_field) => ({
-                                    "SSE-S3": Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(_field.SSES3),
-                                        (_field) => ({}),
-                                      ),
-                                    ),
-                                    "SSE-KMS": Fx.Option.getOrUndefined(
-                                      Fx.Option.map(
-                                        Fx.Option.fromUndefinedOr(
-                                          _field.SSEKMS,
-                                        ),
-                                        (_field) => ({
-                                          KeyId: _field.KeyId,
-                                        }),
-                                      ),
-                                    ),
-                                  }),
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      }),
-                    ),
-                  ),
-                  IsEnabled: value.StorageLensConfiguration.IsEnabled,
-                  AwsOrg: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensConfiguration.AwsOrg,
-                      ),
-                      (_field) => ({
-                        Arn: _field.Arn,
-                      }),
-                    ),
-                  ),
-                  StorageLensArn: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensConfiguration.StorageLensArn,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  PrefixDelimiter: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensConfiguration.PrefixDelimiter,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-                Tags: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Tags),
-                    (_field) => ({
-                      Tag: Fx.Array.map(_field, (item) => ({
-                        Key: item.Key,
-                        Value: item.Value,
-                      })),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutStorageLensConfigurationRequest.mapFields(
+        Fx.Struct.pick(["StorageLensConfiguration", "Tags"]),
       ),
+      Schemas.PutStorageLensConfigurationRequest.xmlFields([
+        "StorageLensConfiguration",
+        "Tags",
+      ]),
+      {
+        name: "PutStorageLensConfigurationRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutStorageLensConfigurationRequest,
+  input: Schemas.PutStorageLensConfigurationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -12631,49 +3258,36 @@ const putStorageLensConfigurationTaggingOperation = {
   method: "PUT",
   path: "/v20180820/storagelens/:ConfigId/tagging",
   requestFields: {
-    params: PutStorageLensConfigurationTaggingRequest.mapFields(
+    params: Schemas.PutStorageLensConfigurationTaggingRequest.mapFields(
       Fx.Struct.pick(["ConfigId"]),
     ),
-    headers: PutStorageLensConfigurationTaggingRequest.mapFields(
+    headers: Schemas.PutStorageLensConfigurationTaggingRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: PutStorageLensConfigurationTaggingRequest.mapFields(
-      Fx.Struct.pick(["Tags"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              PutStorageLensConfigurationTaggingRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Tags: {
-                  Tag: Fx.Array.map(value.Tags, (item) => ({
-                    Key: item.Key,
-                    Value: item.Value,
-                  })),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.PutStorageLensConfigurationTaggingRequest.mapFields(
+        Fx.Struct.pick(["Tags"]),
       ),
+      Schemas.PutStorageLensConfigurationTaggingRequest.xmlFields(["Tags"]),
+      {
+        name: "PutStorageLensConfigurationTaggingRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: PutStorageLensConfigurationTaggingRequest,
+  input: Schemas.PutStorageLensConfigurationTaggingRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -12686,60 +3300,38 @@ const submitMultiRegionAccessPointRoutesOperation = {
   path: "/v20180820/mrap/instances/:Mrap/routes",
   requestChecksum: {},
   requestFields: {
-    params: SubmitMultiRegionAccessPointRoutesRequest.mapFields(
+    params: Schemas.SubmitMultiRegionAccessPointRoutesRequest.mapFields(
       Fx.Struct.pick(["Mrap"]),
     ),
-    headers: SubmitMultiRegionAccessPointRoutesRequest.mapFields(
+    headers: Schemas.SubmitMultiRegionAccessPointRoutesRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: SubmitMultiRegionAccessPointRoutesRequest.mapFields(
-      Fx.Struct.pick(["RouteUpdates"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              SubmitMultiRegionAccessPointRoutesRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                RouteUpdates: {
-                  Route: Fx.Array.map(value.RouteUpdates, (item) => ({
-                    Bucket: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.Bucket),
-                        (_field) => _field,
-                      ),
-                    ),
-                    Region: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(item.Region),
-                        (_field) => _field,
-                      ),
-                    ),
-                    TrafficDialPercentage: item.TrafficDialPercentage,
-                  })),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.SubmitMultiRegionAccessPointRoutesRequest.mapFields(
+        Fx.Struct.pick(["RouteUpdates"]),
       ),
+      Schemas.SubmitMultiRegionAccessPointRoutesRequest.xmlFields([
+        "RouteUpdates",
+      ]),
+      {
+        name: "SubmitMultiRegionAccessPointRoutesRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
   },
-  input: SubmitMultiRegionAccessPointRoutesRequest,
+  input: Schemas.SubmitMultiRegionAccessPointRoutesRequest,
   output: HttpApiSchema.Empty(200),
   errors: [],
 } as const;
@@ -12751,43 +3343,34 @@ const tagResourceOperation = {
   method: "POST",
   path: "/v20180820/tags/:ResourceArn",
   requestFields: {
-    params: TagResourceRequest.mapFields(Fx.Struct.pick(["ResourceArn"])),
-    headers: TagResourceRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.TagResourceRequest.mapFields(
+      Fx.Struct.pick(["ResourceArn"]),
+    ),
+    headers: Schemas.TagResourceRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: TagResourceRequest.mapFields(Fx.Struct.pick(["Tags"]))
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              TagResourceRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                Tags: {
-                  Tag: Fx.Array.map(value.Tags, (item) => ({
-                    Key: item.Key,
-                    Value: item.Value,
-                  })),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.TagResourceRequest.mapFields(Fx.Struct.pick(["Tags"])),
+      Schemas.TagResourceRequest.xmlFields(["Tags"]),
+      {
+        name: "TagResourceRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 204,
   },
-  input: TagResourceRequest,
+  input: Schemas.TagResourceRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -12799,14 +3382,20 @@ const untagResourceOperation = {
   method: "DELETE",
   path: "/v20180820/tags/:ResourceArn",
   requestFields: {
-    params: UntagResourceRequest.mapFields(Fx.Struct.pick(["ResourceArn"])),
-    query: UntagResourceRequest.mapFields(Fx.Struct.pick(["TagKeys"])).pipe(
-      Schema.encodeKeys({
+    params: Schemas.UntagResourceRequest.mapFields(
+      Fx.Struct.pick(["ResourceArn"]),
+    ),
+    query: Schemas.UntagResourceRequest.mapFields(
+      Fx.Struct.pick(["TagKeys"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         TagKeys: "tagKeys",
       }),
     ),
-    headers: UntagResourceRequest.mapFields(Fx.Struct.pick(["AccountId"])).pipe(
-      Schema.encodeKeys({
+    headers: Schemas.UntagResourceRequest.mapFields(
+      Fx.Struct.pick(["AccountId"]),
+    ).pipe(
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -12816,7 +3405,7 @@ const untagResourceOperation = {
     successBody: "empty",
     status: 204,
   },
-  input: UntagResourceRequest,
+  input: Schemas.UntagResourceRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
@@ -12828,69 +3417,39 @@ const updateAccessGrantsLocationOperation = {
   path: "/v20180820/accessgrantsinstance/location/:AccessGrantsLocationId",
   requestChecksum: {},
   requestFields: {
-    params: UpdateAccessGrantsLocationRequest.mapFields(
+    params: Schemas.UpdateAccessGrantsLocationRequest.mapFields(
       Fx.Struct.pick(["AccessGrantsLocationId"]),
     ),
-    headers: UpdateAccessGrantsLocationRequest.mapFields(
+    headers: Schemas.UpdateAccessGrantsLocationRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: UpdateAccessGrantsLocationRequest.mapFields(
-      Fx.Struct.pick(["IAMRoleArn"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              UpdateAccessGrantsLocationRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                IAMRoleArn: value.IAMRoleArn,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateAccessGrantsLocationRequest.mapFields(
+        Fx.Struct.pick(["IAMRoleArn"]),
       ),
+      Schemas.UpdateAccessGrantsLocationRequest.xmlFields(["IAMRoleArn"]),
+      {
+        name: "UpdateAccessGrantsLocationRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
   },
-  input: UpdateAccessGrantsLocationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      UpdateAccessGrantsLocationResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(UpdateAccessGrantsLocationResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        UpdateAccessGrantsLocationResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        UpdateAccessGrantsLocationResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ UpdateAccessGrantsLocationResult: content }) => content,
-          encode: (content) => ({
-            UpdateAccessGrantsLocationResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.UpdateAccessGrantsLocationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "UpdateAccessGrantsLocationResult",
+    Schemas.UpdateAccessGrantsLocationResult,
   ),
   errors: [],
 } as const;
@@ -12901,18 +3460,20 @@ const updateJobPriorityOperation = {
   method: "POST",
   path: "/v20180820/jobs/:JobId/priority",
   requestFields: {
-    params: UpdateJobPriorityRequest.mapFields(Fx.Struct.pick(["JobId"])),
-    query: UpdateJobPriorityRequest.mapFields(
+    params: Schemas.UpdateJobPriorityRequest.mapFields(
+      Fx.Struct.pick(["JobId"]),
+    ),
+    query: Schemas.UpdateJobPriorityRequest.mapFields(
       Fx.Struct.pick(["Priority"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Priority: "priority",
       }),
     ),
-    headers: UpdateJobPriorityRequest.mapFields(
+    headers: Schemas.UpdateJobPriorityRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -12922,25 +3483,10 @@ const updateJobPriorityOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: UpdateJobPriorityRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      UpdateJobPriorityResult: UpdateJobPriorityResult.mapFields(
-        Fx.Struct.evolve({
-          Priority: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        UpdateJobPriorityResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ UpdateJobPriorityResult: content }) => content,
-          encode: (content) => ({
-            UpdateJobPriorityResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.UpdateJobPriorityRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "UpdateJobPriorityResult",
+    Schemas.UpdateJobPriorityResult,
   ),
   errors: [
     s3ControlErrors.BadRequestException,
@@ -12956,19 +3502,19 @@ const updateJobStatusOperation = {
   method: "POST",
   path: "/v20180820/jobs/:JobId/status",
   requestFields: {
-    params: UpdateJobStatusRequest.mapFields(Fx.Struct.pick(["JobId"])),
-    query: UpdateJobStatusRequest.mapFields(
+    params: Schemas.UpdateJobStatusRequest.mapFields(Fx.Struct.pick(["JobId"])),
+    query: Schemas.UpdateJobStatusRequest.mapFields(
       Fx.Struct.pick(["StatusUpdateReason", "RequestedJobStatus"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         StatusUpdateReason: "statusUpdateReason",
         RequestedJobStatus: "requestedJobStatus",
       }),
     ),
-    headers: UpdateJobStatusRequest.mapFields(
+    headers: Schemas.UpdateJobStatusRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
@@ -12978,32 +3524,10 @@ const updateJobStatusOperation = {
     successBody: "application/xml",
     status: 200,
   },
-  input: UpdateJobStatusRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      UpdateJobStatusResult: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(UpdateJobStatusResult),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        UpdateJobStatusResult,
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        UpdateJobStatusResult,
-        Fx.SchemaTransformation.transform({
-          decode: ({ UpdateJobStatusResult: content }) => content,
-          encode: (content) => ({
-            UpdateJobStatusResult: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.UpdateJobStatusRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "UpdateJobStatusResult",
+    Schemas.UpdateJobStatusResult,
   ),
   errors: [
     s3ControlErrors.BadRequestException,
@@ -13020,295 +3544,36 @@ const updateStorageLensGroupOperation = {
   method: "PUT",
   path: "/v20180820/storagelensgroup/:Name",
   requestFields: {
-    params: UpdateStorageLensGroupRequest.mapFields(Fx.Struct.pick(["Name"])),
-    headers: UpdateStorageLensGroupRequest.mapFields(
+    params: Schemas.UpdateStorageLensGroupRequest.mapFields(
+      Fx.Struct.pick(["Name"]),
+    ),
+    headers: Schemas.UpdateStorageLensGroupRequest.mapFields(
       Fx.Struct.pick(["AccountId"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         AccountId: "x-amz-account-id",
       }),
     ),
-    payload: UpdateStorageLensGroupRequest.mapFields(
-      Fx.Struct.pick(["StorageLensGroup"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              UpdateStorageLensGroupRequest: {
-                "@_xmlns": "http://awss3control.amazonaws.com/doc/2018-08-20/",
-                StorageLensGroup: {
-                  Name: value.StorageLensGroup.Name,
-                  Filter: {
-                    MatchAnyPrefix: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchAnyPrefix,
-                        ),
-                        (_field) => ({
-                          Prefix: Fx.Array.map(_field, (item) => item),
-                        }),
-                      ),
-                    ),
-                    MatchAnySuffix: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchAnySuffix,
-                        ),
-                        (_field) => ({
-                          Suffix: Fx.Array.map(_field, (item) => item),
-                        }),
-                      ),
-                    ),
-                    MatchAnyTag: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchAnyTag,
-                        ),
-                        (_field) => ({
-                          Tag: Fx.Array.map(_field, (item) => ({
-                            Key: item.Key,
-                            Value: item.Value,
-                          })),
-                        }),
-                      ),
-                    ),
-                    MatchObjectAge: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchObjectAge,
-                        ),
-                        (_field) => ({
-                          DaysGreaterThan: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.DaysGreaterThan),
-                              (_field) => _field,
-                            ),
-                          ),
-                          DaysLessThan: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.DaysLessThan),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    MatchObjectSize: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.MatchObjectSize,
-                        ),
-                        (_field) => ({
-                          BytesGreaterThan: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(
-                                _field.BytesGreaterThan,
-                              ),
-                              (_field) => _field,
-                            ),
-                          ),
-                          BytesLessThan: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.BytesLessThan),
-                              (_field) => _field,
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    And: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.And,
-                        ),
-                        (_field) => ({
-                          MatchAnyPrefix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnyPrefix),
-                              (_field) => ({
-                                Prefix: Fx.Array.map(_field, (item) => item),
-                              }),
-                            ),
-                          ),
-                          MatchAnySuffix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnySuffix),
-                              (_field) => ({
-                                Suffix: Fx.Array.map(_field, (item) => item),
-                              }),
-                            ),
-                          ),
-                          MatchAnyTag: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnyTag),
-                              (_field) => ({
-                                Tag: Fx.Array.map(_field, (item) => ({
-                                  Key: item.Key,
-                                  Value: item.Value,
-                                })),
-                              }),
-                            ),
-                          ),
-                          MatchObjectAge: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchObjectAge),
-                              (_field) => ({
-                                DaysGreaterThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysGreaterThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                DaysLessThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysLessThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                          MatchObjectSize: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchObjectSize),
-                              (_field) => ({
-                                BytesGreaterThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.BytesGreaterThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                BytesLessThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.BytesLessThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                    Or: Fx.Option.getOrUndefined(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(
-                          value.StorageLensGroup.Filter.Or,
-                        ),
-                        (_field) => ({
-                          MatchAnyPrefix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnyPrefix),
-                              (_field) => ({
-                                Prefix: Fx.Array.map(_field, (item) => item),
-                              }),
-                            ),
-                          ),
-                          MatchAnySuffix: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnySuffix),
-                              (_field) => ({
-                                Suffix: Fx.Array.map(_field, (item) => item),
-                              }),
-                            ),
-                          ),
-                          MatchAnyTag: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchAnyTag),
-                              (_field) => ({
-                                Tag: Fx.Array.map(_field, (item) => ({
-                                  Key: item.Key,
-                                  Value: item.Value,
-                                })),
-                              }),
-                            ),
-                          ),
-                          MatchObjectAge: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchObjectAge),
-                              (_field) => ({
-                                DaysGreaterThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysGreaterThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                DaysLessThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.DaysLessThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                          MatchObjectSize: Fx.Option.getOrUndefined(
-                            Fx.Option.map(
-                              Fx.Option.fromUndefinedOr(_field.MatchObjectSize),
-                              (_field) => ({
-                                BytesGreaterThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.BytesGreaterThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                                BytesLessThan: Fx.Option.getOrUndefined(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      _field.BytesLessThan,
-                                    ),
-                                    (_field) => _field,
-                                  ),
-                                ),
-                              }),
-                            ),
-                          ),
-                        }),
-                      ),
-                    ),
-                  },
-                  StorageLensGroupArn: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.StorageLensGroup.StorageLensGroupArn,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateStorageLensGroupRequest.mapFields(
+        Fx.Struct.pick(["StorageLensGroup"]),
       ),
+      Schemas.UpdateStorageLensGroupRequest.xmlFields(["StorageLensGroup"]),
+      {
+        name: "UpdateStorageLensGroupRequest",
+        namespace: {
+          uri: "http://awss3control.amazonaws.com/doc/2018-08-20/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 204,
   },
-  input: UpdateStorageLensGroupRequest,
+  input: Schemas.UpdateStorageLensGroupRequest,
   output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;

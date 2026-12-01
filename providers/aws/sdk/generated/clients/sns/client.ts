@@ -1,121 +1,7 @@
 import { AwsClient } from "@nomoss/aws";
-import {
-  awsQueryEmptyOutput,
-  awsQueryForm,
-  awsQueryOutput,
-} from "@nomoss/aws/http-operation";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
-import { Schema } from "effect";
-import {
-  AddPermissionInput,
-  AuthorizationErrorException,
-  BatchEntryIdsNotDistinctException,
-  BatchRequestTooLongException,
-  CheckIfPhoneNumberIsOptedOutInput,
-  CheckIfPhoneNumberIsOptedOutResponse,
-  ConcurrentAccessException,
-  ConfirmSubscriptionInput,
-  ConfirmSubscriptionResponse,
-  CreateEndpointResponse,
-  CreatePlatformApplicationInput,
-  CreatePlatformApplicationResponse,
-  CreatePlatformEndpointInput,
-  CreateSMSSandboxPhoneNumberInput,
-  CreateSMSSandboxPhoneNumberResult,
-  CreateTopicInput,
-  CreateTopicResponse,
-  DeleteEndpointInput,
-  DeletePlatformApplicationInput,
-  DeleteSMSSandboxPhoneNumberInput,
-  DeleteSMSSandboxPhoneNumberResult,
-  DeleteTopicInput,
-  EmptyBatchRequestException,
-  EndpointDisabledException,
-  FilterPolicyLimitExceededException,
-  GetDataProtectionPolicyInput,
-  GetDataProtectionPolicyResponse,
-  GetEndpointAttributesInput,
-  GetEndpointAttributesResponse,
-  GetPlatformApplicationAttributesInput,
-  GetPlatformApplicationAttributesResponse,
-  GetSMSAttributesInput,
-  GetSMSAttributesResponse,
-  GetSMSSandboxAccountStatusInput,
-  GetSMSSandboxAccountStatusResult,
-  GetSubscriptionAttributesInput,
-  GetSubscriptionAttributesResponse,
-  GetTopicAttributesInput,
-  GetTopicAttributesResponse,
-  InternalErrorException,
-  InvalidBatchEntryIdException,
-  InvalidParameterException,
-  InvalidParameterValueException,
-  InvalidSecurityException,
-  InvalidStateException,
-  KMSAccessDeniedException,
-  KMSDisabledException,
-  KMSInvalidStateException,
-  KMSNotFoundException,
-  KMSOptInRequired,
-  KMSThrottlingException,
-  ListEndpointsByPlatformApplicationInput,
-  ListEndpointsByPlatformApplicationResponse,
-  ListOriginationNumbersRequest,
-  ListOriginationNumbersResult,
-  ListPhoneNumbersOptedOutInput,
-  ListPhoneNumbersOptedOutResponse,
-  ListPlatformApplicationsInput,
-  ListPlatformApplicationsResponse,
-  ListSMSSandboxPhoneNumbersInput,
-  ListSMSSandboxPhoneNumbersResult,
-  ListSubscriptionsByTopicInput,
-  ListSubscriptionsByTopicResponse,
-  ListSubscriptionsInput,
-  ListSubscriptionsResponse,
-  ListTagsForResourceRequest,
-  ListTagsForResourceResponse,
-  ListTopicsInput,
-  ListTopicsResponse,
-  NotFoundException,
-  OptedOutException,
-  OptInPhoneNumberInput,
-  OptInPhoneNumberResponse,
-  PlatformApplicationDisabledException,
-  PublishBatchInput,
-  PublishBatchResponse,
-  PublishInput,
-  PublishResponse,
-  PutDataProtectionPolicyInput,
-  RemovePermissionInput,
-  ReplayLimitExceededException,
-  ResourceNotFoundException,
-  SetEndpointAttributesInput,
-  SetPlatformApplicationAttributesInput,
-  SetSMSAttributesInput,
-  SetSMSAttributesResponse,
-  SetSubscriptionAttributesInput,
-  SetTopicAttributesInput,
-  StaleTagException,
-  SubscribeInput,
-  SubscribeResponse,
-  SubscriptionLimitExceededException,
-  TagLimitExceededException,
-  TagPolicyException,
-  TagResourceRequest,
-  TagResourceResponse,
-  ThrottledException,
-  TooManyEntriesInBatchRequestException,
-  TopicLimitExceededException,
-  UnsubscribeInput,
-  UntagResourceRequest,
-  UntagResourceResponse,
-  UserErrorException,
-  ValidationException,
-  VerificationException,
-  VerifySMSSandboxPhoneNumberInput,
-  VerifySMSSandboxPhoneNumberResult,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 
 export const snsService: AwsServiceDefinition = {
   service: "com.amazonaws.sns#AmazonSimpleNotificationService",
@@ -253,3551 +139,765 @@ const snsErrors = {
   AuthorizationErrorException: {
     name: "AuthorizationErrorException",
     code: "AuthorizationError",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: AuthorizationErrorException,
+    schema: Schemas.AuthorizationErrorException,
   },
   InternalErrorException: {
     name: "InternalErrorException",
     code: "InternalError",
-    fault: "server",
-    httpStatus: 500,
     retryable: null,
-    schema: InternalErrorException,
+    schema: Schemas.InternalErrorException,
   },
   InvalidParameterException: {
     name: "InvalidParameterException",
     code: "InvalidParameter",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidParameterException,
+    schema: Schemas.InvalidParameterException,
   },
   NotFoundException: {
     name: "NotFoundException",
     code: "NotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NotFoundException,
+    schema: Schemas.NotFoundException,
   },
   ThrottledException: {
     name: "ThrottledException",
     code: "Throttled",
-    fault: "client",
-    httpStatus: 429,
     retryable: null,
-    schema: ThrottledException,
+    schema: Schemas.ThrottledException,
   },
   FilterPolicyLimitExceededException: {
     name: "FilterPolicyLimitExceededException",
     code: "FilterPolicyLimitExceeded",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: FilterPolicyLimitExceededException,
+    schema: Schemas.FilterPolicyLimitExceededException,
   },
   ReplayLimitExceededException: {
     name: "ReplayLimitExceededException",
     code: "ReplayLimitExceeded",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: ReplayLimitExceededException,
+    schema: Schemas.ReplayLimitExceededException,
   },
   SubscriptionLimitExceededException: {
     name: "SubscriptionLimitExceededException",
     code: "SubscriptionLimitExceeded",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: SubscriptionLimitExceededException,
+    schema: Schemas.SubscriptionLimitExceededException,
   },
   OptedOutException: {
     name: "OptedOutException",
     code: "OptedOut",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: OptedOutException,
+    schema: Schemas.OptedOutException,
   },
   UserErrorException: {
     name: "UserErrorException",
     code: "UserError",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: UserErrorException,
+    schema: Schemas.UserErrorException,
   },
   ConcurrentAccessException: {
     name: "ConcurrentAccessException",
     code: "ConcurrentAccess",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ConcurrentAccessException,
+    schema: Schemas.ConcurrentAccessException,
   },
   InvalidSecurityException: {
     name: "InvalidSecurityException",
     code: "InvalidSecurity",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: InvalidSecurityException,
+    schema: Schemas.InvalidSecurityException,
   },
   StaleTagException: {
     name: "StaleTagException",
     code: "StaleTag",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: StaleTagException,
+    schema: Schemas.StaleTagException,
   },
   TagLimitExceededException: {
     name: "TagLimitExceededException",
     code: "TagLimitExceeded",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TagLimitExceededException,
+    schema: Schemas.TagLimitExceededException,
   },
   TagPolicyException: {
     name: "TagPolicyException",
     code: "TagPolicy",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TagPolicyException,
+    schema: Schemas.TagPolicyException,
   },
   TopicLimitExceededException: {
     name: "TopicLimitExceededException",
     code: "TopicLimitExceeded",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: TopicLimitExceededException,
+    schema: Schemas.TopicLimitExceededException,
   },
   ResourceNotFoundException: {
     name: "ResourceNotFoundException",
     code: "ResourceNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: ResourceNotFoundException,
+    schema: Schemas.ResourceNotFoundException,
   },
   InvalidStateException: {
     name: "InvalidStateException",
     code: "InvalidState",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidStateException,
+    schema: Schemas.InvalidStateException,
   },
   ValidationException: {
     name: "ValidationException",
     code: "ValidationException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ValidationException,
+    schema: Schemas.ValidationException,
   },
   EndpointDisabledException: {
     name: "EndpointDisabledException",
     code: "EndpointDisabled",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EndpointDisabledException,
+    schema: Schemas.EndpointDisabledException,
   },
   InvalidParameterValueException: {
     name: "InvalidParameterValueException",
     code: "ParameterValueInvalid",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidParameterValueException,
+    schema: Schemas.InvalidParameterValueException,
   },
   KMSAccessDeniedException: {
     name: "KMSAccessDeniedException",
     code: "KMSAccessDenied",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KMSAccessDeniedException,
+    schema: Schemas.KMSAccessDeniedException,
   },
   KMSDisabledException: {
     name: "KMSDisabledException",
     code: "KMSDisabled",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KMSDisabledException,
+    schema: Schemas.KMSDisabledException,
   },
   KMSInvalidStateException: {
     name: "KMSInvalidStateException",
     code: "KMSInvalidState",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KMSInvalidStateException,
+    schema: Schemas.KMSInvalidStateException,
   },
   KMSNotFoundException: {
     name: "KMSNotFoundException",
     code: "KMSNotFound",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KMSNotFoundException,
+    schema: Schemas.KMSNotFoundException,
   },
   KMSOptInRequired: {
     name: "KMSOptInRequired",
     code: "KMSOptInRequired",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: KMSOptInRequired,
+    schema: Schemas.KMSOptInRequired,
   },
   KMSThrottlingException: {
     name: "KMSThrottlingException",
     code: "KMSThrottling",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KMSThrottlingException,
+    schema: Schemas.KMSThrottlingException,
   },
   PlatformApplicationDisabledException: {
     name: "PlatformApplicationDisabledException",
     code: "PlatformApplicationDisabled",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: PlatformApplicationDisabledException,
+    schema: Schemas.PlatformApplicationDisabledException,
   },
   BatchEntryIdsNotDistinctException: {
     name: "BatchEntryIdsNotDistinctException",
     code: "BatchEntryIdsNotDistinct",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: BatchEntryIdsNotDistinctException,
+    schema: Schemas.BatchEntryIdsNotDistinctException,
   },
   BatchRequestTooLongException: {
     name: "BatchRequestTooLongException",
     code: "BatchRequestTooLong",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: BatchRequestTooLongException,
+    schema: Schemas.BatchRequestTooLongException,
   },
   EmptyBatchRequestException: {
     name: "EmptyBatchRequestException",
     code: "EmptyBatchRequest",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EmptyBatchRequestException,
+    schema: Schemas.EmptyBatchRequestException,
   },
   InvalidBatchEntryIdException: {
     name: "InvalidBatchEntryIdException",
     code: "InvalidBatchEntryId",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidBatchEntryIdException,
+    schema: Schemas.InvalidBatchEntryIdException,
   },
   TooManyEntriesInBatchRequestException: {
     name: "TooManyEntriesInBatchRequestException",
     code: "TooManyEntriesInBatchRequest",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyEntriesInBatchRequestException,
+    schema: Schemas.TooManyEntriesInBatchRequestException,
   },
   VerificationException: {
     name: "VerificationException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: VerificationException,
+    schema: Schemas.VerificationException,
   },
 };
-
-const addPermissionOperation = {
-  name: "AddPermission",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      AddPermissionInput,
-      "AddPermission",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-          [Fx.Tuple.make("Label", String(_value.Label))],
-          Fx.Array.match(_value.AWSAccountId, {
-            onEmpty: () => [Fx.Tuple.make("AWSAccountId", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "AWSAccountId" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-          Fx.Array.match(_value.ActionName, {
-            onEmpty: () => [Fx.Tuple.make("ActionName", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "ActionName" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: AddPermissionInput,
-  output: awsQueryEmptyOutput("AddPermission"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const checkIfPhoneNumberIsOptedOutOperation = {
-  name: "CheckIfPhoneNumberIsOptedOut",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CheckIfPhoneNumberIsOptedOutInput,
-      "CheckIfPhoneNumberIsOptedOut",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("phoneNumber", String(_value.phoneNumber))],
-        ]),
-    ),
-  },
-  input: CheckIfPhoneNumberIsOptedOutInput,
-  output: awsQueryOutput(
-    "CheckIfPhoneNumberIsOptedOut",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CheckIfPhoneNumberIsOptedOutResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CheckIfPhoneNumberIsOptedOutResponse.mapFields(
-        Fx.Struct.evolve({
-          isOptedOut: (field) =>
-            Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ThrottledException,
-  ],
-} as const;
-
-const confirmSubscriptionOperation = {
-  name: "ConfirmSubscription",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ConfirmSubscriptionInput,
-      "ConfirmSubscription",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-          [Fx.Tuple.make("Token", String(_value.Token))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AuthenticateOnUnsubscribe),
-              (_field) => [
-                Fx.Tuple.make("AuthenticateOnUnsubscribe", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ConfirmSubscriptionInput,
-  output: awsQueryOutput(
-    "ConfirmSubscription",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ConfirmSubscriptionResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ConfirmSubscriptionResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.FilterPolicyLimitExceededException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-    snsErrors.ReplayLimitExceededException,
-    snsErrors.SubscriptionLimitExceededException,
-  ],
-} as const;
-
-const createPlatformApplicationOperation = {
-  name: "CreatePlatformApplication",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreatePlatformApplicationInput,
-      "CreatePlatformApplication",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("Name", String(_value.Name))],
-          [Fx.Tuple.make("Platform", String(_value.Platform))],
-          Fx.Array.flatMap(
-            Fx.Record.toEntries(_value.Attributes),
-            (entry1, index1) =>
-              Fx.Array.prepend(
-                [
-                  Fx.Tuple.make(
-                    "Attributes" +
-                      "." +
-                      "entry" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "value",
-                    String(entry1[1]),
-                  ),
-                ],
-                Fx.Tuple.make(
-                  "Attributes" +
-                    "." +
-                    "entry" +
-                    "." +
-                    (index1 + 1) +
-                    "." +
-                    "key",
-                  entry1[0],
-                ),
-              ),
-          ),
-        ]),
-    ),
-  },
-  input: CreatePlatformApplicationInput,
-  output: awsQueryOutput(
-    "CreatePlatformApplication",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreatePlatformApplicationResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreatePlatformApplicationResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-  ],
-} as const;
-
-const createPlatformEndpointOperation = {
-  name: "CreatePlatformEndpoint",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreatePlatformEndpointInput,
-      "CreatePlatformEndpoint",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "PlatformApplicationArn",
-              String(_value.PlatformApplicationArn),
-            ),
-          ],
-          [Fx.Tuple.make("Token", String(_value.Token))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.CustomUserData),
-              (_field) => [Fx.Tuple.make("CustomUserData", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Attributes),
-              (_field) =>
-                Fx.Array.flatMap(
-                  Fx.Record.toEntries(_field),
-                  (entry1, index1) =>
-                    Fx.Array.prepend(
-                      [
-                        Fx.Tuple.make(
-                          "Attributes" +
-                            "." +
-                            "entry" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "value",
-                          String(entry1[1]),
-                        ),
-                      ],
-                      Fx.Tuple.make(
-                        "Attributes" +
-                          "." +
-                          "entry" +
-                          "." +
-                          (index1 + 1) +
-                          "." +
-                          "key",
-                        entry1[0],
-                      ),
-                    ),
-                ),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreatePlatformEndpointInput,
-  output: awsQueryOutput(
-    "CreatePlatformEndpoint",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateEndpointResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateEndpointResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const createSMSSandboxPhoneNumberOperation = {
-  name: "CreateSMSSandboxPhoneNumber",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateSMSSandboxPhoneNumberInput,
-      "CreateSMSSandboxPhoneNumber",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PhoneNumber", String(_value.PhoneNumber))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.LanguageCode),
-              (_field) => [Fx.Tuple.make("LanguageCode", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateSMSSandboxPhoneNumberInput,
-  output: awsQueryOutput(
-    "CreateSMSSandboxPhoneNumber",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateSMSSandboxPhoneNumberResult),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateSMSSandboxPhoneNumberResult,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.OptedOutException,
-    snsErrors.ThrottledException,
-    snsErrors.UserErrorException,
-  ],
-} as const;
-
-const createTopicOperation = {
-  name: "CreateTopic",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      CreateTopicInput,
-      "CreateTopic",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("Name", String(_value.Name))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.Attributes),
-              (_field) =>
-                Fx.Array.flatMap(
-                  Fx.Record.toEntries(_field),
-                  (entry1, index1) =>
-                    Fx.Array.prepend(
-                      [
-                        Fx.Tuple.make(
-                          "Attributes" +
-                            "." +
-                            "entry" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "value",
-                          String(entry1[1]),
-                        ),
-                      ],
-                      Fx.Tuple.make(
-                        "Attributes" +
-                          "." +
-                          "entry" +
-                          "." +
-                          (index1 + 1) +
-                          "." +
-                          "key",
-                        entry1[0],
-                      ),
-                    ),
-                ),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Tags), (_field) =>
-              Fx.Array.match(_field, {
-                onEmpty: () => [Fx.Tuple.make("Tags", "")],
-                onNonEmpty: (items) =>
-                  Fx.Array.flatMap(items, (_item1, index1) =>
-                    Fx.Array.flatten([
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Key",
-                          String(_item1.Key),
-                        ),
-                      ],
-                      [
-                        Fx.Tuple.make(
-                          "Tags" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Value",
-                          String(_item1.Value),
-                        ),
-                      ],
-                    ]),
-                  ),
-              }),
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.DataProtectionPolicy),
-              (_field) => [
-                Fx.Tuple.make("DataProtectionPolicy", String(_field)),
-              ],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: CreateTopicInput,
-  output: awsQueryOutput(
-    "CreateTopic",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(CreateTopicResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      CreateTopicResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.ConcurrentAccessException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.StaleTagException,
-    snsErrors.TagLimitExceededException,
-    snsErrors.TagPolicyException,
-    snsErrors.TopicLimitExceededException,
-  ],
-} as const;
-
-const deleteEndpointOperation = {
-  name: "DeleteEndpoint",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteEndpointInput,
-      "DeleteEndpoint",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("EndpointArn", String(_value.EndpointArn))],
-        ]),
-    ),
-  },
-  input: DeleteEndpointInput,
-  output: awsQueryEmptyOutput("DeleteEndpoint"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-  ],
-} as const;
-
-const deletePlatformApplicationOperation = {
-  name: "DeletePlatformApplication",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeletePlatformApplicationInput,
-      "DeletePlatformApplication",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "PlatformApplicationArn",
-              String(_value.PlatformApplicationArn),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: DeletePlatformApplicationInput,
-  output: awsQueryEmptyOutput("DeletePlatformApplication"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-  ],
-} as const;
-
-const deleteSMSSandboxPhoneNumberOperation = {
-  name: "DeleteSMSSandboxPhoneNumber",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteSMSSandboxPhoneNumberInput,
-      "DeleteSMSSandboxPhoneNumber",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PhoneNumber", String(_value.PhoneNumber))],
-        ]),
-    ),
-  },
-  input: DeleteSMSSandboxPhoneNumberInput,
-  output: awsQueryOutput(
-    "DeleteSMSSandboxPhoneNumber",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(DeleteSMSSandboxPhoneNumberResult),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      DeleteSMSSandboxPhoneNumberResult,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ResourceNotFoundException,
-    snsErrors.ThrottledException,
-    snsErrors.UserErrorException,
-  ],
-} as const;
-
-const deleteTopicOperation = {
-  name: "DeleteTopic",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      DeleteTopicInput,
-      "DeleteTopic",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-        ]),
-    ),
-  },
-  input: DeleteTopicInput,
-  output: awsQueryEmptyOutput("DeleteTopic"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.ConcurrentAccessException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidStateException,
-    snsErrors.NotFoundException,
-    snsErrors.StaleTagException,
-    snsErrors.TagPolicyException,
-  ],
-} as const;
-
-const getDataProtectionPolicyOperation = {
-  name: "GetDataProtectionPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetDataProtectionPolicyInput,
-      "GetDataProtectionPolicy",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("ResourceArn", String(_value.ResourceArn))],
-        ]),
-    ),
-  },
-  input: GetDataProtectionPolicyInput,
-  output: awsQueryOutput(
-    "GetDataProtectionPolicy",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetDataProtectionPolicyResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetDataProtectionPolicyResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const getEndpointAttributesOperation = {
-  name: "GetEndpointAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetEndpointAttributesInput,
-      "GetEndpointAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("EndpointArn", String(_value.EndpointArn))],
-        ]),
-    ),
-  },
-  input: GetEndpointAttributesInput,
-  output: awsQueryOutput(
-    "GetEndpointAttributes",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetEndpointAttributesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetEndpointAttributesResponse.mapFields(
-        Fx.Struct.evolve({
-          Attributes: (field) =>
-            Schema.optionalKey(
-              Schema.Struct({
-                entry: Schema.ArrayEnsure(
-                  Schema.Struct({
-                    key: field.schema.key,
-                    value: field.schema.value,
-                  }),
-                ).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: (rows) =>
-                        Fx.Record.fromEntries(
-                          Fx.Array.map(rows, (row) =>
-                            Fx.Tuple.make(row.key, row.value),
-                          ),
-                        ),
-                      encode: (value) =>
-                        Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                          key: pair[0],
-                          value: pair[1],
-                        })),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ entry: content }) => content,
-                    encode: (content) => ({
-                      entry: content,
-                    }),
-                  }),
-                ),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const getPlatformApplicationAttributesOperation = {
-  name: "GetPlatformApplicationAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetPlatformApplicationAttributesInput,
-      "GetPlatformApplicationAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "PlatformApplicationArn",
-              String(_value.PlatformApplicationArn),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: GetPlatformApplicationAttributesInput,
-  output: awsQueryOutput(
-    "GetPlatformApplicationAttributes",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetPlatformApplicationAttributesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetPlatformApplicationAttributesResponse.mapFields(
-        Fx.Struct.evolve({
-          Attributes: (field) =>
-            Schema.optionalKey(
-              Schema.Struct({
-                entry: Schema.ArrayEnsure(
-                  Schema.Struct({
-                    key: field.schema.key,
-                    value: field.schema.value,
-                  }),
-                ).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: (rows) =>
-                        Fx.Record.fromEntries(
-                          Fx.Array.map(rows, (row) =>
-                            Fx.Tuple.make(row.key, row.value),
-                          ),
-                        ),
-                      encode: (value) =>
-                        Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                          key: pair[0],
-                          value: pair[1],
-                        })),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ entry: content }) => content,
-                    encode: (content) => ({
-                      entry: content,
-                    }),
-                  }),
-                ),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const getSMSAttributesOperation = {
-  name: "GetSMSAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetSMSAttributesInput,
-      "GetSMSAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.attributes),
-              (_field) =>
-                Fx.Array.match(_field, {
-                  onEmpty: () => [Fx.Tuple.make("attributes", "")],
-                  onNonEmpty: (items) =>
-                    Fx.Array.flatMap(items, (_item1, index1) => [
-                      Fx.Tuple.make(
-                        "attributes" + "." + "member" + "." + (index1 + 1),
-                        String(_item1),
-                      ),
-                    ]),
-                }),
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: GetSMSAttributesInput,
-  output: awsQueryOutput(
-    "GetSMSAttributes",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetSMSAttributesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetSMSAttributesResponse.mapFields(
-        Fx.Struct.evolve({
-          attributes: (field) =>
-            Schema.optionalKey(
-              Schema.Struct({
-                entry: Schema.ArrayEnsure(
-                  Schema.Struct({
-                    key: field.schema.key,
-                    value: field.schema.value,
-                  }),
-                ).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: (rows) =>
-                        Fx.Record.fromEntries(
-                          Fx.Array.map(rows, (row) =>
-                            Fx.Tuple.make(row.key, row.value),
-                          ),
-                        ),
-                      encode: (value) =>
-                        Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                          key: pair[0],
-                          value: pair[1],
-                        })),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ entry: content }) => content,
-                    encode: (content) => ({
-                      entry: content,
-                    }),
-                  }),
-                ),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ThrottledException,
-  ],
-} as const;
-
-const getSMSSandboxAccountStatusOperation = {
-  name: "GetSMSSandboxAccountStatus",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetSMSSandboxAccountStatusInput,
-      "GetSMSSandboxAccountStatus",
-      "2010-03-31",
-      (_value) => Fx.Array.flatten([]),
-    ),
-  },
-  input: GetSMSSandboxAccountStatusInput,
-  output: awsQueryOutput(
-    "GetSMSSandboxAccountStatus",
-    GetSMSSandboxAccountStatusResult.mapFields(
-      Fx.Struct.evolve({
-        IsInSandbox: (field) => Schema.toCodecStringTree(field),
-      }),
-    ),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.ThrottledException,
-  ],
-} as const;
-
-const getSubscriptionAttributesOperation = {
-  name: "GetSubscriptionAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetSubscriptionAttributesInput,
-      "GetSubscriptionAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SubscriptionArn", String(_value.SubscriptionArn))],
-        ]),
-    ),
-  },
-  input: GetSubscriptionAttributesInput,
-  output: awsQueryOutput(
-    "GetSubscriptionAttributes",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetSubscriptionAttributesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetSubscriptionAttributesResponse.mapFields(
-        Fx.Struct.evolve({
-          Attributes: (field) =>
-            Schema.optionalKey(
-              Schema.Struct({
-                entry: Schema.ArrayEnsure(
-                  Schema.Struct({
-                    key: field.schema.key,
-                    value: field.schema.value,
-                  }),
-                ).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: (rows) =>
-                        Fx.Record.fromEntries(
-                          Fx.Array.map(rows, (row) =>
-                            Fx.Tuple.make(row.key, row.value),
-                          ),
-                        ),
-                      encode: (value) =>
-                        Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                          key: pair[0],
-                          value: pair[1],
-                        })),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ entry: content }) => content,
-                    encode: (content) => ({
-                      entry: content,
-                    }),
-                  }),
-                ),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const getTopicAttributesOperation = {
-  name: "GetTopicAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      GetTopicAttributesInput,
-      "GetTopicAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-        ]),
-    ),
-  },
-  input: GetTopicAttributesInput,
-  output: awsQueryOutput(
-    "GetTopicAttributes",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(GetTopicAttributesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      GetTopicAttributesResponse.mapFields(
-        Fx.Struct.evolve({
-          Attributes: (field) =>
-            Schema.optionalKey(
-              Schema.Struct({
-                entry: Schema.ArrayEnsure(
-                  Schema.Struct({
-                    key: field.schema.key,
-                    value: field.schema.value,
-                  }),
-                ).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: (rows) =>
-                        Fx.Record.fromEntries(
-                          Fx.Array.map(rows, (row) =>
-                            Fx.Tuple.make(row.key, row.value),
-                          ),
-                        ),
-                      encode: (value) =>
-                        Fx.Array.map(Fx.Record.toEntries(value), (pair) => ({
-                          key: pair[0],
-                          value: pair[1],
-                        })),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field.schema),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ entry: content }) => content,
-                    encode: (content) => ({
-                      entry: content,
-                    }),
-                  }),
-                ),
-              ),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const listEndpointsByPlatformApplicationOperation = {
-  name: "ListEndpointsByPlatformApplication",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "Endpoints",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListEndpointsByPlatformApplicationInput,
-      "ListEndpointsByPlatformApplication",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "PlatformApplicationArn",
-              String(_value.PlatformApplicationArn),
-            ),
-          ],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NextToken),
-              (_field) => [Fx.Tuple.make("NextToken", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListEndpointsByPlatformApplicationInput,
-  output: awsQueryOutput(
-    "ListEndpointsByPlatformApplication",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListEndpointsByPlatformApplicationResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListEndpointsByPlatformApplicationResponse.mapFields(
-        Fx.Struct.evolve({
-          Endpoints: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          Attributes: (field) =>
-                            Schema.optionalKey(
-                              Schema.Struct({
-                                entry: Schema.ArrayEnsure(
-                                  Schema.Struct({
-                                    key: field.schema.key,
-                                    value: field.schema.value,
-                                  }),
-                                ).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: (rows) =>
-                                        Fx.Record.fromEntries(
-                                          Fx.Array.map(rows, (row) =>
-                                            Fx.Tuple.make(row.key, row.value),
-                                          ),
-                                        ),
-                                      encode: (value) =>
-                                        Fx.Array.map(
-                                          Fx.Record.toEntries(value),
-                                          (pair) => ({
-                                            key: pair[0],
-                                            value: pair[1],
-                                          }),
-                                        ),
-                                    }),
-                                  ),
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ entry: content }) => content,
-                                    encode: (content) => ({
-                                      entry: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const listOriginationNumbersOperation = {
-  name: "ListOriginationNumbers",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "PhoneNumbers",
-    pageSize: "MaxResults",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListOriginationNumbersRequest,
-      "ListOriginationNumbers",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NextToken),
-              (_field) => [Fx.Tuple.make("NextToken", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxResults),
-              (_field) => [Fx.Tuple.make("MaxResults", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListOriginationNumbersRequest,
-  output: awsQueryOutput(
-    "ListOriginationNumbers",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListOriginationNumbersResult),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListOriginationNumbersResult.mapFields(
-        Fx.Struct.evolve({
-          PhoneNumbers: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          NumberCapabilities: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Struct({
-                                  member: Schema.ArrayEnsure(
-                                    field.schema.value,
-                                  ),
-                                }).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: ({ member: content }) => content,
-                                      encode: (content) => ({
-                                        member: content,
-                                      }),
-                                    }),
-                                  ),
-                                ),
-                                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                  Schema.decodeTo(
-                                    Schema.Tuple([]),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => [] as const,
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ThrottledException,
-    snsErrors.ValidationException,
-  ],
-} as const;
-
-const listPhoneNumbersOptedOutOperation = {
-  name: "ListPhoneNumbersOptedOut",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "nextToken",
-    outputToken: "nextToken",
-    items: "phoneNumbers",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListPhoneNumbersOptedOutInput,
-      "ListPhoneNumbersOptedOut",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.nextToken),
-              (_field) => [Fx.Tuple.make("nextToken", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListPhoneNumbersOptedOutInput,
-  output: awsQueryOutput(
-    "ListPhoneNumbersOptedOut",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListPhoneNumbersOptedOutResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListPhoneNumbersOptedOutResponse.mapFields(
-        Fx.Struct.evolve({
-          phoneNumbers: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ThrottledException,
-  ],
-} as const;
-
-const listPlatformApplicationsOperation = {
-  name: "ListPlatformApplications",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "PlatformApplications",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListPlatformApplicationsInput,
-      "ListPlatformApplications",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NextToken),
-              (_field) => [Fx.Tuple.make("NextToken", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListPlatformApplicationsInput,
-  output: awsQueryOutput(
-    "ListPlatformApplications",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListPlatformApplicationsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListPlatformApplicationsResponse.mapFields(
-        Fx.Struct.evolve({
-          PlatformApplications: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value.mapFields(
-                        Fx.Struct.evolve({
-                          Attributes: (field) =>
-                            Schema.optionalKey(
-                              Schema.Struct({
-                                entry: Schema.ArrayEnsure(
-                                  Schema.Struct({
-                                    key: field.schema.key,
-                                    value: field.schema.value,
-                                  }),
-                                ).pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: (rows) =>
-                                        Fx.Record.fromEntries(
-                                          Fx.Array.map(rows, (row) =>
-                                            Fx.Tuple.make(row.key, row.value),
-                                          ),
-                                        ),
-                                      encode: (value) =>
-                                        Fx.Array.map(
-                                          Fx.Record.toEntries(value),
-                                          (pair) => ({
-                                            key: pair[0],
-                                            value: pair[1],
-                                          }),
-                                        ),
-                                    }),
-                                  ),
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ entry: content }) => content,
-                                    encode: (content) => ({
-                                      entry: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-  ],
-} as const;
-
-const listSMSSandboxPhoneNumbersOperation = {
-  name: "ListSMSSandboxPhoneNumbers",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "PhoneNumbers",
-    pageSize: "MaxResults",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListSMSSandboxPhoneNumbersInput,
-      "ListSMSSandboxPhoneNumbers",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NextToken),
-              (_field) => [Fx.Tuple.make("NextToken", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.MaxResults),
-              (_field) => [Fx.Tuple.make("MaxResults", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListSMSSandboxPhoneNumbersInput,
-  output: awsQueryOutput(
-    "ListSMSSandboxPhoneNumbers",
-    ListSMSSandboxPhoneNumbersResult.mapFields(
-      Fx.Struct.evolve({
-        PhoneNumbers: (field) =>
-          Schema.Union([
-            Schema.Struct({
-              member: Schema.ArrayEnsure(
-                Schema.Union([
-                  Schema.Literal("").pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.value),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => ({}),
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                  field.value,
-                ]),
-              ),
-            }).pipe(
-              Schema.decodeTo(
-                Schema.toType(field),
-                Fx.SchemaTransformation.transform({
-                  decode: ({ member: content }) => content,
-                  encode: (content) => ({
-                    member: content,
-                  }),
-                }),
-              ),
-            ),
-            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-              Schema.decodeTo(
-                Schema.Tuple([]),
-                Fx.SchemaTransformation.transform({
-                  decode: () => [] as const,
-                  encode: () => "",
-                }),
-              ),
-            ),
-          ]),
-      }),
-    ),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ResourceNotFoundException,
-    snsErrors.ThrottledException,
-  ],
-} as const;
-
-const listSubscriptionsOperation = {
-  name: "ListSubscriptions",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "Subscriptions",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListSubscriptionsInput,
-      "ListSubscriptions",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NextToken),
-              (_field) => [Fx.Tuple.make("NextToken", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListSubscriptionsInput,
-  output: awsQueryOutput(
-    "ListSubscriptions",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListSubscriptionsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListSubscriptionsResponse.mapFields(
-        Fx.Struct.evolve({
-          Subscriptions: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-  ],
-} as const;
-
-const listSubscriptionsByTopicOperation = {
-  name: "ListSubscriptionsByTopic",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "Subscriptions",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListSubscriptionsByTopicInput,
-      "ListSubscriptionsByTopic",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NextToken),
-              (_field) => [Fx.Tuple.make("NextToken", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListSubscriptionsByTopicInput,
-  output: awsQueryOutput(
-    "ListSubscriptionsByTopic",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListSubscriptionsByTopicResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListSubscriptionsByTopicResponse.mapFields(
-        Fx.Struct.evolve({
-          Subscriptions: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const listTagsForResourceOperation = {
-  name: "ListTagsForResource",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      ListTagsForResourceRequest,
-      "ListTagsForResource",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("ResourceArn", String(_value.ResourceArn))],
-        ]),
-    ),
-  },
-  input: ListTagsForResourceRequest,
-  output: awsQueryOutput(
-    "ListTagsForResource",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListTagsForResourceResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListTagsForResourceResponse.mapFields(
-        Fx.Struct.evolve({
-          Tags: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(field.schema.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.ConcurrentAccessException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ResourceNotFoundException,
-    snsErrors.TagPolicyException,
-  ],
-} as const;
-
-const listTopicsOperation = {
-  name: "ListTopics",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "Topics",
-  },
-  requestFields: {
-    payload: awsQueryForm(
-      ListTopicsInput,
-      "ListTopics",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.NextToken),
-              (_field) => [Fx.Tuple.make("NextToken", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: ListTopicsInput,
-  output: awsQueryOutput(
-    "ListTopics",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(ListTopicsResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      ListTopicsResponse.mapFields(
-        Fx.Struct.evolve({
-          Topics: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-  ],
-} as const;
-
-const optInPhoneNumberOperation = {
-  name: "OptInPhoneNumber",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      OptInPhoneNumberInput,
-      "OptInPhoneNumber",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("phoneNumber", String(_value.phoneNumber))],
-        ]),
-    ),
-  },
-  input: OptInPhoneNumberInput,
-  output: awsQueryOutput(
-    "OptInPhoneNumber",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(OptInPhoneNumberResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      OptInPhoneNumberResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ThrottledException,
-  ],
-} as const;
-
-const publishOperation = {
-  name: "Publish",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(PublishInput, "Publish", "2010-03-31", (_value) =>
-      Fx.Array.flatten([
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.TopicArn),
-            (_field) => [Fx.Tuple.make("TopicArn", String(_field))],
-          ),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.TargetArn),
-            (_field) => [Fx.Tuple.make("TargetArn", String(_field))],
-          ),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.PhoneNumber),
-            (_field) => [Fx.Tuple.make("PhoneNumber", String(_field))],
-          ),
-          Fx.Array.empty,
-        ),
-        [Fx.Tuple.make("Message", String(_value.Message))],
-        Fx.Option.getOrElse(
-          Fx.Option.map(Fx.Option.fromUndefinedOr(_value.Subject), (_field) => [
-            Fx.Tuple.make("Subject", String(_field)),
-          ]),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.MessageStructure),
-            (_field) => [Fx.Tuple.make("MessageStructure", String(_field))],
-          ),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.MessageAttributes),
-            (_field) =>
-              Fx.Array.flatMap(Fx.Record.toEntries(_field), (entry1, index1) =>
-                Fx.Array.prepend(
-                  Fx.Array.flatten([
-                    [
-                      Fx.Tuple.make(
-                        "MessageAttributes" +
-                          "." +
-                          "entry" +
-                          "." +
-                          (index1 + 1) +
-                          "." +
-                          "Value" +
-                          "." +
-                          "DataType",
-                        String(entry1[1].DataType),
-                      ),
-                    ],
-                    Fx.Option.getOrElse(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(entry1[1].StringValue),
-                        (_field) => [
-                          Fx.Tuple.make(
-                            "MessageAttributes" +
-                              "." +
-                              "entry" +
-                              "." +
-                              (index1 + 1) +
-                              "." +
-                              "Value" +
-                              "." +
-                              "StringValue",
-                            String(_field),
-                          ),
-                        ],
-                      ),
-                      Fx.Array.empty,
-                    ),
-                    Fx.Option.getOrElse(
-                      Fx.Option.map(
-                        Fx.Option.fromUndefinedOr(entry1[1].BinaryValue),
-                        (_field) => [
-                          Fx.Tuple.make(
-                            "MessageAttributes" +
-                              "." +
-                              "entry" +
-                              "." +
-                              (index1 + 1) +
-                              "." +
-                              "Value" +
-                              "." +
-                              "BinaryValue",
-                            String(_field),
-                          ),
-                        ],
-                      ),
-                      Fx.Array.empty,
-                    ),
-                  ]),
-                  Fx.Tuple.make(
-                    "MessageAttributes" +
-                      "." +
-                      "entry" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "Name",
-                    entry1[0],
-                  ),
-                ),
-              ),
-          ),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.MessageDeduplicationId),
-            (_field) => [
-              Fx.Tuple.make("MessageDeduplicationId", String(_field)),
-            ],
-          ),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.MessageGroupId),
-            (_field) => [Fx.Tuple.make("MessageGroupId", String(_field))],
-          ),
-          Fx.Array.empty,
-        ),
-      ]),
-    ),
-  },
-  input: PublishInput,
-  output: awsQueryOutput(
-    "Publish",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(PublishResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      PublishResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.EndpointDisabledException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidParameterValueException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.KMSAccessDeniedException,
-    snsErrors.KMSDisabledException,
-    snsErrors.KMSInvalidStateException,
-    snsErrors.KMSNotFoundException,
-    snsErrors.KMSOptInRequired,
-    snsErrors.KMSThrottlingException,
-    snsErrors.NotFoundException,
-    snsErrors.PlatformApplicationDisabledException,
-    snsErrors.ValidationException,
-  ],
-} as const;
-
-const publishBatchOperation = {
-  name: "PublishBatch",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      PublishBatchInput,
-      "PublishBatch",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-          Fx.Array.match(_value.PublishBatchRequestEntries, {
-            onEmpty: () => [Fx.Tuple.make("PublishBatchRequestEntries", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) =>
-                Fx.Array.flatten([
-                  [
-                    Fx.Tuple.make(
-                      "PublishBatchRequestEntries" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Id",
-                      String(_item1.Id),
-                    ),
-                  ],
-                  [
-                    Fx.Tuple.make(
-                      "PublishBatchRequestEntries" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Message",
-                      String(_item1.Message),
-                    ),
-                  ],
-                  Fx.Option.getOrElse(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(_item1.Subject),
-                      (_field) => [
-                        Fx.Tuple.make(
-                          "PublishBatchRequestEntries" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "Subject",
-                          String(_field),
-                        ),
-                      ],
-                    ),
-                    Fx.Array.empty,
-                  ),
-                  Fx.Option.getOrElse(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(_item1.MessageStructure),
-                      (_field) => [
-                        Fx.Tuple.make(
-                          "PublishBatchRequestEntries" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "MessageStructure",
-                          String(_field),
-                        ),
-                      ],
-                    ),
-                    Fx.Array.empty,
-                  ),
-                  Fx.Option.getOrElse(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(_item1.MessageAttributes),
-                      (_field) =>
-                        Fx.Array.flatMap(
-                          Fx.Record.toEntries(_field),
-                          (entry3, index3) =>
-                            Fx.Array.prepend(
-                              Fx.Array.flatten([
-                                [
-                                  Fx.Tuple.make(
-                                    "PublishBatchRequestEntries" +
-                                      "." +
-                                      "member" +
-                                      "." +
-                                      (index1 + 1) +
-                                      "." +
-                                      "MessageAttributes" +
-                                      "." +
-                                      "entry" +
-                                      "." +
-                                      (index3 + 1) +
-                                      "." +
-                                      "Value" +
-                                      "." +
-                                      "DataType",
-                                    String(entry3[1].DataType),
-                                  ),
-                                ],
-                                Fx.Option.getOrElse(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      entry3[1].StringValue,
-                                    ),
-                                    (_field) => [
-                                      Fx.Tuple.make(
-                                        "PublishBatchRequestEntries" +
-                                          "." +
-                                          "member" +
-                                          "." +
-                                          (index1 + 1) +
-                                          "." +
-                                          "MessageAttributes" +
-                                          "." +
-                                          "entry" +
-                                          "." +
-                                          (index3 + 1) +
-                                          "." +
-                                          "Value" +
-                                          "." +
-                                          "StringValue",
-                                        String(_field),
-                                      ),
-                                    ],
-                                  ),
-                                  Fx.Array.empty,
-                                ),
-                                Fx.Option.getOrElse(
-                                  Fx.Option.map(
-                                    Fx.Option.fromUndefinedOr(
-                                      entry3[1].BinaryValue,
-                                    ),
-                                    (_field) => [
-                                      Fx.Tuple.make(
-                                        "PublishBatchRequestEntries" +
-                                          "." +
-                                          "member" +
-                                          "." +
-                                          (index1 + 1) +
-                                          "." +
-                                          "MessageAttributes" +
-                                          "." +
-                                          "entry" +
-                                          "." +
-                                          (index3 + 1) +
-                                          "." +
-                                          "Value" +
-                                          "." +
-                                          "BinaryValue",
-                                        String(_field),
-                                      ),
-                                    ],
-                                  ),
-                                  Fx.Array.empty,
-                                ),
-                              ]),
-                              Fx.Tuple.make(
-                                "PublishBatchRequestEntries" +
-                                  "." +
-                                  "member" +
-                                  "." +
-                                  (index1 + 1) +
-                                  "." +
-                                  "MessageAttributes" +
-                                  "." +
-                                  "entry" +
-                                  "." +
-                                  (index3 + 1) +
-                                  "." +
-                                  "Name",
-                                entry3[0],
-                              ),
-                            ),
-                        ),
-                    ),
-                    Fx.Array.empty,
-                  ),
-                  Fx.Option.getOrElse(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(_item1.MessageDeduplicationId),
-                      (_field) => [
-                        Fx.Tuple.make(
-                          "PublishBatchRequestEntries" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "MessageDeduplicationId",
-                          String(_field),
-                        ),
-                      ],
-                    ),
-                    Fx.Array.empty,
-                  ),
-                  Fx.Option.getOrElse(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(_item1.MessageGroupId),
-                      (_field) => [
-                        Fx.Tuple.make(
-                          "PublishBatchRequestEntries" +
-                            "." +
-                            "member" +
-                            "." +
-                            (index1 + 1) +
-                            "." +
-                            "MessageGroupId",
-                          String(_field),
-                        ),
-                      ],
-                    ),
-                    Fx.Array.empty,
-                  ),
-                ]),
-              ),
-          }),
-        ]),
-    ),
-  },
-  input: PublishBatchInput,
-  output: awsQueryOutput(
-    "PublishBatch",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(PublishBatchResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      PublishBatchResponse.mapFields(
-        Fx.Struct.evolve({
-          Successful: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-          Failed: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  member: Schema.ArrayEnsure(
-                    field.schema.value.mapFields(
-                      Fx.Struct.evolve({
-                        SenderFault: (field) => Schema.toCodecStringTree(field),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ member: content }) => content,
-                      encode: (content) => ({
-                        member: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.BatchEntryIdsNotDistinctException,
-    snsErrors.BatchRequestTooLongException,
-    snsErrors.EmptyBatchRequestException,
-    snsErrors.EndpointDisabledException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidBatchEntryIdException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidParameterValueException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.KMSAccessDeniedException,
-    snsErrors.KMSDisabledException,
-    snsErrors.KMSInvalidStateException,
-    snsErrors.KMSNotFoundException,
-    snsErrors.KMSOptInRequired,
-    snsErrors.KMSThrottlingException,
-    snsErrors.NotFoundException,
-    snsErrors.PlatformApplicationDisabledException,
-    snsErrors.TooManyEntriesInBatchRequestException,
-    snsErrors.ValidationException,
-  ],
-} as const;
-
-const putDataProtectionPolicyOperation = {
-  name: "PutDataProtectionPolicy",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      PutDataProtectionPolicyInput,
-      "PutDataProtectionPolicy",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("ResourceArn", String(_value.ResourceArn))],
-          [
-            Fx.Tuple.make(
-              "DataProtectionPolicy",
-              String(_value.DataProtectionPolicy),
-            ),
-          ],
-        ]),
-    ),
-  },
-  input: PutDataProtectionPolicyInput,
-  output: awsQueryEmptyOutput("PutDataProtectionPolicy"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const removePermissionOperation = {
-  name: "RemovePermission",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      RemovePermissionInput,
-      "RemovePermission",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-          [Fx.Tuple.make("Label", String(_value.Label))],
-        ]),
-    ),
-  },
-  input: RemovePermissionInput,
-  output: awsQueryEmptyOutput("RemovePermission"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const setEndpointAttributesOperation = {
-  name: "SetEndpointAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      SetEndpointAttributesInput,
-      "SetEndpointAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("EndpointArn", String(_value.EndpointArn))],
-          Fx.Array.flatMap(
-            Fx.Record.toEntries(_value.Attributes),
-            (entry1, index1) =>
-              Fx.Array.prepend(
-                [
-                  Fx.Tuple.make(
-                    "Attributes" +
-                      "." +
-                      "entry" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "value",
-                    String(entry1[1]),
-                  ),
-                ],
-                Fx.Tuple.make(
-                  "Attributes" +
-                    "." +
-                    "entry" +
-                    "." +
-                    (index1 + 1) +
-                    "." +
-                    "key",
-                  entry1[0],
-                ),
-              ),
-          ),
-        ]),
-    ),
-  },
-  input: SetEndpointAttributesInput,
-  output: awsQueryEmptyOutput("SetEndpointAttributes"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const setPlatformApplicationAttributesOperation = {
-  name: "SetPlatformApplicationAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      SetPlatformApplicationAttributesInput,
-      "SetPlatformApplicationAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [
-            Fx.Tuple.make(
-              "PlatformApplicationArn",
-              String(_value.PlatformApplicationArn),
-            ),
-          ],
-          Fx.Array.flatMap(
-            Fx.Record.toEntries(_value.Attributes),
-            (entry1, index1) =>
-              Fx.Array.prepend(
-                [
-                  Fx.Tuple.make(
-                    "Attributes" +
-                      "." +
-                      "entry" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "value",
-                    String(entry1[1]),
-                  ),
-                ],
-                Fx.Tuple.make(
-                  "Attributes" +
-                    "." +
-                    "entry" +
-                    "." +
-                    (index1 + 1) +
-                    "." +
-                    "key",
-                  entry1[0],
-                ),
-              ),
-          ),
-        ]),
-    ),
-  },
-  input: SetPlatformApplicationAttributesInput,
-  output: awsQueryEmptyOutput("SetPlatformApplicationAttributes"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const setSMSAttributesOperation = {
-  name: "SetSMSAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      SetSMSAttributesInput,
-      "SetSMSAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          Fx.Array.flatMap(
-            Fx.Record.toEntries(_value.attributes),
-            (entry1, index1) =>
-              Fx.Array.prepend(
-                [
-                  Fx.Tuple.make(
-                    "attributes" +
-                      "." +
-                      "entry" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "value",
-                    String(entry1[1]),
-                  ),
-                ],
-                Fx.Tuple.make(
-                  "attributes" +
-                    "." +
-                    "entry" +
-                    "." +
-                    (index1 + 1) +
-                    "." +
-                    "key",
-                  entry1[0],
-                ),
-              ),
-          ),
-        ]),
-    ),
-  },
-  input: SetSMSAttributesInput,
-  output: awsQueryOutput(
-    "SetSMSAttributes",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(SetSMSAttributesResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      SetSMSAttributesResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ThrottledException,
-  ],
-} as const;
-
-const setSubscriptionAttributesOperation = {
-  name: "SetSubscriptionAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      SetSubscriptionAttributesInput,
-      "SetSubscriptionAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SubscriptionArn", String(_value.SubscriptionArn))],
-          [Fx.Tuple.make("AttributeName", String(_value.AttributeName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AttributeValue),
-              (_field) => [Fx.Tuple.make("AttributeValue", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: SetSubscriptionAttributesInput,
-  output: awsQueryEmptyOutput("SetSubscriptionAttributes"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.FilterPolicyLimitExceededException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.NotFoundException,
-    snsErrors.ReplayLimitExceededException,
-  ],
-} as const;
-
-const setTopicAttributesOperation = {
-  name: "SetTopicAttributes",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      SetTopicAttributesInput,
-      "SetTopicAttributes",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-          [Fx.Tuple.make("AttributeName", String(_value.AttributeName))],
-          Fx.Option.getOrElse(
-            Fx.Option.map(
-              Fx.Option.fromUndefinedOr(_value.AttributeValue),
-              (_field) => [Fx.Tuple.make("AttributeValue", String(_field))],
-            ),
-            Fx.Array.empty,
-          ),
-        ]),
-    ),
-  },
-  input: SetTopicAttributesInput,
-  output: awsQueryEmptyOutput("SetTopicAttributes"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const subscribeOperation = {
-  name: "Subscribe",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(SubscribeInput, "Subscribe", "2010-03-31", (_value) =>
-      Fx.Array.flatten([
-        [Fx.Tuple.make("TopicArn", String(_value.TopicArn))],
-        [Fx.Tuple.make("Protocol", String(_value.Protocol))],
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.Endpoint),
-            (_field) => [Fx.Tuple.make("Endpoint", String(_field))],
-          ),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.Attributes),
-            (_field) =>
-              Fx.Array.flatMap(Fx.Record.toEntries(_field), (entry1, index1) =>
-                Fx.Array.prepend(
-                  [
-                    Fx.Tuple.make(
-                      "Attributes" +
-                        "." +
-                        "entry" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "value",
-                      String(entry1[1]),
-                    ),
-                  ],
-                  Fx.Tuple.make(
-                    "Attributes" +
-                      "." +
-                      "entry" +
-                      "." +
-                      (index1 + 1) +
-                      "." +
-                      "key",
-                    entry1[0],
-                  ),
-                ),
-              ),
-          ),
-          Fx.Array.empty,
-        ),
-        Fx.Option.getOrElse(
-          Fx.Option.map(
-            Fx.Option.fromUndefinedOr(_value.ReturnSubscriptionArn),
-            (_field) => [
-              Fx.Tuple.make("ReturnSubscriptionArn", String(_field)),
-            ],
-          ),
-          Fx.Array.empty,
-        ),
-      ]),
-    ),
-  },
-  input: SubscribeInput,
-  output: awsQueryOutput(
-    "Subscribe",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(SubscribeResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      SubscribeResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.FilterPolicyLimitExceededException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.NotFoundException,
-    snsErrors.ReplayLimitExceededException,
-    snsErrors.SubscriptionLimitExceededException,
-  ],
-} as const;
-
-const tagResourceOperation = {
-  name: "TagResource",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      TagResourceRequest,
-      "TagResource",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("ResourceArn", String(_value.ResourceArn))],
-          Fx.Array.match(_value.Tags, {
-            onEmpty: () => [Fx.Tuple.make("Tags", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) =>
-                Fx.Array.flatten([
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Key",
-                      String(_item1.Key),
-                    ),
-                  ],
-                  [
-                    Fx.Tuple.make(
-                      "Tags" +
-                        "." +
-                        "member" +
-                        "." +
-                        (index1 + 1) +
-                        "." +
-                        "Value",
-                      String(_item1.Value),
-                    ),
-                  ],
-                ]),
-              ),
-          }),
-        ]),
-    ),
-  },
-  input: TagResourceRequest,
-  output: awsQueryOutput(
-    "TagResource",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(TagResourceResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      TagResourceResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.ConcurrentAccessException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ResourceNotFoundException,
-    snsErrors.StaleTagException,
-    snsErrors.TagLimitExceededException,
-    snsErrors.TagPolicyException,
-  ],
-} as const;
-
-const unsubscribeOperation = {
-  name: "Unsubscribe",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UnsubscribeInput,
-      "Unsubscribe",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("SubscriptionArn", String(_value.SubscriptionArn))],
-        ]),
-    ),
-  },
-  input: UnsubscribeInput,
-  output: awsQueryEmptyOutput("Unsubscribe"),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.InvalidSecurityException,
-    snsErrors.NotFoundException,
-  ],
-} as const;
-
-const untagResourceOperation = {
-  name: "UntagResource",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      UntagResourceRequest,
-      "UntagResource",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("ResourceArn", String(_value.ResourceArn))],
-          Fx.Array.match(_value.TagKeys, {
-            onEmpty: () => [Fx.Tuple.make("TagKeys", "")],
-            onNonEmpty: (items) =>
-              Fx.Array.flatMap(items, (_item1, index1) => [
-                Fx.Tuple.make(
-                  "TagKeys" + "." + "member" + "." + (index1 + 1),
-                  String(_item1),
-                ),
-              ]),
-          }),
-        ]),
-    ),
-  },
-  input: UntagResourceRequest,
-  output: awsQueryOutput(
-    "UntagResource",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(UntagResourceResponse),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      UntagResourceResponse,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.ConcurrentAccessException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ResourceNotFoundException,
-    snsErrors.StaleTagException,
-    snsErrors.TagLimitExceededException,
-    snsErrors.TagPolicyException,
-  ],
-} as const;
-
-const verifySMSSandboxPhoneNumberOperation = {
-  name: "VerifySMSSandboxPhoneNumber",
-  method: "POST",
-  path: "/",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: awsQueryForm(
-      VerifySMSSandboxPhoneNumberInput,
-      "VerifySMSSandboxPhoneNumber",
-      "2010-03-31",
-      (_value) =>
-        Fx.Array.flatten([
-          [Fx.Tuple.make("PhoneNumber", String(_value.PhoneNumber))],
-          [Fx.Tuple.make("OneTimePassword", String(_value.OneTimePassword))],
-        ]),
-    ),
-  },
-  input: VerifySMSSandboxPhoneNumberInput,
-  output: awsQueryOutput(
-    "VerifySMSSandboxPhoneNumber",
-    Schema.Union([
-      Schema.Literal("").pipe(
-        Schema.decodeTo(
-          Schema.toType(VerifySMSSandboxPhoneNumberResult),
-          Fx.SchemaTransformation.transform({
-            decode: () => ({}),
-            encode: () => "",
-          }),
-        ),
-      ),
-      VerifySMSSandboxPhoneNumberResult,
-    ]),
-  ),
-  errors: [
-    snsErrors.AuthorizationErrorException,
-    snsErrors.InternalErrorException,
-    snsErrors.InvalidParameterException,
-    snsErrors.ResourceNotFoundException,
-    snsErrors.ThrottledException,
-    snsErrors.VerificationException,
-  ],
-} as const;
 
 /** The makeSNSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
 export const makeSNSClient = Fx.Effect.map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(snsService);
   const bindOperationPages = aws.bindOperationPages(snsService);
+  const queryOperation = aws.queryCodec.operation(snsService.version);
+  const addPermissionOperation = queryOperation({
+    name: "AddPermission",
+    input: Schemas.AddPermissionInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const checkIfPhoneNumberIsOptedOutOperation = queryOperation({
+    name: "CheckIfPhoneNumberIsOptedOut",
+    input: Schemas.CheckIfPhoneNumberIsOptedOutInput,
+    output: Schemas.CheckIfPhoneNumberIsOptedOutResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ThrottledException,
+    ],
+  } as const);
+  const confirmSubscriptionOperation = queryOperation({
+    name: "ConfirmSubscription",
+    input: Schemas.ConfirmSubscriptionInput,
+    output: Schemas.ConfirmSubscriptionResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.FilterPolicyLimitExceededException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+      snsErrors.ReplayLimitExceededException,
+      snsErrors.SubscriptionLimitExceededException,
+    ],
+  } as const);
+  const createPlatformApplicationOperation = queryOperation({
+    name: "CreatePlatformApplication",
+    input: Schemas.CreatePlatformApplicationInput,
+    output: Schemas.CreatePlatformApplicationResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+    ],
+  } as const);
+  const createPlatformEndpointOperation = queryOperation({
+    name: "CreatePlatformEndpoint",
+    input: Schemas.CreatePlatformEndpointInput,
+    output: Schemas.CreateEndpointResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const createSMSSandboxPhoneNumberOperation = queryOperation({
+    name: "CreateSMSSandboxPhoneNumber",
+    input: Schemas.CreateSMSSandboxPhoneNumberInput,
+    output: Schemas.CreateSMSSandboxPhoneNumberResult,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.OptedOutException,
+      snsErrors.ThrottledException,
+      snsErrors.UserErrorException,
+    ],
+  } as const);
+  const createTopicOperation = queryOperation({
+    name: "CreateTopic",
+    input: Schemas.CreateTopicInput,
+    output: Schemas.CreateTopicResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.ConcurrentAccessException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.StaleTagException,
+      snsErrors.TagLimitExceededException,
+      snsErrors.TagPolicyException,
+      snsErrors.TopicLimitExceededException,
+    ],
+  } as const);
+  const deleteEndpointOperation = queryOperation({
+    name: "DeleteEndpoint",
+    input: Schemas.DeleteEndpointInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+    ],
+  } as const);
+  const deletePlatformApplicationOperation = queryOperation({
+    name: "DeletePlatformApplication",
+    input: Schemas.DeletePlatformApplicationInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+    ],
+  } as const);
+  const deleteSMSSandboxPhoneNumberOperation = queryOperation({
+    name: "DeleteSMSSandboxPhoneNumber",
+    input: Schemas.DeleteSMSSandboxPhoneNumberInput,
+    output: Schemas.DeleteSMSSandboxPhoneNumberResult,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ResourceNotFoundException,
+      snsErrors.ThrottledException,
+      snsErrors.UserErrorException,
+    ],
+  } as const);
+  const deleteTopicOperation = queryOperation({
+    name: "DeleteTopic",
+    input: Schemas.DeleteTopicInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.ConcurrentAccessException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidStateException,
+      snsErrors.NotFoundException,
+      snsErrors.StaleTagException,
+      snsErrors.TagPolicyException,
+    ],
+  } as const);
+  const getDataProtectionPolicyOperation = queryOperation({
+    name: "GetDataProtectionPolicy",
+    input: Schemas.GetDataProtectionPolicyInput,
+    output: Schemas.GetDataProtectionPolicyResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const getEndpointAttributesOperation = queryOperation({
+    name: "GetEndpointAttributes",
+    input: Schemas.GetEndpointAttributesInput,
+    output: Schemas.GetEndpointAttributesResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const getPlatformApplicationAttributesOperation = queryOperation({
+    name: "GetPlatformApplicationAttributes",
+    input: Schemas.GetPlatformApplicationAttributesInput,
+    output: Schemas.GetPlatformApplicationAttributesResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const getSMSAttributesOperation = queryOperation({
+    name: "GetSMSAttributes",
+    input: Schemas.GetSMSAttributesInput,
+    output: Schemas.GetSMSAttributesResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ThrottledException,
+    ],
+  } as const);
+  const getSMSSandboxAccountStatusOperation = queryOperation({
+    name: "GetSMSSandboxAccountStatus",
+    input: Schemas.GetSMSSandboxAccountStatusInput,
+    output: Schemas.GetSMSSandboxAccountStatusResult,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.ThrottledException,
+    ],
+  } as const);
+  const getSubscriptionAttributesOperation = queryOperation({
+    name: "GetSubscriptionAttributes",
+    input: Schemas.GetSubscriptionAttributesInput,
+    output: Schemas.GetSubscriptionAttributesResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const getTopicAttributesOperation = queryOperation({
+    name: "GetTopicAttributes",
+    input: Schemas.GetTopicAttributesInput,
+    output: Schemas.GetTopicAttributesResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const listEndpointsByPlatformApplicationOperation = queryOperation({
+    name: "ListEndpointsByPlatformApplication",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    input: Schemas.ListEndpointsByPlatformApplicationInput,
+    output: Schemas.ListEndpointsByPlatformApplicationResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const listOriginationNumbersOperation = queryOperation({
+    name: "ListOriginationNumbers",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    input: Schemas.ListOriginationNumbersRequest,
+    output: Schemas.ListOriginationNumbersResult,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ThrottledException,
+      snsErrors.ValidationException,
+    ],
+  } as const);
+  const listPhoneNumbersOptedOutOperation = queryOperation({
+    name: "ListPhoneNumbersOptedOut",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    input: Schemas.ListPhoneNumbersOptedOutInput,
+    output: Schemas.ListPhoneNumbersOptedOutResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ThrottledException,
+    ],
+  } as const);
+  const listPlatformApplicationsOperation = queryOperation({
+    name: "ListPlatformApplications",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    input: Schemas.ListPlatformApplicationsInput,
+    output: Schemas.ListPlatformApplicationsResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+    ],
+  } as const);
+  const listSMSSandboxPhoneNumbersOperation = queryOperation({
+    name: "ListSMSSandboxPhoneNumbers",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    input: Schemas.ListSMSSandboxPhoneNumbersInput,
+    output: Schemas.ListSMSSandboxPhoneNumbersResult,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ResourceNotFoundException,
+      snsErrors.ThrottledException,
+    ],
+  } as const);
+  const listSubscriptionsOperation = queryOperation({
+    name: "ListSubscriptions",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    input: Schemas.ListSubscriptionsInput,
+    output: Schemas.ListSubscriptionsResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+    ],
+  } as const);
+  const listSubscriptionsByTopicOperation = queryOperation({
+    name: "ListSubscriptionsByTopic",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    input: Schemas.ListSubscriptionsByTopicInput,
+    output: Schemas.ListSubscriptionsByTopicResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const listTagsForResourceOperation = queryOperation({
+    name: "ListTagsForResource",
+    input: Schemas.ListTagsForResourceRequest,
+    output: Schemas.ListTagsForResourceResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.ConcurrentAccessException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ResourceNotFoundException,
+      snsErrors.TagPolicyException,
+    ],
+  } as const);
+  const listTopicsOperation = queryOperation({
+    name: "ListTopics",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    input: Schemas.ListTopicsInput,
+    output: Schemas.ListTopicsResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+    ],
+  } as const);
+  const optInPhoneNumberOperation = queryOperation({
+    name: "OptInPhoneNumber",
+    input: Schemas.OptInPhoneNumberInput,
+    output: Schemas.OptInPhoneNumberResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ThrottledException,
+    ],
+  } as const);
+  const publishOperation = queryOperation({
+    name: "Publish",
+    input: Schemas.PublishInput,
+    output: Schemas.PublishResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.EndpointDisabledException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidParameterValueException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.KMSAccessDeniedException,
+      snsErrors.KMSDisabledException,
+      snsErrors.KMSInvalidStateException,
+      snsErrors.KMSNotFoundException,
+      snsErrors.KMSOptInRequired,
+      snsErrors.KMSThrottlingException,
+      snsErrors.NotFoundException,
+      snsErrors.PlatformApplicationDisabledException,
+      snsErrors.ValidationException,
+    ],
+  } as const);
+  const publishBatchOperation = queryOperation({
+    name: "PublishBatch",
+    input: Schemas.PublishBatchInput,
+    output: Schemas.PublishBatchResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.BatchEntryIdsNotDistinctException,
+      snsErrors.BatchRequestTooLongException,
+      snsErrors.EmptyBatchRequestException,
+      snsErrors.EndpointDisabledException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidBatchEntryIdException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidParameterValueException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.KMSAccessDeniedException,
+      snsErrors.KMSDisabledException,
+      snsErrors.KMSInvalidStateException,
+      snsErrors.KMSNotFoundException,
+      snsErrors.KMSOptInRequired,
+      snsErrors.KMSThrottlingException,
+      snsErrors.NotFoundException,
+      snsErrors.PlatformApplicationDisabledException,
+      snsErrors.TooManyEntriesInBatchRequestException,
+      snsErrors.ValidationException,
+    ],
+  } as const);
+  const putDataProtectionPolicyOperation = queryOperation({
+    name: "PutDataProtectionPolicy",
+    input: Schemas.PutDataProtectionPolicyInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const removePermissionOperation = queryOperation({
+    name: "RemovePermission",
+    input: Schemas.RemovePermissionInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const setEndpointAttributesOperation = queryOperation({
+    name: "SetEndpointAttributes",
+    input: Schemas.SetEndpointAttributesInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const setPlatformApplicationAttributesOperation = queryOperation({
+    name: "SetPlatformApplicationAttributes",
+    input: Schemas.SetPlatformApplicationAttributesInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const setSMSAttributesOperation = queryOperation({
+    name: "SetSMSAttributes",
+    input: Schemas.SetSMSAttributesInput,
+    output: Schemas.SetSMSAttributesResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ThrottledException,
+    ],
+  } as const);
+  const setSubscriptionAttributesOperation = queryOperation({
+    name: "SetSubscriptionAttributes",
+    input: Schemas.SetSubscriptionAttributesInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.FilterPolicyLimitExceededException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.NotFoundException,
+      snsErrors.ReplayLimitExceededException,
+    ],
+  } as const);
+  const setTopicAttributesOperation = queryOperation({
+    name: "SetTopicAttributes",
+    input: Schemas.SetTopicAttributesInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const subscribeOperation = queryOperation({
+    name: "Subscribe",
+    input: Schemas.SubscribeInput,
+    output: Schemas.SubscribeResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.FilterPolicyLimitExceededException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.NotFoundException,
+      snsErrors.ReplayLimitExceededException,
+      snsErrors.SubscriptionLimitExceededException,
+    ],
+  } as const);
+  const tagResourceOperation = queryOperation({
+    name: "TagResource",
+    input: Schemas.TagResourceRequest,
+    output: Schemas.TagResourceResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.ConcurrentAccessException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ResourceNotFoundException,
+      snsErrors.StaleTagException,
+      snsErrors.TagLimitExceededException,
+      snsErrors.TagPolicyException,
+    ],
+  } as const);
+  const unsubscribeOperation = queryOperation({
+    name: "Unsubscribe",
+    input: Schemas.UnsubscribeInput,
+    output: Fx.Schema.Void,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.InvalidSecurityException,
+      snsErrors.NotFoundException,
+    ],
+  } as const);
+  const untagResourceOperation = queryOperation({
+    name: "UntagResource",
+    input: Schemas.UntagResourceRequest,
+    output: Schemas.UntagResourceResponse,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.ConcurrentAccessException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ResourceNotFoundException,
+      snsErrors.StaleTagException,
+      snsErrors.TagLimitExceededException,
+      snsErrors.TagPolicyException,
+    ],
+  } as const);
+  const verifySMSSandboxPhoneNumberOperation = queryOperation({
+    name: "VerifySMSSandboxPhoneNumber",
+    input: Schemas.VerifySMSSandboxPhoneNumberInput,
+    output: Schemas.VerifySMSSandboxPhoneNumberResult,
+    errors: [
+      snsErrors.AuthorizationErrorException,
+      snsErrors.InternalErrorException,
+      snsErrors.InvalidParameterException,
+      snsErrors.ResourceNotFoundException,
+      snsErrors.ThrottledException,
+      snsErrors.VerificationException,
+    ],
+  } as const);
   return {
     /** Adds a statement to a topic's access control policy, granting access for the specified Amazon Web Services accounts to the specified actions. Success means AWS accepted the request. */
     addPermission: bindOperation(addPermissionOperation),

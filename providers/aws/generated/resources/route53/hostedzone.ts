@@ -39,6 +39,17 @@ const HostedZoneTag = Schema.Struct({
   identifier: "HostedZoneTag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<HostedZoneTag>;
+
+const ResourceInputItems = Schema.Array(HostedZoneTag)
+  .annotate({
+    description:
+      "Adds, edits, or deletes tags for a health check or a hosted zone.\n For information about using tags for cost allocation, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) in the *User Guide*.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface VPC {
   readonly VPCRegion: string;
   readonly VPCId:
@@ -197,8 +208,8 @@ const QueryLoggingConfig_1 = Schema.Struct({
 });
 
 export interface AWSHostedZoneProps {
-  readonly HostedZoneTags?: ReadonlyArray<HostedZoneTag>;
-  readonly VPCs?: ReadonlyArray<VPC>;
+  readonly HostedZoneTags?: ResourceInputItems;
+  readonly VPCs?: globalThis.ReadonlyArray<VPC>;
   readonly HostedZoneFeatures?: HostedZoneFeatures;
   readonly HostedZoneConfig?: HostedZoneConfig;
   readonly QueryLoggingConfig?: QueryLoggingConfig;
@@ -220,18 +231,7 @@ export const AWSHostedZoneResourceSchema = ResourceSchemaAnnotationSchema.make({
 
 export const AWSHostedZonePropsSchema = annotateResourceSchema(
   Schema.Struct({
-    HostedZoneTags: Schema.optionalKey(
-      Schema.Array(HostedZoneTag)
-        .annotate({
-          description:
-            "Adds, edits, or deletes tags for a health check or a hosted zone.\n For information about using tags for cost allocation, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) in the *User Guide*.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    HostedZoneTags: Schema.optionalKey(ResourceInputItems),
     VPCs: Schema.optionalKey(
       Schema.Array(VPC)
         .annotate({
@@ -263,7 +263,7 @@ export const AWSHostedZonePropsSchema = annotateResourceSchema(
 
 export interface AWSHostedZoneOutputs {
   readonly Id?: string;
-  readonly NameServers?: ReadonlyArray<string>;
+  readonly NameServers?: globalThis.ReadonlyArray<string>;
 }
 
 export const AWSHostedZoneOutputsSchema = Schema.Struct({
@@ -274,8 +274,8 @@ export const AWSHostedZoneOutputsSchema = Schema.Struct({
 });
 
 export interface AWSHostedZoneRequest {
-  readonly HostedZoneTags?: ReadonlyArray<HostedZoneTag>;
-  readonly VPCs?: ReadonlyArray<VPC_1>;
+  readonly HostedZoneTags?: ResourceInputItems;
+  readonly VPCs?: globalThis.ReadonlyArray<VPC_1>;
   readonly HostedZoneFeatures?: HostedZoneFeatures;
   readonly HostedZoneConfig?: HostedZoneConfig;
   readonly QueryLoggingConfig?: QueryLoggingConfig_1;
@@ -283,16 +283,7 @@ export interface AWSHostedZoneRequest {
 }
 
 export const AWSHostedZoneRequestSchema = Schema.Struct({
-  HostedZoneTags: Schema.optionalKey(
-    Schema.Array(HostedZoneTag)
-      .annotate({
-        description:
-          "Adds, edits, or deletes tags for a health check or a hosted zone.\n For information about using tags for cost allocation, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) in the *User Guide*.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  HostedZoneTags: Schema.optionalKey(ResourceInputItems),
   VPCs: Schema.optionalKey(
     Schema.Array(VPC_1)
       .annotate({

@@ -12,7 +12,7 @@ import {
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
 interface PushSync {
-  readonly ApplicationArns?: ReadonlyArray<string>;
+  readonly ApplicationArns?: globalThis.ReadonlyArray<string>;
   readonly RoleArn?: string;
 }
 
@@ -97,6 +97,28 @@ const CognitoStreams = Schema.Struct({
   RoleArn: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "CognitoStreams" });
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+);
+
+interface ResourceInputProperties_1 {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+);
+
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String);
+
 interface Tag {
   readonly Key: string;
   readonly Value: string;
@@ -136,6 +158,16 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_1 = Schema.Array(Tag)
+  .annotate({
+    description: "An array of key-value pairs to apply to this resource.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface CognitoIdentityProvider_1 {
   readonly ServerSideTokenCheck?: boolean;
   readonly ProviderName: string;
@@ -150,19 +182,15 @@ const CognitoIdentityProvider_1 = Schema.Struct({
 
 export interface AWSIdentityPoolProps {
   readonly PushSync?: PushSync;
-  readonly CognitoIdentityProviders?: ReadonlyArray<CognitoIdentityProvider>;
+  readonly CognitoIdentityProviders?: globalThis.ReadonlyArray<CognitoIdentityProvider>;
   readonly DeveloperProviderName?: string;
   readonly CognitoStreams?: CognitoStreams;
-  readonly SupportedLoginProviders?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly CognitoEvents?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly SupportedLoginProviders?: ResourceInputProperties;
+  readonly CognitoEvents?: ResourceInputProperties_1;
   readonly IdentityPoolName?: string;
   readonly AllowUnauthenticatedIdentities: boolean;
-  readonly SamlProviderARNs?: ReadonlyArray<string>;
-  readonly OpenIdConnectProviderARNs?: ReadonlyArray<
+  readonly SamlProviderARNs?: ResourceInputItems;
+  readonly OpenIdConnectProviderARNs?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "iam";
@@ -171,7 +199,7 @@ export interface AWSIdentityPoolProps {
     | string
   >;
   readonly AllowClassicFlow?: boolean;
-  readonly IdentityPoolTags?: ReadonlyArray<Tag>;
+  readonly IdentityPoolTags?: ResourceInputItems_1;
 }
 
 export const AWSIdentityPoolResourceSchema =
@@ -192,21 +220,11 @@ export const AWSIdentityPoolPropsSchema = annotateResourceSchema(
     ),
     DeveloperProviderName: Schema.optionalKey(Schema.String),
     CognitoStreams: Schema.optionalKey(CognitoStreams),
-    SupportedLoginProviders: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ),
-    CognitoEvents: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ),
+    SupportedLoginProviders: Schema.optionalKey(ResourceInputProperties),
+    CognitoEvents: Schema.optionalKey(ResourceInputProperties_1),
     IdentityPoolName: Schema.optionalKey(Schema.String),
     AllowUnauthenticatedIdentities: Schema.Boolean,
-    SamlProviderARNs: Schema.optionalKey(Schema.Array(Schema.String)),
+    SamlProviderARNs: Schema.optionalKey(ResourceInputItems),
     OpenIdConnectProviderARNs: Schema.optionalKey(
       Schema.Array(
         Schema.Union([
@@ -233,17 +251,7 @@ export const AWSIdentityPoolPropsSchema = annotateResourceSchema(
       ),
     ),
     AllowClassicFlow: Schema.optionalKey(Schema.Boolean),
-    IdentityPoolTags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description: "An array of key-value pairs to apply to this resource.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    IdentityPoolTags: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSIdentityPoolResourceSchema,
 );
@@ -260,21 +268,17 @@ export const AWSIdentityPoolOutputsSchema = Schema.Struct({
 
 export interface AWSIdentityPoolRequest {
   readonly PushSync?: PushSync;
-  readonly CognitoIdentityProviders?: ReadonlyArray<CognitoIdentityProvider_1>;
+  readonly CognitoIdentityProviders?: globalThis.ReadonlyArray<CognitoIdentityProvider_1>;
   readonly DeveloperProviderName?: string;
   readonly CognitoStreams?: CognitoStreams;
-  readonly SupportedLoginProviders?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly CognitoEvents?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly SupportedLoginProviders?: ResourceInputProperties;
+  readonly CognitoEvents?: ResourceInputProperties_1;
   readonly IdentityPoolName?: string;
   readonly AllowUnauthenticatedIdentities: boolean;
-  readonly SamlProviderARNs?: ReadonlyArray<string>;
-  readonly OpenIdConnectProviderARNs?: ReadonlyArray<string>;
+  readonly SamlProviderARNs?: ResourceInputItems;
+  readonly OpenIdConnectProviderARNs?: globalThis.ReadonlyArray<string>;
   readonly AllowClassicFlow?: boolean;
-  readonly IdentityPoolTags?: ReadonlyArray<Tag>;
+  readonly IdentityPoolTags?: ResourceInputItems_1;
 }
 
 export const AWSIdentityPoolRequestSchema = Schema.Struct({
@@ -284,32 +288,14 @@ export const AWSIdentityPoolRequestSchema = Schema.Struct({
   ),
   DeveloperProviderName: Schema.optionalKey(Schema.String),
   CognitoStreams: Schema.optionalKey(CognitoStreams),
-  SupportedLoginProviders: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ),
-  CognitoEvents: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ),
+  SupportedLoginProviders: Schema.optionalKey(ResourceInputProperties),
+  CognitoEvents: Schema.optionalKey(ResourceInputProperties_1),
   IdentityPoolName: Schema.optionalKey(Schema.String),
   AllowUnauthenticatedIdentities: Schema.Boolean,
-  SamlProviderARNs: Schema.optionalKey(Schema.Array(Schema.String)),
+  SamlProviderARNs: Schema.optionalKey(ResourceInputItems),
   OpenIdConnectProviderARNs: Schema.optionalKey(Schema.Array(Schema.String)),
   AllowClassicFlow: Schema.optionalKey(Schema.Boolean),
-  IdentityPoolTags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description: "An array of key-value pairs to apply to this resource.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  IdentityPoolTags: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**

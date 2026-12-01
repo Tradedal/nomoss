@@ -11,12 +11,22 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The schema for the model. For application/json models, this should be JSON schema draft 4 model.",
+});
+
 export interface AWSModelProps {
   readonly Description?: string;
   readonly ContentType?: string;
-  readonly Schema: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly Schema: ResourceInputProperties;
   readonly ApiId:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -51,13 +61,7 @@ export const AWSModelPropsSchema = annotateResourceSchema(
           'The content-type for the model, for example, "application/json".',
       }),
     ),
-    Schema: Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The schema for the model. For application/json models, this should be JSON schema draft 4 model.",
-    }),
+    Schema: ResourceInputProperties,
     ApiId: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -97,9 +101,7 @@ export const AWSModelOutputsSchema = Schema.Struct({
 export interface AWSModelRequest {
   readonly Description?: string;
   readonly ContentType?: string;
-  readonly Schema: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly Schema: ResourceInputProperties;
   readonly ApiId: string;
   readonly Name: string;
 }
@@ -114,13 +116,7 @@ export const AWSModelRequestSchema = Schema.Struct({
         'The content-type for the model, for example, "application/json".',
     }),
   ),
-  Schema: Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ).annotate({
-    description:
-      "The schema for the model. For application/json models, this should be JSON schema draft 4 model.",
-  }),
+  Schema: ResourceInputProperties,
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
   Name: Schema.String.annotate({ description: "The name of the model." }),
 });

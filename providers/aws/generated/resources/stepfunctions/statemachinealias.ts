@@ -47,12 +47,37 @@ const RoutingConfigurationVersion = Schema.Struct({
     ),
 }).annotate({ identifier: "RoutingConfigurationVersion" });
 
+type RoutingConfiguration =
+  globalThis.ReadonlyArray<RoutingConfigurationVersion>;
+
+const RoutingConfiguration = Schema.Array(RoutingConfigurationVersion)
+  .annotate({
+    description:
+      "The routing configuration of the alias. One or two versions can be mapped to an alias to split StartExecution requests of the same state machine.",
+  })
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(2).annotate({
+      expected: "a value with a length of at most 2",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({
+      expected: "an array with unique items",
+      identifier: "RoutingConfiguration",
+    }),
+  );
+
 interface DeploymentPreference {
   readonly StateMachineVersionArn: string;
   readonly Type: "LINEAR" | "ALL_AT_ONCE" | "CANARY";
   readonly Percentage?: number;
   readonly Interval?: number;
-  readonly Alarms?: ReadonlyArray<string>;
+  readonly Alarms?: globalThis.ReadonlyArray<string>;
 }
 
 const DeploymentPreference = Schema.Struct({
@@ -137,31 +162,7 @@ const DeploymentPreference = Schema.Struct({
   identifier: "DeploymentPreference",
 });
 
-type RoutingConfiguration = ReadonlyArray<RoutingConfigurationVersion>;
-
-const RoutingConfiguration = Schema.Array(RoutingConfigurationVersion)
-  .annotate({
-    description:
-      "The routing configuration of the alias. One or two versions can be mapped to an alias to split StartExecution requests of the same state machine.",
-  })
-  .check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-  .check(
-    Schema.isMaxLength(2).annotate({
-      expected: "a value with a length of at most 2",
-    }),
-  )
-  .check(
-    Schema.isUnique().annotate({
-      expected: "an array with unique items",
-      identifier: "RoutingConfiguration",
-    }),
-  );
-
-export interface AWSStateMachineAliasProps {
+interface ResourceInputProperties {
   readonly StateMachineArn?: string;
   readonly Name?: string;
   readonly Description?: string;
@@ -169,96 +170,7 @@ export interface AWSStateMachineAliasProps {
   readonly DeploymentPreference?: DeploymentPreference;
 }
 
-export const AWSStateMachineAliasResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "stepfunctions",
-    resource: "statemachinealias",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["Name"]],
-    },
-    primaryIdentifier: ["/properties/Arn"],
-  });
-
-export const AWSStateMachineAliasPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    StateMachineArn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    ),
-    Name: Schema.optionalKey(
-      Schema.String.annotate({ description: "The alias name." })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(80).annotate({
-            expected: "a string with at most 80 code points",
-          }),
-        ),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "An optional description of the alias.",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        ),
-    ),
-    RoutingConfiguration: Schema.optionalKey(RoutingConfiguration),
-    DeploymentPreference: Schema.optionalKey(DeploymentPreference),
-  }),
-  AWSStateMachineAliasResourceSchema,
-);
-
-export interface AWSStateMachineAliasOutputs {
-  readonly Arn?: string;
-}
-
-export const AWSStateMachineAliasOutputsSchema = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.annotate({ description: "The ARN of the alias." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-  ),
-});
-
-export interface AWSStateMachineAliasRequest {
-  readonly StateMachineArn?: string;
-  readonly Name?: string;
-  readonly Description?: string;
-  readonly RoutingConfiguration?: RoutingConfiguration;
-  readonly DeploymentPreference?: DeploymentPreference;
-}
-
-export const AWSStateMachineAliasRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   StateMachineArn: Schema.optionalKey(
     Schema.String.check(
       Schema.isMinLength(1).annotate({
@@ -301,6 +213,51 @@ export const AWSStateMachineAliasRequestSchema = Schema.Struct({
   RoutingConfiguration: Schema.optionalKey(RoutingConfiguration),
   DeploymentPreference: Schema.optionalKey(DeploymentPreference),
 });
+
+export type AWSStateMachineAliasProps = ResourceInputProperties;
+
+export const AWSStateMachineAliasResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "stepfunctions",
+    resource: "statemachinealias",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["Name"]],
+    },
+    primaryIdentifier: ["/properties/Arn"],
+  });
+
+export const AWSStateMachineAliasPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSStateMachineAliasResourceSchema,
+);
+
+export interface AWSStateMachineAliasOutputs {
+  readonly Arn?: string;
+}
+
+export const AWSStateMachineAliasOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.annotate({ description: "The ARN of the alias." })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+  ),
+});
+
+export type AWSStateMachineAliasRequest = ResourceInputProperties;
+
+export const AWSStateMachineAliasRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSStateMachineAliasRelationshipIssues array lists inputs that can use several outputs

@@ -72,13 +72,9 @@ Effect.gen(function* () {
       moduleDirectory,
       path.resolve("src/core/resource/resourceOutputBinding.js"),
     );
-    const resourceOperationModule = path.relative(
-      moduleDirectory,
-      path.resolve("providers/aws/management/resourceOperation.js"),
-    );
 
     return declarations
-      .renderResource(resource, bindingModule, resourceOperationModule)
+      .renderResource(resource, bindingModule)
       .pipe(Effect.map((source) => ({ outputPath, source })));
   }).pipe(Effect.withSpan("codegen.typescript.emitDeclarations"));
 

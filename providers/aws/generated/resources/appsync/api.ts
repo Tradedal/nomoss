@@ -133,6 +133,45 @@ const LambdaAuthorizerConfig = Schema.Struct({
   identifier: "LambdaAuthorizerConfig",
 });
 
+interface AuthProvider {
+  readonly AuthType: AuthenticationType;
+  readonly OpenIDConnectConfig?: OpenIDConnectConfig;
+  readonly CognitoConfig?: CognitoConfig;
+  readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig;
+}
+
+const AuthProvider = Schema.Struct({
+  AuthType: AuthenticationType,
+  OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),
+  CognitoConfig: Schema.optionalKey(CognitoConfig),
+  LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig),
+}).annotate({
+  description: "An auth provider for the AppSync API.",
+  identifier: "AuthProvider",
+});
+
+type AuthProviders = globalThis.ReadonlyArray<AuthProvider>;
+
+const AuthProviders = Schema.Array(AuthProvider).annotate({
+  description: "A list of auth providers for the AppSync API.",
+  identifier: "AuthProviders",
+});
+
+interface AuthMode {
+  readonly AuthType?: AuthenticationType;
+}
+
+const AuthMode = Schema.Struct({
+  AuthType: Schema.optionalKey(AuthenticationType),
+}).annotate({ description: "An auth mode.", identifier: "AuthMode" });
+
+type AuthModes = globalThis.ReadonlyArray<AuthMode>;
+
+const AuthModes = Schema.Array(AuthMode).annotate({
+  description: "A list of auth modes for the AppSync API.",
+  identifier: "AuthModes",
+});
+
 type EventLogLevel = "NONE" | "ERROR" | "ALL" | "INFO" | "DEBUG";
 
 const EventLogLevel = Schema.Literals([
@@ -144,6 +183,38 @@ const EventLogLevel = Schema.Literals([
 ]).annotate({
   description: "Logging level for the AppSync API.",
   identifier: "EventLogLevel",
+});
+
+interface EventLogConfig {
+  readonly LogLevel: EventLogLevel;
+  readonly CloudWatchLogsRoleArn: string;
+}
+
+const EventLogConfig = Schema.Struct({
+  LogLevel: EventLogLevel,
+  CloudWatchLogsRoleArn: Schema.String,
+}).annotate({
+  description: "The log config for the AppSync API.",
+  identifier: "EventLogConfig",
+});
+
+interface EventConfig {
+  readonly AuthProviders: AuthProviders;
+  readonly ConnectionAuthModes: AuthModes;
+  readonly DefaultPublishAuthModes: AuthModes;
+  readonly DefaultSubscribeAuthModes: AuthModes;
+  readonly LogConfig?: EventLogConfig;
+}
+
+const EventConfig = Schema.Struct({
+  AuthProviders: AuthProviders,
+  ConnectionAuthModes: AuthModes,
+  DefaultPublishAuthModes: AuthModes,
+  DefaultSubscribeAuthModes: AuthModes,
+  LogConfig: Schema.optionalKey(EventLogConfig),
+}).annotate({
+  description: "The configuration for an Event Api",
+  identifier: "EventConfig",
 });
 
 interface Tag {
@@ -200,58 +271,7 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-interface DnsMap {
-  readonly Realtime?: string;
-  readonly Http?: string;
-}
-
-const DnsMap = Schema.Struct({
-  Realtime: Schema.optionalKey(Schema.String),
-  Http: Schema.optionalKey(Schema.String),
-}).annotate({
-  description: "A map of DNS names for the AppSync API.",
-  identifier: "DnsMap",
-});
-
-interface AuthMode {
-  readonly AuthType?: AuthenticationType;
-}
-
-const AuthMode = Schema.Struct({
-  AuthType: Schema.optionalKey(AuthenticationType),
-}).annotate({ description: "An auth mode.", identifier: "AuthMode" });
-
-interface AuthProvider {
-  readonly AuthType: AuthenticationType;
-  readonly OpenIDConnectConfig?: OpenIDConnectConfig;
-  readonly CognitoConfig?: CognitoConfig;
-  readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig;
-}
-
-const AuthProvider = Schema.Struct({
-  AuthType: AuthenticationType,
-  OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),
-  CognitoConfig: Schema.optionalKey(CognitoConfig),
-  LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig),
-}).annotate({
-  description: "An auth provider for the AppSync API.",
-  identifier: "AuthProvider",
-});
-
-interface EventLogConfig {
-  readonly LogLevel: EventLogLevel;
-  readonly CloudWatchLogsRoleArn: string;
-}
-
-const EventLogConfig = Schema.Struct({
-  LogLevel: EventLogLevel,
-  CloudWatchLogsRoleArn: Schema.String,
-}).annotate({
-  description: "The log config for the AppSync API.",
-  identifier: "EventLogConfig",
-});
-
-type Tags = ReadonlyArray<Tag>;
+type Tags = globalThis.ReadonlyArray<Tag>;
 
 const Tags = Schema.Array(Tag)
   .annotate({
@@ -265,45 +285,34 @@ const Tags = Schema.Array(Tag)
     }),
   );
 
-type AuthModes = ReadonlyArray<AuthMode>;
-
-const AuthModes = Schema.Array(AuthMode).annotate({
-  description: "A list of auth modes for the AppSync API.",
-  identifier: "AuthModes",
-});
-
-type AuthProviders = ReadonlyArray<AuthProvider>;
-
-const AuthProviders = Schema.Array(AuthProvider).annotate({
-  description: "A list of auth providers for the AppSync API.",
-  identifier: "AuthProviders",
-});
-
-interface EventConfig {
-  readonly AuthProviders: AuthProviders;
-  readonly ConnectionAuthModes: AuthModes;
-  readonly DefaultPublishAuthModes: AuthModes;
-  readonly DefaultSubscribeAuthModes: AuthModes;
-  readonly LogConfig?: EventLogConfig;
-}
-
-const EventConfig = Schema.Struct({
-  AuthProviders: AuthProviders,
-  ConnectionAuthModes: AuthModes,
-  DefaultPublishAuthModes: AuthModes,
-  DefaultSubscribeAuthModes: AuthModes,
-  LogConfig: Schema.optionalKey(EventLogConfig),
-}).annotate({
-  description: "The configuration for an Event Api",
-  identifier: "EventConfig",
-});
-
-export interface AWSApiProps {
+interface ResourceInputProperties {
   readonly Name: ApiName;
   readonly OwnerContact?: OwnerContact;
   readonly EventConfig?: EventConfig;
   readonly Tags?: Tags;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  Name: ApiName,
+  OwnerContact: Schema.optionalKey(OwnerContact),
+  EventConfig: Schema.optionalKey(EventConfig),
+  Tags: Schema.optionalKey(Tags),
+});
+
+interface DnsMap {
+  readonly Realtime?: string;
+  readonly Http?: string;
+}
+
+const DnsMap = Schema.Struct({
+  Realtime: Schema.optionalKey(Schema.String),
+  Http: Schema.optionalKey(Schema.String),
+}).annotate({
+  description: "A map of DNS names for the AppSync API.",
+  identifier: "DnsMap",
+});
+
+export type AWSApiProps = ResourceInputProperties;
 
 export const AWSApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -315,12 +324,7 @@ export const AWSApiResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSApiPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Name: ApiName,
-    OwnerContact: Schema.optionalKey(OwnerContact),
-    EventConfig: Schema.optionalKey(EventConfig),
-    Tags: Schema.optionalKey(Tags),
-  }),
+  ResourceInputProperties,
   AWSApiResourceSchema,
 );
 
@@ -345,19 +349,9 @@ export const AWSApiOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSApiRequest {
-  readonly Name: ApiName;
-  readonly OwnerContact?: OwnerContact;
-  readonly EventConfig?: EventConfig;
-  readonly Tags?: Tags;
-}
+export type AWSApiRequest = ResourceInputProperties;
 
-export const AWSApiRequestSchema = Schema.Struct({
-  Name: ApiName,
-  OwnerContact: Schema.optionalKey(OwnerContact),
-  EventConfig: Schema.optionalKey(EventConfig),
-  Tags: Schema.optionalKey(Tags),
-});
+export const AWSApiRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSApiRelationshipIssues array lists inputs that can use several outputs

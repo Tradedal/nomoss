@@ -11,12 +11,25 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | "ipv4"
+  | "ipv6"
+  | "dualstack"
+  | "not-specified";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "ipv4",
+  "ipv6",
+  "dualstack",
+  "not-specified",
+]).annotate({ description: "The supported IP address types." });
+
 interface DnsOptionsSpecification {
   readonly PrivateDnsOnlyForInboundResolverEndpoint?:
     | "OnlyInboundResolver"
     | "AllResolvers"
     | "NotSpecified";
-  readonly PrivateDnsSpecifiedDomains?: ReadonlyArray<string>;
+  readonly PrivateDnsSpecifiedDomains?: globalThis.ReadonlyArray<string>;
   readonly DnsRecordIpType?:
     | "ipv4"
     | "ipv6"
@@ -93,6 +106,47 @@ const DnsOptionsSpecification = Schema.Struct({
   identifier: "DnsOptionsSpecification",
 });
 
+type ResourceInputAlternatives_1 = string | string | string;
+
+const ResourceInputAlternatives_1 = Schema.Union([
+  Schema.String,
+  Schema.String,
+  Schema.String,
+]);
+
+type ResourceInputAlternatives_2 =
+  | string
+  | {
+      readonly [x: string]: Schema.Json;
+    };
+
+const ResourceInputAlternatives_2 = Schema.Union([
+  Schema.String,
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+]).annotate({
+  description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
+ For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
+ \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
+});
+
+type ResourceInputAlternatives_3 =
+  | "Interface"
+  | "Gateway"
+  | "GatewayLoadBalancer"
+  | "ServiceNetwork"
+  | "Resource";
+
+const ResourceInputAlternatives_3 = Schema.Literals([
+  "Interface",
+  "Gateway",
+  "GatewayLoadBalancer",
+  "ServiceNetwork",
+  "Resource",
+]).annotate({ description: "The type of endpoint.\n Default: Gateway" });
+
 interface Tag {
   readonly Value: string;
   readonly Key: string;
@@ -109,23 +163,27 @@ const Tag = Schema.Struct({
   }),
 }).annotate({ description: "Describes a tag.", identifier: "Tag" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description: "The tags to associate with the endpoint.",
+});
+
 export interface AWSVPCEndpointProps {
   readonly PrivateDnsEnabled?: boolean;
-  readonly IpAddressType?: "ipv4" | "ipv6" | "dualstack" | "not-specified";
+  readonly IpAddressType?: ResourceInputAlternatives;
   readonly ServiceRegion?: string;
   readonly DnsOptions?: DnsOptionsSpecification;
   readonly ResourceConfigurationArn?: string;
-  readonly SecurityGroupIds?: ReadonlyArray<
+  readonly SecurityGroupIds?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
         readonly resource: "vpc";
       }>
-    | string
-    | string
-    | string
+    | ResourceInputAlternatives_1
   >;
-  readonly SubnetIds?: ReadonlyArray<
+  readonly SubnetIds?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -141,7 +199,7 @@ export interface AWSVPCEndpointProps {
         readonly resource: "vpc";
       }>
     | string;
-  readonly RouteTableIds?: ReadonlyArray<
+  readonly RouteTableIds?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -150,18 +208,9 @@ export interface AWSVPCEndpointProps {
     | string
   >;
   readonly ServiceName?: string;
-  readonly PolicyDocument?:
-    | string
-    | {
-        readonly [x: string]: Schema.Json;
-      };
-  readonly VpcEndpointType?:
-    | "Interface"
-    | "Gateway"
-    | "GatewayLoadBalancer"
-    | "ServiceNetwork"
-    | "Resource";
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly PolicyDocument?: ResourceInputAlternatives_2;
+  readonly VpcEndpointType?: ResourceInputAlternatives_3;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSVPCEndpointResourceSchema = ResourceSchemaAnnotationSchema.make(
@@ -196,11 +245,7 @@ export const AWSVPCEndpointPropsSchema = annotateResourceSchema(
           "Indicate whether to associate a private hosted zone with the specified VPC. The private hosted zone contains a record set for the default public DNS name for the service for the Region (for example, ``kinesis.us-east-1.amazonaws.com``), which resolves to the private IP addresses of the endpoint network interfaces in the VPC. This enables you to make requests to the default public DNS name for the service instead of the public DNS names that are automatically generated by the VPC endpoint service.\n To use a private hosted zone, you must set the following VPC attributes to ``true``: ``enableDnsHostnames`` and ``enableDnsSupport``.\n This property is supported only for interface endpoints.\n Default: ``false``",
       }),
     ),
-    IpAddressType: Schema.optionalKey(
-      Schema.Literals(["ipv4", "ipv6", "dualstack", "not-specified"]).annotate({
-        description: "The supported IP address types.",
-      }),
-    ),
+    IpAddressType: Schema.optionalKey(ResourceInputAlternatives),
     ServiceRegion: Schema.optionalKey(
       Schema.String.annotate({ description: "Describes a Region." }),
     ),
@@ -232,7 +277,7 @@ export const AWSVPCEndpointPropsSchema = annotateResourceSchema(
               },
             ).annotate({ expected: "ResourceEntity" }),
           ]),
-          Schema.Union([Schema.String, Schema.String, Schema.String]),
+          ResourceInputAlternatives_1,
         ]),
       )
         .annotate({
@@ -344,41 +389,17 @@ export const AWSVPCEndpointPropsSchema = annotateResourceSchema(
         description: "The name of the endpoint service.",
       }),
     ),
-    PolicyDocument: Schema.optionalKey(
-      Schema.Union([
-        Schema.String,
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ]).annotate({
-        description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
- For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
- \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
-      }),
-    ),
-    VpcEndpointType: Schema.optionalKey(
-      Schema.Literals([
-        "Interface",
-        "Gateway",
-        "GatewayLoadBalancer",
-        "ServiceNetwork",
-        "Resource",
-      ]).annotate({ description: "The type of endpoint.\n Default: Gateway" }),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "The tags to associate with the endpoint.",
-      }),
-    ),
+    PolicyDocument: Schema.optionalKey(ResourceInputAlternatives_2),
+    VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_3),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSVPCEndpointResourceSchema,
 );
 
 export interface AWSVPCEndpointOutputs {
-  readonly NetworkInterfaceIds?: ReadonlyArray<string>;
+  readonly NetworkInterfaceIds?: globalThis.ReadonlyArray<string>;
   readonly CreationTimestamp?: string;
-  readonly DnsEntries?: ReadonlyArray<string>;
+  readonly DnsEntries?: globalThis.ReadonlyArray<string>;
   readonly Id?: string;
 }
 
@@ -397,28 +418,19 @@ export const AWSVPCEndpointOutputsSchema = Schema.Struct({
 
 export interface AWSVPCEndpointRequest {
   readonly PrivateDnsEnabled?: boolean;
-  readonly IpAddressType?: "ipv4" | "ipv6" | "dualstack" | "not-specified";
+  readonly IpAddressType?: ResourceInputAlternatives;
   readonly ServiceRegion?: string;
   readonly DnsOptions?: DnsOptionsSpecification;
   readonly ResourceConfigurationArn?: string;
-  readonly SecurityGroupIds?: ReadonlyArray<string | string | string>;
-  readonly SubnetIds?: ReadonlyArray<string>;
+  readonly SecurityGroupIds?: globalThis.ReadonlyArray<ResourceInputAlternatives_1>;
+  readonly SubnetIds?: globalThis.ReadonlyArray<string>;
   readonly ServiceNetworkArn?: string;
   readonly VpcId: string;
-  readonly RouteTableIds?: ReadonlyArray<string>;
+  readonly RouteTableIds?: globalThis.ReadonlyArray<string>;
   readonly ServiceName?: string;
-  readonly PolicyDocument?:
-    | string
-    | {
-        readonly [x: string]: Schema.Json;
-      };
-  readonly VpcEndpointType?:
-    | "Interface"
-    | "Gateway"
-    | "GatewayLoadBalancer"
-    | "ServiceNetwork"
-    | "Resource";
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly PolicyDocument?: ResourceInputAlternatives_2;
+  readonly VpcEndpointType?: ResourceInputAlternatives_3;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSVPCEndpointRequestSchema = Schema.Struct({
@@ -428,11 +440,7 @@ export const AWSVPCEndpointRequestSchema = Schema.Struct({
         "Indicate whether to associate a private hosted zone with the specified VPC. The private hosted zone contains a record set for the default public DNS name for the service for the Region (for example, ``kinesis.us-east-1.amazonaws.com``), which resolves to the private IP addresses of the endpoint network interfaces in the VPC. This enables you to make requests to the default public DNS name for the service instead of the public DNS names that are automatically generated by the VPC endpoint service.\n To use a private hosted zone, you must set the following VPC attributes to ``true``: ``enableDnsHostnames`` and ``enableDnsSupport``.\n This property is supported only for interface endpoints.\n Default: ``false``",
     }),
   ),
-  IpAddressType: Schema.optionalKey(
-    Schema.Literals(["ipv4", "ipv6", "dualstack", "not-specified"]).annotate({
-      description: "The supported IP address types.",
-    }),
-  ),
+  IpAddressType: Schema.optionalKey(ResourceInputAlternatives),
   ServiceRegion: Schema.optionalKey(
     Schema.String.annotate({ description: "Describes a Region." }),
   ),
@@ -444,7 +452,7 @@ export const AWSVPCEndpointRequestSchema = Schema.Struct({
     }),
   ),
   SecurityGroupIds: Schema.optionalKey(
-    Schema.Array(Schema.Union([Schema.String, Schema.String, Schema.String]))
+    Schema.Array(ResourceInputAlternatives_1)
       .annotate({
         description:
           "The IDs of the security groups to associate with the endpoint network interfaces. If this parameter is not specified, we use the default security group for the VPC. Security groups are supported only for interface endpoints.",
@@ -484,33 +492,9 @@ export const AWSVPCEndpointRequestSchema = Schema.Struct({
       description: "The name of the endpoint service.",
     }),
   ),
-  PolicyDocument: Schema.optionalKey(
-    Schema.Union([
-      Schema.String,
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ]).annotate({
-      description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
- For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
- \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
-    }),
-  ),
-  VpcEndpointType: Schema.optionalKey(
-    Schema.Literals([
-      "Interface",
-      "Gateway",
-      "GatewayLoadBalancer",
-      "ServiceNetwork",
-      "Resource",
-    ]).annotate({ description: "The type of endpoint.\n Default: Gateway" }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "The tags to associate with the endpoint.",
-    }),
-  ),
+  PolicyDocument: Schema.optionalKey(ResourceInputAlternatives_2),
+  VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_3),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

@@ -20,11 +20,29 @@ const TagsEntry = Schema.Struct({
   Key: Schema.String,
 }).annotate({ identifier: "TagsEntry" });
 
-export interface AWSRegistryProps {
+interface ResourceInputProperties {
   readonly RegistryName?: string;
   readonly Description?: string;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
+  readonly Tags?: globalThis.ReadonlyArray<TagsEntry>;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  RegistryName: Schema.optionalKey(
+    Schema.String.annotate({ description: "The name of the schema registry." }),
+  ),
+  Description: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "A description of the registry to be created.",
+    }),
+  ),
+  Tags: Schema.optionalKey(
+    Schema.Array(TagsEntry).annotate({
+      description: "Tags associated with the resource.",
+    }),
+  ),
+});
+
+export type AWSRegistryProps = ResourceInputProperties;
 
 export const AWSRegistryResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -40,23 +58,7 @@ export const AWSRegistryResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSRegistryPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    RegistryName: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "The name of the schema registry.",
-      }),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "A description of the registry to be created.",
-      }),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(TagsEntry).annotate({
-        description: "Tags associated with the resource.",
-      }),
-    ),
-  }),
+  ResourceInputProperties,
   AWSRegistryResourceSchema,
 );
 
@@ -70,27 +72,9 @@ export const AWSRegistryOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSRegistryRequest {
-  readonly RegistryName?: string;
-  readonly Description?: string;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
-}
+export type AWSRegistryRequest = ResourceInputProperties;
 
-export const AWSRegistryRequestSchema = Schema.Struct({
-  RegistryName: Schema.optionalKey(
-    Schema.String.annotate({ description: "The name of the schema registry." }),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "A description of the registry to be created.",
-    }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(TagsEntry).annotate({
-      description: "Tags associated with the resource.",
-    }),
-  ),
-});
+export const AWSRegistryRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSRegistryRelationshipIssues array lists inputs that can use several outputs

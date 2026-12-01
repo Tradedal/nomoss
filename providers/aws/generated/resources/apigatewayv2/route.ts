@@ -1,6 +1,6 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-import { Effect, Schema } from "effect";
+import { Effect, Match, Schema, SchemaGetter } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
@@ -10,15 +10,42 @@ import {
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
-import { relationshipValueCodec } from "../../../management/resourceOperation.js";
+
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The request models for the route. Supported only for WebSocket APIs.",
+});
+
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String).annotate({
+  description: "The authorization scopes supported by this route.",
+});
+
+interface ResourceInputProperties_1 {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The request parameters for the route. Supported only for WebSocket APIs.",
+});
 
 export interface AWSRouteProps {
   readonly RouteResponseSelectionExpression?: string;
-  readonly RequestModels?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly RequestModels?: ResourceInputProperties;
   readonly OperationName?: string;
-  readonly AuthorizationScopes?: ReadonlyArray<string>;
+  readonly AuthorizationScopes?: ResourceInputItems;
   readonly ApiKeyRequired?: boolean;
   readonly RouteKey: string;
   readonly AuthorizationType?: string;
@@ -30,9 +57,7 @@ export interface AWSRouteProps {
         readonly resource: "api";
       }>
     | string;
-  readonly RequestParameters?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly RequestParameters?: ResourceInputProperties_1;
   readonly Target?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -70,25 +95,13 @@ export const AWSRoutePropsSchema = annotateResourceSchema(
           "The route response selection expression for the route. Supported only for WebSocket APIs.",
       }),
     ),
-    RequestModels: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "The request models for the route. Supported only for WebSocket APIs.",
-      }),
-    ),
+    RequestModels: Schema.optionalKey(ResourceInputProperties),
     OperationName: Schema.optionalKey(
       Schema.String.annotate({
         description: "The operation name for the route.",
       }),
     ),
-    AuthorizationScopes: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        description: "The authorization scopes supported by this route.",
-      }),
-    ),
+    AuthorizationScopes: Schema.optionalKey(ResourceInputItems),
     ApiKeyRequired: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -132,15 +145,7 @@ export const AWSRoutePropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({ description: "The API identifier." }),
     ]),
-    RequestParameters: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "The request parameters for the route. Supported only for WebSocket APIs.",
-      }),
-    ),
+    RequestParameters: Schema.optionalKey(ResourceInputProperties_1),
     Target: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -206,19 +211,15 @@ export const AWSRouteOutputsSchema = Schema.Struct({
 
 export interface AWSRouteRequest {
   readonly RouteResponseSelectionExpression?: string;
-  readonly RequestModels?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly RequestModels?: ResourceInputProperties;
   readonly OperationName?: string;
-  readonly AuthorizationScopes?: ReadonlyArray<string>;
+  readonly AuthorizationScopes?: ResourceInputItems;
   readonly ApiKeyRequired?: boolean;
   readonly RouteKey: string;
   readonly AuthorizationType?: string;
   readonly ModelSelectionExpression?: string;
   readonly ApiId: string;
-  readonly RequestParameters?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly RequestParameters?: ResourceInputProperties_1;
   readonly Target?: string;
   readonly AuthorizerId?: string;
 }
@@ -230,25 +231,13 @@ export const AWSRouteRequestSchema = Schema.Struct({
         "The route response selection expression for the route. Supported only for WebSocket APIs.",
     }),
   ),
-  RequestModels: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The request models for the route. Supported only for WebSocket APIs.",
-    }),
-  ),
+  RequestModels: Schema.optionalKey(ResourceInputProperties),
   OperationName: Schema.optionalKey(
     Schema.String.annotate({
       description: "The operation name for the route.",
     }),
   ),
-  AuthorizationScopes: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description: "The authorization scopes supported by this route.",
-    }),
-  ),
+  AuthorizationScopes: Schema.optionalKey(ResourceInputItems),
   ApiKeyRequired: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -272,15 +261,7 @@ export const AWSRouteRequestSchema = Schema.Struct({
     }),
   ),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
-  RequestParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The request parameters for the route. Supported only for WebSocket APIs.",
-    }),
-  ),
+  RequestParameters: Schema.optionalKey(ResourceInputProperties_1),
   Target: Schema.optionalKey(
     Schema.String.annotate({ description: "The target for the route." }),
   ),
@@ -298,7 +279,22 @@ export const AWSRouteRequestSchema = Schema.Struct({
  * declared relationship.
  */
 export const AWSRouteRelationshipValueCodecs = {
-  Target: relationshipValueCodec("integrations/"),
+  Target: Schema.String.pipe(
+    Schema.decodeTo(Schema.String, {
+      decode: SchemaGetter.transform((value) =>
+        Match.value(value.startsWith("integrations/")).pipe(
+          Match.when(true, () => value.substring(13)),
+          Match.orElse(() => value),
+        ),
+      ),
+      encode: SchemaGetter.transform((value) =>
+        Match.value(value.startsWith("integrations/")).pipe(
+          Match.when(true, () => value),
+          Match.orElse(() => "integrations/".concat(value)),
+        ),
+      ),
+    }),
+  ),
 };
 
 /**

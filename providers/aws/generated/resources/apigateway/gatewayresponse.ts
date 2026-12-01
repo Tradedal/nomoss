@@ -11,6 +11,32 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  Schema.String,
+).annotate({ description: "" });
+
+interface ResourceInputProperties_1 {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  Schema.String,
+).annotate({ description: "" });
+
 export interface AWSGatewayResponseProps {
   readonly RestApiId:
     | ResourceEntity<{
@@ -21,12 +47,8 @@ export interface AWSGatewayResponseProps {
     | string;
   readonly ResponseType: string;
   readonly StatusCode?: string;
-  readonly ResponseParameters?: {
-    readonly [x: string]: string;
-  };
-  readonly ResponseTemplates?: {
-    readonly [x: string]: string;
-  };
+  readonly ResponseParameters?: ResourceInputProperties;
+  readonly ResponseTemplates?: ResourceInputProperties_1;
 }
 
 export const AWSGatewayResponseResourceSchema =
@@ -68,26 +90,8 @@ export const AWSGatewayResponsePropsSchema = annotateResourceSchema(
     ]),
     ResponseType: Schema.String.annotate({ description: "" }),
     StatusCode: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-    ResponseParameters: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
-        Schema.String,
-      ).annotate({ description: "" }),
-    ),
-    ResponseTemplates: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
-        Schema.String,
-      ).annotate({ description: "" }),
-    ),
+    ResponseParameters: Schema.optionalKey(ResourceInputProperties),
+    ResponseTemplates: Schema.optionalKey(ResourceInputProperties_1),
   }),
   AWSGatewayResponseResourceSchema,
 );
@@ -104,38 +108,16 @@ export interface AWSGatewayResponseRequest {
   readonly RestApiId: string;
   readonly ResponseType: string;
   readonly StatusCode?: string;
-  readonly ResponseParameters?: {
-    readonly [x: string]: string;
-  };
-  readonly ResponseTemplates?: {
-    readonly [x: string]: string;
-  };
+  readonly ResponseParameters?: ResourceInputProperties;
+  readonly ResponseTemplates?: ResourceInputProperties_1;
 }
 
 export const AWSGatewayResponseRequestSchema = Schema.Struct({
   RestApiId: Schema.String.annotate({ description: "" }),
   ResponseType: Schema.String.annotate({ description: "" }),
   StatusCode: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-  ResponseParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
-  ResponseTemplates: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
+  ResponseParameters: Schema.optionalKey(ResourceInputProperties),
+  ResponseTemplates: Schema.optionalKey(ResourceInputProperties_1),
 });
 
 /**

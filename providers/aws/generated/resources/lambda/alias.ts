@@ -45,7 +45,7 @@ const VersionWeight = Schema.Struct({
 });
 
 interface AliasRoutingConfiguration {
-  readonly AdditionalVersionWeights?: ReadonlyArray<VersionWeight>;
+  readonly AdditionalVersionWeights?: globalThis.ReadonlyArray<VersionWeight>;
 }
 
 const AliasRoutingConfiguration = Schema.Struct({

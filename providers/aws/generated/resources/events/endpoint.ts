@@ -35,6 +35,14 @@ const HealthCheck = Schema.String.check(
     }),
   );
 
+interface Primary {
+  readonly HealthCheck: HealthCheck;
+}
+
+const Primary = Schema.Struct({ HealthCheck: HealthCheck }).annotate({
+  identifier: "Primary",
+});
+
 type Route = string;
 
 const Route = Schema.String.check(
@@ -54,10 +62,44 @@ const Route = Schema.String.check(
     }),
   );
 
+interface Secondary {
+  readonly Route: Route;
+}
+
+const Secondary = Schema.Struct({ Route: Route }).annotate({
+  identifier: "Secondary",
+});
+
+interface FailoverConfig {
+  readonly Primary: Primary;
+  readonly Secondary: Secondary;
+}
+
+const FailoverConfig = Schema.Struct({
+  Primary: Primary,
+  Secondary: Secondary,
+}).annotate({ identifier: "FailoverConfig" });
+
+interface RoutingConfig {
+  readonly FailoverConfig: FailoverConfig;
+}
+
+const RoutingConfig = Schema.Struct({
+  FailoverConfig: FailoverConfig,
+}).annotate({ identifier: "RoutingConfig" });
+
 type ReplicationState = "ENABLED" | "DISABLED";
 
 const ReplicationState = Schema.Literals(["ENABLED", "DISABLED"]).annotate({
   identifier: "ReplicationState",
+});
+
+interface ReplicationConfig {
+  readonly State: ReplicationState;
+}
+
+const ReplicationConfig = Schema.Struct({ State: ReplicationState }).annotate({
+  identifier: "ReplicationConfig",
 });
 
 type EventBusArn = string;
@@ -85,30 +127,6 @@ const EventBusArn = Schema.String.check(
     }),
   );
 
-interface Primary {
-  readonly HealthCheck: HealthCheck;
-}
-
-const Primary = Schema.Struct({ HealthCheck: HealthCheck }).annotate({
-  identifier: "Primary",
-});
-
-interface Secondary {
-  readonly Route: Route;
-}
-
-const Secondary = Schema.Struct({ Route: Route }).annotate({
-  identifier: "Secondary",
-});
-
-interface ReplicationConfig {
-  readonly State: ReplicationState;
-}
-
-const ReplicationConfig = Schema.Struct({ State: ReplicationState }).annotate({
-  identifier: "ReplicationConfig",
-});
-
 interface EndpointEventBus {
   readonly EventBusArn: EventBusArn;
 }
@@ -117,17 +135,7 @@ const EndpointEventBus = Schema.Struct({ EventBusArn: EventBusArn }).annotate({
   identifier: "EndpointEventBus",
 });
 
-interface FailoverConfig {
-  readonly Primary: Primary;
-  readonly Secondary: Secondary;
-}
-
-const FailoverConfig = Schema.Struct({
-  Primary: Primary,
-  Secondary: Secondary,
-}).annotate({ identifier: "FailoverConfig" });
-
-type EventBuses = ReadonlyArray<EndpointEventBus>;
+type EventBuses = globalThis.ReadonlyArray<EndpointEventBus>;
 
 const EventBuses = Schema.Array(EndpointEventBus)
   .check(
@@ -142,15 +150,7 @@ const EventBuses = Schema.Array(EndpointEventBus)
     }),
   );
 
-interface RoutingConfig {
-  readonly FailoverConfig: FailoverConfig;
-}
-
-const RoutingConfig = Schema.Struct({
-  FailoverConfig: FailoverConfig,
-}).annotate({ identifier: "RoutingConfig" });
-
-export interface AWSEndpointProps {
+interface ResourceInputProperties {
   readonly Name?: string;
   readonly RoleArn?: string;
   readonly Description?: string;
@@ -158,6 +158,67 @@ export interface AWSEndpointProps {
   readonly ReplicationConfig?: ReplicationConfig;
   readonly EventBuses: EventBuses;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  Name: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(64).annotate({
+          expected: "a string with at most 64 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("^[\\.\\-_A-Za-z0-9]+$", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp ^[\\.\\-_A-Za-z0-9]+$",
+        }),
+      ),
+  ),
+  RoleArn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp(
+            "^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
+            "u",
+          ),
+        ).annotate({
+          expected:
+            "a string matching the RegExp ^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
+        }),
+      ),
+  ),
+  Description: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMaxCodePoints(512).annotate({
+        expected: "a string with at most 512 code points",
+      }),
+    ).check(
+      Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
+        expected: "a string matching the RegExp .*",
+      }),
+    ),
+  ),
+  RoutingConfig: RoutingConfig,
+  ReplicationConfig: Schema.optionalKey(ReplicationConfig),
+  EventBuses: EventBuses,
+});
+
+export type AWSEndpointProps = ResourceInputProperties;
 
 export const AWSEndpointResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -173,64 +234,7 @@ export const AWSEndpointResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSEndpointPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Name: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[\\.\\-_A-Za-z0-9]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[\\.\\-_A-Za-z0-9]+$",
-          }),
-        ),
-    ),
-    RoleArn: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
-          }),
-        ),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMaxCodePoints(512).annotate({
-          expected: "a string with at most 512 code points",
-        }),
-      ).check(
-        Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-          expected: "a string matching the RegExp .*",
-        }),
-      ),
-    ),
-    RoutingConfig: RoutingConfig,
-    ReplicationConfig: Schema.optionalKey(ReplicationConfig),
-    EventBuses: EventBuses,
-  }),
+  ResourceInputProperties,
   AWSEndpointResourceSchema,
 );
 
@@ -361,73 +365,9 @@ export const AWSEndpointOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSEndpointRequest {
-  readonly Name?: string;
-  readonly RoleArn?: string;
-  readonly Description?: string;
-  readonly RoutingConfig: RoutingConfig;
-  readonly ReplicationConfig?: ReplicationConfig;
-  readonly EventBuses: EventBuses;
-}
+export type AWSEndpointRequest = ResourceInputProperties;
 
-export const AWSEndpointRequestSchema = Schema.Struct({
-  Name: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[\\.\\-_A-Za-z0-9]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[\\.\\-_A-Za-z0-9]+$",
-        }),
-      ),
-  ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@/-]+$",
-        }),
-      ),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
-    ).check(
-      Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-        expected: "a string matching the RegExp .*",
-      }),
-    ),
-  ),
-  RoutingConfig: RoutingConfig,
-  ReplicationConfig: Schema.optionalKey(ReplicationConfig),
-  EventBuses: EventBuses,
-});
+export const AWSEndpointRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSEndpointRelationshipIssues array lists inputs that can use several outputs

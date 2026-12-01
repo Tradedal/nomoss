@@ -282,6 +282,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
         schema: SchemaRepresentation.Representation,
         members: XmlMembers,
         project: boolean,
+        query: boolean,
       ): SchemaRepresentation.Representation =>
         Match.value(schema).pipe(
           Match.when(
@@ -308,8 +309,24 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                       xmlCodec(
                         field.type,
                         "awsXmlList",
-                        Option.toArray(
-                          Option.liftPredicate(item, () => flattened !== true),
+                        Match.value(query).pipe(
+                          Match.when(true, () => [
+                            Option.getOrNull(
+                              Option.liftPredicate(
+                                item,
+                                () => flattened !== true,
+                              ),
+                            ),
+                            true,
+                          ]),
+                          Match.orElse(() =>
+                            Option.toArray(
+                              Option.liftPredicate(
+                                item,
+                                () => flattened !== true,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -318,6 +335,9 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                         map.key,
                         map.value,
                         flattened === true,
+                        ...Option.toArray(
+                          Option.liftPredicate(true, () => query),
+                        ),
                       ]),
                     ),
                     Match.orElse(() => field.type),
@@ -326,6 +346,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   const namespaced = Option.fromUndefinedOr(
                     member?.namespace,
                   ).pipe(
+                    Option.filter(() => !query),
                     Option.map(({ uri, prefix }) =>
                       xmlCodec(type, "awsXmlNamespace", [
                         Struct.assign(
@@ -534,7 +555,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
 
               return Match.value(protocol).pipe(
                 Match.when("restJson1", () => restJsonRepresentation(schema)),
-                Match.when("restXml", () =>
+                Match.when(Match.is("restXml", "awsQuery"), (protocol) =>
                   Arr.findFirst(
                     Record.toEntries(traits),
                     ([key, { httpBlob, eventPayload }]) =>
@@ -557,7 +578,12 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                         Match.tag("Union", (union) =>
                           Struct.assign(union, {
                             types: Arr.map(union.types, (variant) =>
-                              xmlStructure(variant, traits, false),
+                              xmlStructure(
+                                variant,
+                                traits,
+                                false,
+                                protocol === "awsQuery",
+                              ),
                             ),
                           }),
                         ),
@@ -566,6 +592,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                             shape,
                             traits,
                             HashSet.has(xmlProjections, name),
+                            protocol === "awsQuery",
                           ),
                         ),
                       ),
@@ -627,7 +654,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             );
           });
 
-          const { definitions, queryShapes } =
+          const definitions: JsonSchema.Definitions =
             yield* openApi.collectSchemaDefinitions(providerDocuments);
 
           // The AWS document schema omits HTTP paths. The catalog reads the
@@ -676,37 +703,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             AwsOpenApiInvocation["errors"][number]
           >();
 
-          // The AWS Query codecs need the modeled wire names for form fields
-          // and XML reply members. A missing input or output shape would
-          // leave the corresponding codec without those names.
-          // See ../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst
-          // (Query key resolution and Response serialization).
-          const query = yield* Match.value(serviceDefinition).pipe(
-            Match.when({ protocol: "awsQuery" }, () =>
-              Effect.gen(function* () {
-                yield* Effect.forEach(operations, ({ input, output }) =>
-                  Effect.forEach(
-                    Arr.prepend(
-                      Option.toArray(Option.fromNullOr(output)),
-                      input,
-                    ),
-                    (name) =>
-                      Effect.fromOption(
-                        Record.get(queryShapes, name),
-                        () =>
-                          new AwsClientModelReaderError({
-                            message: `Missing AWS Query binding for ${name}`,
-                          }),
-                      ),
-                  ),
-                );
-
-                return Option.some(queryShapes);
-              }),
-            ),
-            Match.orElse(() => Effect.succeed(Option.none())),
-          );
-
           // The REST XML reader matches HTTP bindings to modeled fields. A
           // GetBucketPolicy response, for example, carries the policy as raw
           // text and needs a different decoder from a structured XML reply.
@@ -740,7 +736,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             service: serviceDefinition,
             operations: prepared,
             schemas,
-            query,
             errors: Arr.fromIterable(MutableHashMap.values(errors)),
           };
         },

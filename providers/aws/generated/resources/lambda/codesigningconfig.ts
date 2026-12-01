@@ -12,7 +12,7 @@ import {
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
 interface AllowedPublishers {
-  readonly SigningProfileVersionArns: ReadonlyArray<
+  readonly SigningProfileVersionArns: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "signer";
@@ -135,8 +135,18 @@ const Tag = Schema.Struct({
   ),
 }).annotate({ identifier: "Tag" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({
+    description: "A list of tags to apply to CodeSigningConfig resource",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface AllowedPublishers_1 {
-  readonly SigningProfileVersionArns: ReadonlyArray<string>;
+  readonly SigningProfileVersionArns: globalThis.ReadonlyArray<string>;
 }
 
 const AllowedPublishers_1 = Schema.Struct({
@@ -184,7 +194,7 @@ export interface AWSCodeSigningConfigProps {
   readonly Description?: string;
   readonly AllowedPublishers: AllowedPublishers;
   readonly CodeSigningPolicies?: CodeSigningPolicies;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSCodeSigningConfigResourceSchema =
@@ -216,17 +226,7 @@ export const AWSCodeSigningConfigPropsSchema = annotateResourceSchema(
     ),
     AllowedPublishers: AllowedPublishers,
     CodeSigningPolicies: Schema.optionalKey(CodeSigningPolicies),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description: "A list of tags to apply to CodeSigningConfig resource",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSCodeSigningConfigResourceSchema,
 );
@@ -269,7 +269,7 @@ export interface AWSCodeSigningConfigRequest {
   readonly Description?: string;
   readonly AllowedPublishers: AllowedPublishers_1;
   readonly CodeSigningPolicies?: CodeSigningPolicies;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSCodeSigningConfigRequestSchema = Schema.Struct({
@@ -290,15 +290,7 @@ export const AWSCodeSigningConfigRequestSchema = Schema.Struct({
   ),
   AllowedPublishers: AllowedPublishers_1,
   CodeSigningPolicies: Schema.optionalKey(CodeSigningPolicies),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description: "A list of tags to apply to CodeSigningConfig resource",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

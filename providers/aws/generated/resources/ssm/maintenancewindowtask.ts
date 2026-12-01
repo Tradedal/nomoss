@@ -12,7 +12,7 @@ import {
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
 interface Target {
-  readonly Values: ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<string>;
   readonly Key: string;
 }
 
@@ -20,6 +20,12 @@ const Target = Schema.Struct({
   Values: Schema.Array(Schema.String),
   Key: Schema.String,
 }).annotate({ identifier: "Target" });
+
+type ResourceInputItems = globalThis.ReadonlyArray<Target>;
+
+const ResourceInputItems = Schema.Array(Target).annotate({
+  description: "The targets (either instances or window target ids).",
+});
 
 interface MaintenanceWindowStepFunctionsParameters {
   readonly Input?: string;
@@ -52,7 +58,7 @@ const CloudWatchOutputConfig = Schema.Struct({
 }).annotate({ identifier: "CloudWatchOutputConfig" });
 
 interface NotificationConfig {
-  readonly NotificationEvents?: ReadonlyArray<string>;
+  readonly NotificationEvents?: globalThis.ReadonlyArray<string>;
   readonly NotificationArn: string;
   readonly NotificationType?: string;
 }
@@ -62,47 +68,6 @@ const NotificationConfig = Schema.Struct({
   NotificationArn: Schema.String,
   NotificationType: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "NotificationConfig" });
-
-interface MaintenanceWindowLambdaParameters {
-  readonly Qualifier?: string;
-  readonly Payload?: string;
-  readonly ClientContext?: string;
-}
-
-const MaintenanceWindowLambdaParameters = Schema.Struct({
-  Qualifier: Schema.optionalKey(Schema.String),
-  Payload: Schema.optionalKey(Schema.String),
-  ClientContext: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "MaintenanceWindowLambdaParameters" });
-
-interface MaintenanceWindowAutomationParameters {
-  readonly Parameters?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly DocumentVersion?: string;
-}
-
-const MaintenanceWindowAutomationParameters = Schema.Struct({
-  Parameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ),
-  DocumentVersion: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "MaintenanceWindowAutomationParameters" });
-
-interface LoggingInfo {
-  readonly Region: string;
-  readonly S3Prefix?: string;
-  readonly S3Bucket: string;
-}
-
-const LoggingInfo = Schema.Struct({
-  Region: Schema.String,
-  S3Prefix: Schema.optionalKey(Schema.String),
-  S3Bucket: Schema.String,
-}).annotate({ identifier: "LoggingInfo" });
 
 interface MaintenanceWindowRunCommandParameters {
   readonly TimeoutSeconds?: number;
@@ -139,6 +104,35 @@ const MaintenanceWindowRunCommandParameters = Schema.Struct({
   DocumentHash: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "MaintenanceWindowRunCommandParameters" });
 
+interface MaintenanceWindowLambdaParameters {
+  readonly Qualifier?: string;
+  readonly Payload?: string;
+  readonly ClientContext?: string;
+}
+
+const MaintenanceWindowLambdaParameters = Schema.Struct({
+  Qualifier: Schema.optionalKey(Schema.String),
+  Payload: Schema.optionalKey(Schema.String),
+  ClientContext: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "MaintenanceWindowLambdaParameters" });
+
+interface MaintenanceWindowAutomationParameters {
+  readonly Parameters?: {
+    readonly [x: string]: Schema.Json;
+  };
+  readonly DocumentVersion?: string;
+}
+
+const MaintenanceWindowAutomationParameters = Schema.Struct({
+  Parameters: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ),
+  DocumentVersion: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "MaintenanceWindowAutomationParameters" });
+
 interface TaskInvocationParameters {
   readonly MaintenanceWindowStepFunctionsParameters?: MaintenanceWindowStepFunctionsParameters;
   readonly MaintenanceWindowRunCommandParameters?: MaintenanceWindowRunCommandParameters;
@@ -161,13 +155,34 @@ const TaskInvocationParameters = Schema.Struct({
   ),
 }).annotate({ identifier: "TaskInvocationParameters" });
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({ description: "The parameters to pass to the task when it runs." });
+
+interface LoggingInfo {
+  readonly Region: string;
+  readonly S3Prefix?: string;
+  readonly S3Bucket: string;
+}
+
+const LoggingInfo = Schema.Struct({
+  Region: Schema.String,
+  S3Prefix: Schema.optionalKey(Schema.String),
+  S3Bucket: Schema.String,
+}).annotate({ identifier: "LoggingInfo" });
+
 export interface AWSMaintenanceWindowTaskProps {
   readonly MaxErrors?: string;
   readonly Description?: string;
   readonly ServiceRoleArn?: string;
   readonly Priority: number;
   readonly MaxConcurrency?: string;
-  readonly Targets?: ReadonlyArray<Target>;
+  readonly Targets?: ResourceInputItems;
   readonly Name?: string;
   readonly TaskArn: string;
   readonly TaskInvocationParameters?: TaskInvocationParameters;
@@ -178,9 +193,7 @@ export interface AWSMaintenanceWindowTaskProps {
         readonly resource: "maintenancewindow";
       }>
     | string;
-  readonly TaskParameters?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly TaskParameters?: ResourceInputProperties;
   readonly TaskType: string;
   readonly CutoffBehavior?: string;
   readonly LoggingInfo?: LoggingInfo;
@@ -227,11 +240,7 @@ export const AWSMaintenanceWindowTaskPropsSchema = annotateResourceSchema(
           "The maximum number of targets this task can be run for, in parallel.",
       }),
     ),
-    Targets: Schema.optionalKey(
-      Schema.Array(Target).annotate({
-        description: "The targets (either instances or window target ids).",
-      }),
-    ),
+    Targets: Schema.optionalKey(ResourceInputItems),
     Name: Schema.optionalKey(
       Schema.String.annotate({ description: "The task name." }),
     ),
@@ -263,14 +272,7 @@ export const AWSMaintenanceWindowTaskPropsSchema = annotateResourceSchema(
           "The ID of the maintenance window where the task is registered.",
       }),
     ]),
-    TaskParameters: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description: "The parameters to pass to the task when it runs.",
-      }),
-    ),
+    TaskParameters: Schema.optionalKey(ResourceInputProperties),
     TaskType: Schema.String.annotate({ description: "The type of task." }),
     CutoffBehavior: Schema.optionalKey(
       Schema.String.annotate({
@@ -306,14 +308,12 @@ export interface AWSMaintenanceWindowTaskRequest {
   readonly ServiceRoleArn?: string;
   readonly Priority: number;
   readonly MaxConcurrency?: string;
-  readonly Targets?: ReadonlyArray<Target>;
+  readonly Targets?: ResourceInputItems;
   readonly Name?: string;
   readonly TaskArn: string;
   readonly TaskInvocationParameters?: TaskInvocationParameters;
   readonly WindowId: string;
-  readonly TaskParameters?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly TaskParameters?: ResourceInputProperties;
   readonly TaskType: string;
   readonly CutoffBehavior?: string;
   readonly LoggingInfo?: LoggingInfo;
@@ -345,11 +345,7 @@ export const AWSMaintenanceWindowTaskRequestSchema = Schema.Struct({
         "The maximum number of targets this task can be run for, in parallel.",
     }),
   ),
-  Targets: Schema.optionalKey(
-    Schema.Array(Target).annotate({
-      description: "The targets (either instances or window target ids).",
-    }),
-  ),
+  Targets: Schema.optionalKey(ResourceInputItems),
   Name: Schema.optionalKey(
     Schema.String.annotate({ description: "The task name." }),
   ),
@@ -361,14 +357,7 @@ export const AWSMaintenanceWindowTaskRequestSchema = Schema.Struct({
     description:
       "The ID of the maintenance window where the task is registered.",
   }),
-  TaskParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description: "The parameters to pass to the task when it runs.",
-    }),
-  ),
+  TaskParameters: Schema.optionalKey(ResourceInputProperties),
   TaskType: Schema.String.annotate({ description: "The type of task." }),
   CutoffBehavior: Schema.optionalKey(
     Schema.String.annotate({

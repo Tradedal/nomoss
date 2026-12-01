@@ -31,6 +31,58 @@ const DeltaSyncConfig = Schema.Struct({
   }),
 }).annotate({ identifier: "DeltaSyncConfig" });
 
+interface DynamoDBConfig {
+  readonly TableName:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "dynamodb";
+        readonly resource: "table";
+      }>
+    | string;
+  readonly DeltaSyncConfig?: DeltaSyncConfig;
+  readonly UseCallerCredentials?: boolean;
+  readonly AwsRegion: string;
+  readonly Versioned?: boolean;
+}
+
+const DynamoDBConfig = Schema.Struct({
+  TableName: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("dynamodb"),
+          resource: Schema.Literal("table"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["TableName"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({ description: "The table name." }),
+  ]),
+  DeltaSyncConfig: Schema.optionalKey(DeltaSyncConfig),
+  UseCallerCredentials: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Set to TRUE to use AWS Identity and Access Management with this data source.",
+    }),
+  ),
+  AwsRegion: Schema.String.annotate({ description: "The AWS Region." }),
+  Versioned: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Set to TRUE to use Conflict Detection and Resolution with this data source.",
+    }),
+  ),
+}).annotate({ identifier: "DynamoDBConfig" });
+
 interface ElasticsearchConfig {
   readonly AwsRegion: string;
   readonly Endpoint: string;
@@ -94,6 +146,54 @@ const AwsIamConfig = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "AwsIamConfig" });
+
+interface AuthorizationConfig {
+  readonly AuthorizationType: string;
+  readonly AwsIamConfig?: AwsIamConfig;
+}
+
+const AuthorizationConfig = Schema.Struct({
+  AuthorizationType: Schema.String.annotate({
+    description: "The authorization type that the HTTP endpoint requires.",
+  }),
+  AwsIamConfig: Schema.optionalKey(AwsIamConfig),
+}).annotate({ identifier: "AuthorizationConfig" });
+
+interface HttpConfig {
+  readonly Endpoint:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "s3";
+        readonly resource: "bucket";
+      }>
+    | string;
+  readonly AuthorizationConfig?: AuthorizationConfig;
+}
+
+const HttpConfig = Schema.Struct({
+  Endpoint: Schema.Union([
+    Schema.Union([
+      ResourceReferenceSchema(
+        Schema.Struct({
+          provider: Schema.Literal("aws"),
+          service: Schema.Literal("s3"),
+          resource: Schema.Literal("bucket"),
+        }),
+        {
+          value: null,
+          outputs: [
+            {
+              source: ["BucketName"],
+              target: [],
+            },
+          ],
+        },
+      ).annotate({ expected: "ResourceEntity" }),
+    ]),
+    Schema.String.annotate({ description: "The endpoint." }),
+  ]),
+  AuthorizationConfig: Schema.optionalKey(AuthorizationConfig),
+}).annotate({ identifier: "HttpConfig" });
 
 interface LambdaConfig {
   readonly LambdaFunctionArn:
@@ -239,6 +339,51 @@ const RdsHttpEndpointConfig = Schema.Struct({
   ),
 }).annotate({ identifier: "RdsHttpEndpointConfig" });
 
+interface RelationalDatabaseConfig {
+  readonly RdsHttpEndpointConfig?: RdsHttpEndpointConfig;
+  readonly RelationalDatabaseSourceType: string;
+}
+
+const RelationalDatabaseConfig = Schema.Struct({
+  RdsHttpEndpointConfig: Schema.optionalKey(RdsHttpEndpointConfig),
+  RelationalDatabaseSourceType: Schema.String.annotate({
+    description: "The type of relational data source.",
+  }),
+}).annotate({ identifier: "RelationalDatabaseConfig" });
+
+type ResourceInputAlternatives = "DISABLED" | "ENABLED";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "DISABLED",
+  "ENABLED",
+]).annotate({ description: "" });
+
+interface DynamoDBConfig_1 {
+  readonly TableName: string;
+  readonly DeltaSyncConfig?: DeltaSyncConfig;
+  readonly UseCallerCredentials?: boolean;
+  readonly AwsRegion: string;
+  readonly Versioned?: boolean;
+}
+
+const DynamoDBConfig_1 = Schema.Struct({
+  TableName: Schema.String.annotate({ description: "The table name." }),
+  DeltaSyncConfig: Schema.optionalKey(DeltaSyncConfig),
+  UseCallerCredentials: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Set to TRUE to use AWS Identity and Access Management with this data source.",
+    }),
+  ),
+  AwsRegion: Schema.String.annotate({ description: "The AWS Region." }),
+  Versioned: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Set to TRUE to use Conflict Detection and Resolution with this data source.",
+    }),
+  ),
+}).annotate({ identifier: "DynamoDBConfig_1" });
+
 interface EventBridgeConfig_1 {
   readonly EventBusArn: string;
 }
@@ -248,6 +393,16 @@ const EventBridgeConfig_1 = Schema.Struct({
     description: "ARN for the EventBridge bus.",
   }),
 }).annotate({ identifier: "EventBridgeConfig_1" });
+
+interface HttpConfig_1 {
+  readonly Endpoint: string;
+  readonly AuthorizationConfig?: AuthorizationConfig;
+}
+
+const HttpConfig_1 = Schema.Struct({
+  Endpoint: Schema.String.annotate({ description: "The endpoint." }),
+  AuthorizationConfig: Schema.optionalKey(AuthorizationConfig),
+}).annotate({ identifier: "HttpConfig_1" });
 
 interface LambdaConfig_1 {
   readonly LambdaFunctionArn: string;
@@ -286,108 +441,6 @@ const RdsHttpEndpointConfig_1 = Schema.Struct({
   ),
 }).annotate({ identifier: "RdsHttpEndpointConfig_1" });
 
-interface DynamoDBConfig {
-  readonly TableName:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "dynamodb";
-        readonly resource: "table";
-      }>
-    | string;
-  readonly DeltaSyncConfig?: DeltaSyncConfig;
-  readonly UseCallerCredentials?: boolean;
-  readonly AwsRegion: string;
-  readonly Versioned?: boolean;
-}
-
-const DynamoDBConfig = Schema.Struct({
-  TableName: Schema.Union([
-    Schema.Union([
-      ResourceReferenceSchema(
-        Schema.Struct({
-          provider: Schema.Literal("aws"),
-          service: Schema.Literal("dynamodb"),
-          resource: Schema.Literal("table"),
-        }),
-        {
-          value: null,
-          outputs: [
-            {
-              source: ["TableName"],
-              target: [],
-            },
-          ],
-        },
-      ).annotate({ expected: "ResourceEntity" }),
-    ]),
-    Schema.String.annotate({ description: "The table name." }),
-  ]),
-  DeltaSyncConfig: Schema.optionalKey(DeltaSyncConfig),
-  UseCallerCredentials: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Set to TRUE to use AWS Identity and Access Management with this data source.",
-    }),
-  ),
-  AwsRegion: Schema.String.annotate({ description: "The AWS Region." }),
-  Versioned: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Set to TRUE to use Conflict Detection and Resolution with this data source.",
-    }),
-  ),
-}).annotate({ identifier: "DynamoDBConfig" });
-
-interface DynamoDBConfig_1 {
-  readonly TableName: string;
-  readonly DeltaSyncConfig?: DeltaSyncConfig;
-  readonly UseCallerCredentials?: boolean;
-  readonly AwsRegion: string;
-  readonly Versioned?: boolean;
-}
-
-const DynamoDBConfig_1 = Schema.Struct({
-  TableName: Schema.String.annotate({ description: "The table name." }),
-  DeltaSyncConfig: Schema.optionalKey(DeltaSyncConfig),
-  UseCallerCredentials: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Set to TRUE to use AWS Identity and Access Management with this data source.",
-    }),
-  ),
-  AwsRegion: Schema.String.annotate({ description: "The AWS Region." }),
-  Versioned: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Set to TRUE to use Conflict Detection and Resolution with this data source.",
-    }),
-  ),
-}).annotate({ identifier: "DynamoDBConfig_1" });
-
-interface AuthorizationConfig {
-  readonly AuthorizationType: string;
-  readonly AwsIamConfig?: AwsIamConfig;
-}
-
-const AuthorizationConfig = Schema.Struct({
-  AuthorizationType: Schema.String.annotate({
-    description: "The authorization type that the HTTP endpoint requires.",
-  }),
-  AwsIamConfig: Schema.optionalKey(AwsIamConfig),
-}).annotate({ identifier: "AuthorizationConfig" });
-
-interface RelationalDatabaseConfig {
-  readonly RdsHttpEndpointConfig?: RdsHttpEndpointConfig;
-  readonly RelationalDatabaseSourceType: string;
-}
-
-const RelationalDatabaseConfig = Schema.Struct({
-  RdsHttpEndpointConfig: Schema.optionalKey(RdsHttpEndpointConfig),
-  RelationalDatabaseSourceType: Schema.String.annotate({
-    description: "The type of relational data source.",
-  }),
-}).annotate({ identifier: "RelationalDatabaseConfig" });
-
 interface RelationalDatabaseConfig_1 {
   readonly RdsHttpEndpointConfig?: RdsHttpEndpointConfig_1;
   readonly RelationalDatabaseSourceType: string;
@@ -399,52 +452,6 @@ const RelationalDatabaseConfig_1 = Schema.Struct({
     description: "The type of relational data source.",
   }),
 }).annotate({ identifier: "RelationalDatabaseConfig_1" });
-
-interface HttpConfig {
-  readonly Endpoint:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | string;
-  readonly AuthorizationConfig?: AuthorizationConfig;
-}
-
-const HttpConfig = Schema.Struct({
-  Endpoint: Schema.Union([
-    Schema.Union([
-      ResourceReferenceSchema(
-        Schema.Struct({
-          provider: Schema.Literal("aws"),
-          service: Schema.Literal("s3"),
-          resource: Schema.Literal("bucket"),
-        }),
-        {
-          value: null,
-          outputs: [
-            {
-              source: ["BucketName"],
-              target: [],
-            },
-          ],
-        },
-      ).annotate({ expected: "ResourceEntity" }),
-    ]),
-    Schema.String.annotate({ description: "The endpoint." }),
-  ]),
-  AuthorizationConfig: Schema.optionalKey(AuthorizationConfig),
-}).annotate({ identifier: "HttpConfig" });
-
-interface HttpConfig_1 {
-  readonly Endpoint: string;
-  readonly AuthorizationConfig?: AuthorizationConfig;
-}
-
-const HttpConfig_1 = Schema.Struct({
-  Endpoint: Schema.String.annotate({ description: "The endpoint." }),
-  AuthorizationConfig: Schema.optionalKey(AuthorizationConfig),
-}).annotate({ identifier: "HttpConfig_1" });
 
 export interface AWSDataSourceProps {
   readonly ApiId:
@@ -476,7 +483,7 @@ export interface AWSDataSourceProps {
       }>
     | string;
   readonly Type: string;
-  readonly MetricsConfig?: "DISABLED" | "ENABLED";
+  readonly MetricsConfig?: ResourceInputAlternatives;
 }
 
 export const AWSDataSourceResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -579,9 +586,7 @@ export const AWSDataSourcePropsSchema = annotateResourceSchema(
     Type: Schema.String.annotate({
       description: "The type of the data source.",
     }),
-    MetricsConfig: Schema.optionalKey(
-      Schema.Literals(["DISABLED", "ENABLED"]).annotate({ description: "" }),
-    ),
+    MetricsConfig: Schema.optionalKey(ResourceInputAlternatives),
   }),
   AWSDataSourceResourceSchema,
 );
@@ -612,7 +617,7 @@ export interface AWSDataSourceRequest {
   readonly RelationalDatabaseConfig?: RelationalDatabaseConfig_1;
   readonly ServiceRoleArn?: string;
   readonly Type: string;
-  readonly MetricsConfig?: "DISABLED" | "ENABLED";
+  readonly MetricsConfig?: ResourceInputAlternatives;
 }
 
 export const AWSDataSourceRequestSchema = Schema.Struct({
@@ -643,9 +648,7 @@ export const AWSDataSourceRequestSchema = Schema.Struct({
     }),
   ),
   Type: Schema.String.annotate({ description: "The type of the data source." }),
-  MetricsConfig: Schema.optionalKey(
-    Schema.Literals(["DISABLED", "ENABLED"]).annotate({ description: "" }),
-  ),
+  MetricsConfig: Schema.optionalKey(ResourceInputAlternatives),
 });
 
 /**

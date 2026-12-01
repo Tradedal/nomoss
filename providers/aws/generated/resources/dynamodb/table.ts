@@ -47,6 +47,23 @@ const OnDemandThroughput = Schema.Struct({
   identifier: "OnDemandThroughput",
 });
 
+type ResourceInputAlternatives = string | string | string;
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.String.annotate({
+    description:
+      "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
+  }),
+  Schema.String.annotate({
+    description:
+      "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
+  }),
+  Schema.String.annotate({
+    description:
+      "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
+  }),
+]);
+
 interface SSESpecification {
   readonly SSEEnabled: boolean;
   readonly SSEType?: string;
@@ -56,9 +73,7 @@ interface SSESpecification {
         readonly service: "kms";
         readonly resource: "alias";
       }>
-    | string
-    | string
-    | string;
+    | ResourceInputAlternatives;
 }
 
 const SSESpecification = Schema.Struct({
@@ -92,20 +107,7 @@ const SSESpecification = Schema.Struct({
           },
         ).annotate({ expected: "ResourceEntity" }),
       ]),
-      Schema.Union([
-        Schema.String.annotate({
-          description:
-            "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
-        }),
-        Schema.String.annotate({
-          description:
-            "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
-        }),
-        Schema.String.annotate({
-          description:
-            "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
-        }),
-      ]),
+      ResourceInputAlternatives,
     ]),
   ),
 }).annotate({
@@ -113,8 +115,18 @@ const SSESpecification = Schema.Struct({
   identifier: "SSESpecification",
 });
 
+type ResourceInputAlternatives_1 = "MICROSECOND" | "MILLISECOND";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "MICROSECOND",
+  "MILLISECOND",
+]).annotate({
+  description:
+    "The precision for the time and date that the stream was created.",
+});
+
 interface KinesisStreamSpecification {
-  readonly ApproximateCreationDateTimePrecision?: "MICROSECOND" | "MILLISECOND";
+  readonly ApproximateCreationDateTimePrecision?: ResourceInputAlternatives_1;
   readonly StreamArn:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -126,10 +138,7 @@ interface KinesisStreamSpecification {
 
 const KinesisStreamSpecification = Schema.Struct({
   ApproximateCreationDateTimePrecision: Schema.optionalKey(
-    Schema.Literals(["MICROSECOND", "MILLISECOND"]).annotate({
-      description:
-        "The precision for the time and date that the stream was created.",
-    }),
+    ResourceInputAlternatives_1,
   ),
   StreamArn: Schema.Union([
     Schema.Union([
@@ -179,6 +188,23 @@ const ResourcePolicy = Schema.Struct({
   description:
     "Creates or updates a resource-based policy document that contains the permissions for DDB resources, such as a table, its indexes, and stream. Resource-based policies let you define access permissions by specifying who has access to each resource, and the actions they are allowed to perform on each resource.\n In a CFNshort template, you can provide the policy in JSON or YAML format because CFNshort converts YAML to JSON before submitting it to DDB. For more information about resource-based policies, see [Using resource-based policies for](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/access-control-resource-based.html) and [Resource-based policy examples](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html).\n While defining resource-based policies in your CFNshort templates, the following considerations apply:\n  +  The maximum size supported for a resource-based policy document in JSON format is 20 KB. DDB counts whitespaces when calculating the size of a policy against this limit. \n  +  Resource-based policies don't support [drift detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html#). If you update a policy outside of the CFNshort stack template, you'll need to update the CFNshort stack with the changes.\n  +  Resource-based policies don't support out-of-band changes. If you add, update, or delete a policy outside of the CFNshort template, the change won't be overwritten if there are no changes to the policy within the template.\n For example, say that your template contains a resource-based policy, which you later update outside of the template. If you don't make any changes to the policy in the template, the updated policy in DDB won’t be synced with the policy in the template.\n Conversely, say that your template doesn’t contain a resource-based policy, but you add a policy outside of the template. This policy won’t be removed from DDB as long as you don’t add it to the template. When you add a policy to the template and update the stack, the existing policy in DDB will be updated to match the one defined in the template.\n  \n For a full list of all considerations, see [Resource-based policy considerations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-considerations.html).",
   identifier: "ResourcePolicy",
+});
+
+interface StreamSpecification {
+  readonly StreamViewType: string;
+  readonly ResourcePolicy?: ResourcePolicy;
+}
+
+const StreamSpecification = Schema.Struct({
+  StreamViewType: Schema.String.annotate({
+    description:
+      "When an item in the table is modified, ``StreamViewType`` determines what information is written to the stream for this table. Valid values for ``StreamViewType`` are:\n  +  ``KEYS_ONLY`` - Only the key attributes of the modified item are written to the stream.\n  +  ``NEW_IMAGE`` - The entire item, as it appears after it was modified, is written to the stream.\n  +  ``OLD_IMAGE`` - The entire item, as it appeared before it was modified, is written to the stream.\n  +  ``NEW_AND_OLD_IMAGES`` - Both the new and the old item images of the item are written to the stream.",
+  }),
+  ResourcePolicy: Schema.optionalKey(ResourcePolicy),
+}).annotate({
+  description:
+    "Represents the DynamoDB Streams configuration for a table in DynamoDB.",
+  identifier: "StreamSpecification",
 });
 
 interface ContributorInsightsSpecification {
@@ -234,7 +260,7 @@ const S3BucketSource = Schema.Struct({
 
 interface Csv {
   readonly Delimiter?: string;
-  readonly HeaderList?: ReadonlyArray<string>;
+  readonly HeaderList?: globalThis.ReadonlyArray<string>;
 }
 
 const Csv = Schema.Struct({
@@ -258,6 +284,44 @@ const Csv = Schema.Struct({
   description:
     "The options for imported source files in CSV format. The values are Delimiter and HeaderList.",
   identifier: "Csv",
+});
+
+interface InputFormatOptions {
+  readonly Csv?: Csv;
+}
+
+const InputFormatOptions = Schema.Struct({
+  Csv: Schema.optionalKey(Csv),
+}).annotate({
+  description:
+    "The format options for the data that was imported into the target table. There is one value, CsvOption.",
+  identifier: "InputFormatOptions",
+});
+
+interface ImportSourceSpecification {
+  readonly S3BucketSource: S3BucketSource;
+  readonly InputFormat: string;
+  readonly InputFormatOptions?: InputFormatOptions;
+  readonly InputCompressionType?: string;
+}
+
+const ImportSourceSpecification = Schema.Struct({
+  S3BucketSource: S3BucketSource,
+  InputFormat: Schema.String.annotate({
+    description:
+      "The format of the source data. Valid values for ``ImportFormat`` are ``CSV``, ``DYNAMODB_JSON`` or ``ION``.",
+  }),
+  InputFormatOptions: Schema.optionalKey(InputFormatOptions),
+  InputCompressionType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Type of compression to be used on the input coming from the imported table.",
+    }),
+  ),
+}).annotate({
+  description:
+    "Specifies the properties of data being imported from the S3 bucket source to the table.",
+  identifier: "ImportSourceSpecification",
 });
 
 type PointInTimeRecoverySpecification =
@@ -437,8 +501,19 @@ const AttributeDefinition = Schema.Struct({
   identifier: "AttributeDefinition",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<AttributeDefinition>;
+
+const ResourceInputItems = Schema.Array(AttributeDefinition)
+  .annotate({
+    description:
+      "A list of attributes that describe the key schema for the table and indexes.\n This property is required to create a DDB table.\n Update requires: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt). Replacement if you edit an existing AttributeDefinition.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface Projection {
-  readonly NonKeyAttributes?: ReadonlyArray<string>;
+  readonly NonKeyAttributes?: globalThis.ReadonlyArray<string>;
   readonly ProjectionType?: string;
 }
 
@@ -480,144 +555,13 @@ const KeySchema = Schema.Struct({
   identifier: "KeySchema",
 });
 
-interface Tag {
-  readonly Value: string;
-  readonly Key: string;
-}
-
-const Tag = Schema.Struct({
-  Value: Schema.String.annotate({
-    description:
-      "The value of the tag. Tag values are case-sensitive and can be null.",
-  }),
-  Key: Schema.String.annotate({
-    description:
-      "The key of the tag. Tag keys are case sensitive. Each DynamoDB table can only have up to one tag with the same key. If you try to add an existing tag (same key), the existing tag value will be updated to the new value.",
-  }),
-}).annotate({
-  description:
-    "Describes a tag. A tag is a key-value pair. You can add up to 50 tags to a single DynamoDB table. \n AWS-assigned tag names and values are automatically assigned the ``aws:`` prefix, which the user cannot assign. AWS-assigned tag names do not count towards the tag limit of 50. User-assigned tag names have the prefix ``user:`` in the Cost Allocation Report. You cannot backdate the application of a tag.\n For an overview on tagging DynamoDB resources, see [Tagging for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.html) in the *Amazon DynamoDB Developer Guide*.",
-  identifier: "Tag",
-});
-
-interface TimeToLiveSpecification {
-  readonly Enabled: boolean;
-  readonly AttributeName?: string;
-}
-
-const TimeToLiveSpecification = Schema.Struct({
-  Enabled: Schema.Boolean.annotate({
-    description:
-      "Indicates whether TTL is to be enabled (true) or disabled (false) on the table.",
-  }),
-  AttributeName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the TTL attribute used to store the expiration time for items in the table.\n   +  The ``AttributeName`` property is required when enabling the TTL, or when TTL is already enabled.\n  +  To update this property, you must first disable TTL and then enable TTL with the new attribute name.",
-    }),
-  ),
-}).annotate({
-  description:
-    "Represents the settings used to enable or disable Time to Live (TTL) for the specified table.",
-  identifier: "TimeToLiveSpecification",
-});
-
-interface SSESpecification_1 {
-  readonly SSEEnabled: boolean;
-  readonly SSEType?: string;
-  readonly KMSMasterKeyId?: string | string | string;
-}
-
-const SSESpecification_1 = Schema.Struct({
-  SSEEnabled: Schema.Boolean.annotate({
-    description:
-      "Indicates whether server-side encryption is done using an AWS managed key or an AWS owned key. If enabled (true), server-side encryption type is set to ``KMS`` and an AWS managed key is used (KMS charges apply). If disabled (false) or not specified, server-side encryption is set to AWS owned key.",
-  }),
-  SSEType: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Server-side encryption type. The only supported value is:\n  +  ``KMS`` - Server-side encryption that uses KMSlong. The key is stored in your account and is managed by KMS (KMS charges apply).",
-    }),
-  ),
-  KMSMasterKeyId: Schema.optionalKey(
-    Schema.Union([
-      Schema.String.annotate({
-        description:
-          "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
-      }),
-      Schema.String.annotate({
-        description:
-          "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
-      }),
-      Schema.String.annotate({
-        description:
-          "The KMS key that should be used for the KMS encryption. To specify a key, use its key ID, Amazon Resource Name (ARN), alias name, or alias ARN. Note that you should only provide this parameter if the key is different from the default DynamoDB key ``alias/aws/dynamodb``.",
-      }),
-    ]),
-  ),
-}).annotate({
-  description: "Represents the settings used to enable server-side encryption.",
-  identifier: "SSESpecification_1",
-});
-
-interface KinesisStreamSpecification_1 {
-  readonly ApproximateCreationDateTimePrecision?: "MICROSECOND" | "MILLISECOND";
-  readonly StreamArn: string;
-}
-
-const KinesisStreamSpecification_1 = Schema.Struct({
-  ApproximateCreationDateTimePrecision: Schema.optionalKey(
-    Schema.Literals(["MICROSECOND", "MILLISECOND"]).annotate({
-      description:
-        "The precision for the time and date that the stream was created.",
-    }),
-  ),
-  StreamArn: Schema.String.annotate({
-    description:
-      "The ARN for a specific Kinesis data stream.\n Length Constraints: Minimum length of 37. Maximum length of 1024.",
-  }),
-}).annotate({
-  description:
-    "The Kinesis Data Streams configuration for the specified table.",
-  identifier: "KinesisStreamSpecification_1",
-});
-
-interface StreamSpecification {
-  readonly StreamViewType: string;
-  readonly ResourcePolicy?: ResourcePolicy;
-}
-
-const StreamSpecification = Schema.Struct({
-  StreamViewType: Schema.String.annotate({
-    description:
-      "When an item in the table is modified, ``StreamViewType`` determines what information is written to the stream for this table. Valid values for ``StreamViewType`` are:\n  +  ``KEYS_ONLY`` - Only the key attributes of the modified item are written to the stream.\n  +  ``NEW_IMAGE`` - The entire item, as it appears after it was modified, is written to the stream.\n  +  ``OLD_IMAGE`` - The entire item, as it appeared before it was modified, is written to the stream.\n  +  ``NEW_AND_OLD_IMAGES`` - Both the new and the old item images of the item are written to the stream.",
-  }),
-  ResourcePolicy: Schema.optionalKey(ResourcePolicy),
-}).annotate({
-  description:
-    "Represents the DynamoDB Streams configuration for a table in DynamoDB.",
-  identifier: "StreamSpecification",
-});
-
-interface InputFormatOptions {
-  readonly Csv?: Csv;
-}
-
-const InputFormatOptions = Schema.Struct({
-  Csv: Schema.optionalKey(Csv),
-}).annotate({
-  description:
-    "The format options for the data that was imported into the target table. There is one value, CsvOption.",
-  identifier: "InputFormatOptions",
-});
-
 interface GlobalSecondaryIndex {
   readonly IndexName: string;
   readonly OnDemandThroughput?: OnDemandThroughput;
   readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
   readonly Projection: Projection;
   readonly ProvisionedThroughput?: ProvisionedThroughput;
-  readonly KeySchema: ReadonlyArray<KeySchema>;
+  readonly KeySchema: globalThis.ReadonlyArray<KeySchema>;
   readonly WarmThroughput?: WarmThroughput;
 }
 
@@ -646,10 +590,17 @@ const GlobalSecondaryIndex = Schema.Struct({
   identifier: "GlobalSecondaryIndex",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<GlobalSecondaryIndex>;
+
+const ResourceInputItems_1 = Schema.Array(GlobalSecondaryIndex).annotate({
+  description:
+    "Global secondary indexes to be created on the table. You can create up to 20 global secondary indexes.\n  If you update a table to include a new global secondary index, CFNlong initiates the index creation and then proceeds with the stack update. CFNlong doesn't wait for the index to complete creation because the backfilling phase can take a long time, depending on the size of the table. You can't use the index or update the table until the index's status is ``ACTIVE``. You can track its status by using the DynamoDB [DescribeTable](https://docs.aws.amazon.com/cli/latest/reference/dynamodb/describe-table.html) command.\n If you add or delete an index during an update, we recommend that you don't update any other resources. If your stack fails to update and is rolled back while adding a new index, you must manually delete the index. \n Updates are not supported. The following are exceptions:\n  +  If you update either the contributor insights specification or the provisioned throughput values of global secondary indexes, you can update the table without interruption.\n  +  You can delete or add one global secondary index without interruption. If you do both in the same update (for example, by changing the index's logical ID), the update fails.",
+});
+
 interface LocalSecondaryIndex {
   readonly IndexName: string;
   readonly Projection: Projection;
-  readonly KeySchema: ReadonlyArray<KeySchema>;
+  readonly KeySchema: globalThis.ReadonlyArray<KeySchema>;
 }
 
 const LocalSecondaryIndex = Schema.Struct({
@@ -672,30 +623,124 @@ const LocalSecondaryIndex = Schema.Struct({
   identifier: "LocalSecondaryIndex",
 });
 
-interface ImportSourceSpecification {
-  readonly S3BucketSource: S3BucketSource;
-  readonly InputFormat: string;
-  readonly InputFormatOptions?: InputFormatOptions;
-  readonly InputCompressionType?: string;
+type ResourceInputItems_2 = globalThis.ReadonlyArray<LocalSecondaryIndex>;
+
+const ResourceInputItems_2 = Schema.Array(LocalSecondaryIndex).annotate({
+  description:
+    "Local secondary indexes to be created on the table. You can create up to 5 local secondary indexes. Each index is scoped to a given hash key value. The size of each hash key can be up to 10 gigabytes.",
+});
+
+type ResourceInputAlternatives_2 =
+  | globalThis.ReadonlyArray<KeySchema>
+  | {
+      readonly [x: string]: Schema.Json;
+    };
+
+const ResourceInputAlternatives_2 = Schema.Union(
+  [
+    Schema.Array(KeySchema).check(
+      Schema.isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ],
+  { mode: "oneOf" },
+).annotate({
+  description:
+    "Specifies the attributes that make up the primary key for the table. The attributes in the ``KeySchema`` property must also be defined in the ``AttributeDefinitions`` property.",
+});
+
+interface Tag {
+  readonly Value: string;
+  readonly Key: string;
 }
 
-const ImportSourceSpecification = Schema.Struct({
-  S3BucketSource: S3BucketSource,
-  InputFormat: Schema.String.annotate({
+const Tag = Schema.Struct({
+  Value: Schema.String.annotate({
     description:
-      "The format of the source data. Valid values for ``ImportFormat`` are ``CSV``, ``DYNAMODB_JSON`` or ``ION``.",
+      "The value of the tag. Tag values are case-sensitive and can be null.",
   }),
-  InputFormatOptions: Schema.optionalKey(InputFormatOptions),
-  InputCompressionType: Schema.optionalKey(
+  Key: Schema.String.annotate({
+    description:
+      "The key of the tag. Tag keys are case sensitive. Each DynamoDB table can only have up to one tag with the same key. If you try to add an existing tag (same key), the existing tag value will be updated to the new value.",
+  }),
+}).annotate({
+  description:
+    "Describes a tag. A tag is a key-value pair. You can add up to 50 tags to a single DynamoDB table. \n AWS-assigned tag names and values are automatically assigned the ``aws:`` prefix, which the user cannot assign. AWS-assigned tag names do not count towards the tag limit of 50. User-assigned tag names have the prefix ``user:`` in the Cost Allocation Report. You cannot backdate the application of a tag.\n For an overview on tagging DynamoDB resources, see [Tagging for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.html) in the *Amazon DynamoDB Developer Guide*.",
+  identifier: "Tag",
+});
+
+type ResourceInputItems_3 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_3 = Schema.Array(Tag).annotate({
+  description:
+    "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
+});
+
+interface TimeToLiveSpecification {
+  readonly Enabled: boolean;
+  readonly AttributeName?: string;
+}
+
+const TimeToLiveSpecification = Schema.Struct({
+  Enabled: Schema.Boolean.annotate({
+    description:
+      "Indicates whether TTL is to be enabled (true) or disabled (false) on the table.",
+  }),
+  AttributeName: Schema.optionalKey(
     Schema.String.annotate({
       description:
-        "Type of compression to be used on the input coming from the imported table.",
+        "The name of the TTL attribute used to store the expiration time for items in the table.\n   +  The ``AttributeName`` property is required when enabling the TTL, or when TTL is already enabled.\n  +  To update this property, you must first disable TTL and then enable TTL with the new attribute name.",
     }),
   ),
 }).annotate({
   description:
-    "Specifies the properties of data being imported from the S3 bucket source to the table.",
-  identifier: "ImportSourceSpecification",
+    "Represents the settings used to enable or disable Time to Live (TTL) for the specified table.",
+  identifier: "TimeToLiveSpecification",
+});
+
+interface SSESpecification_1 {
+  readonly SSEEnabled: boolean;
+  readonly SSEType?: string;
+  readonly KMSMasterKeyId?: ResourceInputAlternatives;
+}
+
+const SSESpecification_1 = Schema.Struct({
+  SSEEnabled: Schema.Boolean.annotate({
+    description:
+      "Indicates whether server-side encryption is done using an AWS managed key or an AWS owned key. If enabled (true), server-side encryption type is set to ``KMS`` and an AWS managed key is used (KMS charges apply). If disabled (false) or not specified, server-side encryption is set to AWS owned key.",
+  }),
+  SSEType: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Server-side encryption type. The only supported value is:\n  +  ``KMS`` - Server-side encryption that uses KMSlong. The key is stored in your account and is managed by KMS (KMS charges apply).",
+    }),
+  ),
+  KMSMasterKeyId: Schema.optionalKey(ResourceInputAlternatives),
+}).annotate({
+  description: "Represents the settings used to enable server-side encryption.",
+  identifier: "SSESpecification_1",
+});
+
+interface KinesisStreamSpecification_1 {
+  readonly ApproximateCreationDateTimePrecision?: ResourceInputAlternatives_1;
+  readonly StreamArn: string;
+}
+
+const KinesisStreamSpecification_1 = Schema.Struct({
+  ApproximateCreationDateTimePrecision: Schema.optionalKey(
+    ResourceInputAlternatives_1,
+  ),
+  StreamArn: Schema.String.annotate({
+    description:
+      "The ARN for a specific Kinesis data stream.\n Length Constraints: Minimum length of 37. Maximum length of 1024.",
+  }),
+}).annotate({
+  description:
+    "The Kinesis Data Streams configuration for the specified table.",
+  identifier: "KinesisStreamSpecification_1",
 });
 
 export interface AWSTableProps {
@@ -709,19 +754,15 @@ export interface AWSTableProps {
   readonly ProvisionedThroughput?: ProvisionedThroughput;
   readonly WarmThroughput?: WarmThroughput;
   readonly TableName?: string;
-  readonly AttributeDefinitions?: ReadonlyArray<AttributeDefinition>;
-  readonly GlobalSecondaryIndexes?: ReadonlyArray<GlobalSecondaryIndex>;
+  readonly AttributeDefinitions?: ResourceInputItems;
+  readonly GlobalSecondaryIndexes?: ResourceInputItems_1;
   readonly BillingMode?: string;
   readonly ResourcePolicy?: ResourcePolicy;
-  readonly LocalSecondaryIndexes?: ReadonlyArray<LocalSecondaryIndex>;
-  readonly KeySchema:
-    | ReadonlyArray<KeySchema>
-    | {
-        readonly [x: string]: Schema.Json;
-      };
+  readonly LocalSecondaryIndexes?: ResourceInputItems_2;
+  readonly KeySchema: ResourceInputAlternatives_2;
   readonly DeletionProtectionEnabled?: boolean;
   readonly TableClass?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_3;
   readonly TimeToLiveSpecification?: TimeToLiveSpecification;
 }
 
@@ -759,24 +800,8 @@ export const AWSTablePropsSchema = annotateResourceSchema(
           "A name for the table. If you don't specify a name, CFNlong generates a unique physical ID and uses that ID for the table name. For more information, see [Name Type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html).\n  If you specify a name, you cannot perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name.",
       }),
     ),
-    AttributeDefinitions: Schema.optionalKey(
-      Schema.Array(AttributeDefinition)
-        .annotate({
-          description:
-            "A list of attributes that describe the key schema for the table and indexes.\n This property is required to create a DDB table.\n Update requires: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt). Replacement if you edit an existing AttributeDefinition.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
-    GlobalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(GlobalSecondaryIndex).annotate({
-        description:
-          "Global secondary indexes to be created on the table. You can create up to 20 global secondary indexes.\n  If you update a table to include a new global secondary index, CFNlong initiates the index creation and then proceeds with the stack update. CFNlong doesn't wait for the index to complete creation because the backfilling phase can take a long time, depending on the size of the table. You can't use the index or update the table until the index's status is ``ACTIVE``. You can track its status by using the DynamoDB [DescribeTable](https://docs.aws.amazon.com/cli/latest/reference/dynamodb/describe-table.html) command.\n If you add or delete an index during an update, we recommend that you don't update any other resources. If your stack fails to update and is rolled back while adding a new index, you must manually delete the index. \n Updates are not supported. The following are exceptions:\n  +  If you update either the contributor insights specification or the provisioned throughput values of global secondary indexes, you can update the table without interruption.\n  +  You can delete or add one global secondary index without interruption. If you do both in the same update (for example, by changing the index's logical ID), the update fails.",
-      }),
-    ),
+    AttributeDefinitions: Schema.optionalKey(ResourceInputItems),
+    GlobalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_1),
     BillingMode: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -784,29 +809,8 @@ export const AWSTablePropsSchema = annotateResourceSchema(
       }),
     ),
     ResourcePolicy: Schema.optionalKey(ResourcePolicy),
-    LocalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(LocalSecondaryIndex).annotate({
-        description:
-          "Local secondary indexes to be created on the table. You can create up to 5 local secondary indexes. Each index is scoped to a given hash key value. The size of each hash key can be up to 10 gigabytes.",
-      }),
-    ),
-    KeySchema: Schema.Union(
-      [
-        Schema.Array(KeySchema).check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-      { mode: "oneOf" },
-    ).annotate({
-      description:
-        "Specifies the attributes that make up the primary key for the table. The attributes in the ``KeySchema`` property must also be defined in the ``AttributeDefinitions`` property.",
-    }),
+    LocalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_2),
+    KeySchema: ResourceInputAlternatives_2,
     DeletionProtectionEnabled: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -819,12 +823,7 @@ export const AWSTablePropsSchema = annotateResourceSchema(
           "The table class of the new table. Valid values are ``STANDARD`` and ``STANDARD_INFREQUENT_ACCESS``.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_3),
     TimeToLiveSpecification: Schema.optionalKey(TimeToLiveSpecification),
   }),
   AWSTableResourceSchema,
@@ -858,19 +857,15 @@ export interface AWSTableRequest {
   readonly ProvisionedThroughput?: ProvisionedThroughput;
   readonly WarmThroughput?: WarmThroughput;
   readonly TableName?: string;
-  readonly AttributeDefinitions?: ReadonlyArray<AttributeDefinition>;
-  readonly GlobalSecondaryIndexes?: ReadonlyArray<GlobalSecondaryIndex>;
+  readonly AttributeDefinitions?: ResourceInputItems;
+  readonly GlobalSecondaryIndexes?: ResourceInputItems_1;
   readonly BillingMode?: string;
   readonly ResourcePolicy?: ResourcePolicy;
-  readonly LocalSecondaryIndexes?: ReadonlyArray<LocalSecondaryIndex>;
-  readonly KeySchema:
-    | ReadonlyArray<KeySchema>
-    | {
-        readonly [x: string]: Schema.Json;
-      };
+  readonly LocalSecondaryIndexes?: ResourceInputItems_2;
+  readonly KeySchema: ResourceInputAlternatives_2;
   readonly DeletionProtectionEnabled?: boolean;
   readonly TableClass?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_3;
   readonly TimeToLiveSpecification?: TimeToLiveSpecification;
 }
 
@@ -894,22 +889,8 @@ export const AWSTableRequestSchema = Schema.Struct({
         "A name for the table. If you don't specify a name, CFNlong generates a unique physical ID and uses that ID for the table name. For more information, see [Name Type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html).\n  If you specify a name, you cannot perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name.",
     }),
   ),
-  AttributeDefinitions: Schema.optionalKey(
-    Schema.Array(AttributeDefinition)
-      .annotate({
-        description:
-          "A list of attributes that describe the key schema for the table and indexes.\n This property is required to create a DDB table.\n Update requires: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt). Replacement if you edit an existing AttributeDefinition.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  GlobalSecondaryIndexes: Schema.optionalKey(
-    Schema.Array(GlobalSecondaryIndex).annotate({
-      description:
-        "Global secondary indexes to be created on the table. You can create up to 20 global secondary indexes.\n  If you update a table to include a new global secondary index, CFNlong initiates the index creation and then proceeds with the stack update. CFNlong doesn't wait for the index to complete creation because the backfilling phase can take a long time, depending on the size of the table. You can't use the index or update the table until the index's status is ``ACTIVE``. You can track its status by using the DynamoDB [DescribeTable](https://docs.aws.amazon.com/cli/latest/reference/dynamodb/describe-table.html) command.\n If you add or delete an index during an update, we recommend that you don't update any other resources. If your stack fails to update and is rolled back while adding a new index, you must manually delete the index. \n Updates are not supported. The following are exceptions:\n  +  If you update either the contributor insights specification or the provisioned throughput values of global secondary indexes, you can update the table without interruption.\n  +  You can delete or add one global secondary index without interruption. If you do both in the same update (for example, by changing the index's logical ID), the update fails.",
-    }),
-  ),
+  AttributeDefinitions: Schema.optionalKey(ResourceInputItems),
+  GlobalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_1),
   BillingMode: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -917,27 +898,8 @@ export const AWSTableRequestSchema = Schema.Struct({
     }),
   ),
   ResourcePolicy: Schema.optionalKey(ResourcePolicy),
-  LocalSecondaryIndexes: Schema.optionalKey(
-    Schema.Array(LocalSecondaryIndex).annotate({
-      description:
-        "Local secondary indexes to be created on the table. You can create up to 5 local secondary indexes. Each index is scoped to a given hash key value. The size of each hash key can be up to 10 gigabytes.",
-    }),
-  ),
-  KeySchema: Schema.Union(
-    [
-      Schema.Array(KeySchema).check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ],
-    { mode: "oneOf" },
-  ).annotate({
-    description:
-      "Specifies the attributes that make up the primary key for the table. The attributes in the ``KeySchema`` property must also be defined in the ``AttributeDefinitions`` property.",
-  }),
+  LocalSecondaryIndexes: Schema.optionalKey(ResourceInputItems_2),
+  KeySchema: ResourceInputAlternatives_2,
   DeletionProtectionEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -950,12 +912,7 @@ export const AWSTableRequestSchema = Schema.Struct({
         "The table class of the new table. Valid values are ``STANDARD`` and ``STANDARD_INFREQUENT_ACCESS``.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_3),
   TimeToLiveSpecification: Schema.optionalKey(TimeToLiveSpecification),
 });
 

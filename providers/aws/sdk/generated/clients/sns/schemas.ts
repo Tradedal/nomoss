@@ -1,6 +1,11 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
+import {
+  awsXmlList,
+  awsXmlMap,
+  awsXmlStruct,
+} from "@nomoss/aws/rest-xml-codecs";
 import { Schema } from "effect";
 
 export type MapStringToString = { readonly [x: string]: string };
@@ -98,10 +103,14 @@ export type Endpoint = {
   readonly Attributes?: MapStringToString;
 };
 
-export const Endpoint = Schema.Struct({
-  EndpointArn: Schema.optionalKey(Schema.String),
-  Attributes: Schema.optionalKey(MapStringToString),
-}).annotate({ identifier: "Endpoint" });
+export const Endpoint = awsXmlStruct(
+  Schema.Struct({
+    EndpointArn: Schema.optionalKey(Schema.String),
+    Attributes: Schema.optionalKey(
+      awsXmlMap(MapStringToString, "key", "value", false, true),
+    ),
+  }).annotate({ identifier: "Endpoint" }),
+);
 
 export type RouteType = "Transactional" | "Promotional" | "Premium";
 
@@ -128,44 +137,54 @@ export type PhoneNumberInformation = {
   readonly NumberCapabilities?: globalThis.ReadonlyArray<NumberCapability>;
 };
 
-export const PhoneNumberInformation = Schema.Struct({
-  CreatedAt: Schema.optionalKey(
-    Schema.String.annotate({ format: "date-time" }),
-  ),
-  PhoneNumber: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" }),
-  ),
-  Status: Schema.optionalKey(Schema.String),
-  Iso2CountryCode: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2).annotate({
-          expected: "a string with at most 2 code points",
+export const PhoneNumberInformation = awsXmlStruct(
+  Schema.Struct({
+    CreatedAt: Schema.optionalKey(
+      Schema.String.annotate({ format: "date-time" }),
+    ),
+    PhoneNumber: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" }),
+    ),
+    Status: Schema.optionalKey(Schema.String),
+    Iso2CountryCode: Schema.optionalKey(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
         }),
       )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^[A-Za-z]{2}$", "u")).annotate({
-          expected: "a string matching the RegExp ^[A-Za-z]{2}$",
-        }),
-      ),
-  ),
-  RouteType: Schema.optionalKey(RouteType),
-  NumberCapabilities: Schema.optionalKey(Schema.Array(NumberCapability)),
-}).annotate({ identifier: "PhoneNumberInformation" });
+        .check(
+          Schema.isMaxCodePoints(2).annotate({
+            expected: "a string with at most 2 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^[A-Za-z]{2}$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^[A-Za-z]{2}$",
+          }),
+        ),
+    ),
+    RouteType: Schema.optionalKey(RouteType),
+    NumberCapabilities: Schema.optionalKey(
+      awsXmlList(Schema.Array(NumberCapability), "member", true),
+    ),
+  }).annotate({ identifier: "PhoneNumberInformation" }),
+);
 
 export type PlatformApplication = {
   readonly PlatformApplicationArn?: string;
   readonly Attributes?: MapStringToString;
 };
 
-export const PlatformApplication = Schema.Struct({
-  PlatformApplicationArn: Schema.optionalKey(Schema.String),
-  Attributes: Schema.optionalKey(MapStringToString),
-}).annotate({ identifier: "PlatformApplication" });
+export const PlatformApplication = awsXmlStruct(
+  Schema.Struct({
+    PlatformApplicationArn: Schema.optionalKey(Schema.String),
+    Attributes: Schema.optionalKey(
+      awsXmlMap(MapStringToString, "key", "value", false, true),
+    ),
+  }).annotate({ identifier: "PlatformApplication" }),
+);
 
 export type SMSSandboxPhoneNumberVerificationStatus = "Pending" | "Verified";
 
@@ -179,29 +198,32 @@ export type SMSSandboxPhoneNumber = {
   readonly Status?: SMSSandboxPhoneNumberVerificationStatus;
 };
 
-export const SMSSandboxPhoneNumber = Schema.Struct({
-  PhoneNumber: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(20).annotate({
-          expected: "a string with at most 20 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(\\+[0-9]{8,}|[0-9]{0,9})$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^(\\+[0-9]{8,}|[0-9]{0,9})$",
-        }),
-      ),
-  ),
-  Status: Schema.optionalKey(SMSSandboxPhoneNumberVerificationStatus),
-}).annotate({ identifier: "SMSSandboxPhoneNumber" });
+export const SMSSandboxPhoneNumber = awsXmlStruct(
+  Schema.Struct({
+    PhoneNumber: Schema.optionalKey(
+      Schema.String.annotate({ format: "password" })
+        .check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(20).annotate({
+            expected: "a string with at most 20 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^(\\+[0-9]{8,}|[0-9]{0,9})$", "u"),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^(\\+[0-9]{8,}|[0-9]{0,9})$",
+          }),
+        ),
+    ),
+    Status: Schema.optionalKey(SMSSandboxPhoneNumberVerificationStatus),
+  }).annotate({ identifier: "SMSSandboxPhoneNumber" }),
+);
 
 export type Subscription = {
   readonly SubscriptionArn?: string;
@@ -211,19 +233,23 @@ export type Subscription = {
   readonly TopicArn?: string;
 };
 
-export const Subscription = Schema.Struct({
-  SubscriptionArn: Schema.optionalKey(Schema.String),
-  Owner: Schema.optionalKey(Schema.String),
-  Protocol: Schema.optionalKey(Schema.String),
-  Endpoint: Schema.optionalKey(Schema.String),
-  TopicArn: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "Subscription" });
+export const Subscription = awsXmlStruct(
+  Schema.Struct({
+    SubscriptionArn: Schema.optionalKey(Schema.String),
+    Owner: Schema.optionalKey(Schema.String),
+    Protocol: Schema.optionalKey(Schema.String),
+    Endpoint: Schema.optionalKey(Schema.String),
+    TopicArn: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "Subscription" }),
+);
 
 export type Topic = { readonly TopicArn?: string };
 
-export const Topic = Schema.Struct({
-  TopicArn: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "Topic" });
+export const Topic = awsXmlStruct(
+  Schema.Struct({ TopicArn: Schema.optionalKey(Schema.String) }).annotate({
+    identifier: "Topic",
+  }),
+);
 
 export type MessageAttributeValue = {
   readonly DataType: string;
@@ -268,7 +294,9 @@ export const PublishBatchRequestEntry = Schema.Struct({
   Message: Schema.String,
   Subject: Schema.optionalKey(Schema.String),
   MessageStructure: Schema.optionalKey(Schema.String),
-  MessageAttributes: Schema.optionalKey(MessageAttributeMap),
+  MessageAttributes: Schema.optionalKey(
+    awsXmlMap(MessageAttributeMap, "Name", "Value", false, true),
+  ),
   MessageDeduplicationId: Schema.optionalKey(Schema.String),
   MessageGroupId: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "PublishBatchRequestEntry" });
@@ -279,11 +307,13 @@ export type PublishBatchResultEntry = {
   readonly SequenceNumber?: string;
 };
 
-export const PublishBatchResultEntry = Schema.Struct({
-  Id: Schema.optionalKey(Schema.String),
-  MessageId: Schema.optionalKey(Schema.String),
-  SequenceNumber: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "PublishBatchResultEntry" });
+export const PublishBatchResultEntry = awsXmlStruct(
+  Schema.Struct({
+    Id: Schema.optionalKey(Schema.String),
+    MessageId: Schema.optionalKey(Schema.String),
+    SequenceNumber: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "PublishBatchResultEntry" }),
+);
 
 export type BatchResultErrorEntry = {
   readonly Id: string;
@@ -309,33 +339,33 @@ export type AddPermissionInput = {
 export const AddPermissionInput = Schema.Struct({
   TopicArn: Schema.String,
   Label: Schema.String,
-  AWSAccountId: Schema.Array(Schema.String),
-  ActionName: Schema.Array(Schema.String),
+  AWSAccountId: awsXmlList(Schema.Array(Schema.String), "member", true),
+  ActionName: awsXmlList(Schema.Array(Schema.String), "member", true),
 });
 
 export type AuthorizationErrorException = { readonly message?: string };
 
-export const AuthorizationErrorException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const AuthorizationErrorException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InternalErrorException = { readonly message?: string };
 
-export const InternalErrorException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InternalErrorException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InvalidParameterException = { readonly message?: string };
 
-export const InvalidParameterException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidParameterException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type NotFoundException = { readonly message?: string };
 
-export const NotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const NotFoundException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type CheckIfPhoneNumberIsOptedOutInput = {
   readonly phoneNumber: string;
@@ -349,15 +379,17 @@ export type CheckIfPhoneNumberIsOptedOutResponse = {
   readonly isOptedOut?: boolean;
 };
 
-export const CheckIfPhoneNumberIsOptedOutResponse = Schema.Struct({
-  isOptedOut: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-});
+export const CheckIfPhoneNumberIsOptedOutResponse = awsXmlStruct(
+  Schema.Struct({
+    isOptedOut: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  }),
+);
 
 export type ThrottledException = { readonly message?: string };
 
-export const ThrottledException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ThrottledException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type ConfirmSubscriptionInput = {
   readonly TopicArn: string;
@@ -373,27 +405,27 @@ export const ConfirmSubscriptionInput = Schema.Struct({
 
 export type ConfirmSubscriptionResponse = { readonly SubscriptionArn?: string };
 
-export const ConfirmSubscriptionResponse = Schema.Struct({
-  SubscriptionArn: Schema.optionalKey(Schema.String),
-});
+export const ConfirmSubscriptionResponse = awsXmlStruct(
+  Schema.Struct({ SubscriptionArn: Schema.optionalKey(Schema.String) }),
+);
 
 export type FilterPolicyLimitExceededException = { readonly message?: string };
 
-export const FilterPolicyLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const FilterPolicyLimitExceededException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type ReplayLimitExceededException = { readonly message?: string };
 
-export const ReplayLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ReplayLimitExceededException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type SubscriptionLimitExceededException = { readonly message?: string };
 
-export const SubscriptionLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const SubscriptionLimitExceededException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type CreatePlatformApplicationInput = {
   readonly Name: string;
@@ -404,16 +436,16 @@ export type CreatePlatformApplicationInput = {
 export const CreatePlatformApplicationInput = Schema.Struct({
   Name: Schema.String,
   Platform: Schema.String,
-  Attributes: MapStringToString,
+  Attributes: awsXmlMap(MapStringToString, "key", "value", false, true),
 });
 
 export type CreatePlatformApplicationResponse = {
   readonly PlatformApplicationArn?: string;
 };
 
-export const CreatePlatformApplicationResponse = Schema.Struct({
-  PlatformApplicationArn: Schema.optionalKey(Schema.String),
-});
+export const CreatePlatformApplicationResponse = awsXmlStruct(
+  Schema.Struct({ PlatformApplicationArn: Schema.optionalKey(Schema.String) }),
+);
 
 export type CreatePlatformEndpointInput = {
   readonly PlatformApplicationArn: string;
@@ -426,14 +458,16 @@ export const CreatePlatformEndpointInput = Schema.Struct({
   PlatformApplicationArn: Schema.String,
   Token: Schema.String,
   CustomUserData: Schema.optionalKey(Schema.String),
-  Attributes: Schema.optionalKey(MapStringToString),
+  Attributes: Schema.optionalKey(
+    awsXmlMap(MapStringToString, "key", "value", false, true),
+  ),
 });
 
 export type CreateEndpointResponse = { readonly EndpointArn?: string };
 
-export const CreateEndpointResponse = Schema.Struct({
-  EndpointArn: Schema.optionalKey(Schema.String),
-});
+export const CreateEndpointResponse = awsXmlStruct(
+  Schema.Struct({ EndpointArn: Schema.optionalKey(Schema.String) }),
+);
 
 export type CreateSMSSandboxPhoneNumberInput = {
   readonly PhoneNumber: string;
@@ -473,15 +507,15 @@ export const CreateSMSSandboxPhoneNumberResult = Schema.Record(
 
 export type OptedOutException = { readonly message?: string };
 
-export const OptedOutException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const OptedOutException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type UserErrorException = { readonly message?: string };
 
-export const UserErrorException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const UserErrorException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type CreateTopicInput = {
   readonly Name: string;
@@ -492,52 +526,54 @@ export type CreateTopicInput = {
 
 export const CreateTopicInput = Schema.Struct({
   Name: Schema.String,
-  Attributes: Schema.optionalKey(TopicAttributesMap),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
+  Attributes: Schema.optionalKey(
+    awsXmlMap(TopicAttributesMap, "key", "value", false, true),
+  ),
+  Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "member", true)),
   DataProtectionPolicy: Schema.optionalKey(Schema.String),
 });
 
 export type CreateTopicResponse = { readonly TopicArn?: string };
 
-export const CreateTopicResponse = Schema.Struct({
-  TopicArn: Schema.optionalKey(Schema.String),
-});
+export const CreateTopicResponse = awsXmlStruct(
+  Schema.Struct({ TopicArn: Schema.optionalKey(Schema.String) }),
+);
 
 export type ConcurrentAccessException = { readonly message?: string };
 
-export const ConcurrentAccessException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ConcurrentAccessException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InvalidSecurityException = { readonly message?: string };
 
-export const InvalidSecurityException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidSecurityException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type StaleTagException = { readonly message?: string };
 
-export const StaleTagException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const StaleTagException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type TagLimitExceededException = { readonly message?: string };
 
-export const TagLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const TagLimitExceededException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type TagPolicyException = { readonly message?: string };
 
-export const TagPolicyException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const TagPolicyException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type TopicLimitExceededException = { readonly message?: string };
 
-export const TopicLimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const TopicLimitExceededException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type DeleteEndpointInput = { readonly EndpointArn: string };
 
@@ -587,9 +623,9 @@ export const DeleteSMSSandboxPhoneNumberResult = Schema.Record(
 
 export type ResourceNotFoundException = { readonly message?: string };
 
-export const ResourceNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ResourceNotFoundException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type DeleteTopicInput = { readonly TopicArn: string };
 
@@ -597,9 +633,9 @@ export const DeleteTopicInput = Schema.Struct({ TopicArn: Schema.String });
 
 export type InvalidStateException = { readonly message?: string };
 
-export const InvalidStateException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidStateException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type GetDataProtectionPolicyInput = { readonly ResourceArn: string };
 
@@ -611,9 +647,9 @@ export type GetDataProtectionPolicyResponse = {
   readonly DataProtectionPolicy?: string;
 };
 
-export const GetDataProtectionPolicyResponse = Schema.Struct({
-  DataProtectionPolicy: Schema.optionalKey(Schema.String),
-});
+export const GetDataProtectionPolicyResponse = awsXmlStruct(
+  Schema.Struct({ DataProtectionPolicy: Schema.optionalKey(Schema.String) }),
+);
 
 export type GetEndpointAttributesInput = { readonly EndpointArn: string };
 
@@ -625,9 +661,13 @@ export type GetEndpointAttributesResponse = {
   readonly Attributes?: MapStringToString;
 };
 
-export const GetEndpointAttributesResponse = Schema.Struct({
-  Attributes: Schema.optionalKey(MapStringToString),
-});
+export const GetEndpointAttributesResponse = awsXmlStruct(
+  Schema.Struct({
+    Attributes: Schema.optionalKey(
+      awsXmlMap(MapStringToString, "key", "value", false, true),
+    ),
+  }),
+);
 
 export type GetPlatformApplicationAttributesInput = {
   readonly PlatformApplicationArn: string;
@@ -641,25 +681,37 @@ export type GetPlatformApplicationAttributesResponse = {
   readonly Attributes?: MapStringToString;
 };
 
-export const GetPlatformApplicationAttributesResponse = Schema.Struct({
-  Attributes: Schema.optionalKey(MapStringToString),
-});
+export const GetPlatformApplicationAttributesResponse = awsXmlStruct(
+  Schema.Struct({
+    Attributes: Schema.optionalKey(
+      awsXmlMap(MapStringToString, "key", "value", false, true),
+    ),
+  }),
+);
 
 export type GetSMSAttributesInput = {
   readonly attributes?: globalThis.ReadonlyArray<string>;
 };
 
-export const GetSMSAttributesInput = Schema.Struct({
-  attributes: Schema.optionalKey(Schema.Array(Schema.String)),
-});
+export const GetSMSAttributesInput = awsXmlStruct(
+  Schema.Struct({
+    attributes: Schema.optionalKey(
+      awsXmlList(Schema.Array(Schema.String), "member", true),
+    ),
+  }),
+);
 
 export type GetSMSAttributesResponse = {
   readonly attributes?: MapStringToString;
 };
 
-export const GetSMSAttributesResponse = Schema.Struct({
-  attributes: Schema.optionalKey(MapStringToString),
-});
+export const GetSMSAttributesResponse = awsXmlStruct(
+  Schema.Struct({
+    attributes: Schema.optionalKey(
+      awsXmlMap(MapStringToString, "key", "value", false, true),
+    ),
+  }),
+);
 
 export type GetSMSSandboxAccountStatusInput = { readonly [x: string]: never };
 
@@ -688,9 +740,13 @@ export type GetSubscriptionAttributesResponse = {
   readonly Attributes?: SubscriptionAttributesMap;
 };
 
-export const GetSubscriptionAttributesResponse = Schema.Struct({
-  Attributes: Schema.optionalKey(SubscriptionAttributesMap),
-});
+export const GetSubscriptionAttributesResponse = awsXmlStruct(
+  Schema.Struct({
+    Attributes: Schema.optionalKey(
+      awsXmlMap(SubscriptionAttributesMap, "key", "value", false, true),
+    ),
+  }),
+);
 
 export type GetTopicAttributesInput = { readonly TopicArn: string };
 
@@ -702,9 +758,13 @@ export type GetTopicAttributesResponse = {
   readonly Attributes?: TopicAttributesMap;
 };
 
-export const GetTopicAttributesResponse = Schema.Struct({
-  Attributes: Schema.optionalKey(TopicAttributesMap),
-});
+export const GetTopicAttributesResponse = awsXmlStruct(
+  Schema.Struct({
+    Attributes: Schema.optionalKey(
+      awsXmlMap(TopicAttributesMap, "key", "value", false, true),
+    ),
+  }),
+);
 
 export type ListEndpointsByPlatformApplicationInput = {
   readonly PlatformApplicationArn: string;
@@ -721,40 +781,50 @@ export type ListEndpointsByPlatformApplicationResponse = {
   readonly NextToken?: string;
 };
 
-export const ListEndpointsByPlatformApplicationResponse = Schema.Struct({
-  Endpoints: Schema.optionalKey(Schema.Array(Endpoint)),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const ListEndpointsByPlatformApplicationResponse = awsXmlStruct(
+  Schema.Struct({
+    Endpoints: Schema.optionalKey(
+      awsXmlList(Schema.Array(Endpoint), "member", true),
+    ),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListOriginationNumbersRequest = {
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
-export const ListOriginationNumbersRequest = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  MaxResults: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(30).annotate({
-        expected: "a value less than or equal to 30",
-      }),
+export const ListOriginationNumbersRequest = awsXmlStruct(
+  Schema.Struct({
+    NextToken: Schema.optionalKey(Schema.String),
+    MaxResults: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(30).annotate({
+          expected: "a value less than or equal to 30",
+        }),
+      ),
     ),
-  ),
-});
+  }),
+);
 
 export type ListOriginationNumbersResult = {
   readonly NextToken?: string;
   readonly PhoneNumbers?: globalThis.ReadonlyArray<PhoneNumberInformation>;
 };
 
-export const ListOriginationNumbersResult = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  PhoneNumbers: Schema.optionalKey(Schema.Array(PhoneNumberInformation)),
-});
+export const ListOriginationNumbersResult = awsXmlStruct(
+  Schema.Struct({
+    NextToken: Schema.optionalKey(Schema.String),
+    PhoneNumbers: Schema.optionalKey(
+      awsXmlList(Schema.Array(PhoneNumberInformation), "member", true),
+    ),
+  }),
+);
 
 export type ValidationException = { readonly Message: string };
 
@@ -762,57 +832,69 @@ export const ValidationException = Schema.Struct({ Message: Schema.String });
 
 export type ListPhoneNumbersOptedOutInput = { readonly nextToken?: string };
 
-export const ListPhoneNumbersOptedOutInput = Schema.Struct({
-  nextToken: Schema.optionalKey(Schema.String),
-});
+export const ListPhoneNumbersOptedOutInput = awsXmlStruct(
+  Schema.Struct({ nextToken: Schema.optionalKey(Schema.String) }),
+);
 
 export type ListPhoneNumbersOptedOutResponse = {
   readonly phoneNumbers?: globalThis.ReadonlyArray<string>;
   readonly nextToken?: string;
 };
 
-export const ListPhoneNumbersOptedOutResponse = Schema.Struct({
-  phoneNumbers: Schema.optionalKey(
-    Schema.Array(Schema.String.annotate({ format: "password" })),
-  ),
-  nextToken: Schema.optionalKey(Schema.String),
-});
+export const ListPhoneNumbersOptedOutResponse = awsXmlStruct(
+  Schema.Struct({
+    phoneNumbers: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Schema.String.annotate({ format: "password" })),
+        "member",
+        true,
+      ),
+    ),
+    nextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListPlatformApplicationsInput = { readonly NextToken?: string };
 
-export const ListPlatformApplicationsInput = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const ListPlatformApplicationsInput = awsXmlStruct(
+  Schema.Struct({ NextToken: Schema.optionalKey(Schema.String) }),
+);
 
 export type ListPlatformApplicationsResponse = {
   readonly PlatformApplications?: globalThis.ReadonlyArray<PlatformApplication>;
   readonly NextToken?: string;
 };
 
-export const ListPlatformApplicationsResponse = Schema.Struct({
-  PlatformApplications: Schema.optionalKey(Schema.Array(PlatformApplication)),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const ListPlatformApplicationsResponse = awsXmlStruct(
+  Schema.Struct({
+    PlatformApplications: Schema.optionalKey(
+      awsXmlList(Schema.Array(PlatformApplication), "member", true),
+    ),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListSMSSandboxPhoneNumbersInput = {
   readonly NextToken?: string;
   readonly MaxResults?: number;
 };
 
-export const ListSMSSandboxPhoneNumbersInput = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-  MaxResults: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(100).annotate({
-        expected: "a value less than or equal to 100",
-      }),
+export const ListSMSSandboxPhoneNumbersInput = awsXmlStruct(
+  Schema.Struct({
+    NextToken: Schema.optionalKey(Schema.String),
+    MaxResults: Schema.optionalKey(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
     ),
-  ),
-});
+  }),
+);
 
 export type ListSMSSandboxPhoneNumbersResult = {
   readonly PhoneNumbers: globalThis.ReadonlyArray<SMSSandboxPhoneNumber>;
@@ -820,25 +902,29 @@ export type ListSMSSandboxPhoneNumbersResult = {
 };
 
 export const ListSMSSandboxPhoneNumbersResult = Schema.Struct({
-  PhoneNumbers: Schema.Array(SMSSandboxPhoneNumber),
+  PhoneNumbers: awsXmlList(Schema.Array(SMSSandboxPhoneNumber), "member", true),
   NextToken: Schema.optionalKey(Schema.String),
 });
 
 export type ListSubscriptionsInput = { readonly NextToken?: string };
 
-export const ListSubscriptionsInput = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const ListSubscriptionsInput = awsXmlStruct(
+  Schema.Struct({ NextToken: Schema.optionalKey(Schema.String) }),
+);
 
 export type ListSubscriptionsResponse = {
   readonly Subscriptions?: globalThis.ReadonlyArray<Subscription>;
   readonly NextToken?: string;
 };
 
-export const ListSubscriptionsResponse = Schema.Struct({
-  Subscriptions: Schema.optionalKey(Schema.Array(Subscription)),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const ListSubscriptionsResponse = awsXmlStruct(
+  Schema.Struct({
+    Subscriptions: Schema.optionalKey(
+      awsXmlList(Schema.Array(Subscription), "member", true),
+    ),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListSubscriptionsByTopicInput = {
   readonly TopicArn: string;
@@ -855,10 +941,14 @@ export type ListSubscriptionsByTopicResponse = {
   readonly NextToken?: string;
 };
 
-export const ListSubscriptionsByTopicResponse = Schema.Struct({
-  Subscriptions: Schema.optionalKey(Schema.Array(Subscription)),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const ListSubscriptionsByTopicResponse = awsXmlStruct(
+  Schema.Struct({
+    Subscriptions: Schema.optionalKey(
+      awsXmlList(Schema.Array(Subscription), "member", true),
+    ),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type ListTagsForResourceRequest = { readonly ResourceArn: string };
 
@@ -878,25 +968,29 @@ export type ListTagsForResourceResponse = {
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
-export const ListTagsForResourceResponse = Schema.Struct({
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
-});
+export const ListTagsForResourceResponse = awsXmlStruct(
+  Schema.Struct({
+    Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "member", true)),
+  }),
+);
 
 export type ListTopicsInput = { readonly NextToken?: string };
 
-export const ListTopicsInput = Schema.Struct({
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const ListTopicsInput = awsXmlStruct(
+  Schema.Struct({ NextToken: Schema.optionalKey(Schema.String) }),
+);
 
 export type ListTopicsResponse = {
   readonly Topics?: globalThis.ReadonlyArray<Topic>;
   readonly NextToken?: string;
 };
 
-export const ListTopicsResponse = Schema.Struct({
-  Topics: Schema.optionalKey(Schema.Array(Topic)),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const ListTopicsResponse = awsXmlStruct(
+  Schema.Struct({
+    Topics: Schema.optionalKey(awsXmlList(Schema.Array(Topic), "member", true)),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type OptInPhoneNumberInput = { readonly phoneNumber: string };
 
@@ -932,7 +1026,9 @@ export const PublishInput = Schema.Struct({
   Message: Schema.String,
   Subject: Schema.optionalKey(Schema.String),
   MessageStructure: Schema.optionalKey(Schema.String),
-  MessageAttributes: Schema.optionalKey(MessageAttributeMap),
+  MessageAttributes: Schema.optionalKey(
+    awsXmlMap(MessageAttributeMap, "Name", "Value", false, true),
+  ),
   MessageDeduplicationId: Schema.optionalKey(Schema.String),
   MessageGroupId: Schema.optionalKey(Schema.String),
 });
@@ -942,66 +1038,68 @@ export type PublishResponse = {
   readonly SequenceNumber?: string;
 };
 
-export const PublishResponse = Schema.Struct({
-  MessageId: Schema.optionalKey(Schema.String),
-  SequenceNumber: Schema.optionalKey(Schema.String),
-});
+export const PublishResponse = awsXmlStruct(
+  Schema.Struct({
+    MessageId: Schema.optionalKey(Schema.String),
+    SequenceNumber: Schema.optionalKey(Schema.String),
+  }),
+);
 
 export type EndpointDisabledException = { readonly message?: string };
 
-export const EndpointDisabledException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const EndpointDisabledException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InvalidParameterValueException = { readonly message?: string };
 
-export const InvalidParameterValueException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidParameterValueException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type KMSAccessDeniedException = { readonly message?: string };
 
-export const KMSAccessDeniedException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const KMSAccessDeniedException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type KMSDisabledException = { readonly message?: string };
 
-export const KMSDisabledException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const KMSDisabledException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type KMSInvalidStateException = { readonly message?: string };
 
-export const KMSInvalidStateException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const KMSInvalidStateException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type KMSNotFoundException = { readonly message?: string };
 
-export const KMSNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const KMSNotFoundException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type KMSOptInRequired = { readonly message?: string };
 
-export const KMSOptInRequired = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const KMSOptInRequired = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type KMSThrottlingException = { readonly message?: string };
 
-export const KMSThrottlingException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const KMSThrottlingException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type PlatformApplicationDisabledException = {
   readonly message?: string;
 };
 
-export const PlatformApplicationDisabledException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const PlatformApplicationDisabledException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type PublishBatchInput = {
   readonly TopicArn: string;
@@ -1010,7 +1108,11 @@ export type PublishBatchInput = {
 
 export const PublishBatchInput = Schema.Struct({
   TopicArn: Schema.String,
-  PublishBatchRequestEntries: Schema.Array(PublishBatchRequestEntry),
+  PublishBatchRequestEntries: awsXmlList(
+    Schema.Array(PublishBatchRequestEntry),
+    "member",
+    true,
+  ),
 });
 
 export type PublishBatchResponse = {
@@ -1018,42 +1120,48 @@ export type PublishBatchResponse = {
   readonly Failed?: globalThis.ReadonlyArray<BatchResultErrorEntry>;
 };
 
-export const PublishBatchResponse = Schema.Struct({
-  Successful: Schema.optionalKey(Schema.Array(PublishBatchResultEntry)),
-  Failed: Schema.optionalKey(Schema.Array(BatchResultErrorEntry)),
-});
+export const PublishBatchResponse = awsXmlStruct(
+  Schema.Struct({
+    Successful: Schema.optionalKey(
+      awsXmlList(Schema.Array(PublishBatchResultEntry), "member", true),
+    ),
+    Failed: Schema.optionalKey(
+      awsXmlList(Schema.Array(BatchResultErrorEntry), "member", true),
+    ),
+  }),
+);
 
 export type BatchEntryIdsNotDistinctException = { readonly message?: string };
 
-export const BatchEntryIdsNotDistinctException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const BatchEntryIdsNotDistinctException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type BatchRequestTooLongException = { readonly message?: string };
 
-export const BatchRequestTooLongException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const BatchRequestTooLongException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type EmptyBatchRequestException = { readonly message?: string };
 
-export const EmptyBatchRequestException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const EmptyBatchRequestException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type InvalidBatchEntryIdException = { readonly message?: string };
 
-export const InvalidBatchEntryIdException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidBatchEntryIdException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type TooManyEntriesInBatchRequestException = {
   readonly message?: string;
 };
 
-export const TooManyEntriesInBatchRequestException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const TooManyEntriesInBatchRequestException = awsXmlStruct(
+  Schema.Struct({ message: Schema.optionalKey(Schema.String) }),
+);
 
 export type PutDataProtectionPolicyInput = {
   readonly ResourceArn: string;
@@ -1082,7 +1190,7 @@ export type SetEndpointAttributesInput = {
 
 export const SetEndpointAttributesInput = Schema.Struct({
   EndpointArn: Schema.String,
-  Attributes: MapStringToString,
+  Attributes: awsXmlMap(MapStringToString, "key", "value", false, true),
 });
 
 export type SetPlatformApplicationAttributesInput = {
@@ -1092,13 +1200,13 @@ export type SetPlatformApplicationAttributesInput = {
 
 export const SetPlatformApplicationAttributesInput = Schema.Struct({
   PlatformApplicationArn: Schema.String,
-  Attributes: MapStringToString,
+  Attributes: awsXmlMap(MapStringToString, "key", "value", false, true),
 });
 
 export type SetSMSAttributesInput = { readonly attributes: MapStringToString };
 
 export const SetSMSAttributesInput = Schema.Struct({
-  attributes: MapStringToString,
+  attributes: awsXmlMap(MapStringToString, "key", "value", false, true),
 });
 
 export type SetSMSAttributesResponse = { readonly [x: string]: Schema.Json };
@@ -1144,7 +1252,9 @@ export const SubscribeInput = Schema.Struct({
   TopicArn: Schema.String,
   Protocol: Schema.String,
   Endpoint: Schema.optionalKey(Schema.String),
-  Attributes: Schema.optionalKey(SubscriptionAttributesMap),
+  Attributes: Schema.optionalKey(
+    awsXmlMap(SubscriptionAttributesMap, "key", "value", false, true),
+  ),
   ReturnSubscriptionArn: Schema.optionalKey(
     Schema.Boolean.annotate({ default: false }),
   ),
@@ -1152,9 +1262,9 @@ export const SubscribeInput = Schema.Struct({
 
 export type SubscribeResponse = { readonly SubscriptionArn?: string };
 
-export const SubscribeResponse = Schema.Struct({
-  SubscriptionArn: Schema.optionalKey(Schema.String),
-});
+export const SubscribeResponse = awsXmlStruct(
+  Schema.Struct({ SubscriptionArn: Schema.optionalKey(Schema.String) }),
+);
 
 export type TagResourceRequest = {
   readonly ResourceArn: string;
@@ -1171,7 +1281,7 @@ export const TagResourceRequest = Schema.Struct({
       expected: "a string with at most 1011 code points",
     }),
   ),
-  Tags: Schema.Array(Tag),
+  Tags: awsXmlList(Schema.Array(Tag), "member", true),
 });
 
 export type TagResourceResponse = { readonly [x: string]: Schema.Json };
@@ -1202,16 +1312,20 @@ export const UntagResourceRequest = Schema.Struct({
       expected: "a string with at most 1011 code points",
     }),
   ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
+  TagKeys: awsXmlList(
+    Schema.Array(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(128).annotate({
+          expected: "a string with at most 128 code points",
+        }),
+      ),
     ),
+    "member",
+    true,
   ),
 });
 

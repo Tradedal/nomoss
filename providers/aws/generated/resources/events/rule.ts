@@ -11,8 +11,36 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | string
+  | {
+      readonly [x: string]: Schema.Json;
+    };
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.String,
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+]).annotate({
+  description:
+    "The event pattern of the rule. For more information, see Events and Event Patterns in the Amazon EventBridge User Guide.",
+});
+
+type ResourceInputAlternatives_1 =
+  | "DISABLED"
+  | "ENABLED"
+  | "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "DISABLED",
+  "ENABLED",
+  "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS",
+]).annotate({ description: "The state of the rule." });
+
 interface HttpParameters {
-  readonly PathParameterValues?: ReadonlyArray<string>;
+  readonly PathParameterValues?: globalThis.ReadonlyArray<string>;
   readonly HeaderParameters?: {
     readonly [x: string]: string;
   };
@@ -86,7 +114,7 @@ const DeadLetterConfig = Schema.Struct({
 }).annotate({ identifier: "DeadLetterConfig" });
 
 interface RunCommandTarget {
-  readonly Values: ReadonlyArray<
+  readonly Values: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -126,6 +154,16 @@ const RunCommandTarget = Schema.Struct({
   Key: Schema.String,
 }).annotate({ identifier: "RunCommandTarget" });
 
+interface RunCommandParameters {
+  readonly RunCommandTargets: globalThis.ReadonlyArray<RunCommandTarget>;
+}
+
+const RunCommandParameters = Schema.Struct({
+  RunCommandTargets: Schema.Array(RunCommandTarget).check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  ),
+}).annotate({ identifier: "RunCommandParameters" });
+
 interface InputTransformer {
   readonly InputPathsMap?: {
     readonly [x: string]: string;
@@ -157,7 +195,7 @@ const KinesisParameters = Schema.Struct({
 
 interface RedshiftDataParameters {
   readonly StatementName?: string;
-  readonly Sqls?: ReadonlyArray<string>;
+  readonly Sqls?: globalThis.ReadonlyArray<string>;
   readonly Database: string;
   readonly SecretManagerArn?: string;
   readonly DbUser?: string;
@@ -201,6 +239,12 @@ const PlacementConstraint = Schema.Struct({
   Expression: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "PlacementConstraint" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<PlacementConstraint>;
+
+const ResourceInputItems = Schema.Array(PlacementConstraint).check(
+  Schema.isUnique().annotate({ expected: "an array with unique items" }),
+);
+
 interface PlacementStrategy {
   readonly Field?: string;
   readonly Type?: string;
@@ -210,6 +254,12 @@ const PlacementStrategy = Schema.Struct({
   Field: Schema.optionalKey(Schema.String),
   Type: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "PlacementStrategy" });
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<PlacementStrategy>;
+
+const ResourceInputItems_1 = Schema.Array(PlacementStrategy).check(
+  Schema.isUnique().annotate({ expected: "an array with unique items" }),
+);
 
 interface CapacityProviderStrategyItem {
   readonly CapacityProvider: string;
@@ -223,6 +273,13 @@ const CapacityProviderStrategyItem = Schema.Struct({
   Weight: Schema.optionalKey(Schema.Int),
 }).annotate({ identifier: "CapacityProviderStrategyItem" });
 
+type ResourceInputItems_2 =
+  globalThis.ReadonlyArray<CapacityProviderStrategyItem>;
+
+const ResourceInputItems_2 = Schema.Array(CapacityProviderStrategyItem).check(
+  Schema.isUnique().annotate({ expected: "an array with unique items" }),
+);
+
 interface Tag {
   readonly Value?: string;
   readonly Key?: string;
@@ -233,8 +290,14 @@ const Tag = Schema.Struct({
   Key: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "Tag" });
 
+type ResourceInputItems_3 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_3 = Schema.Array(Tag).check(
+  Schema.isUnique().annotate({ expected: "an array with unique items" }),
+);
+
 interface AwsVpcConfiguration {
-  readonly SecurityGroups?: ReadonlyArray<
+  readonly SecurityGroups?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -242,7 +305,7 @@ interface AwsVpcConfiguration {
       }>
     | string
   >;
-  readonly Subnets: ReadonlyArray<
+  readonly Subnets: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -307,88 +370,6 @@ const AwsVpcConfiguration = Schema.Struct({
   AssignPublicIp: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "AwsVpcConfiguration" });
 
-interface BatchArrayProperties {
-  readonly Size?: number;
-}
-
-const BatchArrayProperties = Schema.Struct({
-  Size: Schema.optionalKey(Schema.Int),
-}).annotate({ identifier: "BatchArrayProperties" });
-
-interface BatchRetryStrategy {
-  readonly Attempts?: number;
-}
-
-const BatchRetryStrategy = Schema.Struct({
-  Attempts: Schema.optionalKey(Schema.Int),
-}).annotate({ identifier: "BatchRetryStrategy" });
-
-interface SageMakerPipelineParameter {
-  readonly Value: string;
-  readonly Name: string;
-}
-
-const SageMakerPipelineParameter = Schema.Struct({
-  Value: Schema.String,
-  Name: Schema.String,
-}).annotate({ identifier: "SageMakerPipelineParameter" });
-
-interface RetryPolicy {
-  readonly MaximumRetryAttempts?: number;
-  readonly MaximumEventAgeInSeconds?: number;
-}
-
-const RetryPolicy = Schema.Struct({
-  MaximumRetryAttempts: Schema.optionalKey(Schema.Int),
-  MaximumEventAgeInSeconds: Schema.optionalKey(Schema.Int),
-}).annotate({ identifier: "RetryPolicy" });
-
-interface DeadLetterConfig_1 {
-  readonly Arn?: string;
-}
-
-const DeadLetterConfig_1 = Schema.Struct({
-  Arn: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "DeadLetterConfig_1" });
-
-interface RunCommandTarget_1 {
-  readonly Values: ReadonlyArray<string>;
-  readonly Key: string;
-}
-
-const RunCommandTarget_1 = Schema.Struct({
-  Values: Schema.Array(Schema.String).check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  ),
-  Key: Schema.String,
-}).annotate({ identifier: "RunCommandTarget_1" });
-
-interface AwsVpcConfiguration_1 {
-  readonly SecurityGroups?: ReadonlyArray<string>;
-  readonly Subnets: ReadonlyArray<string>;
-  readonly AssignPublicIp?: string;
-}
-
-const AwsVpcConfiguration_1 = Schema.Struct({
-  SecurityGroups: Schema.optionalKey(
-    Schema.Array(Schema.String).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  Subnets: Schema.Array(Schema.String),
-  AssignPublicIp: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "AwsVpcConfiguration_1" });
-
-interface RunCommandParameters {
-  readonly RunCommandTargets: ReadonlyArray<RunCommandTarget>;
-}
-
-const RunCommandParameters = Schema.Struct({
-  RunCommandTargets: Schema.Array(RunCommandTarget).check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  ),
-}).annotate({ identifier: "RunCommandParameters" });
-
 interface NetworkConfiguration {
   readonly AwsVpcConfiguration?: AwsVpcConfiguration;
 }
@@ -397,63 +378,19 @@ const NetworkConfiguration = Schema.Struct({
   AwsVpcConfiguration: Schema.optionalKey(AwsVpcConfiguration),
 }).annotate({ identifier: "NetworkConfiguration" });
 
-interface BatchParameters {
-  readonly ArrayProperties?: BatchArrayProperties;
-  readonly JobName: string;
-  readonly RetryStrategy?: BatchRetryStrategy;
-  readonly JobDefinition: string;
-}
-
-const BatchParameters = Schema.Struct({
-  ArrayProperties: Schema.optionalKey(BatchArrayProperties),
-  JobName: Schema.String,
-  RetryStrategy: Schema.optionalKey(BatchRetryStrategy),
-  JobDefinition: Schema.String,
-}).annotate({ identifier: "BatchParameters" });
-
-interface SageMakerPipelineParameters {
-  readonly PipelineParameterList?: ReadonlyArray<SageMakerPipelineParameter>;
-}
-
-const SageMakerPipelineParameters = Schema.Struct({
-  PipelineParameterList: Schema.optionalKey(
-    Schema.Array(SageMakerPipelineParameter).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-}).annotate({ identifier: "SageMakerPipelineParameters" });
-
-interface RunCommandParameters_1 {
-  readonly RunCommandTargets: ReadonlyArray<RunCommandTarget_1>;
-}
-
-const RunCommandParameters_1 = Schema.Struct({
-  RunCommandTargets: Schema.Array(RunCommandTarget_1).check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  ),
-}).annotate({ identifier: "RunCommandParameters_1" });
-
-interface NetworkConfiguration_1 {
-  readonly AwsVpcConfiguration?: AwsVpcConfiguration_1;
-}
-
-const NetworkConfiguration_1 = Schema.Struct({
-  AwsVpcConfiguration: Schema.optionalKey(AwsVpcConfiguration_1),
-}).annotate({ identifier: "NetworkConfiguration_1" });
-
 interface EcsParameters {
   readonly PlatformVersion?: string;
   readonly Group?: string;
   readonly EnableECSManagedTags?: boolean;
   readonly EnableExecuteCommand?: boolean;
-  readonly PlacementConstraints?: ReadonlyArray<PlacementConstraint>;
+  readonly PlacementConstraints?: ResourceInputItems;
   readonly PropagateTags?: string;
   readonly TaskCount?: number;
-  readonly PlacementStrategies?: ReadonlyArray<PlacementStrategy>;
-  readonly CapacityProviderStrategy?: ReadonlyArray<CapacityProviderStrategyItem>;
+  readonly PlacementStrategies?: ResourceInputItems_1;
+  readonly CapacityProviderStrategy?: ResourceInputItems_2;
   readonly LaunchType?: string;
   readonly ReferenceId?: string;
-  readonly TagList?: ReadonlyArray<Tag>;
+  readonly TagList?: ResourceInputItems_3;
   readonly NetworkConfiguration?: NetworkConfiguration;
   readonly TaskDefinitionArn:
     | ResourceEntity<{
@@ -469,30 +406,14 @@ const EcsParameters = Schema.Struct({
   Group: Schema.optionalKey(Schema.String),
   EnableECSManagedTags: Schema.optionalKey(Schema.Boolean),
   EnableExecuteCommand: Schema.optionalKey(Schema.Boolean),
-  PlacementConstraints: Schema.optionalKey(
-    Schema.Array(PlacementConstraint).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
+  PlacementConstraints: Schema.optionalKey(ResourceInputItems),
   PropagateTags: Schema.optionalKey(Schema.String),
   TaskCount: Schema.optionalKey(Schema.Int),
-  PlacementStrategies: Schema.optionalKey(
-    Schema.Array(PlacementStrategy).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  CapacityProviderStrategy: Schema.optionalKey(
-    Schema.Array(CapacityProviderStrategyItem).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
+  PlacementStrategies: Schema.optionalKey(ResourceInputItems_1),
+  CapacityProviderStrategy: Schema.optionalKey(ResourceInputItems_2),
   LaunchType: Schema.optionalKey(Schema.String),
   ReferenceId: Schema.optionalKey(Schema.String),
-  TagList: Schema.optionalKey(
-    Schema.Array(Tag).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
+  TagList: Schema.optionalKey(ResourceInputItems_3),
   NetworkConfiguration: Schema.optionalKey(NetworkConfiguration),
   TaskDefinitionArn: Schema.Union([
     Schema.Union([
@@ -517,55 +438,67 @@ const EcsParameters = Schema.Struct({
   ]),
 }).annotate({ identifier: "EcsParameters" });
 
-interface EcsParameters_1 {
-  readonly PlatformVersion?: string;
-  readonly Group?: string;
-  readonly EnableECSManagedTags?: boolean;
-  readonly EnableExecuteCommand?: boolean;
-  readonly PlacementConstraints?: ReadonlyArray<PlacementConstraint>;
-  readonly PropagateTags?: string;
-  readonly TaskCount?: number;
-  readonly PlacementStrategies?: ReadonlyArray<PlacementStrategy>;
-  readonly CapacityProviderStrategy?: ReadonlyArray<CapacityProviderStrategyItem>;
-  readonly LaunchType?: string;
-  readonly ReferenceId?: string;
-  readonly TagList?: ReadonlyArray<Tag>;
-  readonly NetworkConfiguration?: NetworkConfiguration_1;
-  readonly TaskDefinitionArn: string;
+interface BatchArrayProperties {
+  readonly Size?: number;
 }
 
-const EcsParameters_1 = Schema.Struct({
-  PlatformVersion: Schema.optionalKey(Schema.String),
-  Group: Schema.optionalKey(Schema.String),
-  EnableECSManagedTags: Schema.optionalKey(Schema.Boolean),
-  EnableExecuteCommand: Schema.optionalKey(Schema.Boolean),
-  PlacementConstraints: Schema.optionalKey(
-    Schema.Array(PlacementConstraint).check(
+const BatchArrayProperties = Schema.Struct({
+  Size: Schema.optionalKey(Schema.Int),
+}).annotate({ identifier: "BatchArrayProperties" });
+
+interface BatchRetryStrategy {
+  readonly Attempts?: number;
+}
+
+const BatchRetryStrategy = Schema.Struct({
+  Attempts: Schema.optionalKey(Schema.Int),
+}).annotate({ identifier: "BatchRetryStrategy" });
+
+interface BatchParameters {
+  readonly ArrayProperties?: BatchArrayProperties;
+  readonly JobName: string;
+  readonly RetryStrategy?: BatchRetryStrategy;
+  readonly JobDefinition: string;
+}
+
+const BatchParameters = Schema.Struct({
+  ArrayProperties: Schema.optionalKey(BatchArrayProperties),
+  JobName: Schema.String,
+  RetryStrategy: Schema.optionalKey(BatchRetryStrategy),
+  JobDefinition: Schema.String,
+}).annotate({ identifier: "BatchParameters" });
+
+interface SageMakerPipelineParameter {
+  readonly Value: string;
+  readonly Name: string;
+}
+
+const SageMakerPipelineParameter = Schema.Struct({
+  Value: Schema.String,
+  Name: Schema.String,
+}).annotate({ identifier: "SageMakerPipelineParameter" });
+
+interface SageMakerPipelineParameters {
+  readonly PipelineParameterList?: globalThis.ReadonlyArray<SageMakerPipelineParameter>;
+}
+
+const SageMakerPipelineParameters = Schema.Struct({
+  PipelineParameterList: Schema.optionalKey(
+    Schema.Array(SageMakerPipelineParameter).check(
       Schema.isUnique().annotate({ expected: "an array with unique items" }),
     ),
   ),
-  PropagateTags: Schema.optionalKey(Schema.String),
-  TaskCount: Schema.optionalKey(Schema.Int),
-  PlacementStrategies: Schema.optionalKey(
-    Schema.Array(PlacementStrategy).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  CapacityProviderStrategy: Schema.optionalKey(
-    Schema.Array(CapacityProviderStrategyItem).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  LaunchType: Schema.optionalKey(Schema.String),
-  ReferenceId: Schema.optionalKey(Schema.String),
-  TagList: Schema.optionalKey(
-    Schema.Array(Tag).check(
-      Schema.isUnique().annotate({ expected: "an array with unique items" }),
-    ),
-  ),
-  NetworkConfiguration: Schema.optionalKey(NetworkConfiguration_1),
-  TaskDefinitionArn: Schema.String,
-}).annotate({ identifier: "EcsParameters_1" });
+}).annotate({ identifier: "SageMakerPipelineParameters" });
+
+interface RetryPolicy {
+  readonly MaximumRetryAttempts?: number;
+  readonly MaximumEventAgeInSeconds?: number;
+}
+
+const RetryPolicy = Schema.Struct({
+  MaximumRetryAttempts: Schema.optionalKey(Schema.Int),
+  MaximumEventAgeInSeconds: Schema.optionalKey(Schema.Int),
+}).annotate({ identifier: "RetryPolicy" });
 
 interface Target {
   readonly InputPath?: string;
@@ -913,6 +846,100 @@ const Target = Schema.Struct({
   RetryPolicy: Schema.optionalKey(RetryPolicy),
 }).annotate({ identifier: "Target" });
 
+type ResourceInputItems_4 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_4 = Schema.Array(Tag).annotate({
+  description: "Any tags assigned to the event rule.",
+});
+
+interface DeadLetterConfig_1 {
+  readonly Arn?: string;
+}
+
+const DeadLetterConfig_1 = Schema.Struct({
+  Arn: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "DeadLetterConfig_1" });
+
+interface RunCommandTarget_1 {
+  readonly Values: globalThis.ReadonlyArray<string>;
+  readonly Key: string;
+}
+
+const RunCommandTarget_1 = Schema.Struct({
+  Values: Schema.Array(Schema.String).check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  ),
+  Key: Schema.String,
+}).annotate({ identifier: "RunCommandTarget_1" });
+
+interface RunCommandParameters_1 {
+  readonly RunCommandTargets: globalThis.ReadonlyArray<RunCommandTarget_1>;
+}
+
+const RunCommandParameters_1 = Schema.Struct({
+  RunCommandTargets: Schema.Array(RunCommandTarget_1).check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  ),
+}).annotate({ identifier: "RunCommandParameters_1" });
+
+interface AwsVpcConfiguration_1 {
+  readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
+  readonly Subnets: globalThis.ReadonlyArray<string>;
+  readonly AssignPublicIp?: string;
+}
+
+const AwsVpcConfiguration_1 = Schema.Struct({
+  SecurityGroups: Schema.optionalKey(
+    Schema.Array(Schema.String).check(
+      Schema.isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+  ),
+  Subnets: Schema.Array(Schema.String),
+  AssignPublicIp: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "AwsVpcConfiguration_1" });
+
+interface NetworkConfiguration_1 {
+  readonly AwsVpcConfiguration?: AwsVpcConfiguration_1;
+}
+
+const NetworkConfiguration_1 = Schema.Struct({
+  AwsVpcConfiguration: Schema.optionalKey(AwsVpcConfiguration_1),
+}).annotate({ identifier: "NetworkConfiguration_1" });
+
+interface EcsParameters_1 {
+  readonly PlatformVersion?: string;
+  readonly Group?: string;
+  readonly EnableECSManagedTags?: boolean;
+  readonly EnableExecuteCommand?: boolean;
+  readonly PlacementConstraints?: ResourceInputItems;
+  readonly PropagateTags?: string;
+  readonly TaskCount?: number;
+  readonly PlacementStrategies?: ResourceInputItems_1;
+  readonly CapacityProviderStrategy?: ResourceInputItems_2;
+  readonly LaunchType?: string;
+  readonly ReferenceId?: string;
+  readonly TagList?: ResourceInputItems_3;
+  readonly NetworkConfiguration?: NetworkConfiguration_1;
+  readonly TaskDefinitionArn: string;
+}
+
+const EcsParameters_1 = Schema.Struct({
+  PlatformVersion: Schema.optionalKey(Schema.String),
+  Group: Schema.optionalKey(Schema.String),
+  EnableECSManagedTags: Schema.optionalKey(Schema.Boolean),
+  EnableExecuteCommand: Schema.optionalKey(Schema.Boolean),
+  PlacementConstraints: Schema.optionalKey(ResourceInputItems),
+  PropagateTags: Schema.optionalKey(Schema.String),
+  TaskCount: Schema.optionalKey(Schema.Int),
+  PlacementStrategies: Schema.optionalKey(ResourceInputItems_1),
+  CapacityProviderStrategy: Schema.optionalKey(ResourceInputItems_2),
+  LaunchType: Schema.optionalKey(Schema.String),
+  ReferenceId: Schema.optionalKey(Schema.String),
+  TagList: Schema.optionalKey(ResourceInputItems_3),
+  NetworkConfiguration: Schema.optionalKey(NetworkConfiguration_1),
+  TaskDefinitionArn: Schema.String,
+}).annotate({ identifier: "EcsParameters_1" });
+
 interface Target_1 {
   readonly InputPath?: string;
   readonly HttpParameters?: HttpParameters;
@@ -955,18 +982,11 @@ const Target_1 = Schema.Struct({
 
 export interface AWSRuleProps {
   readonly EventBusName?: string;
-  readonly EventPattern?:
-    | string
-    | {
-        readonly [x: string]: Schema.Json;
-      };
+  readonly EventPattern?: ResourceInputAlternatives;
   readonly ScheduleExpression?: string;
   readonly Description?: string;
-  readonly State?:
-    | "DISABLED"
-    | "ENABLED"
-    | "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS";
-  readonly Targets?: ReadonlyArray<Target>;
+  readonly State?: ResourceInputAlternatives_1;
+  readonly Targets?: globalThis.ReadonlyArray<Target>;
   readonly RoleArn?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -974,7 +994,7 @@ export interface AWSRuleProps {
         readonly resource: "role";
       }>
     | string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_4;
   readonly Name?: string;
 }
 
@@ -999,18 +1019,7 @@ export const AWSRulePropsSchema = annotateResourceSchema(
           "The name or ARN of the event bus associated with the rule. If you omit this, the default event bus is used.",
       }),
     ),
-    EventPattern: Schema.optionalKey(
-      Schema.Union([
-        Schema.String,
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ]).annotate({
-        description:
-          "The event pattern of the rule. For more information, see Events and Event Patterns in the Amazon EventBridge User Guide.",
-      }),
-    ),
+    EventPattern: Schema.optionalKey(ResourceInputAlternatives),
     ScheduleExpression: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -1020,13 +1029,7 @@ export const AWSRulePropsSchema = annotateResourceSchema(
     Description: Schema.optionalKey(
       Schema.String.annotate({ description: "The description of the rule." }),
     ),
-    State: Schema.optionalKey(
-      Schema.Literals([
-        "DISABLED",
-        "ENABLED",
-        "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS",
-      ]).annotate({ description: "The state of the rule." }),
-    ),
+    State: Schema.optionalKey(ResourceInputAlternatives_1),
     Targets: Schema.optionalKey(
       Schema.Array(Target)
         .annotate({
@@ -1065,11 +1068,7 @@ export const AWSRulePropsSchema = annotateResourceSchema(
         }),
       ]),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "Any tags assigned to the event rule.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_4),
     Name: Schema.optionalKey(
       Schema.String.annotate({ description: "The name of the rule." }),
     ),
@@ -1092,20 +1091,13 @@ export const AWSRuleOutputsSchema = Schema.Struct({
 
 export interface AWSRuleRequest {
   readonly EventBusName?: string;
-  readonly EventPattern?:
-    | string
-    | {
-        readonly [x: string]: Schema.Json;
-      };
+  readonly EventPattern?: ResourceInputAlternatives;
   readonly ScheduleExpression?: string;
   readonly Description?: string;
-  readonly State?:
-    | "DISABLED"
-    | "ENABLED"
-    | "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS";
-  readonly Targets?: ReadonlyArray<Target_1>;
+  readonly State?: ResourceInputAlternatives_1;
+  readonly Targets?: globalThis.ReadonlyArray<Target_1>;
   readonly RoleArn?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_4;
   readonly Name?: string;
 }
 
@@ -1116,18 +1108,7 @@ export const AWSRuleRequestSchema = Schema.Struct({
         "The name or ARN of the event bus associated with the rule. If you omit this, the default event bus is used.",
     }),
   ),
-  EventPattern: Schema.optionalKey(
-    Schema.Union([
-      Schema.String,
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ]).annotate({
-      description:
-        "The event pattern of the rule. For more information, see Events and Event Patterns in the Amazon EventBridge User Guide.",
-    }),
-  ),
+  EventPattern: Schema.optionalKey(ResourceInputAlternatives),
   ScheduleExpression: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1137,13 +1118,7 @@ export const AWSRuleRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({ description: "The description of the rule." }),
   ),
-  State: Schema.optionalKey(
-    Schema.Literals([
-      "DISABLED",
-      "ENABLED",
-      "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS",
-    ]).annotate({ description: "The state of the rule." }),
-  ),
+  State: Schema.optionalKey(ResourceInputAlternatives_1),
   Targets: Schema.optionalKey(
     Schema.Array(Target_1)
       .annotate({
@@ -1160,11 +1135,7 @@ export const AWSRuleRequestSchema = Schema.Struct({
         "The Amazon Resource Name (ARN) of the role that is used for target invocation.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "Any tags assigned to the event rule.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_4),
   Name: Schema.optionalKey(
     Schema.String.annotate({ description: "The name of the rule." }),
   ),

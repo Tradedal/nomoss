@@ -13,104 +13,61 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | ResourceEntity<{
+      readonly provider: "aws";
+      readonly service: "ec2";
+      readonly resource: "vpc";
+    }>
+  | string;
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.Union([
+    ResourceReferenceSchema(
+      Schema.Struct({
+        provider: Schema.Literal("aws"),
+        service: Schema.Literal("ec2"),
+        resource: Schema.Literal("vpc"),
+      }),
+      {
+        value: null,
+        outputs: [
+          {
+            source: ["VpcId"],
+            target: [],
+          },
+        ],
+      },
+    ).annotate({ expected: "ResourceEntity" }),
+  ]),
+  Schema.String.annotate({
+    description:
+      "If this field is specified, this access point will only allow connections from the specified VPC ID.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(1024).annotate({
+        expected: "a string with at most 1024 code points",
+      }),
+    ),
+]);
+
 type VpcConfiguration = {
-  readonly VpcId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
+  readonly VpcId?: ResourceInputAlternatives;
 } & {
-  readonly [x: string]:
-    | ResourceInputJson
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "ec2";
-        readonly resource: "vpc";
-      }>
-    | string;
+  readonly [x: string]: ResourceInputJson | ResourceInputAlternatives;
 };
 
 const VpcConfiguration = Schema.StructWithRest(
-  Schema.Struct({
-    VpcId: Schema.optionalKey(
-      Schema.Union([
-        Schema.Union([
-          ResourceReferenceSchema(
-            Schema.Struct({
-              provider: Schema.Literal("aws"),
-              service: Schema.Literal("ec2"),
-              resource: Schema.Literal("vpc"),
-            }),
-            {
-              value: null,
-              outputs: [
-                {
-                  source: ["VpcId"],
-                  target: [],
-                },
-              ],
-            },
-          ).annotate({ expected: "ResourceEntity" }),
-        ]),
-        Schema.String.annotate({
-          description:
-            "If this field is specified, this access point will only allow connections from the specified VPC ID.",
-        })
-          .check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-          )
-          .check(
-            Schema.isMaxCodePoints(1024).annotate({
-              expected: "a string with at most 1024 code points",
-            }),
-          ),
-      ]),
-    ),
-  }),
+  Schema.Struct({ VpcId: Schema.optionalKey(ResourceInputAlternatives) }),
   [
     Schema.Record(
       Schema.String,
-      Schema.Union([
-        ResourceInputJsonSchema,
-        Schema.Union([
-          Schema.Union([
-            ResourceReferenceSchema(
-              Schema.Struct({
-                provider: Schema.Literal("aws"),
-                service: Schema.Literal("ec2"),
-                resource: Schema.Literal("vpc"),
-              }),
-              {
-                value: null,
-                outputs: [
-                  {
-                    source: ["VpcId"],
-                    target: [],
-                  },
-                ],
-              },
-            ).annotate({ expected: "ResourceEntity" }),
-          ]),
-          Schema.String.annotate({
-            description:
-              "If this field is specified, this access point will only allow connections from the specified VPC ID.",
-          })
-            .check(
-              Schema.isMinLength(1).annotate({
-                expected: "a value with a length of at least 1",
-              }),
-            )
-            .check(
-              Schema.isMaxCodePoints(1024).annotate({
-                expected: "a string with at most 1024 code points",
-              }),
-            ),
-        ]),
-      ]),
+      Schema.Union([ResourceInputJsonSchema, ResourceInputAlternatives]),
     ),
   ],
 ).annotate({
@@ -163,6 +120,18 @@ const PublicAccessBlockConfiguration = Schema.StructWithRest(
   ],
 ).annotate({ identifier: "PublicAccessBlockConfiguration" });
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The Access Point Policy you want to apply to this access point.",
+});
+
 interface Tag {
   readonly Key: string;
   readonly Value: string;
@@ -184,6 +153,13 @@ const Tag = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "Tag" });
+
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description:
+    "An arbitrary set of tags (key-value pairs) for this S3 Access Point.",
+});
 
 type Arn = string;
 
@@ -241,10 +217,8 @@ export interface AWSAccessPointProps {
   readonly BucketAccountId?: string;
   readonly VpcConfiguration?: VpcConfiguration;
   readonly PublicAccessBlockConfiguration?: PublicAccessBlockConfiguration;
-  readonly Policy?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Policy?: ResourceInputProperties;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSAccessPointResourceSchema = ResourceSchemaAnnotationSchema.make(
@@ -347,21 +321,8 @@ export const AWSAccessPointPropsSchema = annotateResourceSchema(
     PublicAccessBlockConfiguration: Schema.optionalKey(
       PublicAccessBlockConfiguration,
     ),
-    Policy: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "The Access Point Policy you want to apply to this access point.",
-      }),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "An arbitrary set of tags (key-value pairs) for this S3 Access Point.",
-      }),
-    ),
+    Policy: Schema.optionalKey(ResourceInputProperties),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSAccessPointResourceSchema,
 );
@@ -437,10 +398,8 @@ export interface AWSAccessPointRequest {
   readonly BucketAccountId?: string;
   readonly VpcConfiguration?: VpcConfiguration_1;
   readonly PublicAccessBlockConfiguration?: PublicAccessBlockConfiguration;
-  readonly Policy?: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Policy?: ResourceInputProperties;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSAccessPointRequestSchema = Schema.Struct({
@@ -502,21 +461,8 @@ export const AWSAccessPointRequestSchema = Schema.Struct({
   PublicAccessBlockConfiguration: Schema.optionalKey(
     PublicAccessBlockConfiguration,
   ),
-  Policy: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The Access Point Policy you want to apply to this access point.",
-    }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "An arbitrary set of tags (key-value pairs) for this S3 Access Point.",
-    }),
-  ),
+  Policy: Schema.optionalKey(ResourceInputProperties),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

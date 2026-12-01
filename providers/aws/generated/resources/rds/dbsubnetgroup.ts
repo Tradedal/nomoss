@@ -53,10 +53,20 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({ description: "Tags to assign to the DB subnet group." })
+  .check(
+    Schema.isMaxLength(50).annotate({
+      expected: "a value with a length of at most 50",
+    }),
+  );
+
 export interface AWSDBSubnetGroupProps {
   readonly DBSubnetGroupDescription: string;
   readonly DBSubnetGroupName?: string;
-  readonly SubnetIds: ReadonlyArray<
+  readonly SubnetIds: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -64,7 +74,7 @@ export interface AWSDBSubnetGroupProps {
       }>
     | string
   >;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSDBSubnetGroupResourceSchema =
@@ -115,15 +125,7 @@ export const AWSDBSubnetGroupPropsSchema = annotateResourceSchema(
         Schema.String,
       ]),
     ).annotate({ description: "The EC2 Subnet IDs for the DB subnet group." }),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({ description: "Tags to assign to the DB subnet group." })
-        .check(
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSDBSubnetGroupResourceSchema,
 );
@@ -144,8 +146,8 @@ export const AWSDBSubnetGroupOutputsSchema = Schema.Struct({
 export interface AWSDBSubnetGroupRequest {
   readonly DBSubnetGroupDescription: string;
   readonly DBSubnetGroupName?: string;
-  readonly SubnetIds: ReadonlyArray<string>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly SubnetIds: globalThis.ReadonlyArray<string>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSDBSubnetGroupRequestSchema = Schema.Struct({
@@ -161,15 +163,7 @@ export const AWSDBSubnetGroupRequestSchema = Schema.Struct({
   SubnetIds: Schema.Array(Schema.String).annotate({
     description: "The EC2 Subnet IDs for the DB subnet group.",
   }),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({ description: "Tags to assign to the DB subnet group." })
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

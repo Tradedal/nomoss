@@ -35,6 +35,13 @@ const ClusterSettings = Schema.Struct({
   identifier: "ClusterSettings",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<ClusterSettings>;
+
+const ResourceInputItems = Schema.Array(ClusterSettings).annotate({
+  description:
+    "The settings to use when creating a cluster. This parameter is used to turn on CloudWatch Container Insights with enhanced observability or CloudWatch Container Insights for a cluster.\n Container Insights with enhanced observability provides all the Container Insights metrics, plus additional task and container metrics. This version supports enhanced observability for Amazon ECS clusters using the Amazon EC2 and Fargate launch types. After you configure Container Insights with enhanced observability on Amazon ECS, Container Insights auto-collects detailed infrastructure telemetry from the cluster level down to the container level in your environment and displays these critical performance data in curated dashboards removing the heavy lifting in observability set-up. \n For more information, see [Monitor Amazon ECS containers using Container Insights with enhanced observability](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cloudwatch-container-insights.html) in the *Amazon Elastic Container Service Developer Guide*.",
+});
+
 interface CapacityProviderStrategyItem {
   readonly CapacityProvider?: string;
   readonly Weight?: number;
@@ -64,6 +71,16 @@ const CapacityProviderStrategyItem = Schema.Struct({
   description:
     "The ``CapacityProviderStrategyItem`` property specifies the details of the default capacity provider strategy for the cluster. When services or tasks are run in the cluster with no launch type or capacity provider strategy specified, the default capacity provider strategy is used.",
   identifier: "CapacityProviderStrategyItem",
+});
+
+type ResourceInputItems_1 =
+  globalThis.ReadonlyArray<CapacityProviderStrategyItem>;
+
+const ResourceInputItems_1 = Schema.Array(
+  CapacityProviderStrategyItem,
+).annotate({
+  description:
+    "The default capacity provider strategy for the cluster. When services or tasks are run in the cluster with no launch type or capacity provider strategy specified, the default capacity provider strategy is used.",
 });
 
 interface ManagedStorageConfiguration {
@@ -159,91 +176,6 @@ const ExecuteCommandLogConfiguration = Schema.Struct({
   identifier: "ExecuteCommandLogConfiguration",
 });
 
-interface ServiceConnectDefaults {
-  readonly Namespace?: string;
-}
-
-const ServiceConnectDefaults = Schema.Struct({
-  Namespace: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        'The namespace name or full Amazon Resource Name (ARN) of the CMAPlong namespace that\'s used when you create a service and don\'t specify a Service Connect configuration. The namespace name can include up to 1024 characters. The name is case-sensitive. The name can\'t include greater than (>), less than (<), double quotation marks ("), or slash (/).\n If you enter an existing namespace name or ARN, then that namespace will be used. Any namespace type is supported. The namespace must be in this account and this AWS Region.\n If you enter a new name, a CMAPlong namespace will be created. Amazon ECS creates a CMAP namespace with the "API calls" method of instance discovery only. This instance discovery method is the "HTTP" namespace type in the CLIlong. Other types of instance discovery aren\'t used by Service Connect.\n If you update the cluster with an empty string ``""`` for the namespace name, the cluster configuration for Service Connect is removed. Note that the namespace will remain in CMAP and must be deleted separately.\n For more information about CMAPlong, see [Working with Services](https://docs.aws.amazon.com/cloud-map/latest/dg/working-with-services.html) in the *Developer Guide*.',
-    }),
-  ),
-}).annotate({
-  description:
-    "Use this parameter to set a default Service Connect namespace. After you set a default Service Connect namespace, any new services with Service Connect turned on that are created in the cluster are added as client services in the namespace. This setting only applies to new services that set the ``enabled`` parameter to ``true`` in the ``ServiceConnectConfiguration``. You can set the namespace of each service individually in the ``ServiceConnectConfiguration`` to override this default parameter.\n Tasks that run in a namespace can use short names to connect to services in the namespace. Tasks can connect to services across all of the clusters in the namespace. Tasks connect through a managed proxy container that collects logs and metrics for increased visibility. Only the tasks that Amazon ECS services create are supported with Service Connect. For more information, see [Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) in the *Amazon Elastic Container Service Developer Guide*.",
-  identifier: "ServiceConnectDefaults",
-});
-
-interface Tag {
-  readonly Value?: string;
-  readonly Key?: string;
-}
-
-const Tag = Schema.Struct({
-  Value: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The optional part of a key-value pair that make up a tag. A ``value`` acts as a descriptor within a tag category (key).",
-    }),
-  ),
-  Key: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "One part of a key-value pair that make up a tag. A ``key`` is a general label that acts like a category for more specific tag values.",
-    }),
-  ),
-}).annotate({
-  description:
-    "The metadata that you apply to a resource to help you categorize and organize them. Each tag consists of a key and an optional value. You define them.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
-  identifier: "Tag",
-});
-
-interface ExecuteCommandLogConfiguration_1 {
-  readonly S3EncryptionEnabled?: boolean;
-  readonly CloudWatchEncryptionEnabled?: boolean;
-  readonly CloudWatchLogGroupName?: string;
-  readonly S3KeyPrefix?: string;
-  readonly S3BucketName?: string;
-}
-
-const ExecuteCommandLogConfiguration_1 = Schema.Struct({
-  S3EncryptionEnabled: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Determines whether to use encryption on the S3 logs. If not specified, encryption is not used.",
-    }),
-  ),
-  CloudWatchEncryptionEnabled: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Determines whether to use encryption on the CloudWatch logs. If not specified, encryption will be off.",
-    }),
-  ),
-  CloudWatchLogGroupName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the CloudWatch log group to send logs to.\n  The CloudWatch log group must already be created.",
-    }),
-  ),
-  S3KeyPrefix: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "An optional folder in the S3 bucket to place logs in.",
-    }),
-  ),
-  S3BucketName: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The name of the S3 bucket to send logs to.\n  The S3 bucket must already be created.",
-    }),
-  ),
-}).annotate({
-  description:
-    "The log configuration for the results of the execute command actions. The logs can be sent to CloudWatch Logs or an Amazon S3 bucket.",
-  identifier: "ExecuteCommandLogConfiguration_1",
-});
-
 interface ExecuteCommandConfiguration {
   readonly Logging?: string;
   readonly KmsKeyId?:
@@ -295,6 +227,112 @@ const ExecuteCommandConfiguration = Schema.Struct({
   identifier: "ExecuteCommandConfiguration",
 });
 
+interface ClusterConfiguration {
+  readonly ManagedStorageConfiguration?: ManagedStorageConfiguration;
+  readonly ExecuteCommandConfiguration?: ExecuteCommandConfiguration;
+}
+
+const ClusterConfiguration = Schema.Struct({
+  ManagedStorageConfiguration: Schema.optionalKey(ManagedStorageConfiguration),
+  ExecuteCommandConfiguration: Schema.optionalKey(ExecuteCommandConfiguration),
+}).annotate({
+  description:
+    "The execute command and managed storage configuration for the cluster.",
+  identifier: "ClusterConfiguration",
+});
+
+interface ServiceConnectDefaults {
+  readonly Namespace?: string;
+}
+
+const ServiceConnectDefaults = Schema.Struct({
+  Namespace: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'The namespace name or full Amazon Resource Name (ARN) of the CMAPlong namespace that\'s used when you create a service and don\'t specify a Service Connect configuration. The namespace name can include up to 1024 characters. The name is case-sensitive. The name can\'t include greater than (>), less than (<), double quotation marks ("), or slash (/).\n If you enter an existing namespace name or ARN, then that namespace will be used. Any namespace type is supported. The namespace must be in this account and this AWS Region.\n If you enter a new name, a CMAPlong namespace will be created. Amazon ECS creates a CMAP namespace with the "API calls" method of instance discovery only. This instance discovery method is the "HTTP" namespace type in the CLIlong. Other types of instance discovery aren\'t used by Service Connect.\n If you update the cluster with an empty string ``""`` for the namespace name, the cluster configuration for Service Connect is removed. Note that the namespace will remain in CMAP and must be deleted separately.\n For more information about CMAPlong, see [Working with Services](https://docs.aws.amazon.com/cloud-map/latest/dg/working-with-services.html) in the *Developer Guide*.',
+    }),
+  ),
+}).annotate({
+  description:
+    "Use this parameter to set a default Service Connect namespace. After you set a default Service Connect namespace, any new services with Service Connect turned on that are created in the cluster are added as client services in the namespace. This setting only applies to new services that set the ``enabled`` parameter to ``true`` in the ``ServiceConnectConfiguration``. You can set the namespace of each service individually in the ``ServiceConnectConfiguration`` to override this default parameter.\n Tasks that run in a namespace can use short names to connect to services in the namespace. Tasks can connect to services across all of the clusters in the namespace. Tasks connect through a managed proxy container that collects logs and metrics for increased visibility. Only the tasks that Amazon ECS services create are supported with Service Connect. For more information, see [Service Connect](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html) in the *Amazon Elastic Container Service Developer Guide*.",
+  identifier: "ServiceConnectDefaults",
+});
+
+interface Tag {
+  readonly Value?: string;
+  readonly Key?: string;
+}
+
+const Tag = Schema.Struct({
+  Value: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The optional part of a key-value pair that make up a tag. A ``value`` acts as a descriptor within a tag category (key).",
+    }),
+  ),
+  Key: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "One part of a key-value pair that make up a tag. A ``key`` is a general label that acts like a category for more specific tag values.",
+    }),
+  ),
+}).annotate({
+  description:
+    "The metadata that you apply to a resource to help you categorize and organize them. Each tag consists of a key and an optional value. You define them.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
+  identifier: "Tag",
+});
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_2 = Schema.Array(Tag).annotate({
+  description:
+    "The metadata that you apply to the cluster to help you categorize and organize them. Each tag consists of a key and an optional value. You define both.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
+});
+
+interface ExecuteCommandLogConfiguration_1 {
+  readonly S3EncryptionEnabled?: boolean;
+  readonly CloudWatchEncryptionEnabled?: boolean;
+  readonly CloudWatchLogGroupName?: string;
+  readonly S3KeyPrefix?: string;
+  readonly S3BucketName?: string;
+}
+
+const ExecuteCommandLogConfiguration_1 = Schema.Struct({
+  S3EncryptionEnabled: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Determines whether to use encryption on the S3 logs. If not specified, encryption is not used.",
+    }),
+  ),
+  CloudWatchEncryptionEnabled: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Determines whether to use encryption on the CloudWatch logs. If not specified, encryption will be off.",
+    }),
+  ),
+  CloudWatchLogGroupName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the CloudWatch log group to send logs to.\n  The CloudWatch log group must already be created.",
+    }),
+  ),
+  S3KeyPrefix: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "An optional folder in the S3 bucket to place logs in.",
+    }),
+  ),
+  S3BucketName: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The name of the S3 bucket to send logs to.\n  The S3 bucket must already be created.",
+    }),
+  ),
+}).annotate({
+  description:
+    "The log configuration for the results of the execute command actions. The logs can be sent to CloudWatch Logs or an Amazon S3 bucket.",
+  identifier: "ExecuteCommandLogConfiguration_1",
+});
+
 interface ExecuteCommandConfiguration_1 {
   readonly Logging?: string;
   readonly KmsKeyId?: string;
@@ -320,20 +358,6 @@ const ExecuteCommandConfiguration_1 = Schema.Struct({
   identifier: "ExecuteCommandConfiguration_1",
 });
 
-interface ClusterConfiguration {
-  readonly ManagedStorageConfiguration?: ManagedStorageConfiguration;
-  readonly ExecuteCommandConfiguration?: ExecuteCommandConfiguration;
-}
-
-const ClusterConfiguration = Schema.Struct({
-  ManagedStorageConfiguration: Schema.optionalKey(ManagedStorageConfiguration),
-  ExecuteCommandConfiguration: Schema.optionalKey(ExecuteCommandConfiguration),
-}).annotate({
-  description:
-    "The execute command and managed storage configuration for the cluster.",
-  identifier: "ClusterConfiguration",
-});
-
 interface ClusterConfiguration_1 {
   readonly ManagedStorageConfiguration?: ManagedStorageConfiguration;
   readonly ExecuteCommandConfiguration?: ExecuteCommandConfiguration_1;
@@ -351,11 +375,11 @@ const ClusterConfiguration_1 = Schema.Struct({
 });
 
 export interface AWSClusterProps {
-  readonly ClusterSettings?: ReadonlyArray<ClusterSettings>;
-  readonly DefaultCapacityProviderStrategy?: ReadonlyArray<CapacityProviderStrategyItem>;
+  readonly ClusterSettings?: ResourceInputItems;
+  readonly DefaultCapacityProviderStrategy?: ResourceInputItems_1;
   readonly Configuration?: ClusterConfiguration;
   readonly ServiceConnectDefaults?: ServiceConnectDefaults;
-  readonly CapacityProviders?: ReadonlyArray<
+  readonly CapacityProviders?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ecs";
@@ -364,7 +388,7 @@ export interface AWSClusterProps {
     | string
   >;
   readonly ClusterName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_2;
 }
 
 export const AWSClusterResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -382,18 +406,8 @@ export const AWSClusterResourceSchema = ResourceSchemaAnnotationSchema.make({
 
 export const AWSClusterPropsSchema = annotateResourceSchema(
   Schema.Struct({
-    ClusterSettings: Schema.optionalKey(
-      Schema.Array(ClusterSettings).annotate({
-        description:
-          "The settings to use when creating a cluster. This parameter is used to turn on CloudWatch Container Insights with enhanced observability or CloudWatch Container Insights for a cluster.\n Container Insights with enhanced observability provides all the Container Insights metrics, plus additional task and container metrics. This version supports enhanced observability for Amazon ECS clusters using the Amazon EC2 and Fargate launch types. After you configure Container Insights with enhanced observability on Amazon ECS, Container Insights auto-collects detailed infrastructure telemetry from the cluster level down to the container level in your environment and displays these critical performance data in curated dashboards removing the heavy lifting in observability set-up. \n For more information, see [Monitor Amazon ECS containers using Container Insights with enhanced observability](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cloudwatch-container-insights.html) in the *Amazon Elastic Container Service Developer Guide*.",
-      }),
-    ),
-    DefaultCapacityProviderStrategy: Schema.optionalKey(
-      Schema.Array(CapacityProviderStrategyItem).annotate({
-        description:
-          "The default capacity provider strategy for the cluster. When services or tasks are run in the cluster with no launch type or capacity provider strategy specified, the default capacity provider strategy is used.",
-      }),
-    ),
+    ClusterSettings: Schema.optionalKey(ResourceInputItems),
+    DefaultCapacityProviderStrategy: Schema.optionalKey(ResourceInputItems_1),
     Configuration: Schema.optionalKey(ClusterConfiguration),
     ServiceConnectDefaults: Schema.optionalKey(ServiceConnectDefaults),
     CapacityProviders: Schema.optionalKey(
@@ -430,12 +444,7 @@ export const AWSClusterPropsSchema = annotateResourceSchema(
           "A user-generated string that you use to identify your cluster. If you don't specify a name, CFNlong generates a unique physical ID for the name.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "The metadata that you apply to the cluster to help you categorize and organize them. Each tag consists of a key and an optional value. You define both.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_2),
   }),
   AWSClusterResourceSchema,
 );
@@ -456,28 +465,18 @@ export const AWSClusterOutputsSchema = Schema.Struct({
 });
 
 export interface AWSClusterRequest {
-  readonly ClusterSettings?: ReadonlyArray<ClusterSettings>;
-  readonly DefaultCapacityProviderStrategy?: ReadonlyArray<CapacityProviderStrategyItem>;
+  readonly ClusterSettings?: ResourceInputItems;
+  readonly DefaultCapacityProviderStrategy?: ResourceInputItems_1;
   readonly Configuration?: ClusterConfiguration_1;
   readonly ServiceConnectDefaults?: ServiceConnectDefaults;
-  readonly CapacityProviders?: ReadonlyArray<string>;
+  readonly CapacityProviders?: globalThis.ReadonlyArray<string>;
   readonly ClusterName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_2;
 }
 
 export const AWSClusterRequestSchema = Schema.Struct({
-  ClusterSettings: Schema.optionalKey(
-    Schema.Array(ClusterSettings).annotate({
-      description:
-        "The settings to use when creating a cluster. This parameter is used to turn on CloudWatch Container Insights with enhanced observability or CloudWatch Container Insights for a cluster.\n Container Insights with enhanced observability provides all the Container Insights metrics, plus additional task and container metrics. This version supports enhanced observability for Amazon ECS clusters using the Amazon EC2 and Fargate launch types. After you configure Container Insights with enhanced observability on Amazon ECS, Container Insights auto-collects detailed infrastructure telemetry from the cluster level down to the container level in your environment and displays these critical performance data in curated dashboards removing the heavy lifting in observability set-up. \n For more information, see [Monitor Amazon ECS containers using Container Insights with enhanced observability](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cloudwatch-container-insights.html) in the *Amazon Elastic Container Service Developer Guide*.",
-    }),
-  ),
-  DefaultCapacityProviderStrategy: Schema.optionalKey(
-    Schema.Array(CapacityProviderStrategyItem).annotate({
-      description:
-        "The default capacity provider strategy for the cluster. When services or tasks are run in the cluster with no launch type or capacity provider strategy specified, the default capacity provider strategy is used.",
-    }),
-  ),
+  ClusterSettings: Schema.optionalKey(ResourceInputItems),
+  DefaultCapacityProviderStrategy: Schema.optionalKey(ResourceInputItems_1),
   Configuration: Schema.optionalKey(ClusterConfiguration_1),
   ServiceConnectDefaults: Schema.optionalKey(ServiceConnectDefaults),
   CapacityProviders: Schema.optionalKey(
@@ -492,12 +491,7 @@ export const AWSClusterRequestSchema = Schema.Struct({
         "A user-generated string that you use to identify your cluster. If you don't specify a name, CFNlong generates a unique physical ID for the name.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "The metadata that you apply to the cluster to help you categorize and organize them. Each tag consists of a key and an optional value. You define both.\n The following basic restrictions apply to tags:\n  +  Maximum number of tags per resource - 50\n  +  For each resource, each tag key must be unique, and each tag key can have only one value.\n  +  Maximum key length - 128 Unicode characters in UTF-8\n  +  Maximum value length - 256 Unicode characters in UTF-8\n  +  If your tagging schema is used across multiple services and resources, remember that other services may have restrictions on allowed characters. Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . _ : / @.\n  +  Tag keys and values are case-sensitive.\n  +  Do not use ``aws:``, ``AWS:``, or any upper or lowercase combination of such as a prefix for either keys or values as it is reserved for AWS use. You cannot edit or delete tag keys or values with this prefix. Tags with this prefix do not count against your tags per resource limit.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_2),
 });
 
 /**

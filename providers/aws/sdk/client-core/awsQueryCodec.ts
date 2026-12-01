@@ -4,20 +4,24 @@ import {
   Effect,
   Layer,
   Match,
-  Option,
+  Predicate,
   Record,
   Schema,
+  SchemaAST,
   SchemaGetter,
-  SchemaParser,
+  String as Str,
   Tuple,
 } from "effect";
 import { HttpApiSchema } from "effect/http-api";
-import type { AwsQueryShapes } from "./awsClientModel.js";
+import type { AwsHttpOperation } from "./awsClientModel.js";
+import { AwsXmlDocument, awsXmlElement } from "./awsRestXmlCodecs.js";
+
+type FormField = readonly [string, string];
 
 /**
- * The AwsQueryCodec service uses the Smithy name for each form field. A
- * generated operation supplies its own model and input schema, including the
- * constraints AWS applies before accepting the request.
+ * Query form requests use the same member names and collection wrappers as
+ * the XML wire schema. This service numbers the encoded rows and adds the
+ * operation name and service version.
  *
  * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Query key resolution)
  */
@@ -25,186 +29,114 @@ export class AwsQueryCodec extends Context.Service<AwsQueryCodec>()(
   "@nomoss/aws/client-core/awsQueryCodec",
   {
     make: Effect.sync(() => {
-      const fields = Schema.Array(Schema.Tuple([Schema.String, Schema.String]));
-      type Fields = typeof fields.Type;
-      type Member = AwsQueryShapes[string]["members"][number];
-
-      const prefix = (name: string, entries: Fields): Fields =>
-        Arr.map(entries, ([key, value]) =>
-          Tuple.make(
-            Arr.join(
-              Arr.filter([name, key], (part) => part !== ""),
-              ".",
-            ),
-            value,
-          ),
+      const fieldSegment = (name: string) =>
+        Match.value(name).pipe(
+          Match.when(Str.startsWith("@_"), Str.substring(2)),
+          Match.orElse((name) => name),
         );
 
-      /**
-       * The form service method prepares a request codec for one Smithy
-       * operation. It sends Action and Version for a Unit request. A supplied
-       * empty list sends an empty value, and an omitted field sends no key.
-       *
-       * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Identification for claiming and Collections)
-       * @see ../../../../refs/effect/packages/effect/src/Schema.ts (suspend and toCodecStringTree)
-       * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (asFormUrlEncoded)
-       */
+      const isFormRecord = (
+        tree: Schema.StringTree,
+      ): tree is Schema.TreeRecord<string | undefined> =>
+        Predicate.isObject(tree);
+
+      const formFields = (
+        tree: Schema.StringTree,
+        path: ReadonlyArray<string> = [],
+      ): ReadonlyArray<FormField> =>
+        Match.value(tree).pipe(
+          Match.when(Match.string, (text) => [
+            Tuple.make(Arr.join(path, "."), text),
+          ]),
+          Match.when(Arr.isArray<Schema.StringTree>, (rows) =>
+            Arr.match(rows, {
+              onEmpty: () => [Tuple.make(Arr.join(path, "."), "")],
+              onNonEmpty: (rows) =>
+                Arr.flatMap(rows, (row, index) =>
+                  formFields(row, Arr.append(path, String(index + 1))),
+                ),
+            }),
+          ),
+          Match.when(isFormRecord, (fields) =>
+            Arr.flatMap(Record.toEntries(fields), ([name, value]) =>
+              formFields(value, Arr.append(path, fieldSegment(name))),
+            ),
+          ),
+          Match.orElse(() => Arr.empty<FormField>()),
+        );
+
       const form = <S extends Schema.Top>(
         input: S,
         action: string,
         version: string,
-        shapes: AwsQueryShapes,
-        target: string,
-      ) => {
-        const member = ({ target, xmlFlattened }: Member) =>
-          Schema.suspend(() => binding(target, xmlFlattened));
-
-        const binding = (
-          name: string | undefined,
-          flattened = false,
-        ): Schema.Decoder<Fields> => {
-          const shape = Option.getOrUndefined(Record.get(shapes, name ?? ""));
-
-          return Match.value({ name, shape }).pipe(
-            Match.when({ name: undefined }, () =>
-              Schema.String.pipe(
-                Schema.decodeTo(fields, {
-                  decode: SchemaGetter.transform((text) => [
-                    Tuple.make("", text),
-                  ]),
-                  encode: SchemaGetter.forbiddenEncoding,
-                }),
-              ),
-            ),
-            Match.when(
-              { shape: { type: "list" } },
-              ({
-                shape: {
-                  members: [item],
-                },
-              }) => {
-                const name = Option.liftPredicate(
-                  item.xmlName ?? item.name,
-                  () => !flattened,
-                );
-
-                return Schema.Array(member(item)).pipe(
-                  Schema.decodeTo(fields, {
-                    decode: SchemaGetter.transform((entries) =>
-                      Arr.match(entries, {
-                        onEmpty: () => [Tuple.make("", "")],
-                        onNonEmpty: (entries) =>
-                          Arr.flatMap(entries, (entry, index) =>
-                            prefix(
-                              Arr.join(
-                                Arr.append(
-                                  Option.toArray(name),
-                                  String(index + 1),
-                                ),
-                                ".",
-                              ),
-                              entry,
-                            ),
-                          ),
-                      }),
-                    ),
-                    encode: SchemaGetter.forbiddenEncoding,
-                  }),
-                );
-              },
-            ),
-            Match.when(
-              { shape: { type: "map" } },
-              ({
-                shape: {
-                  members: [key, item],
-                },
-              }) => {
-                const name = Option.liftPredicate("entry", () => !flattened);
-
-                return Schema.Record(Schema.String, member(item)).pipe(
-                  Schema.decodeTo(fields, {
-                    decode: SchemaGetter.transform((entries) =>
-                      Arr.flatMap(
-                        Record.toEntries(entries),
-                        ([keyText, entry], index) => {
-                          const row = Arr.join(
-                            Arr.append(Option.toArray(name), String(index + 1)),
-                            ".",
-                          );
-                          const keyField = Tuple.make(
-                            key.xmlName ?? key.name,
-                            keyText,
-                          );
-
-                          return prefix(
-                            row,
-                            Arr.prepend(
-                              prefix(item.xmlName ?? item.name, entry),
-                              keyField,
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    encode: SchemaGetter.forbiddenEncoding,
-                  }),
-                );
-              },
-            ),
-            Match.when(
-              { shape: { type: Match.is("structure", "union") } },
-              ({ shape: { members } }) => {
-                const structure = Schema.Struct(
-                  Record.fromEntries(
-                    Arr.map(members, (field) =>
-                      Tuple.make(field.name, Schema.optionalKey(member(field))),
-                    ),
-                  ),
-                );
-
-                return structure.pipe(
-                  Schema.decodeTo(fields, {
-                    decode: SchemaGetter.transform((values) =>
-                      Arr.flatMap(members, (field) => {
-                        const entries = Record.get(values, field.name).pipe(
-                          Option.flatMap(Option.fromUndefinedOr),
-                          Option.getOrElse(Arr.empty),
-                        );
-
-                        return prefix(field.xmlName ?? field.name, entries);
-                      }),
-                    ),
-                    encode: SchemaGetter.forbiddenEncoding,
-                  }),
-                );
-              },
-            ),
-            Match.orElse(() => Schema.Never),
-          );
-        };
-
-        const encode = SchemaParser.decodeUnknownEffect(binding(target));
-        const required = [
-          Tuple.make("Action", action),
-          Tuple.make("Version", version),
-        ];
-
-        return Schema.toCodecStringTree(input).pipe(
+      ) =>
+        Schema.toCodecStringTree(input).pipe(
           Schema.encodeTo(Schema.Record(Schema.String, Schema.String), {
-            encode: SchemaGetter.transformEffect((value, options) =>
-              encode(value, options).pipe(
-                Effect.map(Arr.prependAll(required)),
-                Effect.map(Record.fromEntries),
-              ),
+            encode: SchemaGetter.transform((value) =>
+              Record.fromEntries([
+                Tuple.make("Action", action),
+                Tuple.make("Version", version),
+                ...formFields(value),
+              ]),
             ),
             decode: SchemaGetter.forbidden(() => "Query request encoder only"),
           }),
           HttpApiSchema.asFormUrlEncoded(),
         );
+
+      const response = <S extends Schema.Top>(output: S, name: string) => {
+        const body = Match.value(SchemaAST.isVoid(output.ast)).pipe(
+          Match.when(true, () =>
+            Schema.Unknown.pipe(
+              Schema.decodeTo(Schema.Unknown, {
+                decode: SchemaGetter.transform(() => undefined),
+                encode: SchemaGetter.forbiddenEncoding,
+              }),
+            ),
+          ),
+          Match.orElse(() =>
+            awsXmlElement(`${name}Result`, Schema.Unknown, Schema.Unknown),
+          ),
+        );
+        const envelope = awsXmlElement(`${name}Response`, body, Schema.Unknown);
+
+        return AwsXmlDocument.pipe(
+          Schema.decodeTo(envelope),
+          Schema.decodeTo(Schema.toCodecStringTree(output)),
+          HttpApiSchema.asText({ contentType: "text/xml" }),
+        );
       };
 
-      return { form };
+      /**
+       * The operation method accepts the modeled input and output for a
+       * service version. The Smithy operation name supplies the form action
+       * and the required XML response envelope, even when the operation
+       * returns void.
+       *
+       * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Identification for claiming and Response serialization)
+       * @see ../../../../refs/effect/packages/effect/src/Schema.ts (toCodecStringTree)
+       */
+      const operation =
+        (version: string) =>
+        <Input extends Schema.Top, Output extends Schema.Top>(
+          contract: Omit<
+            AwsHttpOperation,
+            "method" | "path" | "requestFields"
+          > & {
+            readonly input: Input;
+            readonly output: Output;
+          },
+        ) => ({
+          ...contract,
+          method: "POST" as const,
+          path: "/" as const,
+          requestFields: {
+            payload: form(contract.input, contract.name, version),
+          },
+          output: response(contract.output, contract.name),
+        });
+
+      return { operation };
     }),
   },
 ) {

@@ -10,92 +10,13 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSStateMachineVersionProps {
+interface ResourceInputProperties {
   readonly StateMachineArn: string;
   readonly StateMachineRevisionId?: string;
   readonly Description?: string;
 }
 
-export const AWSStateMachineVersionResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "stepfunctions",
-    resource: "statemachineversion",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [
-        ["StateMachineArn"],
-        ["StateMachineRevisionId"],
-        ["Description"],
-      ],
-    },
-    primaryIdentifier: ["/properties/Arn"],
-  });
-
-export const AWSStateMachineVersionPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    StateMachineArn: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-    StateMachineRevisionId: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-    ),
-  }),
-  AWSStateMachineVersionResourceSchema,
-);
-
-export interface AWSStateMachineVersionOutputs {
-  readonly Arn?: string;
-}
-
-export const AWSStateMachineVersionOutputsSchema = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    ),
-  ),
-});
-
-export interface AWSStateMachineVersionRequest {
-  readonly StateMachineArn: string;
-  readonly StateMachineRevisionId?: string;
-  readonly Description?: string;
-}
-
-export const AWSStateMachineVersionRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   StateMachineArn: Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
@@ -128,6 +49,53 @@ export const AWSStateMachineVersionRequestSchema = Schema.Struct({
     ),
   ),
 });
+
+export type AWSStateMachineVersionProps = ResourceInputProperties;
+
+export const AWSStateMachineVersionResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "stepfunctions",
+    resource: "statemachineversion",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [
+        ["StateMachineArn"],
+        ["StateMachineRevisionId"],
+        ["Description"],
+      ],
+    },
+    primaryIdentifier: ["/properties/Arn"],
+  });
+
+export const AWSStateMachineVersionPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSStateMachineVersionResourceSchema,
+);
+
+export interface AWSStateMachineVersionOutputs {
+  readonly Arn?: string;
+}
+
+export const AWSStateMachineVersionOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    ),
+  ),
+});
+
+export type AWSStateMachineVersionRequest = ResourceInputProperties;
+
+export const AWSStateMachineVersionRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSStateMachineVersionRelationshipIssues array lists inputs that can use several outputs

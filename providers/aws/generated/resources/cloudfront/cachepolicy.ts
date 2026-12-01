@@ -12,7 +12,7 @@ import { ResourceOutputBinding } from "../../../../../src/core/resource/resource
 
 interface CookiesConfig {
   readonly CookieBehavior: string;
-  readonly Cookies?: ReadonlyArray<string>;
+  readonly Cookies?: globalThis.ReadonlyArray<string>;
 }
 
 const CookiesConfig = Schema.Struct({
@@ -39,7 +39,7 @@ const CookiesConfig = Schema.Struct({
 
 interface HeadersConfig {
   readonly HeaderBehavior: string;
-  readonly Headers?: ReadonlyArray<string>;
+  readonly Headers?: globalThis.ReadonlyArray<string>;
 }
 
 const HeadersConfig = Schema.Struct({
@@ -64,7 +64,7 @@ const HeadersConfig = Schema.Struct({
 
 interface QueryStringsConfig {
   readonly QueryStringBehavior: string;
-  readonly QueryStrings?: ReadonlyArray<string>;
+  readonly QueryStrings?: globalThis.ReadonlyArray<string>;
 }
 
 const QueryStringsConfig = Schema.Struct({
@@ -189,9 +189,15 @@ const CachePolicyConfig = Schema.Struct({
   identifier: "CachePolicyConfig",
 });
 
-export interface AWSCachePolicyProps {
+interface ResourceInputProperties {
   readonly CachePolicyConfig: CachePolicyConfig;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  CachePolicyConfig: CachePolicyConfig,
+});
+
+export type AWSCachePolicyProps = ResourceInputProperties;
 
 export const AWSCachePolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
@@ -205,7 +211,7 @@ export const AWSCachePolicyResourceSchema = ResourceSchemaAnnotationSchema.make(
 );
 
 export const AWSCachePolicyPropsSchema = annotateResourceSchema(
-  Schema.Struct({ CachePolicyConfig: CachePolicyConfig }),
+  ResourceInputProperties,
   AWSCachePolicyResourceSchema,
 );
 
@@ -221,13 +227,9 @@ export const AWSCachePolicyOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSCachePolicyRequest {
-  readonly CachePolicyConfig: CachePolicyConfig;
-}
+export type AWSCachePolicyRequest = ResourceInputProperties;
 
-export const AWSCachePolicyRequestSchema = Schema.Struct({
-  CachePolicyConfig: CachePolicyConfig,
-});
+export const AWSCachePolicyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSCachePolicyRelationshipIssues array lists inputs that can use several outputs

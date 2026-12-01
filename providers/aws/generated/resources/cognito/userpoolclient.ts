@@ -11,6 +11,14 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String);
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_1 = Schema.Array(Schema.String);
+
 interface TokenValidityUnits {
   readonly AccessToken?: string;
   readonly IdToken?: string;
@@ -52,6 +60,30 @@ const RefreshTokenRotation = Schema.StructWithRest(
     ),
   ],
 ).annotate({ identifier: "RefreshTokenRotation" });
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_2 = Schema.Array(Schema.String);
+
+type ResourceInputItems_3 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_3 = Schema.Array(Schema.String);
+
+type ResourceInputItems_4 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_4 = Schema.Array(Schema.String);
+
+type ResourceInputItems_5 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_5 = Schema.Array(Schema.String);
+
+type ResourceInputItems_6 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_6 = Schema.Array(Schema.String);
+
+type ResourceInputItems_7 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_7 = Schema.Array(Schema.String);
 
 interface AnalyticsConfiguration {
   readonly ApplicationArn?: string;
@@ -115,9 +147,9 @@ const AnalyticsConfiguration_1 = Schema.Struct({
 
 export interface AWSUserPoolClientProps {
   readonly ClientName?: string;
-  readonly ExplicitAuthFlows?: ReadonlyArray<string>;
+  readonly ExplicitAuthFlows?: ResourceInputItems;
   readonly GenerateSecret?: boolean;
-  readonly ReadAttributes?: ReadonlyArray<string>;
+  readonly ReadAttributes?: ResourceInputItems_1;
   readonly AuthSessionValidity?: number;
   readonly RefreshTokenValidity?: number;
   readonly AccessTokenValidity?: number;
@@ -131,14 +163,14 @@ export interface AWSUserPoolClientProps {
         readonly resource: "userpool";
       }>
     | string;
-  readonly WriteAttributes?: ReadonlyArray<string>;
-  readonly AllowedOAuthFlows?: ReadonlyArray<string>;
+  readonly WriteAttributes?: ResourceInputItems_2;
+  readonly AllowedOAuthFlows?: ResourceInputItems_3;
   readonly AllowedOAuthFlowsUserPoolClient?: boolean;
-  readonly AllowedOAuthScopes?: ReadonlyArray<string>;
-  readonly CallbackURLs?: ReadonlyArray<string>;
+  readonly AllowedOAuthScopes?: ResourceInputItems_4;
+  readonly CallbackURLs?: ResourceInputItems_5;
   readonly DefaultRedirectURI?: string;
-  readonly LogoutURLs?: ReadonlyArray<string>;
-  readonly SupportedIdentityProviders?: ReadonlyArray<string>;
+  readonly LogoutURLs?: ResourceInputItems_6;
+  readonly SupportedIdentityProviders?: ResourceInputItems_7;
   readonly AnalyticsConfiguration?: AnalyticsConfiguration;
   readonly PreventUserExistenceErrors?: string;
   readonly EnableTokenRevocation?: boolean;
@@ -172,9 +204,9 @@ export const AWSUserPoolClientPropsSchema = annotateResourceSchema(
         }),
       ),
     ),
-    ExplicitAuthFlows: Schema.optionalKey(Schema.Array(Schema.String)),
+    ExplicitAuthFlows: Schema.optionalKey(ResourceInputItems),
     GenerateSecret: Schema.optionalKey(Schema.Boolean),
-    ReadAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
+    ReadAttributes: Schema.optionalKey(ResourceInputItems_1),
     AuthSessionValidity: Schema.optionalKey(
       Schema.Int.check(
         Schema.isGreaterThanOrEqualTo(3).annotate({
@@ -242,14 +274,14 @@ export const AWSUserPoolClientPropsSchema = annotateResourceSchema(
       ]),
       Schema.String,
     ]),
-    WriteAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
-    AllowedOAuthFlows: Schema.optionalKey(Schema.Array(Schema.String)),
+    WriteAttributes: Schema.optionalKey(ResourceInputItems_2),
+    AllowedOAuthFlows: Schema.optionalKey(ResourceInputItems_3),
     AllowedOAuthFlowsUserPoolClient: Schema.optionalKey(Schema.Boolean),
-    AllowedOAuthScopes: Schema.optionalKey(Schema.Array(Schema.String)),
-    CallbackURLs: Schema.optionalKey(Schema.Array(Schema.String)),
+    AllowedOAuthScopes: Schema.optionalKey(ResourceInputItems_4),
+    CallbackURLs: Schema.optionalKey(ResourceInputItems_5),
     DefaultRedirectURI: Schema.optionalKey(Schema.String),
-    LogoutURLs: Schema.optionalKey(Schema.Array(Schema.String)),
-    SupportedIdentityProviders: Schema.optionalKey(Schema.Array(Schema.String)),
+    LogoutURLs: Schema.optionalKey(ResourceInputItems_6),
+    SupportedIdentityProviders: Schema.optionalKey(ResourceInputItems_7),
     AnalyticsConfiguration: Schema.optionalKey(AnalyticsConfiguration),
     PreventUserExistenceErrors: Schema.optionalKey(Schema.String),
     EnableTokenRevocation: Schema.optionalKey(Schema.Boolean),
@@ -276,9 +308,9 @@ export const AWSUserPoolClientOutputsSchema = Schema.Struct({
 
 export interface AWSUserPoolClientRequest {
   readonly ClientName?: string;
-  readonly ExplicitAuthFlows?: ReadonlyArray<string>;
+  readonly ExplicitAuthFlows?: ResourceInputItems;
   readonly GenerateSecret?: boolean;
-  readonly ReadAttributes?: ReadonlyArray<string>;
+  readonly ReadAttributes?: ResourceInputItems_1;
   readonly AuthSessionValidity?: number;
   readonly RefreshTokenValidity?: number;
   readonly AccessTokenValidity?: number;
@@ -286,14 +318,14 @@ export interface AWSUserPoolClientRequest {
   readonly TokenValidityUnits?: TokenValidityUnits;
   readonly RefreshTokenRotation?: RefreshTokenRotation;
   readonly UserPoolId: string;
-  readonly WriteAttributes?: ReadonlyArray<string>;
-  readonly AllowedOAuthFlows?: ReadonlyArray<string>;
+  readonly WriteAttributes?: ResourceInputItems_2;
+  readonly AllowedOAuthFlows?: ResourceInputItems_3;
   readonly AllowedOAuthFlowsUserPoolClient?: boolean;
-  readonly AllowedOAuthScopes?: ReadonlyArray<string>;
-  readonly CallbackURLs?: ReadonlyArray<string>;
+  readonly AllowedOAuthScopes?: ResourceInputItems_4;
+  readonly CallbackURLs?: ResourceInputItems_5;
   readonly DefaultRedirectURI?: string;
-  readonly LogoutURLs?: ReadonlyArray<string>;
-  readonly SupportedIdentityProviders?: ReadonlyArray<string>;
+  readonly LogoutURLs?: ResourceInputItems_6;
+  readonly SupportedIdentityProviders?: ResourceInputItems_7;
   readonly AnalyticsConfiguration?: AnalyticsConfiguration_1;
   readonly PreventUserExistenceErrors?: string;
   readonly EnableTokenRevocation?: boolean;
@@ -312,9 +344,9 @@ export const AWSUserPoolClientRequestSchema = Schema.Struct({
       }),
     ),
   ),
-  ExplicitAuthFlows: Schema.optionalKey(Schema.Array(Schema.String)),
+  ExplicitAuthFlows: Schema.optionalKey(ResourceInputItems),
   GenerateSecret: Schema.optionalKey(Schema.Boolean),
-  ReadAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
+  ReadAttributes: Schema.optionalKey(ResourceInputItems_1),
   AuthSessionValidity: Schema.optionalKey(
     Schema.Int.check(
       Schema.isGreaterThanOrEqualTo(3).annotate({
@@ -362,14 +394,14 @@ export const AWSUserPoolClientRequestSchema = Schema.Struct({
   TokenValidityUnits: Schema.optionalKey(TokenValidityUnits),
   RefreshTokenRotation: Schema.optionalKey(RefreshTokenRotation),
   UserPoolId: Schema.String,
-  WriteAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
-  AllowedOAuthFlows: Schema.optionalKey(Schema.Array(Schema.String)),
+  WriteAttributes: Schema.optionalKey(ResourceInputItems_2),
+  AllowedOAuthFlows: Schema.optionalKey(ResourceInputItems_3),
   AllowedOAuthFlowsUserPoolClient: Schema.optionalKey(Schema.Boolean),
-  AllowedOAuthScopes: Schema.optionalKey(Schema.Array(Schema.String)),
-  CallbackURLs: Schema.optionalKey(Schema.Array(Schema.String)),
+  AllowedOAuthScopes: Schema.optionalKey(ResourceInputItems_4),
+  CallbackURLs: Schema.optionalKey(ResourceInputItems_5),
   DefaultRedirectURI: Schema.optionalKey(Schema.String),
-  LogoutURLs: Schema.optionalKey(Schema.Array(Schema.String)),
-  SupportedIdentityProviders: Schema.optionalKey(Schema.Array(Schema.String)),
+  LogoutURLs: Schema.optionalKey(ResourceInputItems_6),
+  SupportedIdentityProviders: Schema.optionalKey(ResourceInputItems_7),
   AnalyticsConfiguration: Schema.optionalKey(AnalyticsConfiguration_1),
   PreventUserExistenceErrors: Schema.optionalKey(Schema.String),
   EnableTokenRevocation: Schema.optionalKey(Schema.Boolean),

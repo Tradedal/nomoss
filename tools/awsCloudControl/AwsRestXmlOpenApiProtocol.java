@@ -7,11 +7,13 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.HttpChecksumTrait;
 import software.amazon.smithy.aws.traits.customizations.S3UnwrappedXmlOutputTrait;
+import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
 import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
 import software.amazon.smithy.jsonschema.Schema;
 import software.amazon.smithy.model.Model;
+import software.amazon.smithy.model.knowledge.EventStreamIndex;
 import software.amazon.smithy.model.knowledge.HttpBinding;
 import software.amazon.smithy.model.knowledge.HttpBindingIndex;
 import software.amazon.smithy.model.knowledge.OperationIndex;
@@ -375,6 +377,8 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
    * The wireMetadata method gives the SDK generator HTTP bindings and
    * XML root names under their Smithy identifiers. The extension keeps
    * a raw body distinct from a member of a document.
+   *
+   * @see EventStreamIndex#getOutputInfo
    */
   private static ObjectNode wireMetadata(
       Context<RestXmlTrait> context,
@@ -408,6 +412,11 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
         .withMember("request", bindingMetadata(model, request))
         .withMember("response", bindingMetadata(model, response))
         .withMember("query", literals)
+        .withOptionalMember("outputEvents", EventStreamIndex.of(model).getOutputInfo(operation)
+            .map(info -> info.getEvents().entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .collect(ObjectNode.collectStringKeys(
+                    Map.Entry::getKey, event -> context.createRef(event.getValue()).toNode()))))
         .withOptionalMember("requestXmlRoot", requestRoot)
         .withOptionalMember("greedyLabelIndex", greedyLabelIndex)
         .withOptionalMember("requestChecksum", requestChecksum(operation, request))
@@ -541,16 +550,17 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
    */
   static final class XmlMetadata implements JsonSchemaMapper {
     /**
-     * The updateSchema method adds XML traits only to schemas for a REST XML
-     * service. The TypeScript emitter reads the extension beside the fields
-     * it describes, including fields whose schemas use a reference.
+     * The updateSchema method keeps XML traits on the containers that use
+     * them. Query requests and XML responses can read the same modeled names
+     * when Smithy inlines a container into a larger schema.
      */
     @Override
     public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
       var model = context.getModel();
       var service = model.expectShape(context.getConfig().getService());
       var shape = context.getShape();
-      if (!service.hasTrait(RestXmlTrait.ID) || !isXmlContainer(shape)) {
+      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID))
+          || !isXmlContainer(shape)) {
         return builder;
       }
 
@@ -575,7 +585,8 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
     private static ObjectNode memberMetadata(Model model, MemberShape member) {
       var target = model.expectShape(member.getTarget());
       var itemName = target.asListShape()
-          .map(list -> Node.from(collectionName(list.getMember())));
+          .map(list -> Node.from(collectionName(list.getMember())))
+          .or(() -> target.asSetShape().map(set -> Node.from(collectionName(set.getMember()))));
       var mapNames = target.asMapShape().map(XmlMetadata::mapMemberNames);
 
       var attribute = member.getTrait(XmlAttributeTrait.class).map(trait -> Node.from(true));

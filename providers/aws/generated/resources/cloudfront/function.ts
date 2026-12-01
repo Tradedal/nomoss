@@ -24,6 +24,35 @@ const KeyValueStoreAssociation = Schema.Struct({
   identifier: "KeyValueStoreAssociation",
 });
 
+interface FunctionConfig {
+  readonly Comment: string;
+  readonly Runtime: string;
+  readonly KeyValueStoreAssociations?: globalThis.ReadonlyArray<KeyValueStoreAssociation>;
+}
+
+const FunctionConfig = Schema.Struct({
+  Comment: Schema.String.annotate({
+    description:
+      "A comment to describe the function. The comment cannot be longer than 128 characters.",
+  }),
+  Runtime: Schema.String.annotate({
+    description: "The function's runtime environment version.",
+  }),
+  KeyValueStoreAssociations: Schema.optionalKey(
+    Schema.Array(KeyValueStoreAssociation)
+      .annotate({
+        description: "The configuration for the key value store associations.",
+      })
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+}).annotate({
+  description:
+    "Contains configuration information about a CloudFront function.",
+  identifier: "FunctionConfig",
+});
+
 interface FunctionMetadata {
   readonly FunctionARN?: string;
 }
@@ -95,104 +124,16 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-interface FunctionConfig {
-  readonly Comment: string;
-  readonly Runtime: string;
-  readonly KeyValueStoreAssociations?: ReadonlyArray<KeyValueStoreAssociation>;
-}
-
-const FunctionConfig = Schema.Struct({
-  Comment: Schema.String.annotate({
-    description:
-      "A comment to describe the function. The comment cannot be longer than 128 characters.",
-  }),
-  Runtime: Schema.String.annotate({
-    description: "The function's runtime environment version.",
-  }),
-  KeyValueStoreAssociations: Schema.optionalKey(
-    Schema.Array(KeyValueStoreAssociation)
-      .annotate({
-        description: "The configuration for the key value store associations.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-}).annotate({
-  description:
-    "Contains configuration information about a CloudFront function.",
-  identifier: "FunctionConfig",
-});
-
-export interface AWSFunctionProps {
+interface ResourceInputProperties {
   readonly AutoPublish?: boolean;
   readonly FunctionCode: string;
   readonly FunctionConfig: FunctionConfig;
   readonly FunctionMetadata?: FunctionMetadata;
   readonly Name: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
 
-export const AWSFunctionResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "cloudfront",
-  resource: "function",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [["Name"]],
-  },
-  primaryIdentifier: ["/properties/FunctionARN"],
-});
-
-export const AWSFunctionPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    AutoPublish: Schema.optionalKey(
-      Schema.Boolean.annotate({
-        description:
-          "A flag that determines whether to automatically publish the function to the ``LIVE`` stage when it’s created. To automatically publish to the ``LIVE`` stage, set this property to ``true``.",
-      }),
-    ),
-    FunctionCode: Schema.String.annotate({
-      description:
-        "The function code. For more information about writing a CloudFront function, see [Writing function code for CloudFront Functions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/writing-function-code.html) in the *Amazon CloudFront Developer Guide*.",
-    }),
-    FunctionConfig: FunctionConfig,
-    FunctionMetadata: Schema.optionalKey(FunctionMetadata),
-    Name: Schema.String.annotate({
-      description: "A name to identify the function.",
-    }),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "A complex type that contains zero or more ``Tag`` elements.",
-      }),
-    ),
-  }),
-  AWSFunctionResourceSchema,
-);
-
-export interface AWSFunctionOutputs {
-  readonly FunctionARN?: string;
-  readonly Stage?: string;
-}
-
-export const AWSFunctionOutputsSchema = Schema.Struct({
-  FunctionARN: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-  Stage: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-});
-
-export interface AWSFunctionRequest {
-  readonly AutoPublish?: boolean;
-  readonly FunctionCode: string;
-  readonly FunctionConfig: FunctionConfig;
-  readonly FunctionMetadata?: FunctionMetadata;
-  readonly Name: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
-
-export const AWSFunctionRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   AutoPublish: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -215,6 +156,40 @@ export const AWSFunctionRequestSchema = Schema.Struct({
     }),
   ),
 });
+
+export type AWSFunctionProps = ResourceInputProperties;
+
+export const AWSFunctionResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "cloudfront",
+  resource: "function",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["Name"]],
+  },
+  primaryIdentifier: ["/properties/FunctionARN"],
+});
+
+export const AWSFunctionPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSFunctionResourceSchema,
+);
+
+export interface AWSFunctionOutputs {
+  readonly FunctionARN?: string;
+  readonly Stage?: string;
+}
+
+export const AWSFunctionOutputsSchema = Schema.Struct({
+  FunctionARN: Schema.optionalKey(Schema.String.annotate({ description: "" })),
+  Stage: Schema.optionalKey(Schema.String.annotate({ description: "" })),
+});
+
+export type AWSFunctionRequest = ResourceInputProperties;
+
+export const AWSFunctionRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSFunctionRelationshipIssues array lists inputs that can use several outputs

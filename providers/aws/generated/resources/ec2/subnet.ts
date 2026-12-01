@@ -11,6 +11,21 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly HostnameType?: string;
+  readonly EnableResourceNameDnsARecord?: boolean;
+  readonly EnableResourceNameDnsAAAARecord?: boolean;
+}
+
+const ResourceInputProperties = Schema.Struct({
+  HostnameType: Schema.optionalKey(Schema.String),
+  EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
+  EnableResourceNameDnsAAAARecord: Schema.optionalKey(Schema.Boolean),
+}).annotate({
+  description:
+    "The hostname type for EC2 instances launched into this subnet and how DNS A and AAAA record queries to the instances should be handled. For more information, see [Amazon EC2 instance hostname types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html) in the *User Guide*.\n Available options:\n  +  EnableResourceNameDnsAAAARecord (true | false)\n  +  EnableResourceNameDnsARecord (true | false)\n  +  HostnameType (ip-name | resource-name)",
+});
+
 interface Tag {
   readonly Value: string;
   readonly Key: string;
@@ -23,6 +38,12 @@ const Tag = Schema.Struct({
   description:
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
+});
+
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description: "Any tags assigned to the subnet.",
 });
 
 export interface AWSSubnetProps {
@@ -43,12 +64,8 @@ export interface AWSSubnetProps {
   readonly OutpostArn?: string;
   readonly Ipv6Native?: boolean;
   readonly EnableDns64?: boolean;
-  readonly PrivateDnsNameOptionsOnLaunch?: {
-    readonly HostnameType?: string;
-    readonly EnableResourceNameDnsARecord?: boolean;
-    readonly EnableResourceNameDnsAAAARecord?: boolean;
-  };
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly PrivateDnsNameOptionsOnLaunch?: ResourceInputProperties;
+  readonly Tags?: ResourceInputItems;
   readonly Ipv4IpamPoolId?: string;
   readonly Ipv4NetmaskLength?: number;
   readonly Ipv6IpamPoolId?: string;
@@ -161,21 +178,8 @@ export const AWSSubnetPropsSchema = annotateResourceSchema(
           "Indicates whether DNS queries made to the Amazon-provided DNS Resolver in this subnet should return synthetic IPv6 addresses for IPv4-only destinations.\n  You must first configure a NAT gateway in a public subnet (separate from the subnet containing the IPv6-only workloads). For example, the subnet containing the NAT gateway should have a ``0.0.0.0/0`` route pointing to the internet gateway. For more information, see [Configure DNS64 and NAT64](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-nat64-dns64.html#nat-gateway-nat64-dns64-walkthrough) in the *User Guide*.",
       }),
     ),
-    PrivateDnsNameOptionsOnLaunch: Schema.optionalKey(
-      Schema.Struct({
-        HostnameType: Schema.optionalKey(Schema.String),
-        EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
-        EnableResourceNameDnsAAAARecord: Schema.optionalKey(Schema.Boolean),
-      }).annotate({
-        description:
-          "The hostname type for EC2 instances launched into this subnet and how DNS A and AAAA record queries to the instances should be handled. For more information, see [Amazon EC2 instance hostname types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html) in the *User Guide*.\n Available options:\n  +  EnableResourceNameDnsAAAARecord (true | false)\n  +  EnableResourceNameDnsARecord (true | false)\n  +  HostnameType (ip-name | resource-name)",
-      }),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "Any tags assigned to the subnet.",
-      }),
-    ),
+    PrivateDnsNameOptionsOnLaunch: Schema.optionalKey(ResourceInputProperties),
+    Tags: Schema.optionalKey(ResourceInputItems),
     Ipv4IpamPoolId: Schema.optionalKey(
       Schema.String.annotate({
         description: "An IPv4 IPAM pool ID for the subnet.",
@@ -203,7 +207,7 @@ export const AWSSubnetPropsSchema = annotateResourceSchema(
 export interface AWSSubnetOutputs {
   readonly NetworkAclAssociationId?: string;
   readonly SubnetId?: string;
-  readonly Ipv6CidrBlocks?: ReadonlyArray<string>;
+  readonly Ipv6CidrBlocks?: globalThis.ReadonlyArray<string>;
   readonly BlockPublicAccessStates?: {
     readonly InternetGatewayBlockMode?: string;
   };
@@ -241,12 +245,8 @@ export interface AWSSubnetRequest {
   readonly OutpostArn?: string;
   readonly Ipv6Native?: boolean;
   readonly EnableDns64?: boolean;
-  readonly PrivateDnsNameOptionsOnLaunch?: {
-    readonly HostnameType?: string;
-    readonly EnableResourceNameDnsARecord?: boolean;
-    readonly EnableResourceNameDnsAAAARecord?: boolean;
-  };
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly PrivateDnsNameOptionsOnLaunch?: ResourceInputProperties;
+  readonly Tags?: ResourceInputItems;
   readonly Ipv4IpamPoolId?: string;
   readonly Ipv4NetmaskLength?: number;
   readonly Ipv6IpamPoolId?: string;
@@ -314,21 +314,8 @@ export const AWSSubnetRequestSchema = Schema.Struct({
         "Indicates whether DNS queries made to the Amazon-provided DNS Resolver in this subnet should return synthetic IPv6 addresses for IPv4-only destinations.\n  You must first configure a NAT gateway in a public subnet (separate from the subnet containing the IPv6-only workloads). For example, the subnet containing the NAT gateway should have a ``0.0.0.0/0`` route pointing to the internet gateway. For more information, see [Configure DNS64 and NAT64](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-nat64-dns64.html#nat-gateway-nat64-dns64-walkthrough) in the *User Guide*.",
     }),
   ),
-  PrivateDnsNameOptionsOnLaunch: Schema.optionalKey(
-    Schema.Struct({
-      HostnameType: Schema.optionalKey(Schema.String),
-      EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
-      EnableResourceNameDnsAAAARecord: Schema.optionalKey(Schema.Boolean),
-    }).annotate({
-      description:
-        "The hostname type for EC2 instances launched into this subnet and how DNS A and AAAA record queries to the instances should be handled. For more information, see [Amazon EC2 instance hostname types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html) in the *User Guide*.\n Available options:\n  +  EnableResourceNameDnsAAAARecord (true | false)\n  +  EnableResourceNameDnsARecord (true | false)\n  +  HostnameType (ip-name | resource-name)",
-    }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "Any tags assigned to the subnet.",
-    }),
-  ),
+  PrivateDnsNameOptionsOnLaunch: Schema.optionalKey(ResourceInputProperties),
+  Tags: Schema.optionalKey(ResourceInputItems),
   Ipv4IpamPoolId: Schema.optionalKey(
     Schema.String.annotate({
       description: "An IPv4 IPAM pool ID for the subnet.",

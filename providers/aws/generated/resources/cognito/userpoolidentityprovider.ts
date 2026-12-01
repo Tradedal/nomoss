@@ -10,91 +10,20 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSUserPoolIdentityProviderProps {
+interface ResourceInputProperties {
   readonly UserPoolId: string;
   readonly ProviderName: string;
   readonly ProviderType: string;
   readonly ProviderDetails: {
     readonly [x: string]: string;
   };
-  readonly IdpIdentifiers?: ReadonlyArray<string>;
+  readonly IdpIdentifiers?: globalThis.ReadonlyArray<string>;
   readonly AttributeMapping?: {
     readonly [x: string]: string;
   };
 }
 
-export const AWSUserPoolIdentityProviderResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "cognito",
-    resource: "userpoolidentityprovider",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["UserPoolId"], ["ProviderName"], ["ProviderType"]],
-    },
-    primaryIdentifier: ["/properties/UserPoolId", "/properties/ProviderName"],
-  });
-
-export const AWSUserPoolIdentityProviderPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    UserPoolId: Schema.String,
-    ProviderName: Schema.String,
-    ProviderType: Schema.String,
-    ProviderDetails: Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-      Schema.String,
-    ),
-    IdpIdentifiers: Schema.optionalKey(Schema.Array(Schema.String)),
-    AttributeMapping: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(
-            new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-          }),
-        ),
-        Schema.String,
-      ),
-    ),
-  }),
-  AWSUserPoolIdentityProviderResourceSchema,
-);
-
-export interface AWSUserPoolIdentityProviderOutputs {
-  readonly UserPoolId: string;
-  readonly ProviderName: string;
-}
-
-export const AWSUserPoolIdentityProviderOutputsSchema = Schema.Struct({
-  UserPoolId: Schema.String,
-  ProviderName: Schema.String,
-});
-
-export interface AWSUserPoolIdentityProviderRequest {
-  readonly UserPoolId: string;
-  readonly ProviderName: string;
-  readonly ProviderType: string;
-  readonly ProviderDetails: {
-    readonly [x: string]: string;
-  };
-  readonly IdpIdentifiers?: ReadonlyArray<string>;
-  readonly AttributeMapping?: {
-    readonly [x: string]: string;
-  };
-}
-
-export const AWSUserPoolIdentityProviderRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   UserPoolId: Schema.String,
   ProviderName: Schema.String,
   ProviderType: Schema.String,
@@ -124,6 +53,41 @@ export const AWSUserPoolIdentityProviderRequestSchema = Schema.Struct({
     ),
   ),
 });
+
+export type AWSUserPoolIdentityProviderProps = ResourceInputProperties;
+
+export const AWSUserPoolIdentityProviderResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "cognito",
+    resource: "userpoolidentityprovider",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["UserPoolId"], ["ProviderName"], ["ProviderType"]],
+    },
+    primaryIdentifier: ["/properties/UserPoolId", "/properties/ProviderName"],
+  });
+
+export const AWSUserPoolIdentityProviderPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSUserPoolIdentityProviderResourceSchema,
+);
+
+export interface AWSUserPoolIdentityProviderOutputs {
+  readonly UserPoolId: string;
+  readonly ProviderName: string;
+}
+
+export const AWSUserPoolIdentityProviderOutputsSchema = Schema.Struct({
+  UserPoolId: Schema.String,
+  ProviderName: Schema.String,
+});
+
+export type AWSUserPoolIdentityProviderRequest = ResourceInputProperties;
+
+export const AWSUserPoolIdentityProviderRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSUserPoolIdentityProviderRelationshipIssues array lists inputs that can use several outputs

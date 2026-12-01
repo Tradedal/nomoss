@@ -10,11 +10,19 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSSecretTargetAttachmentProps {
+interface ResourceInputProperties {
   readonly SecretId: string;
   readonly TargetType: string;
   readonly TargetId: string;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  SecretId: Schema.String,
+  TargetType: Schema.String,
+  TargetId: Schema.String,
+});
+
+export type AWSSecretTargetAttachmentProps = ResourceInputProperties;
 
 export const AWSSecretTargetAttachmentResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -31,11 +39,7 @@ export const AWSSecretTargetAttachmentResourceSchema =
   });
 
 export const AWSSecretTargetAttachmentPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    SecretId: Schema.String,
-    TargetType: Schema.String,
-    TargetId: Schema.String,
-  }),
+  ResourceInputProperties,
   AWSSecretTargetAttachmentResourceSchema,
 );
 
@@ -47,17 +51,9 @@ export const AWSSecretTargetAttachmentOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
 });
 
-export interface AWSSecretTargetAttachmentRequest {
-  readonly SecretId: string;
-  readonly TargetType: string;
-  readonly TargetId: string;
-}
+export type AWSSecretTargetAttachmentRequest = ResourceInputProperties;
 
-export const AWSSecretTargetAttachmentRequestSchema = Schema.Struct({
-  SecretId: Schema.String,
-  TargetType: Schema.String,
-  TargetId: Schema.String,
-});
+export const AWSSecretTargetAttachmentRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSSecretTargetAttachmentRelationshipIssues array lists inputs that can use several outputs

@@ -83,10 +83,10 @@ const DomainNameConfiguration = Schema.Struct({
   identifier: "DomainNameConfiguration",
 });
 
-export interface AWSDomainNameProps {
+interface ResourceInputProperties {
   readonly MutualTlsAuthentication?: MutualTlsAuthentication;
   readonly DomainName: string;
-  readonly DomainNameConfigurations?: ReadonlyArray<DomainNameConfiguration>;
+  readonly DomainNameConfigurations?: globalThis.ReadonlyArray<DomainNameConfiguration>;
   readonly RoutingMode?:
     | "API_MAPPING_ONLY"
     | "ROUTING_RULE_THEN_API_MAPPING"
@@ -96,94 +96,7 @@ export interface AWSDomainNameProps {
   };
 }
 
-export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "apigatewayv2",
-  resource: "domainname",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [["DomainName"]],
-  },
-  primaryIdentifier: ["/properties/DomainName"],
-});
-
-export const AWSDomainNamePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    MutualTlsAuthentication: Schema.optionalKey(MutualTlsAuthentication),
-    DomainName: Schema.String.annotate({
-      description:
-        "The custom domain name for your API in Amazon API Gateway. Uppercase letters and the underscore (``_``) character are not supported.",
-    }),
-    DomainNameConfigurations: Schema.optionalKey(
-      Schema.Array(DomainNameConfiguration).annotate({
-        description: "The domain name configurations.",
-      }),
-    ),
-    RoutingMode: Schema.optionalKey(
-      Schema.Literals([
-        "API_MAPPING_ONLY",
-        "ROUTING_RULE_THEN_API_MAPPING",
-        "ROUTING_RULE_ONLY",
-      ]).annotate({
-        description:
-          "The routing mode API Gateway uses to route traffic to your APIs.",
-      }),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-            expected: "a string matching the RegExp .*",
-          }),
-        ),
-        Schema.String,
-      ).annotate({
-        description: "The collection of tags associated with a domain name.",
-      }),
-    ),
-  }),
-  AWSDomainNameResourceSchema,
-);
-
-export interface AWSDomainNameOutputs {
-  readonly RegionalDomainName?: string;
-  readonly RegionalHostedZoneId?: string;
-  readonly DomainNameArn?: string;
-  readonly DomainName: string;
-}
-
-export const AWSDomainNameOutputsSchema = Schema.Struct({
-  RegionalDomainName: Schema.optionalKey(
-    Schema.String.annotate({ description: "" }),
-  ),
-  RegionalHostedZoneId: Schema.optionalKey(
-    Schema.String.annotate({ description: "" }),
-  ),
-  DomainNameArn: Schema.optionalKey(
-    Schema.String.annotate({ description: "" }),
-  ),
-  DomainName: Schema.String.annotate({
-    description:
-      "The custom domain name for your API in Amazon API Gateway. Uppercase letters and the underscore (``_``) character are not supported.",
-  }),
-});
-
-export interface AWSDomainNameRequest {
-  readonly MutualTlsAuthentication?: MutualTlsAuthentication;
-  readonly DomainName: string;
-  readonly DomainNameConfigurations?: ReadonlyArray<DomainNameConfiguration>;
-  readonly RoutingMode?:
-    | "API_MAPPING_ONLY"
-    | "ROUTING_RULE_THEN_API_MAPPING"
-    | "ROUTING_RULE_ONLY";
-  readonly Tags?: {
-    readonly [x: string]: string;
-  };
-}
-
-export const AWSDomainNameRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   MutualTlsAuthentication: Schema.optionalKey(MutualTlsAuthentication),
   DomainName: Schema.String.annotate({
     description:
@@ -217,6 +130,53 @@ export const AWSDomainNameRequestSchema = Schema.Struct({
     }),
   ),
 });
+
+export type AWSDomainNameProps = ResourceInputProperties;
+
+export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "apigatewayv2",
+  resource: "domainname",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["DomainName"]],
+  },
+  primaryIdentifier: ["/properties/DomainName"],
+});
+
+export const AWSDomainNamePropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSDomainNameResourceSchema,
+);
+
+export interface AWSDomainNameOutputs {
+  readonly RegionalDomainName?: string;
+  readonly RegionalHostedZoneId?: string;
+  readonly DomainNameArn?: string;
+  readonly DomainName: string;
+}
+
+export const AWSDomainNameOutputsSchema = Schema.Struct({
+  RegionalDomainName: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  RegionalHostedZoneId: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  DomainNameArn: Schema.optionalKey(
+    Schema.String.annotate({ description: "" }),
+  ),
+  DomainName: Schema.String.annotate({
+    description:
+      "The custom domain name for your API in Amazon API Gateway. Uppercase letters and the underscore (``_``) character are not supported.",
+  }),
+});
+
+export type AWSDomainNameRequest = ResourceInputProperties;
+
+export const AWSDomainNameRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSDomainNameRelationshipIssues array lists inputs that can use several outputs

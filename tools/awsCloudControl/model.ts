@@ -1,10 +1,9 @@
 import {
   AwsPagination,
-  AwsQueryShapes,
   AwsServiceDefinition,
   AwsXmlBindings,
 } from "@nomoss/aws/model";
-import { Schema } from "effect";
+import { Schema, SchemaTransformation, String as Str } from "effect";
 import { ClientOperation } from "../codegen/operationSchemas.js";
 
 const JsonObject = Schema.Record(Schema.String, Schema.Json);
@@ -59,6 +58,17 @@ export const OpenApiComponentReference = Schema.Struct({
 
 export type AwsOpenApiReference = typeof OpenApiComponentReference.Type;
 
+const componentPath = "#/components/schemas/";
+export const OpenApiComponentName = OpenApiComponentReference.pipe(
+  Schema.decodeTo(
+    Identifier,
+    SchemaTransformation.transform({
+      decode: ({ $ref }) => Str.replace(componentPath, "")($ref),
+      encode: (name) => ({ $ref: `${componentPath}${name}` }),
+    }),
+  ),
+);
+
 export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
   "x-aws-input": OpenApiComponentReference,
   "x-aws-output": Schema.optionalKey(OpenApiComponentReference),
@@ -79,6 +89,9 @@ export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
       }),
     ),
     response: AwsXmlBindings,
+    outputEvents: Schema.optionalKey(
+      Schema.Record(Identifier, OpenApiComponentName),
+    ),
     query: Schema.Record(Schema.String, Schema.String),
     greedyLabelIndex: Schema.optionalKey(
       Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
@@ -185,7 +198,6 @@ export const AwsOpenApiDocument = Schema.Struct({
   info: Schema.Struct({ title: Schema.String, version: Schema.String }),
   components: Schema.Struct({ schemas: Schema.Record(Identifier, JsonObject) }),
   "x-aws-service": AwsOpenApiService,
-  "x-aws-query-shapes": Schema.optionalKey(AwsQueryShapes),
 });
 
 export type AwsOpenApiDocument = typeof AwsOpenApiDocument.Type;

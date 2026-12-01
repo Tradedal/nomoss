@@ -25,10 +25,38 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description: "The tags for the NAT gateway.",
+});
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_1 = Schema.Array(Schema.String)
+  .annotate({
+    description:
+      "Secondary EIP allocation IDs. For more information, see [Create a NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html) in the *Amazon VPC User Guide*.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_2 = Schema.Array(Schema.String)
+  .annotate({
+    description:
+      "Secondary private IPv4 addresses. For more information about secondary addresses, see [Create a NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html#nat-gateway-creating) in the *Amazon Virtual Private Cloud User Guide*.\n ``SecondaryPrivateIpAddressCount`` and ``SecondaryPrivateIpAddresses`` cannot be set at the same time.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface AvailabilityZoneAddress {
   readonly AvailabilityZone?: string;
   readonly AvailabilityZoneId?: string;
-  readonly AllocationIds: ReadonlyArray<string>;
+  readonly AllocationIds: globalThis.ReadonlyArray<string>;
 }
 
 const AvailabilityZoneAddress = Schema.Struct({
@@ -58,6 +86,17 @@ const AvailabilityZoneAddress = Schema.Struct({
   identifier: "AvailabilityZoneAddress",
 });
 
+type ResourceInputItems_3 = globalThis.ReadonlyArray<AvailabilityZoneAddress>;
+
+const ResourceInputItems_3 = Schema.Array(AvailabilityZoneAddress)
+  .annotate({
+    description:
+      "For regional NAT gateways only: Specifies which Availability Zones you want the NAT gateway to support and the Elastic IP addresses (EIPs) to use in each AZ. The regional NAT gateway uses these EIPs to handle outbound NAT traffic from their respective AZs. If not specified, the NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface. If you specify this parameter, auto-expansion is disabled and you must manually manage AZ coverage.\n A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.\n For more information, see [Regional NAT gateways for automatic multi-AZ expansion](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) in the *Amazon VPC User Guide*.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 export interface AWSNatGatewayProps {
   readonly SubnetId?:
     | ResourceEntity<{
@@ -68,7 +107,7 @@ export interface AWSNatGatewayProps {
     | string;
   readonly ConnectivityType?: string;
   readonly PrivateIpAddress?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly AllocationId?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -76,13 +115,13 @@ export interface AWSNatGatewayProps {
         readonly resource: "eip";
       }>
     | string;
-  readonly SecondaryAllocationIds?: ReadonlyArray<string>;
-  readonly SecondaryPrivateIpAddresses?: ReadonlyArray<string>;
+  readonly SecondaryAllocationIds?: ResourceInputItems_1;
+  readonly SecondaryPrivateIpAddresses?: ResourceInputItems_2;
   readonly SecondaryPrivateIpAddressCount?: number;
   readonly MaxDrainDurationSeconds?: number;
   readonly VpcId?: string;
   readonly AvailabilityMode?: string;
-  readonly AvailabilityZoneAddresses?: ReadonlyArray<AvailabilityZoneAddress>;
+  readonly AvailabilityZoneAddresses?: ResourceInputItems_3;
 }
 
 export const AWSNatGatewayResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -145,11 +184,7 @@ export const AWSNatGatewayPropsSchema = annotateResourceSchema(
           "The private IPv4 address to assign to the NAT gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "The tags for the NAT gateway.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
     AllocationId: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -176,30 +211,8 @@ export const AWSNatGatewayPropsSchema = annotateResourceSchema(
         }),
       ]),
     ),
-    SecondaryAllocationIds: Schema.optionalKey(
-      Schema.Array(Schema.String)
-        .annotate({
-          description:
-            "Secondary EIP allocation IDs. For more information, see [Create a NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html) in the *Amazon VPC User Guide*.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
-    SecondaryPrivateIpAddresses: Schema.optionalKey(
-      Schema.Array(Schema.String)
-        .annotate({
-          description:
-            "Secondary private IPv4 addresses. For more information about secondary addresses, see [Create a NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html#nat-gateway-creating) in the *Amazon Virtual Private Cloud User Guide*.\n ``SecondaryPrivateIpAddressCount`` and ``SecondaryPrivateIpAddresses`` cannot be set at the same time.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    SecondaryAllocationIds: Schema.optionalKey(ResourceInputItems_1),
+    SecondaryPrivateIpAddresses: Schema.optionalKey(ResourceInputItems_2),
     SecondaryPrivateIpAddressCount: Schema.optionalKey(
       Schema.Number.annotate({
         description:
@@ -229,18 +242,7 @@ export const AWSNatGatewayPropsSchema = annotateResourceSchema(
           "Indicates whether this is a zonal (single-AZ) or regional (multi-AZ) NAT gateway.\n A zonal NAT gateway is a NAT Gateway that provides redundancy and scalability within a single availability zone. A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.\n For more information, see [Regional NAT gateways for automatic multi-AZ expansion](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) in the *Amazon VPC User Guide*.",
       }),
     ),
-    AvailabilityZoneAddresses: Schema.optionalKey(
-      Schema.Array(AvailabilityZoneAddress)
-        .annotate({
-          description:
-            "For regional NAT gateways only: Specifies which Availability Zones you want the NAT gateway to support and the Elastic IP addresses (EIPs) to use in each AZ. The regional NAT gateway uses these EIPs to handle outbound NAT traffic from their respective AZs. If not specified, the NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface. If you specify this parameter, auto-expansion is disabled and you must manually manage AZ coverage.\n A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.\n For more information, see [Regional NAT gateways for automatic multi-AZ expansion](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) in the *Amazon VPC User Guide*.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    AvailabilityZoneAddresses: Schema.optionalKey(ResourceInputItems_3),
   }),
   AWSNatGatewayResourceSchema,
 );
@@ -269,15 +271,15 @@ export interface AWSNatGatewayRequest {
   readonly SubnetId?: string;
   readonly ConnectivityType?: string;
   readonly PrivateIpAddress?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly AllocationId?: string;
-  readonly SecondaryAllocationIds?: ReadonlyArray<string>;
-  readonly SecondaryPrivateIpAddresses?: ReadonlyArray<string>;
+  readonly SecondaryAllocationIds?: ResourceInputItems_1;
+  readonly SecondaryPrivateIpAddresses?: ResourceInputItems_2;
   readonly SecondaryPrivateIpAddressCount?: number;
   readonly MaxDrainDurationSeconds?: number;
   readonly VpcId?: string;
   readonly AvailabilityMode?: string;
-  readonly AvailabilityZoneAddresses?: ReadonlyArray<AvailabilityZoneAddress>;
+  readonly AvailabilityZoneAddresses?: ResourceInputItems_3;
 }
 
 export const AWSNatGatewayRequestSchema = Schema.Struct({
@@ -298,37 +300,15 @@ export const AWSNatGatewayRequestSchema = Schema.Struct({
         "The private IPv4 address to assign to the NAT gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "The tags for the NAT gateway.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
   AllocationId: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "[Public NAT gateway only] The allocation ID of the Elastic IP address that's associated with the NAT gateway. This property is required for a public NAT gateway and cannot be specified with a private NAT gateway.",
     }),
   ),
-  SecondaryAllocationIds: Schema.optionalKey(
-    Schema.Array(Schema.String)
-      .annotate({
-        description:
-          "Secondary EIP allocation IDs. For more information, see [Create a NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html) in the *Amazon VPC User Guide*.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  SecondaryPrivateIpAddresses: Schema.optionalKey(
-    Schema.Array(Schema.String)
-      .annotate({
-        description:
-          "Secondary private IPv4 addresses. For more information about secondary addresses, see [Create a NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html#nat-gateway-creating) in the *Amazon Virtual Private Cloud User Guide*.\n ``SecondaryPrivateIpAddressCount`` and ``SecondaryPrivateIpAddresses`` cannot be set at the same time.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  SecondaryAllocationIds: Schema.optionalKey(ResourceInputItems_1),
+  SecondaryPrivateIpAddresses: Schema.optionalKey(ResourceInputItems_2),
   SecondaryPrivateIpAddressCount: Schema.optionalKey(
     Schema.Number.annotate({
       description:
@@ -358,16 +338,7 @@ export const AWSNatGatewayRequestSchema = Schema.Struct({
         "Indicates whether this is a zonal (single-AZ) or regional (multi-AZ) NAT gateway.\n A zonal NAT gateway is a NAT Gateway that provides redundancy and scalability within a single availability zone. A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.\n For more information, see [Regional NAT gateways for automatic multi-AZ expansion](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) in the *Amazon VPC User Guide*.",
     }),
   ),
-  AvailabilityZoneAddresses: Schema.optionalKey(
-    Schema.Array(AvailabilityZoneAddress)
-      .annotate({
-        description:
-          "For regional NAT gateways only: Specifies which Availability Zones you want the NAT gateway to support and the Elastic IP addresses (EIPs) to use in each AZ. The regional NAT gateway uses these EIPs to handle outbound NAT traffic from their respective AZs. If not specified, the NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface. If you specify this parameter, auto-expansion is disabled and you must manually manage AZ coverage.\n A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.\n For more information, see [Regional NAT gateways for automatic multi-AZ expansion](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) in the *Amazon VPC User Guide*.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  AvailabilityZoneAddresses: Schema.optionalKey(ResourceInputItems_3),
 });
 
 /**

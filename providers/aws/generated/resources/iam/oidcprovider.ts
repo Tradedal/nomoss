@@ -49,113 +49,14 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-export interface AWSOIDCProviderProps {
-  readonly ClientIdList?: ReadonlyArray<string>;
+interface ResourceInputProperties {
+  readonly ClientIdList?: globalThis.ReadonlyArray<string>;
   readonly Url?: string;
-  readonly ThumbprintList?: ReadonlyArray<string>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly ThumbprintList?: globalThis.ReadonlyArray<string>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
 
-export const AWSOIDCProviderResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "iam",
-    resource: "oidcprovider",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["Url"]],
-    },
-    primaryIdentifier: ["/properties/Arn"],
-  });
-
-export const AWSOIDCProviderPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    ClientIdList: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ).check(
-          Schema.isMaxCodePoints(255).annotate({
-            expected: "a string with at most 255 code points",
-          }),
-        ),
-      ),
-    ),
-    Url: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
-    ),
-    ThumbprintList: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinCodePoints(40).annotate({
-            expected: "a string with at least 40 code points",
-          }),
-        )
-          .check(
-            Schema.isMaxCodePoints(40).annotate({
-              expected: "a string with at most 40 code points",
-            }),
-          )
-          .check(
-            Schema.isPattern(
-              new globalThis.RegExp("[0-9A-Fa-f]{40}", "u"),
-            ).annotate({
-              expected: "a string matching the RegExp [0-9A-Fa-f]{40}",
-            }),
-          ),
-      ).check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
-    ),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-  }),
-  AWSOIDCProviderResourceSchema,
-);
-
-export interface AWSOIDCProviderOutputs {
-  readonly Arn?: string;
-}
-
-export const AWSOIDCProviderOutputsSchema = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Amazon Resource Name (ARN) of the OIDC provider",
-    })
-      .check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      ),
-  ),
-});
-
-export interface AWSOIDCProviderRequest {
-  readonly ClientIdList?: ReadonlyArray<string>;
-  readonly Url?: string;
-  readonly ThumbprintList?: ReadonlyArray<string>;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
-
-export const AWSOIDCProviderRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   ClientIdList: Schema.optionalKey(
     Schema.Array(
       Schema.String.check(
@@ -207,6 +108,53 @@ export const AWSOIDCProviderRequestSchema = Schema.Struct({
   ),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
 });
+
+export type AWSOIDCProviderProps = ResourceInputProperties;
+
+export const AWSOIDCProviderResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "iam",
+    resource: "oidcprovider",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["Url"]],
+    },
+    primaryIdentifier: ["/properties/Arn"],
+  });
+
+export const AWSOIDCProviderPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSOIDCProviderResourceSchema,
+);
+
+export interface AWSOIDCProviderOutputs {
+  readonly Arn?: string;
+}
+
+export const AWSOIDCProviderOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "Amazon Resource Name (ARN) of the OIDC provider",
+    })
+      .check(
+        Schema.isMinCodePoints(20).annotate({
+          expected: "a string with at least 20 code points",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(2048).annotate({
+          expected: "a string with at most 2048 code points",
+        }),
+      ),
+  ),
+});
+
+export type AWSOIDCProviderRequest = ResourceInputProperties;
+
+export const AWSOIDCProviderRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSOIDCProviderRelationshipIssues array lists inputs that can use several outputs

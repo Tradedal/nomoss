@@ -72,7 +72,7 @@ const S3Destination = Schema.Struct({
 }).annotate({ identifier: "S3Destination" });
 
 interface AwsOrganizationsSource {
-  readonly OrganizationalUnits?: ReadonlyArray<string>;
+  readonly OrganizationalUnits?: globalThis.ReadonlyArray<string>;
   readonly OrganizationSourceType: string;
 }
 
@@ -91,7 +91,7 @@ const AwsOrganizationsSource = Schema.Struct({
 
 interface SyncSource {
   readonly IncludeFutureRegions?: boolean;
-  readonly SourceRegions: ReadonlyArray<string>;
+  readonly SourceRegions: globalThis.ReadonlyArray<string>;
   readonly SourceType: string;
   readonly AwsOrganizationsSource?: AwsOrganizationsSource;
 }

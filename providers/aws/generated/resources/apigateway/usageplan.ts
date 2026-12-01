@@ -41,6 +41,87 @@ const ThrottleSettings = Schema.Struct({
   identifier: "ThrottleSettings",
 });
 
+interface ResourceInputProperties {
+  readonly [x: string]: ThrottleSettings;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
+      expected: "a string matching the RegExp .*",
+    }),
+  ),
+  ThrottleSettings,
+).annotate({ description: "" });
+
+interface ApiStage {
+  readonly ApiId?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "apigateway";
+        readonly resource: "restapi";
+      }>
+    | string;
+  readonly Stage?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "apigateway";
+        readonly resource: "stage";
+      }>
+    | string;
+  readonly Throttle?: ResourceInputProperties;
+}
+
+const ApiStage = Schema.Struct({
+  ApiId: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("apigateway"),
+            resource: Schema.Literal("restapi"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["RestApiId"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({ description: "" }),
+    ]),
+  ),
+  Stage: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("apigateway"),
+            resource: Schema.Literal("stage"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["StageName"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({ description: "" }),
+    ]),
+  ),
+  Throttle: Schema.optionalKey(ResourceInputProperties),
+}).annotate({ description: "", identifier: "ApiStage" });
+
 interface QuotaSettings {
   readonly Limit?: number;
   readonly Offset?: number;
@@ -112,113 +193,27 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-interface ApiStage {
-  readonly ApiId?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "restapi";
-      }>
-    | string;
-  readonly Stage?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "apigateway";
-        readonly resource: "stage";
-      }>
-    | string;
-  readonly Throttle?: {
-    readonly [x: string]: ThrottleSettings;
-  };
-}
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
 
-const ApiStage = Schema.Struct({
-  ApiId: Schema.optionalKey(
-    Schema.Union([
-      Schema.Union([
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("apigateway"),
-            resource: Schema.Literal("restapi"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["RestApiId"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-      ]),
-      Schema.String.annotate({ description: "" }),
-    ]),
-  ),
-  Stage: Schema.optionalKey(
-    Schema.Union([
-      Schema.Union([
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("apigateway"),
-            resource: Schema.Literal("stage"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["StageName"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-      ]),
-      Schema.String.annotate({ description: "" }),
-    ]),
-  ),
-  Throttle: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-          expected: "a string matching the RegExp .*",
-        }),
-      ),
-      ThrottleSettings,
-    ).annotate({ description: "" }),
-  ),
-}).annotate({ description: "", identifier: "ApiStage" });
+const ResourceInputItems = Schema.Array(Tag).annotate({ description: "" });
 
 interface ApiStage_1 {
   readonly ApiId?: string;
   readonly Stage?: string;
-  readonly Throttle?: {
-    readonly [x: string]: ThrottleSettings;
-  };
+  readonly Throttle?: ResourceInputProperties;
 }
 
 const ApiStage_1 = Schema.Struct({
   ApiId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Stage: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-  Throttle: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-          expected: "a string matching the RegExp .*",
-        }),
-      ),
-      ThrottleSettings,
-    ).annotate({ description: "" }),
-  ),
+  Throttle: Schema.optionalKey(ResourceInputProperties),
 }).annotate({ description: "", identifier: "ApiStage_1" });
 
 export interface AWSUsagePlanProps {
-  readonly ApiStages?: ReadonlyArray<ApiStage>;
+  readonly ApiStages?: globalThis.ReadonlyArray<ApiStage>;
   readonly Description?: string;
   readonly Quota?: QuotaSettings;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly Throttle?: ThrottleSettings;
   readonly UsagePlanName?: string;
 }
@@ -247,7 +242,7 @@ export const AWSUsagePlanPropsSchema = annotateResourceSchema(
       Schema.String.annotate({ description: "" }),
     ),
     Quota: Schema.optionalKey(QuotaSettings),
-    Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
+    Tags: Schema.optionalKey(ResourceInputItems),
     Throttle: Schema.optionalKey(ThrottleSettings),
     UsagePlanName: Schema.optionalKey(
       Schema.String.annotate({ description: "" }),
@@ -265,10 +260,10 @@ export const AWSUsagePlanOutputsSchema = Schema.Struct({
 });
 
 export interface AWSUsagePlanRequest {
-  readonly ApiStages?: ReadonlyArray<ApiStage_1>;
+  readonly ApiStages?: globalThis.ReadonlyArray<ApiStage_1>;
   readonly Description?: string;
   readonly Quota?: QuotaSettings;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly Throttle?: ThrottleSettings;
   readonly UsagePlanName?: string;
 }
@@ -283,7 +278,7 @@ export const AWSUsagePlanRequestSchema = Schema.Struct({
   ),
   Description: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Quota: Schema.optionalKey(QuotaSettings),
-  Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
+  Tags: Schema.optionalKey(ResourceInputItems),
   Throttle: Schema.optionalKey(ThrottleSettings),
   UsagePlanName: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),

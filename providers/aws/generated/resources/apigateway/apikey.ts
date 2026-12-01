@@ -114,6 +114,10 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({ description: "" });
+
 interface StageKey_1 {
   readonly RestApiId?: string;
   readonly StageName?: string;
@@ -134,8 +138,8 @@ export interface AWSApiKeyProps {
   readonly Enabled?: boolean;
   readonly GenerateDistinctId?: boolean;
   readonly Name?: string;
-  readonly StageKeys?: ReadonlyArray<StageKey>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly StageKeys?: globalThis.ReadonlyArray<StageKey>;
+  readonly Tags?: ResourceInputItems;
   readonly Value?: string;
 }
 
@@ -177,7 +181,7 @@ export const AWSApiKeyPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
+    Tags: Schema.optionalKey(ResourceInputItems),
     Value: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   }),
   AWSApiKeyResourceSchema,
@@ -197,8 +201,8 @@ export interface AWSApiKeyRequest {
   readonly Enabled?: boolean;
   readonly GenerateDistinctId?: boolean;
   readonly Name?: string;
-  readonly StageKeys?: ReadonlyArray<StageKey_1>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly StageKeys?: globalThis.ReadonlyArray<StageKey_1>;
+  readonly Tags?: ResourceInputItems;
   readonly Value?: string;
 }
 
@@ -222,7 +226,7 @@ export const AWSApiKeyRequestSchema = Schema.Struct({
         Schema.isUnique().annotate({ expected: "an array with unique items" }),
       ),
   ),
-  Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
+  Tags: Schema.optionalKey(ResourceInputItems),
   Value: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 

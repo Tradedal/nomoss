@@ -18,7 +18,7 @@ type SourceApiAssociationConfig =
   | {
       readonly MergeType?: "AUTO_MERGE" | "MANUAL_MERGE";
     }
-  | ReadonlyArray<Schema.Json>;
+  | globalThis.ReadonlyArray<Schema.Json>;
 
 const SourceApiAssociationConfig = Schema.Union([
   Schema.Null,
@@ -36,12 +36,35 @@ const SourceApiAssociationConfig = Schema.Union([
   Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
 ]).annotate({ identifier: "SourceApiAssociationConfig" });
 
-export interface AWSSourceApiAssociationProps {
+interface ResourceInputProperties {
   readonly SourceApiIdentifier?: string;
   readonly MergedApiIdentifier?: string;
   readonly Description?: string;
   readonly SourceApiAssociationConfig?: SourceApiAssociationConfig;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  SourceApiIdentifier: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Identifier of the Source GraphQLApi to associate. It could be either GraphQLApi ApiId or ARN",
+    }),
+  ),
+  MergedApiIdentifier: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Identifier of the Merged GraphQLApi to associate. It could be either GraphQLApi ApiId or ARN",
+    }),
+  ),
+  Description: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "Description of the SourceApiAssociation.",
+    }),
+  ),
+  SourceApiAssociationConfig: Schema.optionalKey(SourceApiAssociationConfig),
+});
+
+export type AWSSourceApiAssociationProps = ResourceInputProperties;
 
 export const AWSSourceApiAssociationResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -58,26 +81,7 @@ export const AWSSourceApiAssociationResourceSchema =
   });
 
 export const AWSSourceApiAssociationPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    SourceApiIdentifier: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "Identifier of the Source GraphQLApi to associate. It could be either GraphQLApi ApiId or ARN",
-      }),
-    ),
-    MergedApiIdentifier: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "Identifier of the Merged GraphQLApi to associate. It could be either GraphQLApi ApiId or ARN",
-      }),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "Description of the SourceApiAssociation.",
-      }),
-    ),
-    SourceApiAssociationConfig: Schema.optionalKey(SourceApiAssociationConfig),
-  }),
+  ResourceInputProperties,
   AWSSourceApiAssociationResourceSchema,
 );
 
@@ -173,33 +177,9 @@ export const AWSSourceApiAssociationOutputsSchema = Schema.Struct({
   ),
 });
 
-export interface AWSSourceApiAssociationRequest {
-  readonly SourceApiIdentifier?: string;
-  readonly MergedApiIdentifier?: string;
-  readonly Description?: string;
-  readonly SourceApiAssociationConfig?: SourceApiAssociationConfig;
-}
+export type AWSSourceApiAssociationRequest = ResourceInputProperties;
 
-export const AWSSourceApiAssociationRequestSchema = Schema.Struct({
-  SourceApiIdentifier: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Identifier of the Source GraphQLApi to associate. It could be either GraphQLApi ApiId or ARN",
-    }),
-  ),
-  MergedApiIdentifier: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "Identifier of the Merged GraphQLApi to associate. It could be either GraphQLApi ApiId or ARN",
-    }),
-  ),
-  Description: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Description of the SourceApiAssociation.",
-    }),
-  ),
-  SourceApiAssociationConfig: Schema.optionalKey(SourceApiAssociationConfig),
-});
+export const AWSSourceApiAssociationRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSSourceApiAssociationRelationshipIssues array lists inputs that can use several outputs

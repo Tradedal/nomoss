@@ -13,7 +13,7 @@ import { ResourceOutputBinding } from "../../../../../src/core/resource/resource
 
 export interface AWSInstanceProfileProps {
   readonly Path?: string;
-  readonly Roles: ReadonlyArray<
+  readonly Roles: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "iam";
@@ -103,7 +103,7 @@ export const AWSInstanceProfileOutputsSchema = Schema.Struct({
 
 export interface AWSInstanceProfileRequest {
   readonly Path?: string;
-  readonly Roles: ReadonlyArray<string>;
+  readonly Roles: globalThis.ReadonlyArray<string>;
   readonly InstanceProfileName?: string;
 }
 

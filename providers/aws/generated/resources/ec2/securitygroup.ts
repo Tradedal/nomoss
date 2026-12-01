@@ -153,6 +153,12 @@ const Tag = Schema.Struct({
   Key: Schema.String,
 }).annotate({ identifier: "Tag" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description: "Any tags assigned to the security group.",
+});
+
 interface Ingress_1 {
   readonly CidrIp?: string;
   readonly CidrIpv6?: string;
@@ -211,9 +217,9 @@ export interface AWSSecurityGroupProps {
         readonly resource: "vpc";
       }>
     | string;
-  readonly SecurityGroupIngress?: ReadonlyArray<Ingress>;
-  readonly SecurityGroupEgress?: ReadonlyArray<Egress>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly SecurityGroupIngress?: globalThis.ReadonlyArray<Ingress>;
+  readonly SecurityGroupEgress?: globalThis.ReadonlyArray<Egress>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSSecurityGroupResourceSchema =
@@ -277,11 +283,7 @@ export const AWSSecurityGroupPropsSchema = annotateResourceSchema(
           "[VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "Any tags assigned to the security group.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSSecurityGroupResourceSchema,
 );
@@ -309,9 +311,9 @@ export interface AWSSecurityGroupRequest {
   readonly GroupDescription: string;
   readonly GroupName?: string;
   readonly VpcId?: string;
-  readonly SecurityGroupIngress?: ReadonlyArray<Ingress_1>;
-  readonly SecurityGroupEgress?: ReadonlyArray<Egress_1>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly SecurityGroupIngress?: globalThis.ReadonlyArray<Ingress_1>;
+  readonly SecurityGroupEgress?: globalThis.ReadonlyArray<Egress_1>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSSecurityGroupRequestSchema = Schema.Struct({
@@ -338,11 +340,7 @@ export const AWSSecurityGroupRequestSchema = Schema.Struct({
         "[VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "Any tags assigned to the security group.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

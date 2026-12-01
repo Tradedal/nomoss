@@ -135,86 +135,17 @@ const RotationRules = Schema.Struct({
   ),
 }).annotate({ identifier: "RotationRules" });
 
-export interface AWSRotationScheduleProps {
+interface ResourceInputProperties {
   readonly HostedRotationLambda?: HostedRotationLambda;
   readonly SecretId: string;
-  readonly ExternalSecretRotationMetadata?: ReadonlyArray<ExternalSecretRotationMetadataItem>;
+  readonly ExternalSecretRotationMetadata?: globalThis.ReadonlyArray<ExternalSecretRotationMetadataItem>;
   readonly ExternalSecretRotationRoleArn?: string;
   readonly RotateImmediatelyOnUpdate?: boolean;
   readonly RotationLambdaARN?: string;
   readonly RotationRules?: RotationRules;
 }
 
-export const AWSRotationScheduleResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "secretsmanager",
-    resource: "rotationschedule",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["SecretId"]],
-    },
-    primaryIdentifier: ["/properties/Id"],
-  });
-
-export const AWSRotationSchedulePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    HostedRotationLambda: Schema.optionalKey(HostedRotationLambda),
-    SecretId: Schema.String.annotate({
-      description: "The ARN or name of the secret to rotate.",
-    }),
-    ExternalSecretRotationMetadata: Schema.optionalKey(
-      Schema.Array(ExternalSecretRotationMetadataItem).annotate({
-        description:
-          "The list of metadata needed to successfully rotate a managed external secret.",
-      }),
-    ),
-    ExternalSecretRotationRoleArn: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The ARN of the IAM role that is used by Secrets Manager to rotate a managed external secret.",
-      }),
-    ),
-    RotateImmediatelyOnUpdate: Schema.optionalKey(
-      Schema.Boolean.annotate({
-        description:
-          "Specifies whether to rotate the secret immediately or wait until the next scheduled rotation window.",
-      }),
-    ),
-    RotationLambdaARN: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The ARN of an existing Lambda rotation function. To specify a rotation function that is also defined in this template, use the Ref function.",
-      }),
-    ),
-    RotationRules: Schema.optionalKey(RotationRules),
-  }),
-  AWSRotationScheduleResourceSchema,
-);
-
-export interface AWSRotationScheduleOutputs {
-  readonly Id?: string;
-}
-
-export const AWSRotationScheduleOutputsSchema = Schema.Struct({
-  Id: Schema.optionalKey(
-    Schema.String.annotate({ description: "The ARN of the secret." }),
-  ),
-});
-
-export interface AWSRotationScheduleRequest {
-  readonly HostedRotationLambda?: HostedRotationLambda;
-  readonly SecretId: string;
-  readonly ExternalSecretRotationMetadata?: ReadonlyArray<ExternalSecretRotationMetadataItem>;
-  readonly ExternalSecretRotationRoleArn?: string;
-  readonly RotateImmediatelyOnUpdate?: boolean;
-  readonly RotationLambdaARN?: string;
-  readonly RotationRules?: RotationRules;
-}
-
-export const AWSRotationScheduleRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   HostedRotationLambda: Schema.optionalKey(HostedRotationLambda),
   SecretId: Schema.String.annotate({
     description: "The ARN or name of the secret to rotate.",
@@ -245,6 +176,41 @@ export const AWSRotationScheduleRequestSchema = Schema.Struct({
   ),
   RotationRules: Schema.optionalKey(RotationRules),
 });
+
+export type AWSRotationScheduleProps = ResourceInputProperties;
+
+export const AWSRotationScheduleResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "secretsmanager",
+    resource: "rotationschedule",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["SecretId"]],
+    },
+    primaryIdentifier: ["/properties/Id"],
+  });
+
+export const AWSRotationSchedulePropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSRotationScheduleResourceSchema,
+);
+
+export interface AWSRotationScheduleOutputs {
+  readonly Id?: string;
+}
+
+export const AWSRotationScheduleOutputsSchema = Schema.Struct({
+  Id: Schema.optionalKey(
+    Schema.String.annotate({ description: "The ARN of the secret." }),
+  ),
+});
+
+export type AWSRotationScheduleRequest = ResourceInputProperties;
+
+export const AWSRotationScheduleRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSRotationScheduleRelationshipIssues array lists inputs that can use several outputs

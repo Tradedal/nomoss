@@ -11,6 +11,13 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives = "INTERNET" | "VPC_LINK";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "INTERNET",
+  "VPC_LINK",
+]).annotate({ description: "" });
+
 interface IntegrationResponse {
   readonly ResponseTemplates?: {
     readonly [x: string]: string;
@@ -59,46 +66,94 @@ const IntegrationResponse = Schema.Struct({
   identifier: "IntegrationResponse",
 });
 
-interface MethodResponse {
-  readonly ResponseParameters?: {
-    readonly [x: string]: boolean | string;
-  };
-  readonly StatusCode: string;
-  readonly ResponseModels?: {
-    readonly [x: string]: string;
-  };
+type ResourceInputItems = globalThis.ReadonlyArray<IntegrationResponse>;
+
+const ResourceInputItems = Schema.Array(IntegrationResponse)
+  .annotate({ description: "" })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputAlternatives_1 = "BUFFERED" | "STREAM";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "BUFFERED",
+  "STREAM",
+]).annotate({ description: "" });
+
+type ResourceInputAlternatives_2 =
+  | "WHEN_NO_MATCH"
+  | "WHEN_NO_TEMPLATES"
+  | "NEVER";
+
+const ResourceInputAlternatives_2 = Schema.Literals([
+  "WHEN_NO_MATCH",
+  "WHEN_NO_TEMPLATES",
+  "NEVER",
+]).annotate({ description: "" });
+
+interface ResourceInputProperties {
+  readonly [x: string]: string;
 }
 
-const MethodResponse = Schema.Struct({
-  ResponseParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.Union([Schema.Boolean, Schema.String]),
-    ).annotate({ description: "" }),
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
   ),
-  StatusCode: Schema.String.annotate({ description: "" }),
-  ResponseModels: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
+  Schema.String,
+).annotate({ description: "" });
+
+type ResourceInputAlternatives_3 =
+  | "AWS"
+  | "AWS_PROXY"
+  | "HTTP"
+  | "HTTP_PROXY"
+  | "MOCK";
+
+const ResourceInputAlternatives_3 = Schema.Literals([
+  "AWS",
+  "AWS_PROXY",
+  "HTTP",
+  "HTTP_PROXY",
+  "MOCK",
+]).annotate({ description: "" });
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_1 = Schema.Array(Schema.String)
+  .annotate({ description: "" })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputAlternatives_4 = "CONVERT_TO_BINARY" | "CONVERT_TO_TEXT";
+
+const ResourceInputAlternatives_4 = Schema.Literals([
+  "CONVERT_TO_BINARY",
+  "CONVERT_TO_TEXT",
+]).annotate({ description: "" });
+
+interface ResourceInputProperties_1 {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
   ),
-}).annotate({ description: "", identifier: "MethodResponse" });
+  Schema.String,
+).annotate({ description: "" });
 
 interface Integration {
   readonly CacheNamespace?: string;
-  readonly ConnectionType?: "INTERNET" | "VPC_LINK";
-  readonly IntegrationResponses?: ReadonlyArray<IntegrationResponse>;
+  readonly ConnectionType?: ResourceInputAlternatives;
+  readonly IntegrationResponses?: ResourceInputItems;
   readonly IntegrationHttpMethod?: string;
-  readonly ResponseTransferMode?: "BUFFERED" | "STREAM";
+  readonly ResponseTransferMode?: ResourceInputAlternatives_1;
   readonly Uri?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -116,13 +171,8 @@ interface Integration {
         readonly resource: "version";
       }>
     | string;
-  readonly PassthroughBehavior?:
-    | "WHEN_NO_MATCH"
-    | "WHEN_NO_TEMPLATES"
-    | "NEVER";
-  readonly RequestParameters?: {
-    readonly [x: string]: string;
-  };
+  readonly PassthroughBehavior?: ResourceInputAlternatives_2;
+  readonly RequestParameters?: ResourceInputProperties;
   readonly ConnectionId?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -130,13 +180,11 @@ interface Integration {
         readonly resource: "vpclink";
       }>
     | string;
-  readonly Type: "AWS" | "AWS_PROXY" | "HTTP" | "HTTP_PROXY" | "MOCK";
-  readonly CacheKeyParameters?: ReadonlyArray<string>;
+  readonly Type: ResourceInputAlternatives_3;
+  readonly CacheKeyParameters?: ResourceInputItems_1;
   readonly IntegrationTarget?: string;
-  readonly ContentHandling?: "CONVERT_TO_BINARY" | "CONVERT_TO_TEXT";
-  readonly RequestTemplates?: {
-    readonly [x: string]: string;
-  };
+  readonly ContentHandling?: ResourceInputAlternatives_4;
+  readonly RequestTemplates?: ResourceInputProperties_1;
   readonly TimeoutInMillis?: number;
   readonly Credentials?:
     | ResourceEntity<{
@@ -151,22 +199,12 @@ const Integration = Schema.Struct({
   CacheNamespace: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  ConnectionType: Schema.optionalKey(
-    Schema.Literals(["INTERNET", "VPC_LINK"]).annotate({ description: "" }),
-  ),
-  IntegrationResponses: Schema.optionalKey(
-    Schema.Array(IntegrationResponse)
-      .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  ConnectionType: Schema.optionalKey(ResourceInputAlternatives),
+  IntegrationResponses: Schema.optionalKey(ResourceInputItems),
   IntegrationHttpMethod: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  ResponseTransferMode: Schema.optionalKey(
-    Schema.Literals(["BUFFERED", "STREAM"]).annotate({ description: "" }),
-  ),
+  ResponseTransferMode: Schema.optionalKey(ResourceInputAlternatives_1),
   Uri: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -222,21 +260,8 @@ const Integration = Schema.Struct({
       Schema.String.annotate({ description: "" }),
     ]),
   ),
-  PassthroughBehavior: Schema.optionalKey(
-    Schema.Literals(["WHEN_NO_MATCH", "WHEN_NO_TEMPLATES", "NEVER"]).annotate({
-      description: "",
-    }),
-  ),
-  RequestParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
+  PassthroughBehavior: Schema.optionalKey(ResourceInputAlternatives_2),
+  RequestParameters: Schema.optionalKey(ResourceInputProperties),
   ConnectionId: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -260,38 +285,13 @@ const Integration = Schema.Struct({
       Schema.String.annotate({ description: "" }),
     ]),
   ),
-  Type: Schema.Literals([
-    "AWS",
-    "AWS_PROXY",
-    "HTTP",
-    "HTTP_PROXY",
-    "MOCK",
-  ]).annotate({ description: "" }),
-  CacheKeyParameters: Schema.optionalKey(
-    Schema.Array(Schema.String)
-      .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Type: ResourceInputAlternatives_3,
+  CacheKeyParameters: Schema.optionalKey(ResourceInputItems_1),
   IntegrationTarget: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  ContentHandling: Schema.optionalKey(
-    Schema.Literals(["CONVERT_TO_BINARY", "CONVERT_TO_TEXT"]).annotate({
-      description: "",
-    }),
-  ),
-  RequestTemplates: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
+  ContentHandling: Schema.optionalKey(ResourceInputAlternatives_4),
+  RequestTemplates: Schema.optionalKey(ResourceInputProperties_1),
   TimeoutInMillis: Schema.optionalKey(
     Schema.Number.annotate({ description: "" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -330,28 +330,95 @@ const Integration = Schema.Struct({
   identifier: "Integration",
 });
 
+interface ResourceInputProperties_2 {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties_2 = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  Schema.String,
+).annotate({ description: "" });
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_2 = Schema.Array(Schema.String).annotate({
+  description: "",
+});
+
+interface ResourceInputProperties_3 {
+  readonly [x: string]: boolean | string;
+}
+
+const ResourceInputProperties_3 = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  Schema.Union([Schema.Boolean, Schema.String]),
+).annotate({ description: "" });
+
+interface MethodResponse {
+  readonly ResponseParameters?: {
+    readonly [x: string]: boolean | string;
+  };
+  readonly StatusCode: string;
+  readonly ResponseModels?: {
+    readonly [x: string]: string;
+  };
+}
+
+const MethodResponse = Schema.Struct({
+  ResponseParameters: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(
+        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+          expected: "a string matching the RegExp [a-zA-Z0-9]+",
+        }),
+      ),
+      Schema.Union([Schema.Boolean, Schema.String]),
+    ).annotate({ description: "" }),
+  ),
+  StatusCode: Schema.String.annotate({ description: "" }),
+  ResponseModels: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(
+        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+          expected: "a string matching the RegExp [a-zA-Z0-9]+",
+        }),
+      ),
+      Schema.String,
+    ).annotate({ description: "" }),
+  ),
+}).annotate({ description: "", identifier: "MethodResponse" });
+
+type ResourceInputItems_3 = globalThis.ReadonlyArray<MethodResponse>;
+
+const ResourceInputItems_3 = Schema.Array(MethodResponse)
+  .annotate({ description: "" })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface Integration_1 {
   readonly CacheNamespace?: string;
-  readonly ConnectionType?: "INTERNET" | "VPC_LINK";
-  readonly IntegrationResponses?: ReadonlyArray<IntegrationResponse>;
+  readonly ConnectionType?: ResourceInputAlternatives;
+  readonly IntegrationResponses?: ResourceInputItems;
   readonly IntegrationHttpMethod?: string;
-  readonly ResponseTransferMode?: "BUFFERED" | "STREAM";
+  readonly ResponseTransferMode?: ResourceInputAlternatives_1;
   readonly Uri?: string;
-  readonly PassthroughBehavior?:
-    | "WHEN_NO_MATCH"
-    | "WHEN_NO_TEMPLATES"
-    | "NEVER";
-  readonly RequestParameters?: {
-    readonly [x: string]: string;
-  };
+  readonly PassthroughBehavior?: ResourceInputAlternatives_2;
+  readonly RequestParameters?: ResourceInputProperties;
   readonly ConnectionId?: string;
-  readonly Type: "AWS" | "AWS_PROXY" | "HTTP" | "HTTP_PROXY" | "MOCK";
-  readonly CacheKeyParameters?: ReadonlyArray<string>;
+  readonly Type: ResourceInputAlternatives_3;
+  readonly CacheKeyParameters?: ResourceInputItems_1;
   readonly IntegrationTarget?: string;
-  readonly ContentHandling?: "CONVERT_TO_BINARY" | "CONVERT_TO_TEXT";
-  readonly RequestTemplates?: {
-    readonly [x: string]: string;
-  };
+  readonly ContentHandling?: ResourceInputAlternatives_4;
+  readonly RequestTemplates?: ResourceInputProperties_1;
   readonly TimeoutInMillis?: number;
   readonly Credentials?: string;
 }
@@ -360,71 +427,23 @@ const Integration_1 = Schema.Struct({
   CacheNamespace: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  ConnectionType: Schema.optionalKey(
-    Schema.Literals(["INTERNET", "VPC_LINK"]).annotate({ description: "" }),
-  ),
-  IntegrationResponses: Schema.optionalKey(
-    Schema.Array(IntegrationResponse)
-      .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  ConnectionType: Schema.optionalKey(ResourceInputAlternatives),
+  IntegrationResponses: Schema.optionalKey(ResourceInputItems),
   IntegrationHttpMethod: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  ResponseTransferMode: Schema.optionalKey(
-    Schema.Literals(["BUFFERED", "STREAM"]).annotate({ description: "" }),
-  ),
+  ResponseTransferMode: Schema.optionalKey(ResourceInputAlternatives_1),
   Uri: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-  PassthroughBehavior: Schema.optionalKey(
-    Schema.Literals(["WHEN_NO_MATCH", "WHEN_NO_TEMPLATES", "NEVER"]).annotate({
-      description: "",
-    }),
-  ),
-  RequestParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
+  PassthroughBehavior: Schema.optionalKey(ResourceInputAlternatives_2),
+  RequestParameters: Schema.optionalKey(ResourceInputProperties),
   ConnectionId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-  Type: Schema.Literals([
-    "AWS",
-    "AWS_PROXY",
-    "HTTP",
-    "HTTP_PROXY",
-    "MOCK",
-  ]).annotate({ description: "" }),
-  CacheKeyParameters: Schema.optionalKey(
-    Schema.Array(Schema.String)
-      .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Type: ResourceInputAlternatives_3,
+  CacheKeyParameters: Schema.optionalKey(ResourceInputItems_1),
   IntegrationTarget: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  ContentHandling: Schema.optionalKey(
-    Schema.Literals(["CONVERT_TO_BINARY", "CONVERT_TO_TEXT"]).annotate({
-      description: "",
-    }),
-  ),
-  RequestTemplates: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
+  ContentHandling: Schema.optionalKey(ResourceInputAlternatives_4),
+  RequestTemplates: Schema.optionalKey(ResourceInputProperties_1),
   TimeoutInMillis: Schema.optionalKey(
     Schema.Number.annotate({ description: "" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -444,9 +463,7 @@ const Integration_1 = Schema.Struct({
 export interface AWSMethodProps {
   readonly Integration?: Integration;
   readonly OperationName?: string;
-  readonly RequestModels?: {
-    readonly [x: string]: string;
-  };
+  readonly RequestModels?: ResourceInputProperties_2;
   readonly RestApiId:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -454,7 +471,7 @@ export interface AWSMethodProps {
         readonly resource: "restapi";
       }>
     | string;
-  readonly AuthorizationScopes?: ReadonlyArray<string>;
+  readonly AuthorizationScopes?: ResourceInputItems_2;
   readonly RequestValidatorId?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -462,10 +479,8 @@ export interface AWSMethodProps {
         readonly resource: "requestvalidator";
       }>
     | string;
-  readonly RequestParameters?: {
-    readonly [x: string]: boolean | string;
-  };
-  readonly MethodResponses?: ReadonlyArray<MethodResponse>;
+  readonly RequestParameters?: ResourceInputProperties_3;
+  readonly MethodResponses?: ResourceInputItems_3;
   readonly AuthorizerId?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -508,16 +523,7 @@ export const AWSMethodPropsSchema = annotateResourceSchema(
     OperationName: Schema.optionalKey(
       Schema.String.annotate({ description: "" }),
     ),
-    RequestModels: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
-        Schema.String,
-      ).annotate({ description: "" }),
-    ),
+    RequestModels: Schema.optionalKey(ResourceInputProperties_2),
     RestApiId: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -539,9 +545,7 @@ export const AWSMethodPropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({ description: "" }),
     ]),
-    AuthorizationScopes: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({ description: "" }),
-    ),
+    AuthorizationScopes: Schema.optionalKey(ResourceInputItems_2),
     RequestValidatorId: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -565,25 +569,8 @@ export const AWSMethodPropsSchema = annotateResourceSchema(
         Schema.String.annotate({ description: "" }),
       ]),
     ),
-    RequestParameters: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
-        Schema.Union([Schema.Boolean, Schema.String]),
-      ).annotate({ description: "" }),
-    ),
-    MethodResponses: Schema.optionalKey(
-      Schema.Array(MethodResponse)
-        .annotate({ description: "" })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    RequestParameters: Schema.optionalKey(ResourceInputProperties_3),
+    MethodResponses: Schema.optionalKey(ResourceInputItems_3),
     AuthorizerId: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -657,16 +644,12 @@ export const AWSMethodOutputsSchema = Schema.Struct({
 export interface AWSMethodRequest {
   readonly Integration?: Integration_1;
   readonly OperationName?: string;
-  readonly RequestModels?: {
-    readonly [x: string]: string;
-  };
+  readonly RequestModels?: ResourceInputProperties_2;
   readonly RestApiId: string;
-  readonly AuthorizationScopes?: ReadonlyArray<string>;
+  readonly AuthorizationScopes?: ResourceInputItems_2;
   readonly RequestValidatorId?: string;
-  readonly RequestParameters?: {
-    readonly [x: string]: boolean | string;
-  };
-  readonly MethodResponses?: ReadonlyArray<MethodResponse>;
+  readonly RequestParameters?: ResourceInputProperties_3;
+  readonly MethodResponses?: ResourceInputItems_3;
   readonly AuthorizerId?: string;
   readonly ResourceId: string;
   readonly ApiKeyRequired?: boolean;
@@ -679,40 +662,14 @@ export const AWSMethodRequestSchema = Schema.Struct({
   OperationName: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  RequestModels: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
+  RequestModels: Schema.optionalKey(ResourceInputProperties_2),
   RestApiId: Schema.String.annotate({ description: "" }),
-  AuthorizationScopes: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({ description: "" }),
-  ),
+  AuthorizationScopes: Schema.optionalKey(ResourceInputItems_2),
   RequestValidatorId: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  RequestParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.Union([Schema.Boolean, Schema.String]),
-    ).annotate({ description: "" }),
-  ),
-  MethodResponses: Schema.optionalKey(
-    Schema.Array(MethodResponse)
-      .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  RequestParameters: Schema.optionalKey(ResourceInputProperties_3),
+  MethodResponses: Schema.optionalKey(ResourceInputItems_3),
   AuthorizerId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   ResourceId: Schema.String.annotate({ description: "" }),
   ApiKeyRequired: Schema.optionalKey(

@@ -11,6 +11,15 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives = "AWS_IAM" | "NONE";
+
+const ResourceInputAlternatives = Schema.Literals(["AWS_IAM", "NONE"]).annotate(
+  {
+    description:
+      "The type of authentication that your function URL uses. Set to ``AWS_IAM`` if you want to restrict access to authenticated users only. Set to ``NONE`` if you want to bypass IAM authentication to create a public endpoint. For more information, see [Control access to Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html).",
+  },
+);
+
 export interface AWSPermissionProps {
   readonly Action: string;
   readonly EventSourceToken?: string;
@@ -31,7 +40,7 @@ export interface AWSPermissionProps {
         readonly resource: "version";
       }>
     | string;
-  readonly FunctionUrlAuthType?: "AWS_IAM" | "NONE";
+  readonly FunctionUrlAuthType?: ResourceInputAlternatives;
   readonly InvokedViaFunctionUrl?: boolean;
   readonly Principal:
     | ResourceEntity<{
@@ -248,12 +257,7 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
           }),
         ),
     ]),
-    FunctionUrlAuthType: Schema.optionalKey(
-      Schema.Literals(["AWS_IAM", "NONE"]).annotate({
-        description:
-          "The type of authentication that your function URL uses. Set to ``AWS_IAM`` if you want to restrict access to authenticated users only. Set to ``NONE`` if you want to bypass IAM authentication to create a public endpoint. For more information, see [Control access to Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html).",
-      }),
-    ),
+    FunctionUrlAuthType: Schema.optionalKey(ResourceInputAlternatives),
     InvokedViaFunctionUrl: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -609,7 +613,7 @@ export interface AWSPermissionRequest {
   readonly Action: string;
   readonly EventSourceToken?: string;
   readonly FunctionName: string;
-  readonly FunctionUrlAuthType?: "AWS_IAM" | "NONE";
+  readonly FunctionUrlAuthType?: ResourceInputAlternatives;
   readonly InvokedViaFunctionUrl?: boolean;
   readonly Principal: string;
   readonly PrincipalOrgID?: string;
@@ -688,12 +692,7 @@ export const AWSPermissionRequestSchema = Schema.Struct({
           "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
       }),
     ),
-  FunctionUrlAuthType: Schema.optionalKey(
-    Schema.Literals(["AWS_IAM", "NONE"]).annotate({
-      description:
-        "The type of authentication that your function URL uses. Set to ``AWS_IAM`` if you want to restrict access to authenticated users only. Set to ``NONE`` if you want to bypass IAM authentication to create a public endpoint. For more information, see [Control access to Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html).",
-    }),
-  ),
+  FunctionUrlAuthType: Schema.optionalKey(ResourceInputAlternatives),
   InvokedViaFunctionUrl: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:

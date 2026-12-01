@@ -2,6 +2,7 @@ export const awsSdkPackage = "@nomoss/aws";
 export const awsSdkDirectory = "providers/aws/sdk";
 export const awsClientCoreDirectory = `${awsSdkDirectory}/client-core`;
 export const awsClientDirectory = `${awsSdkDirectory}/generated/clients`;
+export const awsClientEntryModule = "client";
 
 export const awsCredentialClients = [
   { service: "sso", serviceId: "com.amazonaws.sso#SWBPortalService" },
@@ -12,7 +13,13 @@ export const awsCredentialClients = [
   },
 ];
 
-export const awsServiceClients = [
+interface AwsServiceClient {
+  readonly service: string;
+  readonly serviceId: string;
+  readonly separateServiceDefinition?: true;
+}
+
+export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
   ...awsCredentialClients,
   { service: "acm", serviceId: "com.amazonaws.acm#CertificateManager" },
   {
@@ -40,10 +47,15 @@ export const awsServiceClients = [
     serviceId: "com.amazonaws.dynamodb#DynamoDB_20120810",
   },
   { service: "rds", serviceId: "com.amazonaws.rds#AmazonRDSv19" },
-  { service: "s3", serviceId: "com.amazonaws.s3#AmazonS3" },
+  {
+    service: "s3",
+    serviceId: "com.amazonaws.s3#AmazonS3",
+    separateServiceDefinition: true,
+  },
   {
     service: "s3-control",
     serviceId: "com.amazonaws.s3control#AWSS3ControlServiceV20180820",
+    separateServiceDefinition: true,
   },
   {
     service: "iam",
@@ -130,6 +142,7 @@ export const awsServiceClients = [
   {
     service: "route-53",
     serviceId: "com.amazonaws.route53#AWSDnsV20130401",
+    separateServiceDefinition: true,
   },
   {
     service: "cloudtrail",

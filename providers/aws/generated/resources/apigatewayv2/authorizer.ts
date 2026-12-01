@@ -11,9 +11,16 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String).annotate({
+  description:
+    "The identity source for which authorization is requested.\n For a ``REQUEST`` authorizer, this is optional. The value is a set of one or more mapping expressions of the specified request parameters. The identity source can be headers, query string parameters, stage variables, and context parameters. For example, if an Auth header and a Name query string parameter are defined as identity sources, this value is route.request.header.Auth, route.request.querystring.Name for WebSocket APIs. For HTTP APIs, use selection expressions prefixed with ``$``, for example, ``$request.header.Auth``, ``$request.querystring.Name``. These parameters are used to perform runtime validation for Lambda-based authorizers by verifying all of the identity-related request parameters are present in the request, not null, and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function. Otherwise, it returns a 401 Unauthorized response without calling the Lambda function. For HTTP APIs, identity sources are also used as the cache key when caching is enabled. To learn more, see [Working with Lambda authorizers for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html).\n For ``JWT``, a single entry that specifies where to extract the JSON Web Token (JWT) from inbound requests. Currently only header-based and query parameter-based selections are supported, for example ``$request.header.Authorization``.",
+});
+
 interface JWTConfiguration {
   readonly Issuer?: string;
-  readonly Audience?: ReadonlyArray<string>;
+  readonly Audience?: globalThis.ReadonlyArray<string>;
 }
 
 const JWTConfiguration = Schema.Struct({
@@ -40,7 +47,7 @@ export interface AWSAuthorizerProps {
   readonly AuthorizerUri?: string;
   readonly AuthorizerCredentialsArn?: string;
   readonly AuthorizerType: string;
-  readonly IdentitySource?: ReadonlyArray<string>;
+  readonly IdentitySource?: ResourceInputItems;
   readonly JwtConfiguration?: JWTConfiguration;
   readonly AuthorizerResultTtlInSeconds?: number;
   readonly AuthorizerPayloadFormatVersion?: string;
@@ -89,12 +96,7 @@ export const AWSAuthorizerPropsSchema = annotateResourceSchema(
       description:
         "The authorizer type. Specify ``REQUEST`` for a Lambda function using incoming request parameters. Specify ``JWT`` to use JSON Web Tokens (supported only for HTTP APIs).",
     }),
-    IdentitySource: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        description:
-          "The identity source for which authorization is requested.\n For a ``REQUEST`` authorizer, this is optional. The value is a set of one or more mapping expressions of the specified request parameters. The identity source can be headers, query string parameters, stage variables, and context parameters. For example, if an Auth header and a Name query string parameter are defined as identity sources, this value is route.request.header.Auth, route.request.querystring.Name for WebSocket APIs. For HTTP APIs, use selection expressions prefixed with ``$``, for example, ``$request.header.Auth``, ``$request.querystring.Name``. These parameters are used to perform runtime validation for Lambda-based authorizers by verifying all of the identity-related request parameters are present in the request, not null, and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function. Otherwise, it returns a 401 Unauthorized response without calling the Lambda function. For HTTP APIs, identity sources are also used as the cache key when caching is enabled. To learn more, see [Working with Lambda authorizers for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html).\n For ``JWT``, a single entry that specifies where to extract the JSON Web Token (JWT) from inbound requests. Currently only header-based and query parameter-based selections are supported, for example ``$request.header.Authorization``.",
-      }),
-    ),
+    IdentitySource: Schema.optionalKey(ResourceInputItems),
     JwtConfiguration: Schema.optionalKey(JWTConfiguration),
     AuthorizerResultTtlInSeconds: Schema.optionalKey(
       Schema.Number.annotate({
@@ -157,7 +159,7 @@ export interface AWSAuthorizerRequest {
   readonly AuthorizerUri?: string;
   readonly AuthorizerCredentialsArn?: string;
   readonly AuthorizerType: string;
-  readonly IdentitySource?: ReadonlyArray<string>;
+  readonly IdentitySource?: ResourceInputItems;
   readonly JwtConfiguration?: JWTConfiguration;
   readonly AuthorizerResultTtlInSeconds?: number;
   readonly AuthorizerPayloadFormatVersion?: string;
@@ -186,12 +188,7 @@ export const AWSAuthorizerRequestSchema = Schema.Struct({
     description:
       "The authorizer type. Specify ``REQUEST`` for a Lambda function using incoming request parameters. Specify ``JWT`` to use JSON Web Tokens (supported only for HTTP APIs).",
   }),
-  IdentitySource: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description:
-        "The identity source for which authorization is requested.\n For a ``REQUEST`` authorizer, this is optional. The value is a set of one or more mapping expressions of the specified request parameters. The identity source can be headers, query string parameters, stage variables, and context parameters. For example, if an Auth header and a Name query string parameter are defined as identity sources, this value is route.request.header.Auth, route.request.querystring.Name for WebSocket APIs. For HTTP APIs, use selection expressions prefixed with ``$``, for example, ``$request.header.Auth``, ``$request.querystring.Name``. These parameters are used to perform runtime validation for Lambda-based authorizers by verifying all of the identity-related request parameters are present in the request, not null, and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function. Otherwise, it returns a 401 Unauthorized response without calling the Lambda function. For HTTP APIs, identity sources are also used as the cache key when caching is enabled. To learn more, see [Working with Lambda authorizers for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html).\n For ``JWT``, a single entry that specifies where to extract the JSON Web Token (JWT) from inbound requests. Currently only header-based and query parameter-based selections are supported, for example ``$request.header.Authorization``.",
-    }),
-  ),
+  IdentitySource: Schema.optionalKey(ResourceInputItems),
   JwtConfiguration: Schema.optionalKey(JWTConfiguration),
   AuthorizerResultTtlInSeconds: Schema.optionalKey(
     Schema.Number.annotate({

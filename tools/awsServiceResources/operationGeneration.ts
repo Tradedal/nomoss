@@ -108,7 +108,7 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
       ) {
         const client = yield* renderClient(prepared, serviceName);
 
-        const outputPath = path.join(directory, "index.ts");
+        const entry = path.join(directory, client.entry.name);
         const dependencies = Arr.map(
           client.dependencies,
           ({ name, source }) => ({
@@ -121,13 +121,15 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         // its generated imports are already in place when it is written.
         // See Effect Array.append.
         const modules = Arr.append(dependencies, {
-          outputPath,
-          source: client.source,
+          outputPath: entry,
+          source: client.entry.source,
         });
 
         yield* publisher.checkModuleTypes(modules);
 
-        return yield* publisher.publishModules(directory, modules);
+        const files = yield* publisher.publishModules(directory, modules);
+
+        return { entry, files };
       });
 
       /**
@@ -151,9 +153,9 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
 
         const directory = path.join(awsClientDirectory, registration.service);
 
-        yield* writeClient(prepared, serviceName, directory);
+        const published = yield* writeClient(prepared, serviceName, directory);
 
-        return path.join(directory, "index.ts");
+        return published.entry;
       });
 
       /**
@@ -183,13 +185,11 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
           },
         };
 
-        const files = yield* writeClient(
+        return yield* writeClient(
           { smithy, source: selection },
           serviceName,
           directory,
         );
-
-        return { entry: path.join(directory, "index.ts"), files };
       });
 
       return { operationDocuments, renderClient, publishClient, inspectClient };

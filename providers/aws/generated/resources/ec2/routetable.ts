@@ -25,6 +25,12 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description: "Any tags assigned to the route table.",
+});
+
 export interface AWSRouteTableProps {
   readonly VpcId:
     | ResourceEntity<{
@@ -33,7 +39,7 @@ export interface AWSRouteTableProps {
         readonly resource: "vpc";
       }>
     | string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSRouteTableResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -72,11 +78,7 @@ export const AWSRouteTablePropsSchema = annotateResourceSchema(
       ]),
       Schema.String.annotate({ description: "The ID of the VPC." }),
     ]),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "Any tags assigned to the route table.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSRouteTableResourceSchema,
 );
@@ -91,16 +93,12 @@ export const AWSRouteTableOutputsSchema = Schema.Struct({
 
 export interface AWSRouteTableRequest {
   readonly VpcId: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSRouteTableRequestSchema = Schema.Struct({
   VpcId: Schema.String.annotate({ description: "The ID of the VPC." }),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "Any tags assigned to the route table.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

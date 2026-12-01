@@ -1,59 +1,89 @@
 import {
   Array as Arr,
+  Effect,
   Option,
   pipe,
-  Record,
   Schema,
   String as Str,
-  Tuple,
 } from "effect";
+import { HttpClientRequest } from "effect/http";
 import { HttpApiEndpoint, HttpApiSchema } from "effect/http-api";
-import { AwsJsonRpcPayload, type AwsOperation } from "./awsClientModel.js";
+import {
+  type AwsHttpRequestFields,
+  type AwsOperation,
+  AwsRequestError,
+} from "./awsClientModel.js";
+import { encodeUri } from "./awsRequestSigner.js";
 
 /**
- * The pathLabelPattern expression matches "{Name}" in a Smithy path such
- * as "/functions/{Name}/policy" so Effect can receive ":Name". A literal
- * segment such as "/policy" has no label to replace.
+ * Run the encodeGreedyLabel function before the transport adds the service
+ * URL and signs the request. AWS expects the slash in a greedy label such as
+ * "reports/nov.csv" to remain a path separator. Dot segments fail because URL
+ * normalization could direct the request to a different object.
  *
- * @see Smithy HTTP protocol bindings, "httpLabel trait"; Effect HttpApiEndpoint.make.
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpLabel serialization rules)
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (compilePath encodes each label as one component)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (StringFromUriComponent decodes that component before its slashes are restored)
+ * @see ../../../../refs/effect/packages/effect/src/http/HttpClientRequest.ts (setUrl preserves the rest of the request when given a string)
  */
-const pathLabelPattern = /\{([^}]+)\}/g;
+export const encodeGreedyLabel = Effect.fn("awsHttpContract.encodeGreedyLabel")(
+  (request: HttpClientRequest.HttpClientRequest, index: number) => {
+    // Smithy's UriPattern.parse omits the empty segment before the first slash.
+    // See ../../../../refs/smithy/smithy-model/src/main/java/software/amazon/smithy/model/pattern/UriPattern.java.
+    const [prefix, fromLabel] = Arr.splitAt(
+      Str.split(request.url, "/"),
+      index + 1,
+    );
+
+    return Option.liftPredicate(fromLabel, Arr.isArrayNonEmpty).pipe(
+      Option.filter(() => Arr.isArrayNonEmpty(prefix)),
+      Option.map(Arr.unprepend),
+      Effect.fromOption(
+        () =>
+          new AwsRequestError({ message: "Missing encoded AWS greedy label" }),
+      ),
+      Effect.flatMap(([encoded, suffix]) =>
+        Schema.decodeEffect(Schema.StringFromUriComponent)(encoded).pipe(
+          Effect.mapError(
+            () =>
+              new AwsRequestError({
+                message: "Invalid encoded AWS greedy label",
+              }),
+          ),
+          Effect.map(Str.split("/")),
+          Effect.filterOrFail(
+            Arr.every((part) => part !== "." && part !== ".."),
+            () =>
+              new AwsRequestError({
+                message: "AWS greedy labels cannot contain a dot segment",
+              }),
+          ),
+          Effect.map((parts) => {
+            const path = pipe(
+              prefix,
+              Arr.appendAll(Arr.map(parts, encodeUri)),
+              Arr.appendAll(suffix),
+              Arr.join("/"),
+            );
+
+            return HttpClientRequest.setUrl(request, path);
+          }),
+        ),
+      ),
+    );
+  },
+);
 
 /**
- * The HttpFields schema accepts the wire values of legacy header and query
- * members after their input codecs have encoded the modeled values.
- */
-const HttpFields = Schema.Record(Schema.String, Schema.String);
-
-/**
- * When restMetadata finds no REST declaration, the caller uses the
- * response schema's status and treats the input as a document.
- */
-const restMetadata = ({
-  rest,
-  restXml,
-}: Pick<AwsOperation, "rest" | "restXml">) =>
-  Option.fromUndefinedOr(rest).pipe(
-    Option.orElse(() => Option.fromUndefinedOr(restXml)),
-  );
-
-/**
- * A member without a legacy binding remains in the encoded document.
- * This includes RPC inputs, which contain no REST binding declarations.
- */
-const legacyBindings = (rest: ReturnType<typeof restMetadata>) =>
-  rest.pipe(
-    Option.flatMap(({ bindings }) => Option.fromUndefinedOr(bindings)),
-    Option.getOrElse(Record.empty),
-  );
-
-/**
- * The awsHttpEndpoint function lets a generated operation use Effect's HTTP
- * parameter encoders and status selection. A modeled success status retains
- * the generated output codec, so matching the body alone cannot make an
- * undeclared status count as success.
+ * The awsHttpEndpoint function lets a generated client decode the response
+ * with the operation's output codec for each modeled REST success status.
+ * RPC operations keep the codec's status. Supply a stream payload schema
+ * when the modeled upload member contains a stream. The ordinary payload
+ * codec handles buffered uploads.
  *
- * @see Effect HttpApiEndpoint.make and HttpApiSchema.status.
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (the http trait declares the success code)
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiEndpoint.ts (make accepts a schema or a list of success schemas)
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (status assigns a success code to an existing codec)
  */
 export const awsHttpEndpoint = <
   Name extends string,
@@ -61,90 +91,30 @@ export const awsHttpEndpoint = <
 >(
   name: Name,
   operation: Omit<AwsOperation, "output"> & { readonly output: Success },
+  { params, headers, query, payload }: AwsHttpRequestFields,
+  streamPayload?: HttpApiSchema.StreamUint8Array,
 ) => {
-  const rest = restMetadata(operation);
-
-  // Generated request codecs already own member selection. Older operation
-  // definitions supply only the bindings, so Effect receives their wire names.
-  const fields = Option.fromUndefinedOr(operation.requestFields).pipe(
-    Option.getOrElse(() => ({
-      params: pipe(
-        Record.values(legacyBindings(rest)),
-        Arr.filter(({ location }) => location === "LABEL"),
-        Arr.map(({ name }) => Tuple.make(name, Schema.String)),
-        Record.fromEntries,
-      ),
-      headers: HttpFields,
-      query: HttpFields,
-      payload: Option.getOrUndefined(
-        Option.liftPredicate(
-          AwsJsonRpcPayload,
-          () => !Option.exists(rest, ({ body }) => body === false),
+  const { method, path, output, rest, restXml } = operation;
+  const success = Option.fromUndefinedOr(rest).pipe(
+    Option.orElse(() => Option.fromUndefinedOr(restXml)),
+    Option.match({
+      onNone: () => output,
+      onSome: ({ status }) =>
+        Arr.map(Arr.ensure(status), (code) =>
+          output.pipe(HttpApiSchema.status(code)),
         ),
-      ),
-    })),
+    }),
+  );
+  const requestPayload = Option.getOrElse(
+    Option.fromUndefinedOr(streamPayload),
+    () => payload,
   );
 
-  const success = Option.match(rest, {
-    onNone: () => operation.output,
-    onSome: ({ status }) =>
-      Arr.map(Arr.ensure(status), (code) =>
-        operation.output.pipe(HttpApiSchema.status(code)),
-      ),
+  return HttpApiEndpoint.make(method)(name, path, {
+    params,
+    headers,
+    query,
+    payload: requestPayload,
+    success,
   });
-
-  return HttpApiEndpoint.make(operation.method)(
-    name,
-    `/${Str.replace(pathLabelPattern, ":$1")(Str.slice(1)(operation.path))}`,
-    {
-      params: fields.params,
-      headers: fields.headers,
-      query: fields.query,
-      payload: fields.payload,
-      success,
-    },
-  );
-};
-
-/**
- * The awsHttpRequest function supplies Effect's request slots for older
- * operations that lack generated request codecs. It uses the wire names
- * from Smithy's HTTP bindings and leaves unbound members in the document.
- *
- * @see Smithy HTTP protocol bindings, "Message body"; Effect HttpApiClient request encoders.
- */
-export const awsHttpRequest = (
-  operation: AwsOperation,
-  encoded: AwsJsonRpcPayload,
-) => {
-  const bindings = legacyBindings(restMetadata(operation));
-
-  const boundFields = pipe(
-    Record.toEntries(encoded),
-    Arr.flatMap(([member, value]) =>
-      Record.get(bindings, member).pipe(
-        Option.map(({ location, name }) => ({
-          location,
-          name,
-          value: String(value),
-        })),
-        Option.toArray,
-      ),
-    ),
-    Arr.groupBy(({ location }) => location),
-  );
-
-  const fieldsFor = (location: "LABEL" | "HEADER" | "QUERY") =>
-    Option.fromUndefinedOr(boundFields[location]).pipe(
-      Option.map(Arr.map(({ name, value }) => Tuple.make(name, value))),
-      Option.map(Record.fromEntries),
-      Option.getOrElse(Record.empty),
-    );
-
-  return {
-    params: fieldsFor("LABEL"),
-    headers: fieldsFor("HEADER"),
-    query: fieldsFor("QUERY"),
-    payload: Record.filter(encoded, (_, name) => !Record.has(bindings, name)),
-  };
 };

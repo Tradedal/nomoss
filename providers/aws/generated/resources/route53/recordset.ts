@@ -42,18 +42,6 @@ const Coordinates = Schema.Struct({
   Latitude: Schema.String,
 }).annotate({ identifier: "Coordinates" });
 
-interface GeoLocation {
-  readonly ContinentCode?: string;
-  readonly CountryCode?: string;
-  readonly SubdivisionCode?: string;
-}
-
-const GeoLocation = Schema.Struct({
-  ContinentCode: Schema.optionalKey(Schema.String),
-  CountryCode: Schema.optionalKey(Schema.String),
-  SubdivisionCode: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "GeoLocation" });
-
 interface GeoProximityLocation {
   readonly AWSRegion?: string;
   readonly LocalZoneGroup?: string;
@@ -68,12 +56,24 @@ const GeoProximityLocation = Schema.Struct({
   Coordinates: Schema.optionalKey(Coordinates),
 }).annotate({ identifier: "GeoProximityLocation" });
 
-export interface AWSRecordSetProps {
+interface GeoLocation {
+  readonly ContinentCode?: string;
+  readonly CountryCode?: string;
+  readonly SubdivisionCode?: string;
+}
+
+const GeoLocation = Schema.Struct({
+  ContinentCode: Schema.optionalKey(Schema.String),
+  CountryCode: Schema.optionalKey(Schema.String),
+  SubdivisionCode: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "GeoLocation" });
+
+interface ResourceInputProperties {
   readonly HealthCheckId?: string;
   readonly AliasTarget?: AliasTarget;
   readonly Comment?: string;
   readonly HostedZoneName?: string;
-  readonly ResourceRecords?: ReadonlyArray<string>;
+  readonly ResourceRecords?: globalThis.ReadonlyArray<string>;
   readonly HostedZoneId?: string;
   readonly SetIdentifier?: string;
   readonly TTL?: string;
@@ -88,71 +88,7 @@ export interface AWSRecordSetProps {
   readonly MultiValueAnswer?: boolean;
 }
 
-export const AWSRecordSetResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "route53",
-  resource: "recordset",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [["HostedZoneName"], ["Name"], ["HostedZoneId"]],
-  },
-  primaryIdentifier: ["/properties/Id"],
-});
-
-export const AWSRecordSetPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    HealthCheckId: Schema.optionalKey(Schema.String),
-    AliasTarget: Schema.optionalKey(AliasTarget),
-    Comment: Schema.optionalKey(Schema.String),
-    HostedZoneName: Schema.optionalKey(Schema.String),
-    ResourceRecords: Schema.optionalKey(Schema.Array(Schema.String)),
-    HostedZoneId: Schema.optionalKey(Schema.String),
-    SetIdentifier: Schema.optionalKey(Schema.String),
-    TTL: Schema.optionalKey(Schema.String),
-    Weight: Schema.optionalKey(Schema.Int),
-    Name: Schema.String,
-    Type: Schema.String,
-    CidrRoutingConfig: Schema.optionalKey(CidrRoutingConfig),
-    Failover: Schema.optionalKey(Schema.String),
-    GeoProximityLocation: Schema.optionalKey(GeoProximityLocation),
-    Region: Schema.optionalKey(Schema.String),
-    GeoLocation: Schema.optionalKey(GeoLocation),
-    MultiValueAnswer: Schema.optionalKey(Schema.Boolean),
-  }),
-  AWSRecordSetResourceSchema,
-);
-
-export interface AWSRecordSetOutputs {
-  readonly Id?: string;
-}
-
-export const AWSRecordSetOutputsSchema = Schema.Struct({
-  Id: Schema.optionalKey(Schema.String),
-});
-
-export interface AWSRecordSetRequest {
-  readonly HealthCheckId?: string;
-  readonly AliasTarget?: AliasTarget;
-  readonly Comment?: string;
-  readonly HostedZoneName?: string;
-  readonly ResourceRecords?: ReadonlyArray<string>;
-  readonly HostedZoneId?: string;
-  readonly SetIdentifier?: string;
-  readonly TTL?: string;
-  readonly Weight?: number;
-  readonly Name: string;
-  readonly Type: string;
-  readonly CidrRoutingConfig?: CidrRoutingConfig;
-  readonly Failover?: string;
-  readonly GeoProximityLocation?: GeoProximityLocation;
-  readonly Region?: string;
-  readonly GeoLocation?: GeoLocation;
-  readonly MultiValueAnswer?: boolean;
-}
-
-export const AWSRecordSetRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   HealthCheckId: Schema.optionalKey(Schema.String),
   AliasTarget: Schema.optionalKey(AliasTarget),
   Comment: Schema.optionalKey(Schema.String),
@@ -171,6 +107,38 @@ export const AWSRecordSetRequestSchema = Schema.Struct({
   GeoLocation: Schema.optionalKey(GeoLocation),
   MultiValueAnswer: Schema.optionalKey(Schema.Boolean),
 });
+
+export type AWSRecordSetProps = ResourceInputProperties;
+
+export const AWSRecordSetResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "route53",
+  resource: "recordset",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["HostedZoneName"], ["Name"], ["HostedZoneId"]],
+  },
+  primaryIdentifier: ["/properties/Id"],
+});
+
+export const AWSRecordSetPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSRecordSetResourceSchema,
+);
+
+export interface AWSRecordSetOutputs {
+  readonly Id?: string;
+}
+
+export const AWSRecordSetOutputsSchema = Schema.Struct({
+  Id: Schema.optionalKey(Schema.String),
+});
+
+export type AWSRecordSetRequest = ResourceInputProperties;
+
+export const AWSRecordSetRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSRecordSetRelationshipIssues array lists inputs that can use several outputs

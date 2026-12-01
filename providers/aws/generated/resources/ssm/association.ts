@@ -11,14 +11,50 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-type ParameterValues = ReadonlyArray<string>;
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String).annotate({
+  examples: [["calendar1", "calendar2"], ["calendar3"]],
+});
+
+type ParameterValues = globalThis.ReadonlyArray<string>;
 
 const ParameterValues = Schema.Array(Schema.String).annotate({
   identifier: "ParameterValues",
 });
 
+interface ResourceInputProperties {
+  readonly [x: string]: ParameterValues;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp(".{1,255}", "u")).annotate({
+      expected: "a string matching the RegExp .{1,255}",
+    }),
+  ),
+  ParameterValues,
+).annotate({
+  description: "Parameter values that the SSM document uses at runtime.",
+});
+
+type ResourceInputAlternatives =
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "UNSPECIFIED";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "CRITICAL",
+  "HIGH",
+  "MEDIUM",
+  "LOW",
+  "UNSPECIFIED",
+]);
+
 interface Target {
-  readonly Values: ReadonlyArray<
+  readonly Values: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "autoscaling";
@@ -76,6 +112,10 @@ const Target = Schema.Struct({
   ),
 }).annotate({ identifier: "Target" });
 
+type ResourceInputAlternatives_1 = "AUTO" | "MANUAL";
+
+const ResourceInputAlternatives_1 = Schema.Literals(["AUTO", "MANUAL"]);
+
 type S3KeyPrefix = string;
 
 const S3KeyPrefix = Schema.String.check(
@@ -110,6 +150,54 @@ const S3BucketName = Schema.String.check(
     identifier: "S3BucketName",
   }),
 );
+
+interface S3OutputLocation {
+  readonly OutputS3KeyPrefix?: S3KeyPrefix;
+  readonly OutputS3Region?: S3Region;
+  readonly OutputS3BucketName?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "s3";
+        readonly resource: "bucket";
+      }>
+    | S3BucketName;
+}
+
+const S3OutputLocation = Schema.Struct({
+  OutputS3KeyPrefix: Schema.optionalKey(S3KeyPrefix),
+  OutputS3Region: Schema.optionalKey(S3Region),
+  OutputS3BucketName: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("s3"),
+            resource: Schema.Literal("bucket"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["BucketName"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      S3BucketName,
+    ]),
+  ),
+}).annotate({ identifier: "S3OutputLocation" });
+
+interface InstanceAssociationOutputLocation {
+  readonly S3Location?: S3OutputLocation;
+}
+
+const InstanceAssociationOutputLocation = Schema.Struct({
+  S3Location: Schema.optionalKey(S3OutputLocation),
+}).annotate({ identifier: "InstanceAssociationOutputLocation" });
 
 interface Tag {
   readonly Value: string;
@@ -160,8 +248,23 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_1 = Schema.Array(Tag)
+  .annotate({ description: "A key-value pair to associate with a resource." })
+  .check(
+    Schema.isMinLength(0).annotate({
+      expected: "a value with a length of at least 0",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(1000).annotate({
+      expected: "a value with a length of at most 1000",
+    }),
+  );
+
 interface Target_1 {
-  readonly Values: ReadonlyArray<string>;
+  readonly Values: globalThis.ReadonlyArray<string>;
   readonly Key: string;
 }
 
@@ -190,46 +293,6 @@ const Target_1 = Schema.Struct({
   ),
 }).annotate({ identifier: "Target_1" });
 
-interface S3OutputLocation {
-  readonly OutputS3KeyPrefix?: S3KeyPrefix;
-  readonly OutputS3Region?: S3Region;
-  readonly OutputS3BucketName?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "s3";
-        readonly resource: "bucket";
-      }>
-    | S3BucketName;
-}
-
-const S3OutputLocation = Schema.Struct({
-  OutputS3KeyPrefix: Schema.optionalKey(S3KeyPrefix),
-  OutputS3Region: Schema.optionalKey(S3Region),
-  OutputS3BucketName: Schema.optionalKey(
-    Schema.Union([
-      Schema.Union([
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("s3"),
-            resource: Schema.Literal("bucket"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["BucketName"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-      ]),
-      S3BucketName,
-    ]),
-  ),
-}).annotate({ identifier: "S3OutputLocation" });
-
 interface S3OutputLocation_1 {
   readonly OutputS3KeyPrefix?: S3KeyPrefix;
   readonly OutputS3Region?: S3Region;
@@ -242,14 +305,6 @@ const S3OutputLocation_1 = Schema.Struct({
   OutputS3BucketName: Schema.optionalKey(S3BucketName),
 }).annotate({ identifier: "S3OutputLocation_1" });
 
-interface InstanceAssociationOutputLocation {
-  readonly S3Location?: S3OutputLocation;
-}
-
-const InstanceAssociationOutputLocation = Schema.Struct({
-  S3Location: Schema.optionalKey(S3OutputLocation),
-}).annotate({ identifier: "InstanceAssociationOutputLocation" });
-
 interface InstanceAssociationOutputLocation_1 {
   readonly S3Location?: S3OutputLocation_1;
 }
@@ -260,24 +315,17 @@ const InstanceAssociationOutputLocation_1 = Schema.Struct({
 
 export interface AWSAssociationProps {
   readonly AssociationName?: string;
-  readonly CalendarNames?: ReadonlyArray<string>;
+  readonly CalendarNames?: ResourceInputItems;
   readonly ScheduleExpression?: string;
   readonly MaxErrors?: string;
-  readonly Parameters?: {
-    readonly [x: string]: ParameterValues;
-  };
+  readonly Parameters?: ResourceInputProperties;
   readonly InstanceId?: string;
   readonly AssociationDispatchAssumeRole?: string;
   readonly WaitForSuccessTimeoutSeconds?: number;
   readonly MaxConcurrency?: string;
-  readonly ComplianceSeverity?:
-    | "CRITICAL"
-    | "HIGH"
-    | "MEDIUM"
-    | "LOW"
-    | "UNSPECIFIED";
-  readonly Targets?: ReadonlyArray<Target>;
-  readonly SyncCompliance?: "AUTO" | "MANUAL";
+  readonly ComplianceSeverity?: ResourceInputAlternatives;
+  readonly Targets?: globalThis.ReadonlyArray<Target>;
+  readonly SyncCompliance?: ResourceInputAlternatives_1;
   readonly OutputLocation?: InstanceAssociationOutputLocation;
   readonly ScheduleOffset?: number;
   readonly Name:
@@ -290,7 +338,7 @@ export interface AWSAssociationProps {
   readonly ApplyOnlyAtCronInterval?: boolean;
   readonly DocumentVersion?: string;
   readonly AutomationTargetParameterName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
 }
 
 export const AWSAssociationResourceSchema = ResourceSchemaAnnotationSchema.make(
@@ -317,11 +365,7 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
         }),
       ),
     ),
-    CalendarNames: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        examples: [["calendar1", "calendar2"], ["calendar3"]],
-      }),
-    ),
+    CalendarNames: Schema.optionalKey(ResourceInputItems),
     ScheduleExpression: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -357,18 +401,7 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
         }),
       ),
     ),
-    Parameters: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp(".{1,255}", "u")).annotate({
-            expected: "a string matching the RegExp .{1,255}",
-          }),
-        ),
-        ParameterValues,
-      ).annotate({
-        description: "Parameter values that the SSM document uses at runtime.",
-      }),
-    ),
+    Parameters: Schema.optionalKey(ResourceInputProperties),
     InstanceId: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -437,9 +470,7 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
         }),
       ),
     ),
-    ComplianceSeverity: Schema.optionalKey(
-      Schema.Literals(["CRITICAL", "HIGH", "MEDIUM", "LOW", "UNSPECIFIED"]),
-    ),
+    ComplianceSeverity: Schema.optionalKey(ResourceInputAlternatives),
     Targets: Schema.optionalKey(
       Schema.Array(Target)
         .annotate({
@@ -456,7 +487,7 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    SyncCompliance: Schema.optionalKey(Schema.Literals(["AUTO", "MANUAL"])),
+    SyncCompliance: Schema.optionalKey(ResourceInputAlternatives_1),
     OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation),
     ScheduleOffset: Schema.optionalKey(
       Schema.Int.check(
@@ -524,22 +555,7 @@ export const AWSAssociationPropsSchema = annotateResourceSchema(
         }),
       ),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description: "A key-value pair to associate with a resource.",
-        })
-        .check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(1000).annotate({
-            expected: "a value with a length of at most 1000",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSAssociationResourceSchema,
 );
@@ -572,31 +588,24 @@ export const AWSAssociationOutputsSchema = Schema.Struct({
 
 export interface AWSAssociationRequest {
   readonly AssociationName?: string;
-  readonly CalendarNames?: ReadonlyArray<string>;
+  readonly CalendarNames?: ResourceInputItems;
   readonly ScheduleExpression?: string;
   readonly MaxErrors?: string;
-  readonly Parameters?: {
-    readonly [x: string]: ParameterValues;
-  };
+  readonly Parameters?: ResourceInputProperties;
   readonly InstanceId?: string;
   readonly AssociationDispatchAssumeRole?: string;
   readonly WaitForSuccessTimeoutSeconds?: number;
   readonly MaxConcurrency?: string;
-  readonly ComplianceSeverity?:
-    | "CRITICAL"
-    | "HIGH"
-    | "MEDIUM"
-    | "LOW"
-    | "UNSPECIFIED";
-  readonly Targets?: ReadonlyArray<Target_1>;
-  readonly SyncCompliance?: "AUTO" | "MANUAL";
+  readonly ComplianceSeverity?: ResourceInputAlternatives;
+  readonly Targets?: globalThis.ReadonlyArray<Target_1>;
+  readonly SyncCompliance?: ResourceInputAlternatives_1;
   readonly OutputLocation?: InstanceAssociationOutputLocation_1;
   readonly ScheduleOffset?: number;
   readonly Name: string;
   readonly ApplyOnlyAtCronInterval?: boolean;
   readonly DocumentVersion?: string;
   readonly AutomationTargetParameterName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
 }
 
 export const AWSAssociationRequestSchema = Schema.Struct({
@@ -611,11 +620,7 @@ export const AWSAssociationRequestSchema = Schema.Struct({
       }),
     ),
   ),
-  CalendarNames: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      examples: [["calendar1", "calendar2"], ["calendar3"]],
-    }),
-  ),
+  CalendarNames: Schema.optionalKey(ResourceInputItems),
   ScheduleExpression: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -651,18 +656,7 @@ export const AWSAssociationRequestSchema = Schema.Struct({
       }),
     ),
   ),
-  Parameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp(".{1,255}", "u")).annotate({
-          expected: "a string matching the RegExp .{1,255}",
-        }),
-      ),
-      ParameterValues,
-    ).annotate({
-      description: "Parameter values that the SSM document uses at runtime.",
-    }),
-  ),
+  Parameters: Schema.optionalKey(ResourceInputProperties),
   InstanceId: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -730,9 +724,7 @@ export const AWSAssociationRequestSchema = Schema.Struct({
       }),
     ),
   ),
-  ComplianceSeverity: Schema.optionalKey(
-    Schema.Literals(["CRITICAL", "HIGH", "MEDIUM", "LOW", "UNSPECIFIED"]),
-  ),
+  ComplianceSeverity: Schema.optionalKey(ResourceInputAlternatives),
   Targets: Schema.optionalKey(
     Schema.Array(Target_1)
       .annotate({
@@ -749,7 +741,7 @@ export const AWSAssociationRequestSchema = Schema.Struct({
         }),
       ),
   ),
-  SyncCompliance: Schema.optionalKey(Schema.Literals(["AUTO", "MANUAL"])),
+  SyncCompliance: Schema.optionalKey(ResourceInputAlternatives_1),
   OutputLocation: Schema.optionalKey(InstanceAssociationOutputLocation_1),
   ScheduleOffset: Schema.optionalKey(
     Schema.Int.check(
@@ -797,22 +789,7 @@ export const AWSAssociationRequestSchema = Schema.Struct({
       }),
     ),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description: "A key-value pair to associate with a resource.",
-      })
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(1000).annotate({
-          expected: "a value with a length of at most 1000",
-        }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**

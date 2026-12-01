@@ -83,6 +83,12 @@ const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "The key of the tag." }),
 }).annotate({ description: "Information about a tag.", identifier: "Tag" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description: "The tags to assign to the load balancer.",
+});
+
 interface SubnetMapping {
   readonly SubnetId:
     | ResourceEntity<{
@@ -209,7 +215,7 @@ const SubnetMapping_1 = Schema.Struct({
 export interface AWSLoadBalancerProps {
   readonly IpAddressType?: string;
   readonly EnablePrefixForIpv6SourceNat?: string;
-  readonly SecurityGroups?: ReadonlyArray<
+  readonly SecurityGroups?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -217,12 +223,12 @@ export interface AWSLoadBalancerProps {
       }>
     | string
   >;
-  readonly LoadBalancerAttributes?: ReadonlyArray<LoadBalancerAttribute>;
+  readonly LoadBalancerAttributes?: globalThis.ReadonlyArray<LoadBalancerAttribute>;
   readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
   readonly EnableCapacityReservationProvisionStabilize?: boolean;
   readonly Scheme?: string;
   readonly Name?: string;
-  readonly Subnets?: ReadonlyArray<
+  readonly Subnets?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -231,8 +237,8 @@ export interface AWSLoadBalancerProps {
     | string
   >;
   readonly Type?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly SubnetMappings?: ReadonlyArray<SubnetMapping>;
+  readonly Tags?: ResourceInputItems;
+  readonly SubnetMappings?: globalThis.ReadonlyArray<SubnetMapping>;
   readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
   readonly Ipv4IpamPoolId?: string;
 }
@@ -372,11 +378,7 @@ export const AWSLoadBalancerPropsSchema = annotateResourceSchema(
           "The type of load balancer. The default is ``application``.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description: "The tags to assign to the load balancer.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
     SubnetMappings: Schema.optionalKey(
       Schema.Array(SubnetMapping)
         .annotate({
@@ -429,16 +431,16 @@ export const AWSLoadBalancerOutputsSchema = Schema.Struct({
 export interface AWSLoadBalancerRequest {
   readonly IpAddressType?: string;
   readonly EnablePrefixForIpv6SourceNat?: string;
-  readonly SecurityGroups?: ReadonlyArray<string>;
-  readonly LoadBalancerAttributes?: ReadonlyArray<LoadBalancerAttribute_1>;
+  readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
+  readonly LoadBalancerAttributes?: globalThis.ReadonlyArray<LoadBalancerAttribute_1>;
   readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
   readonly EnableCapacityReservationProvisionStabilize?: boolean;
   readonly Scheme?: string;
   readonly Name?: string;
-  readonly Subnets?: ReadonlyArray<string>;
+  readonly Subnets?: globalThis.ReadonlyArray<string>;
   readonly Type?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly SubnetMappings?: ReadonlyArray<SubnetMapping_1>;
+  readonly Tags?: ResourceInputItems;
+  readonly SubnetMappings?: globalThis.ReadonlyArray<SubnetMapping_1>;
   readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
   readonly Ipv4IpamPoolId?: string;
 }
@@ -510,11 +512,7 @@ export const AWSLoadBalancerRequestSchema = Schema.Struct({
       description: "The type of load balancer. The default is ``application``.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description: "The tags to assign to the load balancer.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
   SubnetMappings: Schema.optionalKey(
     Schema.Array(SubnetMapping_1)
       .annotate({

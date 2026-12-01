@@ -187,6 +187,23 @@ const CognitoUserPoolConfig = Schema.Struct({
   ),
 }).annotate({ identifier: "CognitoUserPoolConfig" });
 
+interface AdditionalAuthenticationProvider {
+  readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig;
+  readonly OpenIDConnectConfig?: OpenIDConnectConfig;
+  readonly UserPoolConfig?: CognitoUserPoolConfig;
+  readonly AuthenticationType: string;
+}
+
+const AdditionalAuthenticationProvider = Schema.Struct({
+  LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig),
+  OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),
+  UserPoolConfig: Schema.optionalKey(CognitoUserPoolConfig),
+  AuthenticationType: Schema.String.annotate({
+    description:
+      "The authentication type for API key, AWS Identity and Access Management, OIDC, Amazon Cognito user pools, or AWS Lambda.",
+  }),
+}).annotate({ identifier: "AdditionalAuthenticationProvider" });
+
 interface EnhancedMetricsConfig {
   readonly OperationLevelMetricsConfig: string;
   readonly ResolverLevelMetricsBehavior: string;
@@ -207,6 +224,22 @@ const EnhancedMetricsConfig = Schema.Struct({
       "Controls how data source metrics will be emitted to CloudWatch. Data source metrics include:\n\n",
   }),
 }).annotate({ identifier: "EnhancedMetricsConfig" });
+
+interface ResourceInputProperties {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("^[A-Za-z]+\\w*$", "u")).annotate({
+      expected: "a string matching the RegExp ^[A-Za-z]+\\w*$",
+    }),
+  ),
+  Schema.String,
+).annotate({
+  description:
+    "A map containing the list of resources with their properties and environment variables.",
+});
 
 interface LambdaAuthorizerConfig_1 {
   readonly IdentityValidationExpression?: string;
@@ -361,6 +394,17 @@ const Tag = Schema.Struct({
   Key: Schema.String,
 }).annotate({ identifier: "Tag" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({
+    description:
+      "An arbitrary set of tags (key-value pairs) for this GraphQL API.\n\n",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface UserPoolConfig {
   readonly AppIdClientRegex?: string;
   readonly UserPoolId?:
@@ -466,6 +510,23 @@ const CognitoUserPoolConfig_1 = Schema.Struct({
   ),
 }).annotate({ identifier: "CognitoUserPoolConfig_1" });
 
+interface AdditionalAuthenticationProvider_1 {
+  readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig_2;
+  readonly OpenIDConnectConfig?: OpenIDConnectConfig;
+  readonly UserPoolConfig?: CognitoUserPoolConfig_1;
+  readonly AuthenticationType: string;
+}
+
+const AdditionalAuthenticationProvider_1 = Schema.Struct({
+  LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig_2),
+  OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),
+  UserPoolConfig: Schema.optionalKey(CognitoUserPoolConfig_1),
+  AuthenticationType: Schema.String.annotate({
+    description:
+      "The authentication type for API key, AWS Identity and Access Management, OIDC, Amazon Cognito user pools, or AWS Lambda.",
+  }),
+}).annotate({ identifier: "AdditionalAuthenticationProvider_1" });
+
 interface LogConfig_1 {
   readonly ExcludeVerboseContent?: boolean;
   readonly FieldLogLevel: string;
@@ -519,48 +580,12 @@ const UserPoolConfig_1 = Schema.Struct({
   ),
 }).annotate({ identifier: "UserPoolConfig_1" });
 
-interface AdditionalAuthenticationProvider {
-  readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig;
-  readonly OpenIDConnectConfig?: OpenIDConnectConfig;
-  readonly UserPoolConfig?: CognitoUserPoolConfig;
-  readonly AuthenticationType: string;
-}
-
-const AdditionalAuthenticationProvider = Schema.Struct({
-  LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig),
-  OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),
-  UserPoolConfig: Schema.optionalKey(CognitoUserPoolConfig),
-  AuthenticationType: Schema.String.annotate({
-    description:
-      "The authentication type for API key, AWS Identity and Access Management, OIDC, Amazon Cognito user pools, or AWS Lambda.",
-  }),
-}).annotate({ identifier: "AdditionalAuthenticationProvider" });
-
-interface AdditionalAuthenticationProvider_1 {
-  readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig_2;
-  readonly OpenIDConnectConfig?: OpenIDConnectConfig;
-  readonly UserPoolConfig?: CognitoUserPoolConfig_1;
-  readonly AuthenticationType: string;
-}
-
-const AdditionalAuthenticationProvider_1 = Schema.Struct({
-  LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig_2),
-  OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),
-  UserPoolConfig: Schema.optionalKey(CognitoUserPoolConfig_1),
-  AuthenticationType: Schema.String.annotate({
-    description:
-      "The authentication type for API key, AWS Identity and Access Management, OIDC, Amazon Cognito user pools, or AWS Lambda.",
-  }),
-}).annotate({ identifier: "AdditionalAuthenticationProvider_1" });
-
 export interface AWSGraphQLApiProps {
-  readonly AdditionalAuthenticationProviders?: ReadonlyArray<AdditionalAuthenticationProvider>;
+  readonly AdditionalAuthenticationProviders?: globalThis.ReadonlyArray<AdditionalAuthenticationProvider>;
   readonly ApiType?: string;
   readonly AuthenticationType: string;
   readonly EnhancedMetricsConfig?: EnhancedMetricsConfig;
-  readonly EnvironmentVariables?: {
-    readonly [x: string]: string;
-  };
+  readonly EnvironmentVariables?: ResourceInputProperties;
   readonly IntrospectionConfig?: string;
   readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig_1;
   readonly LogConfig?: LogConfig;
@@ -570,7 +595,7 @@ export interface AWSGraphQLApiProps {
   readonly OwnerContact?: string;
   readonly QueryDepthLimit?: number;
   readonly ResolverCountLimit?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly UserPoolConfig?: UserPoolConfig;
   readonly Visibility?: string;
   readonly XrayEnabled?: boolean;
@@ -609,21 +634,7 @@ export const AWSGraphQLApiPropsSchema = annotateResourceSchema(
       description: "Security configuration for your GraphQL API",
     }),
     EnhancedMetricsConfig: Schema.optionalKey(EnhancedMetricsConfig),
-    EnvironmentVariables: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[A-Za-z]+\\w*$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[A-Za-z]+\\w*$",
-          }),
-        ),
-        Schema.String,
-      ).annotate({
-        description:
-          "A map containing the list of resources with their properties and environment variables.",
-      }),
-    ),
+    EnvironmentVariables: Schema.optionalKey(ResourceInputProperties),
     IntrospectionConfig: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -657,18 +668,7 @@ export const AWSGraphQLApiPropsSchema = annotateResourceSchema(
           "The maximum number of resolvers that can be invoked in a single request.",
       }).check(Schema.isInt().annotate({ expected: "an integer" })),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description:
-            "An arbitrary set of tags (key-value pairs) for this GraphQL API.\n\n",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
     UserPoolConfig: Schema.optionalKey(UserPoolConfig),
     Visibility: Schema.optionalKey(
       Schema.String.annotate({
@@ -739,13 +739,11 @@ export const AWSGraphQLApiOutputsSchema = Schema.Struct({
 });
 
 export interface AWSGraphQLApiRequest {
-  readonly AdditionalAuthenticationProviders?: ReadonlyArray<AdditionalAuthenticationProvider_1>;
+  readonly AdditionalAuthenticationProviders?: globalThis.ReadonlyArray<AdditionalAuthenticationProvider_1>;
   readonly ApiType?: string;
   readonly AuthenticationType: string;
   readonly EnhancedMetricsConfig?: EnhancedMetricsConfig;
-  readonly EnvironmentVariables?: {
-    readonly [x: string]: string;
-  };
+  readonly EnvironmentVariables?: ResourceInputProperties;
   readonly IntrospectionConfig?: string;
   readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig_2;
   readonly LogConfig?: LogConfig_1;
@@ -755,7 +753,7 @@ export interface AWSGraphQLApiRequest {
   readonly OwnerContact?: string;
   readonly QueryDepthLimit?: number;
   readonly ResolverCountLimit?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly UserPoolConfig?: UserPoolConfig_1;
   readonly Visibility?: string;
   readonly XrayEnabled?: boolean;
@@ -782,21 +780,7 @@ export const AWSGraphQLApiRequestSchema = Schema.Struct({
     description: "Security configuration for your GraphQL API",
   }),
   EnhancedMetricsConfig: Schema.optionalKey(EnhancedMetricsConfig),
-  EnvironmentVariables: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[A-Za-z]+\\w*$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[A-Za-z]+\\w*$",
-        }),
-      ),
-      Schema.String,
-    ).annotate({
-      description:
-        "A map containing the list of resources with their properties and environment variables.",
-    }),
-  ),
+  EnvironmentVariables: Schema.optionalKey(ResourceInputProperties),
   IntrospectionConfig: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -830,16 +814,7 @@ export const AWSGraphQLApiRequestSchema = Schema.Struct({
         "The maximum number of resolvers that can be invoked in a single request.",
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description:
-          "An arbitrary set of tags (key-value pairs) for this GraphQL API.\n\n",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
   UserPoolConfig: Schema.optionalKey(UserPoolConfig_1),
   Visibility: Schema.optionalKey(
     Schema.String.annotate({

@@ -11,6 +11,23 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | {
+      readonly [x: string]: Schema.Json;
+    }
+  | string;
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  Schema.String,
+]).annotate({
+  description:
+    "A policy document containing permissions to add to the specified bucket. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM. For more information, see the AWS::IAM::Policy [PolicyDocument](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html#cfn-iam-policy-policydocument) resource description in this guide and [Access Policy Language Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-policy-language-overview.html) in the *Amazon S3 User Guide*.",
+});
+
 export interface AWSBucketPolicyProps {
   readonly Bucket:
     | ResourceEntity<{
@@ -19,11 +36,7 @@ export interface AWSBucketPolicyProps {
         readonly resource: "bucket";
       }>
     | string;
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly PolicyDocument: ResourceInputAlternatives;
 }
 
 export const AWSBucketPolicyResourceSchema =
@@ -66,16 +79,7 @@ export const AWSBucketPolicyPropsSchema = annotateResourceSchema(
           "The name of the Amazon S3 bucket to which the policy applies.",
       }),
     ]),
-    PolicyDocument: Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "A policy document containing permissions to add to the specified bucket. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM. For more information, see the AWS::IAM::Policy [PolicyDocument](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html#cfn-iam-policy-policydocument) resource description in this guide and [Access Policy Language Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-policy-language-overview.html) in the *Amazon S3 User Guide*.",
-    }),
+    PolicyDocument: ResourceInputAlternatives,
   }),
   AWSBucketPolicyResourceSchema,
 );
@@ -93,11 +97,7 @@ export const AWSBucketPolicyOutputsSchema = Schema.Struct({
 
 export interface AWSBucketPolicyRequest {
   readonly Bucket: string;
-  readonly PolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly PolicyDocument: ResourceInputAlternatives;
 }
 
 export const AWSBucketPolicyRequestSchema = Schema.Struct({
@@ -105,16 +105,7 @@ export const AWSBucketPolicyRequestSchema = Schema.Struct({
     description:
       "The name of the Amazon S3 bucket to which the policy applies.",
   }),
-  PolicyDocument: Schema.Union([
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-    Schema.String,
-  ]).annotate({
-    description:
-      "A policy document containing permissions to add to the specified bucket. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM. For more information, see the AWS::IAM::Policy [PolicyDocument](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-policy.html#cfn-iam-policy-policydocument) resource description in this guide and [Access Policy Language Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-policy-language-overview.html) in the *Amazon S3 User Guide*.",
-  }),
+  PolicyDocument: ResourceInputAlternatives,
 });
 
 /**

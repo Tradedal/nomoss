@@ -10,7 +10,7 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSApiCacheProps {
+interface ResourceInputProperties {
   readonly Type: string;
   readonly TransitEncryptionEnabled?: boolean;
   readonly HealthMetricsConfig?: string;
@@ -19,6 +19,18 @@ export interface AWSApiCacheProps {
   readonly ApiCachingBehavior: string;
   readonly Ttl: number;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  Type: Schema.String,
+  TransitEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
+  HealthMetricsConfig: Schema.optionalKey(Schema.String),
+  AtRestEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
+  ApiId: Schema.String,
+  ApiCachingBehavior: Schema.String,
+  Ttl: Schema.Finite,
+});
+
+export type AWSApiCacheProps = ResourceInputProperties;
 
 export const AWSApiCacheResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -34,15 +46,7 @@ export const AWSApiCacheResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSApiCachePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Type: Schema.String,
-    TransitEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
-    HealthMetricsConfig: Schema.optionalKey(Schema.String),
-    AtRestEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
-    ApiId: Schema.String,
-    ApiCachingBehavior: Schema.String,
-    Ttl: Schema.Finite,
-  }),
+  ResourceInputProperties,
   AWSApiCacheResourceSchema,
 );
 
@@ -54,25 +58,9 @@ export const AWSApiCacheOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
 });
 
-export interface AWSApiCacheRequest {
-  readonly Type: string;
-  readonly TransitEncryptionEnabled?: boolean;
-  readonly HealthMetricsConfig?: string;
-  readonly AtRestEncryptionEnabled?: boolean;
-  readonly ApiId: string;
-  readonly ApiCachingBehavior: string;
-  readonly Ttl: number;
-}
+export type AWSApiCacheRequest = ResourceInputProperties;
 
-export const AWSApiCacheRequestSchema = Schema.Struct({
-  Type: Schema.String,
-  TransitEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
-  HealthMetricsConfig: Schema.optionalKey(Schema.String),
-  AtRestEncryptionEnabled: Schema.optionalKey(Schema.Boolean),
-  ApiId: Schema.String,
-  ApiCachingBehavior: Schema.String,
-  Ttl: Schema.Finite,
-});
+export const AWSApiCacheRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSApiCacheRelationshipIssues array lists inputs that can use several outputs

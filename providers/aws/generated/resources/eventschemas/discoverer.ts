@@ -21,6 +21,12 @@ const TagsEntry = Schema.Struct({
   Key: Schema.String,
 }).annotate({ identifier: "TagsEntry" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<TagsEntry>;
+
+const ResourceInputItems = Schema.Array(TagsEntry).annotate({
+  description: "Tags associated with the resource.",
+});
+
 export interface AWSDiscovererProps {
   readonly Description?: string;
   readonly SourceArn:
@@ -31,7 +37,7 @@ export interface AWSDiscovererProps {
       }>
     | string;
   readonly CrossAccount?: boolean;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSDiscovererResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -81,11 +87,7 @@ export const AWSDiscovererPropsSchema = annotateResourceSchema(
           "Defines whether event schemas from other accounts are discovered. Default is True.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(TagsEntry).annotate({
-        description: "Tags associated with the resource.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSDiscovererResourceSchema,
 );
@@ -114,7 +116,7 @@ export interface AWSDiscovererRequest {
   readonly Description?: string;
   readonly SourceArn: string;
   readonly CrossAccount?: boolean;
-  readonly Tags?: ReadonlyArray<TagsEntry>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSDiscovererRequestSchema = Schema.Struct({
@@ -132,11 +134,7 @@ export const AWSDiscovererRequestSchema = Schema.Struct({
         "Defines whether event schemas from other accounts are discovered. Default is True.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(TagsEntry).annotate({
-      description: "Tags associated with the resource.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

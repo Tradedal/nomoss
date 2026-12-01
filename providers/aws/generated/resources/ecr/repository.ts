@@ -59,6 +59,37 @@ const RegistryId = Schema.String.annotate({
     }),
   );
 
+interface LifecyclePolicy {
+  readonly LifecyclePolicyText?: LifecyclePolicyText;
+  readonly RegistryId?: RegistryId;
+}
+
+const LifecyclePolicy = Schema.Struct({
+  LifecyclePolicyText: Schema.optionalKey(LifecyclePolicyText),
+  RegistryId: Schema.optionalKey(RegistryId),
+}).annotate({
+  description:
+    "The ``LifecyclePolicy`` property type specifies a lifecycle policy. For information about lifecycle policy syntax, see [Lifecycle policy template](https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html) in the *Amazon ECR User Guide*.",
+  identifier: "LifecyclePolicy",
+});
+
+type ResourceInputAlternatives =
+  | {
+      readonly [x: string]: Schema.Json;
+    }
+  | string;
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  Schema.String,
+]).annotate({
+  description:
+    "The JSON repository policy text to apply to the repository. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html) in the *Amazon Elastic Container Registry User Guide*.",
+});
+
 interface Tag {
   readonly Key: string;
   readonly Value: string;
@@ -99,6 +130,37 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({
+    description: "An array of key-value pairs to apply to this resource.",
+  })
+  .check(
+    Schema.isMaxLength(50).annotate({
+      expected: "a value with a length of at most 50",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputAlternatives_1 =
+  | "MUTABLE"
+  | "IMMUTABLE"
+  | "MUTABLE_WITH_EXCLUSION"
+  | "IMMUTABLE_WITH_EXCLUSION";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "MUTABLE",
+  "IMMUTABLE",
+  "MUTABLE_WITH_EXCLUSION",
+  "IMMUTABLE_WITH_EXCLUSION",
+]).annotate({
+  description:
+    "The tag mutability setting for the repository. If this parameter is omitted, the default setting of ``MUTABLE`` will be used which will allow image tags to be overwritten. If ``IMMUTABLE`` is specified, all image tags within the repository will be immutable which will prevent them from being overwritten.",
+});
+
 type ImageTagMutabilityExclusionFilterType = "WILDCARD";
 
 const ImageTagMutabilityExclusionFilterType = Schema.Literal(
@@ -133,12 +195,57 @@ const ImageTagMutabilityExclusionFilterValue = Schema.String.annotate({
     }),
   );
 
+interface ImageTagMutabilityExclusionFilter {
+  readonly ImageTagMutabilityExclusionFilterType: ImageTagMutabilityExclusionFilterType;
+  readonly ImageTagMutabilityExclusionFilterValue: ImageTagMutabilityExclusionFilterValue;
+}
+
+const ImageTagMutabilityExclusionFilter = Schema.Struct({
+  ImageTagMutabilityExclusionFilterType: ImageTagMutabilityExclusionFilterType,
+  ImageTagMutabilityExclusionFilterValue:
+    ImageTagMutabilityExclusionFilterValue,
+}).annotate({
+  description:
+    "A filter that specifies which image tags should be excluded from the repository's image tag mutability setting.",
+  identifier: "ImageTagMutabilityExclusionFilter",
+});
+
+type ResourceInputItems_1 =
+  globalThis.ReadonlyArray<ImageTagMutabilityExclusionFilter>;
+
+const ResourceInputItems_1 = Schema.Array(ImageTagMutabilityExclusionFilter)
+  .annotate({
+    description:
+      "A list of filters that specify which image tags are excluded from the repository's image tag mutability setting.",
+  })
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(5).annotate({
+      expected: "a value with a length of at most 5",
+    }),
+  );
+
 type ScanOnPush = boolean;
 
 const ScanOnPush = Schema.Boolean.annotate({
   description:
     "The setting that determines whether images are scanned after being pushed to a repository.",
   identifier: "ScanOnPush",
+});
+
+interface ImageScanningConfiguration {
+  readonly ScanOnPush?: ScanOnPush;
+}
+
+const ImageScanningConfiguration = Schema.Struct({
+  ScanOnPush: Schema.optionalKey(ScanOnPush),
+}).annotate({
+  description: "The image scanning configuration for a repository.",
+  identifier: "ImageScanningConfiguration",
 });
 
 type EncryptionType = "AES256" | "KMS" | "KMS_DSSE";
@@ -165,46 +272,6 @@ const KmsKey = Schema.String.annotate({
       identifier: "KmsKey",
     }),
   );
-
-interface LifecyclePolicy {
-  readonly LifecyclePolicyText?: LifecyclePolicyText;
-  readonly RegistryId?: RegistryId;
-}
-
-const LifecyclePolicy = Schema.Struct({
-  LifecyclePolicyText: Schema.optionalKey(LifecyclePolicyText),
-  RegistryId: Schema.optionalKey(RegistryId),
-}).annotate({
-  description:
-    "The ``LifecyclePolicy`` property type specifies a lifecycle policy. For information about lifecycle policy syntax, see [Lifecycle policy template](https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html) in the *Amazon ECR User Guide*.",
-  identifier: "LifecyclePolicy",
-});
-
-interface ImageTagMutabilityExclusionFilter {
-  readonly ImageTagMutabilityExclusionFilterType: ImageTagMutabilityExclusionFilterType;
-  readonly ImageTagMutabilityExclusionFilterValue: ImageTagMutabilityExclusionFilterValue;
-}
-
-const ImageTagMutabilityExclusionFilter = Schema.Struct({
-  ImageTagMutabilityExclusionFilterType: ImageTagMutabilityExclusionFilterType,
-  ImageTagMutabilityExclusionFilterValue:
-    ImageTagMutabilityExclusionFilterValue,
-}).annotate({
-  description:
-    "A filter that specifies which image tags should be excluded from the repository's image tag mutability setting.",
-  identifier: "ImageTagMutabilityExclusionFilter",
-});
-
-interface ImageScanningConfiguration {
-  readonly ScanOnPush?: ScanOnPush;
-}
-
-const ImageScanningConfiguration = Schema.Struct({
-  ScanOnPush: Schema.optionalKey(ScanOnPush),
-}).annotate({
-  description: "The image scanning configuration for a repository.",
-  identifier: "ImageScanningConfiguration",
-});
 
 interface EncryptionConfiguration {
   readonly EncryptionType: EncryptionType;
@@ -266,18 +333,10 @@ export interface AWSRepositoryProps {
   readonly EmptyOnDelete?: EmptyOnDelete;
   readonly LifecyclePolicy?: LifecyclePolicy;
   readonly RepositoryName?: string;
-  readonly RepositoryPolicyText?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly ImageTagMutability?:
-    | "MUTABLE"
-    | "IMMUTABLE"
-    | "MUTABLE_WITH_EXCLUSION"
-    | "IMMUTABLE_WITH_EXCLUSION";
-  readonly ImageTagMutabilityExclusionFilters?: ReadonlyArray<ImageTagMutabilityExclusionFilter>;
+  readonly RepositoryPolicyText?: ResourceInputAlternatives;
+  readonly Tags?: ResourceInputItems;
+  readonly ImageTagMutability?: ResourceInputAlternatives_1;
+  readonly ImageTagMutabilityExclusionFilters?: ResourceInputItems_1;
   readonly ImageScanningConfiguration?: ImageScanningConfiguration;
   readonly EncryptionConfiguration?: EncryptionConfiguration;
 }
@@ -331,62 +390,11 @@ export const AWSRepositoryPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    RepositoryPolicyText: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-        Schema.String,
-      ]).annotate({
-        description:
-          "The JSON repository policy text to apply to the repository. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html) in the *Amazon Elastic Container Registry User Guide*.",
-      }),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description: "An array of key-value pairs to apply to this resource.",
-        })
-        .check(
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
-    ImageTagMutability: Schema.optionalKey(
-      Schema.Literals([
-        "MUTABLE",
-        "IMMUTABLE",
-        "MUTABLE_WITH_EXCLUSION",
-        "IMMUTABLE_WITH_EXCLUSION",
-      ]).annotate({
-        description:
-          "The tag mutability setting for the repository. If this parameter is omitted, the default setting of ``MUTABLE`` will be used which will allow image tags to be overwritten. If ``IMMUTABLE`` is specified, all image tags within the repository will be immutable which will prevent them from being overwritten.",
-      }),
-    ),
-    ImageTagMutabilityExclusionFilters: Schema.optionalKey(
-      Schema.Array(ImageTagMutabilityExclusionFilter)
-        .annotate({
-          description:
-            "A list of filters that specify which image tags are excluded from the repository's image tag mutability setting.",
-        })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
-        ),
-    ),
+    RepositoryPolicyText: Schema.optionalKey(ResourceInputAlternatives),
+    Tags: Schema.optionalKey(ResourceInputItems),
+    ImageTagMutability: Schema.optionalKey(ResourceInputAlternatives_1),
+    ImageTagMutabilityExclusionFilters:
+      Schema.optionalKey(ResourceInputItems_1),
     ImageScanningConfiguration: Schema.optionalKey(ImageScanningConfiguration),
     EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
   }),
@@ -437,18 +445,10 @@ export interface AWSRepositoryRequest {
   readonly EmptyOnDelete?: EmptyOnDelete;
   readonly LifecyclePolicy?: LifecyclePolicy;
   readonly RepositoryName?: string;
-  readonly RepositoryPolicyText?:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly ImageTagMutability?:
-    | "MUTABLE"
-    | "IMMUTABLE"
-    | "MUTABLE_WITH_EXCLUSION"
-    | "IMMUTABLE_WITH_EXCLUSION";
-  readonly ImageTagMutabilityExclusionFilters?: ReadonlyArray<ImageTagMutabilityExclusionFilter>;
+  readonly RepositoryPolicyText?: ResourceInputAlternatives;
+  readonly Tags?: ResourceInputItems;
+  readonly ImageTagMutability?: ResourceInputAlternatives_1;
+  readonly ImageTagMutabilityExclusionFilters?: ResourceInputItems_1;
   readonly ImageScanningConfiguration?: ImageScanningConfiguration;
   readonly EncryptionConfiguration?: EncryptionConfiguration_1;
 }
@@ -483,60 +483,10 @@ export const AWSRepositoryRequestSchema = Schema.Struct({
         }),
       ),
   ),
-  RepositoryPolicyText: Schema.optionalKey(
-    Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "The JSON repository policy text to apply to the repository. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html) in the *Amazon Elastic Container Registry User Guide*.",
-    }),
-  ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description: "An array of key-value pairs to apply to this resource.",
-      })
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  ImageTagMutability: Schema.optionalKey(
-    Schema.Literals([
-      "MUTABLE",
-      "IMMUTABLE",
-      "MUTABLE_WITH_EXCLUSION",
-      "IMMUTABLE_WITH_EXCLUSION",
-    ]).annotate({
-      description:
-        "The tag mutability setting for the repository. If this parameter is omitted, the default setting of ``MUTABLE`` will be used which will allow image tags to be overwritten. If ``IMMUTABLE`` is specified, all image tags within the repository will be immutable which will prevent them from being overwritten.",
-    }),
-  ),
-  ImageTagMutabilityExclusionFilters: Schema.optionalKey(
-    Schema.Array(ImageTagMutabilityExclusionFilter)
-      .annotate({
-        description:
-          "A list of filters that specify which image tags are excluded from the repository's image tag mutability setting.",
-      })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
-  ),
+  RepositoryPolicyText: Schema.optionalKey(ResourceInputAlternatives),
+  Tags: Schema.optionalKey(ResourceInputItems),
+  ImageTagMutability: Schema.optionalKey(ResourceInputAlternatives_1),
+  ImageTagMutabilityExclusionFilters: Schema.optionalKey(ResourceInputItems_1),
   ImageScanningConfiguration: Schema.optionalKey(ImageScanningConfiguration),
   EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration_1),
 });

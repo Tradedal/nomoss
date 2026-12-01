@@ -60,6 +60,28 @@ const emptyXmlList = Schema.Trim.check(Schema.isMaxLength(0)).pipe(
   ),
 );
 
+const emptyQueryMap = Schema.Record(Schema.String, Schema.Never).pipe(
+  Schema.decodeTo(
+    Schema.Tuple([]),
+    SchemaTransformation.transform({
+      decode: () => [] as const,
+      encode: () => Record.empty<string, never>(),
+    }),
+  ),
+);
+
+// ArrayEnsure encodes a singleton as one value. Query form keys require an
+// index even for a singleton. XML replies can still contain one unwrapped row.
+// See refs/effect/packages/effect/src/Schema.ts (ArrayEnsure) and
+// refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Collections).
+const collectionRows = <S extends Schema.Constraint>(item: S, query: boolean) =>
+  Match.value(query).pipe(
+    Match.when(true, () =>
+      Schema.Union([Schema.Array(item), Schema.ArrayEnsure(item)]),
+    ),
+    Match.orElse(() => Schema.ArrayEnsure(item)),
+  );
+
 /**
  * The awsXmlElement factory requires the modeled XML element and returns its
  * content. The element can have a wire name that differs from the schema name.
@@ -168,10 +190,11 @@ const xmlEncoded = <S extends Schema.Constraint>(
  */
 export const awsXmlList = <Item extends Schema.Constraint>(
   list: Schema.$Array<Item>,
-  item?: string,
+  item?: string | null,
+  query = false,
 ) => {
-  const rows = Schema.ArrayEnsure(Schema.toCodecStringTree(list.value));
-  const wire = Option.match(Option.fromUndefinedOr(item), {
+  const rows = collectionRows(Schema.toCodecStringTree(list.value), query);
+  const wire = Option.match(Option.fromNullishOr(item), {
     onNone: () => rows,
     onSome: (item) =>
       Schema.Union([
@@ -195,6 +218,7 @@ export const awsXmlMap = <Value extends Schema.Constraint>(
   key: string,
   value: string,
   flattened: boolean,
+  query = false,
 ) => {
   const entry = Schema.Struct({
     key: Schema.String,
@@ -202,7 +226,7 @@ export const awsXmlMap = <Value extends Schema.Constraint>(
       Schema.decodeTo(Schema.Unknown),
     ),
   }).pipe(Schema.encodeKeys({ key, value }));
-  const rows = Schema.ArrayEnsure(entry);
+  const rows = collectionRows(entry, query);
   const entries = Match.value(flattened).pipe(
     Match.when(true, () => rows),
     Match.orElse(() =>
@@ -212,7 +236,11 @@ export const awsXmlMap = <Value extends Schema.Constraint>(
       ]),
     ),
   );
-  const wire = entries.pipe(
+  const formEntries = Match.value(query).pipe(
+    Match.when(true, () => Schema.Union([emptyQueryMap, entries])),
+    Match.orElse(() => entries),
+  );
+  const wire = formEntries.pipe(
     Schema.decodeTo(Schema.Record(Schema.String, Schema.Unknown), {
       decode: SchemaGetter.transform((rows) =>
         Record.fromEntries(

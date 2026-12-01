@@ -64,7 +64,7 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-type Tags = ReadonlyArray<Tag>;
+type Tags = globalThis.ReadonlyArray<Tag>;
 
 const Tags = Schema.Array(Tag)
   .annotate({
@@ -78,132 +78,14 @@ const Tags = Schema.Array(Tag)
     }),
   );
 
-export interface AWSDomainNameProps {
+interface ResourceInputProperties {
   readonly DomainName: string;
   readonly Description?: string;
   readonly CertificateArn: string;
   readonly Tags?: Tags;
 }
 
-export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "appsync",
-  resource: "domainname",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [["DomainName"], ["CertificateArn"]],
-  },
-  primaryIdentifier: ["/properties/DomainName"],
-});
-
-export const AWSDomainNamePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    DomainName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(253).annotate({
-          expected: "a string with at most 253 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-        }),
-      ),
-    Description: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
-      ),
-    ),
-    CertificateArn: Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[a-z-]*:acm:[a-z0-9-]*:\\d{12}:certificate\\/[0-9A-Za-z_/-]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[a-z-]*:acm:[a-z0-9-]*:\\d{12}:certificate\\/[0-9A-Za-z_/-]*$",
-        }),
-      ),
-    Tags: Schema.optionalKey(Tags),
-  }),
-  AWSDomainNameResourceSchema,
-);
-
-export interface AWSDomainNameOutputs {
-  readonly AppSyncDomainName?: string;
-  readonly HostedZoneId?: string;
-  readonly DomainNameArn?: string;
-  readonly DomainName: string;
-}
-
-export const AWSDomainNameOutputsSchema = Schema.Struct({
-  AppSyncDomainName: Schema.optionalKey(Schema.String),
-  HostedZoneId: Schema.optionalKey(Schema.String),
-  DomainNameArn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Amazon Resource Name (ARN) for the Domain Name.",
-    }),
-  ),
-  DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-      }),
-    ),
-});
-
-export interface AWSDomainNameRequest {
-  readonly DomainName: string;
-  readonly Description?: string;
-  readonly CertificateArn: string;
-  readonly Tags?: Tags;
-}
-
-export const AWSDomainNameRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   DomainName: Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
@@ -259,6 +141,68 @@ export const AWSDomainNameRequestSchema = Schema.Struct({
     ),
   Tags: Schema.optionalKey(Tags),
 });
+
+export type AWSDomainNameProps = ResourceInputProperties;
+
+export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "appsync",
+  resource: "domainname",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["DomainName"], ["CertificateArn"]],
+  },
+  primaryIdentifier: ["/properties/DomainName"],
+});
+
+export const AWSDomainNamePropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSDomainNameResourceSchema,
+);
+
+export interface AWSDomainNameOutputs {
+  readonly AppSyncDomainName?: string;
+  readonly HostedZoneId?: string;
+  readonly DomainNameArn?: string;
+  readonly DomainName: string;
+}
+
+export const AWSDomainNameOutputsSchema = Schema.Struct({
+  AppSyncDomainName: Schema.optionalKey(Schema.String),
+  HostedZoneId: Schema.optionalKey(Schema.String),
+  DomainNameArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The Amazon Resource Name (ARN) for the Domain Name.",
+    }),
+  ),
+  DomainName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(253).annotate({
+        expected: "a string with at most 253 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
+      }),
+    ),
+});
+
+export type AWSDomainNameRequest = ResourceInputProperties;
+
+export const AWSDomainNameRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSDomainNameRelationshipIssues array lists inputs that can use several outputs

@@ -11,8 +11,24 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
+      expected: "a string matching the RegExp .*",
+    }),
+  ),
+  Schema.String,
+).annotate({
+  description:
+    "The collection of tags. Each tag element is associated with a given resource.",
+});
+
 export interface AWSVpcLinkProps {
-  readonly SubnetIds: ReadonlyArray<
+  readonly SubnetIds: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -20,7 +36,7 @@ export interface AWSVpcLinkProps {
       }>
     | string
   >;
-  readonly SecurityGroupIds?: ReadonlyArray<
+  readonly SecurityGroupIds?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -28,9 +44,7 @@ export interface AWSVpcLinkProps {
       }>
     | string
   >;
-  readonly Tags?: {
-    readonly [x: string]: string;
-  };
+  readonly Tags?: ResourceInputProperties;
   readonly Name: string;
 }
 
@@ -101,19 +115,7 @@ export const AWSVpcLinkPropsSchema = annotateResourceSchema(
         description: "A list of security group IDs for the VPC link.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-            expected: "a string matching the RegExp .*",
-          }),
-        ),
-        Schema.String,
-      ).annotate({
-        description:
-          "The collection of tags. Each tag element is associated with a given resource.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputProperties),
     Name: Schema.String.annotate({ description: "The name of the VPC link." }),
   }),
   AWSVpcLinkResourceSchema,
@@ -128,11 +130,9 @@ export const AWSVpcLinkOutputsSchema = Schema.Struct({
 });
 
 export interface AWSVpcLinkRequest {
-  readonly SubnetIds: ReadonlyArray<string>;
-  readonly SecurityGroupIds?: ReadonlyArray<string>;
-  readonly Tags?: {
-    readonly [x: string]: string;
-  };
+  readonly SubnetIds: globalThis.ReadonlyArray<string>;
+  readonly SecurityGroupIds?: globalThis.ReadonlyArray<string>;
+  readonly Tags?: ResourceInputProperties;
   readonly Name: string;
 }
 
@@ -145,19 +145,7 @@ export const AWSVpcLinkRequestSchema = Schema.Struct({
       description: "A list of security group IDs for the VPC link.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-          expected: "a string matching the RegExp .*",
-        }),
-      ),
-      Schema.String,
-    ).annotate({
-      description:
-        "The collection of tags. Each tag element is associated with a given resource.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputProperties),
   Name: Schema.String.annotate({ description: "The name of the VPC link." }),
 });
 

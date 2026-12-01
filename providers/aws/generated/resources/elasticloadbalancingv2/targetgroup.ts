@@ -145,6 +145,14 @@ const TargetGroupAttribute = Schema.Struct({
   ),
 }).annotate({ identifier: "TargetGroupAttribute" });
 
+type ResourceInputItems = globalThis.ReadonlyArray<TargetGroupAttribute>;
+
+const ResourceInputItems = Schema.Array(TargetGroupAttribute)
+  .annotate({ description: "The attributes." })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface Tag {
   readonly Value: string;
   readonly Key: string;
@@ -154,6 +162,12 @@ const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The key name of the tag. " }),
   Key: Schema.String.annotate({ description: "The value for the tag. " }),
 }).annotate({ identifier: "Tag" });
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_1 = Schema.Array(Tag).annotate({
+  description: "The tags.",
+});
 
 interface TargetDescription_1 {
   readonly AvailabilityZone?: string;
@@ -193,7 +207,7 @@ export interface AWSTargetGroupProps {
   readonly Matcher?: Matcher;
   readonly HealthCheckPath?: string;
   readonly Port?: number;
-  readonly Targets?: ReadonlyArray<TargetDescription>;
+  readonly Targets?: globalThis.ReadonlyArray<TargetDescription>;
   readonly HealthCheckEnabled?: boolean;
   readonly ProtocolVersion?: string;
   readonly UnhealthyThresholdCount?: number;
@@ -208,11 +222,11 @@ export interface AWSTargetGroupProps {
     | string;
   readonly HealthyThresholdCount?: number;
   readonly HealthCheckProtocol?: string;
-  readonly TargetGroupAttributes?: ReadonlyArray<TargetGroupAttribute>;
+  readonly TargetGroupAttributes?: ResourceInputItems;
   readonly TargetType?: string;
   readonly HealthCheckPort?: string;
   readonly Protocol?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
   readonly TargetControlPort?: number;
 }
 
@@ -340,15 +354,7 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
           "The protocol the load balancer uses when performing health checks on targets. ",
       }),
     ),
-    TargetGroupAttributes: Schema.optionalKey(
-      Schema.Array(TargetGroupAttribute)
-        .annotate({ description: "The attributes." })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    TargetGroupAttributes: Schema.optionalKey(ResourceInputItems),
     TargetType: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -366,9 +372,7 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
         description: "The protocol to use for routing traffic to the targets.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({ description: "The tags." }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_1),
     TargetControlPort: Schema.optionalKey(
       Schema.Number.annotate({
         description:
@@ -380,7 +384,7 @@ export const AWSTargetGroupPropsSchema = annotateResourceSchema(
 );
 
 export interface AWSTargetGroupOutputs {
-  readonly LoadBalancerArns?: ReadonlyArray<string>;
+  readonly LoadBalancerArns?: globalThis.ReadonlyArray<string>;
   readonly TargetGroupArn?: string;
   readonly TargetGroupName?: string;
   readonly TargetGroupFullName?: string;
@@ -412,7 +416,7 @@ export interface AWSTargetGroupRequest {
   readonly Matcher?: Matcher;
   readonly HealthCheckPath?: string;
   readonly Port?: number;
-  readonly Targets?: ReadonlyArray<TargetDescription_1>;
+  readonly Targets?: globalThis.ReadonlyArray<TargetDescription_1>;
   readonly HealthCheckEnabled?: boolean;
   readonly ProtocolVersion?: string;
   readonly UnhealthyThresholdCount?: number;
@@ -421,11 +425,11 @@ export interface AWSTargetGroupRequest {
   readonly VpcId?: string;
   readonly HealthyThresholdCount?: number;
   readonly HealthCheckProtocol?: string;
-  readonly TargetGroupAttributes?: ReadonlyArray<TargetGroupAttribute>;
+  readonly TargetGroupAttributes?: ResourceInputItems;
   readonly TargetType?: string;
   readonly HealthCheckPort?: string;
   readonly Protocol?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
   readonly TargetControlPort?: number;
 }
 
@@ -507,13 +511,7 @@ export const AWSTargetGroupRequestSchema = Schema.Struct({
         "The protocol the load balancer uses when performing health checks on targets. ",
     }),
   ),
-  TargetGroupAttributes: Schema.optionalKey(
-    Schema.Array(TargetGroupAttribute)
-      .annotate({ description: "The attributes." })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  TargetGroupAttributes: Schema.optionalKey(ResourceInputItems),
   TargetType: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -531,9 +529,7 @@ export const AWSTargetGroupRequestSchema = Schema.Struct({
       description: "The protocol to use for routing traffic to the targets.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({ description: "The tags." }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_1),
   TargetControlPort: Schema.optionalKey(
     Schema.Number.annotate({
       description:

@@ -1,5 +1,5 @@
 import { AwsClient } from "@nomoss/aws";
-import { awsJsonRpcEmptyOutput } from "@nomoss/aws/http-operation";
+import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
 import { HttpApiSchema } from "effect/http-api";

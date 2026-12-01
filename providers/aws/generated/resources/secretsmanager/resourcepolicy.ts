@@ -11,6 +11,22 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | string
+  | {
+      readonly [x: string]: Schema.Json;
+    };
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.String,
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+]).annotate({
+  description: "A JSON-formatted string for an AWS resource-based policy.",
+});
+
 export interface AWSResourcePolicyProps {
   readonly SecretId:
     | ResourceEntity<{
@@ -19,11 +35,7 @@ export interface AWSResourcePolicyProps {
         readonly resource: "secret";
       }>
     | string;
-  readonly ResourcePolicy:
-    | string
-    | {
-        readonly [x: string]: Schema.Json;
-      };
+  readonly ResourcePolicy: ResourceInputAlternatives;
   readonly BlockPublicPolicy?: boolean;
 }
 
@@ -77,15 +89,7 @@ export const AWSResourcePolicyPropsSchema = annotateResourceSchema(
           }),
         ),
     ]),
-    ResourcePolicy: Schema.Union([
-      Schema.String,
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-    ]).annotate({
-      description: "A JSON-formatted string for an AWS resource-based policy.",
-    }),
+    ResourcePolicy: ResourceInputAlternatives,
     BlockPublicPolicy: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -108,11 +112,7 @@ export const AWSResourcePolicyOutputsSchema = Schema.Struct({
 
 export interface AWSResourcePolicyRequest {
   readonly SecretId: string;
-  readonly ResourcePolicy:
-    | string
-    | {
-        readonly [x: string]: Schema.Json;
-      };
+  readonly ResourcePolicy: ResourceInputAlternatives;
   readonly BlockPublicPolicy?: boolean;
 }
 
@@ -131,15 +131,7 @@ export const AWSResourcePolicyRequestSchema = Schema.Struct({
         expected: "a string with at most 2048 code points",
       }),
     ),
-  ResourcePolicy: Schema.Union([
-    Schema.String,
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-  ]).annotate({
-    description: "A JSON-formatted string for an AWS resource-based policy.",
-  }),
+  ResourcePolicy: ResourceInputAlternatives,
   BlockPublicPolicy: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:

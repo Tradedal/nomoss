@@ -32,12 +32,22 @@ const PasswordPolicy = Schema.Struct({
 }).annotate({ identifier: "PasswordPolicy" });
 
 interface SignInPolicy {
-  readonly AllowedFirstAuthFactors?: ReadonlyArray<string>;
+  readonly AllowedFirstAuthFactors?: globalThis.ReadonlyArray<string>;
 }
 
 const SignInPolicy = Schema.Struct({
   AllowedFirstAuthFactors: Schema.optionalKey(Schema.Array(Schema.String)),
 }).annotate({ identifier: "SignInPolicy" });
+
+interface Policies {
+  readonly PasswordPolicy?: PasswordPolicy;
+  readonly SignInPolicy?: SignInPolicy;
+}
+
+const Policies = Schema.Struct({
+  PasswordPolicy: Schema.optionalKey(PasswordPolicy),
+  SignInPolicy: Schema.optionalKey(SignInPolicy),
+}).annotate({ identifier: "Policies" });
 
 interface RecoveryOption {
   readonly Name?: string;
@@ -48,6 +58,14 @@ const RecoveryOption = Schema.Struct({
   Name: Schema.optionalKey(Schema.String),
   Priority: Schema.optionalKey(Schema.Int),
 }).annotate({ identifier: "RecoveryOption" });
+
+interface AccountRecoverySetting {
+  readonly RecoveryMechanisms?: globalThis.ReadonlyArray<RecoveryOption>;
+}
+
+const AccountRecoverySetting = Schema.Struct({
+  RecoveryMechanisms: Schema.optionalKey(Schema.Array(RecoveryOption)),
+}).annotate({ identifier: "AccountRecoverySetting" });
 
 interface InviteMessageTemplate {
   readonly EmailMessage?: string;
@@ -60,6 +78,30 @@ const InviteMessageTemplate = Schema.Struct({
   EmailSubject: Schema.optionalKey(Schema.String),
   SMSMessage: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "InviteMessageTemplate" });
+
+interface AdminCreateUserConfig {
+  readonly AllowAdminCreateUserOnly?: boolean;
+  readonly InviteMessageTemplate?: InviteMessageTemplate;
+  readonly UnusedAccountValidityDays?: number;
+}
+
+const AdminCreateUserConfig = Schema.Struct({
+  AllowAdminCreateUserOnly: Schema.optionalKey(Schema.Boolean),
+  InviteMessageTemplate: Schema.optionalKey(InviteMessageTemplate),
+  UnusedAccountValidityDays: Schema.optionalKey(Schema.Int),
+}).annotate({ identifier: "AdminCreateUserConfig" });
+
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String);
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_1 = Schema.Array(Schema.String);
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_2 = Schema.Array(Schema.String);
 
 interface DeviceConfiguration {
   readonly ChallengeRequiredOnNewDevice?: boolean;
@@ -154,190 +196,6 @@ const InboundFederation = Schema.Struct({
   LambdaVersion: Schema.optionalKey(Schema.String),
   LambdaArn: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "InboundFederation" });
-
-interface SmsConfiguration {
-  readonly ExternalId?: string;
-  readonly SnsCallerArn?:
-    | ResourceEntity<{
-        readonly provider: "aws";
-        readonly service: "iam";
-        readonly resource: "role";
-      }>
-    | string;
-  readonly SnsRegion?: string;
-}
-
-const SmsConfiguration = Schema.Struct({
-  ExternalId: Schema.optionalKey(Schema.String),
-  SnsCallerArn: Schema.optionalKey(
-    Schema.Union([
-      Schema.Union([
-        ResourceReferenceSchema(
-          Schema.Struct({
-            provider: Schema.Literal("aws"),
-            service: Schema.Literal("iam"),
-            resource: Schema.Literal("role"),
-          }),
-          {
-            value: null,
-            outputs: [
-              {
-                source: ["Arn"],
-                target: [],
-              },
-            ],
-          },
-        ).annotate({ expected: "ResourceEntity" }),
-      ]),
-      Schema.String,
-    ]),
-  ),
-  SnsRegion: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "SmsConfiguration" });
-
-type EncryptionKeyType = "AWS_OWNED_KEY" | "CUSTOMER_MANAGED_KEY";
-
-const EncryptionKeyType = Schema.Literals([
-  "AWS_OWNED_KEY",
-  "CUSTOMER_MANAGED_KEY",
-]).annotate({ identifier: "EncryptionKeyType" });
-
-type EncryptionKeyArnType = string;
-
-const EncryptionKeyArnType = Schema.String.check(
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:([\\w+=/,.@-]*)?:[0-9]+:[\\w+=/,.@-]+(:[\\w+=/,.@-]+)?(:[\\w+=/,.@-]+)?",
-      "u",
-    ),
-  ).annotate({
-    expected:
-      "a string matching the RegExp arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:([\\w+=/,.@-]*)?:[0-9]+:[\\w+=/,.@-]+(:[\\w+=/,.@-]+)?(:[\\w+=/,.@-]+)?",
-    identifier: "EncryptionKeyArnType",
-  }),
-);
-
-interface NumberAttributeConstraints {
-  readonly MaxValue?: string;
-  readonly MinValue?: string;
-}
-
-const NumberAttributeConstraints = Schema.Struct({
-  MaxValue: Schema.optionalKey(Schema.String),
-  MinValue: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "NumberAttributeConstraints" });
-
-interface StringAttributeConstraints {
-  readonly MaxLength?: string;
-  readonly MinLength?: string;
-}
-
-const StringAttributeConstraints = Schema.Struct({
-  MaxLength: Schema.optionalKey(Schema.String),
-  MinLength: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "StringAttributeConstraints" });
-
-interface UsernameConfiguration {
-  readonly CaseSensitive?: boolean;
-}
-
-const UsernameConfiguration = Schema.Struct({
-  CaseSensitive: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "UsernameConfiguration" });
-
-interface UserAttributeUpdateSettings {
-  readonly AttributesRequireVerificationBeforeUpdate: ReadonlyArray<string>;
-}
-
-const UserAttributeUpdateSettings = Schema.Struct({
-  AttributesRequireVerificationBeforeUpdate: Schema.Array(Schema.String),
-}).annotate({ identifier: "UserAttributeUpdateSettings" });
-
-interface VerificationMessageTemplate {
-  readonly DefaultEmailOption?: string;
-  readonly EmailMessage?: string;
-  readonly EmailMessageByLink?: string;
-  readonly EmailSubject?: string;
-  readonly EmailSubjectByLink?: string;
-  readonly SmsMessage?: string;
-}
-
-const VerificationMessageTemplate = Schema.Struct({
-  DefaultEmailOption: Schema.optionalKey(Schema.String),
-  EmailMessage: Schema.optionalKey(Schema.String),
-  EmailMessageByLink: Schema.optionalKey(Schema.String),
-  EmailSubject: Schema.optionalKey(Schema.String),
-  EmailSubjectByLink: Schema.optionalKey(Schema.String),
-  SmsMessage: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "VerificationMessageTemplate" });
-
-interface AdvancedSecurityAdditionalFlows {
-  readonly CustomAuthMode?: string;
-}
-
-const AdvancedSecurityAdditionalFlows = Schema.Struct({
-  CustomAuthMode: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "AdvancedSecurityAdditionalFlows" });
-
-interface IssuerConfiguration {
-  readonly Type?: "ORIGINAL" | "UPDATED";
-}
-
-const IssuerConfiguration = Schema.Struct({
-  Type: Schema.optionalKey(Schema.Literals(["ORIGINAL", "UPDATED"])),
-}).annotate({ identifier: "IssuerConfiguration" });
-
-interface CustomSMSSender_1 {
-  readonly LambdaVersion?: string;
-  readonly LambdaArn?: string;
-}
-
-const CustomSMSSender_1 = Schema.Struct({
-  LambdaVersion: Schema.optionalKey(Schema.String),
-  LambdaArn: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "CustomSMSSender_1" });
-
-interface SmsConfiguration_1 {
-  readonly ExternalId?: string;
-  readonly SnsCallerArn?: string;
-  readonly SnsRegion?: string;
-}
-
-const SmsConfiguration_1 = Schema.Struct({
-  ExternalId: Schema.optionalKey(Schema.String),
-  SnsCallerArn: Schema.optionalKey(Schema.String),
-  SnsRegion: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "SmsConfiguration_1" });
-
-interface Policies {
-  readonly PasswordPolicy?: PasswordPolicy;
-  readonly SignInPolicy?: SignInPolicy;
-}
-
-const Policies = Schema.Struct({
-  PasswordPolicy: Schema.optionalKey(PasswordPolicy),
-  SignInPolicy: Schema.optionalKey(SignInPolicy),
-}).annotate({ identifier: "Policies" });
-
-interface AccountRecoverySetting {
-  readonly RecoveryMechanisms?: ReadonlyArray<RecoveryOption>;
-}
-
-const AccountRecoverySetting = Schema.Struct({
-  RecoveryMechanisms: Schema.optionalKey(Schema.Array(RecoveryOption)),
-}).annotate({ identifier: "AccountRecoverySetting" });
-
-interface AdminCreateUserConfig {
-  readonly AllowAdminCreateUserOnly?: boolean;
-  readonly InviteMessageTemplate?: InviteMessageTemplate;
-  readonly UnusedAccountValidityDays?: number;
-}
-
-const AdminCreateUserConfig = Schema.Struct({
-  AllowAdminCreateUserOnly: Schema.optionalKey(Schema.Boolean),
-  InviteMessageTemplate: Schema.optionalKey(InviteMessageTemplate),
-  UnusedAccountValidityDays: Schema.optionalKey(Schema.Int),
-}).annotate({ identifier: "AdminCreateUserConfig" });
 
 interface LambdaConfig {
   readonly CreateAuthChallenge?:
@@ -739,6 +597,72 @@ const LambdaConfig = Schema.Struct({
   InboundFederation: Schema.optionalKey(InboundFederation),
 }).annotate({ identifier: "LambdaConfig" });
 
+type ResourceInputItems_3 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_3 = Schema.Array(Schema.String);
+
+interface SmsConfiguration {
+  readonly ExternalId?: string;
+  readonly SnsCallerArn?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "iam";
+        readonly resource: "role";
+      }>
+    | string;
+  readonly SnsRegion?: string;
+}
+
+const SmsConfiguration = Schema.Struct({
+  ExternalId: Schema.optionalKey(Schema.String),
+  SnsCallerArn: Schema.optionalKey(
+    Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("iam"),
+            resource: Schema.Literal("role"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["Arn"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String,
+    ]),
+  ),
+  SnsRegion: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "SmsConfiguration" });
+
+type EncryptionKeyType = "AWS_OWNED_KEY" | "CUSTOMER_MANAGED_KEY";
+
+const EncryptionKeyType = Schema.Literals([
+  "AWS_OWNED_KEY",
+  "CUSTOMER_MANAGED_KEY",
+]).annotate({ identifier: "EncryptionKeyType" });
+
+type EncryptionKeyArnType = string;
+
+const EncryptionKeyArnType = Schema.String.check(
+  Schema.isPattern(
+    new globalThis.RegExp(
+      "arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:([\\w+=/,.@-]*)?:[0-9]+:[\\w+=/,.@-]+(:[\\w+=/,.@-]+)?(:[\\w+=/,.@-]+)?",
+      "u",
+    ),
+  ).annotate({
+    expected:
+      "a string matching the RegExp arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:([\\w+=/,.@-]*)?:[0-9]+:[\\w+=/,.@-]+(:[\\w+=/,.@-]+)?(:[\\w+=/,.@-]+)?",
+    identifier: "EncryptionKeyArnType",
+  }),
+);
+
 interface KeyConfiguration {
   readonly KeyType?: EncryptionKeyType;
   readonly KmsKeyArn?: EncryptionKeyArnType;
@@ -748,6 +672,35 @@ const KeyConfiguration = Schema.Struct({
   KeyType: Schema.optionalKey(EncryptionKeyType),
   KmsKeyArn: Schema.optionalKey(EncryptionKeyArnType),
 }).annotate({ identifier: "KeyConfiguration" });
+
+type ResourceInputAlternatives =
+  | "SINGLE_FACTOR"
+  | "MULTI_FACTOR_WITH_USER_VERIFICATION";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "SINGLE_FACTOR",
+  "MULTI_FACTOR_WITH_USER_VERIFICATION",
+]);
+
+interface NumberAttributeConstraints {
+  readonly MaxValue?: string;
+  readonly MinValue?: string;
+}
+
+const NumberAttributeConstraints = Schema.Struct({
+  MaxValue: Schema.optionalKey(Schema.String),
+  MinValue: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "NumberAttributeConstraints" });
+
+interface StringAttributeConstraints {
+  readonly MaxLength?: string;
+  readonly MinLength?: string;
+}
+
+const StringAttributeConstraints = Schema.Struct({
+  MaxLength: Schema.optionalKey(Schema.String),
+  MinLength: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "StringAttributeConstraints" });
 
 interface SchemaAttribute {
   readonly AttributeDataType?: string;
@@ -769,6 +722,68 @@ const SchemaAttribute = Schema.Struct({
   Required: Schema.optionalKey(Schema.Boolean),
 }).annotate({ identifier: "SchemaAttribute" });
 
+type ResourceInputItems_4 = globalThis.ReadonlyArray<SchemaAttribute>;
+
+const ResourceInputItems_4 = Schema.Array(SchemaAttribute);
+
+interface UsernameConfiguration {
+  readonly CaseSensitive?: boolean;
+}
+
+const UsernameConfiguration = Schema.Struct({
+  CaseSensitive: Schema.optionalKey(Schema.Boolean),
+}).annotate({ identifier: "UsernameConfiguration" });
+
+interface UserAttributeUpdateSettings {
+  readonly AttributesRequireVerificationBeforeUpdate: globalThis.ReadonlyArray<string>;
+}
+
+const UserAttributeUpdateSettings = Schema.Struct({
+  AttributesRequireVerificationBeforeUpdate: Schema.Array(Schema.String),
+}).annotate({ identifier: "UserAttributeUpdateSettings" });
+
+interface ResourceInputProperties {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+    }),
+  ),
+  Schema.String,
+);
+
+interface VerificationMessageTemplate {
+  readonly DefaultEmailOption?: string;
+  readonly EmailMessage?: string;
+  readonly EmailMessageByLink?: string;
+  readonly EmailSubject?: string;
+  readonly EmailSubjectByLink?: string;
+  readonly SmsMessage?: string;
+}
+
+const VerificationMessageTemplate = Schema.Struct({
+  DefaultEmailOption: Schema.optionalKey(Schema.String),
+  EmailMessage: Schema.optionalKey(Schema.String),
+  EmailMessageByLink: Schema.optionalKey(Schema.String),
+  EmailSubject: Schema.optionalKey(Schema.String),
+  EmailSubjectByLink: Schema.optionalKey(Schema.String),
+  SmsMessage: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "VerificationMessageTemplate" });
+
+interface AdvancedSecurityAdditionalFlows {
+  readonly CustomAuthMode?: string;
+}
+
+const AdvancedSecurityAdditionalFlows = Schema.Struct({
+  CustomAuthMode: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "AdvancedSecurityAdditionalFlows" });
+
 interface UserPoolAddOns {
   readonly AdvancedSecurityMode?: string;
   readonly AdvancedSecurityAdditionalFlows?: AdvancedSecurityAdditionalFlows;
@@ -780,6 +795,32 @@ const UserPoolAddOns = Schema.Struct({
     AdvancedSecurityAdditionalFlows,
   ),
 }).annotate({ identifier: "UserPoolAddOns" });
+
+type ResourceInputAlternatives_1 = "LITE" | "ESSENTIALS" | "PLUS";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "LITE",
+  "ESSENTIALS",
+  "PLUS",
+]);
+
+interface IssuerConfiguration {
+  readonly Type?: "ORIGINAL" | "UPDATED";
+}
+
+const IssuerConfiguration = Schema.Struct({
+  Type: Schema.optionalKey(Schema.Literals(["ORIGINAL", "UPDATED"])),
+}).annotate({ identifier: "IssuerConfiguration" });
+
+interface CustomSMSSender_1 {
+  readonly LambdaVersion?: string;
+  readonly LambdaArn?: string;
+}
+
+const CustomSMSSender_1 = Schema.Struct({
+  LambdaVersion: Schema.optionalKey(Schema.String),
+  LambdaArn: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "CustomSMSSender_1" });
 
 interface LambdaConfig_1 {
   readonly CreateAuthChallenge?: string;
@@ -817,14 +858,26 @@ const LambdaConfig_1 = Schema.Struct({
   InboundFederation: Schema.optionalKey(InboundFederation),
 }).annotate({ identifier: "LambdaConfig_1" });
 
+interface SmsConfiguration_1 {
+  readonly ExternalId?: string;
+  readonly SnsCallerArn?: string;
+  readonly SnsRegion?: string;
+}
+
+const SmsConfiguration_1 = Schema.Struct({
+  ExternalId: Schema.optionalKey(Schema.String),
+  SnsCallerArn: Schema.optionalKey(Schema.String),
+  SnsRegion: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "SmsConfiguration_1" });
+
 export interface AWSUserPoolProps {
   readonly UserPoolName?: string;
   readonly Policies?: Policies;
   readonly AccountRecoverySetting?: AccountRecoverySetting;
   readonly AdminCreateUserConfig?: AdminCreateUserConfig;
-  readonly AliasAttributes?: ReadonlyArray<string>;
-  readonly UsernameAttributes?: ReadonlyArray<string>;
-  readonly AutoVerifiedAttributes?: ReadonlyArray<string>;
+  readonly AliasAttributes?: ResourceInputItems;
+  readonly UsernameAttributes?: ResourceInputItems_1;
+  readonly AutoVerifiedAttributes?: ResourceInputItems_2;
   readonly DeviceConfiguration?: DeviceConfiguration;
   readonly EmailConfiguration?: EmailConfiguration;
   readonly EmailVerificationMessage?: string;
@@ -832,7 +885,7 @@ export interface AWSUserPoolProps {
   readonly DeletionProtection?: string;
   readonly LambdaConfig?: LambdaConfig;
   readonly MfaConfiguration?: string;
-  readonly EnabledMfas?: ReadonlyArray<string>;
+  readonly EnabledMfas?: ResourceInputItems_3;
   readonly SmsAuthenticationMessage?: string;
   readonly EmailAuthenticationMessage?: string;
   readonly EmailAuthenticationSubject?: string;
@@ -841,18 +894,14 @@ export interface AWSUserPoolProps {
   readonly KeyConfiguration?: KeyConfiguration;
   readonly WebAuthnRelyingPartyID?: string;
   readonly WebAuthnUserVerification?: string;
-  readonly WebAuthnFactorConfiguration?:
-    | "SINGLE_FACTOR"
-    | "MULTI_FACTOR_WITH_USER_VERIFICATION";
-  readonly Schema?: ReadonlyArray<SchemaAttribute>;
+  readonly WebAuthnFactorConfiguration?: ResourceInputAlternatives;
+  readonly Schema?: ResourceInputItems_4;
   readonly UsernameConfiguration?: UsernameConfiguration;
   readonly UserAttributeUpdateSettings?: UserAttributeUpdateSettings;
-  readonly UserPoolTags?: {
-    readonly [x: string]: string;
-  };
+  readonly UserPoolTags?: ResourceInputProperties;
   readonly VerificationMessageTemplate?: VerificationMessageTemplate;
   readonly UserPoolAddOns?: UserPoolAddOns;
-  readonly UserPoolTier?: "LITE" | "ESSENTIALS" | "PLUS";
+  readonly UserPoolTier?: ResourceInputAlternatives_1;
   readonly IssuerConfiguration?: IssuerConfiguration;
 }
 
@@ -881,9 +930,9 @@ export const AWSUserPoolPropsSchema = annotateResourceSchema(
     Policies: Schema.optionalKey(Policies),
     AccountRecoverySetting: Schema.optionalKey(AccountRecoverySetting),
     AdminCreateUserConfig: Schema.optionalKey(AdminCreateUserConfig),
-    AliasAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
-    UsernameAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
-    AutoVerifiedAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
+    AliasAttributes: Schema.optionalKey(ResourceInputItems),
+    UsernameAttributes: Schema.optionalKey(ResourceInputItems_1),
+    AutoVerifiedAttributes: Schema.optionalKey(ResourceInputItems_2),
     DeviceConfiguration: Schema.optionalKey(DeviceConfiguration),
     EmailConfiguration: Schema.optionalKey(EmailConfiguration),
     EmailVerificationMessage: Schema.optionalKey(
@@ -911,7 +960,7 @@ export const AWSUserPoolPropsSchema = annotateResourceSchema(
     DeletionProtection: Schema.optionalKey(Schema.String),
     LambdaConfig: Schema.optionalKey(LambdaConfig),
     MfaConfiguration: Schema.optionalKey(Schema.String),
-    EnabledMfas: Schema.optionalKey(Schema.Array(Schema.String)),
+    EnabledMfas: Schema.optionalKey(ResourceInputItems_3),
     SmsAuthenticationMessage: Schema.optionalKey(
       Schema.String.check(
         Schema.isMinCodePoints(6).annotate({
@@ -980,34 +1029,18 @@ export const AWSUserPoolPropsSchema = annotateResourceSchema(
         }),
       ),
     ),
-    WebAuthnFactorConfiguration: Schema.optionalKey(
-      Schema.Literals(["SINGLE_FACTOR", "MULTI_FACTOR_WITH_USER_VERIFICATION"]),
-    ),
-    Schema: Schema.optionalKey(Schema.Array(SchemaAttribute)),
+    WebAuthnFactorConfiguration: Schema.optionalKey(ResourceInputAlternatives),
+    Schema: Schema.optionalKey(ResourceInputItems_4),
     UsernameConfiguration: Schema.optionalKey(UsernameConfiguration),
     UserAttributeUpdateSettings: Schema.optionalKey(
       UserAttributeUpdateSettings,
     ),
-    UserPoolTags: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(
-            new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-          }),
-        ),
-        Schema.String,
-      ),
-    ),
+    UserPoolTags: Schema.optionalKey(ResourceInputProperties),
     VerificationMessageTemplate: Schema.optionalKey(
       VerificationMessageTemplate,
     ),
     UserPoolAddOns: Schema.optionalKey(UserPoolAddOns),
-    UserPoolTier: Schema.optionalKey(
-      Schema.Literals(["LITE", "ESSENTIALS", "PLUS"]),
-    ),
+    UserPoolTier: Schema.optionalKey(ResourceInputAlternatives_1),
     IssuerConfiguration: Schema.optionalKey(IssuerConfiguration),
   }),
   AWSUserPoolResourceSchema,
@@ -1032,9 +1065,9 @@ export interface AWSUserPoolRequest {
   readonly Policies?: Policies;
   readonly AccountRecoverySetting?: AccountRecoverySetting;
   readonly AdminCreateUserConfig?: AdminCreateUserConfig;
-  readonly AliasAttributes?: ReadonlyArray<string>;
-  readonly UsernameAttributes?: ReadonlyArray<string>;
-  readonly AutoVerifiedAttributes?: ReadonlyArray<string>;
+  readonly AliasAttributes?: ResourceInputItems;
+  readonly UsernameAttributes?: ResourceInputItems_1;
+  readonly AutoVerifiedAttributes?: ResourceInputItems_2;
   readonly DeviceConfiguration?: DeviceConfiguration;
   readonly EmailConfiguration?: EmailConfiguration;
   readonly EmailVerificationMessage?: string;
@@ -1042,7 +1075,7 @@ export interface AWSUserPoolRequest {
   readonly DeletionProtection?: string;
   readonly LambdaConfig?: LambdaConfig_1;
   readonly MfaConfiguration?: string;
-  readonly EnabledMfas?: ReadonlyArray<string>;
+  readonly EnabledMfas?: ResourceInputItems_3;
   readonly SmsAuthenticationMessage?: string;
   readonly EmailAuthenticationMessage?: string;
   readonly EmailAuthenticationSubject?: string;
@@ -1051,18 +1084,14 @@ export interface AWSUserPoolRequest {
   readonly KeyConfiguration?: KeyConfiguration;
   readonly WebAuthnRelyingPartyID?: string;
   readonly WebAuthnUserVerification?: string;
-  readonly WebAuthnFactorConfiguration?:
-    | "SINGLE_FACTOR"
-    | "MULTI_FACTOR_WITH_USER_VERIFICATION";
-  readonly Schema?: ReadonlyArray<SchemaAttribute>;
+  readonly WebAuthnFactorConfiguration?: ResourceInputAlternatives;
+  readonly Schema?: ResourceInputItems_4;
   readonly UsernameConfiguration?: UsernameConfiguration;
   readonly UserAttributeUpdateSettings?: UserAttributeUpdateSettings;
-  readonly UserPoolTags?: {
-    readonly [x: string]: string;
-  };
+  readonly UserPoolTags?: ResourceInputProperties;
   readonly VerificationMessageTemplate?: VerificationMessageTemplate;
   readonly UserPoolAddOns?: UserPoolAddOns;
-  readonly UserPoolTier?: "LITE" | "ESSENTIALS" | "PLUS";
+  readonly UserPoolTier?: ResourceInputAlternatives_1;
   readonly IssuerConfiguration?: IssuerConfiguration;
 }
 
@@ -1081,9 +1110,9 @@ export const AWSUserPoolRequestSchema = Schema.Struct({
   Policies: Schema.optionalKey(Policies),
   AccountRecoverySetting: Schema.optionalKey(AccountRecoverySetting),
   AdminCreateUserConfig: Schema.optionalKey(AdminCreateUserConfig),
-  AliasAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
-  UsernameAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
-  AutoVerifiedAttributes: Schema.optionalKey(Schema.Array(Schema.String)),
+  AliasAttributes: Schema.optionalKey(ResourceInputItems),
+  UsernameAttributes: Schema.optionalKey(ResourceInputItems_1),
+  AutoVerifiedAttributes: Schema.optionalKey(ResourceInputItems_2),
   DeviceConfiguration: Schema.optionalKey(DeviceConfiguration),
   EmailConfiguration: Schema.optionalKey(EmailConfiguration),
   EmailVerificationMessage: Schema.optionalKey(
@@ -1111,7 +1140,7 @@ export const AWSUserPoolRequestSchema = Schema.Struct({
   DeletionProtection: Schema.optionalKey(Schema.String),
   LambdaConfig: Schema.optionalKey(LambdaConfig_1),
   MfaConfiguration: Schema.optionalKey(Schema.String),
-  EnabledMfas: Schema.optionalKey(Schema.Array(Schema.String)),
+  EnabledMfas: Schema.optionalKey(ResourceInputItems_3),
   SmsAuthenticationMessage: Schema.optionalKey(
     Schema.String.check(
       Schema.isMinCodePoints(6).annotate({
@@ -1180,30 +1209,14 @@ export const AWSUserPoolRequestSchema = Schema.Struct({
       }),
     ),
   ),
-  WebAuthnFactorConfiguration: Schema.optionalKey(
-    Schema.Literals(["SINGLE_FACTOR", "MULTI_FACTOR_WITH_USER_VERIFICATION"]),
-  ),
-  Schema: Schema.optionalKey(Schema.Array(SchemaAttribute)),
+  WebAuthnFactorConfiguration: Schema.optionalKey(ResourceInputAlternatives),
+  Schema: Schema.optionalKey(ResourceInputItems_4),
   UsernameConfiguration: Schema.optionalKey(UsernameConfiguration),
   UserAttributeUpdateSettings: Schema.optionalKey(UserAttributeUpdateSettings),
-  UserPoolTags: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-      Schema.String,
-    ),
-  ),
+  UserPoolTags: Schema.optionalKey(ResourceInputProperties),
   VerificationMessageTemplate: Schema.optionalKey(VerificationMessageTemplate),
   UserPoolAddOns: Schema.optionalKey(UserPoolAddOns),
-  UserPoolTier: Schema.optionalKey(
-    Schema.Literals(["LITE", "ESSENTIALS", "PLUS"]),
-  ),
+  UserPoolTier: Schema.optionalKey(ResourceInputAlternatives_1),
   IssuerConfiguration: Schema.optionalKey(IssuerConfiguration),
 });
 

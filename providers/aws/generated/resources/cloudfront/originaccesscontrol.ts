@@ -62,9 +62,15 @@ const OriginAccessControlConfig = Schema.Struct({
   identifier: "OriginAccessControlConfig",
 });
 
-export interface AWSOriginAccessControlProps {
+interface ResourceInputProperties {
   readonly OriginAccessControlConfig: OriginAccessControlConfig;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  OriginAccessControlConfig: OriginAccessControlConfig,
+});
+
+export type AWSOriginAccessControlProps = ResourceInputProperties;
 
 export const AWSOriginAccessControlResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -77,7 +83,7 @@ export const AWSOriginAccessControlResourceSchema =
   });
 
 export const AWSOriginAccessControlPropsSchema = annotateResourceSchema(
-  Schema.Struct({ OriginAccessControlConfig: OriginAccessControlConfig }),
+  ResourceInputProperties,
   AWSOriginAccessControlResourceSchema,
 );
 
@@ -89,13 +95,9 @@ export const AWSOriginAccessControlOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
 
-export interface AWSOriginAccessControlRequest {
-  readonly OriginAccessControlConfig: OriginAccessControlConfig;
-}
+export type AWSOriginAccessControlRequest = ResourceInputProperties;
 
-export const AWSOriginAccessControlRequestSchema = Schema.Struct({
-  OriginAccessControlConfig: OriginAccessControlConfig,
-});
+export const AWSOriginAccessControlRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSOriginAccessControlRelationshipIssues array lists inputs that can use several outputs

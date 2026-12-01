@@ -30,6 +30,10 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag);
+
 export interface AWSVPCPeeringConnectionProps {
   readonly PeerRoleArn?: string;
   readonly VpcId:
@@ -49,7 +53,7 @@ export interface AWSVPCPeeringConnectionProps {
   readonly AssumeRoleRegion?: string;
   readonly PeerRegion?: string;
   readonly PeerOwnerId?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSVPCPeeringConnectionResourceSchema =
@@ -143,7 +147,7 @@ export const AWSVPCPeeringConnectionPropsSchema = annotateResourceSchema(
         description: "The AWS account ID of the owner of the accepter VPC.",
       }),
     ),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSVPCPeeringConnectionResourceSchema,
 );
@@ -163,7 +167,7 @@ export interface AWSVPCPeeringConnectionRequest {
   readonly AssumeRoleRegion?: string;
   readonly PeerRegion?: string;
   readonly PeerOwnerId?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSVPCPeeringConnectionRequestSchema = Schema.Struct({
@@ -195,7 +199,7 @@ export const AWSVPCPeeringConnectionRequestSchema = Schema.Struct({
       description: "The AWS account ID of the owner of the accepter VPC.",
     }),
   ),
-  Tags: Schema.optionalKey(Schema.Array(Tag)),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

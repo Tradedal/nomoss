@@ -11,6 +11,23 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String).annotate({
+  description:
+    "A list of compatible function runtimes. Used for filtering with ListLayers and ListLayerVersions.",
+});
+
+type ResourceInputAlternatives = "COPY" | "REFERENCE";
+
+const ResourceInputAlternatives = Schema.Literals([
+  "COPY",
+  "REFERENCE",
+]).annotate({
+  description:
+    "Specifies whether Lambda should copy the deployment package to its internal storage (COPY) or reference it directly from your S3 bucket (REFERENCE).",
+});
+
 interface Content {
   readonly S3ObjectVersion?: string;
   readonly S3Bucket:
@@ -21,7 +38,7 @@ interface Content {
       }>
     | string;
   readonly S3Key: string;
-  readonly S3ObjectStorageMode?: "COPY" | "REFERENCE";
+  readonly S3ObjectStorageMode?: ResourceInputAlternatives;
 }
 
 const Content = Schema.Struct({
@@ -57,19 +74,20 @@ const Content = Schema.Struct({
   S3Key: Schema.String.annotate({
     description: "The Amazon S3 key of the layer archive.",
   }),
-  S3ObjectStorageMode: Schema.optionalKey(
-    Schema.Literals(["COPY", "REFERENCE"]).annotate({
-      description:
-        "Specifies whether Lambda should copy the deployment package to its internal storage (COPY) or reference it directly from your S3 bucket (REFERENCE).",
-    }),
-  ),
+  S3ObjectStorageMode: Schema.optionalKey(ResourceInputAlternatives),
 }).annotate({ identifier: "Content" });
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_1 = Schema.Array(Schema.String).annotate({
+  description: "A list of compatible instruction set architectures.",
+});
 
 interface Content_1 {
   readonly S3ObjectVersion?: string;
   readonly S3Bucket: string;
   readonly S3Key: string;
-  readonly S3ObjectStorageMode?: "COPY" | "REFERENCE";
+  readonly S3ObjectStorageMode?: ResourceInputAlternatives;
 }
 
 const Content_1 = Schema.Struct({
@@ -85,21 +103,16 @@ const Content_1 = Schema.Struct({
   S3Key: Schema.String.annotate({
     description: "The Amazon S3 key of the layer archive.",
   }),
-  S3ObjectStorageMode: Schema.optionalKey(
-    Schema.Literals(["COPY", "REFERENCE"]).annotate({
-      description:
-        "Specifies whether Lambda should copy the deployment package to its internal storage (COPY) or reference it directly from your S3 bucket (REFERENCE).",
-    }),
-  ),
+  S3ObjectStorageMode: Schema.optionalKey(ResourceInputAlternatives),
 }).annotate({ identifier: "Content_1" });
 
 export interface AWSLayerVersionProps {
-  readonly CompatibleRuntimes?: ReadonlyArray<string>;
+  readonly CompatibleRuntimes?: ResourceInputItems;
   readonly LicenseInfo?: string;
   readonly Description?: string;
   readonly LayerName?: string;
   readonly Content: Content;
-  readonly CompatibleArchitectures?: ReadonlyArray<string>;
+  readonly CompatibleArchitectures?: ResourceInputItems_1;
 }
 
 export const AWSLayerVersionResourceSchema =
@@ -125,12 +138,7 @@ export const AWSLayerVersionResourceSchema =
 
 export const AWSLayerVersionPropsSchema = annotateResourceSchema(
   Schema.Struct({
-    CompatibleRuntimes: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        description:
-          "A list of compatible function runtimes. Used for filtering with ListLayers and ListLayerVersions.",
-      }),
-    ),
+    CompatibleRuntimes: Schema.optionalKey(ResourceInputItems),
     LicenseInfo: Schema.optionalKey(
       Schema.String.annotate({ description: "The layer's software license." }),
     ),
@@ -145,11 +153,7 @@ export const AWSLayerVersionPropsSchema = annotateResourceSchema(
       }),
     ),
     Content: Content,
-    CompatibleArchitectures: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        description: "A list of compatible instruction set architectures.",
-      }),
-    ),
+    CompatibleArchitectures: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSLayerVersionResourceSchema,
 );
@@ -163,21 +167,16 @@ export const AWSLayerVersionOutputsSchema = Schema.Struct({
 });
 
 export interface AWSLayerVersionRequest {
-  readonly CompatibleRuntimes?: ReadonlyArray<string>;
+  readonly CompatibleRuntimes?: ResourceInputItems;
   readonly LicenseInfo?: string;
   readonly Description?: string;
   readonly LayerName?: string;
   readonly Content: Content_1;
-  readonly CompatibleArchitectures?: ReadonlyArray<string>;
+  readonly CompatibleArchitectures?: ResourceInputItems_1;
 }
 
 export const AWSLayerVersionRequestSchema = Schema.Struct({
-  CompatibleRuntimes: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description:
-        "A list of compatible function runtimes. Used for filtering with ListLayers and ListLayerVersions.",
-    }),
-  ),
+  CompatibleRuntimes: Schema.optionalKey(ResourceInputItems),
   LicenseInfo: Schema.optionalKey(
     Schema.String.annotate({ description: "The layer's software license." }),
   ),
@@ -190,11 +189,7 @@ export const AWSLayerVersionRequestSchema = Schema.Struct({
     }),
   ),
   Content: Content_1,
-  CompatibleArchitectures: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description: "A list of compatible instruction set architectures.",
-    }),
-  ),
+  CompatibleArchitectures: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**

@@ -1,715 +1,364 @@
 import { AwsClient } from "@nomoss/aws";
-import { awsRestXmlOutput } from "@nomoss/aws/http-operation";
+import * as AwsXml from "@nomoss/aws/rest-xml-codecs";
 import * as Fx from "effect";
-import { Schema } from "effect";
 import { HttpApiSchema } from "effect/http-api";
-import { XMLBuilder } from "fast-xml-parser";
-import {
-  ActivateKeySigningKeyRequest,
-  ActivateKeySigningKeyResponse,
-  AssociateVPCWithHostedZoneRequest,
-  AssociateVPCWithHostedZoneResponse,
-  ChangeCidrCollectionRequest,
-  ChangeCidrCollectionResponse,
-  ChangeResourceRecordSetsRequest,
-  ChangeResourceRecordSetsResponse,
-  ChangeTagsForResourceRequest,
-  CidrBlockInUseException,
-  CidrCollectionAlreadyExistsException,
-  CidrCollectionInUseException,
-  CidrCollectionVersionMismatchException,
-  ConcurrentModification,
-  ConflictingDomainExists,
-  ConflictingTypes,
-  CreateCidrCollectionRequest,
-  CreateCidrCollectionResponse,
-  CreateHealthCheckRequest,
-  CreateHealthCheckResponse,
-  CreateHostedZoneRequest,
-  CreateHostedZoneResponse,
-  CreateKeySigningKeyRequest,
-  CreateKeySigningKeyResponse,
-  CreateQueryLoggingConfigRequest,
-  CreateQueryLoggingConfigResponse,
-  CreateReusableDelegationSetRequest,
-  CreateReusableDelegationSetResponse,
-  CreateTrafficPolicyInstanceRequest,
-  CreateTrafficPolicyInstanceResponse,
-  CreateTrafficPolicyRequest,
-  CreateTrafficPolicyResponse,
-  CreateTrafficPolicyVersionRequest,
-  CreateTrafficPolicyVersionResponse,
-  CreateVPCAssociationAuthorizationRequest,
-  CreateVPCAssociationAuthorizationResponse,
-  DeactivateKeySigningKeyRequest,
-  DeactivateKeySigningKeyResponse,
-  DelegationSetAlreadyCreated,
-  DelegationSetAlreadyReusable,
-  DelegationSetInUse,
-  DelegationSetNotAvailable,
-  DelegationSetNotReusable,
-  DeleteCidrCollectionRequest,
-  DeleteHealthCheckRequest,
-  DeleteHostedZoneRequest,
-  DeleteHostedZoneResponse,
-  DeleteKeySigningKeyRequest,
-  DeleteKeySigningKeyResponse,
-  DeleteQueryLoggingConfigRequest,
-  DeleteReusableDelegationSetRequest,
-  DeleteTrafficPolicyInstanceRequest,
-  DeleteTrafficPolicyRequest,
-  DeleteVPCAssociationAuthorizationRequest,
-  DisableHostedZoneDNSSECRequest,
-  DisableHostedZoneDNSSECResponse,
-  DisassociateVPCFromHostedZoneRequest,
-  DisassociateVPCFromHostedZoneResponse,
-  DNSSECNotFound,
-  EnableHostedZoneDNSSECRequest,
-  EnableHostedZoneDNSSECResponse,
-  GetAccountLimitRequest,
-  GetAccountLimitResponse,
-  GetChangeRequest,
-  GetChangeResponse,
-  GetCheckerIpRangesRequest,
-  GetCheckerIpRangesResponse,
-  GetDNSSECRequest,
-  GetDNSSECResponse,
-  GetGeoLocationRequest,
-  GetGeoLocationResponse,
-  GetHealthCheckCountRequest,
-  GetHealthCheckCountResponse,
-  GetHealthCheckLastFailureReasonRequest,
-  GetHealthCheckLastFailureReasonResponse,
-  GetHealthCheckRequest,
-  GetHealthCheckResponse,
-  GetHealthCheckStatusRequest,
-  GetHealthCheckStatusResponse,
-  GetHostedZoneCountRequest,
-  GetHostedZoneCountResponse,
-  GetHostedZoneLimitRequest,
-  GetHostedZoneLimitResponse,
-  GetHostedZoneRequest,
-  GetHostedZoneResponse,
-  GetQueryLoggingConfigRequest,
-  GetQueryLoggingConfigResponse,
-  GetReusableDelegationSetLimitRequest,
-  GetReusableDelegationSetLimitResponse,
-  GetReusableDelegationSetRequest,
-  GetReusableDelegationSetResponse,
-  GetTrafficPolicyInstanceCountRequest,
-  GetTrafficPolicyInstanceCountResponse,
-  GetTrafficPolicyInstanceRequest,
-  GetTrafficPolicyInstanceResponse,
-  GetTrafficPolicyRequest,
-  GetTrafficPolicyResponse,
-  HealthCheckAlreadyExists,
-  HealthCheckInUse,
-  HealthCheckVersionMismatch,
-  HostedZoneAlreadyExists,
-  HostedZoneNotEmpty,
-  HostedZoneNotFound,
-  HostedZoneNotPrivate,
-  HostedZonePartiallyDelegated,
-  IncompatibleVersion,
-  InsufficientCloudWatchLogsResourcePolicy,
-  InvalidArgument,
-  InvalidChangeBatch,
-  InvalidDomainName,
-  InvalidInput,
-  InvalidKeySigningKeyName,
-  InvalidKeySigningKeyStatus,
-  InvalidKMSArn,
-  InvalidPaginationToken,
-  InvalidSigningStatus,
-  InvalidTrafficPolicyDocument,
-  InvalidVPCId,
-  KeySigningKeyAlreadyExists,
-  KeySigningKeyInParentDSRecord,
-  KeySigningKeyInUse,
-  KeySigningKeyWithActiveStatusNotFound,
-  LastVPCAssociation,
-  LimitsExceeded,
-  ListCidrBlocksRequest,
-  ListCidrBlocksResponse,
-  ListCidrCollectionsRequest,
-  ListCidrCollectionsResponse,
-  ListCidrLocationsRequest,
-  ListCidrLocationsResponse,
-  ListGeoLocationsRequest,
-  ListGeoLocationsResponse,
-  ListHealthChecksRequest,
-  ListHealthChecksResponse,
-  ListHostedZonesByNameRequest,
-  ListHostedZonesByNameResponse,
-  ListHostedZonesByVPCRequest,
-  ListHostedZonesByVPCResponse,
-  ListHostedZonesRequest,
-  ListHostedZonesResponse,
-  ListQueryLoggingConfigsRequest,
-  ListQueryLoggingConfigsResponse,
-  ListResourceRecordSetsRequest,
-  ListResourceRecordSetsResponse,
-  ListReusableDelegationSetsRequest,
-  ListReusableDelegationSetsResponse,
-  ListTagsForResourceRequest,
-  ListTagsForResourceResponse,
-  ListTagsForResourcesRequest,
-  ListTagsForResourcesResponse,
-  ListTrafficPoliciesRequest,
-  ListTrafficPoliciesResponse,
-  ListTrafficPolicyInstancesByHostedZoneRequest,
-  ListTrafficPolicyInstancesByHostedZoneResponse,
-  ListTrafficPolicyInstancesByPolicyRequest,
-  ListTrafficPolicyInstancesByPolicyResponse,
-  ListTrafficPolicyInstancesRequest,
-  ListTrafficPolicyInstancesResponse,
-  ListTrafficPolicyVersionsRequest,
-  ListTrafficPolicyVersionsResponse,
-  ListVPCAssociationAuthorizationsRequest,
-  ListVPCAssociationAuthorizationsResponse,
-  NoSuchChange,
-  NoSuchCidrCollectionException,
-  NoSuchCidrLocationException,
-  NoSuchCloudWatchLogsLogGroup,
-  NoSuchDelegationSet,
-  NoSuchGeoLocation,
-  NoSuchHealthCheck,
-  NoSuchHostedZone,
-  NoSuchKeySigningKey,
-  NoSuchQueryLoggingConfig,
-  NoSuchTrafficPolicy,
-  NoSuchTrafficPolicyInstance,
-  NotAuthorizedException,
-  PriorRequestNotComplete,
-  PublicZoneVPCAssociation,
-  QueryLoggingConfigAlreadyExists,
-  TestDNSAnswerRequest,
-  TestDNSAnswerResponse,
-  ThrottlingException,
-  TooManyHealthChecks,
-  TooManyHostedZones,
-  TooManyKeySigningKeys,
-  TooManyTrafficPolicies,
-  TooManyTrafficPolicyInstances,
-  TooManyTrafficPolicyVersionsForCurrentPolicy,
-  TooManyVPCAssociationAuthorizations,
-  TrafficPolicyAlreadyExists,
-  TrafficPolicyInstanceAlreadyExists,
-  TrafficPolicyInUse,
-  UpdateHealthCheckRequest,
-  UpdateHealthCheckResponse,
-  UpdateHostedZoneCommentRequest,
-  UpdateHostedZoneCommentResponse,
-  UpdateHostedZoneFeaturesRequest,
-  UpdateTrafficPolicyCommentRequest,
-  UpdateTrafficPolicyCommentResponse,
-  UpdateTrafficPolicyInstanceRequest,
-  UpdateTrafficPolicyInstanceResponse,
-  VPCAssociationAuthorizationNotFound,
-  VPCAssociationNotFound,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 import { route53Service } from "./service.js";
 
 const route53Errors = {
   ConcurrentModification: {
     name: "ConcurrentModification",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ConcurrentModification,
+    schema: Schemas.ConcurrentModification,
   },
   InvalidInput: {
     name: "InvalidInput",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidInput,
+    schema: Schemas.InvalidInput,
   },
   InvalidKeySigningKeyStatus: {
     name: "InvalidKeySigningKeyStatus",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidKeySigningKeyStatus,
+    schema: Schemas.InvalidKeySigningKeyStatus,
   },
   InvalidKMSArn: {
     name: "InvalidKMSArn",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidKMSArn,
+    schema: Schemas.InvalidKMSArn,
   },
   InvalidSigningStatus: {
     name: "InvalidSigningStatus",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidSigningStatus,
+    schema: Schemas.InvalidSigningStatus,
   },
   NoSuchKeySigningKey: {
     name: "NoSuchKeySigningKey",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchKeySigningKey,
+    schema: Schemas.NoSuchKeySigningKey,
   },
   ConflictingDomainExists: {
     name: "ConflictingDomainExists",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ConflictingDomainExists,
+    schema: Schemas.ConflictingDomainExists,
   },
   InvalidVPCId: {
     name: "InvalidVPCId",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidVPCId,
+    schema: Schemas.InvalidVPCId,
   },
   LimitsExceeded: {
     name: "LimitsExceeded",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: LimitsExceeded,
+    schema: Schemas.LimitsExceeded,
   },
   NoSuchHostedZone: {
     name: "NoSuchHostedZone",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchHostedZone,
+    schema: Schemas.NoSuchHostedZone,
   },
   NotAuthorizedException: {
     name: "NotAuthorizedException",
-    fault: "client",
-    httpStatus: 401,
     retryable: null,
-    schema: NotAuthorizedException,
+    schema: Schemas.NotAuthorizedException,
   },
   PriorRequestNotComplete: {
     name: "PriorRequestNotComplete",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: PriorRequestNotComplete,
+    schema: Schemas.PriorRequestNotComplete,
   },
   PublicZoneVPCAssociation: {
     name: "PublicZoneVPCAssociation",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: PublicZoneVPCAssociation,
+    schema: Schemas.PublicZoneVPCAssociation,
   },
   CidrBlockInUseException: {
     name: "CidrBlockInUseException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CidrBlockInUseException,
+    schema: Schemas.CidrBlockInUseException,
   },
   CidrCollectionVersionMismatchException: {
     name: "CidrCollectionVersionMismatchException",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: CidrCollectionVersionMismatchException,
+    schema: Schemas.CidrCollectionVersionMismatchException,
   },
   NoSuchCidrCollectionException: {
     name: "NoSuchCidrCollectionException",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchCidrCollectionException,
+    schema: Schemas.NoSuchCidrCollectionException,
   },
   InvalidChangeBatch: {
     name: "InvalidChangeBatch",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidChangeBatch,
+    schema: Schemas.InvalidChangeBatch,
   },
   NoSuchHealthCheck: {
     name: "NoSuchHealthCheck",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchHealthCheck,
+    schema: Schemas.NoSuchHealthCheck,
   },
   ThrottlingException: {
     name: "ThrottlingException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ThrottlingException,
+    schema: Schemas.ThrottlingException,
   },
   CidrCollectionAlreadyExistsException: {
     name: "CidrCollectionAlreadyExistsException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CidrCollectionAlreadyExistsException,
+    schema: Schemas.CidrCollectionAlreadyExistsException,
   },
   HealthCheckAlreadyExists: {
     name: "HealthCheckAlreadyExists",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: HealthCheckAlreadyExists,
+    schema: Schemas.HealthCheckAlreadyExists,
   },
   TooManyHealthChecks: {
     name: "TooManyHealthChecks",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyHealthChecks,
+    schema: Schemas.TooManyHealthChecks,
   },
   DelegationSetNotAvailable: {
     name: "DelegationSetNotAvailable",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: DelegationSetNotAvailable,
+    schema: Schemas.DelegationSetNotAvailable,
   },
   DelegationSetNotReusable: {
     name: "DelegationSetNotReusable",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: DelegationSetNotReusable,
+    schema: Schemas.DelegationSetNotReusable,
   },
   HostedZoneAlreadyExists: {
     name: "HostedZoneAlreadyExists",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: HostedZoneAlreadyExists,
+    schema: Schemas.HostedZoneAlreadyExists,
   },
   InvalidDomainName: {
     name: "InvalidDomainName",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidDomainName,
+    schema: Schemas.InvalidDomainName,
   },
   NoSuchDelegationSet: {
     name: "NoSuchDelegationSet",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: NoSuchDelegationSet,
+    schema: Schemas.NoSuchDelegationSet,
   },
   TooManyHostedZones: {
     name: "TooManyHostedZones",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyHostedZones,
+    schema: Schemas.TooManyHostedZones,
   },
   InvalidArgument: {
     name: "InvalidArgument",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidArgument,
+    schema: Schemas.InvalidArgument,
   },
   InvalidKeySigningKeyName: {
     name: "InvalidKeySigningKeyName",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidKeySigningKeyName,
+    schema: Schemas.InvalidKeySigningKeyName,
   },
   KeySigningKeyAlreadyExists: {
     name: "KeySigningKeyAlreadyExists",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: KeySigningKeyAlreadyExists,
+    schema: Schemas.KeySigningKeyAlreadyExists,
   },
   TooManyKeySigningKeys: {
     name: "TooManyKeySigningKeys",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyKeySigningKeys,
+    schema: Schemas.TooManyKeySigningKeys,
   },
   InsufficientCloudWatchLogsResourcePolicy: {
     name: "InsufficientCloudWatchLogsResourcePolicy",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InsufficientCloudWatchLogsResourcePolicy,
+    schema: Schemas.InsufficientCloudWatchLogsResourcePolicy,
   },
   NoSuchCloudWatchLogsLogGroup: {
     name: "NoSuchCloudWatchLogsLogGroup",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchCloudWatchLogsLogGroup,
+    schema: Schemas.NoSuchCloudWatchLogsLogGroup,
   },
   QueryLoggingConfigAlreadyExists: {
     name: "QueryLoggingConfigAlreadyExists",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: QueryLoggingConfigAlreadyExists,
+    schema: Schemas.QueryLoggingConfigAlreadyExists,
   },
   DelegationSetAlreadyCreated: {
     name: "DelegationSetAlreadyCreated",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: DelegationSetAlreadyCreated,
+    schema: Schemas.DelegationSetAlreadyCreated,
   },
   DelegationSetAlreadyReusable: {
     name: "DelegationSetAlreadyReusable",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: DelegationSetAlreadyReusable,
+    schema: Schemas.DelegationSetAlreadyReusable,
   },
   HostedZoneNotFound: {
     name: "HostedZoneNotFound",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: HostedZoneNotFound,
+    schema: Schemas.HostedZoneNotFound,
   },
   InvalidTrafficPolicyDocument: {
     name: "InvalidTrafficPolicyDocument",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidTrafficPolicyDocument,
+    schema: Schemas.InvalidTrafficPolicyDocument,
   },
   TooManyTrafficPolicies: {
     name: "TooManyTrafficPolicies",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyTrafficPolicies,
+    schema: Schemas.TooManyTrafficPolicies,
   },
   TrafficPolicyAlreadyExists: {
     name: "TrafficPolicyAlreadyExists",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: TrafficPolicyAlreadyExists,
+    schema: Schemas.TrafficPolicyAlreadyExists,
   },
   NoSuchTrafficPolicy: {
     name: "NoSuchTrafficPolicy",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchTrafficPolicy,
+    schema: Schemas.NoSuchTrafficPolicy,
   },
   TooManyTrafficPolicyInstances: {
     name: "TooManyTrafficPolicyInstances",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyTrafficPolicyInstances,
+    schema: Schemas.TooManyTrafficPolicyInstances,
   },
   TrafficPolicyInstanceAlreadyExists: {
     name: "TrafficPolicyInstanceAlreadyExists",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: TrafficPolicyInstanceAlreadyExists,
+    schema: Schemas.TrafficPolicyInstanceAlreadyExists,
   },
   TooManyTrafficPolicyVersionsForCurrentPolicy: {
     name: "TooManyTrafficPolicyVersionsForCurrentPolicy",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyTrafficPolicyVersionsForCurrentPolicy,
+    schema: Schemas.TooManyTrafficPolicyVersionsForCurrentPolicy,
   },
   TooManyVPCAssociationAuthorizations: {
     name: "TooManyVPCAssociationAuthorizations",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TooManyVPCAssociationAuthorizations,
+    schema: Schemas.TooManyVPCAssociationAuthorizations,
   },
   KeySigningKeyInParentDSRecord: {
     name: "KeySigningKeyInParentDSRecord",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KeySigningKeyInParentDSRecord,
+    schema: Schemas.KeySigningKeyInParentDSRecord,
   },
   KeySigningKeyInUse: {
     name: "KeySigningKeyInUse",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KeySigningKeyInUse,
+    schema: Schemas.KeySigningKeyInUse,
   },
   CidrCollectionInUseException: {
     name: "CidrCollectionInUseException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CidrCollectionInUseException,
+    schema: Schemas.CidrCollectionInUseException,
   },
   HealthCheckInUse: {
     name: "HealthCheckInUse",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: HealthCheckInUse,
+    schema: Schemas.HealthCheckInUse,
   },
   HostedZoneNotEmpty: {
     name: "HostedZoneNotEmpty",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: HostedZoneNotEmpty,
+    schema: Schemas.HostedZoneNotEmpty,
   },
   NoSuchQueryLoggingConfig: {
     name: "NoSuchQueryLoggingConfig",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchQueryLoggingConfig,
+    schema: Schemas.NoSuchQueryLoggingConfig,
   },
   DelegationSetInUse: {
     name: "DelegationSetInUse",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: DelegationSetInUse,
+    schema: Schemas.DelegationSetInUse,
   },
   TrafficPolicyInUse: {
     name: "TrafficPolicyInUse",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TrafficPolicyInUse,
+    schema: Schemas.TrafficPolicyInUse,
   },
   NoSuchTrafficPolicyInstance: {
     name: "NoSuchTrafficPolicyInstance",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchTrafficPolicyInstance,
+    schema: Schemas.NoSuchTrafficPolicyInstance,
   },
   VPCAssociationAuthorizationNotFound: {
     name: "VPCAssociationAuthorizationNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: VPCAssociationAuthorizationNotFound,
+    schema: Schemas.VPCAssociationAuthorizationNotFound,
   },
   DNSSECNotFound: {
     name: "DNSSECNotFound",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: DNSSECNotFound,
+    schema: Schemas.DNSSECNotFound,
   },
   LastVPCAssociation: {
     name: "LastVPCAssociation",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: LastVPCAssociation,
+    schema: Schemas.LastVPCAssociation,
   },
   VPCAssociationNotFound: {
     name: "VPCAssociationNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: VPCAssociationNotFound,
+    schema: Schemas.VPCAssociationNotFound,
   },
   HostedZonePartiallyDelegated: {
     name: "HostedZonePartiallyDelegated",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: HostedZonePartiallyDelegated,
+    schema: Schemas.HostedZonePartiallyDelegated,
   },
   KeySigningKeyWithActiveStatusNotFound: {
     name: "KeySigningKeyWithActiveStatusNotFound",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KeySigningKeyWithActiveStatusNotFound,
+    schema: Schemas.KeySigningKeyWithActiveStatusNotFound,
   },
   NoSuchChange: {
     name: "NoSuchChange",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchChange,
+    schema: Schemas.NoSuchChange,
   },
   NoSuchGeoLocation: {
     name: "NoSuchGeoLocation",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchGeoLocation,
+    schema: Schemas.NoSuchGeoLocation,
   },
   IncompatibleVersion: {
     name: "IncompatibleVersion",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: IncompatibleVersion,
+    schema: Schemas.IncompatibleVersion,
   },
   HostedZoneNotPrivate: {
     name: "HostedZoneNotPrivate",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: HostedZoneNotPrivate,
+    schema: Schemas.HostedZoneNotPrivate,
   },
   NoSuchCidrLocationException: {
     name: "NoSuchCidrLocationException",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: NoSuchCidrLocationException,
+    schema: Schemas.NoSuchCidrLocationException,
   },
   InvalidPaginationToken: {
     name: "InvalidPaginationToken",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidPaginationToken,
+    schema: Schemas.InvalidPaginationToken,
   },
   HealthCheckVersionMismatch: {
     name: "HealthCheckVersionMismatch",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: HealthCheckVersionMismatch,
+    schema: Schemas.HealthCheckVersionMismatch,
   },
   ConflictingTypes: {
     name: "ConflictingTypes",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ConflictingTypes,
+    schema: Schemas.ConflictingTypes,
   },
 };
-
-const xmlRequestWriter = new XMLBuilder({
-  ignoreAttributes: false,
-  attributeNamePrefix: "@_",
-});
 
 const activateKeySigningKeyOperation = {
   name: "ActivateKeySigningKey",
   method: "POST",
   path: "/2013-04-01/keysigningkey/:HostedZoneId/:Name/activate",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ActivateKeySigningKeyRequest.mapFields(
+    params: Schemas.ActivateKeySigningKeyRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId", "Name"]),
     ),
   },
@@ -717,23 +366,11 @@ const activateKeySigningKeyOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ActivateKeySigningKeyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ActivateKeySigningKeyResponse: ActivateKeySigningKeyResponse,
-    }).pipe(
-      Schema.decodeTo(
-        ActivateKeySigningKeyResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ActivateKeySigningKeyResponse: content }) => content,
-          encode: (content) => ({
-            ActivateKeySigningKeyResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ActivateKeySigningKeyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ActivateKeySigningKeyResponse",
+    Schemas.ActivateKeySigningKeyResponse,
   ),
   errors: [
     route53Errors.ConcurrentModification,
@@ -749,75 +386,33 @@ const associateVPCWithHostedZoneOperation = {
   name: "AssociateVPCWithHostedZone",
   method: "POST",
   path: "/2013-04-01/hostedzone/:HostedZoneId/associatevpc",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: AssociateVPCWithHostedZoneRequest.mapFields(
+    params: Schemas.AssociateVPCWithHostedZoneRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
-    payload: AssociateVPCWithHostedZoneRequest.mapFields(
-      Fx.Struct.pick(["Comment", "VPC"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              AssociateVPCWithHostedZoneRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                VPC: {
-                  VPCRegion: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.VPC.VPCRegion),
-                      (_field) => _field,
-                    ),
-                  ),
-                  VPCId: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.VPC.VPCId),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-                Comment: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Comment),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.AssociateVPCWithHostedZoneRequest.mapFields(
+        Fx.Struct.pick(["Comment", "VPC"]),
       ),
+      Schemas.AssociateVPCWithHostedZoneRequest.xmlFields(["Comment", "VPC"]),
+      {
+        name: "AssociateVPCWithHostedZoneRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: AssociateVPCWithHostedZoneRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      AssociateVPCWithHostedZoneResponse: AssociateVPCWithHostedZoneResponse,
-    }).pipe(
-      Schema.decodeTo(
-        AssociateVPCWithHostedZoneResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ AssociateVPCWithHostedZoneResponse: content }) => content,
-          encode: (content) => ({
-            AssociateVPCWithHostedZoneResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.AssociateVPCWithHostedZoneRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "AssociateVPCWithHostedZoneResponse",
+    Schemas.AssociateVPCWithHostedZoneResponse,
   ),
   errors: [
     route53Errors.ConflictingDomainExists,
@@ -835,68 +430,36 @@ const changeCidrCollectionOperation = {
   name: "ChangeCidrCollection",
   method: "POST",
   path: "/2013-04-01/cidrcollection/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ChangeCidrCollectionRequest.mapFields(Fx.Struct.pick(["Id"])),
-    payload: ChangeCidrCollectionRequest.mapFields(
-      Fx.Struct.pick(["Changes", "CollectionVersion"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              ChangeCidrCollectionRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                CollectionVersion: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.CollectionVersion),
-                    (_field) => _field,
-                  ),
-                ),
-                Changes: {
-                  member: Fx.Array.map(value.Changes, (item) => ({
-                    LocationName: item.LocationName,
-                    Action: item.Action,
-                    CidrList: {
-                      Cidr: Fx.Array.map(item.CidrList, (item) => item),
-                    },
-                  })),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    params: Schemas.ChangeCidrCollectionRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.ChangeCidrCollectionRequest.mapFields(
+        Fx.Struct.pick(["Changes", "CollectionVersion"]),
       ),
+      Schemas.ChangeCidrCollectionRequest.xmlFields([
+        "Changes",
+        "CollectionVersion",
+      ]),
+      {
+        name: "ChangeCidrCollectionRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: ChangeCidrCollectionRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ChangeCidrCollectionResponse: ChangeCidrCollectionResponse,
-    }).pipe(
-      Schema.decodeTo(
-        ChangeCidrCollectionResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ChangeCidrCollectionResponse: content }) => content,
-          encode: (content) => ({
-            ChangeCidrCollectionResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ChangeCidrCollectionRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ChangeCidrCollectionResponse",
+    Schemas.ChangeCidrCollectionResponse,
   ),
   errors: [
     route53Errors.CidrBlockInUseException,
@@ -912,240 +475,33 @@ const changeResourceRecordSetsOperation = {
   name: "ChangeResourceRecordSets",
   method: "POST",
   path: "/2013-04-01/hostedzone/:HostedZoneId/rrset",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ChangeResourceRecordSetsRequest.mapFields(
+    params: Schemas.ChangeResourceRecordSetsRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
-    payload: ChangeResourceRecordSetsRequest.mapFields(
-      Fx.Struct.pick(["ChangeBatch"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              ChangeResourceRecordSetsRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                ChangeBatch: {
-                  Comment: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.ChangeBatch.Comment),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Changes: {
-                    Change: Fx.Array.map(value.ChangeBatch.Changes, (item) => ({
-                      Action: item.Action,
-                      ResourceRecordSet: {
-                        Name: item.ResourceRecordSet.Name,
-                        Type: item.ResourceRecordSet.Type,
-                        SetIdentifier: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.SetIdentifier,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Weight: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.Weight,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Region: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.Region,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        GeoLocation: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.GeoLocation,
-                            ),
-                            (_field) => ({
-                              ContinentCode: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.ContinentCode,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              CountryCode: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.CountryCode),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              SubdivisionCode: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.SubdivisionCode,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                        Failover: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.Failover,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        MultiValueAnswer: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.MultiValueAnswer,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        TTL: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.TTL,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        ResourceRecords: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.ResourceRecords,
-                            ),
-                            (_field) => ({
-                              ResourceRecord: Fx.Array.map(_field, (item) => ({
-                                Value: item.Value,
-                              })),
-                            }),
-                          ),
-                        ),
-                        AliasTarget: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.AliasTarget,
-                            ),
-                            (_field) => ({
-                              HostedZoneId: _field.HostedZoneId,
-                              DNSName: _field.DNSName,
-                              EvaluateTargetHealth: _field.EvaluateTargetHealth,
-                            }),
-                          ),
-                        ),
-                        HealthCheckId: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.HealthCheckId,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        TrafficPolicyInstanceId: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.TrafficPolicyInstanceId,
-                            ),
-                            (_field) => _field,
-                          ),
-                        ),
-                        CidrRoutingConfig: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.CidrRoutingConfig,
-                            ),
-                            (_field) => ({
-                              CollectionId: _field.CollectionId,
-                              LocationName: _field.LocationName,
-                            }),
-                          ),
-                        ),
-                        GeoProximityLocation: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(
-                              item.ResourceRecordSet.GeoProximityLocation,
-                            ),
-                            (_field) => ({
-                              AWSRegion: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.AWSRegion),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              LocalZoneGroup: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(
-                                    _field.LocalZoneGroup,
-                                  ),
-                                  (_field) => _field,
-                                ),
-                              ),
-                              Coordinates: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Coordinates),
-                                  (_field) => ({
-                                    Latitude: _field.Latitude,
-                                    Longitude: _field.Longitude,
-                                  }),
-                                ),
-                              ),
-                              Bias: Fx.Option.getOrUndefined(
-                                Fx.Option.map(
-                                  Fx.Option.fromUndefinedOr(_field.Bias),
-                                  (_field) => _field,
-                                ),
-                              ),
-                            }),
-                          ),
-                        ),
-                      },
-                    })),
-                  },
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.ChangeResourceRecordSetsRequest.mapFields(
+        Fx.Struct.pick(["ChangeBatch"]),
       ),
+      Schemas.ChangeResourceRecordSetsRequest.xmlFields(["ChangeBatch"]),
+      {
+        name: "ChangeResourceRecordSetsRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: ChangeResourceRecordSetsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ChangeResourceRecordSetsResponse: ChangeResourceRecordSetsResponse,
-    }).pipe(
-      Schema.decodeTo(
-        ChangeResourceRecordSetsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ChangeResourceRecordSetsResponse: content }) => content,
-          encode: (content) => ({
-            ChangeResourceRecordSetsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ChangeResourceRecordSetsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ChangeResourceRecordSetsResponse",
+    Schemas.ChangeResourceRecordSetsResponse,
   ),
   errors: [
     route53Errors.InvalidChangeBatch,
@@ -1160,68 +516,33 @@ const changeTagsForResourceOperation = {
   name: "ChangeTagsForResource",
   method: "POST",
   path: "/2013-04-01/tags/:ResourceType/:ResourceId",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ChangeTagsForResourceRequest.mapFields(
+    params: Schemas.ChangeTagsForResourceRequest.mapFields(
       Fx.Struct.pick(["ResourceId", "ResourceType"]),
     ),
-    payload: ChangeTagsForResourceRequest.mapFields(
-      Fx.Struct.pick(["RemoveTagKeys", "AddTags"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              ChangeTagsForResourceRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                AddTags: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.AddTags),
-                    (_field) => ({
-                      Tag: Fx.Array.map(_field, (item) => ({
-                        Key: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Key),
-                            (_field) => _field,
-                          ),
-                        ),
-                        Value: Fx.Option.getOrUndefined(
-                          Fx.Option.map(
-                            Fx.Option.fromUndefinedOr(item.Value),
-                            (_field) => _field,
-                          ),
-                        ),
-                      })),
-                    }),
-                  ),
-                ),
-                RemoveTagKeys: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.RemoveTagKeys),
-                    (_field) => ({ Key: Fx.Array.map(_field, (item) => item) }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.ChangeTagsForResourceRequest.mapFields(
+        Fx.Struct.pick(["RemoveTagKeys", "AddTags"]),
       ),
+      Schemas.ChangeTagsForResourceRequest.xmlFields([
+        "RemoveTagKeys",
+        "AddTags",
+      ]),
+      {
+        name: "ChangeTagsForResourceRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: ChangeTagsForResourceRequest,
+  input: Schemas.ChangeTagsForResourceRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.InvalidInput,
@@ -1236,105 +557,40 @@ const createCidrCollectionOperation = {
   name: "CreateCidrCollection",
   method: "POST",
   path: "/2013-04-01/cidrcollection",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateCidrCollectionRequest.mapFields(
-      Fx.Struct.pick(["CallerReference", "Name"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateCidrCollectionRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                Name: value.Name,
-                CallerReference: value.CallerReference,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateCidrCollectionRequest.mapFields(
+        Fx.Struct.pick(["CallerReference", "Name"]),
       ),
+      Schemas.CreateCidrCollectionRequest.xmlFields([
+        "CallerReference",
+        "Name",
+      ]),
+      {
+        name: "CreateCidrCollectionRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateCidrCollectionRequest,
-  output: CreateCidrCollectionResponse.pipe(
+  input: Schemas.CreateCidrCollectionRequest,
+  output: Schemas.CreateCidrCollectionResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateCidrCollectionResponse: Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(
-                    CreateCidrCollectionResponse.mapFields(
-                      Fx.Struct.pick(["Collection"]),
-                    ),
-                  ),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              CreateCidrCollectionResponse.mapFields(
-                Fx.Struct.pick(["Collection"]),
-              ).mapFields(
-                Fx.Struct.evolve({
-                  Collection: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.mapFields(
-                          Fx.Struct.evolve({
-                            Version: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                }),
-              ),
-            ]),
-          }).pipe(
-            Schema.decodeTo(
-              CreateCidrCollectionResponse.mapFields(
-                Fx.Struct.pick(["Collection"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateCidrCollectionResponse: content }) => content,
-                encode: (content) => ({
-                  CreateCidrCollectionResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateCidrCollectionResponse",
+          Schemas.CreateCidrCollectionResponse.xmlFields(["Collection"]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateCidrCollectionResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateCidrCollectionResponse.fields.Location,
           ),
         },
       },
@@ -1367,376 +623,40 @@ const createHealthCheckOperation = {
   name: "CreateHealthCheck",
   method: "POST",
   path: "/2013-04-01/healthcheck",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateHealthCheckRequest.mapFields(
-      Fx.Struct.pick(["CallerReference", "HealthCheckConfig"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateHealthCheckRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                CallerReference: value.CallerReference,
-                HealthCheckConfig: {
-                  IPAddress: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.IPAddress,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Port: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.HealthCheckConfig.Port),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Type: value.HealthCheckConfig.Type,
-                  ResourcePath: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.ResourcePath,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  FullyQualifiedDomainName: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.FullyQualifiedDomainName,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  SearchString: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.SearchString,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  RequestInterval: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.RequestInterval,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  FailureThreshold: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.FailureThreshold,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  MeasureLatency: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.MeasureLatency,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Inverted: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.Inverted,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Disabled: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.Disabled,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  HealthThreshold: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.HealthThreshold,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  ChildHealthChecks: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.ChildHealthChecks,
-                      ),
-                      (_field) => ({
-                        ChildHealthCheck: Fx.Array.map(_field, (item) => item),
-                      }),
-                    ),
-                  ),
-                  EnableSNI: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.EnableSNI,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  Regions: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.Regions,
-                      ),
-                      (_field) => ({
-                        Region: Fx.Array.map(_field, (item) => item),
-                      }),
-                    ),
-                  ),
-                  AlarmIdentifier: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.AlarmIdentifier,
-                      ),
-                      (_field) => ({
-                        Region: _field.Region,
-                        Name: _field.Name,
-                      }),
-                    ),
-                  ),
-                  InsufficientDataHealthStatus: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.InsufficientDataHealthStatus,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                  RoutingControlArn: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(
-                        value.HealthCheckConfig.RoutingControlArn,
-                      ),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateHealthCheckRequest.mapFields(
+        Fx.Struct.pick(["CallerReference", "HealthCheckConfig"]),
       ),
+      Schemas.CreateHealthCheckRequest.xmlFields([
+        "CallerReference",
+        "HealthCheckConfig",
+      ]),
+      {
+        name: "CreateHealthCheckRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateHealthCheckRequest,
-  output: CreateHealthCheckResponse.pipe(
+  input: Schemas.CreateHealthCheckRequest,
+  output: Schemas.CreateHealthCheckResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateHealthCheckResponse: CreateHealthCheckResponse.mapFields(
-              Fx.Struct.pick(["HealthCheck"]),
-            ).mapFields(
-              Fx.Struct.evolve({
-                HealthCheck: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      LinkedService: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                      HealthCheckConfig: (field) =>
-                        field.mapFields(
-                          Fx.Struct.evolve({
-                            Port: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            RequestInterval: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            FailureThreshold: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            MeasureLatency: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            Inverted: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            Disabled: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            HealthThreshold: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            ChildHealthChecks: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Struct({
-                                    ChildHealthCheck: Schema.ArrayEnsure(
-                                      field.schema.value,
-                                    ),
-                                  }).pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: ({
-                                          ChildHealthCheck: content,
-                                        }) => content,
-                                        encode: (content) => ({
-                                          ChildHealthCheck: content,
-                                        }),
-                                      }),
-                                    ),
-                                  ),
-                                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                    Schema.decodeTo(
-                                      Schema.Tuple([]),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => [] as const,
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                ]),
-                              ),
-                            EnableSNI: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            Regions: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Struct({
-                                    Region: Schema.ArrayEnsure(
-                                      field.schema.value,
-                                    ),
-                                  }).pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: ({ Region: content }) =>
-                                          content,
-                                        encode: (content) => ({
-                                          Region: content,
-                                        }),
-                                      }),
-                                    ),
-                                  ),
-                                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                    Schema.decodeTo(
-                                      Schema.Tuple([]),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => [] as const,
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                      HealthCheckVersion: (field) =>
-                        Schema.toCodecStringTree(field),
-                      CloudWatchAlarmConfiguration: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              EvaluationPeriods: (field) =>
-                                Schema.toCodecStringTree(field),
-                              Threshold: (field) =>
-                                Schema.toCodecStringTree(field),
-                              Period: (field) =>
-                                Schema.toCodecStringTree(field),
-                              Dimensions: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Struct({
-                                      Dimension: Schema.ArrayEnsure(
-                                        field.schema.value,
-                                      ),
-                                    }).pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: ({ Dimension: content }) =>
-                                            content,
-                                          encode: (content) => ({
-                                            Dimension: content,
-                                          }),
-                                        }),
-                                      ),
-                                    ),
-                                    Schema.Trim.check(
-                                      Schema.isMaxLength(0),
-                                    ).pipe(
-                                      Schema.decodeTo(
-                                        Schema.Tuple([]),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => [] as const,
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ),
-                    }),
-                  ),
-              }),
-            ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateHealthCheckResponse.mapFields(
-                Fx.Struct.pick(["HealthCheck"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateHealthCheckResponse: content }) => content,
-                encode: (content) => ({
-                  CreateHealthCheckResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateHealthCheckResponse",
+          Schemas.CreateHealthCheckResponse.xmlFields(["HealthCheck"]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateHealthCheckResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateHealthCheckResponse.fields.Location,
           ),
         },
       },
@@ -1768,252 +688,54 @@ const createHostedZoneOperation = {
   name: "CreateHostedZone",
   method: "POST",
   path: "/2013-04-01/hostedzone",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateHostedZoneRequest.mapFields(
-      Fx.Struct.pick([
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateHostedZoneRequest.mapFields(
+        Fx.Struct.pick([
+          "DelegationSetId",
+          "VPC",
+          "CallerReference",
+          "HostedZoneConfig",
+          "Name",
+        ]),
+      ),
+      Schemas.CreateHostedZoneRequest.xmlFields([
         "DelegationSetId",
         "VPC",
         "CallerReference",
         "HostedZoneConfig",
         "Name",
       ]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateHostedZoneRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                Name: value.Name,
-                VPC: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.VPC),
-                    (_field) => ({
-                      VPCRegion: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.VPCRegion),
-                          (_field) => _field,
-                        ),
-                      ),
-                      VPCId: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.VPCId),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                CallerReference: value.CallerReference,
-                HostedZoneConfig: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.HostedZoneConfig),
-                    (_field) => ({
-                      Comment: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.Comment),
-                          (_field) => _field,
-                        ),
-                      ),
-                      PrivateZone: Fx.Option.getOrUndefined(
-                        Fx.Option.map(
-                          Fx.Option.fromUndefinedOr(_field.PrivateZone),
-                          (_field) => _field,
-                        ),
-                      ),
-                    }),
-                  ),
-                ),
-                DelegationSetId: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.DelegationSetId),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+      {
+        name: "CreateHostedZoneRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateHostedZoneRequest,
-  output: CreateHostedZoneResponse.pipe(
+  input: Schemas.CreateHostedZoneRequest,
+  output: Schemas.CreateHostedZoneResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateHostedZoneResponse: CreateHostedZoneResponse.mapFields(
-              Fx.Struct.pick([
-                "HostedZone",
-                "ChangeInfo",
-                "DelegationSet",
-                "VPC",
-              ]),
-            ).mapFields(
-              Fx.Struct.evolve({
-                HostedZone: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      Config: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                PrivateZone: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ResourceRecordSetCount: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      LinkedService: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                      Features: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                FailureReasons: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                DelegationSet: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      NameServers: (field) =>
-                        Schema.Union([
-                          Schema.Struct({
-                            NameServer: Schema.ArrayEnsure(field.value),
-                          }).pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field),
-                              Fx.SchemaTransformation.transform({
-                                decode: ({ NameServer: content }) => content,
-                                encode: (content) => ({
-                                  NameServer: content,
-                                }),
-                              }),
-                            ),
-                          ),
-                          Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                            Schema.decodeTo(
-                              Schema.Tuple([]),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => [] as const,
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                        ]),
-                    }),
-                  ),
-                VPC: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema,
-                    ]),
-                  ),
-              }),
-            ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateHostedZoneResponse.mapFields(
-                Fx.Struct.pick([
-                  "HostedZone",
-                  "ChangeInfo",
-                  "DelegationSet",
-                  "VPC",
-                ]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateHostedZoneResponse: content }) => content,
-                encode: (content) => ({
-                  CreateHostedZoneResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateHostedZoneResponse",
+          Schemas.CreateHostedZoneResponse.xmlFields([
+            "HostedZone",
+            "ChangeInfo",
+            "DelegationSet",
+            "VPC",
+          ]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateHostedZoneResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateHostedZoneResponse.fields.Location,
           ),
         },
       },
@@ -2056,109 +778,52 @@ const createKeySigningKeyOperation = {
   name: "CreateKeySigningKey",
   method: "POST",
   path: "/2013-04-01/keysigningkey",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateKeySigningKeyRequest.mapFields(
-      Fx.Struct.pick([
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateKeySigningKeyRequest.mapFields(
+        Fx.Struct.pick([
+          "KeyManagementServiceArn",
+          "Status",
+          "HostedZoneId",
+          "CallerReference",
+          "Name",
+        ]),
+      ),
+      Schemas.CreateKeySigningKeyRequest.xmlFields([
         "KeyManagementServiceArn",
         "Status",
         "HostedZoneId",
         "CallerReference",
         "Name",
       ]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateKeySigningKeyRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                CallerReference: value.CallerReference,
-                HostedZoneId: value.HostedZoneId,
-                KeyManagementServiceArn: value.KeyManagementServiceArn,
-                Name: value.Name,
-                Status: value.Status,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+      {
+        name: "CreateKeySigningKeyRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateKeySigningKeyRequest,
-  output: CreateKeySigningKeyResponse.pipe(
+  input: Schemas.CreateKeySigningKeyRequest,
+  output: Schemas.CreateKeySigningKeyResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateKeySigningKeyResponse: CreateKeySigningKeyResponse.mapFields(
-              Fx.Struct.pick(["ChangeInfo", "KeySigningKey"]),
-            ).mapFields(
-              Fx.Struct.evolve({
-                KeySigningKey: (field) =>
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.mapFields(
-                      Fx.Struct.evolve({
-                        Flag: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                        SigningAlgorithmType: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                        DigestAlgorithmType: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                        KeyTag: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                      }),
-                    ),
-                  ]),
-              }),
-            ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateKeySigningKeyResponse.mapFields(
-                Fx.Struct.pick(["ChangeInfo", "KeySigningKey"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateKeySigningKeyResponse: content }) => content,
-                encode: (content) => ({
-                  CreateKeySigningKeyResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateKeySigningKeyResponse",
+          Schemas.CreateKeySigningKeyResponse.xmlFields([
+            "ChangeInfo",
+            "KeySigningKey",
+          ]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateKeySigningKeyResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateKeySigningKeyResponse.fields.Location,
           ),
         },
       },
@@ -2197,67 +862,42 @@ const createQueryLoggingConfigOperation = {
   name: "CreateQueryLoggingConfig",
   method: "POST",
   path: "/2013-04-01/queryloggingconfig",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateQueryLoggingConfigRequest.mapFields(
-      Fx.Struct.pick(["CloudWatchLogsLogGroupArn", "HostedZoneId"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateQueryLoggingConfigRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                HostedZoneId: value.HostedZoneId,
-                CloudWatchLogsLogGroupArn: value.CloudWatchLogsLogGroupArn,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateQueryLoggingConfigRequest.mapFields(
+        Fx.Struct.pick(["CloudWatchLogsLogGroupArn", "HostedZoneId"]),
       ),
+      Schemas.CreateQueryLoggingConfigRequest.xmlFields([
+        "CloudWatchLogsLogGroupArn",
+        "HostedZoneId",
+      ]),
+      {
+        name: "CreateQueryLoggingConfigRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateQueryLoggingConfigRequest,
-  output: CreateQueryLoggingConfigResponse.pipe(
+  input: Schemas.CreateQueryLoggingConfigRequest,
+  output: Schemas.CreateQueryLoggingConfigResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateQueryLoggingConfigResponse:
-              CreateQueryLoggingConfigResponse.mapFields(
-                Fx.Struct.pick(["QueryLoggingConfig"]),
-              ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateQueryLoggingConfigResponse.mapFields(
-                Fx.Struct.pick(["QueryLoggingConfig"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateQueryLoggingConfigResponse: content }) =>
-                  content,
-                encode: (content) => ({
-                  CreateQueryLoggingConfigResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateQueryLoggingConfigResponse",
+          Schemas.CreateQueryLoggingConfigResponse.xmlFields([
+            "QueryLoggingConfig",
+          ]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateQueryLoggingConfigResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateQueryLoggingConfigResponse.fields.Location,
           ),
         },
       },
@@ -2292,105 +932,42 @@ const createReusableDelegationSetOperation = {
   name: "CreateReusableDelegationSet",
   method: "POST",
   path: "/2013-04-01/delegationset",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateReusableDelegationSetRequest.mapFields(
-      Fx.Struct.pick(["HostedZoneId", "CallerReference"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateReusableDelegationSetRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                CallerReference: value.CallerReference,
-                HostedZoneId: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.HostedZoneId),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateReusableDelegationSetRequest.mapFields(
+        Fx.Struct.pick(["HostedZoneId", "CallerReference"]),
       ),
+      Schemas.CreateReusableDelegationSetRequest.xmlFields([
+        "HostedZoneId",
+        "CallerReference",
+      ]),
+      {
+        name: "CreateReusableDelegationSetRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateReusableDelegationSetRequest,
-  output: CreateReusableDelegationSetResponse.pipe(
+  input: Schemas.CreateReusableDelegationSetRequest,
+  output: Schemas.CreateReusableDelegationSetResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateReusableDelegationSetResponse:
-              CreateReusableDelegationSetResponse.mapFields(
-                Fx.Struct.pick(["DelegationSet"]),
-              ).mapFields(
-                Fx.Struct.evolve({
-                  DelegationSet: (field) =>
-                    field.mapFields(
-                      Fx.Struct.evolve({
-                        NameServers: (field) =>
-                          Schema.Union([
-                            Schema.Struct({
-                              NameServer: Schema.ArrayEnsure(field.value),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ NameServer: content }) => content,
-                                  encode: (content) => ({
-                                    NameServer: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                      }),
-                    ),
-                }),
-              ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateReusableDelegationSetResponse.mapFields(
-                Fx.Struct.pick(["DelegationSet"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateReusableDelegationSetResponse: content }) =>
-                  content,
-                encode: (content) => ({
-                  CreateReusableDelegationSetResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateReusableDelegationSetResponse",
+          Schemas.CreateReusableDelegationSetResponse.xmlFields([
+            "DelegationSet",
+          ]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateReusableDelegationSetResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateReusableDelegationSetResponse.fields.Location,
           ),
         },
       },
@@ -2426,80 +1003,41 @@ const createTrafficPolicyOperation = {
   name: "CreateTrafficPolicy",
   method: "POST",
   path: "/2013-04-01/trafficpolicy",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateTrafficPolicyRequest.mapFields(
-      Fx.Struct.pick(["Comment", "Document", "Name"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateTrafficPolicyRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                Name: value.Name,
-                Document: value.Document,
-                Comment: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Comment),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateTrafficPolicyRequest.mapFields(
+        Fx.Struct.pick(["Comment", "Document", "Name"]),
       ),
+      Schemas.CreateTrafficPolicyRequest.xmlFields([
+        "Comment",
+        "Document",
+        "Name",
+      ]),
+      {
+        name: "CreateTrafficPolicyRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateTrafficPolicyRequest,
-  output: CreateTrafficPolicyResponse.pipe(
+  input: Schemas.CreateTrafficPolicyRequest,
+  output: Schemas.CreateTrafficPolicyResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateTrafficPolicyResponse: CreateTrafficPolicyResponse.mapFields(
-              Fx.Struct.pick(["TrafficPolicy"]),
-            ).mapFields(
-              Fx.Struct.evolve({
-                TrafficPolicy: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      Version: (field) => Schema.toCodecStringTree(field),
-                    }),
-                  ),
-              }),
-            ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateTrafficPolicyResponse.mapFields(
-                Fx.Struct.pick(["TrafficPolicy"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateTrafficPolicyResponse: content }) => content,
-                encode: (content) => ({
-                  CreateTrafficPolicyResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateTrafficPolicyResponse",
+          Schemas.CreateTrafficPolicyResponse.xmlFields(["TrafficPolicy"]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateTrafficPolicyResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateTrafficPolicyResponse.fields.Location,
           ),
         },
       },
@@ -2532,87 +1070,51 @@ const createTrafficPolicyInstanceOperation = {
   name: "CreateTrafficPolicyInstance",
   method: "POST",
   path: "/2013-04-01/trafficpolicyinstance",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateTrafficPolicyInstanceRequest.mapFields(
-      Fx.Struct.pick([
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateTrafficPolicyInstanceRequest.mapFields(
+        Fx.Struct.pick([
+          "TrafficPolicyId",
+          "HostedZoneId",
+          "TTL",
+          "TrafficPolicyVersion",
+          "Name",
+        ]),
+      ),
+      Schemas.CreateTrafficPolicyInstanceRequest.xmlFields([
         "TrafficPolicyId",
         "HostedZoneId",
         "TTL",
         "TrafficPolicyVersion",
         "Name",
       ]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateTrafficPolicyInstanceRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                HostedZoneId: value.HostedZoneId,
-                Name: value.Name,
-                TTL: value.TTL,
-                TrafficPolicyId: value.TrafficPolicyId,
-                TrafficPolicyVersion: value.TrafficPolicyVersion,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+      {
+        name: "CreateTrafficPolicyInstanceRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateTrafficPolicyInstanceRequest,
-  output: CreateTrafficPolicyInstanceResponse.pipe(
+  input: Schemas.CreateTrafficPolicyInstanceRequest,
+  output: Schemas.CreateTrafficPolicyInstanceResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateTrafficPolicyInstanceResponse:
-              CreateTrafficPolicyInstanceResponse.mapFields(
-                Fx.Struct.pick(["TrafficPolicyInstance"]),
-              ).mapFields(
-                Fx.Struct.evolve({
-                  TrafficPolicyInstance: (field) =>
-                    field.mapFields(
-                      Fx.Struct.evolve({
-                        TTL: (field) => Schema.toCodecStringTree(field),
-                        TrafficPolicyVersion: (field) =>
-                          Schema.toCodecStringTree(field),
-                      }),
-                    ),
-                }),
-              ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateTrafficPolicyInstanceResponse.mapFields(
-                Fx.Struct.pick(["TrafficPolicyInstance"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateTrafficPolicyInstanceResponse: content }) =>
-                  content,
-                encode: (content) => ({
-                  CreateTrafficPolicyInstanceResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateTrafficPolicyInstanceResponse",
+          Schemas.CreateTrafficPolicyInstanceResponse.xmlFields([
+            "TrafficPolicyInstance",
+          ]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateTrafficPolicyInstanceResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateTrafficPolicyInstanceResponse.fields.Location,
           ),
         },
       },
@@ -2646,82 +1148,45 @@ const createTrafficPolicyVersionOperation = {
   name: "CreateTrafficPolicyVersion",
   method: "POST",
   path: "/2013-04-01/trafficpolicy/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: CreateTrafficPolicyVersionRequest.mapFields(Fx.Struct.pick(["Id"])),
-    payload: CreateTrafficPolicyVersionRequest.mapFields(
-      Fx.Struct.pick(["Comment", "Document"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateTrafficPolicyVersionRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                Document: value.Document,
-                Comment: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Comment),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    params: Schemas.CreateTrafficPolicyVersionRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateTrafficPolicyVersionRequest.mapFields(
+        Fx.Struct.pick(["Comment", "Document"]),
       ),
+      Schemas.CreateTrafficPolicyVersionRequest.xmlFields([
+        "Comment",
+        "Document",
+      ]),
+      {
+        name: "CreateTrafficPolicyVersionRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 201,
-    body: true,
   },
-  input: CreateTrafficPolicyVersionRequest,
-  output: CreateTrafficPolicyVersionResponse.pipe(
+  input: Schemas.CreateTrafficPolicyVersionRequest,
+  output: Schemas.CreateTrafficPolicyVersionResponse.pipe(
     HttpApiSchema.encodeToWithHeaders(
       {
-        body: awsRestXmlOutput(
-          Schema.Struct({
-            CreateTrafficPolicyVersionResponse:
-              CreateTrafficPolicyVersionResponse.mapFields(
-                Fx.Struct.pick(["TrafficPolicy"]),
-              ).mapFields(
-                Fx.Struct.evolve({
-                  TrafficPolicy: (field) =>
-                    field.mapFields(
-                      Fx.Struct.evolve({
-                        Version: (field) => Schema.toCodecStringTree(field),
-                      }),
-                    ),
-                }),
-              ),
-          }).pipe(
-            Schema.decodeTo(
-              CreateTrafficPolicyVersionResponse.mapFields(
-                Fx.Struct.pick(["TrafficPolicy"]),
-              ),
-              Fx.SchemaTransformation.transform({
-                decode: ({ CreateTrafficPolicyVersionResponse: content }) =>
-                  content,
-                encode: (content) => ({
-                  CreateTrafficPolicyVersionResponse: content,
-                }),
-              }),
-            ),
-          ),
+        body: AwsXml.awsRestXmlDocument(
+          "CreateTrafficPolicyVersionResponse",
+          Schemas.CreateTrafficPolicyVersionResponse.xmlFields([
+            "TrafficPolicy",
+          ]),
         ),
         headers: {
-          location: Schema.toCodecStringTree(
-            CreateTrafficPolicyVersionResponse.fields.Location,
+          location: Fx.Schema.toCodecStringTree(
+            Schemas.CreateTrafficPolicyVersionResponse.fields.Location,
           ),
         },
       },
@@ -2755,87 +1220,33 @@ const createVPCAssociationAuthorizationOperation = {
   name: "CreateVPCAssociationAuthorization",
   method: "POST",
   path: "/2013-04-01/hostedzone/:HostedZoneId/authorizevpcassociation",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: CreateVPCAssociationAuthorizationRequest.mapFields(
+    params: Schemas.CreateVPCAssociationAuthorizationRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
-    payload: CreateVPCAssociationAuthorizationRequest.mapFields(
-      Fx.Struct.pick(["VPC"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              CreateVPCAssociationAuthorizationRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                VPC: {
-                  VPCRegion: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.VPC.VPCRegion),
-                      (_field) => _field,
-                    ),
-                  ),
-                  VPCId: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.VPC.VPCId),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.CreateVPCAssociationAuthorizationRequest.mapFields(
+        Fx.Struct.pick(["VPC"]),
       ),
+      Schemas.CreateVPCAssociationAuthorizationRequest.xmlFields(["VPC"]),
+      {
+        name: "CreateVPCAssociationAuthorizationRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: CreateVPCAssociationAuthorizationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      CreateVPCAssociationAuthorizationResponse:
-        CreateVPCAssociationAuthorizationResponse.mapFields(
-          Fx.Struct.evolve({
-            VPC: (field) =>
-              Schema.Union([
-                Schema.Literal("").pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => ({}),
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-                field,
-              ]),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        CreateVPCAssociationAuthorizationResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ CreateVPCAssociationAuthorizationResponse: content }) =>
-            content,
-          encode: (content) => ({
-            CreateVPCAssociationAuthorizationResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.CreateVPCAssociationAuthorizationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "CreateVPCAssociationAuthorizationResponse",
+    Schemas.CreateVPCAssociationAuthorizationResponse,
   ),
   errors: [
     route53Errors.ConcurrentModification,
@@ -2850,11 +1261,8 @@ const deactivateKeySigningKeyOperation = {
   name: "DeactivateKeySigningKey",
   method: "POST",
   path: "/2013-04-01/keysigningkey/:HostedZoneId/:Name/deactivate",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeactivateKeySigningKeyRequest.mapFields(
+    params: Schemas.DeactivateKeySigningKeyRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId", "Name"]),
     ),
   },
@@ -2862,23 +1270,11 @@ const deactivateKeySigningKeyOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: DeactivateKeySigningKeyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      DeactivateKeySigningKeyResponse: DeactivateKeySigningKeyResponse,
-    }).pipe(
-      Schema.decodeTo(
-        DeactivateKeySigningKeyResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ DeactivateKeySigningKeyResponse: content }) => content,
-          encode: (content) => ({
-            DeactivateKeySigningKeyResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.DeactivateKeySigningKeyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "DeactivateKeySigningKeyResponse",
+    Schemas.DeactivateKeySigningKeyResponse,
   ),
   errors: [
     route53Errors.ConcurrentModification,
@@ -2895,19 +1291,17 @@ const deleteCidrCollectionOperation = {
   name: "DeleteCidrCollection",
   method: "DELETE",
   path: "/2013-04-01/cidrcollection/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteCidrCollectionRequest.mapFields(Fx.Struct.pick(["Id"])),
+    params: Schemas.DeleteCidrCollectionRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
-    body: false,
   },
-  input: DeleteCidrCollectionRequest,
+  input: Schemas.DeleteCidrCollectionRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.CidrCollectionInUseException,
@@ -2921,11 +1315,8 @@ const deleteHealthCheckOperation = {
   name: "DeleteHealthCheck",
   method: "DELETE",
   path: "/2013-04-01/healthcheck/:HealthCheckId",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteHealthCheckRequest.mapFields(
+    params: Schemas.DeleteHealthCheckRequest.mapFields(
       Fx.Struct.pick(["HealthCheckId"]),
     ),
   },
@@ -2933,9 +1324,8 @@ const deleteHealthCheckOperation = {
     query: {},
     successBody: "empty",
     status: 200,
-    body: false,
   },
-  input: DeleteHealthCheckRequest,
+  input: Schemas.DeleteHealthCheckRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.HealthCheckInUse,
@@ -2948,33 +1338,18 @@ const deleteHostedZoneOperation = {
   name: "DeleteHostedZone",
   method: "DELETE",
   path: "/2013-04-01/hostedzone/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteHostedZoneRequest.mapFields(Fx.Struct.pick(["Id"])),
+    params: Schemas.DeleteHostedZoneRequest.mapFields(Fx.Struct.pick(["Id"])),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: DeleteHostedZoneRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      DeleteHostedZoneResponse: DeleteHostedZoneResponse,
-    }).pipe(
-      Schema.decodeTo(
-        DeleteHostedZoneResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ DeleteHostedZoneResponse: content }) => content,
-          encode: (content) => ({
-            DeleteHostedZoneResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.DeleteHostedZoneRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "DeleteHostedZoneResponse",
+    Schemas.DeleteHostedZoneResponse,
   ),
   errors: [
     route53Errors.HostedZoneNotEmpty,
@@ -2989,11 +1364,8 @@ const deleteKeySigningKeyOperation = {
   name: "DeleteKeySigningKey",
   method: "DELETE",
   path: "/2013-04-01/keysigningkey/:HostedZoneId/:Name",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteKeySigningKeyRequest.mapFields(
+    params: Schemas.DeleteKeySigningKeyRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId", "Name"]),
     ),
   },
@@ -3001,23 +1373,11 @@ const deleteKeySigningKeyOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: DeleteKeySigningKeyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      DeleteKeySigningKeyResponse: DeleteKeySigningKeyResponse,
-    }).pipe(
-      Schema.decodeTo(
-        DeleteKeySigningKeyResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ DeleteKeySigningKeyResponse: content }) => content,
-          encode: (content) => ({
-            DeleteKeySigningKeyResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.DeleteKeySigningKeyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "DeleteKeySigningKeyResponse",
+    Schemas.DeleteKeySigningKeyResponse,
   ),
   errors: [
     route53Errors.ConcurrentModification,
@@ -3033,19 +1393,17 @@ const deleteQueryLoggingConfigOperation = {
   name: "DeleteQueryLoggingConfig",
   method: "DELETE",
   path: "/2013-04-01/queryloggingconfig/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteQueryLoggingConfigRequest.mapFields(Fx.Struct.pick(["Id"])),
+    params: Schemas.DeleteQueryLoggingConfigRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
-    body: false,
   },
-  input: DeleteQueryLoggingConfigRequest,
+  input: Schemas.DeleteQueryLoggingConfigRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.ConcurrentModification,
@@ -3058,11 +1416,8 @@ const deleteReusableDelegationSetOperation = {
   name: "DeleteReusableDelegationSet",
   method: "DELETE",
   path: "/2013-04-01/delegationset/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteReusableDelegationSetRequest.mapFields(
+    params: Schemas.DeleteReusableDelegationSetRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ),
   },
@@ -3070,9 +1425,8 @@ const deleteReusableDelegationSetOperation = {
     query: {},
     successBody: "empty",
     status: 200,
-    body: false,
   },
-  input: DeleteReusableDelegationSetRequest,
+  input: Schemas.DeleteReusableDelegationSetRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.DelegationSetInUse,
@@ -3086,11 +1440,8 @@ const deleteTrafficPolicyOperation = {
   name: "DeleteTrafficPolicy",
   method: "DELETE",
   path: "/2013-04-01/trafficpolicy/:Id/:Version",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteTrafficPolicyRequest.mapFields(
+    params: Schemas.DeleteTrafficPolicyRequest.mapFields(
       Fx.Struct.pick(["Version", "Id"]),
     ),
   },
@@ -3098,9 +1449,8 @@ const deleteTrafficPolicyOperation = {
     query: {},
     successBody: "empty",
     status: 200,
-    body: false,
   },
-  input: DeleteTrafficPolicyRequest,
+  input: Schemas.DeleteTrafficPolicyRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.ConcurrentModification,
@@ -3114,11 +1464,8 @@ const deleteTrafficPolicyInstanceOperation = {
   name: "DeleteTrafficPolicyInstance",
   method: "DELETE",
   path: "/2013-04-01/trafficpolicyinstance/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteTrafficPolicyInstanceRequest.mapFields(
+    params: Schemas.DeleteTrafficPolicyInstanceRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ),
   },
@@ -3126,9 +1473,8 @@ const deleteTrafficPolicyInstanceOperation = {
     query: {},
     successBody: "empty",
     status: 200,
-    body: false,
   },
-  input: DeleteTrafficPolicyInstanceRequest,
+  input: Schemas.DeleteTrafficPolicyInstanceRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.InvalidInput,
@@ -3141,55 +1487,30 @@ const deleteVPCAssociationAuthorizationOperation = {
   name: "DeleteVPCAssociationAuthorization",
   method: "POST",
   path: "/2013-04-01/hostedzone/:HostedZoneId/deauthorizevpcassociation",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DeleteVPCAssociationAuthorizationRequest.mapFields(
+    params: Schemas.DeleteVPCAssociationAuthorizationRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
-    payload: DeleteVPCAssociationAuthorizationRequest.mapFields(
-      Fx.Struct.pick(["VPC"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              DeleteVPCAssociationAuthorizationRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                VPC: {
-                  VPCRegion: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.VPC.VPCRegion),
-                      (_field) => _field,
-                    ),
-                  ),
-                  VPCId: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.VPC.VPCId),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.DeleteVPCAssociationAuthorizationRequest.mapFields(
+        Fx.Struct.pick(["VPC"]),
       ),
+      Schemas.DeleteVPCAssociationAuthorizationRequest.xmlFields(["VPC"]),
+      {
+        name: "DeleteVPCAssociationAuthorizationRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: DeleteVPCAssociationAuthorizationRequest,
+  input: Schemas.DeleteVPCAssociationAuthorizationRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.ConcurrentModification,
@@ -3204,11 +1525,8 @@ const disableHostedZoneDNSSECOperation = {
   name: "DisableHostedZoneDNSSEC",
   method: "POST",
   path: "/2013-04-01/hostedzone/:HostedZoneId/disable-dnssec",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DisableHostedZoneDNSSECRequest.mapFields(
+    params: Schemas.DisableHostedZoneDNSSECRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
   },
@@ -3216,23 +1534,11 @@ const disableHostedZoneDNSSECOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: DisableHostedZoneDNSSECRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      DisableHostedZoneDNSSECResponse: DisableHostedZoneDNSSECResponse,
-    }).pipe(
-      Schema.decodeTo(
-        DisableHostedZoneDNSSECResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ DisableHostedZoneDNSSECResponse: content }) => content,
-          encode: (content) => ({
-            DisableHostedZoneDNSSECResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.DisableHostedZoneDNSSECRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "DisableHostedZoneDNSSECResponse",
+    Schemas.DisableHostedZoneDNSSECResponse,
   ),
   errors: [
     route53Errors.ConcurrentModification,
@@ -3250,77 +1556,36 @@ const disassociateVPCFromHostedZoneOperation = {
   name: "DisassociateVPCFromHostedZone",
   method: "POST",
   path: "/2013-04-01/hostedzone/:HostedZoneId/disassociatevpc",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: DisassociateVPCFromHostedZoneRequest.mapFields(
+    params: Schemas.DisassociateVPCFromHostedZoneRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
-    payload: DisassociateVPCFromHostedZoneRequest.mapFields(
-      Fx.Struct.pick(["Comment", "VPC"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              DisassociateVPCFromHostedZoneRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                VPC: {
-                  VPCRegion: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.VPC.VPCRegion),
-                      (_field) => _field,
-                    ),
-                  ),
-                  VPCId: Fx.Option.getOrUndefined(
-                    Fx.Option.map(
-                      Fx.Option.fromUndefinedOr(value.VPC.VPCId),
-                      (_field) => _field,
-                    ),
-                  ),
-                },
-                Comment: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Comment),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.DisassociateVPCFromHostedZoneRequest.mapFields(
+        Fx.Struct.pick(["Comment", "VPC"]),
       ),
+      Schemas.DisassociateVPCFromHostedZoneRequest.xmlFields([
+        "Comment",
+        "VPC",
+      ]),
+      {
+        name: "DisassociateVPCFromHostedZoneRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: DisassociateVPCFromHostedZoneRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      DisassociateVPCFromHostedZoneResponse:
-        DisassociateVPCFromHostedZoneResponse,
-    }).pipe(
-      Schema.decodeTo(
-        DisassociateVPCFromHostedZoneResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ DisassociateVPCFromHostedZoneResponse: content }) =>
-            content,
-          encode: (content) => ({
-            DisassociateVPCFromHostedZoneResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.DisassociateVPCFromHostedZoneRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "DisassociateVPCFromHostedZoneResponse",
+    Schemas.DisassociateVPCFromHostedZoneResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -3335,11 +1600,8 @@ const enableHostedZoneDNSSECOperation = {
   name: "EnableHostedZoneDNSSEC",
   method: "POST",
   path: "/2013-04-01/hostedzone/:HostedZoneId/enable-dnssec",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: EnableHostedZoneDNSSECRequest.mapFields(
+    params: Schemas.EnableHostedZoneDNSSECRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
   },
@@ -3347,23 +1609,11 @@ const enableHostedZoneDNSSECOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: EnableHostedZoneDNSSECRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      EnableHostedZoneDNSSECResponse: EnableHostedZoneDNSSECResponse,
-    }).pipe(
-      Schema.decodeTo(
-        EnableHostedZoneDNSSECResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ EnableHostedZoneDNSSECResponse: content }) => content,
-          encode: (content) => ({
-            EnableHostedZoneDNSSECResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.EnableHostedZoneDNSSECRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "EnableHostedZoneDNSSECResponse",
+    Schemas.EnableHostedZoneDNSSECResponse,
   ),
   errors: [
     route53Errors.ConcurrentModification,
@@ -3382,43 +1632,18 @@ const getAccountLimitOperation = {
   name: "GetAccountLimit",
   method: "GET",
   path: "/2013-04-01/accountlimit/:Type",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetAccountLimitRequest.mapFields(Fx.Struct.pick(["Type"])),
+    params: Schemas.GetAccountLimitRequest.mapFields(Fx.Struct.pick(["Type"])),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetAccountLimitRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetAccountLimitResponse: GetAccountLimitResponse.mapFields(
-        Fx.Struct.evolve({
-          Limit: (field) =>
-            field.mapFields(
-              Fx.Struct.evolve({
-                Value: (field) => Schema.toCodecStringTree(field),
-              }),
-            ),
-          Count: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetAccountLimitResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetAccountLimitResponse: content }) => content,
-          encode: (content) => ({
-            GetAccountLimitResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetAccountLimitRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetAccountLimitResponse",
+    Schemas.GetAccountLimitResponse,
   ),
   errors: [route53Errors.InvalidInput],
 } as const;
@@ -3427,33 +1652,18 @@ const getChangeOperation = {
   name: "GetChange",
   method: "GET",
   path: "/2013-04-01/change/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetChangeRequest.mapFields(Fx.Struct.pick(["Id"])),
+    params: Schemas.GetChangeRequest.mapFields(Fx.Struct.pick(["Id"])),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetChangeRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetChangeResponse: GetChangeResponse,
-    }).pipe(
-      Schema.decodeTo(
-        GetChangeResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetChangeResponse: content }) => content,
-          encode: (content) => ({
-            GetChangeResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetChangeRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetChangeResponse",
+    Schemas.GetChangeResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchChange],
 } as const;
@@ -3462,59 +1672,16 @@ const getCheckerIpRangesOperation = {
   name: "GetCheckerIpRanges",
   method: "GET",
   path: "/2013-04-01/checkeripranges",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {},
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetCheckerIpRangesRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetCheckerIpRangesResponse: GetCheckerIpRangesResponse.mapFields(
-        Fx.Struct.evolve({
-          CheckerIpRanges: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                member: Schema.ArrayEnsure(field.value),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ member: content }) => content,
-                    encode: (content) => ({
-                      member: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetCheckerIpRangesResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetCheckerIpRangesResponse: content }) => content,
-          encode: (content) => ({
-            GetCheckerIpRangesResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetCheckerIpRangesRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetCheckerIpRangesResponse",
+    Schemas.GetCheckerIpRangesResponse,
   ),
   errors: [],
 } as const;
@@ -3523,106 +1690,20 @@ const getDNSSECOperation = {
   name: "GetDNSSEC",
   method: "GET",
   path: "/2013-04-01/hostedzone/:HostedZoneId/dnssec",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetDNSSECRequest.mapFields(Fx.Struct.pick(["HostedZoneId"])),
+    params: Schemas.GetDNSSECRequest.mapFields(
+      Fx.Struct.pick(["HostedZoneId"]),
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetDNSSECRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetDNSSECResponse: GetDNSSECResponse.mapFields(
-        Fx.Struct.evolve({
-          Status: (field) =>
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field,
-            ]),
-          KeySigningKeys: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                member: Schema.ArrayEnsure(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.value),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.value.mapFields(
-                      Fx.Struct.evolve({
-                        Flag: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                        SigningAlgorithmType: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                        DigestAlgorithmType: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                        KeyTag: (field) =>
-                          Schema.optionalKey(
-                            Schema.toCodecStringTree(field.schema),
-                          ),
-                      }),
-                    ),
-                  ]),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ member: content }) => content,
-                    encode: (content) => ({
-                      member: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetDNSSECResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetDNSSECResponse: content }) => content,
-          encode: (content) => ({
-            GetDNSSECResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetDNSSECRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetDNSSECResponse",
+    Schemas.GetDNSSECResponse,
   ),
   errors: [
     route53Errors.InvalidArgument,
@@ -3635,14 +1716,11 @@ const getGeoLocationOperation = {
   name: "GetGeoLocation",
   method: "GET",
   path: "/2013-04-01/geolocation",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: GetGeoLocationRequest.mapFields(
+    query: Schemas.GetGeoLocationRequest.mapFields(
       Fx.Struct.pick(["ContinentCode", "CountryCode", "SubdivisionCode"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         ContinentCode: "continentcode",
         CountryCode: "countrycode",
         SubdivisionCode: "subdivisioncode",
@@ -3653,39 +1731,11 @@ const getGeoLocationOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetGeoLocationRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetGeoLocationResponse: GetGeoLocationResponse.mapFields(
-        Fx.Struct.evolve({
-          GeoLocationDetails: (field) =>
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field,
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetGeoLocationResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetGeoLocationResponse: content }) => content,
-          encode: (content) => ({
-            GetGeoLocationResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetGeoLocationRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetGeoLocationResponse",
+    Schemas.GetGeoLocationResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchGeoLocation],
 } as const;
@@ -3694,191 +1744,20 @@ const getHealthCheckOperation = {
   name: "GetHealthCheck",
   method: "GET",
   path: "/2013-04-01/healthcheck/:HealthCheckId",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetHealthCheckRequest.mapFields(Fx.Struct.pick(["HealthCheckId"])),
+    params: Schemas.GetHealthCheckRequest.mapFields(
+      Fx.Struct.pick(["HealthCheckId"]),
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetHealthCheckRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetHealthCheckResponse: GetHealthCheckResponse.mapFields(
-        Fx.Struct.evolve({
-          HealthCheck: (field) =>
-            field.mapFields(
-              Fx.Struct.evolve({
-                LinkedService: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema,
-                    ]),
-                  ),
-                HealthCheckConfig: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      Port: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      RequestInterval: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      FailureThreshold: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      MeasureLatency: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      Inverted: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      Disabled: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      HealthThreshold: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      ChildHealthChecks: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              ChildHealthCheck: Schema.ArrayEnsure(
-                                field.schema.value,
-                              ),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ ChildHealthCheck: content }) =>
-                                    content,
-                                  encode: (content) => ({
-                                    ChildHealthCheck: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                      EnableSNI: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      Regions: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              Region: Schema.ArrayEnsure(field.schema.value),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ Region: content }) => content,
-                                  encode: (content) => ({
-                                    Region: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                HealthCheckVersion: (field) => Schema.toCodecStringTree(field),
-                CloudWatchAlarmConfiguration: (field) =>
-                  Schema.optionalKey(
-                    field.schema.mapFields(
-                      Fx.Struct.evolve({
-                        EvaluationPeriods: (field) =>
-                          Schema.toCodecStringTree(field),
-                        Threshold: (field) => Schema.toCodecStringTree(field),
-                        Period: (field) => Schema.toCodecStringTree(field),
-                        Dimensions: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                Dimension: Schema.ArrayEnsure(
-                                  field.schema.value,
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ Dimension: content }) => content,
-                                    encode: (content) => ({
-                                      Dimension: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                      }),
-                    ),
-                  ),
-              }),
-            ),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetHealthCheckResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetHealthCheckResponse: content }) => content,
-          encode: (content) => ({
-            GetHealthCheckResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetHealthCheckRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetHealthCheckResponse",
+    Schemas.GetHealthCheckResponse,
   ),
   errors: [
     route53Errors.IncompatibleVersion,
@@ -3891,35 +1770,16 @@ const getHealthCheckCountOperation = {
   name: "GetHealthCheckCount",
   method: "GET",
   path: "/2013-04-01/healthcheckcount",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {},
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetHealthCheckCountRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetHealthCheckCountResponse: GetHealthCheckCountResponse.mapFields(
-        Fx.Struct.evolve({
-          HealthCheckCount: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetHealthCheckCountResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetHealthCheckCountResponse: content }) => content,
-          encode: (content) => ({
-            GetHealthCheckCountResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetHealthCheckCountRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetHealthCheckCountResponse",
+    Schemas.GetHealthCheckCountResponse,
   ),
   errors: [],
 } as const;
@@ -3928,11 +1788,8 @@ const getHealthCheckLastFailureReasonOperation = {
   name: "GetHealthCheckLastFailureReason",
   method: "GET",
   path: "/2013-04-01/healthcheck/:HealthCheckId/lastfailurereason",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetHealthCheckLastFailureReasonRequest.mapFields(
+    params: Schemas.GetHealthCheckLastFailureReasonRequest.mapFields(
       Fx.Struct.pick(["HealthCheckId"]),
     ),
   },
@@ -3940,84 +1797,11 @@ const getHealthCheckLastFailureReasonOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetHealthCheckLastFailureReasonRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetHealthCheckLastFailureReasonResponse:
-        GetHealthCheckLastFailureReasonResponse.mapFields(
-          Fx.Struct.evolve({
-            HealthCheckObservations: (field) =>
-              Schema.Union([
-                Schema.Struct({
-                  HealthCheckObservation: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.value.mapFields(
-                        Fx.Struct.evolve({
-                          StatusReport: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ HealthCheckObservation: content }) => content,
-                      encode: (content) => ({
-                        HealthCheckObservation: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        GetHealthCheckLastFailureReasonResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetHealthCheckLastFailureReasonResponse: content }) =>
-            content,
-          encode: (content) => ({
-            GetHealthCheckLastFailureReasonResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetHealthCheckLastFailureReasonRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetHealthCheckLastFailureReasonResponse",
+    Schemas.GetHealthCheckLastFailureReasonResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchHealthCheck],
 } as const;
@@ -4026,11 +1810,8 @@ const getHealthCheckStatusOperation = {
   name: "GetHealthCheckStatus",
   method: "GET",
   path: "/2013-04-01/healthcheck/:HealthCheckId/status",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetHealthCheckStatusRequest.mapFields(
+    params: Schemas.GetHealthCheckStatusRequest.mapFields(
       Fx.Struct.pick(["HealthCheckId"]),
     ),
   },
@@ -4038,82 +1819,11 @@ const getHealthCheckStatusOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetHealthCheckStatusRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetHealthCheckStatusResponse: GetHealthCheckStatusResponse.mapFields(
-        Fx.Struct.evolve({
-          HealthCheckObservations: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                HealthCheckObservation: Schema.ArrayEnsure(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.value),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.value.mapFields(
-                      Fx.Struct.evolve({
-                        StatusReport: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema,
-                            ]),
-                          ),
-                      }),
-                    ),
-                  ]),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ HealthCheckObservation: content }) => content,
-                    encode: (content) => ({
-                      HealthCheckObservation: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetHealthCheckStatusResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetHealthCheckStatusResponse: content }) => content,
-          encode: (content) => ({
-            GetHealthCheckStatusResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetHealthCheckStatusRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetHealthCheckStatusResponse",
+    Schemas.GetHealthCheckStatusResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchHealthCheck],
 } as const;
@@ -4122,185 +1832,18 @@ const getHostedZoneOperation = {
   name: "GetHostedZone",
   method: "GET",
   path: "/2013-04-01/hostedzone/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetHostedZoneRequest.mapFields(Fx.Struct.pick(["Id"])),
+    params: Schemas.GetHostedZoneRequest.mapFields(Fx.Struct.pick(["Id"])),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetHostedZoneRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetHostedZoneResponse: GetHostedZoneResponse.mapFields(
-        Fx.Struct.evolve({
-          HostedZone: (field) =>
-            field.mapFields(
-              Fx.Struct.evolve({
-                Config: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.mapFields(
-                        Fx.Struct.evolve({
-                          PrivateZone: (field) =>
-                            Schema.optionalKey(
-                              Schema.toCodecStringTree(field.schema),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-                ResourceRecordSetCount: (field) =>
-                  Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                LinkedService: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema,
-                    ]),
-                  ),
-                Features: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.mapFields(
-                        Fx.Struct.evolve({
-                          FailureReasons: (field) =>
-                            Schema.optionalKey(
-                              Schema.Union([
-                                Schema.Literal("").pipe(
-                                  Schema.decodeTo(
-                                    Schema.toType(field.schema),
-                                    Fx.SchemaTransformation.transform({
-                                      decode: () => ({}),
-                                      encode: () => "",
-                                    }),
-                                  ),
-                                ),
-                                field.schema,
-                              ]),
-                            ),
-                        }),
-                      ),
-                    ]),
-                  ),
-              }),
-            ),
-          DelegationSet: (field) =>
-            Schema.optionalKey(
-              field.schema.mapFields(
-                Fx.Struct.evolve({
-                  NameServers: (field) =>
-                    Schema.Union([
-                      Schema.Struct({
-                        NameServer: Schema.ArrayEnsure(field.value),
-                      }).pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field),
-                          Fx.SchemaTransformation.transform({
-                            decode: ({ NameServer: content }) => content,
-                            encode: (content) => ({
-                              NameServer: content,
-                            }),
-                          }),
-                        ),
-                      ),
-                      Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                        Schema.decodeTo(
-                          Schema.Tuple([]),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => [] as const,
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                    ]),
-                }),
-              ),
-            ),
-          VPCs: (field) =>
-            Schema.optionalKey(
-              Schema.Union([
-                Schema.Struct({
-                  VPC: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field.schema),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ VPC: content }) => content,
-                      encode: (content) => ({
-                        VPC: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            ),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetHostedZoneResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetHostedZoneResponse: content }) => content,
-          encode: (content) => ({
-            GetHostedZoneResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetHostedZoneRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetHostedZoneResponse",
+    Schemas.GetHostedZoneResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchHostedZone],
 } as const;
@@ -4309,35 +1852,16 @@ const getHostedZoneCountOperation = {
   name: "GetHostedZoneCount",
   method: "GET",
   path: "/2013-04-01/hostedzonecount",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {},
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetHostedZoneCountRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetHostedZoneCountResponse: GetHostedZoneCountResponse.mapFields(
-        Fx.Struct.evolve({
-          HostedZoneCount: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetHostedZoneCountResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetHostedZoneCountResponse: content }) => content,
-          encode: (content) => ({
-            GetHostedZoneCountResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetHostedZoneCountRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetHostedZoneCountResponse",
+    Schemas.GetHostedZoneCountResponse,
   ),
   errors: [route53Errors.InvalidInput],
 } as const;
@@ -4346,11 +1870,8 @@ const getHostedZoneLimitOperation = {
   name: "GetHostedZoneLimit",
   method: "GET",
   path: "/2013-04-01/hostedzonelimit/:HostedZoneId/:Type",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetHostedZoneLimitRequest.mapFields(
+    params: Schemas.GetHostedZoneLimitRequest.mapFields(
       Fx.Struct.pick(["Type", "HostedZoneId"]),
     ),
   },
@@ -4358,33 +1879,11 @@ const getHostedZoneLimitOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetHostedZoneLimitRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetHostedZoneLimitResponse: GetHostedZoneLimitResponse.mapFields(
-        Fx.Struct.evolve({
-          Limit: (field) =>
-            field.mapFields(
-              Fx.Struct.evolve({
-                Value: (field) => Schema.toCodecStringTree(field),
-              }),
-            ),
-          Count: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetHostedZoneLimitResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetHostedZoneLimitResponse: content }) => content,
-          encode: (content) => ({
-            GetHostedZoneLimitResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetHostedZoneLimitRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetHostedZoneLimitResponse",
+    Schemas.GetHostedZoneLimitResponse,
   ),
   errors: [
     route53Errors.HostedZoneNotPrivate,
@@ -4397,33 +1896,20 @@ const getQueryLoggingConfigOperation = {
   name: "GetQueryLoggingConfig",
   method: "GET",
   path: "/2013-04-01/queryloggingconfig/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetQueryLoggingConfigRequest.mapFields(Fx.Struct.pick(["Id"])),
+    params: Schemas.GetQueryLoggingConfigRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetQueryLoggingConfigRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetQueryLoggingConfigResponse: GetQueryLoggingConfigResponse,
-    }).pipe(
-      Schema.decodeTo(
-        GetQueryLoggingConfigResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetQueryLoggingConfigResponse: content }) => content,
-          encode: (content) => ({
-            GetQueryLoggingConfigResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetQueryLoggingConfigRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetQueryLoggingConfigResponse",
+    Schemas.GetQueryLoggingConfigResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchQueryLoggingConfig],
 } as const;
@@ -4432,67 +1918,20 @@ const getReusableDelegationSetOperation = {
   name: "GetReusableDelegationSet",
   method: "GET",
   path: "/2013-04-01/delegationset/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetReusableDelegationSetRequest.mapFields(Fx.Struct.pick(["Id"])),
+    params: Schemas.GetReusableDelegationSetRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetReusableDelegationSetRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetReusableDelegationSetResponse:
-        GetReusableDelegationSetResponse.mapFields(
-          Fx.Struct.evolve({
-            DelegationSet: (field) =>
-              field.mapFields(
-                Fx.Struct.evolve({
-                  NameServers: (field) =>
-                    Schema.Union([
-                      Schema.Struct({
-                        NameServer: Schema.ArrayEnsure(field.value),
-                      }).pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field),
-                          Fx.SchemaTransformation.transform({
-                            decode: ({ NameServer: content }) => content,
-                            encode: (content) => ({
-                              NameServer: content,
-                            }),
-                          }),
-                        ),
-                      ),
-                      Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                        Schema.decodeTo(
-                          Schema.Tuple([]),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => [] as const,
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                    ]),
-                }),
-              ),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        GetReusableDelegationSetResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetReusableDelegationSetResponse: content }) => content,
-          encode: (content) => ({
-            GetReusableDelegationSetResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetReusableDelegationSetRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetReusableDelegationSetResponse",
+    Schemas.GetReusableDelegationSetResponse,
   ),
   errors: [
     route53Errors.DelegationSetNotReusable,
@@ -4505,11 +1944,8 @@ const getReusableDelegationSetLimitOperation = {
   name: "GetReusableDelegationSetLimit",
   method: "GET",
   path: "/2013-04-01/reusabledelegationsetlimit/:DelegationSetId/:Type",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetReusableDelegationSetLimitRequest.mapFields(
+    params: Schemas.GetReusableDelegationSetLimitRequest.mapFields(
       Fx.Struct.pick(["DelegationSetId", "Type"]),
     ),
   },
@@ -4517,35 +1953,11 @@ const getReusableDelegationSetLimitOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetReusableDelegationSetLimitRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetReusableDelegationSetLimitResponse:
-        GetReusableDelegationSetLimitResponse.mapFields(
-          Fx.Struct.evolve({
-            Limit: (field) =>
-              field.mapFields(
-                Fx.Struct.evolve({
-                  Value: (field) => Schema.toCodecStringTree(field),
-                }),
-              ),
-            Count: (field) => Schema.toCodecStringTree(field),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        GetReusableDelegationSetLimitResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetReusableDelegationSetLimitResponse: content }) =>
-            content,
-          encode: (content) => ({
-            GetReusableDelegationSetLimitResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetReusableDelegationSetLimitRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetReusableDelegationSetLimitResponse",
+    Schemas.GetReusableDelegationSetLimitResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchDelegationSet],
 } as const;
@@ -4554,11 +1966,8 @@ const getTrafficPolicyOperation = {
   name: "GetTrafficPolicy",
   method: "GET",
   path: "/2013-04-01/trafficpolicy/:Id/:Version",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetTrafficPolicyRequest.mapFields(
+    params: Schemas.GetTrafficPolicyRequest.mapFields(
       Fx.Struct.pick(["Version", "Id"]),
     ),
   },
@@ -4566,32 +1975,11 @@ const getTrafficPolicyOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetTrafficPolicyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetTrafficPolicyResponse: GetTrafficPolicyResponse.mapFields(
-        Fx.Struct.evolve({
-          TrafficPolicy: (field) =>
-            field.mapFields(
-              Fx.Struct.evolve({
-                Version: (field) => Schema.toCodecStringTree(field),
-              }),
-            ),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        GetTrafficPolicyResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetTrafficPolicyResponse: content }) => content,
-          encode: (content) => ({
-            GetTrafficPolicyResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetTrafficPolicyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetTrafficPolicyResponse",
+    Schemas.GetTrafficPolicyResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchTrafficPolicy],
 } as const;
@@ -4600,45 +1988,20 @@ const getTrafficPolicyInstanceOperation = {
   name: "GetTrafficPolicyInstance",
   method: "GET",
   path: "/2013-04-01/trafficpolicyinstance/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: GetTrafficPolicyInstanceRequest.mapFields(Fx.Struct.pick(["Id"])),
+    params: Schemas.GetTrafficPolicyInstanceRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetTrafficPolicyInstanceRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetTrafficPolicyInstanceResponse:
-        GetTrafficPolicyInstanceResponse.mapFields(
-          Fx.Struct.evolve({
-            TrafficPolicyInstance: (field) =>
-              field.mapFields(
-                Fx.Struct.evolve({
-                  TTL: (field) => Schema.toCodecStringTree(field),
-                  TrafficPolicyVersion: (field) =>
-                    Schema.toCodecStringTree(field),
-                }),
-              ),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        GetTrafficPolicyInstanceResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetTrafficPolicyInstanceResponse: content }) => content,
-          encode: (content) => ({
-            GetTrafficPolicyInstanceResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetTrafficPolicyInstanceRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetTrafficPolicyInstanceResponse",
+    Schemas.GetTrafficPolicyInstanceResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -4650,38 +2013,16 @@ const getTrafficPolicyInstanceCountOperation = {
   name: "GetTrafficPolicyInstanceCount",
   method: "GET",
   path: "/2013-04-01/trafficpolicyinstancecount",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {},
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: GetTrafficPolicyInstanceCountRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      GetTrafficPolicyInstanceCountResponse:
-        GetTrafficPolicyInstanceCountResponse.mapFields(
-          Fx.Struct.evolve({
-            TrafficPolicyInstanceCount: (field) =>
-              Schema.toCodecStringTree(field),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        GetTrafficPolicyInstanceCountResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ GetTrafficPolicyInstanceCountResponse: content }) =>
-            content,
-          encode: (content) => ({
-            GetTrafficPolicyInstanceCountResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.GetTrafficPolicyInstanceCountRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "GetTrafficPolicyInstanceCountResponse",
+    Schemas.GetTrafficPolicyInstanceCountResponse,
   ),
   errors: [],
 } as const;
@@ -4690,20 +2031,18 @@ const listCidrBlocksOperation = {
   name: "ListCidrBlocks",
   method: "GET",
   path: "/2013-04-01/cidrcollection/:CollectionId/cidrblocks",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "CidrBlocks",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    params: ListCidrBlocksRequest.mapFields(Fx.Struct.pick(["CollectionId"])),
-    query: ListCidrBlocksRequest.mapFields(
+    params: Schemas.ListCidrBlocksRequest.mapFields(
+      Fx.Struct.pick(["CollectionId"]),
+    ),
+    query: Schemas.ListCidrBlocksRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults", "LocationName"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nexttoken",
         MaxResults: "maxresults",
         LocationName: "location",
@@ -4714,77 +2053,11 @@ const listCidrBlocksOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListCidrBlocksRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListCidrBlocksResponse: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListCidrBlocksResponse),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListCidrBlocksResponse.mapFields(
-          Fx.Struct.evolve({
-            CidrBlocks: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    member: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value,
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ member: content }) => content,
-                        encode: (content) => ({
-                          member: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListCidrBlocksResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListCidrBlocksResponse: content }) => content,
-          encode: (content) => ({
-            ListCidrBlocksResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListCidrBlocksRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListCidrBlocksResponse",
+    Schemas.ListCidrBlocksResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -4797,19 +2070,15 @@ const listCidrCollectionsOperation = {
   name: "ListCidrCollections",
   method: "GET",
   path: "/2013-04-01/cidrcollection",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "CidrCollections",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    query: ListCidrCollectionsRequest.mapFields(
+    query: Schemas.ListCidrCollectionsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nexttoken",
         MaxResults: "maxresults",
       }),
@@ -4819,84 +2088,11 @@ const listCidrCollectionsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListCidrCollectionsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListCidrCollectionsResponse: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListCidrCollectionsResponse),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListCidrCollectionsResponse.mapFields(
-          Fx.Struct.evolve({
-            CidrCollections: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    member: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value.mapFields(
-                          Fx.Struct.evolve({
-                            Version: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ member: content }) => content,
-                        encode: (content) => ({
-                          member: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListCidrCollectionsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListCidrCollectionsResponse: content }) => content,
-          encode: (content) => ({
-            ListCidrCollectionsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListCidrCollectionsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListCidrCollectionsResponse",
+    Schemas.ListCidrCollectionsResponse,
   ),
   errors: [route53Errors.InvalidInput],
 } as const;
@@ -4905,22 +2101,18 @@ const listCidrLocationsOperation = {
   name: "ListCidrLocations",
   method: "GET",
   path: "/2013-04-01/cidrcollection/:CollectionId",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "CidrLocations",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    params: ListCidrLocationsRequest.mapFields(
+    params: Schemas.ListCidrLocationsRequest.mapFields(
       Fx.Struct.pick(["CollectionId"]),
     ),
-    query: ListCidrLocationsRequest.mapFields(
+    query: Schemas.ListCidrLocationsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nexttoken",
         MaxResults: "maxresults",
       }),
@@ -4930,77 +2122,11 @@ const listCidrLocationsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListCidrLocationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListCidrLocationsResponse: Schema.Union([
-        Schema.Literal("").pipe(
-          Schema.decodeTo(
-            Schema.toType(ListCidrLocationsResponse),
-            Fx.SchemaTransformation.transform({
-              decode: () => ({}),
-              encode: () => "",
-            }),
-          ),
-        ),
-        ListCidrLocationsResponse.mapFields(
-          Fx.Struct.evolve({
-            CidrLocations: (field) =>
-              Schema.optionalKey(
-                Schema.Union([
-                  Schema.Struct({
-                    member: Schema.ArrayEnsure(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema.value),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.value,
-                      ]),
-                    ),
-                  }).pipe(
-                    Schema.decodeTo(
-                      Schema.toType(field.schema),
-                      Fx.SchemaTransformation.transform({
-                        decode: ({ member: content }) => content,
-                        encode: (content) => ({
-                          member: content,
-                        }),
-                      }),
-                    ),
-                  ),
-                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                    Schema.decodeTo(
-                      Schema.Tuple([]),
-                      Fx.SchemaTransformation.transform({
-                        decode: () => [] as const,
-                        encode: () => "",
-                      }),
-                    ),
-                  ),
-                ]),
-              ),
-          }),
-        ),
-      ]),
-    }).pipe(
-      Schema.decodeTo(
-        ListCidrLocationsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListCidrLocationsResponse: content }) => content,
-          encode: (content) => ({
-            ListCidrLocationsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListCidrLocationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListCidrLocationsResponse",
+    Schemas.ListCidrLocationsResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -5012,11 +2138,8 @@ const listGeoLocationsOperation = {
   name: "ListGeoLocations",
   method: "GET",
   path: "/2013-04-01/geolocations",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: ListGeoLocationsRequest.mapFields(
+    query: Schemas.ListGeoLocationsRequest.mapFields(
       Fx.Struct.pick([
         "StartContinentCode",
         "StartCountryCode",
@@ -5024,7 +2147,7 @@ const listGeoLocationsOperation = {
         "StartSubdivisionCode",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         StartContinentCode: "startcontinentcode",
         StartCountryCode: "startcountrycode",
         MaxItems: "maxitems",
@@ -5036,66 +2159,11 @@ const listGeoLocationsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListGeoLocationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListGeoLocationsResponse: ListGeoLocationsResponse.mapFields(
-        Fx.Struct.evolve({
-          GeoLocationDetailsList: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                GeoLocationDetails: Schema.ArrayEnsure(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.value),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.value,
-                  ]),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ GeoLocationDetails: content }) => content,
-                    encode: (content) => ({
-                      GeoLocationDetails: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-          IsTruncated: (field) => Schema.toCodecStringTree(field),
-          MaxItems: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListGeoLocationsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListGeoLocationsResponse: content }) => content,
-          encode: (content) => ({
-            ListGeoLocationsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListGeoLocationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListGeoLocationsResponse",
+    Schemas.ListGeoLocationsResponse,
   ),
   errors: [route53Errors.InvalidInput],
 } as const;
@@ -5104,19 +2172,15 @@ const listHealthChecksOperation = {
   name: "ListHealthChecks",
   method: "GET",
   path: "/2013-04-01/healthcheck",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "Marker",
     outputToken: "NextMarker",
-    items: "HealthChecks",
-    pageSize: "MaxItems",
   },
   requestFields: {
-    query: ListHealthChecksRequest.mapFields(
+    query: Schemas.ListHealthChecksRequest.mapFields(
       Fx.Struct.pick(["Marker", "MaxItems"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Marker: "marker",
         MaxItems: "maxitems",
       }),
@@ -5126,218 +2190,11 @@ const listHealthChecksOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListHealthChecksRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListHealthChecksResponse: ListHealthChecksResponse.mapFields(
-        Fx.Struct.evolve({
-          HealthChecks: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                HealthCheck: Schema.ArrayEnsure(
-                  field.value.mapFields(
-                    Fx.Struct.evolve({
-                      LinkedService: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                      HealthCheckConfig: (field) =>
-                        field.mapFields(
-                          Fx.Struct.evolve({
-                            Port: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            RequestInterval: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            FailureThreshold: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            MeasureLatency: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            Inverted: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            Disabled: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            HealthThreshold: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            ChildHealthChecks: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Struct({
-                                    ChildHealthCheck: Schema.ArrayEnsure(
-                                      field.schema.value,
-                                    ),
-                                  }).pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: ({
-                                          ChildHealthCheck: content,
-                                        }) => content,
-                                        encode: (content) => ({
-                                          ChildHealthCheck: content,
-                                        }),
-                                      }),
-                                    ),
-                                  ),
-                                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                    Schema.decodeTo(
-                                      Schema.Tuple([]),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => [] as const,
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                ]),
-                              ),
-                            EnableSNI: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                            Regions: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Struct({
-                                    Region: Schema.ArrayEnsure(
-                                      field.schema.value,
-                                    ),
-                                  }).pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: ({ Region: content }) =>
-                                          content,
-                                        encode: (content) => ({
-                                          Region: content,
-                                        }),
-                                      }),
-                                    ),
-                                  ),
-                                  Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                    Schema.decodeTo(
-                                      Schema.Tuple([]),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => [] as const,
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                ]),
-                              ),
-                          }),
-                        ),
-                      HealthCheckVersion: (field) =>
-                        Schema.toCodecStringTree(field),
-                      CloudWatchAlarmConfiguration: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              EvaluationPeriods: (field) =>
-                                Schema.toCodecStringTree(field),
-                              Threshold: (field) =>
-                                Schema.toCodecStringTree(field),
-                              Period: (field) =>
-                                Schema.toCodecStringTree(field),
-                              Dimensions: (field) =>
-                                Schema.optionalKey(
-                                  Schema.Union([
-                                    Schema.Struct({
-                                      Dimension: Schema.ArrayEnsure(
-                                        field.schema.value,
-                                      ),
-                                    }).pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: ({ Dimension: content }) =>
-                                            content,
-                                          encode: (content) => ({
-                                            Dimension: content,
-                                          }),
-                                        }),
-                                      ),
-                                    ),
-                                    Schema.Trim.check(
-                                      Schema.isMaxLength(0),
-                                    ).pipe(
-                                      Schema.decodeTo(
-                                        Schema.Tuple([]),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => [] as const,
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                  ]),
-                                ),
-                            }),
-                          ),
-                        ),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ HealthCheck: content }) => content,
-                    encode: (content) => ({
-                      HealthCheck: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-          IsTruncated: (field) => Schema.toCodecStringTree(field),
-          MaxItems: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListHealthChecksResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListHealthChecksResponse: content }) => content,
-          encode: (content) => ({
-            ListHealthChecksResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListHealthChecksRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListHealthChecksResponse",
+    Schemas.ListHealthChecksResponse,
   ),
   errors: [route53Errors.IncompatibleVersion, route53Errors.InvalidInput],
 } as const;
@@ -5346,16 +2203,12 @@ const listHostedZonesOperation = {
   name: "ListHostedZones",
   method: "GET",
   path: "/2013-04-01/hostedzone",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "Marker",
     outputToken: "NextMarker",
-    items: "HostedZones",
-    pageSize: "MaxItems",
   },
   requestFields: {
-    query: ListHostedZonesRequest.mapFields(
+    query: Schemas.ListHostedZonesRequest.mapFields(
       Fx.Struct.pick([
         "DelegationSetId",
         "HostedZoneType",
@@ -5363,7 +2216,7 @@ const listHostedZonesOperation = {
         "MaxItems",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         DelegationSetId: "delegationsetid",
         HostedZoneType: "hostedzonetype",
         Marker: "marker",
@@ -5375,132 +2228,11 @@ const listHostedZonesOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListHostedZonesRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListHostedZonesResponse: ListHostedZonesResponse.mapFields(
-        Fx.Struct.evolve({
-          HostedZones: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                HostedZone: Schema.ArrayEnsure(
-                  field.value.mapFields(
-                    Fx.Struct.evolve({
-                      Config: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                PrivateZone: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ResourceRecordSetCount: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      LinkedService: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                      Features: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                FailureReasons: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ HostedZone: content }) => content,
-                    encode: (content) => ({
-                      HostedZone: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-          IsTruncated: (field) => Schema.toCodecStringTree(field),
-          MaxItems: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListHostedZonesResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListHostedZonesResponse: content }) => content,
-          encode: (content) => ({
-            ListHostedZonesResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListHostedZonesRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListHostedZonesResponse",
+    Schemas.ListHostedZonesResponse,
   ),
   errors: [
     route53Errors.DelegationSetNotReusable,
@@ -5513,14 +2245,11 @@ const listHostedZonesByNameOperation = {
   name: "ListHostedZonesByName",
   method: "GET",
   path: "/2013-04-01/hostedzonesbyname",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: ListHostedZonesByNameRequest.mapFields(
+    query: Schemas.ListHostedZonesByNameRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId", "MaxItems", "DNSName"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         HostedZoneId: "hostedzoneid",
         MaxItems: "maxitems",
         DNSName: "dnsname",
@@ -5531,132 +2260,11 @@ const listHostedZonesByNameOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListHostedZonesByNameRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListHostedZonesByNameResponse: ListHostedZonesByNameResponse.mapFields(
-        Fx.Struct.evolve({
-          HostedZones: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                HostedZone: Schema.ArrayEnsure(
-                  field.value.mapFields(
-                    Fx.Struct.evolve({
-                      Config: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                PrivateZone: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                      ResourceRecordSetCount: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      LinkedService: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                      Features: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                FailureReasons: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.Union([
-                                      Schema.Literal("").pipe(
-                                        Schema.decodeTo(
-                                          Schema.toType(field.schema),
-                                          Fx.SchemaTransformation.transform({
-                                            decode: () => ({}),
-                                            encode: () => "",
-                                          }),
-                                        ),
-                                      ),
-                                      field.schema,
-                                    ]),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ HostedZone: content }) => content,
-                    encode: (content) => ({
-                      HostedZone: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-          IsTruncated: (field) => Schema.toCodecStringTree(field),
-          MaxItems: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListHostedZonesByNameResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListHostedZonesByNameResponse: content }) => content,
-          encode: (content) => ({
-            ListHostedZonesByNameResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListHostedZonesByNameRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListHostedZonesByNameResponse",
+    Schemas.ListHostedZonesByNameResponse,
   ),
   errors: [route53Errors.InvalidDomainName, route53Errors.InvalidInput],
 } as const;
@@ -5665,14 +2273,11 @@ const listHostedZonesByVPCOperation = {
   name: "ListHostedZonesByVPC",
   method: "GET",
   path: "/2013-04-01/hostedzonesbyvpc",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: ListHostedZonesByVPCRequest.mapFields(
+    query: Schemas.ListHostedZonesByVPCRequest.mapFields(
       Fx.Struct.pick(["VPCRegion", "NextToken", "VPCId", "MaxItems"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         VPCRegion: "vpcregion",
         NextToken: "nexttoken",
         VPCId: "vpcid",
@@ -5684,70 +2289,11 @@ const listHostedZonesByVPCOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListHostedZonesByVPCRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListHostedZonesByVPCResponse: ListHostedZonesByVPCResponse.mapFields(
-        Fx.Struct.evolve({
-          HostedZoneSummaries: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                HostedZoneSummary: Schema.ArrayEnsure(
-                  field.value.mapFields(
-                    Fx.Struct.evolve({
-                      Owner: (field) =>
-                        Schema.Union([
-                          Schema.Literal("").pipe(
-                            Schema.decodeTo(
-                              Schema.toType(field),
-                              Fx.SchemaTransformation.transform({
-                                decode: () => ({}),
-                                encode: () => "",
-                              }),
-                            ),
-                          ),
-                          field,
-                        ]),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ HostedZoneSummary: content }) => content,
-                    encode: (content) => ({
-                      HostedZoneSummary: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-          MaxItems: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListHostedZonesByVPCResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListHostedZonesByVPCResponse: content }) => content,
-          encode: (content) => ({
-            ListHostedZonesByVPCResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListHostedZonesByVPCRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListHostedZonesByVPCResponse",
+    Schemas.ListHostedZonesByVPCResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.InvalidPaginationToken],
 } as const;
@@ -5756,19 +2302,15 @@ const listQueryLoggingConfigsOperation = {
   name: "ListQueryLoggingConfigs",
   method: "GET",
   path: "/2013-04-01/queryloggingconfig",
-  headers: {},
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "QueryLoggingConfigs",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    query: ListQueryLoggingConfigsRequest.mapFields(
+    query: Schemas.ListQueryLoggingConfigsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "HostedZoneId", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nexttoken",
         HostedZoneId: "hostedzoneid",
         MaxResults: "maxresults",
@@ -5779,52 +2321,11 @@ const listQueryLoggingConfigsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListQueryLoggingConfigsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListQueryLoggingConfigsResponse:
-        ListQueryLoggingConfigsResponse.mapFields(
-          Fx.Struct.evolve({
-            QueryLoggingConfigs: (field) =>
-              Schema.Union([
-                Schema.Struct({
-                  QueryLoggingConfig: Schema.ArrayEnsure(field.value),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ QueryLoggingConfig: content }) => content,
-                      encode: (content) => ({
-                        QueryLoggingConfig: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        ListQueryLoggingConfigsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListQueryLoggingConfigsResponse: content }) => content,
-          encode: (content) => ({
-            ListQueryLoggingConfigsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListQueryLoggingConfigsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListQueryLoggingConfigsResponse",
+    Schemas.ListQueryLoggingConfigsResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -5837,14 +2338,11 @@ const listResourceRecordSetsOperation = {
   name: "ListResourceRecordSets",
   method: "GET",
   path: "/2013-04-01/hostedzone/:HostedZoneId/rrset",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListResourceRecordSetsRequest.mapFields(
+    params: Schemas.ListResourceRecordSetsRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
-    query: ListResourceRecordSetsRequest.mapFields(
+    query: Schemas.ListResourceRecordSetsRequest.mapFields(
       Fx.Struct.pick([
         "StartRecordType",
         "StartRecordIdentifier",
@@ -5852,7 +2350,7 @@ const listResourceRecordSetsOperation = {
         "StartRecordName",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         StartRecordType: "type",
         StartRecordIdentifier: "identifier",
         MaxItems: "maxitems",
@@ -5864,146 +2362,11 @@ const listResourceRecordSetsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListResourceRecordSetsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListResourceRecordSetsResponse: ListResourceRecordSetsResponse.mapFields(
-        Fx.Struct.evolve({
-          ResourceRecordSets: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                ResourceRecordSet: Schema.ArrayEnsure(
-                  field.value.mapFields(
-                    Fx.Struct.evolve({
-                      Weight: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      GeoLocation: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema,
-                          ]),
-                        ),
-                      MultiValueAnswer: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      TTL: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      ResourceRecords: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              ResourceRecord: Schema.ArrayEnsure(
-                                field.schema.value,
-                              ),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ ResourceRecord: content }) =>
-                                    content,
-                                  encode: (content) => ({
-                                    ResourceRecord: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                      AliasTarget: (field) =>
-                        Schema.optionalKey(
-                          field.schema.mapFields(
-                            Fx.Struct.evolve({
-                              EvaluateTargetHealth: (field) =>
-                                Schema.toCodecStringTree(field),
-                            }),
-                          ),
-                        ),
-                      GeoProximityLocation: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Literal("").pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => ({}),
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                            field.schema.mapFields(
-                              Fx.Struct.evolve({
-                                Bias: (field) =>
-                                  Schema.optionalKey(
-                                    Schema.toCodecStringTree(field.schema),
-                                  ),
-                              }),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ ResourceRecordSet: content }) => content,
-                    encode: (content) => ({
-                      ResourceRecordSet: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-          IsTruncated: (field) => Schema.toCodecStringTree(field),
-          MaxItems: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListResourceRecordSetsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListResourceRecordSetsResponse: content }) => content,
-          encode: (content) => ({
-            ListResourceRecordSetsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListResourceRecordSetsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListResourceRecordSetsResponse",
+    Schemas.ListResourceRecordSetsResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchHostedZone],
 } as const;
@@ -6012,14 +2375,11 @@ const listReusableDelegationSetsOperation = {
   name: "ListReusableDelegationSets",
   method: "GET",
   path: "/2013-04-01/delegationset",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: ListReusableDelegationSetsRequest.mapFields(
+    query: Schemas.ListReusableDelegationSetsRequest.mapFields(
       Fx.Struct.pick(["Marker", "MaxItems"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         Marker: "marker",
         MaxItems: "maxitems",
       }),
@@ -6029,84 +2389,11 @@ const listReusableDelegationSetsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListReusableDelegationSetsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListReusableDelegationSetsResponse:
-        ListReusableDelegationSetsResponse.mapFields(
-          Fx.Struct.evolve({
-            DelegationSets: (field) =>
-              Schema.Union([
-                Schema.Struct({
-                  DelegationSet: Schema.ArrayEnsure(
-                    field.value.mapFields(
-                      Fx.Struct.evolve({
-                        NameServers: (field) =>
-                          Schema.Union([
-                            Schema.Struct({
-                              NameServer: Schema.ArrayEnsure(field.value),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ NameServer: content }) => content,
-                                  encode: (content) => ({
-                                    NameServer: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ DelegationSet: content }) => content,
-                      encode: (content) => ({
-                        DelegationSet: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            IsTruncated: (field) => Schema.toCodecStringTree(field),
-            MaxItems: (field) => Schema.toCodecStringTree(field),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        ListReusableDelegationSetsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListReusableDelegationSetsResponse: content }) => content,
-          encode: (content) => ({
-            ListReusableDelegationSetsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListReusableDelegationSetsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListReusableDelegationSetsResponse",
+    Schemas.ListReusableDelegationSetsResponse,
   ),
   errors: [route53Errors.InvalidInput],
 } as const;
@@ -6115,11 +2402,8 @@ const listTagsForResourceOperation = {
   name: "ListTagsForResource",
   method: "GET",
   path: "/2013-04-01/tags/:ResourceType/:ResourceId",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListTagsForResourceRequest.mapFields(
+    params: Schemas.ListTagsForResourceRequest.mapFields(
       Fx.Struct.pick(["ResourceId", "ResourceType"]),
     ),
   },
@@ -6127,82 +2411,11 @@ const listTagsForResourceOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListTagsForResourceRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListTagsForResourceResponse: ListTagsForResourceResponse.mapFields(
-        Fx.Struct.evolve({
-          ResourceTagSet: (field) =>
-            Schema.Union([
-              Schema.Literal("").pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => ({}),
-                    encode: () => "",
-                  }),
-                ),
-              ),
-              field.mapFields(
-                Fx.Struct.evolve({
-                  Tags: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Struct({
-                          Tag: Schema.ArrayEnsure(
-                            Schema.Union([
-                              Schema.Literal("").pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema.value),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => ({}),
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                              field.schema.value,
-                            ]),
-                          ),
-                        }).pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: ({ Tag: content }) => content,
-                              encode: (content) => ({
-                                Tag: content,
-                              }),
-                            }),
-                          ),
-                        ),
-                        Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                          Schema.decodeTo(
-                            Schema.Tuple([]),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => [] as const,
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                      ]),
-                    ),
-                }),
-              ),
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListTagsForResourceResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListTagsForResourceResponse: content }) => content,
-          encode: (content) => ({
-            ListTagsForResourceResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListTagsForResourceRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListTagsForResourceResponse",
+    Schemas.ListTagsForResourceResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -6217,142 +2430,33 @@ const listTagsForResourcesOperation = {
   name: "ListTagsForResources",
   method: "POST",
   path: "/2013-04-01/tags/:ResourceType",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListTagsForResourcesRequest.mapFields(
+    params: Schemas.ListTagsForResourcesRequest.mapFields(
       Fx.Struct.pick(["ResourceType"]),
     ),
-    payload: ListTagsForResourcesRequest.mapFields(
-      Fx.Struct.pick(["ResourceIds"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              ListTagsForResourcesRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                ResourceIds: {
-                  ResourceId: Fx.Array.map(value.ResourceIds, (item) => item),
-                },
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.ListTagsForResourcesRequest.mapFields(
+        Fx.Struct.pick(["ResourceIds"]),
       ),
+      Schemas.ListTagsForResourcesRequest.xmlFields(["ResourceIds"]),
+      {
+        name: "ListTagsForResourcesRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: ListTagsForResourcesRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListTagsForResourcesResponse: ListTagsForResourcesResponse.mapFields(
-        Fx.Struct.evolve({
-          ResourceTagSets: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                ResourceTagSet: Schema.ArrayEnsure(
-                  Schema.Union([
-                    Schema.Literal("").pipe(
-                      Schema.decodeTo(
-                        Schema.toType(field.value),
-                        Fx.SchemaTransformation.transform({
-                          decode: () => ({}),
-                          encode: () => "",
-                        }),
-                      ),
-                    ),
-                    field.value.mapFields(
-                      Fx.Struct.evolve({
-                        Tags: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                Tag: Schema.ArrayEnsure(
-                                  Schema.Union([
-                                    Schema.Literal("").pipe(
-                                      Schema.decodeTo(
-                                        Schema.toType(field.schema.value),
-                                        Fx.SchemaTransformation.transform({
-                                          decode: () => ({}),
-                                          encode: () => "",
-                                        }),
-                                      ),
-                                    ),
-                                    field.schema.value,
-                                  ]),
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ Tag: content }) => content,
-                                    encode: (content) => ({
-                                      Tag: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                      }),
-                    ),
-                  ]),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ ResourceTagSet: content }) => content,
-                    encode: (content) => ({
-                      ResourceTagSet: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListTagsForResourcesResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListTagsForResourcesResponse: content }) => content,
-          encode: (content) => ({
-            ListTagsForResourcesResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListTagsForResourcesRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListTagsForResourcesResponse",
+    Schemas.ListTagsForResourcesResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -6367,14 +2471,11 @@ const listTrafficPoliciesOperation = {
   name: "ListTrafficPolicies",
   method: "GET",
   path: "/2013-04-01/trafficpolicies",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: ListTrafficPoliciesRequest.mapFields(
+    query: Schemas.ListTrafficPoliciesRequest.mapFields(
       Fx.Struct.pick(["TrafficPolicyIdMarker", "MaxItems"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         TrafficPolicyIdMarker: "trafficpolicyid",
         MaxItems: "maxitems",
       }),
@@ -6384,61 +2485,11 @@ const listTrafficPoliciesOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListTrafficPoliciesRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListTrafficPoliciesResponse: ListTrafficPoliciesResponse.mapFields(
-        Fx.Struct.evolve({
-          TrafficPolicySummaries: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                TrafficPolicySummary: Schema.ArrayEnsure(
-                  field.value.mapFields(
-                    Fx.Struct.evolve({
-                      LatestVersion: (field) => Schema.toCodecStringTree(field),
-                      TrafficPolicyCount: (field) =>
-                        Schema.toCodecStringTree(field),
-                    }),
-                  ),
-                ),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ TrafficPolicySummary: content }) => content,
-                    encode: (content) => ({
-                      TrafficPolicySummary: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-          IsTruncated: (field) => Schema.toCodecStringTree(field),
-          MaxItems: (field) => Schema.toCodecStringTree(field),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        ListTrafficPoliciesResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListTrafficPoliciesResponse: content }) => content,
-          encode: (content) => ({
-            ListTrafficPoliciesResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListTrafficPoliciesRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListTrafficPoliciesResponse",
+    Schemas.ListTrafficPoliciesResponse,
   ),
   errors: [route53Errors.InvalidInput],
 } as const;
@@ -6447,11 +2498,8 @@ const listTrafficPolicyInstancesOperation = {
   name: "ListTrafficPolicyInstances",
   method: "GET",
   path: "/2013-04-01/trafficpolicyinstances",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: ListTrafficPolicyInstancesRequest.mapFields(
+    query: Schemas.ListTrafficPolicyInstancesRequest.mapFields(
       Fx.Struct.pick([
         "TrafficPolicyInstanceNameMarker",
         "TrafficPolicyInstanceTypeMarker",
@@ -6459,7 +2507,7 @@ const listTrafficPolicyInstancesOperation = {
         "MaxItems",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         TrafficPolicyInstanceNameMarker: "trafficpolicyinstancename",
         TrafficPolicyInstanceTypeMarker: "trafficpolicyinstancetype",
         HostedZoneIdMarker: "hostedzoneid",
@@ -6471,62 +2519,11 @@ const listTrafficPolicyInstancesOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListTrafficPolicyInstancesRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListTrafficPolicyInstancesResponse:
-        ListTrafficPolicyInstancesResponse.mapFields(
-          Fx.Struct.evolve({
-            TrafficPolicyInstances: (field) =>
-              Schema.Union([
-                Schema.Struct({
-                  TrafficPolicyInstance: Schema.ArrayEnsure(
-                    field.value.mapFields(
-                      Fx.Struct.evolve({
-                        TTL: (field) => Schema.toCodecStringTree(field),
-                        TrafficPolicyVersion: (field) =>
-                          Schema.toCodecStringTree(field),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ TrafficPolicyInstance: content }) => content,
-                      encode: (content) => ({
-                        TrafficPolicyInstance: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            IsTruncated: (field) => Schema.toCodecStringTree(field),
-            MaxItems: (field) => Schema.toCodecStringTree(field),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        ListTrafficPolicyInstancesResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListTrafficPolicyInstancesResponse: content }) => content,
-          encode: (content) => ({
-            ListTrafficPolicyInstancesResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListTrafficPolicyInstancesRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListTrafficPolicyInstancesResponse",
+    Schemas.ListTrafficPolicyInstancesResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -6538,11 +2535,8 @@ const listTrafficPolicyInstancesByHostedZoneOperation = {
   name: "ListTrafficPolicyInstancesByHostedZone",
   method: "GET",
   path: "/2013-04-01/trafficpolicyinstances/hostedzone",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: ListTrafficPolicyInstancesByHostedZoneRequest.mapFields(
+    query: Schemas.ListTrafficPolicyInstancesByHostedZoneRequest.mapFields(
       Fx.Struct.pick([
         "TrafficPolicyInstanceNameMarker",
         "HostedZoneId",
@@ -6550,7 +2544,7 @@ const listTrafficPolicyInstancesByHostedZoneOperation = {
         "MaxItems",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         TrafficPolicyInstanceNameMarker: "trafficpolicyinstancename",
         HostedZoneId: "id",
         TrafficPolicyInstanceTypeMarker: "trafficpolicyinstancetype",
@@ -6562,64 +2556,11 @@ const listTrafficPolicyInstancesByHostedZoneOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListTrafficPolicyInstancesByHostedZoneRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListTrafficPolicyInstancesByHostedZoneResponse:
-        ListTrafficPolicyInstancesByHostedZoneResponse.mapFields(
-          Fx.Struct.evolve({
-            TrafficPolicyInstances: (field) =>
-              Schema.Union([
-                Schema.Struct({
-                  TrafficPolicyInstance: Schema.ArrayEnsure(
-                    field.value.mapFields(
-                      Fx.Struct.evolve({
-                        TTL: (field) => Schema.toCodecStringTree(field),
-                        TrafficPolicyVersion: (field) =>
-                          Schema.toCodecStringTree(field),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ TrafficPolicyInstance: content }) => content,
-                      encode: (content) => ({
-                        TrafficPolicyInstance: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            IsTruncated: (field) => Schema.toCodecStringTree(field),
-            MaxItems: (field) => Schema.toCodecStringTree(field),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        ListTrafficPolicyInstancesByHostedZoneResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({
-            ListTrafficPolicyInstancesByHostedZoneResponse: content,
-          }) => content,
-          encode: (content) => ({
-            ListTrafficPolicyInstancesByHostedZoneResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListTrafficPolicyInstancesByHostedZoneRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListTrafficPolicyInstancesByHostedZoneResponse",
+    Schemas.ListTrafficPolicyInstancesByHostedZoneResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -6632,11 +2573,8 @@ const listTrafficPolicyInstancesByPolicyOperation = {
   name: "ListTrafficPolicyInstancesByPolicy",
   method: "GET",
   path: "/2013-04-01/trafficpolicyinstances/trafficpolicy",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: ListTrafficPolicyInstancesByPolicyRequest.mapFields(
+    query: Schemas.ListTrafficPolicyInstancesByPolicyRequest.mapFields(
       Fx.Struct.pick([
         "TrafficPolicyInstanceNameMarker",
         "TrafficPolicyId",
@@ -6646,7 +2584,7 @@ const listTrafficPolicyInstancesByPolicyOperation = {
         "TrafficPolicyVersion",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         TrafficPolicyInstanceNameMarker: "trafficpolicyinstancename",
         TrafficPolicyId: "id",
         TrafficPolicyInstanceTypeMarker: "trafficpolicyinstancetype",
@@ -6660,63 +2598,11 @@ const listTrafficPolicyInstancesByPolicyOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListTrafficPolicyInstancesByPolicyRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListTrafficPolicyInstancesByPolicyResponse:
-        ListTrafficPolicyInstancesByPolicyResponse.mapFields(
-          Fx.Struct.evolve({
-            TrafficPolicyInstances: (field) =>
-              Schema.Union([
-                Schema.Struct({
-                  TrafficPolicyInstance: Schema.ArrayEnsure(
-                    field.value.mapFields(
-                      Fx.Struct.evolve({
-                        TTL: (field) => Schema.toCodecStringTree(field),
-                        TrafficPolicyVersion: (field) =>
-                          Schema.toCodecStringTree(field),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ TrafficPolicyInstance: content }) => content,
-                      encode: (content) => ({
-                        TrafficPolicyInstance: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            IsTruncated: (field) => Schema.toCodecStringTree(field),
-            MaxItems: (field) => Schema.toCodecStringTree(field),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        ListTrafficPolicyInstancesByPolicyResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListTrafficPolicyInstancesByPolicyResponse: content }) =>
-            content,
-          encode: (content) => ({
-            ListTrafficPolicyInstancesByPolicyResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListTrafficPolicyInstancesByPolicyRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListTrafficPolicyInstancesByPolicyResponse",
+    Schemas.ListTrafficPolicyInstancesByPolicyResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -6729,15 +2615,14 @@ const listTrafficPolicyVersionsOperation = {
   name: "ListTrafficPolicyVersions",
   method: "GET",
   path: "/2013-04-01/trafficpolicies/:Id/versions",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListTrafficPolicyVersionsRequest.mapFields(Fx.Struct.pick(["Id"])),
-    query: ListTrafficPolicyVersionsRequest.mapFields(
+    params: Schemas.ListTrafficPolicyVersionsRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
+    query: Schemas.ListTrafficPolicyVersionsRequest.mapFields(
       Fx.Struct.pick(["TrafficPolicyVersionMarker", "MaxItems"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         TrafficPolicyVersionMarker: "trafficpolicyversion",
         MaxItems: "maxitems",
       }),
@@ -6747,60 +2632,11 @@ const listTrafficPolicyVersionsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListTrafficPolicyVersionsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListTrafficPolicyVersionsResponse:
-        ListTrafficPolicyVersionsResponse.mapFields(
-          Fx.Struct.evolve({
-            TrafficPolicies: (field) =>
-              Schema.Union([
-                Schema.Struct({
-                  TrafficPolicy: Schema.ArrayEnsure(
-                    field.value.mapFields(
-                      Fx.Struct.evolve({
-                        Version: (field) => Schema.toCodecStringTree(field),
-                      }),
-                    ),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ TrafficPolicy: content }) => content,
-                      encode: (content) => ({
-                        TrafficPolicy: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-            IsTruncated: (field) => Schema.toCodecStringTree(field),
-            MaxItems: (field) => Schema.toCodecStringTree(field),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        ListTrafficPolicyVersionsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListTrafficPolicyVersionsResponse: content }) => content,
-          encode: (content) => ({
-            ListTrafficPolicyVersionsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListTrafficPolicyVersionsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListTrafficPolicyVersionsResponse",
+    Schemas.ListTrafficPolicyVersionsResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchTrafficPolicy],
 } as const;
@@ -6809,17 +2645,14 @@ const listVPCAssociationAuthorizationsOperation = {
   name: "ListVPCAssociationAuthorizations",
   method: "GET",
   path: "/2013-04-01/hostedzone/:HostedZoneId/authorizevpcassociation",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: ListVPCAssociationAuthorizationsRequest.mapFields(
+    params: Schemas.ListVPCAssociationAuthorizationsRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
-    query: ListVPCAssociationAuthorizationsRequest.mapFields(
+    query: Schemas.ListVPCAssociationAuthorizationsRequest.mapFields(
       Fx.Struct.pick(["NextToken", "MaxResults"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         NextToken: "nexttoken",
         MaxResults: "maxresults",
       }),
@@ -6829,66 +2662,11 @@ const listVPCAssociationAuthorizationsOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: ListVPCAssociationAuthorizationsRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      ListVPCAssociationAuthorizationsResponse:
-        ListVPCAssociationAuthorizationsResponse.mapFields(
-          Fx.Struct.evolve({
-            VPCs: (field) =>
-              Schema.Union([
-                Schema.Struct({
-                  VPC: Schema.ArrayEnsure(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.value),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.value,
-                    ]),
-                  ),
-                }).pipe(
-                  Schema.decodeTo(
-                    Schema.toType(field),
-                    Fx.SchemaTransformation.transform({
-                      decode: ({ VPC: content }) => content,
-                      encode: (content) => ({
-                        VPC: content,
-                      }),
-                    }),
-                  ),
-                ),
-                Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                  Schema.decodeTo(
-                    Schema.Tuple([]),
-                    Fx.SchemaTransformation.transform({
-                      decode: () => [] as const,
-                      encode: () => "",
-                    }),
-                  ),
-                ),
-              ]),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        ListVPCAssociationAuthorizationsResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ ListVPCAssociationAuthorizationsResponse: content }) =>
-            content,
-          encode: (content) => ({
-            ListVPCAssociationAuthorizationsResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.ListVPCAssociationAuthorizationsRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "ListVPCAssociationAuthorizationsResponse",
+    Schemas.ListVPCAssociationAuthorizationsResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -6901,11 +2679,8 @@ const testDNSAnswerOperation = {
   name: "TestDNSAnswer",
   method: "GET",
   path: "/2013-04-01/testdnsanswer",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    query: TestDNSAnswerRequest.mapFields(
+    query: Schemas.TestDNSAnswerRequest.mapFields(
       Fx.Struct.pick([
         "RecordName",
         "EDNS0ClientSubnetIP",
@@ -6915,7 +2690,7 @@ const testDNSAnswerOperation = {
         "EDNS0ClientSubnetMask",
       ]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         RecordName: "recordname",
         EDNS0ClientSubnetIP: "edns0clientsubnetip",
         RecordType: "recordtype",
@@ -6929,51 +2704,11 @@ const testDNSAnswerOperation = {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: false,
   },
-  input: TestDNSAnswerRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      TestDNSAnswerResponse: TestDNSAnswerResponse.mapFields(
-        Fx.Struct.evolve({
-          RecordData: (field) =>
-            Schema.Union([
-              Schema.Struct({
-                RecordDataEntry: Schema.ArrayEnsure(field.value),
-              }).pipe(
-                Schema.decodeTo(
-                  Schema.toType(field),
-                  Fx.SchemaTransformation.transform({
-                    decode: ({ RecordDataEntry: content }) => content,
-                    encode: (content) => ({
-                      RecordDataEntry: content,
-                    }),
-                  }),
-                ),
-              ),
-              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                Schema.decodeTo(
-                  Schema.Tuple([]),
-                  Fx.SchemaTransformation.transform({
-                    decode: () => [] as const,
-                    encode: () => "",
-                  }),
-                ),
-              ),
-            ]),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        TestDNSAnswerResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ TestDNSAnswerResponse: content }) => content,
-          encode: (content) => ({
-            TestDNSAnswerResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.TestDNSAnswerRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "TestDNSAnswerResponse",
+    Schemas.TestDNSAnswerResponse,
   ),
   errors: [route53Errors.InvalidInput, route53Errors.NoSuchHostedZone],
 } as const;
@@ -6982,15 +2717,32 @@ const updateHealthCheckOperation = {
   name: "UpdateHealthCheck",
   method: "POST",
   path: "/2013-04-01/healthcheck/:HealthCheckId",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateHealthCheckRequest.mapFields(
+    params: Schemas.UpdateHealthCheckRequest.mapFields(
       Fx.Struct.pick(["HealthCheckId"]),
     ),
-    payload: UpdateHealthCheckRequest.mapFields(
-      Fx.Struct.pick([
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateHealthCheckRequest.mapFields(
+        Fx.Struct.pick([
+          "EnableSNI",
+          "ChildHealthChecks",
+          "Port",
+          "ResetElements",
+          "Regions",
+          "SearchString",
+          "InsufficientDataHealthStatus",
+          "HealthCheckVersion",
+          "ResourcePath",
+          "FullyQualifiedDomainName",
+          "Inverted",
+          "HealthThreshold",
+          "AlarmIdentifier",
+          "FailureThreshold",
+          "IPAddress",
+          "Disabled",
+        ]),
+      ),
+      Schemas.UpdateHealthCheckRequest.xmlFields([
         "EnableSNI",
         "ChildHealthChecks",
         "Port",
@@ -7008,314 +2760,24 @@ const updateHealthCheckOperation = {
         "IPAddress",
         "Disabled",
       ]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              UpdateHealthCheckRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                HealthCheckVersion: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.HealthCheckVersion),
-                    (_field) => _field,
-                  ),
-                ),
-                IPAddress: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.IPAddress),
-                    (_field) => _field,
-                  ),
-                ),
-                Port: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Port),
-                    (_field) => _field,
-                  ),
-                ),
-                ResourcePath: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.ResourcePath),
-                    (_field) => _field,
-                  ),
-                ),
-                FullyQualifiedDomainName: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.FullyQualifiedDomainName),
-                    (_field) => _field,
-                  ),
-                ),
-                SearchString: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.SearchString),
-                    (_field) => _field,
-                  ),
-                ),
-                FailureThreshold: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.FailureThreshold),
-                    (_field) => _field,
-                  ),
-                ),
-                Inverted: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Inverted),
-                    (_field) => _field,
-                  ),
-                ),
-                Disabled: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Disabled),
-                    (_field) => _field,
-                  ),
-                ),
-                HealthThreshold: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.HealthThreshold),
-                    (_field) => _field,
-                  ),
-                ),
-                ChildHealthChecks: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.ChildHealthChecks),
-                    (_field) => ({
-                      ChildHealthCheck: Fx.Array.map(_field, (item) => item),
-                    }),
-                  ),
-                ),
-                EnableSNI: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.EnableSNI),
-                    (_field) => _field,
-                  ),
-                ),
-                Regions: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Regions),
-                    (_field) => ({
-                      Region: Fx.Array.map(_field, (item) => item),
-                    }),
-                  ),
-                ),
-                AlarmIdentifier: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.AlarmIdentifier),
-                    (_field) => ({
-                      Region: _field.Region,
-                      Name: _field.Name,
-                    }),
-                  ),
-                ),
-                InsufficientDataHealthStatus: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(
-                      value.InsufficientDataHealthStatus,
-                    ),
-                    (_field) => _field,
-                  ),
-                ),
-                ResetElements: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.ResetElements),
-                    (_field) => ({
-                      ResettableElementName: Fx.Array.map(
-                        _field,
-                        (item) => item,
-                      ),
-                    }),
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
-      ),
+      {
+        name: "UpdateHealthCheckRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: UpdateHealthCheckRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      UpdateHealthCheckResponse: UpdateHealthCheckResponse.mapFields(
-        Fx.Struct.evolve({
-          HealthCheck: (field) =>
-            field.mapFields(
-              Fx.Struct.evolve({
-                LinkedService: (field) =>
-                  Schema.optionalKey(
-                    Schema.Union([
-                      Schema.Literal("").pipe(
-                        Schema.decodeTo(
-                          Schema.toType(field.schema),
-                          Fx.SchemaTransformation.transform({
-                            decode: () => ({}),
-                            encode: () => "",
-                          }),
-                        ),
-                      ),
-                      field.schema,
-                    ]),
-                  ),
-                HealthCheckConfig: (field) =>
-                  field.mapFields(
-                    Fx.Struct.evolve({
-                      Port: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      RequestInterval: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      FailureThreshold: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      MeasureLatency: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      Inverted: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      Disabled: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      HealthThreshold: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      ChildHealthChecks: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              ChildHealthCheck: Schema.ArrayEnsure(
-                                field.schema.value,
-                              ),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ ChildHealthCheck: content }) =>
-                                    content,
-                                  encode: (content) => ({
-                                    ChildHealthCheck: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                      EnableSNI: (field) =>
-                        Schema.optionalKey(
-                          Schema.toCodecStringTree(field.schema),
-                        ),
-                      Regions: (field) =>
-                        Schema.optionalKey(
-                          Schema.Union([
-                            Schema.Struct({
-                              Region: Schema.ArrayEnsure(field.schema.value),
-                            }).pipe(
-                              Schema.decodeTo(
-                                Schema.toType(field.schema),
-                                Fx.SchemaTransformation.transform({
-                                  decode: ({ Region: content }) => content,
-                                  encode: (content) => ({
-                                    Region: content,
-                                  }),
-                                }),
-                              ),
-                            ),
-                            Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                              Schema.decodeTo(
-                                Schema.Tuple([]),
-                                Fx.SchemaTransformation.transform({
-                                  decode: () => [] as const,
-                                  encode: () => "",
-                                }),
-                              ),
-                            ),
-                          ]),
-                        ),
-                    }),
-                  ),
-                HealthCheckVersion: (field) => Schema.toCodecStringTree(field),
-                CloudWatchAlarmConfiguration: (field) =>
-                  Schema.optionalKey(
-                    field.schema.mapFields(
-                      Fx.Struct.evolve({
-                        EvaluationPeriods: (field) =>
-                          Schema.toCodecStringTree(field),
-                        Threshold: (field) => Schema.toCodecStringTree(field),
-                        Period: (field) => Schema.toCodecStringTree(field),
-                        Dimensions: (field) =>
-                          Schema.optionalKey(
-                            Schema.Union([
-                              Schema.Struct({
-                                Dimension: Schema.ArrayEnsure(
-                                  field.schema.value,
-                                ),
-                              }).pipe(
-                                Schema.decodeTo(
-                                  Schema.toType(field.schema),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: ({ Dimension: content }) => content,
-                                    encode: (content) => ({
-                                      Dimension: content,
-                                    }),
-                                  }),
-                                ),
-                              ),
-                              Schema.Trim.check(Schema.isMaxLength(0)).pipe(
-                                Schema.decodeTo(
-                                  Schema.Tuple([]),
-                                  Fx.SchemaTransformation.transform({
-                                    decode: () => [] as const,
-                                    encode: () => "",
-                                  }),
-                                ),
-                              ),
-                            ]),
-                          ),
-                      }),
-                    ),
-                  ),
-              }),
-            ),
-        }),
-      ),
-    }).pipe(
-      Schema.decodeTo(
-        UpdateHealthCheckResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ UpdateHealthCheckResponse: content }) => content,
-          encode: (content) => ({
-            UpdateHealthCheckResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.UpdateHealthCheckRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "UpdateHealthCheckResponse",
+    Schemas.UpdateHealthCheckResponse,
   ),
   errors: [
     route53Errors.HealthCheckVersionMismatch,
@@ -7328,140 +2790,33 @@ const updateHostedZoneCommentOperation = {
   name: "UpdateHostedZoneComment",
   method: "POST",
   path: "/2013-04-01/hostedzone/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateHostedZoneCommentRequest.mapFields(Fx.Struct.pick(["Id"])),
-    payload: UpdateHostedZoneCommentRequest.mapFields(
-      Fx.Struct.pick(["Comment"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              UpdateHostedZoneCommentRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                Comment: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.Comment),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    params: Schemas.UpdateHostedZoneCommentRequest.mapFields(
+      Fx.Struct.pick(["Id"]),
+    ),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateHostedZoneCommentRequest.mapFields(
+        Fx.Struct.pick(["Comment"]),
       ),
+      Schemas.UpdateHostedZoneCommentRequest.xmlFields(["Comment"]),
+      {
+        name: "UpdateHostedZoneCommentRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: UpdateHostedZoneCommentRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      UpdateHostedZoneCommentResponse:
-        UpdateHostedZoneCommentResponse.mapFields(
-          Fx.Struct.evolve({
-            HostedZone: (field) =>
-              field.mapFields(
-                Fx.Struct.evolve({
-                  Config: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.mapFields(
-                          Fx.Struct.evolve({
-                            PrivateZone: (field) =>
-                              Schema.optionalKey(
-                                Schema.toCodecStringTree(field.schema),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                  ResourceRecordSetCount: (field) =>
-                    Schema.optionalKey(Schema.toCodecStringTree(field.schema)),
-                  LinkedService: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema,
-                      ]),
-                    ),
-                  Features: (field) =>
-                    Schema.optionalKey(
-                      Schema.Union([
-                        Schema.Literal("").pipe(
-                          Schema.decodeTo(
-                            Schema.toType(field.schema),
-                            Fx.SchemaTransformation.transform({
-                              decode: () => ({}),
-                              encode: () => "",
-                            }),
-                          ),
-                        ),
-                        field.schema.mapFields(
-                          Fx.Struct.evolve({
-                            FailureReasons: (field) =>
-                              Schema.optionalKey(
-                                Schema.Union([
-                                  Schema.Literal("").pipe(
-                                    Schema.decodeTo(
-                                      Schema.toType(field.schema),
-                                      Fx.SchemaTransformation.transform({
-                                        decode: () => ({}),
-                                        encode: () => "",
-                                      }),
-                                    ),
-                                  ),
-                                  field.schema,
-                                ]),
-                              ),
-                          }),
-                        ),
-                      ]),
-                    ),
-                }),
-              ),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        UpdateHostedZoneCommentResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ UpdateHostedZoneCommentResponse: content }) => content,
-          encode: (content) => ({
-            UpdateHostedZoneCommentResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.UpdateHostedZoneCommentRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "UpdateHostedZoneCommentResponse",
+    Schemas.UpdateHostedZoneCommentResponse,
   ),
   errors: [
     route53Errors.InvalidInput,
@@ -7474,47 +2829,32 @@ const updateHostedZoneFeaturesOperation = {
   name: "UpdateHostedZoneFeatures",
   method: "POST",
   path: "/2013-04-01/hostedzone/:HostedZoneId/features",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateHostedZoneFeaturesRequest.mapFields(
+    params: Schemas.UpdateHostedZoneFeaturesRequest.mapFields(
       Fx.Struct.pick(["HostedZoneId"]),
     ),
-    payload: UpdateHostedZoneFeaturesRequest.mapFields(
-      Fx.Struct.pick(["EnableAcceleratedRecovery"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              UpdateHostedZoneFeaturesRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                EnableAcceleratedRecovery: Fx.Option.getOrUndefined(
-                  Fx.Option.map(
-                    Fx.Option.fromUndefinedOr(value.EnableAcceleratedRecovery),
-                    (_field) => _field,
-                  ),
-                ),
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateHostedZoneFeaturesRequest.mapFields(
+        Fx.Struct.pick(["EnableAcceleratedRecovery"]),
       ),
+      Schemas.UpdateHostedZoneFeaturesRequest.xmlFields([
+        "EnableAcceleratedRecovery",
+      ]),
+      {
+        name: "UpdateHostedZoneFeaturesRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "empty",
     status: 200,
-    body: true,
   },
-  input: UpdateHostedZoneFeaturesRequest,
+  input: Schemas.UpdateHostedZoneFeaturesRequest,
   output: HttpApiSchema.Empty(200),
   errors: [
     route53Errors.InvalidInput,
@@ -7528,66 +2868,33 @@ const updateTrafficPolicyCommentOperation = {
   name: "UpdateTrafficPolicyComment",
   method: "POST",
   path: "/2013-04-01/trafficpolicy/:Id/:Version",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateTrafficPolicyCommentRequest.mapFields(
+    params: Schemas.UpdateTrafficPolicyCommentRequest.mapFields(
       Fx.Struct.pick(["Version", "Id"]),
     ),
-    payload: UpdateTrafficPolicyCommentRequest.mapFields(
-      Fx.Struct.pick(["Comment"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              UpdateTrafficPolicyCommentRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                Comment: value.Comment,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateTrafficPolicyCommentRequest.mapFields(
+        Fx.Struct.pick(["Comment"]),
       ),
+      Schemas.UpdateTrafficPolicyCommentRequest.xmlFields(["Comment"]),
+      {
+        name: "UpdateTrafficPolicyCommentRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: UpdateTrafficPolicyCommentRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      UpdateTrafficPolicyCommentResponse:
-        UpdateTrafficPolicyCommentResponse.mapFields(
-          Fx.Struct.evolve({
-            TrafficPolicy: (field) =>
-              field.mapFields(
-                Fx.Struct.evolve({
-                  Version: (field) => Schema.toCodecStringTree(field),
-                }),
-              ),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        UpdateTrafficPolicyCommentResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ UpdateTrafficPolicyCommentResponse: content }) => content,
-          encode: (content) => ({
-            UpdateTrafficPolicyCommentResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.UpdateTrafficPolicyCommentRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "UpdateTrafficPolicyCommentResponse",
+    Schemas.UpdateTrafficPolicyCommentResponse,
   ),
   errors: [
     route53Errors.ConcurrentModification,
@@ -7600,70 +2907,37 @@ const updateTrafficPolicyInstanceOperation = {
   name: "UpdateTrafficPolicyInstance",
   method: "POST",
   path: "/2013-04-01/trafficpolicyinstance/:Id",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    params: UpdateTrafficPolicyInstanceRequest.mapFields(
+    params: Schemas.UpdateTrafficPolicyInstanceRequest.mapFields(
       Fx.Struct.pick(["Id"]),
     ),
-    payload: UpdateTrafficPolicyInstanceRequest.mapFields(
-      Fx.Struct.pick(["TrafficPolicyId", "TTL", "TrafficPolicyVersion"]),
-    )
-      .pipe(
-        Schema.encodeTo(Schema.String, {
-          encode: Fx.SchemaGetter.transform((value) =>
-            xmlRequestWriter.build({
-              UpdateTrafficPolicyInstanceRequest: {
-                "@_xmlns": "https://route53.amazonaws.com/doc/2013-04-01/",
-                TTL: value.TTL,
-                TrafficPolicyId: value.TrafficPolicyId,
-                TrafficPolicyVersion: value.TrafficPolicyVersion,
-              },
-            }),
-          ),
-          decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-        }),
-      )
-      .pipe(
-        HttpApiSchema.asText({
-          contentType: "application/xml",
-        }),
+    payload: AwsXml.awsRestXmlRequest(
+      Schemas.UpdateTrafficPolicyInstanceRequest.mapFields(
+        Fx.Struct.pick(["TrafficPolicyId", "TTL", "TrafficPolicyVersion"]),
       ),
+      Schemas.UpdateTrafficPolicyInstanceRequest.xmlFields([
+        "TrafficPolicyId",
+        "TTL",
+        "TrafficPolicyVersion",
+      ]),
+      {
+        name: "UpdateTrafficPolicyInstanceRequest",
+        namespace: {
+          uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+        },
+      },
+      "application/xml",
+    ),
   },
   restXml: {
     query: {},
     successBody: "application/xml",
     status: 200,
-    body: true,
   },
-  input: UpdateTrafficPolicyInstanceRequest,
-  output: awsRestXmlOutput(
-    Schema.Struct({
-      UpdateTrafficPolicyInstanceResponse:
-        UpdateTrafficPolicyInstanceResponse.mapFields(
-          Fx.Struct.evolve({
-            TrafficPolicyInstance: (field) =>
-              field.mapFields(
-                Fx.Struct.evolve({
-                  TTL: (field) => Schema.toCodecStringTree(field),
-                  TrafficPolicyVersion: (field) =>
-                    Schema.toCodecStringTree(field),
-                }),
-              ),
-          }),
-        ),
-    }).pipe(
-      Schema.decodeTo(
-        UpdateTrafficPolicyInstanceResponse,
-        Fx.SchemaTransformation.transform({
-          decode: ({ UpdateTrafficPolicyInstanceResponse: content }) => content,
-          encode: (content) => ({
-            UpdateTrafficPolicyInstanceResponse: content,
-          }),
-        }),
-      ),
-    ),
+  input: Schemas.UpdateTrafficPolicyInstanceRequest,
+  output: AwsXml.awsRestXmlDocument(
+    "UpdateTrafficPolicyInstanceResponse",
+    Schemas.UpdateTrafficPolicyInstanceResponse,
   ),
   errors: [
     route53Errors.ConflictingTypes,

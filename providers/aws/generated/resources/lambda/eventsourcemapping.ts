@@ -96,6 +96,18 @@ const OnFailure = Schema.Struct({
   identifier: "OnFailure",
 });
 
+interface DestinationConfig {
+  readonly OnFailure?: OnFailure;
+}
+
+const DestinationConfig = Schema.Struct({
+  OnFailure: Schema.optionalKey(OnFailure),
+}).annotate({
+  description:
+    "A configuration object that specifies the destination of an event after Lambda processes it. For more information, see [Adding a destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).",
+  identifier: "DestinationConfig",
+});
+
 interface Filter {
   readonly Pattern?: string;
 }
@@ -126,6 +138,33 @@ const Filter = Schema.Struct({
   description:
     "A structure within a ``FilterCriteria`` object that defines an event filtering pattern.",
   identifier: "Filter",
+});
+
+interface FilterCriteria {
+  readonly Filters?: globalThis.ReadonlyArray<Filter>;
+}
+
+const FilterCriteria = Schema.Struct({
+  Filters: Schema.optionalKey(
+    Schema.Array(Filter)
+      .annotate({ description: "A list of filters." })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(20).annotate({
+          expected: "a value with a length of at most 20",
+        }),
+      )
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+}).annotate({
+  description: "An object that contains the filters for an event source.",
+  identifier: "FilterCriteria",
 });
 
 interface Tag {
@@ -163,6 +202,90 @@ const Tag = Schema.Struct({
     "A [tag](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to apply to the event source mapping.",
   identifier: "Tag",
 });
+
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({
+    description:
+      "A list of tags to add to the event source mapping.\n  You must have the ``lambda:TagResource``, ``lambda:UntagResource``, and ``lambda:ListTags`` permissions for your [principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) to manage the CFN stack. If you don't have these permissions, there might be unexpected behavior with stack-level tags propagating to the resource during resource creation and update.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_1 = Schema.Array(
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(249).annotate({
+        expected: "a string with at most 249 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)", "u"),
+      ).annotate({
+        expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)",
+      }),
+    ),
+)
+  .annotate({ description: "The name of the Kafka topic." })
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(1).annotate({
+      expected: "a value with a length of at most 1",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_2 = Schema.Array(
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(1000).annotate({
+        expected: "a string with at most 1000 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(new globalThis.RegExp("[\\s\\S]*", "u")).annotate({
+        expected: "a string matching the RegExp [\\s\\S]*",
+      }),
+    ),
+)
+  .annotate({
+    description:
+      "(Amazon MQ) The name of the Amazon MQ broker destination queue to consume.",
+  })
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(1).annotate({
+      expected: "a value with a length of at most 1",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
 
 interface SourceAccessConfiguration {
   readonly Type?:
@@ -222,8 +345,42 @@ const SourceAccessConfiguration = Schema.Struct({
   identifier: "SourceAccessConfiguration",
 });
 
+type ResourceInputItems_3 = globalThis.ReadonlyArray<SourceAccessConfiguration>;
+
+const ResourceInputItems_3 = Schema.Array(SourceAccessConfiguration)
+  .annotate({
+    description:
+      "An array of the authentication protocol, VPC components, or virtual host to secure and define your event source.",
+  })
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(22).annotate({
+      expected: "a value with a length of at most 22",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputItems_4 = globalThis.ReadonlyArray<"ReportBatchItemFailures">;
+
+const ResourceInputItems_4 = Schema.Array(
+  Schema.Literal("ReportBatchItemFailures"),
+)
+  .annotate({
+    description:
+      "(Kinesis, DynamoDB Streams, and SQS) A list of current response type enums applied to the event source mapping.\n Valid Values: ``ReportBatchItemFailures``",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface Endpoints {
-  readonly KafkaBootstrapServers?: ReadonlyArray<string>;
+  readonly KafkaBootstrapServers?: globalThis.ReadonlyArray<string>;
 }
 
 const Endpoints = Schema.Struct({
@@ -274,6 +431,17 @@ const Endpoints = Schema.Struct({
   description:
     'The list of bootstrap servers for your Kafka brokers in the following format: ``"KafkaBootstrapServers": ["abc.xyz.com:xxxx","abc2.xyz.com:xxxx"]``.',
   identifier: "Endpoints",
+});
+
+interface SelfManagedEventSource {
+  readonly Endpoints?: Endpoints;
+}
+
+const SelfManagedEventSource = Schema.Struct({
+  Endpoints: Schema.optionalKey(Endpoints),
+}).annotate({
+  description: "The self-managed Apache Kafka cluster for your event source.",
+  identifier: "SelfManagedEventSource",
 });
 
 type ConsumerGroupId = string;
@@ -369,6 +537,111 @@ const SchemaValidationConfig = Schema.Struct({
   identifier: "SchemaValidationConfig",
 });
 
+interface SchemaRegistryConfig {
+  readonly SchemaRegistryURI?: string;
+  readonly EventRecordFormat?: "JSON" | "SOURCE";
+  readonly AccessConfigs?: globalThis.ReadonlyArray<SchemaRegistryAccessConfig>;
+  readonly SchemaValidationConfigs?: globalThis.ReadonlyArray<SchemaValidationConfig>;
+}
+
+const SchemaRegistryConfig = Schema.Struct({
+  SchemaRegistryURI: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The URI for your schema registry. The correct URI format depends on the type of schema registry you're using.\n  +  For GLU schema registries, use the ARN of the registry.\n  +  For Confluent schema registries, use the URL of the registry.",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(10000).annotate({
+          expected: "a string with at most 10000 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(
+          new globalThis.RegExp("[a-zA-Z0-9-/*:_+=.@-]*", "u"),
+        ).annotate({
+          expected: "a string matching the RegExp [a-zA-Z0-9-/*:_+=.@-]*",
+        }),
+      ),
+  ),
+  EventRecordFormat: Schema.optionalKey(
+    Schema.Literals(["JSON", "SOURCE"]).annotate({
+      description:
+        "The record format that Lambda delivers to your function after schema validation.\n  +  Choose ``JSON`` to have Lambda deliver the record to your function as a standard JSON object.\n  +  Choose ``SOURCE`` to have Lambda deliver the record to your function in its original source format. Lambda removes all schema metadata, such as the schema ID, before sending the record to your function.",
+    }),
+  ),
+  AccessConfigs: Schema.optionalKey(
+    Schema.Array(SchemaRegistryAccessConfig)
+      .annotate({
+        description:
+          "An array of access configuration objects that tell Lambda how to authenticate with your schema registry.",
+      })
+      .check(
+        Schema.isMaxLength(2).annotate({
+          expected: "a value with a length of at most 2",
+        }),
+      )
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+  SchemaValidationConfigs: Schema.optionalKey(
+    Schema.Array(SchemaValidationConfig)
+      .annotate({
+        description:
+          "An array of schema validation configuration objects, which tell Lambda the message attributes you want to validate and filter using your schema registry.",
+      })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(2).annotate({
+          expected: "a value with a length of at most 2",
+        }),
+      )
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
+}).annotate({
+  description: "Specific configuration settings for a Kafka schema registry.",
+  identifier: "SchemaRegistryConfig",
+});
+
+interface AmazonManagedKafkaEventSourceConfig {
+  readonly ConsumerGroupId?: ConsumerGroupId;
+  readonly SchemaRegistryConfig?: SchemaRegistryConfig;
+}
+
+const AmazonManagedKafkaEventSourceConfig = Schema.Struct({
+  ConsumerGroupId: Schema.optionalKey(ConsumerGroupId),
+  SchemaRegistryConfig: Schema.optionalKey(SchemaRegistryConfig),
+}).annotate({
+  description:
+    "Specific configuration settings for an Amazon Managed Streaming for Apache Kafka (Amazon MSK) event source.",
+  identifier: "AmazonManagedKafkaEventSourceConfig",
+});
+
+interface SelfManagedKafkaEventSourceConfig {
+  readonly ConsumerGroupId?: ConsumerGroupId;
+  readonly SchemaRegistryConfig?: SchemaRegistryConfig;
+}
+
+const SelfManagedKafkaEventSourceConfig = Schema.Struct({
+  ConsumerGroupId: Schema.optionalKey(ConsumerGroupId),
+  SchemaRegistryConfig: Schema.optionalKey(SchemaRegistryConfig),
+}).annotate({
+  description:
+    "Specific configuration settings for a self-managed Apache Kafka event source.",
+  identifier: "SelfManagedKafkaEventSourceConfig",
+});
+
 type MaximumConcurrency = number;
 
 const MaximumConcurrency = Schema.Number.annotate({
@@ -387,6 +660,18 @@ const MaximumConcurrency = Schema.Number.annotate({
       identifier: "MaximumConcurrency",
     }),
   );
+
+interface ScalingConfig {
+  readonly MaximumConcurrency?: MaximumConcurrency;
+}
+
+const ScalingConfig = Schema.Struct({
+  MaximumConcurrency: Schema.optionalKey(MaximumConcurrency),
+}).annotate({
+  description:
+    "(Amazon SQS only) The scaling configuration for the event source. To remove the configuration, pass an empty value.",
+  identifier: "ScalingConfig",
+});
 
 interface DocumentDBEventSourceConfig {
   readonly DatabaseName?: string;
@@ -499,7 +784,7 @@ const ProvisionedPollerConfig = Schema.Struct({
 });
 
 interface MetricsConfig {
-  readonly Metrics?: ReadonlyArray<
+  readonly Metrics?: globalThis.ReadonlyArray<
     "EventCount" | "ErrorCount" | "KafkaMetrics"
   >;
 }
@@ -585,145 +870,6 @@ const OnFailure_1 = Schema.Struct({
   identifier: "OnFailure_1",
 });
 
-interface DestinationConfig {
-  readonly OnFailure?: OnFailure;
-}
-
-const DestinationConfig = Schema.Struct({
-  OnFailure: Schema.optionalKey(OnFailure),
-}).annotate({
-  description:
-    "A configuration object that specifies the destination of an event after Lambda processes it. For more information, see [Adding a destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).",
-  identifier: "DestinationConfig",
-});
-
-interface FilterCriteria {
-  readonly Filters?: ReadonlyArray<Filter>;
-}
-
-const FilterCriteria = Schema.Struct({
-  Filters: Schema.optionalKey(
-    Schema.Array(Filter)
-      .annotate({ description: "A list of filters." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-}).annotate({
-  description: "An object that contains the filters for an event source.",
-  identifier: "FilterCriteria",
-});
-
-interface SelfManagedEventSource {
-  readonly Endpoints?: Endpoints;
-}
-
-const SelfManagedEventSource = Schema.Struct({
-  Endpoints: Schema.optionalKey(Endpoints),
-}).annotate({
-  description: "The self-managed Apache Kafka cluster for your event source.",
-  identifier: "SelfManagedEventSource",
-});
-
-interface SchemaRegistryConfig {
-  readonly SchemaRegistryURI?: string;
-  readonly EventRecordFormat?: "JSON" | "SOURCE";
-  readonly AccessConfigs?: ReadonlyArray<SchemaRegistryAccessConfig>;
-  readonly SchemaValidationConfigs?: ReadonlyArray<SchemaValidationConfig>;
-}
-
-const SchemaRegistryConfig = Schema.Struct({
-  SchemaRegistryURI: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The URI for your schema registry. The correct URI format depends on the type of schema registry you're using.\n  +  For GLU schema registries, use the ARN of the registry.\n  +  For Confluent schema registries, use the URL of the registry.",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(10000).annotate({
-          expected: "a string with at most 10000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("[a-zA-Z0-9-/*:_+=.@-]*", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9-/*:_+=.@-]*",
-        }),
-      ),
-  ),
-  EventRecordFormat: Schema.optionalKey(
-    Schema.Literals(["JSON", "SOURCE"]).annotate({
-      description:
-        "The record format that Lambda delivers to your function after schema validation.\n  +  Choose ``JSON`` to have Lambda deliver the record to your function as a standard JSON object.\n  +  Choose ``SOURCE`` to have Lambda deliver the record to your function in its original source format. Lambda removes all schema metadata, such as the schema ID, before sending the record to your function.",
-    }),
-  ),
-  AccessConfigs: Schema.optionalKey(
-    Schema.Array(SchemaRegistryAccessConfig)
-      .annotate({
-        description:
-          "An array of access configuration objects that tell Lambda how to authenticate with your schema registry.",
-      })
-      .check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  SchemaValidationConfigs: Schema.optionalKey(
-    Schema.Array(SchemaValidationConfig)
-      .annotate({
-        description:
-          "An array of schema validation configuration objects, which tell Lambda the message attributes you want to validate and filter using your schema registry.",
-      })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-}).annotate({
-  description: "Specific configuration settings for a Kafka schema registry.",
-  identifier: "SchemaRegistryConfig",
-});
-
-interface ScalingConfig {
-  readonly MaximumConcurrency?: MaximumConcurrency;
-}
-
-const ScalingConfig = Schema.Struct({
-  MaximumConcurrency: Schema.optionalKey(MaximumConcurrency),
-}).annotate({
-  description:
-    "(Amazon SQS only) The scaling configuration for the event source. To remove the configuration, pass an empty value.",
-  identifier: "ScalingConfig",
-});
-
 interface DestinationConfig_1 {
   readonly OnFailure?: OnFailure_1;
 }
@@ -734,34 +880,6 @@ const DestinationConfig_1 = Schema.Struct({
   description:
     "A configuration object that specifies the destination of an event after Lambda processes it. For more information, see [Adding a destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).",
   identifier: "DestinationConfig_1",
-});
-
-interface AmazonManagedKafkaEventSourceConfig {
-  readonly ConsumerGroupId?: ConsumerGroupId;
-  readonly SchemaRegistryConfig?: SchemaRegistryConfig;
-}
-
-const AmazonManagedKafkaEventSourceConfig = Schema.Struct({
-  ConsumerGroupId: Schema.optionalKey(ConsumerGroupId),
-  SchemaRegistryConfig: Schema.optionalKey(SchemaRegistryConfig),
-}).annotate({
-  description:
-    "Specific configuration settings for an Amazon Managed Streaming for Apache Kafka (Amazon MSK) event source.",
-  identifier: "AmazonManagedKafkaEventSourceConfig",
-});
-
-interface SelfManagedKafkaEventSourceConfig {
-  readonly ConsumerGroupId?: ConsumerGroupId;
-  readonly SchemaRegistryConfig?: SchemaRegistryConfig;
-}
-
-const SelfManagedKafkaEventSourceConfig = Schema.Struct({
-  ConsumerGroupId: Schema.optionalKey(ConsumerGroupId),
-  SchemaRegistryConfig: Schema.optionalKey(SchemaRegistryConfig),
-}).annotate({
-  description:
-    "Specific configuration settings for a self-managed Apache Kafka event source.",
-  identifier: "SelfManagedKafkaEventSourceConfig",
 });
 
 export interface AWSEventSourceMappingProps {
@@ -816,12 +934,12 @@ export interface AWSEventSourceMappingProps {
   readonly ParallelizationFactor?: number;
   readonly StartingPosition?: string;
   readonly StartingPositionTimestamp?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly Topics?: ReadonlyArray<string>;
-  readonly Queues?: ReadonlyArray<string>;
-  readonly SourceAccessConfigurations?: ReadonlyArray<SourceAccessConfiguration>;
+  readonly Tags?: ResourceInputItems;
+  readonly Topics?: ResourceInputItems_1;
+  readonly Queues?: ResourceInputItems_2;
+  readonly SourceAccessConfigurations?: ResourceInputItems_3;
   readonly TumblingWindowInSeconds?: number;
-  readonly FunctionResponseTypes?: ReadonlyArray<"ReportBatchItemFailures">;
+  readonly FunctionResponseTypes?: ResourceInputItems_4;
   readonly SelfManagedEventSource?: SelfManagedEventSource;
   readonly AmazonManagedKafkaEventSourceConfig?: AmazonManagedKafkaEventSourceConfig;
   readonly SelfManagedKafkaEventSourceConfig?: SelfManagedKafkaEventSourceConfig;
@@ -1181,115 +1299,10 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
           "With ``StartingPosition`` set to ``AT_TIMESTAMP``, the time from which to start reading, in Unix time seconds. ``StartingPositionTimestamp`` cannot be in the future.",
       }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description:
-            "A list of tags to add to the event source mapping.\n  You must have the ``lambda:TagResource``, ``lambda:UntagResource``, and ``lambda:ListTags`` permissions for your [principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) to manage the CFN stack. If you don't have these permissions, there might be unexpected behavior with stack-level tags propagating to the resource during resource creation and update.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
-    Topics: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-          .check(
-            Schema.isMaxCodePoints(249).annotate({
-              expected: "a string with at most 249 code points",
-            }),
-          )
-          .check(
-            Schema.isPattern(
-              new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)", "u"),
-            ).annotate({
-              expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)",
-            }),
-          ),
-      )
-        .annotate({ description: "The name of the Kafka topic." })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
-    Queues: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-          .check(
-            Schema.isMaxCodePoints(1000).annotate({
-              expected: "a string with at most 1000 code points",
-            }),
-          )
-          .check(
-            Schema.isPattern(new globalThis.RegExp("[\\s\\S]*", "u")).annotate({
-              expected: "a string matching the RegExp [\\s\\S]*",
-            }),
-          ),
-      )
-        .annotate({
-          description:
-            "(Amazon MQ) The name of the Amazon MQ broker destination queue to consume.",
-        })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
-    SourceAccessConfigurations: Schema.optionalKey(
-      Schema.Array(SourceAccessConfiguration)
-        .annotate({
-          description:
-            "An array of the authentication protocol, VPC components, or virtual host to secure and define your event source.",
-        })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(22).annotate({
-            expected: "a value with a length of at most 22",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
+    Topics: Schema.optionalKey(ResourceInputItems_1),
+    Queues: Schema.optionalKey(ResourceInputItems_2),
+    SourceAccessConfigurations: Schema.optionalKey(ResourceInputItems_3),
     TumblingWindowInSeconds: Schema.optionalKey(
       Schema.Number.annotate({
         description:
@@ -1307,18 +1320,7 @@ export const AWSEventSourceMappingPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    FunctionResponseTypes: Schema.optionalKey(
-      Schema.Array(Schema.Literal("ReportBatchItemFailures"))
-        .annotate({
-          description:
-            "(Kinesis, DynamoDB Streams, and SQS) A list of current response type enums applied to the event source mapping.\n Valid Values: ``ReportBatchItemFailures``",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    FunctionResponseTypes: Schema.optionalKey(ResourceInputItems_4),
     SelfManagedEventSource: Schema.optionalKey(SelfManagedEventSource),
     AmazonManagedKafkaEventSourceConfig: Schema.optionalKey(
       AmazonManagedKafkaEventSourceConfig,
@@ -1408,12 +1410,12 @@ export interface AWSEventSourceMappingRequest {
   readonly ParallelizationFactor?: number;
   readonly StartingPosition?: string;
   readonly StartingPositionTimestamp?: number;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly Topics?: ReadonlyArray<string>;
-  readonly Queues?: ReadonlyArray<string>;
-  readonly SourceAccessConfigurations?: ReadonlyArray<SourceAccessConfiguration>;
+  readonly Tags?: ResourceInputItems;
+  readonly Topics?: ResourceInputItems_1;
+  readonly Queues?: ResourceInputItems_2;
+  readonly SourceAccessConfigurations?: ResourceInputItems_3;
   readonly TumblingWindowInSeconds?: number;
-  readonly FunctionResponseTypes?: ReadonlyArray<"ReportBatchItemFailures">;
+  readonly FunctionResponseTypes?: ResourceInputItems_4;
   readonly SelfManagedEventSource?: SelfManagedEventSource;
   readonly AmazonManagedKafkaEventSourceConfig?: AmazonManagedKafkaEventSourceConfig;
   readonly SelfManagedKafkaEventSourceConfig?: SelfManagedKafkaEventSourceConfig;
@@ -1633,107 +1635,10 @@ export const AWSEventSourceMappingRequestSchema = Schema.Struct({
         "With ``StartingPosition`` set to ``AT_TIMESTAMP``, the time from which to start reading, in Unix time seconds. ``StartingPositionTimestamp`` cannot be in the future.",
     }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description:
-          "A list of tags to add to the event source mapping.\n  You must have the ``lambda:TagResource``, ``lambda:UntagResource``, and ``lambda:ListTags`` permissions for your [principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) to manage the CFN stack. If you don't have these permissions, there might be unexpected behavior with stack-level tags propagating to the resource during resource creation and update.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  Topics: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(249).annotate({
-            expected: "a string with at most 249 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[^.]([a-zA-Z0-9\\-_.]+)", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[^.]([a-zA-Z0-9\\-_.]+)",
-          }),
-        ),
-    )
-      .annotate({ description: "The name of the Kafka topic." })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  Queues: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(1000).annotate({
-            expected: "a string with at most 1000 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("[\\s\\S]*", "u")).annotate({
-            expected: "a string matching the RegExp [\\s\\S]*",
-          }),
-        ),
-    )
-      .annotate({
-        description:
-          "(Amazon MQ) The name of the Amazon MQ broker destination queue to consume.",
-      })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
-  SourceAccessConfigurations: Schema.optionalKey(
-    Schema.Array(SourceAccessConfiguration)
-      .annotate({
-        description:
-          "An array of the authentication protocol, VPC components, or virtual host to secure and define your event source.",
-      })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(22).annotate({
-          expected: "a value with a length of at most 22",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
+  Topics: Schema.optionalKey(ResourceInputItems_1),
+  Queues: Schema.optionalKey(ResourceInputItems_2),
+  SourceAccessConfigurations: Schema.optionalKey(ResourceInputItems_3),
   TumblingWindowInSeconds: Schema.optionalKey(
     Schema.Number.annotate({
       description:
@@ -1751,16 +1656,7 @@ export const AWSEventSourceMappingRequestSchema = Schema.Struct({
         }),
       ),
   ),
-  FunctionResponseTypes: Schema.optionalKey(
-    Schema.Array(Schema.Literal("ReportBatchItemFailures"))
-      .annotate({
-        description:
-          "(Kinesis, DynamoDB Streams, and SQS) A list of current response type enums applied to the event source mapping.\n Valid Values: ``ReportBatchItemFailures``",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  FunctionResponseTypes: Schema.optionalKey(ResourceInputItems_4),
   SelfManagedEventSource: Schema.optionalKey(SelfManagedEventSource),
   AmazonManagedKafkaEventSourceConfig: Schema.optionalKey(
     AmazonManagedKafkaEventSourceConfig,

@@ -59,6 +59,28 @@ const DBClusterRole = Schema.Struct({
   identifier: "DBClusterRole",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems = Schema.Array(Schema.String)
+  .annotate({
+    description:
+      "A list of Availability Zones (AZs) where instances in the DB cluster can be created. For information on AWS Regions and Availability Zones, see [Choosing the Regions and Availability Zones](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.RegionsAndAvailabilityZones.html) in the *Amazon Aurora User Guide*. \n Valid for: Aurora DB clusters only",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
+type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
+
+const ResourceInputItems_1 = Schema.Array(Schema.String)
+  .annotate({
+    description:
+      "The list of log types that need to be enabled for exporting to CloudWatch Logs. The values in the list depend on the DB engine being used. For more information, see [Publishing Database Logs to Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch) in the *Amazon Aurora User Guide*.\n  *Aurora MySQL* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Aurora PostgreSQL* \n Valid values: ``postgresql``\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface MasterUserSecret {
   readonly SecretArn?: string;
   readonly KmsKeyId?:
@@ -234,6 +256,22 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems_2 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_2 = Schema.Array(Tag)
+  .annotate({
+    description:
+      "Tags to assign to the DB cluster.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters",
+  })
+  .check(
+    Schema.isMaxLength(50).annotate({
+      expected: "a value with a length of at most 50",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface Endpoint {
   readonly Address?: string;
   readonly Port?: string;
@@ -322,8 +360,8 @@ const MasterUserSecret_1 = Schema.Struct({
 
 export interface AWSDBClusterProps {
   readonly AllocatedStorage?: number;
-  readonly AssociatedRoles?: ReadonlyArray<DBClusterRole>;
-  readonly AvailabilityZones?: ReadonlyArray<string>;
+  readonly AssociatedRoles?: globalThis.ReadonlyArray<DBClusterRole>;
+  readonly AvailabilityZones?: ResourceInputItems;
   readonly AutoMinorVersionUpgrade?: boolean;
   readonly BacktrackWindow?: number;
   readonly BackupRetentionPeriod?: number;
@@ -360,7 +398,7 @@ export interface AWSDBClusterProps {
   readonly DeletionProtection?: boolean;
   readonly Domain?: string;
   readonly DomainIAMRoleName?: string;
-  readonly EnableCloudwatchLogsExports?: ReadonlyArray<string>;
+  readonly EnableCloudwatchLogsExports?: ResourceInputItems_1;
   readonly EnableGlobalWriteForwarding?: boolean;
   readonly EnableHttpEndpoint?: boolean;
   readonly EnableIAMDatabaseAuthentication?: boolean;
@@ -397,9 +435,9 @@ export interface AWSDBClusterProps {
   readonly SourceRegion?: string;
   readonly StorageEncrypted?: boolean;
   readonly StorageType?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_2;
   readonly UseLatestRestorableTime?: boolean;
-  readonly VpcSecurityGroupIds?: ReadonlyArray<
+  readonly VpcSecurityGroupIds?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -460,18 +498,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    AvailabilityZones: Schema.optionalKey(
-      Schema.Array(Schema.String)
-        .annotate({
-          description:
-            "A list of Availability Zones (AZs) where instances in the DB cluster can be created. For information on AWS Regions and Availability Zones, see [Choosing the Regions and Availability Zones](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.RegionsAndAvailabilityZones.html) in the *Amazon Aurora User Guide*. \n Valid for: Aurora DB clusters only",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    AvailabilityZones: Schema.optionalKey(ResourceInputItems),
     AutoMinorVersionUpgrade: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -688,18 +715,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
           "Specifies the name of the IAM role to use when making API calls to the Directory Service.\n Valid for: Aurora DB clusters only",
       }),
     ),
-    EnableCloudwatchLogsExports: Schema.optionalKey(
-      Schema.Array(Schema.String)
-        .annotate({
-          description:
-            "The list of log types that need to be enabled for exporting to CloudWatch Logs. The values in the list depend on the DB engine being used. For more information, see [Publishing Database Logs to Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch) in the *Amazon Aurora User Guide*.\n  *Aurora MySQL* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Aurora PostgreSQL* \n Valid values: ``postgresql``\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    EnableCloudwatchLogsExports: Schema.optionalKey(ResourceInputItems_1),
     EnableGlobalWriteForwarding: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -915,23 +931,7 @@ export const AWSDBClusterPropsSchema = annotateResourceSchema(
           "The storage type to associate with the DB cluster.\n For information on storage types for Aurora DB clusters, see [Storage configurations for Amazon Aurora DB clusters](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html#aurora-storage-type). For information on storage types for Multi-AZ DB clusters, see [Settings for creating Multi-AZ DB clusters](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/create-multi-az-db-cluster.html#create-multi-az-db-cluster-settings).\n This setting is required to create a Multi-AZ DB cluster.\n When specified for a Multi-AZ DB cluster, a value for the ``Iops`` parameter is required.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters\n Valid Values:\n  +  Aurora DB clusters - ``aurora | aurora-iopt1``\n  +  Multi-AZ DB clusters - ``io1 | io2 | gp3``\n  \n Default:\n  +  Aurora DB clusters - ``aurora``\n  +  Multi-AZ DB clusters - ``io1``\n  \n  When you create an Aurora DB cluster with the storage type set to ``aurora-iopt1``, the storage type is returned in the response. The storage type isn't returned when you set it to ``aurora``.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description:
-            "Tags to assign to the DB cluster.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters",
-        })
-        .check(
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_2),
     UseLatestRestorableTime: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -1029,8 +1029,8 @@ export const AWSDBClusterOutputsSchema = Schema.Struct({
 
 export interface AWSDBClusterRequest {
   readonly AllocatedStorage?: number;
-  readonly AssociatedRoles?: ReadonlyArray<DBClusterRole_1>;
-  readonly AvailabilityZones?: ReadonlyArray<string>;
+  readonly AssociatedRoles?: globalThis.ReadonlyArray<DBClusterRole_1>;
+  readonly AvailabilityZones?: ResourceInputItems;
   readonly AutoMinorVersionUpgrade?: boolean;
   readonly BacktrackWindow?: number;
   readonly BackupRetentionPeriod?: number;
@@ -1049,7 +1049,7 @@ export interface AWSDBClusterRequest {
   readonly DeletionProtection?: boolean;
   readonly Domain?: string;
   readonly DomainIAMRoleName?: string;
-  readonly EnableCloudwatchLogsExports?: ReadonlyArray<string>;
+  readonly EnableCloudwatchLogsExports?: ResourceInputItems_1;
   readonly EnableGlobalWriteForwarding?: boolean;
   readonly EnableHttpEndpoint?: boolean;
   readonly EnableIAMDatabaseAuthentication?: boolean;
@@ -1086,9 +1086,9 @@ export interface AWSDBClusterRequest {
   readonly SourceRegion?: string;
   readonly StorageEncrypted?: boolean;
   readonly StorageType?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_2;
   readonly UseLatestRestorableTime?: boolean;
-  readonly VpcSecurityGroupIds?: ReadonlyArray<string>;
+  readonly VpcSecurityGroupIds?: globalThis.ReadonlyArray<string>;
 }
 
 export const AWSDBClusterRequestSchema = Schema.Struct({
@@ -1108,16 +1108,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
         Schema.isUnique().annotate({ expected: "an array with unique items" }),
       ),
   ),
-  AvailabilityZones: Schema.optionalKey(
-    Schema.Array(Schema.String)
-      .annotate({
-        description:
-          "A list of Availability Zones (AZs) where instances in the DB cluster can be created. For information on AWS Regions and Availability Zones, see [Choosing the Regions and Availability Zones](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.RegionsAndAvailabilityZones.html) in the *Amazon Aurora User Guide*. \n Valid for: Aurora DB clusters only",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  AvailabilityZones: Schema.optionalKey(ResourceInputItems),
   AutoMinorVersionUpgrade: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -1271,16 +1262,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
         "Specifies the name of the IAM role to use when making API calls to the Directory Service.\n Valid for: Aurora DB clusters only",
     }),
   ),
-  EnableCloudwatchLogsExports: Schema.optionalKey(
-    Schema.Array(Schema.String)
-      .annotate({
-        description:
-          "The list of log types that need to be enabled for exporting to CloudWatch Logs. The values in the list depend on the DB engine being used. For more information, see [Publishing Database Logs to Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch) in the *Amazon Aurora User Guide*.\n  *Aurora MySQL* \n Valid values: ``audit``, ``error``, ``general``, ``slowquery``\n  *Aurora PostgreSQL* \n Valid values: ``postgresql``\n Valid for: Aurora DB clusters and Multi-AZ DB clusters",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  EnableCloudwatchLogsExports: Schema.optionalKey(ResourceInputItems_1),
   EnableGlobalWriteForwarding: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -1496,21 +1478,7 @@ export const AWSDBClusterRequestSchema = Schema.Struct({
         "The storage type to associate with the DB cluster.\n For information on storage types for Aurora DB clusters, see [Storage configurations for Amazon Aurora DB clusters](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html#aurora-storage-type). For information on storage types for Multi-AZ DB clusters, see [Settings for creating Multi-AZ DB clusters](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/create-multi-az-db-cluster.html#create-multi-az-db-cluster-settings).\n This setting is required to create a Multi-AZ DB cluster.\n When specified for a Multi-AZ DB cluster, a value for the ``Iops`` parameter is required.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters\n Valid Values:\n  +  Aurora DB clusters - ``aurora | aurora-iopt1``\n  +  Multi-AZ DB clusters - ``io1 | io2 | gp3``\n  \n Default:\n  +  Aurora DB clusters - ``aurora``\n  +  Multi-AZ DB clusters - ``io1``\n  \n  When you create an Aurora DB cluster with the storage type set to ``aurora-iopt1``, the storage type is returned in the response. The storage type isn't returned when you set it to ``aurora``.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description:
-          "Tags to assign to the DB cluster.\n Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters",
-      })
-      .check(
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_2),
   UseLatestRestorableTime: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:

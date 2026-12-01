@@ -83,177 +83,17 @@ const SAMLPrivateKey = Schema.Struct({
   identifier: "SAMLPrivateKey",
 });
 
-export interface AWSSAMLProviderProps {
+interface ResourceInputProperties {
   readonly Name?: string;
   readonly SamlMetadataDocument?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly AssertionEncryptionMode?: "Allowed" | "Required";
   readonly AddPrivateKey?: string;
   readonly RemovePrivateKey?: string;
-  readonly PrivateKeyList?: ReadonlyArray<SAMLPrivateKey>;
+  readonly PrivateKeyList?: globalThis.ReadonlyArray<SAMLPrivateKey>;
 }
 
-export const AWSSAMLProviderResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "iam",
-    resource: "samlprovider",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["Name"], ["AddPrivateKey"], ["RemovePrivateKey"]],
-    },
-    primaryIdentifier: ["/properties/Arn"],
-  });
-
-export const AWSSAMLProviderPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Name: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("[\\w._-]+", "u")).annotate({
-            expected: "a string matching the RegExp [\\w._-]+",
-          }),
-        ),
-    ),
-    SamlMetadataDocument: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(1000).annotate({
-          expected: "a string with at least 1000 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(10000000).annotate({
-          expected: "a string with at most 10000000 code points",
-        }),
-      ),
-    ),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    AssertionEncryptionMode: Schema.optionalKey(
-      Schema.Literals(["Allowed", "Required"]).annotate({
-        description: "The encryption setting for the SAML provider",
-      }),
-    ),
-    AddPrivateKey: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "The private key from your external identity provider",
-      })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(16384).annotate({
-            expected: "a string with at most 16384 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp [\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-          }),
-        ),
-    ),
-    RemovePrivateKey: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "The Key ID of the private key to remove",
-      })
-        .check(
-          Schema.isMinCodePoints(22).annotate({
-            expected: "a string with at least 22 code points",
-          }),
-        )
-        .check(
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("[A-Z0-9]+", "u")).annotate({
-            expected: "a string matching the RegExp [A-Z0-9]+",
-          }),
-        ),
-    ),
-    PrivateKeyList: Schema.optionalKey(
-      Schema.Array(SAMLPrivateKey).check(
-        Schema.isMaxLength(2).annotate({
-          expected: "a value with a length of at most 2",
-        }),
-      ),
-    ),
-  }),
-  AWSSAMLProviderResourceSchema,
-);
-
-export interface AWSSAMLProviderOutputs {
-  readonly Arn?: string;
-  readonly SamlProviderUUID?: string;
-}
-
-export const AWSSAMLProviderOutputsSchema = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Amazon Resource Name (ARN) of the SAML provider",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(1600).annotate({
-          expected: "a string with at most 1600 code points",
-        }),
-      ),
-  ),
-  SamlProviderUUID: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The unique identifier assigned to the SAML provider",
-    })
-      .check(
-        Schema.isMinCodePoints(22).annotate({
-          expected: "a string with at least 22 code points",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("[A-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [A-Z0-9]+",
-        }),
-      ),
-  ),
-});
-
-export interface AWSSAMLProviderRequest {
-  readonly Name?: string;
-  readonly SamlMetadataDocument?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly AssertionEncryptionMode?: "Allowed" | "Required";
-  readonly AddPrivateKey?: string;
-  readonly RemovePrivateKey?: string;
-  readonly PrivateKeyList?: ReadonlyArray<SAMLPrivateKey>;
-}
-
-export const AWSSAMLProviderRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.check(
       Schema.isMinLength(1).annotate({
@@ -339,6 +179,74 @@ export const AWSSAMLProviderRequestSchema = Schema.Struct({
     ),
   ),
 });
+
+export type AWSSAMLProviderProps = ResourceInputProperties;
+
+export const AWSSAMLProviderResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "iam",
+    resource: "samlprovider",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["Name"], ["AddPrivateKey"], ["RemovePrivateKey"]],
+    },
+    primaryIdentifier: ["/properties/Arn"],
+  });
+
+export const AWSSAMLProviderPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSSAMLProviderResourceSchema,
+);
+
+export interface AWSSAMLProviderOutputs {
+  readonly Arn?: string;
+  readonly SamlProviderUUID?: string;
+}
+
+export const AWSSAMLProviderOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "Amazon Resource Name (ARN) of the SAML provider",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(1600).annotate({
+          expected: "a string with at most 1600 code points",
+        }),
+      ),
+  ),
+  SamlProviderUUID: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The unique identifier assigned to the SAML provider",
+    })
+      .check(
+        Schema.isMinCodePoints(22).annotate({
+          expected: "a string with at least 22 code points",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(64).annotate({
+          expected: "a string with at most 64 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(new globalThis.RegExp("[A-Z0-9]+", "u")).annotate({
+          expected: "a string matching the RegExp [A-Z0-9]+",
+        }),
+      ),
+  ),
+});
+
+export type AWSSAMLProviderRequest = ResourceInputProperties;
+
+export const AWSSAMLProviderRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSSAMLProviderRelationshipIssues array lists inputs that can use several outputs

@@ -14,10 +14,7 @@ import {
   Tuple,
 } from "effect";
 import { HttpClientError, type HttpClientResponse } from "effect/http";
-import type {
-  AwsHttpOperation,
-  AwsServiceDefinition,
-} from "./awsClientModel.js";
+import type { AwsServiceDefinition } from "./awsClientModel.js";
 import {
   AwsResponseDecoder,
   awsResponseDecoderLayer,
@@ -237,7 +234,7 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
        */
       const decodeMessage = Effect.fnUntraced(function* (
         service: AwsServiceDefinition,
-        operation: AwsHttpOperation,
+        operation: string,
         response: EventResponse,
         message: Message,
       ) {
@@ -269,7 +266,7 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
 
             return Result.fail({
               code,
-              message: `${operation.name} failed during event delivery (${code})`,
+              message: `${operation} failed during event delivery (${code})`,
               payload: message.body,
             });
           }),
@@ -294,7 +291,7 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
        */
       const read = (
         service: AwsServiceDefinition,
-        operation: AwsHttpOperation,
+        operation: string,
         response: EventResponse,
       ) =>
         response.stream.pipe(

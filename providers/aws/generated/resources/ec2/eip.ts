@@ -25,6 +25,13 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description:
+    "Any tags assigned to the Elastic IP address.\n  Updates to the ``Tags`` property may require *some interruptions*. Updates on an EIP reassociates the address on its associated resource.",
+});
+
 export interface AWSEIPProps {
   readonly Domain?: string;
   readonly NetworkBorderGroup?: string;
@@ -39,7 +46,7 @@ export interface AWSEIPProps {
   readonly PublicIpv4Pool?: string;
   readonly IpamPoolId?: string;
   readonly Address?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSEIPResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -114,12 +121,7 @@ export const AWSEIPPropsSchema = annotateResourceSchema(
     ),
     IpamPoolId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
     Address: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "Any tags assigned to the Elastic IP address.\n  Updates to the ``Tags`` property may require *some interruptions*. Updates on an EIP reassociates the address on its associated resource.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSEIPResourceSchema,
 );
@@ -142,7 +144,7 @@ export interface AWSEIPRequest {
   readonly PublicIpv4Pool?: string;
   readonly IpamPoolId?: string;
   readonly Address?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
 }
 
 export const AWSEIPRequestSchema = Schema.Struct({
@@ -178,12 +180,7 @@ export const AWSEIPRequestSchema = Schema.Struct({
   ),
   IpamPoolId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Address: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "Any tags assigned to the Elastic IP address.\n  Updates to the ``Tags`` property may require *some interruptions*. Updates on an EIP reassociates the address on its associated resource.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

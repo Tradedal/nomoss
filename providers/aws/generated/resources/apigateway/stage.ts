@@ -61,6 +61,19 @@ const AccessLogSetting = Schema.Struct({
   identifier: "AccessLogSetting",
 });
 
+interface ResourceInputProperties {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  Schema.String,
+).annotate({ description: "" });
+
 interface CanarySetting {
   readonly DeploymentId?:
     | ResourceEntity<{
@@ -70,9 +83,7 @@ interface CanarySetting {
       }>
     | string;
   readonly PercentTraffic?: number;
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string;
-  };
+  readonly StageVariableOverrides?: ResourceInputProperties;
   readonly UseStageCache?: boolean;
 }
 
@@ -114,16 +125,7 @@ const CanarySetting = Schema.Struct({
         }),
       ),
   ),
-  StageVariableOverrides: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
+  StageVariableOverrides: Schema.optionalKey(ResourceInputProperties),
   UseStageCache: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
   ),
@@ -197,6 +199,14 @@ const MethodSetting = Schema.Struct({
   identifier: "MethodSetting",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<MethodSetting>;
+
+const ResourceInputItems = Schema.Array(MethodSetting)
+  .annotate({ description: "" })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface Tag {
   readonly Key: string;
   readonly Value: string;
@@ -236,6 +246,26 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_1 = Schema.Array(Tag).annotate({ description: "" });
+
+interface ResourceInputProperties_1 {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  Schema.String,
+).annotate({
+  description:
+    "A map (string-to-string map) that defines the stage variables, where the variable name is the key and the variable value is the value. Variable names are limited to alphanumeric characters. Values must match the following regular expression: ``[A-Za-z0-9-._~:/?#&=,]+``.",
+});
+
 interface AccessLogSetting_1 {
   readonly DestinationArn?: string;
   readonly Format?: string;
@@ -263,9 +293,7 @@ const AccessLogSetting_1 = Schema.Struct({
 interface CanarySetting_1 {
   readonly DeploymentId?: string;
   readonly PercentTraffic?: number;
-  readonly StageVariableOverrides?: {
-    readonly [x: string]: string;
-  };
+  readonly StageVariableOverrides?: ResourceInputProperties;
   readonly UseStageCache?: boolean;
 }
 
@@ -285,16 +313,7 @@ const CanarySetting_1 = Schema.Struct({
         }),
       ),
   ),
-  StageVariableOverrides: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "" }),
-  ),
+  StageVariableOverrides: Schema.optionalKey(ResourceInputProperties),
   UseStageCache: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
   ),
@@ -321,7 +340,7 @@ export interface AWSStageProps {
     | string;
   readonly Description?: string;
   readonly DocumentationVersion?: string;
-  readonly MethodSettings?: ReadonlyArray<MethodSetting>;
+  readonly MethodSettings?: ResourceInputItems;
   readonly RestApiId:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -335,11 +354,9 @@ export interface AWSStageProps {
       }>
     | string;
   readonly StageName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
   readonly TracingEnabled?: boolean;
-  readonly Variables?: {
-    readonly [x: string]: string;
-  };
+  readonly Variables?: ResourceInputProperties_1;
 }
 
 export const AWSStageResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -417,15 +434,7 @@ export const AWSStagePropsSchema = annotateResourceSchema(
     DocumentationVersion: Schema.optionalKey(
       Schema.String.annotate({ description: "" }),
     ),
-    MethodSettings: Schema.optionalKey(
-      Schema.Array(MethodSetting)
-        .annotate({ description: "" })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    MethodSettings: Schema.optionalKey(ResourceInputItems),
     RestApiId: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -464,23 +473,11 @@ export const AWSStagePropsSchema = annotateResourceSchema(
       Schema.String.annotate({ description: "" }),
     ]),
     StageName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-    Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
+    Tags: Schema.optionalKey(ResourceInputItems_1),
     TracingEnabled: Schema.optionalKey(
       Schema.Boolean.annotate({ description: "" }),
     ),
-    Variables: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
-        Schema.String,
-      ).annotate({
-        description:
-          "A map (string-to-string map) that defines the stage variables, where the variable name is the key and the variable value is the value. Variable names are limited to alphanumeric characters. Values must match the following regular expression: ``[A-Za-z0-9-._~:/?#&=,]+``.",
-      }),
-    ),
+    Variables: Schema.optionalKey(ResourceInputProperties_1),
   }),
   AWSStageResourceSchema,
 );
@@ -504,14 +501,12 @@ export interface AWSStageRequest {
   readonly DeploymentId?: string;
   readonly Description?: string;
   readonly DocumentationVersion?: string;
-  readonly MethodSettings?: ReadonlyArray<MethodSetting>;
+  readonly MethodSettings?: ResourceInputItems;
   readonly RestApiId: string;
   readonly StageName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
   readonly TracingEnabled?: boolean;
-  readonly Variables?: {
-    readonly [x: string]: string;
-  };
+  readonly Variables?: ResourceInputProperties_1;
 }
 
 export const AWSStageRequestSchema = Schema.Struct({
@@ -531,32 +526,14 @@ export const AWSStageRequestSchema = Schema.Struct({
   DocumentationVersion: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
   ),
-  MethodSettings: Schema.optionalKey(
-    Schema.Array(MethodSetting)
-      .annotate({ description: "" })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  MethodSettings: Schema.optionalKey(ResourceInputItems),
   RestApiId: Schema.String.annotate({ description: "" }),
   StageName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-  Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
+  Tags: Schema.optionalKey(ResourceInputItems_1),
   TracingEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
   ),
-  Variables: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({
-      description:
-        "A map (string-to-string map) that defines the stage variables, where the variable name is the key and the variable value is the value. Variable names are limited to alphanumeric characters. Values must match the following regular expression: ``[A-Za-z0-9-._~:/?#&=,]+``.",
-    }),
-  ),
+  Variables: Schema.optionalKey(ResourceInputProperties_1),
 });
 
 /**

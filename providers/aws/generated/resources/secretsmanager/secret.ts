@@ -129,96 +129,18 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-export interface AWSSecretProps {
+interface ResourceInputProperties {
   readonly Description?: string;
   readonly KmsKeyId?: string;
   readonly SecretString?: string;
   readonly GenerateSecretString?: GenerateSecretString;
-  readonly ReplicaRegions?: ReadonlyArray<ReplicaRegion>;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly ReplicaRegions?: globalThis.ReadonlyArray<ReplicaRegion>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly Name?: string;
   readonly Type?: string;
 }
 
-export const AWSSecretResourceSchema = ResourceSchemaAnnotationSchema.make({
-  provider: "aws",
-  service: "secretsmanager",
-  resource: "secret",
-  operation: "create",
-  stateSecretOutputKeys: [],
-  replacement: {
-    order: "createBeforeDestroy",
-    properties: [["Name"]],
-  },
-  primaryIdentifier: ["/properties/Id"],
-});
-
-export const AWSSecretPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Description: Schema.optionalKey(
-      Schema.String.annotate({ description: "The description of the secret." }),
-    ),
-    KmsKeyId: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The ARN, key ID, or alias of the KMS key that Secrets Manager uses to encrypt the secret value in the secret. An alias is always prefixed by ``alias/``, for example ``alias/aws/secretsmanager``. For more information, see [About aliases](https://docs.aws.amazon.com/kms/latest/developerguide/alias-about.html).\n To use a KMS key in a different account, use the key ARN or the alias ARN.\n If you don't specify this value, then Secrets Manager uses the key ``aws/secretsmanager``. If that key doesn't yet exist, then Secrets Manager creates it for you automatically the first time it encrypts the secret value.\n If the secret is in a different AWS account from the credentials calling the API, then you can't use ``aws/secretsmanager`` to encrypt the secret, and you must create and use a customer managed KMS key.",
-      }),
-    ),
-    SecretString: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The text to encrypt and store in the secret. We recommend you use a JSON structure of key/value pairs for your secret value. To generate a random password, use ``GenerateSecretString`` instead. If you omit both ``GenerateSecretString`` and ``SecretString``, you create an empty secret. When you make a change to this property, a new secret version is created.",
-      }),
-    ),
-    GenerateSecretString: Schema.optionalKey(GenerateSecretString),
-    ReplicaRegions: Schema.optionalKey(
-      Schema.Array(ReplicaRegion).annotate({
-        description:
-          "A custom type that specifies a ``Region`` and the ``KmsKeyId`` for a replica secret.",
-      }),
-    ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          'A list of tags to attach to the secret. Each tag is a key and value pair of strings in a JSON text string, for example:\n  ``[{"Key":"CostCenter","Value":"12345"},{"Key":"environment","Value":"production"}]`` \n Secrets Manager tag key names are case sensitive. A tag with the key "ABC" is a different tag from one with key "abc".\n Stack-level tags, tags you apply to the CloudFormation stack, are also attached to the secret. \n If you check tags in permissions policies as part of your security strategy, then adding or removing a tag can change permissions. If the completion of this operation would result in you losing your permissions for this secret, then Secrets Manager blocks the operation and returns an ``Access Denied`` error. For more information, see [Control access to secrets using tags](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples.html#tag-secrets-abac) and [Limit access to identities with tags that match secrets\' tags](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples.html#auth-and-access_tags2).\n For information about how to format a JSON parameter for the various command line tool environments, see [Using JSON for Parameters](https://docs.aws.amazon.com/cli/latest/userguide/cli-using-param.html#cli-using-param-json). If your command-line tool or SDK requires quotation marks around the parameter, you should use single quotes to avoid confusion with the double quotes required in the JSON text.\n The following restrictions apply to tags:\n  +  Maximum number of tags per secret: 50\n  +  Maximum key length: 127 Unicode characters in UTF-8\n  +  Maximum value length: 255 Unicode characters in UTF-8\n  +  Tag keys and values are case sensitive.\n  +  Do not use the ``aws:`` prefix in your tag names or values because AWS reserves it for AWS use. You can\'t edit or delete tag names or values with this prefix. Tags with this prefix do not count against your tags per secret limit.\n  +  If you use your tagging schema across multiple services and resources, other services might have restrictions on allowed characters. Generally allowed characters: letters, spaces, and numbers representable in UTF-8, plus the following special characters: + - = . _ : / @.',
-      }),
-    ),
-    Name: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The name of the new secret.\n The secret name can contain ASCII letters, numbers, and the following characters: /_+=.@-\n Do not end your secret name with a hyphen followed by six characters. If you do so, you risk confusion and unexpected results when searching for a secret by partial ARN. Secrets Manager automatically adds a hyphen and six random characters after the secret name at the end of the ARN.",
-      }),
-    ),
-    Type: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The exact string that identifies the third-party partner that holds the external secret. For more information, see [Managed external secret partners](https://docs.aws.amazon.com/secretsmanager/latest/userguide/mes-partners.html).",
-      }),
-    ),
-  }),
-  AWSSecretResourceSchema,
-);
-
-export interface AWSSecretOutputs {
-  readonly Id?: string;
-}
-
-export const AWSSecretOutputsSchema = Schema.Struct({
-  Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
-});
-
-export interface AWSSecretRequest {
-  readonly Description?: string;
-  readonly KmsKeyId?: string;
-  readonly SecretString?: string;
-  readonly GenerateSecretString?: GenerateSecretString;
-  readonly ReplicaRegions?: ReadonlyArray<ReplicaRegion>;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly Name?: string;
-  readonly Type?: string;
-}
-
-export const AWSSecretRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({ description: "The description of the secret." }),
   ),
@@ -260,6 +182,38 @@ export const AWSSecretRequestSchema = Schema.Struct({
     }),
   ),
 });
+
+export type AWSSecretProps = ResourceInputProperties;
+
+export const AWSSecretResourceSchema = ResourceSchemaAnnotationSchema.make({
+  provider: "aws",
+  service: "secretsmanager",
+  resource: "secret",
+  operation: "create",
+  stateSecretOutputKeys: [],
+  replacement: {
+    order: "createBeforeDestroy",
+    properties: [["Name"]],
+  },
+  primaryIdentifier: ["/properties/Id"],
+});
+
+export const AWSSecretPropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSSecretResourceSchema,
+);
+
+export interface AWSSecretOutputs {
+  readonly Id?: string;
+}
+
+export const AWSSecretOutputsSchema = Schema.Struct({
+  Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
+});
+
+export type AWSSecretRequest = ResourceInputProperties;
+
+export const AWSSecretRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSSecretRelationshipIssues array lists inputs that can use several outputs
