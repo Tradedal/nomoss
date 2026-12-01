@@ -567,7 +567,7 @@ jobs:
             fi
 
             archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
-            npm publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public
+            npm publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public --loglevel=verbose
           '
 `;
 
