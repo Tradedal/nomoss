@@ -41,10 +41,7 @@ const project = new javascript.NodeProject({
   deps: [
     `${awsSdkPackage}@workspace:^`,
 
-    // Redis satisfies the peer dependency declared by @effect/platform-node.
     `@effect/platform-node@${effectVersion}`,
-    `effect@${effectVersion}`,
-    "redis@^6.3.1",
 
     // The asset service builds TypeScript handlers with esbuild and packages deployment ZIPs with fflate.
     "esbuild@^0.27.0",
@@ -54,6 +51,7 @@ const project = new javascript.NodeProject({
     "tsx@^4.20.6",
     "yaml@^2.6.0",
   ],
+  peerDeps: [`effect@${effectVersion}`],
   copyrightOwner: "Tradedal",
   devDeps: [
     // The AWS resource generator imports Registry metadata through the CDK service specification.
@@ -69,6 +67,7 @@ const project = new javascript.NodeProject({
     `typescript@${typescriptVersion}`,
 
     "projen@^0.98.34",
+    "redis@^6.3.1",
     "semver@^7.7.3",
 
     // The generators use the TypeScript 6 AST API alongside the TypeScript 7 project compiler.

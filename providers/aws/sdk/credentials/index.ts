@@ -1,4 +1,4 @@
-import { NodeHttpClient } from "@effect/platform-node";
+import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import { buildConnector, H2CClient, Pool } from "@effect/platform-node/Undici";
 import { awsClientLayer } from "@nomoss/aws";
 import { awsClientConfigLayerFromProvider } from "@nomoss/aws/config";

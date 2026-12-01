@@ -50,6 +50,11 @@
       "type": "build"
     },
     {
+      "name": "redis",
+      "version": "^6.3.1",
+      "type": "build"
+    },
+    {
       "name": "semver",
       "version": "^7.7.3",
       "type": "build"
@@ -80,6 +85,11 @@
       "type": "build"
     },
     {
+      "name": "effect",
+      "version": "4.1.7",
+      "type": "peer"
+    },
+    {
       "name": "@effect/platform-node",
       "version": "4.1.7",
       "type": "runtime"
@@ -90,11 +100,6 @@
       "type": "runtime"
     },
     {
-      "name": "effect",
-      "version": "4.1.7",
-      "type": "runtime"
-    },
-    {
       "name": "esbuild",
       "version": "^0.27.0",
       "type": "runtime"
@@ -102,11 +107,6 @@
     {
       "name": "fflate",
       "version": "^0.8.3",
-      "type": "runtime"
-    },
-    {
-      "name": "redis",
-      "version": "^6.3.1",
       "type": "runtime"
     },
     {

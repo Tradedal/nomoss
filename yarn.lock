@@ -3251,6 +3251,8 @@ __metadata:
     vite: "npm:^8.0.7"
     vitest: "npm:^5.0.5"
     yaml: "npm:^2.6.0"
+  peerDependencies:
+    effect: 4.1.7
   languageName: unknown
   linkType: soft
 
