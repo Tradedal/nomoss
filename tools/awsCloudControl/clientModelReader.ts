@@ -460,6 +460,21 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           operations: ReadonlyArray<AwsOpenApiInvocation>,
           memberTraits: ReturnType<typeof xml.memberTraitsReader>,
         ) {
+          const restJsonBlobs = Record.fromEntries(
+            Arr.flatMap(operations, ({ input, output, rest }) =>
+              Arr.getSomes([
+                Option.fromUndefinedOr(rest?.requestBlob).pipe(
+                  Option.map(({ member }) => [input, member] as const),
+                ),
+                Option.all({
+                  name: Option.fromNullOr(output),
+                  blob: Option.fromUndefinedOr(rest?.binaryResponse),
+                }).pipe(
+                  Option.map(({ name, blob }) => [name, blob.member] as const),
+                ),
+              ]),
+            ),
+          );
           const events = Arr.flatMap(operations, ({ restXml }) =>
             Record.values(restXml?.outputEvents ?? {}),
           );
@@ -610,7 +625,14 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               const traits = memberTraits(name) ?? {};
 
               return Match.value(protocol).pipe(
-                Match.when("restJson1", () => restJsonRepresentation(schema)),
+                Match.when("restJson1", () =>
+                  Record.get(restJsonBlobs, name).pipe(
+                    Option.map((key) =>
+                      binarySchema(restJsonRepresentation(schema), { key }),
+                    ),
+                    Option.getOrElse(() => restJsonRepresentation(schema)),
+                  ),
+                ),
                 Match.when(
                   Match.is("restXml", "awsQuery", "ec2Query"),
                   (protocol) =>

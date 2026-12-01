@@ -1,9 +1,13 @@
 import {
   Array as Arr,
   Effect,
+  Match,
   Option,
   pipe,
+  Record,
   Schema,
+  SchemaGetter,
+  SchemaTransformation,
   String as Str,
 } from "effect";
 import { HttpClientRequest } from "effect/http";
@@ -14,6 +18,54 @@ import {
   AwsRequestError,
 } from "./awsClientModel.js";
 import { encodeUri } from "./awsRequestSigner.js";
+
+/**
+ * A Smithy blob bound to the HTTP payload supplies the exact bytes that
+ * SigV4 signs and the transport sends. An omitted blob sends zero bytes.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload serialization rules)
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (asUint8Array)
+ */
+export const awsHttpBlobRequest = <Input extends Schema.Encoder<unknown>>(
+  input: Input,
+  select: (value: Input["Type"]) => Uint8Array | undefined,
+  contentType = "application/octet-stream",
+) =>
+  Schema.toType(input).pipe(
+    Schema.encodeTo(Schema.Uint8Array, {
+      encode: SchemaGetter.transform(
+        (value) => select(value) ?? new Uint8Array(),
+      ),
+      decode: SchemaGetter.forbiddenEncoding,
+    }),
+    HttpApiSchema.asUint8Array({ contentType }),
+  );
+
+/**
+ * The awsHttpBlobBody codec gives a buffered HTTP response its modeled
+ * member name. It keeps bytes intact even when AWS labels them as JSON.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload serialization rules)
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (asUint8Array)
+ */
+export const awsHttpBlobBody = <const Member extends string>(
+  member: Member,
+  contentType = "application/octet-stream",
+) =>
+  Schema.Uint8Array.pipe(
+    Schema.decodeTo(
+      Schema.Record(
+        Schema.Literal(member),
+        Schema.optionalKey(Schema.Uint8Array),
+      ),
+      SchemaTransformation.transform({
+        decode: (bytes): Readonly<Partial<Record<Member, Uint8Array>>> =>
+          Record.singleton(member, bytes),
+        encode: (value) => value[member] ?? new Uint8Array(),
+      }),
+    ),
+    HttpApiSchema.asUint8Array({ contentType }),
+  );
 
 /**
  * Run the encodeGreedyLabel function before the transport adds the service
@@ -99,9 +151,15 @@ export const awsHttpEndpoint = <
     Option.orElse(() => Option.fromUndefinedOr(restXml)),
     Option.match({
       onNone: () => output,
-      onSome: ({ status }) =>
-        Arr.map(Arr.ensure(status), (code) =>
-          output.pipe(HttpApiSchema.status(code)),
+      onSome: ({ status, ...binding }) =>
+        Arr.map(
+          Match.value(binding).pipe(
+            Match.when({ responseCode: Match.string }, () =>
+              Arr.range(200, 299),
+            ),
+            Match.orElse(() => Arr.ensure(status)),
+          ),
+          (code) => output.pipe(HttpApiSchema.status(code)),
         ),
     }),
   );

@@ -291,6 +291,26 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         // method can return its contents. See Effect HttpApiSchema (Empty)
         // and Smithy IDL, Protocol traits (xmlName).
         const response = Match.value({ ...operation, protocol }).pipe(
+          Match.when(
+            { rest: { binaryResponse: Match.defined } },
+            ({ rest: { binaryResponse } }) => {
+              const { member, headers, contentType } = binaryResponse;
+              return {
+                expression: xmlResponses.responseWithHeaders(
+                  outputSchema,
+                  headers,
+                  {
+                    schema: call(identifier("awsHttpBlobBody"), [
+                      literal(member),
+                      literal(contentType),
+                    ]),
+                    members: [member],
+                  },
+                ),
+                imports: [httpApiSchemaImport],
+              };
+            },
+          ),
           Match.when({ xml: Match.defined }, ({ xml, successStatus }) => {
             const expression = xmlResponses.responseExpression(
               xml,
@@ -402,6 +422,23 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         const imports = Arr.appendAll(
           response.imports,
           Arr.getSomes([
+            Option.liftPredicate(
+              Arr.getSomes([
+                Option.liftPredicate(
+                  "awsHttpBlobBody",
+                  () => rest?.binaryResponse !== undefined,
+                ),
+                Option.liftPredicate(
+                  "awsHttpBlobRequest",
+                  () => rest?.requestBlob !== undefined,
+                ),
+              ]),
+              Arr.isArrayNonEmpty,
+            ).pipe(
+              Option.map((names) =>
+                namedImport("@nomoss/aws/json-codecs", names),
+              ),
+            ),
             Option.liftPredicate(
               xmlOutputImport,
               () =>

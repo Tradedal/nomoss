@@ -467,6 +467,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
       };
 
       return {
+        responseWithHeaders,
         responseExpression,
         eventUnionExpression,
       };

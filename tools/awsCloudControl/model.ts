@@ -144,8 +144,29 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
   "x-aws-http-bindings": Schema.Record(
     Schema.String,
     Schema.Struct({
-      location: Schema.Literals(["LABEL", "QUERY", "HEADER", "DOCUMENT"]),
+      location: Schema.Literals([
+        "LABEL",
+        "QUERY",
+        "HEADER",
+        "DOCUMENT",
+        "PAYLOAD",
+      ]),
       name: Schema.NonEmptyString,
+    }),
+  ),
+  "x-aws-binary-request": Schema.optionalKey(
+    Schema.Struct({
+      member: Schema.NonEmptyString,
+      contentType: Schema.NonEmptyString,
+    }),
+  ),
+  "x-aws-binary-response": Schema.optionalKey(
+    Schema.Struct({
+      output: OpenApiComponentReference,
+      member: Schema.NonEmptyString,
+      contentType: Schema.NonEmptyString,
+      headers: Schema.Record(Schema.String, Schema.String),
+      status: Schema.optionalKey(Schema.NonEmptyString),
     }),
   ),
 });
@@ -231,6 +252,8 @@ export interface AwsOpenApiInvocation {
         readonly bindings: (typeof AwsRestRequest.Type)["x-aws-http-bindings"];
         readonly status: number;
         readonly body: boolean;
+        readonly requestBlob?: (typeof AwsRestRequest.Type)["x-aws-binary-request"];
+        readonly binaryResponse?: (typeof AwsRestRequest.Type)["x-aws-binary-response"];
       }
     | undefined;
   readonly idempotencyTokens: ReadonlyArray<string>;

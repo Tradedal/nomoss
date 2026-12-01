@@ -481,12 +481,36 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
        */
       const restJsonFields = (
         input: ts.Expression,
-        { bindings, body }: NonNullable<AwsOpenApiInvocation["rest"]>,
+        {
+          bindings,
+          body,
+          requestBlob,
+        }: NonNullable<AwsOpenApiInvocation["rest"]>,
         withRest: boolean,
-      ) =>
-        requestFieldsExpression(
-          requestFieldSchemas(input, bindings, body, withRest),
+      ) => {
+        const fields = requestFieldSchemas(
+          input,
+          bindings,
+          body && requestBlob === undefined,
+          withRest,
         );
+
+        return requestFieldsExpression(
+          Option.match(Option.fromUndefinedOr(requestBlob), {
+            onNone: () => fields,
+            onSome: ({ member, contentType }) =>
+              Record.set(
+                fields,
+                "payload",
+                call(identifier("awsHttpBlobRequest"), [
+                  input,
+                  expressionArrow("value", access("value", member)),
+                  literal(contentType),
+                ]),
+              ),
+          }),
+        );
+      };
 
       /**
        * The jsonRpcPayload method uses the operation's media type to tell AWS

@@ -261,6 +261,11 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             Match.tag("RestXml", (xml) =>
               Effect.succeed(Option.fromUndefinedOr(xml["x-aws-output"])),
             ),
+            Match.when(
+              { _tag: "Rest", "x-aws-binary-response": Match.defined },
+              (reply) =>
+                Effect.succeedSome(reply["x-aws-binary-response"].output),
+            ),
             Match.orElse(() =>
               Option.fromUndefinedOr(success.content).pipe(
                 Option.map((content) =>
@@ -327,6 +332,8 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
               bindings: request["x-aws-http-bindings"],
               status: Number(status),
               body: declaration.requestBody !== undefined,
+              requestBlob: request["x-aws-binary-request"],
+              binaryResponse: request["x-aws-binary-response"],
             })),
             Match.orElse(() => undefined),
           );

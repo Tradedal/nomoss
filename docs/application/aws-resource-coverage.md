@@ -20,7 +20,7 @@ The [generated declarations](../../providers/aws/generated/resources/apigatewayv
 
 ## Lambda
 
-The Function declaration accepts a ZIP package in S3, a runtime, a handler, and an execution role. `Code.S3ObjectVersion` selects a specific package version. Function deployment and changes to code or configuration await a [Lambda policy](../../attempts/dev-attempts_aws-resource-management-repair.md#iam-and-http-management).
+The [Lambda Function policy](../../providers/aws/management/lambda/function.ts) deploys inline source, an S3 archive, or an ECR image through the native Lambda API. Pass an IAM Role declaration as `Role` to let the stack resolve its ARN before creating the function. The [live Lambda case](../../tests/aws/native/lambda/function.integration.test.ts) invokes the same function after changing its code and configuration and after clearing an environment variable. Teardown verifies that AWS and the stack no longer have the function.
 
 ## AppSync, Systems Manager, and EventBridge
 
@@ -86,7 +86,7 @@ The [SDK feature table](../../providers/aws/sdk/README.md#sdk-feature-support) d
 | Identity Store | [identitystore.json](../../tools/awsServiceResources/sources/identitystore.json) | Published all 22 operations. | The `ListGroups` decoder could not find `Groups[0].ExternalIds[0].Id`. [Trace](http://localhost:16686/trace/6be6db5cc5bab6851fb40763b7c93edb) |
 | Kinesis Data Streams | [kinesis.json](../../tools/awsServiceResources/sources/kinesis.json) | No public client. `SubscribeToShard` rendered as an ordinary JSON call. The model requires an HTTP/2 event stream. | Awaiting publication. |
 | KMS | [kms.json](../../tools/awsServiceResources/sources/kms.json) | Published all 56 operations. | Pending. |
-| Lambda | [lambda.json](../../tools/awsServiceResources/sources/lambda.json) | Published 8 of 88 operations. Full generation stops at the `Invoke` payload binding. | Pending. |
+| Lambda | [lambda.json](../../tools/awsServiceResources/sources/lambda.json) | Publishes 24 of 88 operations, including `Invoke` and function management. | The live stack verified the function's response before and after code and configuration changes, then removed the function. |
 | AWS Organizations | [organizations.json](../../tools/awsServiceResources/sources/organizations.json) | Published all 63 operations. | `DescribeOrganization` returned the current organization. [Trace](http://localhost:16686/trace/49925166e593bb4f4582f9d3d53eaeea) |
 | EventBridge Pipes | [pipes.json](../../tools/awsServiceResources/sources/pipes.json) | Published all 10 operations. | `ListPipes` found no pipes. `DescribePipe` returned the modeled `NotFoundException` for a fresh name. [Trace](http://localhost:16686/trace/7e15564c26a9c647e700417f61f08540) |
 | RDS | [rds.json](../../tools/awsServiceResources/sources/rds.json) | Exports all 168 AWS Query operations. A signed local `DescribeDBRecommendations` read followed the continuation token and decoded both pages. | Pending. |

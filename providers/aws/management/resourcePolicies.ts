@@ -13,10 +13,12 @@ import {
 import { AWSSubnetResourceSchema } from "../generated/resources/ec2/subnet.js";
 import { AWSVPCResourceSchema } from "../generated/resources/ec2/vpc.js";
 import { AWSRoleResourceSchema } from "../generated/resources/iam/role.js";
+import { AWSFunctionResourceSchema } from "../generated/resources/lambda/function.js";
 import { AWSBucketResourceSchema } from "../generated/resources/s3/bucket.js";
 import { makeSubnetManagement } from "./ec2/subnet.js";
 import { makeVpcManagement } from "./ec2/vpc.js";
 import { makeIamRoleManagement } from "./iam/role.js";
+import { makeLambdaFunctionManagement } from "./lambda/function.js";
 import { makeS3BucketManagement } from "./s3/bucket.js";
 
 const register = <
@@ -42,6 +44,7 @@ const register = <
 
 const definitions = [
   register(AWSRoleResourceSchema, makeIamRoleManagement),
+  register(AWSFunctionResourceSchema, makeLambdaFunctionManagement),
   register(AWSBucketResourceSchema, makeS3BucketManagement),
   register(AWSVPCResourceSchema, makeVpcManagement),
   register(AWSSubnetResourceSchema, makeSubnetManagement),

@@ -189,14 +189,16 @@ export interface AwsJsonRpcOperation extends AwsHttpOperation {
 
 /**
  * The AwsRestJsonOperation interface lets a definition accept several HTTP
- * success statuses with one response schema. If the service replies with
- * an undeclared status, Effect's `HttpApiClient` fails the call even when
- * the response body matches that schema.
+ * success statuses with one response schema. A modeled response code
+ * member also accepts the 2xx range and records the returned status.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpResponseCode)
  */
 export interface AwsRestJsonOperation extends AwsHttpOperation {
   readonly restXml?: never;
   readonly rest: {
     readonly status: number | readonly number[];
+    readonly responseCode?: string;
   };
 }
 

@@ -977,9 +977,11 @@ export class AwsClient extends Context.Service<AwsClient>()(
       /**
        * The execute method releases the HTTP response before it returns a
        * decoded result. For an operation such as HeadObject, the result can
-       * come entirely from the headers.
+       * come entirely from the headers. A modeled response code comes
+       * from the HTTP status, alongside any decoded body and header values.
        *
-       * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (response-only)
+       * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (response-only and decoded-and-response)
+       * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpResponseCode)
        */
       const execute = <I, O>(
         service: AwsServiceDefinition,
@@ -1012,16 +1014,39 @@ export class AwsClient extends Context.Service<AwsClient>()(
             ),
           );
 
-        return Option.match(bodyless, {
-          onNone: () =>
+        const readResponseCode = (member: string) =>
+          executeCall<Schema.Decoder<O>, "decoded-and-response">(
+            service,
+            operation,
+            input,
+            "decoded-and-response",
+          ).pipe(
+            Effect.flatMap(([output, { status }]) =>
+              Schema.decodeUnknownEffect(Schema.toType(operation.output))({
+                ...output,
+                [member]: status,
+              }),
+            ),
+          );
+
+        return bodyless.pipe(
+          Option.map(readBodyless),
+          Option.orElse(() =>
+            Option.fromUndefinedOr(operation.rest?.responseCode).pipe(
+              Option.map(readResponseCode),
+            ),
+          ),
+          Option.getOrElse(() =>
             executeCall<Schema.Decoder<O>, "decoded-only">(
               service,
               operation,
               input,
               "decoded-only",
             ),
-          onSome: readBodyless,
-        }).pipe(Effect.scoped, Effect.withSpan(operation.name));
+          ),
+          Effect.scoped,
+          Effect.withSpan(operation.name),
+        );
       };
 
       /**

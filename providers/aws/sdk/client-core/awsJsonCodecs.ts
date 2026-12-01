@@ -1,6 +1,8 @@
 import { Option, Predicate, Schema, SchemaGetter } from "effect";
 import { HttpApiSchema } from "effect/http-api";
 
+export { awsHttpBlobBody, awsHttpBlobRequest } from "./awsHttpContract.js";
+
 /**
  * The awsJsonRpcEmptyOutput schema factory lets a caller treat an empty body
  * and a JSON object as the same successful result for an operation with no

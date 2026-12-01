@@ -28,6 +28,7 @@ The S3 Bucket declaration follows the CloudFormation Registry. The resource poli
 - [x] The ACM client verified 45 modeled routing successes and four modeled rejections locally. Live `GetAccountConfiguration` and `ListAcmeEndpoints` passed. [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory)
 - [x] Signed S3 Control calls applied, changed, and removed a tag on a general purpose bucket. Reads confirmed each change, and `HeadBucket` returned HTTP 404 after cleanup.
 - [x] A signed S3 Control `ListJobs` call succeeded for the integration account with the account address variant.
+- [x] The generated Lambda client binds the request and response blobs and returns the actual HTTP status. The [live Lambda stack test](../tests/aws/native/lambda/function.integration.test.ts) verified signed synchronous invocations before and after an update.
 - [x] All 51 published clients meet the generated file layout target: 48 use two TypeScript files and three use three. The [package exports](../providers/aws/sdk/package.json) point to their client entries.
 
 ## Tasks
@@ -36,7 +37,6 @@ The S3 Bucket declaration follows the CloudFormation Registry. The resource poli
 
 - [ ] Verify and add named address variants required by S3 access point ARNs, S3 Outposts, and S3 Express session requests. Use the pinned URL, headers, and signing scope for each case.
 - [ ] Verify custom URLs and FIPS and dual stack settings against the pinned Smithy cases. Two ACM cases expect a custom URL even when an address flag is set. Check the final host and signing region, including IAM's partition-wide address.
-- [ ] Support the Lambda `Invoke` payload binding. Verify that the generated client sends and receives the blob payload before publishing the full Lambda client.
 - [ ] Support REST JSON responses with the media types that AppSync `GetIntrospectionSchema`, EventBridge Schemas `GetCodeBindingSource`, and API Gateway V2 `ExportApi` declare. Verify that each client returns the modeled payload.
 - [ ] Support the query parameter map in API Gateway `GetExport`. Verify that the client sends the map values alongside the ordinary request parameters.
 - [ ] Regenerate CloudFront and EC2 Auto Scaling from their pinned models and measure the current files. Publish each client once its full operation list passes TypeScript and the existing 1 MiB limit per file. Verify one signed read through each published client.
