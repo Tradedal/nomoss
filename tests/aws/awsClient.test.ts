@@ -221,6 +221,89 @@ const previewConfiguration = Layer.provide(awsClientConfigLayerFromProvider, [
   Layer.succeed(AwsRegion, Option.some(AwsRegionName.make("us-west-2"))),
 ]);
 
+const bucketName = "reports-provisioning";
+const bucketUrl = `https://${bucketName}.s3.us-west-2.amazonaws.com/`;
+const bucketLocation = `/${bucketName}`;
+
+const bucketLifecycleLayer = Layer.provide(awsClientLayer, [
+  previewConfiguration,
+  Layer.effect(
+    HttpClient.HttpClient,
+    Effect.gen(function* () {
+      const exists = yield* Ref.make(false);
+
+      return HttpClient.make((request, url) =>
+        Effect.gen(function* () {
+          const knownBucket =
+            url.href === bucketUrl &&
+            request.headers.authorization?.includes(
+              "/us-west-2/s3/aws4_request",
+            );
+          const present = yield* Ref.get(exists);
+          const result = Match.value({
+            knownBucket,
+            method: request.method,
+            present,
+          }).pipe(
+            Match.when({ knownBucket: true, method: "PUT" }, () => ({
+              present: true,
+              reply: new Response(null, {
+                headers: { location: bucketLocation },
+              }),
+            })),
+            Match.when(
+              { knownBucket: true, method: "HEAD", present: true },
+              () => ({
+                present,
+                reply: new Response(null, {
+                  headers: { "x-amz-bucket-region": "us-west-2" },
+                }),
+              }),
+            ),
+            Match.when({ knownBucket: true, method: "HEAD" }, () => ({
+              present,
+              reply: new Response(null, { status: 404 }),
+            })),
+            Match.when({ knownBucket: true, method: "DELETE" }, () => ({
+              present: false,
+              reply: new Response(null, { status: 204 }),
+            })),
+            Match.orElse(() => ({
+              present,
+              reply: new Response(null, { status: 403 }),
+            })),
+          );
+          yield* Ref.set(exists, result.present);
+
+          return HttpClientResponse.fromWeb(request, result.reply);
+        }),
+      );
+    }),
+  ),
+]);
+
+it.effect(
+  "A provisioned report bucket can be found and its removal confirmed",
+  () =>
+    Effect.gen(function* () {
+      const client = yield* makeS3Client;
+      const identity = { Bucket: bucketName };
+
+      const created = yield* client.createBucket({
+        ...identity,
+        CreateBucketConfiguration: { LocationConstraint: "us-west-2" },
+      });
+      expect(created.Location).toBe(bucketLocation);
+      expect((yield* client.headBucket(identity)).BucketRegion).toBe(
+        "us-west-2",
+      );
+
+      yield* client.deleteBucket(identity);
+      const missing = yield* client.headBucket(identity).pipe(Effect.flip);
+      expect(missing).toMatchObject({ statusCode: 404 });
+    }).pipe(Effect.provide(bucketLifecycleLayer)),
+);
+
 const inventoryKey = { Bucket: "reports", Key: "inventory.csv" };
 const originalReport = "sku,count\nSKU-001,3\n";
 const revisedReport = "sku,count\nSKU-001,4\n";

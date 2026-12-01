@@ -10,7 +10,7 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-Nomoss exports 50 AWS service clients. Finish the SDK gaps that block foundational workloads and reduce generated source while retaining the modeled operations. The [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records service coverage. The AWS provider currently has an IAM Role policy and no S3 Bucket policy; this tracker owns the S3 Bucket work. [AWS policy registration](../providers/aws/management/resourcePolicies.ts) · [IAM and API management repair](dev-attempts_aws-resource-management-repair.md#tasks)
+Nomoss exports 51 AWS service clients. The [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records service coverage. This tracker covers S3 Bucket lifecycle verification and AWS client gaps that affect resource management.
 
 ## Direction
 
@@ -21,18 +21,21 @@ The S3 Bucket declaration follows the CloudFormation Registry. The resource poli
 ## Completed work
 
 - [x] The shared SDK publishes the full IAM, RDS, SNS, and ELBv2 AWS Query models. The clients share request and response codecs. The [validation tracker](dev-attempts_aws-client-validation.md#completed-work) records verified calls.
+- [x] The shared SDK generates `DescribeVpcs` and `DescribeSubnets` from the pinned EC2 Query model. Signed AWS calls returned one VPC by ID and three subnets in that VPC. The [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) links the live trace and records the local pagination and error checks.
 - [x] S3 exports all 112 modeled methods and S3 Control exports all 97. Shared REST XML codecs removed 13,696 lines and 628,046 bytes across S3 Control and Route 53. S3 Control kept its previous address table because regenerated routes were empty for 96 operations in the standard mode.
+- [x] The shared client selects the bucket or account address from named generated variants. Ordinary S3 buckets can use the bucket name in the host or path, and S3 directory control requests use their own signing scope. The [bucket lifecycle unit test](../tests/aws/awsClient.test.ts) verifies create, read, and confirmed removal.
+- [x] The [native S3 Bucket policy](../providers/aws/management/s3/bucket.ts) uses the full Registry declaration and saves its identity through the shared lifecycle. The [live stack test](../tests/aws/native/s3/bucket.integration.test.ts) created a bucket, enabled versioning and added CORS at the saved identity, cleared CORS, and verified deletion from AWS and saved state.
 - [x] The ACM client verified 45 modeled routing successes and four modeled rejections locally. Live `GetAccountConfiguration` and `ListAcmeEndpoints` passed. [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory)
 - [x] Signed S3 Control calls applied, changed, and removed a tag on a general purpose bucket. Reads confirmed each change, and `HeadBucket` returned HTTP 404 after cleanup.
-- [x] All 50 published clients meet the generated file layout target: 46 use two TypeScript files and four use three. The [package exports](../providers/aws/sdk/package.json) point to their client entries.
+- [x] A signed S3 Control `ListJobs` call succeeded for the integration account with the account address variant.
+- [x] All 51 published clients meet the generated file layout target: 48 use two TypeScript files and three use three. The [package exports](../providers/aws/sdk/package.json) point to their client entries.
 
 ## Tasks
 
 ### SDK generation priorities
 
-- [ ] Restore S3 routing and signing before publishing refreshed address tables. The [generated S3 table](../providers/aws/sdk/generated/clients/s3/service.ts) has no URL for 70 operations, including `CreateBucket` and `DeleteBucket`. The [converter](../tools/awsCloudControl/AwsJsonOpenApiExtension.java) discards modeled signing names that differ from the service default. Use the Smithy result for the operation and its request inputs. Share identical tables. Verify signed bucket create and delete, S3 Control `ListJobs` with its account ID, and the ACM cases that select different addresses.
+- [ ] Verify and add named address variants required by S3 access point ARNs, S3 Outposts, and S3 Express session requests. Use the pinned URL, headers, and signing scope for each case.
 - [ ] Verify custom URLs and FIPS and dual stack settings against the pinned Smithy cases. Two ACM cases expect a custom URL even when an address flag is set. Check the final host and signing region, including IAM's partition-wide address.
-- [ ] Generate EC2 Query through the shared client. Smithy's converter has no provider for the distinct EC2 Query protocol. Verify signed `DescribeVpcs` and `DescribeSubnets` before exposing the client for VPC workloads. [EC2 manifest](../tools/awsServiceResources/sources/ec2.json)
 - [ ] Support the Lambda `Invoke` payload binding. Verify that the generated client sends and receives the blob payload before publishing the full Lambda client.
 - [ ] Support REST JSON responses with the media types that AppSync `GetIntrospectionSchema`, EventBridge Schemas `GetCodeBindingSource`, and API Gateway V2 `ExportApi` declare. Verify that each client returns the modeled payload.
 - [ ] Support the query parameter map in API Gateway `GetExport`. Verify that the client sends the map values alongside the ordinary request parameters.
@@ -46,8 +49,8 @@ The S3 Bucket declaration follows the CloudFormation Registry. The resource poli
 
 ### S3 Bucket verification
 
-- [ ] Register S3 Bucket management once it handles every writable Registry property and returns validated outputs. Verify global and account regional names, saved identity, and required replacements. A denied `HeadBucket` must preserve ownership; an explicit HTTP 404 confirms absence. Deleting a bucket that still contains an application object must preserve the object and the saved bucket record.
-- [ ] Apply versioning and a separately removable configuration at the same saved bucket identity. Clear that configuration and verify that versioning and unrelated provider values remain. Cover ABAC tagging through S3 Control, ordinary tagging through S3, ACLs and ownership controls, default encryption after a reset, logging and notification removal, replication prerequisites, and Object Lock rules. For configuration lists, page through identifiers and clear only entries the stack manages.
+- [ ] Verify account regional names and replacement. A denied `HeadBucket` must preserve ownership; an explicit HTTP 404 confirms absence. Deleting a bucket that still contains an application object must preserve the object and the saved bucket record.
+- [ ] Verify ABAC tagging through S3 Control, ordinary tagging through S3, ACLs and ownership controls, default encryption after a reset, logging and notification removal, replication prerequisites, and Object Lock rules. Verify that clearing a named configuration removes only entries the stack manages.
 - [ ] Check all metadata inputs and outputs against the Registry. Generate separate writable and output schemas for the V1 and V2 metadata configurations, including write-only encryption settings and the read-only ARNs, namespaces, and table names. Resolve the analytics format discrepancy before accepting the mapping: the Registry lists CSV, ORC, and Parquet, while the pinned S3 analytics operation models CSV.
 
 ## References

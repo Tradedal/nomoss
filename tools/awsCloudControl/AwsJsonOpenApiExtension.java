@@ -110,43 +110,97 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     var contextIndex = ContextIndex.of(model);
 
     var operationsByContext =
-        new LinkedHashMap<Map<String, StaticContextParamDefinition>, ArrayNode.Builder>();
+        new LinkedHashMap<AddressBinding, ArrayNode.Builder>();
+    var namespace = service.getId().getNamespace();
     for (var operationId : operations) {
       var operation = model.expectShape(operationId);
       var parameters = contextIndex.getStaticContextParams(operation)
           .map(StaticContextParamsTrait::getParameters)
           .orElse(Map.of());
 
-      var operationNames = operationsByContext.computeIfAbsent(
-          parameters, ignored -> ArrayNode.builder());
-      operationNames.withValue(operationId.getName());
+      var members = contextIndex.getContextParams(operation);
+      var usesInput = !members.isEmpty()
+          || contextIndex.getOperationContextParams(operation).isPresent();
+      var parameter = switch (namespace) {
+        case "com.amazonaws.s3" -> "Bucket";
+        case "com.amazonaws.s3control" -> "AccountId";
+        default -> "";
+      };
+      var member = members.entrySet().stream()
+          .filter(entry -> entry.getValue().getName().equals(parameter))
+          .map(entry -> entry.getKey().getMemberName()).findFirst().orElse("");
+      var context = new AddressBinding(parameters, usesInput, parameter, member);
+      operationsByContext.computeIfAbsent(context, ignored -> ArrayNode.builder())
+          .withValue(operationId.getName());
     }
 
     var sharedContext = operationsByContext.size() == 1;
-    var groupedRoutes = ArrayNode.builder();
+    var groupedRoutes = new LinkedHashMap<ObjectNode, ArrayNode.Builder>();
     for (var context : operationsByContext.entrySet()) {
       var arguments = new HashMap<Identifier, Value>();
-      context.getKey().forEach((name, parameter) ->
+      var binding = context.getKey();
+      binding.parameters().forEach((name, parameter) ->
           arguments.put(Identifier.of(name), Value.fromNode(parameter.getValue())));
 
-      var routesByMode = ObjectNode.builder();
-      for (var mode : RouteMode.values()) {
-        var modeRoutes = routesForMode(ruleSet, signingName, mode, partitions, arguments);
-        routesByMode.withMember(mode.key, modeRoutes);
-      }
-
-      var routes = routesByMode.build();
+      var routes = switch (binding.member().isEmpty() ? "" : binding.parameter()) {
+        case "Bucket" -> Node.objectNodeBuilder()
+            .withMember("_tag", "Bucket")
+            .withMember("member", binding.member())
+            .withMember("general", compileGeneralBucket(ruleSet, signingName, partitions, arguments))
+            .withMember("directory", compileModes(ruleSet, signingName, partitions,
+                new RouteContext(arguments, false, "Bucket", DIRECTORY_PROBE, false)))
+            .build();
+        case "AccountId" -> Node.objectNodeBuilder()
+            .withMember("_tag", "Account")
+            .withMember("member", binding.member())
+            .withMember("routes", compileModes(ruleSet, signingName, partitions,
+                new RouteContext(arguments, false, "AccountId", ACCOUNT_PROBE, false)))
+            .build();
+        default -> compileModes(ruleSet, signingName, partitions,
+            new RouteContext(arguments, binding.usesInput(), "", "", false));
+      };
       if (sharedContext) {
         return routes;
       }
 
-      var routeGroup = Node.objectNode()
-          .withMember("operations", context.getValue().build())
-          .withMember("routes", routes);
-      groupedRoutes.withValue(routeGroup);
+      var names = groupedRoutes.computeIfAbsent(routes, ignored -> ArrayNode.builder());
+      context.getValue().build().getElements().forEach(names::withValue);
     }
 
-    return groupedRoutes.build();
+    return groupedRoutes.entrySet().stream()
+        .map(group -> Node.objectNode().withMember("operations", group.getValue().build())
+            .withMember("routes", group.getKey()))
+        .collect(ArrayNode.collect());
+  }
+
+  /**
+   * The compileGeneralBucket method shares an address when the model changes
+   * only where the request puts the bucket name. Custom URLs use path style.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (built-in bindings).
+   * @see RuleEvaluator#evaluate(EndpointRuleSet, Map)
+   */
+  private static ObjectNode compileGeneralBucket(EndpointRuleSet rules, String signingName,
+      List<Partition> partitions, Map<Identifier, Value> arguments) {
+    var path = compileModes(rules, signingName, partitions,
+        new RouteContext(arguments, false, "Bucket", BUCKET_PROBE, true));
+    var host = compileModes(rules, signingName, partitions,
+        new RouteContext(arguments, false, "Bucket", BUCKET_PROBE, false));
+    for (var mode : RouteMode.values()) {
+      if (mode != RouteMode.CUSTOM && !path.expectMember(mode.key).equals(host.expectMember(mode.key))) {
+        throw new IllegalStateException("S3 host and path placement require different " + mode.key + " routes");
+      }
+    }
+    return path;
+  }
+
+  private static ObjectNode compileModes(EndpointRuleSet rules, String signingName,
+      List<Partition> partitions, RouteContext context) {
+    var routes = ObjectNode.builder();
+    for (var mode : RouteMode.values()) {
+      routes.withMember(mode.key, routesForMode(rules, signingName, mode, partitions, context));
+    }
+    return routes.build();
   }
 
   /**
@@ -167,6 +221,9 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   private static final String DUAL_STACK = "AWS::UseDualStack";
   private static final String CUSTOM_URL = "SDK::Endpoint";
   private static final String PROBE_URL = "https://example.invalid";
+  private static final String BUCKET_PROBE = "nomoss-route-probe";
+  private static final String DIRECTORY_PROBE = "nomoss-route-probe--test-ab1--x-s3";
+  private static final String ACCOUNT_PROBE = "123456789012";
 
   /**
    * The RouteMode enum names the combinations the client can request. A
@@ -224,15 +281,25 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
   private record RuleArgument(Identifier parameter, String builtIn, Value value) {}
 
+  private record AddressBinding(Map<String, StaticContextParamDefinition> parameters,
+      boolean usesInput, String parameter, String member) {}
+
+  private record RouteContext(Map<Identifier, Value> staticArguments, boolean usesInput,
+      String parameter, String probe, boolean pathStyle) {
+    String template(String text) {
+      return probe.isEmpty() ? text : text.replace(probe, "{member}");
+    }
+  }
+
   /**
    * The routesForMode method combines equal addresses and signing settings
    * across partitions. A location entry can name a region or a partition.
    */
   private static ArrayNode routesForMode(
       EndpointRuleSet rules, String signingName, RouteMode mode, List<Partition> partitions,
-      Map<Identifier, Value> arguments) {
+      RouteContext context) {
     var grouped = partitions.stream()
-        .flatMap(partition -> partitionRoutes(rules, signingName, mode, partition, arguments).stream())
+        .flatMap(partition -> partitionRoutes(rules, signingName, mode, partition, context).stream())
         .collect(Collectors.groupingBy(
             RouteLocations::address,
             LinkedHashMap::new,
@@ -251,20 +318,24 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    */
   private static List<RouteLocations> partitionRoutes(
       EndpointRuleSet rules, String signingName, RouteMode mode, Partition partition,
-      Map<Identifier, Value> arguments) {
+      RouteContext context) {
     var regions = partition.getRegions().keySet();
     var grouped = regions.stream()
-        .flatMap(region -> evaluateAddress(rules, signingName, mode, region, arguments).stream()
+        .flatMap(region -> evaluateAddress(rules, signingName, mode, region, context).stream()
             .map(address -> new RegionalRoute(region, address)))
         .collect(Collectors.groupingBy(
             RegionalRoute::address,
             LinkedHashMap::new,
             Collectors.mapping(RegionalRoute::region, Collectors.toList())));
 
+    var defaultAddress = grouped.values().stream().mapToInt(List::size).sum() == regions.size()
+        ? grouped.entrySet().stream().max(Map.Entry.comparingByValue(
+            java.util.Comparator.comparingInt(List::size))).map(Map.Entry::getKey)
+        : Optional.<ObjectNode>empty();
     return grouped.entrySet().stream()
         .map(entry -> new RouteLocations(
             entry.getKey(),
-            entry.getValue().size() == regions.size()
+            defaultAddress.filter(entry.getKey()::equals).isPresent()
                 ? List.of(partition.getId())
                 : entry.getValue()))
         .toList();
@@ -284,13 +355,17 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   }
 
   /**
-   * The evaluateAddress method records results the current transport and
-   * signer can reproduce. A result with rule-specific headers or an
-   * unsupported signing scheme cannot become a regional route.
+   * The evaluateAddress method keeps headers and signing overrides for a
+   * context that resolves independently of the request. Without the Bucket
+   * member, for example, CreateBucket selects an S3 Express signing name
+   * even when the actual request names a general purpose bucket.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (contextParam).
+   * @see EndpointValue#getHeaders
    */
   private static Optional<ObjectNode> evaluateAddress(
       EndpointRuleSet rules, String signingName, RouteMode mode, String region,
-      Map<Identifier, Value> staticArguments) {
+      RouteContext context) {
     var arguments = ruleArguments(rules, mode.builtIns(region));
     var declared = arguments.stream().map(RuleArgument::builtIn).collect(Collectors.toSet());
     if (!mode.acceptsParameters(declared)) {
@@ -299,75 +374,94 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
     var inputs = arguments.stream().collect(Collectors.toMap(
         RuleArgument::parameter, RuleArgument::value, (previous, current) -> current, HashMap::new));
+    if (!context.probe().isEmpty()) {
+      inputs.put(Identifier.of(context.parameter()), Value.stringValue(context.probe()));
+    }
+    if (context.pathStyle()) {
+      inputs.put(Identifier.of("ForcePathStyle"), Value.booleanValue(true));
+    }
     // Smithy's staticContextParams take precedence over client and built-in values.
-    inputs.putAll(staticArguments);
+    inputs.putAll(context.staticArguments());
 
     var result = RuleEvaluator.evaluate(rules, inputs);
-    if (!(result instanceof EndpointValue address) || !address.getHeaders().isEmpty()) {
+    if (!(result instanceof EndpointValue address)) {
       return Optional.empty();
     }
 
-    var url = routeUrl(address, mode, region);
+    var accountPrefix = mode == RouteMode.CUSTOM && context.probe().equals(ACCOUNT_PROBE)
+        && address.getUrl().equals(PROBE_URL.replace("://", "://" + ACCOUNT_PROBE + "."));
+    var resolvedUrl = accountPrefix ? PROBE_URL : address.getUrl();
+    var url = routeUrl(resolvedUrl, mode, region).map(value -> context.probe().equals(BUCKET_PROBE)
+        ? value.replace(BUCKET_PROBE + ".", "").replace("/" + BUCKET_PROBE, "")
+        : context.template(value))
+        .filter(value -> !context.probe().equals(DIRECTORY_PROBE) || !value.contains("test-ab1"));
     if (url.isEmpty()) {
       return Optional.empty();
     }
 
-    var regionalAddress = Node.objectNode().withMember("url", url.orElseThrow());
-    return signingProperties(address, signingName).map(regionalAddress::merge);
+    var headers = ObjectNode.builder();
+    address.getHeaders().forEach((name, values) -> headers.withMember(name, values.stream()
+        .map(context::template).map(Node::from).collect(ArrayNode.collect())));
+    var routeHeaders = Optional.of(headers.build()).filter(value -> !value.isEmpty());
+    return signingProperties(address, signingName, region)
+        .filter(signing -> !context.usesInput()
+            || (routeHeaders.isEmpty() && signing.getStringMember("signingName").isEmpty()))
+        .map(signing -> Node.objectNodeBuilder()
+            .withMember("url", url.orElseThrow())
+            .withOptionalMember("headers", routeHeaders)
+            .withOptionalMember("accountPrefix", accountPrefix ? Optional.of(Node.from(true)) : Optional.empty())
+            .build().merge(signing));
   }
 
   /**
-   * The routeUrl method keeps a custom route only when the rule returns
-   * the probe URL unchanged. A regional template can share one address
+   * The routeUrl method keeps a custom route when the rule retains the
+   * configured base URL. A regional template can share one address
    * across regions whose hostnames differ only by the region label.
    */
-  private static Optional<String> routeUrl(EndpointValue address, RouteMode mode, String region) {
-    var url = address.getUrl();
-
+  private static Optional<String> routeUrl(String url, RouteMode mode, String region) {
     if (mode == RouteMode.CUSTOM) {
-      return Optional.of(url).filter(PROBE_URL::equals).map(probe -> "{url}");
+      return Optional.of(url).filter(value -> value.equals(PROBE_URL) || value.startsWith(PROBE_URL + "/"))
+          .map(value -> value.replace(PROBE_URL, "{url}"));
     }
 
     return Optional.of(url.replace("." + region + ".", ".{region}."));
   }
 
   /**
-   * The signingProperties method accepts the first advertised scheme when
-   * it matches the client's SigV4 signer. An omitted authSchemes property
-   * leaves the service's default signing settings in place.
+   * The signingProperties method takes overrides from the SigV4 entry. A
+   * service can require a different signing name for a particular URL.
+   *
+   * See refs/smithy/docs/source-2.0/aws/rules-engine/auth-schemes.rst (sigv4 authentication scheme validator).
    */
-  private static Optional<ObjectNode> signingProperties(EndpointValue address, String signingName) {
+  private static Optional<ObjectNode> signingProperties(
+      EndpointValue address, String signingName, String region) {
     var auth = address.getProperties().get("authSchemes");
     if (auth == null) {
       return Optional.of(Node.objectNode());
     }
 
     return auth.toNode().expectArrayNode().getElements().stream()
-        .findFirst()
         .map(Node::expectObjectNode)
-        .filter(scheme -> acceptsSigningScheme(scheme, signingName))
-        .map(AwsJsonOpenApiExtension::signingOverrides);
+        .filter(scheme -> scheme.expectStringMember("name").getValue().equals("sigv4"))
+        .findFirst()
+        .map(scheme -> signingOverrides(scheme, signingName, region));
   }
 
   /**
-   * The acceptsSigningScheme method checks that the scheme can use the
-   * signing name shared by the generated service. A different name would
-   * require the transport to sign with per-route settings it does not carry.
+   * The signingOverrides method preserves the separate Smithy settings for
+   * path normalization and percent encoding. A route can share an entry
+   * across regions when each request signs in its own region.
    */
-  private static boolean acceptsSigningScheme(ObjectNode scheme, String signingName) {
-    return scheme.expectStringMember("name").getValue().equals("sigv4")
-        && scheme.getStringMemberOrDefault("signingName", signingName).equals(signingName);
-  }
-
-  /**
-   * The signingOverrides method retains explicit signing region and path
-   * rules so a caller need not infer them from the resolved hostname.
-   */
-  private static ObjectNode signingOverrides(ObjectNode scheme) {
+  private static ObjectNode signingOverrides(
+      ObjectNode scheme, String serviceSigningName, String region) {
     return Node.objectNodeBuilder()
-        .withOptionalMember("signingRegion", scheme.getStringMember("signingRegion"))
+        .withOptionalMember("signingName", scheme.getStringMember("signingName")
+            .filter(name -> !name.getValue().equals(serviceSigningName)))
+        .withOptionalMember("signingRegion", scheme.getStringMember("signingRegion")
+            .filter(name -> !name.getValue().equals(region)))
         .withOptionalMember(
             "disableDoubleEncoding", scheme.getBooleanMember("disableDoubleEncoding"))
+        .withOptionalMember("disableNormalizePath", scheme.getBooleanMember("disableNormalizePath"))
         .build();
   }
 

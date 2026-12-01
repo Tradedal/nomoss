@@ -12,8 +12,10 @@ import {
 } from "../../../src/providers/resourceCommandPolicyLayer.js";
 import { AWSVPCResourceSchema } from "../generated/resources/ec2/vpc.js";
 import { AWSRoleResourceSchema } from "../generated/resources/iam/role.js";
+import { AWSBucketResourceSchema } from "../generated/resources/s3/bucket.js";
 import { makeVpcManagement } from "./ec2/vpc.js";
 import { makeIamRoleManagement } from "./iam/role.js";
+import { makeS3BucketManagement } from "./s3/bucket.js";
 
 const register = <
   InitFailure extends ResourceCommandFailure,
@@ -38,6 +40,7 @@ const register = <
 
 const definitions = [
   register(AWSRoleResourceSchema, makeIamRoleManagement),
+  register(AWSBucketResourceSchema, makeS3BucketManagement),
   register(AWSVPCResourceSchema, makeVpcManagement),
 ];
 

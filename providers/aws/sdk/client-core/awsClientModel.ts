@@ -1,6 +1,22 @@
-import { Data, Schema } from "effect";
+import { Array as Arr, Data, Option, Schema } from "effect";
 import type { HttpMethod } from "effect/http";
 import { HttpApiSchema } from "effect/http-api";
+import type { AwsPartition } from "./awsArn.js";
+import { awsPartitions } from "./generated/partitions.js";
+
+/**
+ * Resource outputs and signed service requests use the same DNS suffix
+ * for a partition. An unknown partition has no entry in the pinned catalog.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/rules-engine/library-functions.rst (aws.partition)
+ */
+export const awsPartitionDns = (partition: AwsPartition) =>
+  Arr.findFirst(awsPartitions, ({ id }) => id === partition).pipe(
+    Option.map(({ outputs: { dnsSuffix, supportsDualStack } }) => ({
+      dnsSuffix,
+      supportsDualStack,
+    })),
+  );
 
 /**
  * The AwsCompiledRoute schema lets regions share a result from Smithy's
@@ -11,14 +27,41 @@ import { HttpApiSchema } from "effect/http-api";
 const AwsCompiledRoute = Schema.Struct({
   locations: Schema.NonEmptyArray(Schema.NonEmptyString),
   url: Schema.NonEmptyString,
+  headers: Schema.optionalKey(
+    Schema.Record(Schema.String, Schema.Array(Schema.String)),
+  ),
+  signingName: Schema.optionalKey(Schema.NonEmptyString),
   signingRegion: Schema.optionalKey(Schema.NonEmptyString),
   disableDoubleEncoding: Schema.optionalKey(Schema.Boolean),
+  disableNormalizePath: Schema.optionalKey(Schema.Boolean),
+  accountPrefix: Schema.optionalKey(Schema.Literal(true)),
 });
 
 const AwsRouteTable = Schema.Record(
   Schema.String,
   Schema.Array(AwsCompiledRoute),
 );
+
+/**
+ * The AwsAddressRoutes schema lets an operation supply the address variants
+ * supported by its input. Bucket variants differ in where the request puts
+ * the bucket name and which signing scope AWS requires.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (TaggedStruct and Union)
+ */
+const AwsAddressRoutes = Schema.Union([
+  Schema.TaggedStruct("Bucket", {
+    member: Schema.NonEmptyString,
+    general: AwsRouteTable,
+    directory: AwsRouteTable,
+  }),
+  Schema.TaggedStruct("Account", {
+    member: Schema.NonEmptyString,
+    routes: AwsRouteTable,
+  }),
+]);
+
+const AwsOperationAddress = Schema.Union([AwsAddressRoutes, AwsRouteTable]);
 
 /**
  * Each group in AwsOperationRoutes supplies the table for operations with the
@@ -29,42 +72,9 @@ const AwsRouteTable = Schema.Record(
 const AwsOperationRoutes = Schema.NonEmptyArray(
   Schema.Struct({
     operations: Schema.NonEmptyArray(Schema.NonEmptyString),
-    routes: AwsRouteTable,
+    routes: AwsOperationAddress,
   }),
 );
-
-/**
- * The AwsRuleSet schema keeps older generated service descriptions valid
- * while they still carry unevaluated Smithy rules.
- *
- * @see Smithy rules engine specification, "Parameter object".
- */
-const AwsRuleSet = Schema.Struct({
-  version: Schema.NonEmptyString,
-  parameters: Schema.Record(
-    Schema.String,
-    Schema.Struct({
-      type: Schema.Literals([
-        "String",
-        "string",
-        "Boolean",
-        "boolean",
-        "StringArray",
-        "stringArray",
-      ]),
-      builtIn: Schema.optionalKey(Schema.NonEmptyString),
-      required: Schema.optionalKey(Schema.Boolean),
-      default: Schema.optionalKey(
-        Schema.Union([
-          Schema.String,
-          Schema.Boolean,
-          Schema.Array(Schema.String),
-        ]),
-      ),
-    }),
-  ),
-  rules: Schema.Array(Schema.JsonObject),
-});
 
 /**
  * The AwsServiceDefinition schema lets generation record which address
@@ -86,9 +96,10 @@ export const AwsServiceDefinition = Schema.Struct({
   restXml: Schema.optionalKey(Schema.JsonObject),
   signingName: Schema.NonEmptyString,
 
-  routes: Schema.optionalKey(Schema.Union([AwsRouteTable, AwsOperationRoutes])),
+  routes: Schema.optionalKey(
+    Schema.Union([AwsOperationAddress, AwsOperationRoutes]),
+  ),
   awsQueryCompatible: Schema.optionalKey(Schema.Literal(true)),
-  endpointRules: Schema.optionalKey(AwsRuleSet),
   xmlNamespace: Schema.optionalKey(Schema.NonEmptyString),
 });
 
