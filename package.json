@@ -50,9 +50,6 @@
     "tsx": "^4.20.6",
     "yaml": "^2.6.0"
   },
-  "resolutions": {
-    "effect@npm:4.1.7": "patch:effect@npm%3A4.1.7#./.yarn/patches/effect-recursive-schema-codegen.patch"
-  },
   "engines": {
     "node": ">=24"
   },

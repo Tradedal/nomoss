@@ -21,7 +21,6 @@ const codecSource = /\b(?:Schema|AwsXml)\s*\./;
  */
 const approvedSchemaAccesses: Readonly<Record<string, number>> = {
   "tools/awsCloudControl/clientModelReader.ts:restJsonRepresentation:propertySignatures": 1,
-  "tools/awsCloudControl/clientModelReader.ts:restJsonRepresentation:types": 1,
   "tools/awsCloudControl/clientModelReader.ts:binarySchema:propertySignatures": 1,
   "tools/awsCloudControl/clientModelReader.ts:projectStructure:propertySignatures": 1,
   "tools/awsCloudControl/clientModelReader.ts:prepare:types": 1,

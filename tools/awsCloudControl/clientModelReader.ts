@@ -87,99 +87,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
       const xml = yield* AwsRestXmlModelReader;
 
       /**
-       * The restJsonMember helper makes a REST JSON decoder omit an optional
-       * field when AWS sends null. A field with a value still uses the modeled
-       * member codec.
-       *
-       * @see ../../refs/smithy/smithy-aws-protocol-tests/model/restJson1/json-structs.smithy (RestJsonDoesntDeserializeNullStructureValues)
-       * @see ../../node_modules/effect/src/Codegen.ts (Module.addSchemas and custom declaration callbacks)
-       */
-      const restJsonMember = <
-        Member extends Pick<
-          SchemaRepresentation.Element,
-          "type" | "isOptional"
-        >,
-      >(
-        member: Member,
-      ) => {
-        const value = restJsonRepresentation(member.type);
-        const type = Match.value(member.isOptional).pipe(
-          Match.when(
-            true,
-            (): SchemaRepresentation.Declaration => ({
-              _tag: "Declaration",
-              checks: [],
-              typeParameters: [value],
-              annotations: {
-                toCode: ({ typeParameters: [child] }: DeclarationInput) => ({
-                  runtime: `optionalRestJsonMember(${child.runtime})`,
-                  Type: child.Type,
-                  importDeclarations: [
-                    'import { optionalRestJsonMember } from "@nomoss/aws/json-codecs"',
-                  ],
-                }),
-              },
-            }),
-          ),
-          Match.orElse(() => value),
-        );
-
-        return Struct.assign(member, { type });
-      };
-
-      /**
-       * The restJsonRepresentation helper applies the optional member codec
-       * inside nested REST JSON objects and collections. A named reference
-       * gets that codec from its own definition, including in recursive models.
-       *
-       * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (toRepresentations)
-       */
-      const restJsonRepresentation = (
-        schema: SchemaRepresentation.Representation,
-      ): SchemaRepresentation.Representation =>
-        Match.value(schema).pipe(
-          Match.tag("Objects", (object) =>
-            Struct.assign(object, {
-              propertySignatures: Arr.map(
-                object.propertySignatures,
-                restJsonMember,
-              ),
-              indexSignatures: Arr.map(object.indexSignatures, (index) =>
-                Struct.assign(index, {
-                  parameter: restJsonRepresentation(index.parameter),
-                  type: restJsonRepresentation(index.type),
-                }),
-              ),
-            }),
-          ),
-          Match.tag("Arrays", (array) =>
-            Struct.assign(array, {
-              elements: Arr.map(array.elements, restJsonMember),
-              rest: Arr.map(array.rest, restJsonRepresentation),
-            }),
-          ),
-          Match.tag("Suspend", (suspension) =>
-            Struct.assign(suspension, {
-              thunk: restJsonRepresentation(suspension.thunk),
-            }),
-          ),
-          Match.tag("Declaration", (declaration) =>
-            Struct.assign(declaration, {
-              typeParameters: Arr.map(
-                declaration.typeParameters,
-                restJsonRepresentation,
-              ),
-            }),
-          ),
-          Match.tag("Union", (union) =>
-            Struct.assign(union, {
-              types: Arr.map(union.types, restJsonRepresentation),
-            }),
-          ),
-          Match.orElse((schema) => schema),
-        );
-
-      /**
        * The binarySchema helper gives callers a byte array for a raw blob.
        * A streaming upload accepts a byte array or a stream. A streaming
        * download returns a stream so callers can consume it as bytes arrive.
@@ -271,6 +178,45 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           }),
         },
       });
+
+      /**
+       * The restJsonRepresentation helper adds null handling to optional
+       * structure members. Smithy emits nested structures as references, so
+       * members get the same JSON rules when used inside lists or maps.
+       * Inline union variants require their single member.
+       *
+       * @see ../../refs/smithy/smithy-aws-protocol-tests/model/restJson1/json-structs.smithy (RestJsonDoesntDeserializeNullStructureValues)
+       * @see ../../refs/smithy/smithy-jsonschema/src/main/java/software/amazon/smithy/jsonschema/DefaultRefStrategy.java (isInlined)
+       * @see ../../refs/smithy/smithy-jsonschema/src/main/java/software/amazon/smithy/jsonschema/JsonSchemaShapeVisitor.java (unionShape)
+       * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (toRepresentations)
+       */
+      const restJsonRepresentation = (
+        schema: SchemaRepresentation.Representation,
+      ): SchemaRepresentation.Representation =>
+        Match.value(schema).pipe(
+          Match.tag("Objects", (object) =>
+            Struct.assign(object, {
+              propertySignatures: Arr.map(object.propertySignatures, (member) =>
+                Match.value(member.isOptional).pipe(
+                  Match.when(true, () =>
+                    Struct.assign(member, {
+                      type: wireDeclaration(
+                        member.type,
+                        (child) =>
+                          call(identifier("optionalRestJsonMember"), [child]),
+                        [
+                          'import { optionalRestJsonMember } from "@nomoss/aws/json-codecs"',
+                        ],
+                      ),
+                    }),
+                  ),
+                  Match.orElse(() => member),
+                ),
+              ),
+            }),
+          ),
+          Match.orElse((schema) => schema),
+        );
 
       /**
        * The xmlCodec helper can expose only the codec when the caller reads

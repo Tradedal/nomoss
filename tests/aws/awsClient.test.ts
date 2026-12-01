@@ -755,6 +755,49 @@ it.effect(
 );
 
 it.effect(
+  "AppSync introspection returns the model's GraphQL definition when requested",
+  () => {
+    const sdl = "type Report { labels: [String]! }";
+    const http = HttpClient.make((request, url) => {
+      const requestedSdl = Match.value(
+        url.searchParams.get("includeModelsSDL"),
+      ).pipe(
+        Match.when("true", () => sdl),
+        Match.orElse(() => null),
+      );
+
+      const response = Response.json({
+        introspectionId: "reports-introspection",
+        introspectionStatus: "SUCCESS",
+        introspectionResult: {
+          models: [{ name: "Report", sdl: requestedSdl }],
+        },
+      });
+
+      return Effect.succeed(HttpClientResponse.fromWeb(request, response));
+    });
+
+    return Effect.gen(function* () {
+      const { getDataSourceIntrospection } = yield* makeAppSyncClient;
+
+      const result = yield* getDataSourceIntrospection({
+        introspectionId: "reports-introspection",
+        includeModelsSDL: true,
+      });
+
+      expect(result.introspectionResult?.models?.[0]?.sdl).toBe(sdl);
+    }).pipe(
+      Effect.provide(
+        Layer.provide(awsClientLayer, [
+          previewConfiguration,
+          Layer.succeed(HttpClient.HttpClient, http),
+        ]),
+      ),
+    );
+  },
+);
+
+it.effect(
   "An AppSync inventory identifies the CloudFormation stack that created a GraphQL API",
   () => {
     const apiId = "abcdefghijklmnopqrstuvwxyz";

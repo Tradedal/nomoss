@@ -1955,13 +1955,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"effect@patch:effect@npm%3A4.1.7#./.yarn/patches/effect-recursive-schema-codegen.patch::locator=nomoss%40workspace%3A.":
-  version: 4.1.7
-  resolution: "effect@patch:effect@npm%3A4.1.7#./.yarn/patches/effect-recursive-schema-codegen.patch::version=4.1.7&hash=6baeba&locator=nomoss%40workspace%3A."
-  checksum: 10c0/60e5d2c37cd8971b0fa5af0de3daf38327c632a7e73aa6d02178eaed4019527bf286745a2b691df2274b8ac362fe8a5e212fddc6b87bf05712c3489d9aeb8888
-  languageName: node
-  linkType: hard
-
 "emoji-regex@npm:^8.0.0":
   version: 8.0.0
   resolution: "emoji-regex@npm:8.0.0"

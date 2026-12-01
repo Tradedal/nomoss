@@ -233,13 +233,6 @@ project.package.addField("files", [
 project.package.addField("publishConfig", { access: "public" });
 project.package.addField("packageManager", "yarn@4.17.1");
 
-// The Yarn resolution lets recursive AppSync codecs accept null on the wire
-// and omit the corresponding property on decode. See the removal procedure in
-// docs/development/effect-recursive-schema-codegen-patch.md.
-project.package.addField("resolutions", {
-  [`effect@npm:${effectVersion}`]: `patch:effect@npm%3A${effectVersion}#./.yarn/patches/effect-recursive-schema-codegen.patch`,
-});
-
 project.package.addField("scripts", {
   check:
     "yarn check:aws-client-generator && yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",

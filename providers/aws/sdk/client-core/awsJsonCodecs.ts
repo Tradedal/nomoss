@@ -1,4 +1,4 @@
-import { Option, Predicate, Schema, SchemaGetter } from "effect";
+import { Option, Predicate, Schema, SchemaGetter, SchemaParser } from "effect";
 import { HttpApiSchema } from "effect/http-api";
 
 export {
@@ -27,20 +27,38 @@ export const awsJsonRpcEmptyOutput = (contentType: string) =>
   );
 
 /**
- * The optionalRestJsonMember codec lets callers treat explicit null and
- * omission as the same reply for an optional REST JSON structure member.
- * When the caller supplies a value, the original member schema encodes it.
+ * The optionalRestJsonMember schema omits a null structure member when the
+ * HTTP API derives its JSON codec. The generated schema keeps the member's
+ * original type, and query and header codecs use its ordinary wire format.
  *
- * @see Smithy protocol tests, RestJsonDoesntDeserializeNullStructureValues; Effect SchemaGetter.transformOptional.
+ * @see ../../../../refs/smithy/smithy-aws-protocol-tests/model/restJson1/json-structs.smithy (RestJsonDoesntDeserializeNullStructureValues)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (Declaration.toCodecJson and Declaration.toCodecStringTree)
  */
 export const optionalRestJsonMember = <Field extends Schema.Top>(
   field: Field,
 ) =>
-  Schema.optionalKey(Schema.NullOr(field)).pipe(
-    Schema.decodeTo(Schema.optionalKey(Schema.toType(field)), {
-      decode: SchemaGetter.transformOptional((value) =>
-        Option.filter(value, Predicate.isNotNull),
-      ),
-      encode: SchemaGetter.passthroughSupertype(),
-    }),
+  Schema.declareConstructor<Field["Type"], Field["Encoded"], Field["Iso"]>()(
+    [field],
+    ([member]) => {
+      const decode = SchemaParser.decodeUnknownEffect(member);
+
+      return (input, _ast, options) => decode(input, options);
+    },
+    {
+      toCodecJson: ([member]) =>
+        Schema.link<Field["Encoded"]>()(
+          Schema.optionalKey(Schema.NullOr(member)),
+          {
+            decode: SchemaGetter.transformOptional(
+              Option.filter(Predicate.isNotNull),
+            ),
+            encode: SchemaGetter.passthroughSupertype(),
+          },
+        ),
+      toCodecStringTree: ([member]) =>
+        Schema.link<Field["Encoded"]>()(Schema.optionalKey(member), {
+          decode: SchemaGetter.passthrough(),
+          encode: SchemaGetter.passthrough(),
+        }),
+    },
   );

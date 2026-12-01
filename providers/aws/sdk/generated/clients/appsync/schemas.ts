@@ -1646,7 +1646,7 @@ export const DataSourceIntrospectionModelFieldType = Schema.Struct({
   type: Schema.optionalKey(
     optionalRestJsonMember(
       Schema.suspend(
-        (): Schema.Codec<DataSourceIntrospectionModelFieldType, unknown> =>
+        (): Schema.Codec<DataSourceIntrospectionModelFieldType> =>
           DataSourceIntrospectionModelFieldType,
       ),
     ),
