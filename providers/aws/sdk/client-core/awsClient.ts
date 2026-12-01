@@ -36,6 +36,7 @@ import {
 import {
   AwsClientConfig,
   type AwsClientConfiguration,
+  type AwsCredentials,
 } from "./awsClientConfig.js";
 import {
   type AwsArnRoutes,
@@ -45,9 +46,11 @@ import {
   AwsPagination,
   AwsRequestError,
   type AwsRestXmlStreamOperation,
+  type AwsRouteTable,
   type AwsServiceDefinition,
   type AwsStreamingOutput,
 } from "./awsClientModel.js";
+import { AwsSigningCredentials } from "./awsCredentialSession.js";
 import { AwsEventStream } from "./awsEventStream.js";
 import {
   AwsHttpVersion,
@@ -65,6 +68,11 @@ import {
   awsResponseDecoderLayer,
 } from "./awsResponseDecoder.js";
 import { AwsRetryPolicy } from "./awsRetryPolicy.js";
+import {
+  makeS3ExpressSessions,
+  type S3ExpressSessionProvider,
+  S3ExpressSessions,
+} from "./awsS3ExpressSession.js";
 import { awsPartitions } from "./generated/partitions.js";
 
 type AwsStreamOperation =
@@ -189,6 +197,10 @@ type AwsAddress = {
   readonly disableDoubleEncoding: boolean;
   readonly disableNormalizePath?: boolean | undefined;
   readonly bucketInAddress?: boolean | undefined;
+  readonly s3Express: Option.Option<{
+    readonly bucket: string;
+    readonly origin: string;
+  }>;
 };
 
 type BucketPlacement = "Hostname" | "Path" | "Resolved";
@@ -247,6 +259,60 @@ const hostLabels = Schema.Array(hostLabel);
 /** The bucketName pattern accepts ordinary names such as `reports.eu` and directory names such as `reports--usw2-az1--x-s3`. An ARN needs its own routing policy. */
 const bucketName = /^[a-z\d][a-z\d.-]{1,61}[a-z\d]$/;
 const bucket = Schema.String.check(Schema.isPattern(bucketName));
+
+/**
+ * The directoryZone function reads the penultimate part of a directory
+ * bucket name. For `reports--usw2-az1--x-s3`, the zone is `usw2-az1`.
+ * The zone becomes a host label, so an absent or invalid label is rejected.
+ *
+ * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (s3expressAvailabilityZoneId)
+ */
+const directoryZone = (name: string) => {
+  const parts = Str.split(name, "--");
+
+  return Arr.get(parts, parts.length - 2).pipe(
+    Option.filter(() => parts.length >= 3 && Schema.is(hostLabel)(name)),
+    Option.filter(Schema.is(hostLabel)),
+    Effect.fromOption(
+      () =>
+        new AwsRequestError({
+          message: "A directory bucket name must include a valid zone",
+        }),
+    ),
+  );
+};
+
+const namedBucketRoute = Effect.fnUntraced(function* (
+  name: string,
+  general: AwsRouteTable,
+  directory: AwsRouteTable,
+  settings: AwsClientConfiguration,
+) {
+  const { placement, routes } = Match.value(name).pipe(
+    Match.when(Str.endsWith("--x-s3"), () => ({
+      routes: directory,
+      placement: "Resolved" as const,
+    })),
+    Match.when(
+      (name) => settings.Endpoint === undefined && dnsLabel.test(name),
+      () => ({ routes: general, placement: "Hostname" as const }),
+    ),
+    Match.orElse(() => ({ routes: general, placement: "Path" as const })),
+  );
+  const zone = yield* directoryZone(name).pipe(
+    Effect.when(Effect.succeed(placement === "Resolved")),
+  );
+
+  return {
+    routes,
+    placement,
+    fields: Record.fromEntries(
+      Option.toArray(Option.map(zone, (zone) => Tuple.make("{zone}", zone))),
+    ),
+    member: encodeUri(name),
+    region: settings.Region,
+  };
+});
 
 const partitionFor = (region: string) =>
   Arr.findFirst(awsPartitions, ({ regions }) => Arr.contains(regions, region));
@@ -415,34 +481,9 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
                     ),
                     Match.orElse((name) =>
                       Schema.decodeEffect(bucket)(name).pipe(
-                        Effect.map((name) => {
-                          const variant = Match.value(name).pipe(
-                            Match.when(Str.endsWith("--x-s3"), () => ({
-                              routes: directory,
-                              placement: "Resolved" as const,
-                            })),
-                            Match.when(
-                              (name) =>
-                                settings.Endpoint === undefined &&
-                                dnsLabel.test(name),
-                              () => ({
-                                routes: general,
-                                placement: "Hostname" as const,
-                              }),
-                            ),
-                            Match.orElse(() => ({
-                              routes: general,
-                              placement: "Path" as const,
-                            })),
-                          );
-
-                          return {
-                            ...variant,
-                            member: encodeUri(name),
-                            region: settings.Region,
-                            fields: {},
-                          };
-                        }),
+                        Effect.flatMap((name) =>
+                          namedBucketRoute(name, general, directory, settings),
+                        ),
                       ),
                     ),
                   ),
@@ -722,14 +763,21 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
             onNone: () => Effect.succeed(url.hostname),
           });
 
+          const resolved = Url.setHostname(url, hostname);
           const address: AwsAddress = {
-            url: Url.setHostname(url, hostname).href,
+            url: resolved.href,
             headers: route.headers,
             signingName: route.signingName,
             signingRegion: route.signingRegion,
             disableDoubleEncoding: route.disableDoubleEncoding ?? false,
             disableNormalizePath: route.disableNormalizePath,
             bucketInAddress: route.bucketInAddress,
+            s3Express: Option.fromUndefinedOr(route.authScheme).pipe(
+              Option.map(() => ({
+                bucket: route.member,
+                origin: resolved.origin,
+              })),
+            ),
           };
 
           return address;
@@ -787,6 +835,24 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
         },
       );
 
+      const s3ExpressSigning = Effect.fnUntraced(function* (
+        target: Option.Option.Value<AwsAddress["s3Express"]>,
+        source: AwsCredentials,
+      ) {
+        const provider = yield* S3ExpressSessions;
+        const session = yield* Effect.fromOption(
+          provider,
+          () =>
+            new AwsRequestError({
+              message:
+                "The S3 client needs its generated CreateSession operation to sign this request",
+            }),
+        );
+        const credentials = yield* session.resolve(target, source);
+
+        return { credentials, authScheme: "sigv4-s3express" as const };
+      });
+
       const signAttempt = Effect.fn("AwsHttpTransport.signAttempt")(
         (
           service: AwsServiceDefinition,
@@ -797,19 +863,30 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
           Match.value(operation.unsigned).pipe(
             Match.when(true, () => Effect.succeed(request)),
             Match.orElse(() =>
-              config.resolveCredentials().pipe(
-                Effect.flatMap((credentials) =>
-                  signer.signRequest(request, {
-                    credentials,
-                    region: address.signingRegion,
-                    disableDoubleEncoding: address.disableDoubleEncoding,
-                    disableNormalizePath:
-                      address.disableNormalizePath ??
-                      address.disableDoubleEncoding,
-                    signingName: address.signingName ?? service.signingName,
-                  }),
-                ),
-              ),
+              Effect.gen(function* () {
+                const credentials = yield* AwsSigningCredentials.pipe(
+                  Effect.flatMap(
+                    Option.match({
+                      onNone: config.resolveCredentials,
+                      onSome: Effect.succeed,
+                    }),
+                  ),
+                );
+                const signing = yield* Option.match(address.s3Express, {
+                  onNone: () => Effect.succeed({ credentials }),
+                  onSome: (target) => s3ExpressSigning(target, credentials),
+                });
+
+                return yield* signer.signRequest(request, {
+                  ...signing,
+                  region: address.signingRegion,
+                  disableDoubleEncoding: address.disableDoubleEncoding,
+                  disableNormalizePath:
+                    address.disableNormalizePath ??
+                    address.disableDoubleEncoding,
+                  signingName: address.signingName ?? service.signingName,
+                });
+              }),
             ),
           ),
       );
@@ -1187,10 +1264,15 @@ export class AwsClient extends Context.Service<AwsClient>()(
        * by the bound method, its trace uses the Smithy operation name.
        */
       const bindOperation =
-        (service: AwsServiceDefinition) =>
+        (service: AwsServiceDefinition, sessions?: S3ExpressSessionProvider) =>
         <I, O>(operation: Operation<I, O>) =>
         (input: I) =>
-          execute(service, operation, input);
+          execute(service, operation, input).pipe(
+            Effect.provideService(
+              S3ExpressSessions,
+              Option.fromUndefinedOr(sessions),
+            ),
+          );
 
       /**
        * The bindStreamingOperation method supports callers that decide
@@ -1199,7 +1281,7 @@ export class AwsClient extends Context.Service<AwsClient>()(
        * response even when the caller skips the body.
        */
       const bindStreamingOperation =
-        (service: AwsServiceDefinition) =>
+        (service: AwsServiceDefinition, sessions?: S3ExpressSessionProvider) =>
         <I, Output extends AwsStreamingOutput>(
           operation: StreamingOperation<I, Output>,
         ) =>
@@ -1209,7 +1291,13 @@ export class AwsClient extends Context.Service<AwsClient>()(
             operation,
             input,
             "decoded-only",
-          ).pipe(Effect.withSpan(operation.name));
+          ).pipe(
+            Effect.withSpan(operation.name),
+            Effect.provideService(
+              S3ExpressSessions,
+              Option.fromUndefinedOr(sessions),
+            ),
+          );
 
       /**
        * A method bound by bindEventStreamOperation opens the response when
@@ -1221,7 +1309,7 @@ export class AwsClient extends Context.Service<AwsClient>()(
        * @see Effect Stream.unwrap, Schema.toTaggedUnion, and HttpApiClient (decoded-and-response).
        */
       const bindEventStreamOperation =
-        (service: AwsServiceDefinition) =>
+        (service: AwsServiceDefinition, sessions?: S3ExpressSessionProvider) =>
         <I, Output extends AwsStreamingOutput, Event>(
           operation: StreamingOperation<I, Output>,
           events: Schema.Decoder<Event> & {
@@ -1236,6 +1324,10 @@ export class AwsClient extends Context.Service<AwsClient>()(
             "decoded-and-response",
           ).pipe(
             Effect.withSpan(operation.name),
+            Effect.provideService(
+              S3ExpressSessions,
+              Option.fromUndefinedOr(sessions),
+            ),
             Effect.map(([, response]) =>
               eventStream.read(service, operation.name, response).pipe(
                 Stream.mapEffect((message) =>
@@ -1312,13 +1404,19 @@ export class AwsClient extends Context.Service<AwsClient>()(
        * does not identify both token fields.
        */
       const bindOperationPages =
-        (service: AwsServiceDefinition) =>
+        (service: AwsServiceDefinition, sessions?: S3ExpressSessionProvider) =>
         <I, O>(operation: Operation<I, O>) =>
         (input: I) =>
-          paginateOperation(service, operation, input);
+          paginateOperation(service, operation, input).pipe(
+            Stream.provideService(
+              S3ExpressSessions,
+              Option.fromUndefinedOr(sessions),
+            ),
+          );
 
       return {
         queryCodec,
+        makeS3ExpressSessions,
         bindOperation,
         bindStreamingOperation,
         bindEventStreamOperation,

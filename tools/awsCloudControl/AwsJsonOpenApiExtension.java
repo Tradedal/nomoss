@@ -375,19 +375,23 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     }
 
     String template(String text) {
-      if (!probe.isEmpty()) {
-        return text.replace(probe, "{member}");
+      if (probe.equals(DIRECTORY_PROBE)) {
+        return text.replace(probe, "{member}").replace(DIRECTORY_ZONE_PROBE, "{zone}");
       }
-      return arn.map(value -> value.template(text)).orElse(text);
+
+      if (probe.isEmpty()) {
+        return arn.map(value -> value.template(text)).orElse(text);
+      }
+
+      return text.replace(probe, "{member}");
     }
 
-    Optional<String> addressTemplate(String url) {
+    String addressTemplate(String url) {
       if (probe.equals(BUCKET_PROBE)) {
-        return Optional.of(url.replace(BUCKET_PROBE + ".", "").replace("/" + BUCKET_PROBE, ""));
+        return url.replace(BUCKET_PROBE + ".", "").replace("/" + BUCKET_PROBE, "");
       }
 
-      return Optional.of(template(url))
-          .filter(value -> !probe.equals(DIRECTORY_PROBE) || !value.contains(DIRECTORY_ZONE_PROBE));
+      return template(url);
     }
   }
 
@@ -530,12 +534,13 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   private static Optional<RouteAddress> routeAddress(
       String url, RouteMode mode, String region, RouteContext context) {
     if (!mode.usesCustomUrl()) {
-      return context.addressTemplate(url.replace("." + region + ".", ".{region}."))
-          .map(RouteAddress::new);
+      var template = context.addressTemplate(url.replace("." + region + ".", ".{region}."));
+      return Optional.of(new RouteAddress(template));
     }
 
     if (url.equals(PROBE_URL) || url.startsWith(PROBE_URL + "/")) {
-      return context.addressTemplate(url.replace(PROBE_URL, "{url}")).map(RouteAddress::new);
+      var template = context.addressTemplate(url.replace(PROBE_URL, "{url}"));
+      return Optional.of(new RouteAddress(template));
     }
 
     return customHostPrefix(url).flatMap(prefix -> {
@@ -567,10 +572,12 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   }
 
   /**
-   * The signingProperties method takes overrides from the SigV4 entry. A
-   * service can require a different signing name for a particular URL.
+   * S3's zonal address can use either the configured AWS identity or an
+   * identity issued for the bucket. The evaluated rule chooses between them.
    *
    * See refs/smithy/docs/source-2.0/aws/rules-engine/auth-schemes.rst (sigv4 authentication scheme validator).
+   * See refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (DisableS3ExpressSessionAuth).
+   * @see EndpointValue#getProperties
    */
   private static Optional<ObjectNode> signingProperties(
       EndpointValue address, String signingName, String region) {
@@ -581,7 +588,8 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
     return auth.toNode().expectArrayNode().getElements().stream()
         .map(Node::expectObjectNode)
-        .filter(scheme -> scheme.expectStringMember("name").getValue().equals("sigv4"))
+        .filter(scheme -> List.of("sigv4", "sigv4-s3express")
+            .contains(scheme.expectStringMember("name").getValue()))
         .findFirst()
         .map(scheme -> signingOverrides(scheme, signingName, region));
   }
@@ -594,6 +602,8 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   private static ObjectNode signingOverrides(
       ObjectNode scheme, String serviceSigningName, String region) {
     return Node.objectNodeBuilder()
+        .withOptionalMember("authScheme", scheme.getStringMember("name")
+            .filter(name -> name.getValue().equals("sigv4-s3express")))
         .withOptionalMember("signingName", scheme.getStringMember("signingName")
             .filter(name -> !name.getValue().equals(serviceSigningName)))
         .withOptionalMember("signingRegion", scheme.getStringMember("signingRegion")
