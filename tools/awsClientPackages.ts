@@ -71,6 +71,7 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
     serviceId: "com.amazonaws.s3control#AWSS3ControlServiceV20180820",
     separateServiceDefinition: true,
   },
+  { service: "s3tables", serviceId: "com.amazonaws.s3tables#S3TableBuckets" },
   {
     service: "iam",
     serviceId: "com.amazonaws.iam#AWSIdentityManagementV20100508",

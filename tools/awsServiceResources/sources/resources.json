@@ -329,6 +329,11 @@
       "sha256": "c60060e0af9d6132fc9f9a283e07f0d2a4b99d8e1be841ddd961e4463c22a7f3"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3tables-tablebucket.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "eb240ee0d6b27e668899f8e4395590905cc98b46b865ae7b4fc45b93a1b533fa"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-topic.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7e777eee64b69542af94fc3e68d6dadc37fa30e03d07105e459441fb8eca435b"

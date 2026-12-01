@@ -2,7 +2,7 @@
 
 ## What works
 
-`@nomoss/aws` provides 57 clients generated from AWS Smithy models. It supports signed requests, shared AWS profiles and IAM Identity Center, pagination, S3 uploads and downloads, and Kinesis subscriptions over HTTP/2.
+`@nomoss/aws` provides 58 clients generated from AWS Smithy models. It supports signed requests, shared AWS profiles and IAM Identity Center, pagination, S3 uploads and downloads, and Kinesis subscriptions over HTTP/2.
 
 See [SDK feature support](https://github.com/Tradedal/nomoss/blob/dev/docs/application/aws-sdk-feature-support.md) for credentials, protocols, and current gaps, and [AWS operation coverage](https://github.com/Tradedal/nomoss/blob/dev/docs/application/aws-resource-coverage.md#foundational-sdk-inventory) for service coverage and live checks.
 

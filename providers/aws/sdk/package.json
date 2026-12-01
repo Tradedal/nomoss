@@ -80,6 +80,8 @@
     "./s3-control": "./generated/clients/s3-control/client.ts",
     "./s3-control/schemas": "./generated/clients/s3-control/schemas.ts",
     "./s3-control/service": "./generated/clients/s3-control/service.ts",
+    "./s3tables": "./generated/clients/s3tables/client.ts",
+    "./s3tables/schemas": "./generated/clients/s3tables/schemas.ts",
     "./iam": "./generated/clients/iam/client.ts",
     "./iam/schemas": "./generated/clients/iam/schemas.ts",
     "./sqs": "./generated/clients/sqs/client.ts",
@@ -368,6 +370,14 @@
       "./s3-control/service": {
         "types": "./dist/generated/clients/s3-control/service.d.ts",
         "default": "./dist/generated/clients/s3-control/service.js"
+      },
+      "./s3tables": {
+        "types": "./dist/generated/clients/s3tables/client.d.ts",
+        "default": "./dist/generated/clients/s3tables/client.js"
+      },
+      "./s3tables/schemas": {
+        "types": "./dist/generated/clients/s3tables/schemas.d.ts",
+        "default": "./dist/generated/clients/s3tables/schemas.js"
       },
       "./iam": {
         "types": "./dist/generated/clients/iam/client.d.ts",

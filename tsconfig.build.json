@@ -145,6 +145,12 @@
       "@nomoss/aws/s3-control/service": [
         "./providers/aws/sdk/dist/generated/clients/s3-control/service.d.ts"
       ],
+      "@nomoss/aws/s3tables": [
+        "./providers/aws/sdk/dist/generated/clients/s3tables/client.d.ts"
+      ],
+      "@nomoss/aws/s3tables/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/s3tables/schemas.d.ts"
+      ],
       "@nomoss/aws/iam": [
         "./providers/aws/sdk/dist/generated/clients/iam/client.d.ts"
       ],

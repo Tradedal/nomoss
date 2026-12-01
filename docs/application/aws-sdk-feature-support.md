@@ -1,6 +1,6 @@
 # AWS SDK feature support
 
-The SDK exports 57 AWS service clients. The [service inventory](aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage and the results of live AWS calls.
+The SDK exports 58 AWS service clients. The [service inventory](aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage and the results of live AWS calls.
 
 | Area | Feature | Status | What works | What is missing and why |
 | --- | --- | --- | --- | --- |
