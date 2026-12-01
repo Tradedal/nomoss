@@ -108,6 +108,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       const emptyRpcOutputImport = namedImport("@nomoss/aws/json-codecs", [
         "awsJsonRpcEmptyOutput",
       ]);
+      const jsonEventPayloadImport = namedImport("@nomoss/aws/json-codecs", [
+        "awsJsonEventPayload",
+      ]);
       const blobBodyImport = namedImport("@nomoss/aws/json-codecs", [
         "awsHttpBlobBody",
       ]);
@@ -254,7 +257,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         withRest: boolean,
         errors: ts.Expression,
       ) => {
-        const { output, rest, xml, successStatus } = operation;
+        const { eventStream, output, rest, xml, successStatus } = operation;
 
         // The operationPlan helper uses the EC2 form input when present.
         // An XML definition of the same shape can have different names for
@@ -282,6 +285,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         // See ../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlName).
         const response = Match.value({
           output,
+          eventStream,
           rest,
           xml,
           successStatus,
@@ -332,6 +336,12 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
             return { expression, imports };
           }),
+          Match.when({ eventStream: Match.defined }, () => ({
+            expression: call(access("HttpApiSchema", "StreamUint8Array"), [
+              jsonExpression({ contentType: operation.successMediaTypes[0] }),
+            ]),
+            imports: [httpApiSchemaImport, jsonEventPayloadImport],
+          })),
           Match.when({ protocol: Match.is("awsQuery", "ec2Query") }, () => ({
             expression: outputSchema,
             imports: [],
@@ -410,12 +420,35 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
               Option.isSome(response.prefixHeaders)),
         );
 
-        const events = Option.fromUndefinedOr(operation.xml).pipe(
-          Option.map(({ response }) => response),
-          Option.filter((response) => response._tag === "EventStream"),
-          Option.map(({ events }) =>
-            xmlResponses.eventUnionExpression(events, schemaNames),
+        const events = Match.value({ eventStream, protocol, xml }).pipe(
+          Match.when(
+            { protocol: "restXml", xml: { response: { _tag: "EventStream" } } },
+            ({ xml }) =>
+              Option.some(
+                xmlResponses.eventUnionExpression(
+                  xml.response.events,
+                  schemaNames,
+                ),
+              ),
           ),
+          Match.when(
+            {
+              protocol: Match.is("awsJson1_0", "awsJson1_1"),
+              eventStream: Match.defined,
+            },
+            ({ eventStream: { events } }) =>
+              Option.some({
+                expression: operationDeclarations.eventUnionExpression(
+                  Record.map(events, (component) =>
+                    call(identifier("awsJsonEventPayload"), [
+                      access("Schemas", schemaNames[component]),
+                    ]),
+                  ),
+                ),
+                usesXml: false,
+              }),
+          ),
+          Match.orElse(() => Option.none()),
         );
 
         const imports = Arr.flatten([

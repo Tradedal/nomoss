@@ -68,6 +68,8 @@
     "./scheduler/schemas": "./generated/clients/scheduler/schemas.ts",
     "./cloudwatch": "./generated/clients/cloudwatch/client.ts",
     "./cloudwatch/schemas": "./generated/clients/cloudwatch/schemas.ts",
+    "./kinesis": "./generated/clients/kinesis/client.ts",
+    "./kinesis/schemas": "./generated/clients/kinesis/schemas.ts",
     "./dynamodb": "./generated/clients/dynamodb/client.ts",
     "./dynamodb/schemas": "./generated/clients/dynamodb/schemas.ts",
     "./rds": "./generated/clients/rds/client.ts",
@@ -318,6 +320,14 @@
       "./cloudwatch/schemas": {
         "types": "./dist/generated/clients/cloudwatch/schemas.d.ts",
         "default": "./dist/generated/clients/cloudwatch/schemas.js"
+      },
+      "./kinesis": {
+        "types": "./dist/generated/clients/kinesis/client.d.ts",
+        "default": "./dist/generated/clients/kinesis/client.js"
+      },
+      "./kinesis/schemas": {
+        "types": "./dist/generated/clients/kinesis/schemas.d.ts",
+        "default": "./dist/generated/clients/kinesis/schemas.js"
       },
       "./dynamodb": {
         "types": "./dist/generated/clients/dynamodb/client.d.ts",

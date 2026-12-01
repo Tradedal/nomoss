@@ -1,5 +1,6 @@
 import {
   Array as Arr,
+  Context,
   Effect,
   Match,
   Option,
@@ -8,6 +9,7 @@ import {
   Record,
   Schema,
   SchemaGetter,
+  SchemaIssue,
   SchemaParser,
   SchemaTransformation,
   String as Str,
@@ -23,6 +25,40 @@ import {
 import { encodeUri } from "./awsRequestSigner.js";
 
 type HttpQuery = Readonly<Record<string, unknown>>;
+
+/**
+ * An operation's HTTP version applies only while the live client executes
+ * that call. Other calls keep their usual transport.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-json-1_1-protocol.rst (eventStreamHttp)
+ */
+export const AwsHttpVersion = Context.Reference<Option.Option<"h2">>(
+  "@nomoss/aws/http-version",
+  { defaultValue: Option.none },
+);
+
+/**
+ * Malformed UTF-8 fails before the JSON or XML decoder reads an event body.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Message Events)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (decodeTo)
+ */
+export const AwsEventPayloadText = Schema.Uint8Array.pipe(
+  Schema.decodeTo(Schema.String, {
+    decode: SchemaGetter.transformEffect((bytes, options) =>
+      Effect.try({
+        try: () => new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+        catch: () =>
+          new SchemaIssue.InvalidValue(
+            { message: "Invalid UTF-8 in an AWS event payload" },
+            bytes,
+            options,
+          ),
+      }),
+    ),
+    encode: SchemaGetter.forbiddenEncoding,
+  }),
+);
 
 const decodeNamedQuery = SchemaParser.decodeUnknownEffect(
   Schema.declare(Predicate.isReadonlyObject, {

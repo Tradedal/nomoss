@@ -257,9 +257,14 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
           // HTTP reply has no body. The output reference lets the generated
           // method validate the value it returns to the caller in both cases.
           // See Smithy IDL, HTTP bindings (httpHeader).
+          const eventStream = operationContract["x-aws-event-stream"];
           const logicalOutput = yield* Match.value(decoded).pipe(
             Match.tag("RestXml", (xml) =>
               Effect.succeed(Option.fromUndefinedOr(xml["x-aws-output"])),
+            ),
+            Match.when(
+              () => eventStream !== undefined,
+              () => Effect.succeedNone,
             ),
             Match.when(
               { _tag: "Rest", "x-aws-binary-response": Match.defined },
@@ -379,6 +384,7 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
 
             idempotencyTokens: operationContract["x-aws-idempotency-tokens"],
             pagination: operationContract["x-aws-pagination"],
+            eventStream,
             errors: Arr.dedupeWith(
               errors,
               (left, right) => left.name === right.name,

@@ -169,6 +169,7 @@ export interface AwsHttpRequestFields {
 export interface AwsHttpOperation {
   readonly hostPrefix?: string;
   readonly greedyLabelIndex?: number;
+  readonly httpVersion?: "h2";
   readonly name: string;
   readonly unsigned?: boolean;
   readonly method: HttpMethod.HttpMethod;
@@ -379,6 +380,16 @@ export interface AwsRestXmlStreamOperation extends AwsHttpOperation {
 }
 
 /**
+ * AWS JSON sends the request as a JSON document and returns events as
+ * binary frames. The model can require HTTP/2 for that response.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-json-1_1-protocol.rst (eventStreamHttp)
+ */
+export interface AwsJsonEventStreamOperation extends AwsJsonRpcOperation {
+  readonly output: AwsStreamingOutput;
+}
+
+/**
  * The AwsOperation type lets a generated definition select the REST
  * bindings for its HTTP contract. The service declares the protocol for
  * operations that use the shared POST path.
@@ -386,6 +397,7 @@ export interface AwsRestXmlStreamOperation extends AwsHttpOperation {
 export type AwsOperation =
   | AwsRestXmlOperation
   | AwsRestXmlStreamOperation
+  | AwsJsonEventStreamOperation
   | AwsJsonRpcOperation
   | AwsRestJsonOperation;
 

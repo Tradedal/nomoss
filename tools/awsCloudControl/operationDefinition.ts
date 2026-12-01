@@ -11,7 +11,13 @@ import {
 } from "effect";
 import { ts } from "ts-morph";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
-import { call, identifier, literal } from "../codegen/typeScriptNodes.js";
+import {
+  access,
+  call,
+  identifier,
+  literal,
+  property,
+} from "../codegen/typeScriptNodes.js";
 import type { AwsClientModel } from "./clientModelReader.js";
 import type { AwsOpenApiInvocation } from "./model.js";
 import type {
@@ -57,6 +63,7 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
           hostPrefix: operation.hostPrefix,
           name: operation.name,
           greedyLabelIndex: operation.restXml?.greedyLabelIndex,
+          httpVersion: operation.eventStream?.httpVersion,
           unsigned: operation.unsigned,
           method: operation.method,
           path: operationPath(operation),
@@ -188,7 +195,39 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
         );
       };
 
-      return { prefixHeaders, declaration };
+      /**
+       * The eventUnionExpression method lets a caller narrow each payload
+       * by the member name AWS puts in the event header. The protocol supplies
+       * the decoder for that member's bytes.
+       *
+       * @see ../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Message Events)
+       * @see ../../refs/effect/packages/effect/src/Schema.ts (toTaggedUnion)
+       */
+      const eventUnionExpression = (
+        payloads: Readonly<Record<string, ts.Expression>>,
+      ) => {
+        const schema = access("Fx", "Schema");
+        const cases = Record.collect(payloads, (name, payload) =>
+          call(access(schema, "Struct"), [
+            factory.createObjectLiteralExpression([
+              property(
+                "eventType",
+                call(access(schema, "Literal"), [literal(name)]),
+              ),
+              property("payload", payload),
+            ]),
+          ]),
+        );
+        const union = call(access(schema, "Union"), [
+          factory.createArrayLiteralExpression(cases, true),
+        ]);
+
+        return call(access(union, "pipe"), [
+          call(access(schema, "toTaggedUnion"), [literal("eventType")]),
+        ]);
+      };
+
+      return { prefixHeaders, declaration, eventUnionExpression };
     }),
   },
 ) {}

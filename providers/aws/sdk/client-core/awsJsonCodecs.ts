@@ -1,5 +1,6 @@
 import { Option, Predicate, Schema, SchemaGetter, SchemaParser } from "effect";
 import { HttpApiSchema } from "effect/http-api";
+import { AwsEventPayloadText } from "./awsHttpContract.js";
 
 export {
   awsHttpBlobBody,
@@ -25,6 +26,17 @@ export const awsJsonRpcEmptyOutput = (contentType: string) =>
     }),
     HttpApiSchema.asText({ contentType }),
   );
+
+/**
+ * Each verified frame body must contain JSON that satisfies the event
+ * member's schema before the application receives the value.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-json-1_1-protocol.rst (Shape serialization)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (fromJsonString)
+ */
+export const awsJsonEventPayload = <Payload extends Schema.Top>(
+  payload: Payload,
+) => AwsEventPayloadText.pipe(Schema.decodeTo(Schema.fromJsonString(payload)));
 
 /**
  * The optionalRestJsonMember schema omits a null structure member when the

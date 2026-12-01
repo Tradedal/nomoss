@@ -16,6 +16,9 @@ import {
 import { HttpApiSchema } from "effect/http-api";
 import XMLBuilder from "fast-xml-builder";
 import { XMLParser } from "fast-xml-parser";
+import { AwsEventPayloadText } from "./awsHttpContract.js";
+
+export { AwsEventPayloadText } from "./awsHttpContract.js";
 
 // A list element with only an xmlns or xmlns:xsi declaration still has no
 // members. A modeled attribute such as xsi:type remains available to its schema.
@@ -116,30 +119,6 @@ export const awsXmlElement = <
       encode: SchemaGetter.transform((value) => Record.singleton(name, value)),
     }),
   );
-
-/**
- * The AwsEventPayloadText codec reads UTF-8 text from a complete event.
- * A malformed byte sequence fails before a caller interprets its contents.
- *
- * @see Smithy Amazon Event Stream, "Message Events".
- * @see Effect Schema (decodeTo) and SchemaGetter (transformEffect).
- */
-export const AwsEventPayloadText = Schema.Uint8Array.pipe(
-  Schema.decodeTo(Schema.String, {
-    decode: SchemaGetter.transformEffect((bytes, options) =>
-      Effect.try({
-        try: () => new TextDecoder("utf-8", { fatal: true }).decode(bytes),
-        catch: () =>
-          new SchemaIssue.InvalidValue(
-            { message: "Invalid UTF-8 in an AWS event payload" },
-            bytes,
-            options,
-          ),
-      }),
-    ),
-    encode: SchemaGetter.forbiddenEncoding,
-  }),
-);
 
 /**
  * The awsRestXmlEventPayload factory decodes a structured event payload

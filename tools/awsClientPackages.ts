@@ -53,6 +53,10 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
     serviceId: "com.amazonaws.cloudwatch#GraniteServiceVersion20100801",
   },
   {
+    service: "kinesis",
+    serviceId: "com.amazonaws.kinesis#Kinesis_20131202",
+  },
+  {
     service: "dynamodb",
     serviceId: "com.amazonaws.dynamodb#DynamoDB_20120810",
   },

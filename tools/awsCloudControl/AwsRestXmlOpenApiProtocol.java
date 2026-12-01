@@ -108,6 +108,9 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
     requestBody(context, index, operation, request).ifPresent(description::requestBody);
     outputReference(context, operation)
         .ifPresent(output -> description.putExtension("x-aws-output", output));
+    EventStreamIndex.of(context.getModel()).getOutputInfo(operation)
+        .ifPresent(info -> description.putExtension("x-aws-event-stream",
+            AwsJsonOpenApiExtension.eventStreamMetadata(context, info)));
 
     var method = getOperationMethod(context, operation);
     var path = operationPath(getOperationUri(context, operation));
@@ -380,8 +383,6 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
    * The wireMetadata method gives the SDK generator HTTP bindings and
    * XML root names under their Smithy identifiers. The extension keeps
    * a raw body distinct from a member of a document.
-   *
-   * @see EventStreamIndex#getOutputInfo
    */
   private static ObjectNode wireMetadata(
       Context<RestXmlTrait> context,
@@ -415,11 +416,6 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
         .withMember("request", bindingMetadata(model, request))
         .withMember("response", bindingMetadata(model, response))
         .withMember("query", literals)
-        .withOptionalMember("outputEvents", EventStreamIndex.of(model).getOutputInfo(operation)
-            .map(info -> info.getEvents().entrySet().stream()
-                .sorted(Map.Entry.comparingByKey())
-                .collect(ObjectNode.collectStringKeys(
-                    Map.Entry::getKey, event -> context.createRef(event.getValue()).toNode()))))
         .withOptionalMember("requestXmlRoot", requestRoot)
         .withOptionalMember("greedyLabelIndex", greedyLabelIndex)
         .withOptionalMember("requestChecksum", requestChecksum(operation, request))

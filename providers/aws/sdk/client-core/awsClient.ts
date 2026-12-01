@@ -40,6 +40,7 @@ import {
 import {
   type AwsArnRoutes,
   type AwsHttpRequestFields,
+  type AwsJsonEventStreamOperation,
   type AwsOperation,
   AwsPagination,
   AwsRequestError,
@@ -48,7 +49,11 @@ import {
   type AwsStreamingOutput,
 } from "./awsClientModel.js";
 import { AwsEventStream } from "./awsEventStream.js";
-import { awsHttpEndpoint, encodeGreedyLabel } from "./awsHttpContract.js";
+import {
+  AwsHttpVersion,
+  awsHttpEndpoint,
+  encodeGreedyLabel,
+} from "./awsHttpContract.js";
 import { AwsQueryCodec } from "./awsQueryCodec.js";
 import {
   AwsRequestSigner,
@@ -62,11 +67,15 @@ import {
 import { AwsRetryPolicy } from "./awsRetryPolicy.js";
 import { awsPartitions } from "./generated/partitions.js";
 
+type AwsStreamOperation =
+  | AwsRestXmlStreamOperation
+  | AwsJsonEventStreamOperation;
+
 /**
  * The Operation type lets a generated binding infer its argument and return
  * value from the same schemas used to execute the request.
  */
-type Operation<I, O> = Exclude<AwsOperation, AwsRestXmlStreamOperation> & {
+type Operation<I, O> = Exclude<AwsOperation, AwsStreamOperation> & {
   readonly input: Schema.Codec<I, unknown>;
   readonly output: Schema.Decoder<O>;
 };
@@ -74,7 +83,7 @@ type Operation<I, O> = Exclude<AwsOperation, AwsRestXmlStreamOperation> & {
 type StreamingOperation<
   I,
   Output extends AwsStreamingOutput,
-> = AwsRestXmlStreamOperation & {
+> = AwsStreamOperation & {
   readonly input: Schema.Codec<I, unknown>;
   readonly output: Output;
 };
@@ -1060,7 +1069,12 @@ export class AwsClient extends Context.Service<AwsClient>()(
           httpClient: HttpClient.withScope(client),
         });
 
-        return yield* call<Mode>(Struct.assign(request, { responseMode }));
+        return yield* call<Mode>(Struct.assign(request, { responseMode })).pipe(
+          Effect.provideService(
+            AwsHttpVersion,
+            Option.fromUndefinedOr(operation.httpVersion),
+          ),
+        );
       });
 
       /**

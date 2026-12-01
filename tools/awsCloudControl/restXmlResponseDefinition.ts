@@ -407,8 +407,8 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         >["events"],
         schemaNames: Readonly<Record<string, string>>,
       ) => {
-        const cases = Record.collect(events, (name, event) => {
-          const payload = Match.value(event).pipe(
+        const payloads = Record.map(events, (event) =>
+          Match.value(event).pipe(
             Match.tag("Empty", () => access(effectSchema, "Uint8Array")),
             Match.orElse(({ _tag, component, member, root }) => {
               const field = access(
@@ -437,28 +437,11 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
                 Match.exhaustive,
               );
             }),
-          );
-
-          return call(access(effectSchema, "Struct"), [
-            factory.createObjectLiteralExpression([
-              property(
-                "eventType",
-                call(access(effectSchema, "Literal"), [literal(name)]),
-              ),
-              property("payload", payload),
-            ]),
-          ]);
-        });
-
-        const union = call(access(effectSchema, "Union"), [
-          factory.createArrayLiteralExpression(cases, true),
-        ]);
-        const tag = call(access(effectSchema, "toTaggedUnion"), [
-          literal("eventType"),
-        ]);
+          ),
+        );
 
         return {
-          expression: call(access(union, "pipe"), [tag]),
+          expression: operations.eventUnionExpression(payloads),
           usesXml: Record.some(
             events,
             ({ _tag }) => _tag === "string" || _tag === "structure",
