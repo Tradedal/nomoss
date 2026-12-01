@@ -145,7 +145,13 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
   "x-aws-http-bindings": Schema.Record(
     Schema.String,
     Schema.Struct({
-      location: Schema.Literals(["LABEL", "QUERY", "HEADER", "DOCUMENT"]),
+      location: Schema.Literals([
+        "LABEL",
+        "QUERY",
+        "QUERY_PARAMS",
+        "HEADER",
+        "DOCUMENT",
+      ]),
       name: Schema.NonEmptyString,
     }),
   ),

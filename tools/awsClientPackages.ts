@@ -69,8 +69,20 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
   },
   { service: "lambda", serviceId: "com.amazonaws.lambda#AWSGirApiService" },
   {
+    service: "apigateway",
+    serviceId: "com.amazonaws.apigateway#BackplaneControlService",
+  },
+  {
     service: "apigatewayv2",
     serviceId: "com.amazonaws.apigatewayv2#ApiGatewayV2",
+  },
+  {
+    service: "appsync",
+    serviceId: "com.amazonaws.appsync#AWSDeepdishControlPlaneService",
+  },
+  {
+    service: "schemas",
+    serviceId: "com.amazonaws.schemas#schemas",
   },
   {
     service: "cloudcontrol",

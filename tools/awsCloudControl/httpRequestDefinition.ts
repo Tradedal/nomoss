@@ -66,13 +66,16 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         ]);
 
       /**
-       * The requestFieldSchemas helper lets callers supply values under their
-       * modeled member names when Smithy gives a header or query parameter a
-       * different HTTP name.
+       * The requestFieldSchemas helper retains each member's validation when
+       * one input object supplies several parts of an HTTP request. For API
+       * Gateway ImportRestApi, Struct.pick selects `failOnWarnings` for the query
+       * codec, and Schema.encodeKeys encodes it as `failonwarnings`. The helper
+       * returns the `parameters` map separately so the query codec can use a key
+       * such as `endpointConfigurationTypes` as an HTTP parameter name.
        *
        * @see ../../refs/effect/packages/effect/src/Schema.ts (Struct.mapFields, StructWithRest and encodeKeys)
        * @see ../../refs/effect/packages/effect/src/Array.ts (groupBy and getSomes)
-       * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpLabel, httpQuery and httpHeader)
+       * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpLabel, httpQuery, httpQueryParams and httpHeader)
        */
       const requestFieldSchemas = (
         input: ts.Expression,
@@ -153,7 +156,16 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           },
         );
 
-        return Record.fromEntries(Arr.getSomes(fields));
+        const queryMap = Arr.head(grouped.QUERY_PARAMS ?? []).pipe(
+          Option.map(([member]) => ({
+            member,
+            schema: call(access(schema, "mapFields"), [
+              call(access(struct, "pick"), [jsonExpression([member])]),
+            ]),
+          })),
+        );
+
+        return { fields: Record.fromEntries(Arr.getSomes(fields)), queryMap };
       };
 
       const requestFieldsExpression = (
@@ -169,7 +181,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         { bindings, requestPrefixHeaders }: RestXmlOperation,
         withRest: boolean,
       ) => {
-        const fields = requestFieldSchemas(
+        const { fields } = requestFieldSchemas(
           input,
           bindings.request,
           false,
@@ -495,14 +507,17 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         });
       };
 
+      const queryParams = jsonCodec("awsHttpQueryParams");
       const blobRequest = jsonCodec("awsHttpBlobRequest");
 
       /**
        * The restJsonFields method lets the emitter send a blob as the entire
        * request body while keeping the modeled constraints on headers and
-       * query parameters.
+       * query parameters. A named query parameter takes precedence over a map
+       * entry with the same HTTP name.
        *
        * @see ../../refs/effect/packages/effect/src/Schema.ts (Struct.mapFields)
+       * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpQueryParams)
        * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)
        */
       const restJsonFields = (
@@ -514,7 +529,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         }: NonNullable<AwsOpenApiInvocation["rest"]>,
         withRest: boolean,
       ) => {
-        const fields = requestFieldSchemas(
+        const { fields, queryMap } = requestFieldSchemas(
           input,
           bindings,
           body && requestBlob === undefined,
@@ -522,6 +537,12 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         );
 
         const codecs = Arr.getSomes([
+          Option.map(queryMap, ({ schema, member }) => {
+            const namedQuery = Option.toArray(Record.get(fields, "query"));
+            const args = Arr.appendAll([schema, literal(member)], namedQuery);
+
+            return queryParams("query", args);
+          }),
           Option.map(
             Option.fromUndefinedOr(requestBlob),
             ({ member, contentType }) =>

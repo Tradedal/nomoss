@@ -81,8 +81,14 @@
     "./sns/schemas": "./generated/clients/sns/schemas.ts",
     "./lambda": "./generated/clients/lambda/client.ts",
     "./lambda/schemas": "./generated/clients/lambda/schemas.ts",
+    "./apigateway": "./generated/clients/apigateway/client.ts",
+    "./apigateway/schemas": "./generated/clients/apigateway/schemas.ts",
     "./apigatewayv2": "./generated/clients/apigatewayv2/client.ts",
     "./apigatewayv2/schemas": "./generated/clients/apigatewayv2/schemas.ts",
+    "./appsync": "./generated/clients/appsync/client.ts",
+    "./appsync/schemas": "./generated/clients/appsync/schemas.ts",
+    "./schemas": "./generated/clients/schemas/client.ts",
+    "./schemas/schemas": "./generated/clients/schemas/schemas.ts",
     "./cloudcontrol": "./generated/clients/cloudcontrol/client.ts",
     "./cloudcontrol/schemas": "./generated/clients/cloudcontrol/schemas.ts",
     "./sfn": "./generated/clients/sfn/client.ts",
@@ -360,6 +366,14 @@
         "types": "./dist/generated/clients/lambda/schemas.d.ts",
         "default": "./dist/generated/clients/lambda/schemas.js"
       },
+      "./apigateway": {
+        "types": "./dist/generated/clients/apigateway/client.d.ts",
+        "default": "./dist/generated/clients/apigateway/client.js"
+      },
+      "./apigateway/schemas": {
+        "types": "./dist/generated/clients/apigateway/schemas.d.ts",
+        "default": "./dist/generated/clients/apigateway/schemas.js"
+      },
       "./apigatewayv2": {
         "types": "./dist/generated/clients/apigatewayv2/client.d.ts",
         "default": "./dist/generated/clients/apigatewayv2/client.js"
@@ -367,6 +381,22 @@
       "./apigatewayv2/schemas": {
         "types": "./dist/generated/clients/apigatewayv2/schemas.d.ts",
         "default": "./dist/generated/clients/apigatewayv2/schemas.js"
+      },
+      "./appsync": {
+        "types": "./dist/generated/clients/appsync/client.d.ts",
+        "default": "./dist/generated/clients/appsync/client.js"
+      },
+      "./appsync/schemas": {
+        "types": "./dist/generated/clients/appsync/schemas.d.ts",
+        "default": "./dist/generated/clients/appsync/schemas.js"
+      },
+      "./schemas": {
+        "types": "./dist/generated/clients/schemas/client.d.ts",
+        "default": "./dist/generated/clients/schemas/client.js"
+      },
+      "./schemas/schemas": {
+        "types": "./dist/generated/clients/schemas/schemas.d.ts",
+        "default": "./dist/generated/clients/schemas/schemas.js"
       },
       "./cloudcontrol": {
         "types": "./dist/generated/clients/cloudcontrol/client.d.ts",

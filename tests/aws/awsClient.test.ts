@@ -1,5 +1,7 @@
 import { expect, it, layer } from "@effect/vitest";
 import { awsClientLayer } from "@nomoss/aws";
+import { makeAPIGatewayClient } from "@nomoss/aws/apigateway";
+import { makeAppSyncClient } from "@nomoss/aws/appsync";
 import { makeCloudControlClient } from "@nomoss/aws/cloudcontrol";
 import {
   AwsCredentials,
@@ -563,6 +565,72 @@ const previewInventory = Effect.fnUntraced(function* (Key: string) {
 }, Effect.scoped);
 
 it.effect(
+  "A regional API import keeps the explicit warning setting when the options map conflicts",
+  () => {
+    const definition = new TextEncoder().encode(
+      '{"openapi":"3.0.1","info":{"title":"Reports","version":"1"},"paths":{}}',
+    );
+
+    // The caller's explicit warning setting must survive a conflicting entry
+    // in the options map when the import also requests a regional API.
+    const http = HttpClient.make((request, url) =>
+      Effect.sync(() => {
+        const isRegionalImport =
+          request.method === "POST" &&
+          url.pathname === "/restapis" &&
+          url.searchParams.get("mode") === "import" &&
+          url.searchParams.get("endpointConfigurationTypes") === "REGIONAL";
+
+        const rejectsWarnings =
+          url.searchParams.getAll("failonwarnings").join(",") === "true";
+
+        const response = Match.value(isRegionalImport && rejectsWarnings).pipe(
+          Match.when(true, () =>
+            Response.json(
+              { id: "reports", endpointConfiguration: { types: ["REGIONAL"] } },
+              { status: 201 },
+            ),
+          ),
+          Match.orElse(() =>
+            Response.json(
+              { message: "The import did not receive the requested settings" },
+              { status: 400 },
+            ),
+          ),
+        );
+
+        return HttpClientResponse.fromWeb(request, response);
+      }),
+    );
+
+    return Effect.gen(function* () {
+      const api = yield* makeAPIGatewayClient;
+
+      const result = yield* api.importRestApi({
+        body: definition,
+        failOnWarnings: true,
+        parameters: {
+          endpointConfigurationTypes: "REGIONAL",
+          failonwarnings: "false",
+        },
+      });
+
+      expect(result).toMatchObject({
+        id: "reports",
+        endpointConfiguration: { types: ["REGIONAL"] },
+      });
+    }).pipe(
+      Effect.provide(
+        Layer.provide(awsClientLayer, [
+          previewConfiguration,
+          Layer.succeed(HttpClient.HttpClient, http),
+        ]),
+      ),
+    );
+  },
+);
+
+it.effect(
   "An inventory preview reads the CSV header and releases both CSV and skipped downloads",
   () =>
     Effect.gen(function* () {
@@ -618,4 +686,112 @@ it.effect(
         (yield* Ref.get(requests)).map((signal) => signal.aborted),
       ).toEqual([true, true]);
     }),
+);
+
+it.effect(
+  "An AppSync introspection result distinguishes a required list from its scalar item type",
+  () => {
+    // AppSync can leave the names of List and NonNull wrappers unset. A
+    // schema importer still needs the named scalar at the end of the chain.
+    const http = HttpClient.make((request) =>
+      Effect.succeed(
+        HttpClientResponse.fromWeb(
+          request,
+          Response.json({
+            introspectionId: "reports-introspection",
+            introspectionStatus: "SUCCESS",
+            introspectionResult: {
+              models: [
+                {
+                  name: "reports",
+                  fields: [
+                    {
+                      name: "labels",
+                      length: 0,
+                      type: {
+                        kind: "NonNull",
+                        name: null,
+                        type: {
+                          kind: "List",
+                          name: null,
+                          type: { kind: "Scalar", name: "String", type: null },
+                        },
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+          }),
+        ),
+      ),
+    );
+
+    return Effect.gen(function* () {
+      const { getDataSourceIntrospection } = yield* makeAppSyncClient;
+
+      const result = yield* getDataSourceIntrospection({
+        introspectionId: "reports-introspection",
+      });
+
+      const field = result.introspectionResult?.models?.[0]?.fields?.[0];
+
+      expect(field?.type).toStrictEqual({
+        kind: "NonNull",
+        type: {
+          kind: "List",
+          type: { kind: "Scalar", name: "String" },
+        },
+      });
+    }).pipe(
+      Effect.provide(
+        Layer.provide(awsClientLayer, [
+          previewConfiguration,
+          Layer.succeed(HttpClient.HttpClient, http),
+        ]),
+      ),
+    );
+  },
+);
+
+it.effect(
+  "An AppSync inventory identifies the CloudFormation stack that created a GraphQL API",
+  () => {
+    const apiId = "abcdefghijklmnopqrstuvwxyz";
+    const resourceArn = `arn:aws:appsync:us-west-2:123456789012:apis/${apiId}`;
+    const stackIdTag = "aws:cloudformation:stack-id";
+    const stackId =
+      "arn:aws:cloudformation:us-west-2:123456789012:stack/reports/8af03500-4a09-11ef-8f04-02abcd123456";
+    const tags = { [stackIdTag]: stackId, owner: "reporting" };
+    const tagsPath = `/v1/tags/${encodeURIComponent(resourceArn)}`;
+
+    const http = HttpClient.make((request, url) =>
+      Match.value(url.pathname).pipe(
+        Match.when("/v1/apis", () =>
+          Response.json({ graphqlApis: [{ apiId, arn: resourceArn, tags }] }),
+        ),
+        Match.when(tagsPath, () => Response.json({ tags })),
+        Match.orElse(() => new Response(null, { status: 404 })),
+        (response) =>
+          Effect.succeed(HttpClientResponse.fromWeb(request, response)),
+      ),
+    );
+
+    return Effect.gen(function* () {
+      const { listGraphqlApis, listTagsForResource } = yield* makeAppSyncClient;
+
+      const apis = yield* listGraphqlApis({});
+      const listedTags = yield* listTagsForResource({ resourceArn });
+
+      expect(apis.graphqlApis?.[0]?.tags?.[stackIdTag]).toBe(stackId);
+      expect(listedTags.tags?.[stackIdTag]).toBe(stackId);
+    }).pipe(
+      Effect.provide(
+        Layer.provide(awsClientLayer, [
+          previewConfiguration,
+          Layer.succeed(HttpClient.HttpClient, http),
+        ]),
+      ),
+    );
+  },
 );

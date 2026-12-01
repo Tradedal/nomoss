@@ -3,12 +3,15 @@ import {
   Effect,
   Match,
   Option,
+  Predicate,
   pipe,
   Record,
   Schema,
   SchemaGetter,
+  SchemaParser,
   SchemaTransformation,
   String as Str,
+  Struct,
 } from "effect";
 import { HttpClientRequest } from "effect/http";
 import { HttpApiEndpoint, HttpApiSchema } from "effect/http-api";
@@ -19,9 +22,59 @@ import {
 } from "./awsClientModel.js";
 import { encodeUri } from "./awsRequestSigner.js";
 
+type HttpQuery = Readonly<Record<string, unknown>>;
+
+const decodeNamedQuery = SchemaParser.decodeUnknownEffect(
+  Schema.declare(Predicate.isReadonlyObject, {
+    expected: "a record of query parameters",
+  }),
+);
+
 /**
- * A Smithy blob bound to the HTTP payload supplies the exact bytes that
- * SigV4 signs and the transport sends. An omitted blob sends zero bytes.
+ * The awsHttpQueryParams codec lets a client send additional query
+ * parameters using the operation's modeled map. An `extensions` entry in
+ * API Gateway GetExport becomes a query parameter. A named parameter takes
+ * precedence when its HTTP name matches a map key.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpQueryParams serialization rules)
+ * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (query encoding)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (encodeTo and toCodecStringTree)
+ * @see ../../../../refs/effect/packages/effect/src/SchemaParser.ts (encodeUnknownEffect and decodeUnknownEffect return issues for schema transformations)
+ * @see ../../../../refs/effect/packages/effect/src/Predicate.ts (isReadonlyObject)
+ */
+export const awsHttpQueryParams = <const Member extends string>(
+  map: Schema.Encoder<Readonly<Partial<Record<Member, HttpQuery | null>>>>,
+  member: Member,
+  named: Schema.Encoder<HttpQuery> = Schema.Struct({}),
+) => {
+  const query = Schema.Record(Schema.String, Schema.Unknown);
+  const encodeMap = SchemaParser.encodeUnknownEffect(map);
+  const encodeNamed = SchemaParser.encodeUnknownEffect(
+    Schema.toCodecStringTree(named),
+  );
+
+  return query.pipe(
+    Schema.encodeTo(query, {
+      decode: SchemaGetter.forbiddenEncoding,
+      encode: SchemaGetter.transformEffect((input, options) =>
+        Effect.gen(function* () {
+          const { mapped, explicit } = yield* Effect.all({
+            mapped: encodeMap(input, options),
+            explicit: encodeNamed(input, options),
+          });
+          const namedParams = yield* decodeNamedQuery(explicit, options);
+
+          return Struct.assign(mapped[member] ?? {}, namedParams);
+        }),
+      ),
+    }),
+  );
+};
+
+/**
+ * The awsHttpBlobRequest codec sends the caller's bytes as the entire body,
+ * so SigV4 signs those same bytes. Omitting an optional blob sends an empty
+ * body.
  *
  * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload serialization rules)
  * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (asUint8Array)

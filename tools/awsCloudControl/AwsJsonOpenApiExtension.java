@@ -887,8 +887,9 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     /**
      * The addRestJsonMetadata method lets the emitter validate the caller's
      * input as one object even though OpenAPI describes the body and parameters
-     * separately. A buffered blob bound with httpPayload takes the entire body,
-     * so the emitter receives it only in the binary request metadata.
+     * separately. Smithy permits one {@code httpPayload} member per input. A
+     * buffered blob with that trait takes the entire body, so the emitter
+     * receives it only in the binary request metadata.
      *
      * @see HttpBindingIndex#getRequestBindings
      * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)"
@@ -898,19 +899,21 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       var model = context.getModel();
       var index = HttpBindingIndex.of(model);
       var converter = context.getJsonSchemaConverter();
-      var fields = Node.objectNodeBuilder();
 
-      for (var binding : index.getRequestBindings(shape).values()) {
-        var member = binding.getMember();
-        var name = converter.toPropertyName(member);
+      var bindings = index.getRequestBindings(shape).values().stream()
+          .collect(Collectors.partitioningBy(
+              binding -> binding.getLocation() == HttpBinding.Location.PAYLOAD));
 
-        if (binding.getLocation() == HttpBinding.Location.PAYLOAD) {
-          result.putExtension("x-aws-binary-request",
-              restJsonBinaryRequest(model, index, shape, member, name));
-        } else {
-          fields.withMember(name, restJsonBinding(shape, binding));
-        }
-      }
+      var fields = bindings.get(false).stream()
+          .collect(ObjectNode.collectStringKeys(
+              binding -> converter.toPropertyName(binding.getMember()),
+              binding -> restJsonBinding(shape, binding)));
+
+      var payload = bindings.get(true).stream()
+          .findFirst()
+          .map(HttpBinding::getMember)
+          .map(member -> restJsonBinaryRequest(
+              model, index, shape, member, converter.toPropertyName(member)));
 
       var errors = OperationIndex.of(model).getErrors(shape).stream()
           .map(context::createRef)
@@ -918,8 +921,9 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
       result.putExtension("x-aws-input", operationInputRef(context, shape).toNode())
           .putExtension("x-aws-errors", errors)
-          .putExtension("x-aws-http-bindings", fields.build());
+          .putExtension("x-aws-http-bindings", fields);
 
+      payload.ifPresent(metadata -> result.putExtension("x-aws-binary-request", metadata));
       restJsonBinaryResponse(context, index, shape)
           .ifPresent(metadata -> result.putExtension("x-aws-binary-response", metadata));
     }
@@ -1001,15 +1005,16 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     }
 
     /**
-     * The restJsonBinding method lets the emitter use the header name declared
-     * by Smithy while the caller keeps the modeled member name.
+     * The restJsonBinding method lets the emitter distinguish query map entries
+     * from named parameters. In API Gateway GetExport, each key in
+     * {@code parameters}, such as {@code extensions}, is an HTTP query name.
      *
-     * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpHeader)"
+     * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpQueryParams)"
      * @see HttpBindingIndex#getRequestBindings
      */
     private static ObjectNode restJsonBinding(OperationShape shape, HttpBinding binding) {
       return switch (binding.getLocation()) {
-        case LABEL, QUERY, HEADER, DOCUMENT -> Node.objectNode()
+        case LABEL, QUERY, QUERY_PARAMS, HEADER, DOCUMENT -> Node.objectNode()
             .withMember("location", binding.getLocation().toString())
             .withMember("name", binding.getLocationName());
         default -> throw new IllegalArgumentException(

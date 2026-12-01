@@ -1,0 +1,24 @@
+diff --git a/dist/internal/schema/schemaCodegen.js b/dist/internal/schema/schemaCodegen.js
+--- a/dist/internal/schema/schemaCodegen.js
++++ b/dist/internal/schema/schemaCodegen.js
+@@ -262,7 +262,7 @@
+           suspendDepth++;
+           const thunk = recur(representation.thunk, [...path, "thunk"]);
+           suspendDepth--;
+-          return makeFragments(code`${schemaImport}.suspend((): ${schemaImport}.Codec<${thunk.Type}> => ${thunk.runtime})`, thunk.Type);
++          return makeFragments(code`${schemaImport}.suspend((): ${schemaImport}.Codec<${thunk.Type}, unknown> => ${thunk.runtime})`, thunk.Type);
+         }
+       case "Null":
+         return makeFragments(code`${schemaImport}.Null`, "null");
+diff --git a/src/internal/schema/schemaCodegen.ts b/src/internal/schema/schemaCodegen.ts
+--- a/src/internal/schema/schemaCodegen.ts
++++ b/src/internal/schema/schemaCodegen.ts
+@@ -380,7 +380,7 @@
+         const thunk = recur(representation.thunk, [...path, "thunk"])
+         suspendDepth--
+         return makeFragments(
+-          code`${schemaImport}.suspend((): ${schemaImport}.Codec<${thunk.Type}> => ${thunk.runtime})`,
++          code`${schemaImport}.suspend((): ${schemaImport}.Codec<${thunk.Type}, unknown> => ${thunk.runtime})`,
+           thunk.Type
+         )
+       }
