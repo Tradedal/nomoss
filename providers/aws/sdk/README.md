@@ -89,4 +89,6 @@ flowchart LR
 
 With `AWS_PROFILE` set, the Layer uses that profile for credentials even when access keys are present in the environment. If `AWS_PROFILE` is unset, it looks for `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, along with `AWS_SESSION_TOKEN` when present. If either key is missing, it reads the `default` profile. The region comes from `AWS_REGION` when set and otherwise from the named or default profile.
 
+A profile with `role_arn` can name a `source_profile` or use `credential_source = Environment`. The SDK uses the source credentials to call STS, then signs application requests with the returned role credentials. Clients in the same runtime share the session and renew it when a request needs fresh credentials. Use the [identity probe](../../../examples/aws/README.md) from a Nomoss checkout to check which principal signs requests.
+
 In a Lambda handler, leave `AWS_PROFILE` unset to use the function's execution role. [Lambda sets the region and temporary credentials in the environment](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-runtime), so the same Layer can sign requests with the execution role credentials.

@@ -18,6 +18,41 @@ import { awsCredentialExchangeClientLayer } from "./awsCredentialExchange.js";
 export { AwsSessionCredentials as AwsStsCredentials };
 
 /**
+ * The makeAwsAssumeRole effect supplies the same STS exchange to profile
+ * resolution and to applications that select a role in code. Each call
+ * supplies the source provider used to sign the exchange, including retries.
+ *
+ * @see ../../../../refs/aws-api-models/models/sts/service/2011-06-15/sts-2011-06-15.json (AssumeRole)
+ * @see ../../../../refs/effect/packages/effect/src/Effect.ts (provideService)
+ */
+export const makeAwsAssumeRole = Effect.gen(function* () {
+  const sts = yield* makeSTSClient;
+
+  return Effect.fnUntraced(
+    function* (
+      _region: AwsRegionName,
+      request: AssumeRoleRequest & { readonly RoleArn: AwsArn },
+      _source: AwsCredentialProvider["Service"],
+    ) {
+      const response = yield* sts.assumeRole(request);
+
+      return yield* Schema.decodeUnknownEffect(AwsSessionCredentials)(
+        response.Credentials,
+      );
+    },
+    (effect, region, _request, source) =>
+      effect.pipe(
+        Effect.provideService(AwsRegion, Option.some(region)),
+        Effect.provideService(AwsCredentialProvider, source),
+        Effect.provideService(FetchHttpClient.RequestInit, {
+          redirect: "error",
+        }),
+        Effect.withTracerEnabled(false),
+      ),
+  );
+});
+
+/**
  * The awsAssumeRoleCredentialsLayer Layer lets an application sign AWS
  * requests as the role selected in its STS request. Supply an
  * AwsCredentialProvider for the source principal. STS uses that principal
@@ -35,7 +70,8 @@ export const awsAssumeRoleCredentialsLayer = (
   Layer.effect(
     AwsCredentialProvider,
     Effect.gen(function* () {
-      const sts = yield* makeSTSClient;
+      const assumeRole = yield* makeAwsAssumeRole;
+      const source = yield* AwsCredentialProvider;
 
       const configuredRegion =
         yield* Schema.decodeEffect(AwsRegionName)(region);
@@ -48,11 +84,11 @@ export const awsAssumeRoleCredentialsLayer = (
        * It calculates how long requests can reuse it before another exchange.
        */
       const acquireSession = Effect.fnUntraced(function* () {
-        const response = yield* sts.assumeRole({ ...request, RoleArn });
-
-        const credentials: AwsCredentials = yield* Schema.decodeUnknownEffect(
-          AwsSessionCredentials,
-        )(response.Credentials);
+        const credentials: AwsCredentials = yield* assumeRole(
+          configuredRegion,
+          { ...request, RoleArn },
+          source,
+        );
 
         const now = yield* Clock.currentTimeMillis;
         const ttl = credentialSessionTtl(credentials, now);
@@ -69,11 +105,6 @@ export const awsAssumeRoleCredentialsLayer = (
       });
 
       const session = yield* acquireSession().pipe(
-        Effect.provideService(AwsRegion, Option.some(configuredRegion)),
-        Effect.provideService(FetchHttpClient.RequestInit, {
-          redirect: "error",
-        }),
-        Effect.withTracerEnabled(false),
         Effect.cachedWithTTL(
           Exit.match({ onSuccess: ({ ttl }) => ttl, onFailure: () => 0 }),
         ),
