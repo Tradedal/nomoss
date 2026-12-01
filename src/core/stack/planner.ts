@@ -291,7 +291,6 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
       const target: ResourceNode = { ...node, schema, generation };
       const create = PlanAction.Create({ node: target });
       const remove = PlanAction.Destroy({ node: current });
-      //CLEANUP_Q [DERAIL] The planner groups both steps before dependent updates. An IAM role with a managed inline policy must keep its previous instance until the policy has moved.
       const order = Option.map(rule, ({ order }) => order).pipe(
         Option.getOrUndefined,
       );

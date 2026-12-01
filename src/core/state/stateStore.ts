@@ -60,12 +60,14 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
       );
 
       /**
-       * The resourcesFromStates helper keeps application outputs on the oldest
-       * recorded instance until the operation commits. A completed removal can
-       * still supply the last applied outputs while its successor is pending.
-       * Resources with only completed removals are omitted from the result.
+       * By default, output reads use the oldest remaining generation until
+       * the stack removes it. Dependency resolution can request the newest
+       * generation after excluding creations that still need confirmation.
        */
-      const resourcesFromStates = (states: ReadonlyArray<ResourceState>) =>
+      const resourcesFromStates = (
+        states: ReadonlyArray<ResourceState>,
+        order = Order.Number,
+      ) =>
         Arr.flatMap(
           Record.values(
             Arr.groupBy(states, (state) => state.node.key.logicalId),
@@ -78,7 +80,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
                 onNonEmpty: () => {
                   const first = Arr.sort(
                     instances,
-                    Order.mapInput(Order.Number, (state: ResourceState) =>
+                    Order.mapInput(order, (state: ResourceState) =>
                       resourceGeneration(state.node),
                     ),
                   )[0];
@@ -97,6 +99,20 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
                 },
               },
             ),
+        );
+
+      /**
+       * Dependent requests can use a confirmed successor while the stack
+       * retains its predecessor for consumers that still need to move.
+       * Unconfirmed creations have no outputs available for resolution.
+       *
+       * @see ../../../../docs/application/resource-operations.md (Replace a resource)
+       * @see ../../../refs/effect/packages/effect/src/Order.ts (flip)
+       */
+      const dependencyResources = (states: ReadonlyArray<ResourceState>) =>
+        resourcesFromStates(
+          Arr.filter(states, (state) => state._tag !== "Creating"),
+          Order.flip(Order.Number),
         );
 
       /**
@@ -210,10 +226,9 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
       );
 
       /**
-       * The loadResources service method gives request resolution the last
-       * applied instances, including their restored protected outputs. Pending
-       * creation intent becomes available only after creation has completed
-       * and any preceding instance has been released by the composed operation.
+       * The loadResources service method gives callers the currently applied
+       * instances with their protected outputs restored. A replacement keeps
+       * its existing application outputs until the predecessor is removed.
        */
       const loadResources = Effect.fn("ResourceStateStore.loadResources")(
         function* (stack: string) {
@@ -389,6 +404,26 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
             ),
           ),
         );
+      }, changes.withPermits(1));
+
+      /**
+       * A definitive rejection releases only the creation intent for this
+       * generation. A recorded provider identity still requires teardown or
+       * recovery, and the predecessor remains owned by the stack.
+       */
+      const rejectResourceCreation = Effect.fn(
+        "ResourceStateStore.rejectResourceCreation",
+      )(function* (stack: string, node: ResourceNode) {
+        const states = yield* restoreResourceStates(stack);
+        const retained = Arr.filter(
+          states,
+          (state) =>
+            state._tag !== "Creating" ||
+            state.submitted === true ||
+            resourceInstanceKey(state.node) !== resourceInstanceKey(node),
+        );
+
+        yield* persistResourceStates(stack, retained);
       }, changes.withPermits(1));
 
       /**
@@ -572,10 +607,12 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         loadResourceStates,
         loadSnapshot,
         loadResources,
+        dependencyResources,
         saveResourceStates,
         saveResources,
         markResourceStarted,
         recordResourceCreation,
+        rejectResourceCreation,
         markResourceApplied,
         deleteResourceState,
         completeResourceActions,

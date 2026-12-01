@@ -40,7 +40,7 @@ Nomoss generates [declarations for 16 IAM types](../../providers/aws/generated/r
 
 The [VPC policy](../../providers/aws/management/ec2/vpc.ts) creates a VPC, waits for it to become available, and uses the saved VPC ID to read or remove it. The [live VPC case](../../tests/aws/native/ec2/vpc.integration.test.ts) verifies the requested CIDR and confirms removal from AWS and saved state. [Live trace](http://localhost:16686/trace/407ec12b00813a431e3f3cbdbb45df4b)
 
-Pass the VPC declaration as `VpcId` on an [AWSSubnet declaration](../../providers/aws/generated/resources/ec2/subnet.ts) to create the subnet in that VPC. The stack resolves the VPC ID during apply and removes the subnet before it removes the VPC. The [live network case](../../tests/aws/native/ec2/vpc.integration.test.ts) verifies the subnet's VPC and CIDR, changes its public IP assignment setting in place, and confirms both resources are removed.
+Pass the VPC declaration as `VpcId` on an [AWSSubnet declaration](../../providers/aws/generated/resources/ec2/subnet.ts) to create the subnet in that VPC. The stack resolves the VPC ID during apply and removes the subnet before it removes the VPC. The [live network cases](../../tests/aws/native/ec2/vpc.integration.test.ts) verify that changing public IP assignment keeps the subnet ID and that a VPC replacement moves the declared subnet before the old VPC is removed. If EC2 rejects an overlapping subnet range, the applied subnet stays available while the application submits a corrected range.
 
 ## Foundational SDK inventory
 

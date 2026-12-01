@@ -34,17 +34,25 @@ const integrationLayer = resourceStackOperationsLayer.pipe(
  * @see ../../../../docs/application/resource-operations.md (Create a resource)
  */
 const networkDeclaration = Effect.fn("VpcIntegration.networkDeclaration")(
-  function* (mapPublicIp: boolean) {
+  function* ({
+    vpcCidr = "10.78.0.0/16",
+    cidr = "10.78.1.0/24",
+    mapPublicIp = false,
+  }: {
+    vpcCidr?: string;
+    cidr?: string;
+    mapPublicIp?: boolean;
+  } = {}) {
     const vpc = yield* AWSVPC({
       logicalId: "Network",
-      props: { CidrBlock: "10.78.0.0/16" },
+      props: { CidrBlock: vpcCidr },
     });
 
     const subnet = yield* AWSSubnet({
       logicalId: "Subnet",
       props: {
         VpcId: vpc,
-        CidrBlock: "10.78.1.0/24",
+        CidrBlock: cidr,
         MapPublicIpOnLaunch: mapPublicIp,
       },
     });
@@ -144,7 +152,7 @@ it.live(
           ),
       );
 
-      const initial = yield* stacks.Stack(name, networkDeclaration(false));
+      const initial = yield* stacks.Stack(name, networkDeclaration());
 
       const {
         outputs: { vpcId, subnetId },
@@ -161,7 +169,10 @@ it.live(
         [{ VpcId: vpcId, CidrBlock: "10.78.1.0/24" }],
       );
 
-      const revised = yield* stacks.Stack(name, networkDeclaration(true));
+      const revised = yield* stacks.Stack(
+        name,
+        networkDeclaration({ mapPublicIp: true }),
+      );
 
       yield* stacks.apply(revised);
 
@@ -189,6 +200,180 @@ it.live(
     }).pipe(
       Effect.scoped,
       Effect.withSpan("VpcIntegration.manageSubnet"),
+      Effect.provide(integrationLayer),
+    ),
+  180_000,
+);
+
+it.live(
+  "A corrected CIDR replaces the available subnet after EC2 rejects an overlapping range",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const ec2 = yield* makeEC2Client;
+      const random = yield* SecureRandom.SecureRandom;
+      const name = `nomoss-subnet-replace-${yield* random.uuidV4()}`;
+      const empty = yield* stacks.Stack(
+        name,
+        Effect.succeed(() => undefined),
+      );
+
+      yield* Effect.addFinalizer((exit) =>
+        stacks
+          .destroy(empty)
+          .pipe(
+            Effect.when(Effect.succeed(Exit.isFailure(exit))),
+            Effect.orDie,
+            Effect.asVoid,
+          ),
+      );
+
+      const initial = yield* stacks.Stack(name, networkDeclaration());
+
+      const { outputs: original } = yield* stacks.apply(initial);
+
+      const newCidr = "10.78.2.0/24";
+      const revised = yield* stacks.Stack(
+        name,
+        networkDeclaration({ cidr: newCidr }),
+      );
+
+      const { outputs: successor } = yield* stacks.apply(revised);
+      const readNetwork = () =>
+        ec2.describeSubnets({
+          Filters: [{ Name: "vpc-id", Values: [original.vpcId] }],
+        });
+      const afterReplacement = yield* readNetwork();
+
+      assert.notStrictEqual(successor.subnetId, original.subnetId);
+      assert.deepStrictEqual(
+        afterReplacement.Subnets?.map(({ SubnetId, CidrBlock }) => ({
+          SubnetId,
+          CidrBlock,
+        })),
+        [{ SubnetId: successor.subnetId, CidrBlock: newCidr }],
+      );
+
+      // EC2 rejects the overlapping request while the applied subnet
+      // exists. Its rejection must leave the working subnet available.
+      const conflicting = yield* stacks.Stack(
+        name,
+        networkDeclaration({ cidr: "10.78.2.0/25" }),
+      );
+
+      const rejected = yield* stacks.apply(conflicting).pipe(Effect.flip);
+
+      assert.nestedPropertyVal(
+        rejected,
+        "cause.code",
+        "InvalidSubnet.Conflict",
+      );
+
+      const afterConflict = yield* readNetwork();
+
+      assert.deepStrictEqual(
+        afterConflict.Subnets?.map(({ SubnetId, State }) => ({
+          SubnetId,
+          State,
+        })),
+        [{ SubnetId: successor.subnetId, State: "available" }],
+      );
+
+      const correctedCidr = "10.78.3.0/24";
+      const corrected = yield* stacks.Stack(
+        name,
+        networkDeclaration({ cidr: correctedCidr }),
+      );
+
+      const { outputs: replacement } = yield* stacks.apply(corrected);
+      const afterCorrection = yield* readNetwork();
+
+      assert.notStrictEqual(replacement.subnetId, successor.subnetId);
+      assert.deepStrictEqual(
+        afterCorrection.Subnets?.map(({ SubnetId, CidrBlock }) => ({
+          SubnetId,
+          CidrBlock,
+        })),
+        [{ SubnetId: replacement.subnetId, CidrBlock: correctedCidr }],
+      );
+
+      yield* stacks.destroy(empty);
+
+      const removed = yield* readNetwork();
+
+      assert.isEmpty(removed.Subnets ?? []);
+    }).pipe(
+      Effect.scoped,
+      Effect.withSpan("VpcIntegration.replaceSubnet"),
+      Effect.provide(integrationLayer),
+    ),
+  180_000,
+);
+
+it.live(
+  "Replacing a VPC moves its declared subnet before removing the previous VPC",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const ec2 = yield* makeEC2Client;
+      const random = yield* SecureRandom.SecureRandom;
+      const name = `nomoss-vpc-replace-${yield* random.uuidV4()}`;
+      const empty = yield* stacks.Stack(
+        name,
+        Effect.succeed(() => undefined),
+      );
+
+      yield* Effect.addFinalizer((exit) =>
+        stacks
+          .destroy(empty)
+          .pipe(
+            Effect.when(Effect.succeed(Exit.isFailure(exit))),
+            Effect.orDie,
+            Effect.asVoid,
+          ),
+      );
+
+      const initial = yield* stacks.Stack(name, networkDeclaration());
+
+      const { outputs: original } = yield* stacks.apply(initial);
+
+      // EC2 refuses to remove the previous VPC while its subnet exists.
+      // The subnet must use the successor VPC before the old network retires.
+      const revised = yield* stacks.Stack(
+        name,
+        networkDeclaration({ vpcCidr: "10.79.0.0/16", cidr: "10.79.1.0/24" }),
+      );
+
+      const { outputs: successor } = yield* stacks.apply(revised);
+      const { Subnets } = yield* ec2.describeSubnets({
+        Filters: [
+          {
+            Name: "subnet-id",
+            Values: [original.subnetId, successor.subnetId],
+          },
+        ],
+      });
+      const { Vpcs } = yield* ec2.describeVpcs({
+        Filters: [
+          { Name: "vpc-id", Values: [original.vpcId, successor.vpcId] },
+        ],
+      });
+
+      assert.notStrictEqual(successor.vpcId, original.vpcId);
+      assert.notStrictEqual(successor.subnetId, original.subnetId);
+      assert.deepStrictEqual(
+        Vpcs?.map(({ VpcId }) => VpcId),
+        [successor.vpcId],
+      );
+      assert.deepStrictEqual(
+        Subnets?.map(({ VpcId, SubnetId }) => ({ VpcId, SubnetId })),
+        [{ VpcId: successor.vpcId, SubnetId: successor.subnetId }],
+      );
+
+      yield* stacks.destroy(empty);
+    }).pipe(
+      Effect.scoped,
+      Effect.withSpan("VpcIntegration.replaceNetwork"),
       Effect.provide(integrationLayer),
     ),
   180_000,

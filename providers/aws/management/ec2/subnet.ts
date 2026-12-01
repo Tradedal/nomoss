@@ -60,6 +60,17 @@ const missingSubnet = Schema.is(
     code: Schema.Literal("InvalidSubnetID.NotFound"),
   }),
 );
+
+/**
+ * EC2 rejects an overlapping CIDR before it assigns a subnet ID. That
+ * request can be replaced with a corrected CIDR after the rejection.
+ */
+const subnetCidrConflict = Schema.is(
+  Schema.TaggedStruct("AwsServiceError", {
+    operation: Schema.Literal("CreateSubnet"),
+    code: Schema.Literal("InvalidSubnet.Conflict"),
+  }),
+);
 const timeout = "2 minutes";
 
 /** The activeIpv6 helper leaves released associations out of subnet outputs and update decisions. */
@@ -511,6 +522,7 @@ export const makeSubnetManagement = Effect.gen(function* () {
     ResourceLifecycle.commands({
       Create: lifecycle.create(submit, {
         checkpoint: observation,
+        definitiveRejection: subnetCidrConflict,
         matches: (_, { subnet }) => subnet.State === "available",
         configure: (node, observed) =>
           prepare(node).pipe(

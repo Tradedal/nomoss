@@ -328,9 +328,11 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
        * The create operation waits for the provider to report the required
        * configuration before returning outputs. A checkpoint schema
        * must be able to read the saved create result because a retry can
-       * confirm that result without creating another instance. Registrations
-       * that choose rollback use the create response to remove an instance
-       * after failed or interrupted confirmation.
+       * confirm that result without creating another instance. A checkpoint
+       * registration can identify request failures that guarantee no
+       * instance was created so the caller can correct the declaration.
+       * A rollback registration can use the create response to remove an
+       * instance after failed or interrupted confirmation.
        *
        * @see ../../../docs/application/resource-operations.md (Create a resource)
        * @see ../../../node_modules/effect/src/Effect.ts (acquireUseRelease)
@@ -359,12 +361,14 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
         } & (
           | {
               readonly checkpoint?: never;
+              readonly definitiveRejection?: never;
               readonly rollback?: (command: {
                 readonly node: ResourceNode;
               }) => Effect.Effect<unknown, RollbackFailure, RollbackServices>;
             }
           | {
               readonly checkpoint: Schema.Schema<Outputs>;
+              readonly definitiveRejection?: (failure: E) => boolean;
               readonly rollback?: never;
             }
         ) = {},
@@ -379,6 +383,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
             configure,
             rollback,
             checkpoint,
+            definitiveRejection = Fn.constFalse,
           } = options;
 
           const creation = yield* ResourceCommandCreation;
@@ -420,7 +425,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
                 ({
                   checkpoint,
                   creation: {
-                    value: { submitted, record },
+                    value: { submitted, record, reject },
                   },
                 }) =>
                   Option.match(submitted, {
@@ -429,6 +434,13 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
                     onNone: () =>
                       Effect.uninterruptibleMask((restore) =>
                         restore(request(node)).pipe(
+                          Effect.tapError((failure) =>
+                            reject().pipe(
+                              Effect.when(
+                                Effect.succeed(definitiveRejection(failure)),
+                              ),
+                            ),
+                          ),
                           Effect.tap((outputs) =>
                             model
                               .withOutputs(node, persisted(outputs))

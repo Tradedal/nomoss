@@ -239,12 +239,11 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
 
           yield* stateStore.markResourceStarted(stackName, action);
 
-          const { resources, states } =
-            yield* stateStore.loadSnapshot(stackName);
+          const states = yield* stateStore.loadResourceStates(stackName);
 
           const resolvedAction: ResourceOperation = yield* resolveAction(
             graph,
-            resources,
+            stateStore.dependencyResources(states),
             action,
           ).pipe(
             Effect.tapErrorTag(
@@ -298,6 +297,8 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             submitted,
             record: (node: ResourceNode) =>
               stateStore.recordResourceCreation(stackName, node),
+            reject: () =>
+              stateStore.rejectResourceCreation(stackName, resolvedAction.node),
           });
 
           yield* Effect.annotateCurrentSpan({
@@ -525,9 +526,13 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                   ),
                 );
 
-                yield* stateStore.loadResources(stackName).pipe(
-                  Effect.flatMap((resources) =>
-                    resolveAction(graph, resources, operation),
+                yield* stateStore.loadResourceStates(stackName).pipe(
+                  Effect.flatMap((states) =>
+                    resolveAction(
+                      graph,
+                      stateStore.dependencyResources(states),
+                      operation,
+                    ),
                   ),
                   Effect.filterOrFail(
                     (requested) =>
@@ -572,6 +577,24 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
       );
 
       /**
+       * The replacementRetirement helper selects the reviewed removal that
+       * must wait for dependent requests to use the successor. A resource
+       * that must release a provider constraint before creation keeps that
+       * removal within its forward action.
+       */
+      const replacementRetirement = (action: PlanActionValue) =>
+        Match.value(action).pipe(
+          Match.tag("Replace", ({ node, operations }) =>
+            Arr.findFirst(operations, PlanAction.$is("Destroy")).pipe(
+              Option.filter(
+                () => node.schema.replacement?.order === "createBeforeDestroy",
+              ),
+            ),
+          ),
+          Match.orElse(() => Option.none()),
+        );
+
+      /**
        * The executePlannedAction service method retains the current instance
        * when refreshed dependency values leave its request unchanged. Once a
        * successor has saved progress, execution completes the reviewed remaining
@@ -594,7 +617,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
 
                 const requested = yield* resolveAction(
                   graph,
-                  before.resources,
+                  stateStore.dependencyResources(before.states),
                   PlanAction.Create({ node: replacement.node }),
                 );
 
@@ -612,8 +635,16 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                   ),
                 )(requested.node);
 
+                const retirement = replacementRetirement(replacement);
                 const operations = Arr.map(
-                  replacement.operations,
+                  Arr.filter(
+                    replacement.operations,
+                    (operation) =>
+                      !Option.exists(
+                        retirement,
+                        (deferred) => deferred === operation,
+                      ),
+                  ),
                   (operation) =>
                     Match.value(operation).pipe(
                       Match.tag("Create", () =>
@@ -639,7 +670,8 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                   Match.orElse(() => replacement.node),
                 );
 
-                const resources = yield* stateStore.loadResources(stackName);
+                const states = yield* stateStore.loadResourceStates(stackName);
+                const resources = stateStore.dependencyResources(states);
 
                 const applied = yield* Arr.findFirst(
                   resources,
@@ -811,7 +843,11 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
               onEmpty: () => Effect.succeed(preparedNode),
               onNonEmpty: (dependencies) =>
                 outputResolver
-                  .resolveNode(preparedNode, state.resources, dependencies)
+                  .resolveNode(
+                    preparedNode,
+                    stateStore.dependencyResources(state.states),
+                    dependencies,
+                  )
                   .pipe(
                     Effect.catchTag("ResourceOutputResolutionMissing", () =>
                       Effect.succeed(preparedNode),
@@ -1094,6 +1130,33 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
 
           const appliedResources = new Map(
             Arr.map(appliedNodes, (node) => [node.key.logicalId, node]),
+          );
+
+          // Forward batches made confirmed successor outputs available
+          // to consumers. Retire replaced instances in reverse dependency
+          // order, so an old consumer releases the source it still uses.
+          const retirements = Arr.getSomes(
+            Arr.map(Arr.reverse(Arr.flatten(plan.createOrUpdate)), (action) =>
+              replacementRetirement(action).pipe(
+                Option.filter(() =>
+                  Option.fromUndefinedOr(
+                    appliedResources.get(action.node.key.logicalId),
+                  ).pipe(
+                    Option.exists(
+                      (applied) =>
+                        resourceInstanceKey(applied) ===
+                        resourceInstanceKey(action.node),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+
+          yield* Effect.forEach(
+            retirements,
+            (action) => executePlannedAction(desired, stackName, action),
+            { discard: true },
           );
 
           const desiredResources = stateStore.resourcesFromGraph(desired);
