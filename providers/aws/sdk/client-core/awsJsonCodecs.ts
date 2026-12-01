@@ -9,6 +9,16 @@ export {
 } from "./awsHttpContract.js";
 
 /**
+ * CloudTrail tag keys can contain multibyte characters. This check applies
+ * the modeled code point limit alongside each field's own pattern and
+ * minimum length.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/spec/constraint-traits.rst (length trait)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (isMaxCodePoints)
+ */
+export const max128CodePoints = Schema.isMaxCodePoints(128);
+
+/**
  * The awsJsonRpcEmptyOutput schema factory lets a caller treat an empty body
  * and a JSON object as the same successful result for an operation with no
  * modeled output. The caller receives void in either case.

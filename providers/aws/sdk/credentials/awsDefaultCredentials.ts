@@ -18,7 +18,7 @@ import {
   Struct,
 } from "effect";
 import { Digest } from "effect/crypto";
-import { credentialSessionTtl } from "./awsCredentialSession.js";
+import { credentialSessionTtl } from "../client-core/awsCredentialSession.js";
 import {
   AwsIdentityCenter,
   IdentityCenterProfile,

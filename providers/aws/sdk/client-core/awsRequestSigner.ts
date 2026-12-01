@@ -18,6 +18,7 @@ import type { AwsCredentials } from "./awsClientConfig.js";
 
 export interface AwsSigningContext {
   readonly credentials: AwsCredentials;
+  readonly authScheme?: "sigv4-s3express";
   readonly region: string;
   readonly signingName: string;
   readonly disableDoubleEncoding?: boolean;
@@ -224,9 +225,15 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
           const sessionToken = Option.fromUndefinedOr(
             context.credentials.sessionToken,
           );
+          const tokenHeader = Match.value(context.authScheme).pipe(
+            Match.when("sigv4-s3express", () => "x-amz-s3session-token"),
+            Match.when(undefined, () => "x-amz-security-token"),
+            Match.exhaustive,
+          );
 
           const prepared = request.pipe(
             HttpClientRequest.removeHeader("x-amz-security-token"),
+            HttpClientRequest.removeHeader("x-amz-s3session-token"),
             HttpClientRequest.setHeaders({
               host: url.host,
               "x-amz-date": timestamp,
@@ -236,11 +243,7 @@ export class AwsRequestSigner extends Context.Service<AwsRequestSigner>()(
               Option.match(sessionToken, {
                 onNone: () => request,
                 onSome: (token) =>
-                  HttpClientRequest.setHeader(
-                    request,
-                    "x-amz-security-token",
-                    token,
-                  ),
+                  HttpClientRequest.setHeader(request, tokenHeader, token),
               }),
           );
 

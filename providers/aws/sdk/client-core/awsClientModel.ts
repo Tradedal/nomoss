@@ -30,6 +30,7 @@ const AwsCompiledRoute = Schema.Struct({
   headers: Schema.optionalKey(
     Schema.Record(Schema.String, Schema.Array(Schema.String)),
   ),
+  authScheme: Schema.optionalKey(Schema.Literal("sigv4-s3express")),
   signingName: Schema.optionalKey(Schema.NonEmptyString),
   signingRegion: Schema.optionalKey(Schema.NonEmptyString),
   disableDoubleEncoding: Schema.optionalKey(Schema.Boolean),
@@ -42,6 +43,7 @@ const AwsRouteTable = Schema.Record(
   Schema.String,
   Schema.Array(AwsCompiledRoute),
 );
+export type AwsRouteTable = typeof AwsRouteTable.Type;
 
 /**
  * The AwsArnRoutes schema lets callers select a route by the modeled ARN

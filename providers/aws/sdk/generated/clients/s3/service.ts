@@ -49,9 +49,6 @@ export const s3Service: AwsServiceDefinition = {
         "SelectObjectContent",
         "UpdateObjectEncryption",
         "UploadPart",
-        "CopyObject",
-        "CreateSession",
-        "UploadPartCopy",
       ],
       routes: {
         _tag: "Bucket",
@@ -222,10 +219,871 @@ export const s3Service: AwsServiceDefinition = {
           ],
         },
         directory: {
-          standard: [],
-          fips: [],
-          dualStack: [],
-          fipsDualStack: [],
+          standard: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{member}.s3express-{zone}.{region}.amazonaws.com",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://{member}.s3express-{zone}.{region}.amazonaws.com.cn",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://{member}.s3express-{zone}.{region}.c2s.ic.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://{member}.s3express-{zone}.{region}.sc2s.sgov.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{member}.s3express-{zone}.{region}.csp.hci.ic.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{member}.s3express-{zone}.{region}.amazonaws.eu",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+          ],
+          fips: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.amazonaws.com",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.c2s.ic.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.sc2s.sgov.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.csp.hci.ic.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.amazonaws.eu",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+          ],
+          dualStack: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.amazonaws.com",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.amazonaws.com.cn",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.c2s.ic.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.sc2s.sgov.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.csp.hci.ic.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.amazonaws.eu",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+          ],
+          fipsDualStack: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.amazonaws.com",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.c2s.ic.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.sc2s.sgov.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.csp.hci.ic.gov",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.amazonaws.eu",
+              authScheme: "sigv4-s3express",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+          ],
+          custom: [],
+        },
+        arns: [
+          {
+            service: "s3",
+            resource: ["accesspoint", "{accessPoint}"],
+            regional: {
+              standard: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.amazonaws.com",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-cn"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.amazonaws.com.cn",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.c2s.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.sc2s.sgov.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.csp.hci.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-eusc"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.amazonaws.eu",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              fips: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.amazonaws.com",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.c2s.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.sc2s.sgov.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.csp.hci.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-eusc"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.amazonaws.eu",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              dualStack: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.amazonaws.com",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-cn"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.amazonaws.com.cn",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.c2s.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.sc2s.sgov.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.csp.hci.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-eusc"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.amazonaws.eu",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              fipsDualStack: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.amazonaws.com",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.c2s.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.sc2s.sgov.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.csp.hci.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-eusc"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.amazonaws.eu",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              custom: [
+                {
+                  locations: [
+                    "aws",
+                    "aws-us-gov",
+                    "aws-cn",
+                    "aws-iso",
+                    "aws-iso-b",
+                    "aws-iso-f",
+                    "aws-eusc",
+                  ],
+                  url: "{url}",
+                  disableDoubleEncoding: true,
+                  hostPrefix: "{accessPoint}-{account}.",
+                },
+              ],
+            },
+            crossRegion: {
+              standard: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.amazonaws.com",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-cn"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.amazonaws.com.cn",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.c2s.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.sc2s.sgov.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.{region}.csp.hci.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              fips: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.amazonaws.com",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.c2s.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.sc2s.sgov.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.{region}.csp.hci.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              dualStack: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.amazonaws.com",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-cn"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.amazonaws.com.cn",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.c2s.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.sc2s.sgov.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint.dualstack.{region}.csp.hci.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              fipsDualStack: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.amazonaws.com",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.c2s.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.sc2s.sgov.gov",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.s3-accesspoint-fips.dualstack.{region}.csp.hci.ic.gov",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              custom: [
+                {
+                  locations: [
+                    "aws",
+                    "aws-us-gov",
+                    "aws-cn",
+                    "aws-iso",
+                    "aws-iso-b",
+                    "aws-iso-f",
+                  ],
+                  url: "{url}",
+                  disableDoubleEncoding: true,
+                  hostPrefix: "{accessPoint}-{account}.",
+                },
+              ],
+            },
+            crossRegionDisabled: {
+              standard: [],
+              fips: [],
+              dualStack: [],
+              fipsDualStack: [],
+              custom: [],
+            },
+          },
+          {
+            service: "s3-outposts",
+            resource: ["outpost", "{outpost}", "accesspoint", "{accessPoint}"],
+            regional: {
+              standard: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.amazonaws.com",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-cn"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.amazonaws.com.cn",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.c2s.ic.gov",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.sc2s.sgov.gov",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.csp.hci.ic.gov",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-eusc"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.amazonaws.eu",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              fips: [],
+              dualStack: [],
+              fipsDualStack: [],
+              custom: [
+                {
+                  locations: [
+                    "aws",
+                    "aws-us-gov",
+                    "aws-cn",
+                    "aws-iso",
+                    "aws-iso-b",
+                    "aws-iso-f",
+                    "aws-eusc",
+                  ],
+                  url: "{url}",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                  hostPrefix: "{accessPoint}-{account}.{outpost}.",
+                },
+              ],
+            },
+            crossRegion: {
+              standard: [
+                {
+                  locations: ["aws", "aws-us-gov"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.amazonaws.com",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-cn"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.amazonaws.com.cn",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.c2s.ic.gov",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-b"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.sc2s.sgov.gov",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+                {
+                  locations: ["aws-iso-f"],
+                  url: "https://{accessPoint}-{account}.{outpost}.s3-outposts.{region}.csp.hci.ic.gov",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                },
+              ],
+              fips: [],
+              dualStack: [],
+              fipsDualStack: [],
+              custom: [
+                {
+                  locations: [
+                    "aws",
+                    "aws-us-gov",
+                    "aws-cn",
+                    "aws-iso",
+                    "aws-iso-b",
+                    "aws-iso-f",
+                  ],
+                  url: "{url}",
+                  signingName: "s3-outposts",
+                  disableDoubleEncoding: true,
+                  hostPrefix: "{accessPoint}-{account}.{outpost}.",
+                },
+              ],
+            },
+            crossRegionDisabled: {
+              standard: [],
+              fips: [],
+              dualStack: [],
+              fipsDualStack: [],
+              custom: [],
+            },
+          },
+        ],
+      },
+    },
+    {
+      operations: ["CopyObject", "CreateSession", "UploadPartCopy"],
+      routes: {
+        _tag: "Bucket",
+        member: "Bucket",
+        general: {
+          standard: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://s3.{region}.amazonaws.com",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-global"],
+              url: "https://s3.amazonaws.com",
+              signingRegion: "us-east-1",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://s3.{region}.amazonaws.com.cn",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://s3.{region}.c2s.ic.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://s3.{region}.sc2s.sgov.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://s3.{region}.csp.hci.ic.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://s3.{region}.amazonaws.eu",
+              disableDoubleEncoding: true,
+            },
+          ],
+          fips: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://s3-fips.{region}.amazonaws.com",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-global"],
+              url: "https://s3-fips.us-east-1.amazonaws.com",
+              signingRegion: "us-east-1",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://s3-fips.{region}.c2s.ic.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://s3-fips.{region}.sc2s.sgov.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://s3-fips.{region}.csp.hci.ic.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://s3-fips.{region}.amazonaws.eu",
+              disableDoubleEncoding: true,
+            },
+          ],
+          dualStack: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://s3.dualstack.{region}.amazonaws.com",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-global"],
+              url: "https://s3.dualstack.us-east-1.amazonaws.com",
+              signingRegion: "us-east-1",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://s3.dualstack.{region}.amazonaws.com.cn",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://s3.dualstack.{region}.c2s.ic.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://s3.dualstack.{region}.sc2s.sgov.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://s3.dualstack.{region}.csp.hci.ic.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://s3.dualstack.{region}.amazonaws.eu",
+              disableDoubleEncoding: true,
+            },
+          ],
+          fipsDualStack: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://s3-fips.dualstack.{region}.amazonaws.com",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-global"],
+              url: "https://s3-fips.dualstack.us-east-1.amazonaws.com",
+              signingRegion: "us-east-1",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://s3-fips.dualstack.{region}.c2s.ic.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://s3-fips.dualstack.{region}.sc2s.sgov.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://s3-fips.dualstack.{region}.csp.hci.ic.gov",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://s3-fips.dualstack.{region}.amazonaws.eu",
+              disableDoubleEncoding: true,
+            },
+          ],
+          custom: [
+            {
+              locations: [
+                "aws",
+                "aws-us-gov",
+                "aws-cn",
+                "aws-iso",
+                "aws-iso-b",
+                "aws-iso-f",
+                "aws-eusc",
+              ],
+              url: "{url}",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-global"],
+              url: "{url}",
+              signingRegion: "us-east-1",
+              disableDoubleEncoding: true,
+            },
+          ],
+        },
+        directory: {
+          standard: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{member}.s3express-{zone}.{region}.amazonaws.com",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://{member}.s3express-{zone}.{region}.amazonaws.com.cn",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://{member}.s3express-{zone}.{region}.c2s.ic.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://{member}.s3express-{zone}.{region}.sc2s.sgov.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{member}.s3express-{zone}.{region}.csp.hci.ic.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{member}.s3express-{zone}.{region}.amazonaws.eu",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+          ],
+          fips: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.amazonaws.com",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.c2s.ic.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.sc2s.sgov.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.csp.hci.ic.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{member}.s3express-fips-{zone}.{region}.amazonaws.eu",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+          ],
+          dualStack: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.amazonaws.com",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-cn"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.amazonaws.com.cn",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.c2s.ic.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.sc2s.sgov.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.csp.hci.ic.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{member}.s3express-{zone}.dualstack.{region}.amazonaws.eu",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+          ],
+          fipsDualStack: [
+            {
+              locations: ["aws", "aws-us-gov"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.amazonaws.com",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.c2s.ic.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-b"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.sc2s.sgov.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-iso-f"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.csp.hci.ic.gov",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+            {
+              locations: ["aws-eusc"],
+              url: "https://{member}.s3express-fips-{zone}.dualstack.{region}.amazonaws.eu",
+              signingName: "s3express",
+              disableDoubleEncoding: true,
+            },
+          ],
           custom: [],
         },
         arns: [

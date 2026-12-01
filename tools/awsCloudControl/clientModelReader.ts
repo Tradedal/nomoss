@@ -9,6 +9,7 @@ import {
   Match,
   MutableHashMap,
   Option,
+  Predicate,
   Record,
   Result,
   Schema,
@@ -66,6 +67,82 @@ const SmithyStringEnum = Schema.Struct({
 const decodeSmithyStringEnum = Schema.decodeUnknownOption(SmithyStringEnum, {
   onExcessProperty: "error",
 });
+
+const Max128CodePoints = Schema.Struct({
+  id: Schema.Literal(SchemaRepresentation.isMaxCodePointsReviver.id),
+  payload: Schema.Struct({ maxCodePoints: Schema.Literal(128) }),
+});
+const isMax128CodePoints = Schema.is(Max128CodePoints);
+const isMax128Filter = Schema.is(
+  Schema.TaggedStruct("Filter", {
+    annotations: Schema.Struct({ representation: Max128CodePoints }),
+  }),
+);
+const hasMax128CodePoints = Predicate.compose(
+  Predicate.isNotUndefined<SchemaAST.Checks | undefined>,
+  (checks) => Arr.some(checks, isMax128Filter),
+);
+
+/**
+ * A map key can have the same length check as a named string shape. The
+ * reference policy gives Effect a definition for that anonymous key while
+ * retaining every identifier the model already assigned.
+ *
+ * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (ReferencePolicy)
+ */
+const jsonReferencePolicy: SchemaRepresentation.ReferencePolicy = (candidate) =>
+  Match.value(candidate).pipe(
+    Match.when({ identifier: Match.string }, ({ identifier }) => identifier),
+    Match.when(
+      { ast: { _tag: "String", checks: hasMax128CodePoints } },
+      () => "_StringMax128",
+    ),
+    Match.orElse(() => undefined),
+  );
+
+const max128Expected = Schema.isMaxCodePoints(128).annotations?.expected;
+const max128Code = () => ({
+  runtime: "max128CodePoints",
+  importDeclarations: [
+    'import { max128CodePoints } from "@nomoss/aws/json-codecs"',
+  ],
+});
+
+/**
+ * Only the built-in maximum check is shared. A field's own annotations,
+ * minimum length, and pattern continue to apply to its values.
+ *
+ * @see ../../refs/smithy/docs/source-2.0/spec/constraint-traits.rst (length trait)
+ * @see ../../node_modules/effect/src/Codegen.ts (Module.addSchemas and filter toCode)
+ */
+const shareJsonStringChecks = (schema: SchemaRepresentation.Representation) =>
+  Match.value(schema).pipe(
+    Match.tag("String", (string) =>
+      Struct.assign(string, {
+        checks: Arr.map(string.checks, (check) =>
+          Match.value(check).pipe(
+            Match.when(
+              { _tag: "Filter", representation: isMax128CodePoints },
+              (check) => {
+                const annotations = Match.value(check.annotations).pipe(
+                  Match.when({ expected: max128Expected }, (annotations) =>
+                    Struct.omit(annotations, ["expected"]),
+                  ),
+                  Match.orElse((annotations) => annotations),
+                );
+
+                return Struct.assign(check, {
+                  annotations: { ...annotations, toCode: max128Code },
+                });
+              },
+            ),
+            Match.orElse((check) => check),
+          ),
+        ),
+      }),
+    ),
+    Match.orElse((schema) => schema),
+  );
 
 const streamingBody = { upload: "AwsUploadBody", download: "AwsDownloadBody" };
 type XmlMembers = typeof AwsXmlMembers.Type;
@@ -580,6 +657,9 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               const traits = memberTraits(name) ?? {};
 
               return Match.value(protocol).pipe(
+                Match.when(Match.is("awsJson1_0", "awsJson1_1"), () =>
+                  shareJsonStringChecks(schema),
+                ),
                 Match.when("restJson1", () =>
                   Record.get(restJsonBlobs, name).pipe(
                     Option.map((key) =>
@@ -675,9 +755,17 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   >(),
                 }),
                 onNonEmpty: (roots) => {
+                  const referencePolicy = Match.value(protocol).pipe(
+                    Match.when(
+                      Match.is("awsJson1_0", "awsJson1_1"),
+                      () => jsonReferencePolicy,
+                    ),
+                    Match.orElse(() => undefined),
+                  );
                   const { representations, references } =
                     SchemaRepresentation.toRepresentations(
                       Arr.map(roots, (root) => importedRoots[root]),
+                      { referencePolicy },
                     );
 
                   return {

@@ -1,5 +1,7 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
+import { max128CodePoints } from "@nomoss/aws/json-codecs";
 import { Schema } from "effect";
 
 export type ResourceTypeForTagging =
@@ -34,11 +36,7 @@ export const _String2qejpkgoc2jon = Schema.String.check(
     expected: "a value with a length of at least 1",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
@@ -226,11 +224,7 @@ export const _String2945j8q01e6f7 = Schema.String.check(
     expected: "a value with a length of at least 1",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
       expected: "a string matching the RegExp ^(?!\\s*$).+$",
@@ -1315,11 +1309,7 @@ export const _String22ugef22ugagu = Schema.String.check(
     expected: "a string with at least 0 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}\\p{P}\\p{M}]*)$", "u"),
@@ -1474,11 +1464,7 @@ export const _String2avf9gde333cz = Schema.String.check(
     expected: "a string with at least 0 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{1,128}$", "u"),
@@ -1756,12 +1742,7 @@ export const _String2hxd0o9c7m80u = Schema.String.check(
   Schema.isMinCodePoints(0).annotate({
     expected: "a string with at least 0 code points",
   }),
-).check(
-  Schema.isMaxCodePoints(128).annotate({
-    expected: "a string with at most 128 code points",
-    identifier: "_String2hxd0o9c7m80u",
-  }),
-);
+).check(max128CodePoints.annotate({ identifier: "_String2hxd0o9c7m80u" }));
 
 export type DocumentDescription = {
   readonly Sha1?: string;
@@ -1896,11 +1877,7 @@ export const _String2nx6xg2xzc1zu = Schema.String.check(
     expected: "a string with at least 3 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^[a-zA-Z0-9_\\-.]{3,128}$", "u"),
@@ -1920,12 +1897,7 @@ export const _String20m4c9l9ycc12 = Schema.String.annotate({
       expected: "a value with a length of at least 1",
     }),
   )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-      identifier: "_String20m4c9l9ycc12",
-    }),
-  );
+  .check(max128CodePoints.annotate({ identifier: "_String20m4c9l9ycc12" }));
 
 export type _String2929ogn0ivgec = string;
 
@@ -1980,6 +1952,20 @@ export const _String2rfhqxruigftz = Schema.String.check(
     }),
   );
 
+export type _StringMax128 = string;
+
+export const _StringMax128 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(max128CodePoints)
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
+      expected: "a string matching the RegExp ^(?!\\s*$).+$",
+    }),
+  );
+
 export type _String2lhyat1fsp5a0 = string;
 
 export const _String2lhyat1fsp5a0 = Schema.String.check(
@@ -2014,23 +2000,7 @@ export const OpsItemOperationalData = Schema.Record(
   Schema.String,
   OpsItemDataValue,
 ).check(
-  Schema.isPropertyNames(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^(?!\\s*$).+$", "u")).annotate({
-          expected: "a string matching the RegExp ^(?!\\s*$).+$",
-        }),
-      ),
-  ).annotate({
+  Schema.isPropertyNames(_StringMax128).annotate({
     expected: "an object with property names matching the schema",
     identifier: "OpsItemOperationalData",
   }),
@@ -2448,12 +2418,7 @@ export const _String2b51q9tud948o = Schema.String.check(
   Schema.isMinLength(1).annotate({
     expected: "a value with a length of at least 1",
   }),
-).check(
-  Schema.isMaxCodePoints(128).annotate({
-    expected: "a string with at most 128 code points",
-    identifier: "_String2b51q9tud948o",
-  }),
-);
+).check(max128CodePoints.annotate({ identifier: "_String2b51q9tud948o" }));
 
 export type _String27nq2a7372cnb = string;
 
@@ -2508,11 +2473,7 @@ export const _String2t5qlhd4jl9a4 = Schema.String.check(
     expected: "a string with at least 20 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^[a-zA-Z0-9_\\-:/]{20,128}$", "u"),
@@ -2595,11 +2556,7 @@ export const _String2e8ciqzzg6t8g = Schema.String.check(
     expected: "a value with a length of at least 1",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u"),
@@ -4060,11 +4017,7 @@ export const _String2o6pzobyswbk7 = Schema.String.check(
     expected: "a string with at least 0 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9:_-]*$", "u")).annotate({
       expected: "a string matching the RegExp ^[a-zA-Z0-9:_-]*$",
@@ -4092,11 +4045,7 @@ export const _String2l0c4zv6o1w37 = Schema.String.check(
     expected: "a value with a length of at least 1",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(new globalThis.RegExp("^.{1,128}$", "u")).annotate({
       expected: "a string matching the RegExp ^.{1,128}$",

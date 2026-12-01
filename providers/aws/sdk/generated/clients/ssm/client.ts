@@ -3,428 +3,7 @@ import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
 import { HttpApiSchema } from "effect/http-api";
-import {
-  AccessDeniedException,
-  AddTagsToResourceRequest,
-  AlreadyExistsException,
-  AssociatedInstances,
-  AssociateOpsItemRelatedItemRequest,
-  AssociateOpsItemRelatedItemResponse,
-  AssociationAlreadyExists,
-  AssociationDoesNotExist,
-  AssociationExecutionDoesNotExist,
-  AssociationLimitExceeded,
-  AssociationVersionLimitExceeded,
-  AutomationDefinitionNotApprovedException,
-  AutomationDefinitionNotFoundException,
-  AutomationDefinitionVersionNotFoundException,
-  AutomationExecutionLimitExceededException,
-  AutomationExecutionNotFoundException,
-  AutomationStepNotFoundException,
-  CancelCommandRequest,
-  CancelMaintenanceWindowExecutionRequest,
-  CancelMaintenanceWindowExecutionResult,
-  ComplianceTypeCountLimitExceededException,
-  ConflictException,
-  CreateActivationRequest,
-  CreateActivationResult,
-  CreateAssociationBatchRequest,
-  CreateAssociationBatchResult,
-  CreateAssociationRequest,
-  CreateAssociationResult,
-  CreateCloudConnectorRequest,
-  CreateCloudConnectorResult,
-  CreateDocumentRequest,
-  CreateDocumentResult,
-  CreateMaintenanceWindowRequest,
-  CreateMaintenanceWindowResult,
-  CreateOpsItemRequest,
-  CreateOpsItemResponse,
-  CreateOpsMetadataRequest,
-  CreateOpsMetadataResult,
-  CreatePatchBaselineRequest,
-  CreatePatchBaselineResult,
-  CreateResourceDataSyncRequest,
-  CustomSchemaCountLimitExceededException,
-  DeleteActivationRequest,
-  DeleteAssociationRequest,
-  DeleteCloudConnectorRequest,
-  DeleteCloudConnectorResult,
-  DeleteDocumentRequest,
-  DeleteInventoryRequest,
-  DeleteInventoryResult,
-  DeleteMaintenanceWindowRequest,
-  DeleteMaintenanceWindowResult,
-  DeleteOpsItemRequest,
-  DeleteOpsMetadataRequest,
-  DeleteParameterRequest,
-  DeleteParametersRequest,
-  DeleteParametersResult,
-  DeletePatchBaselineRequest,
-  DeletePatchBaselineResult,
-  DeleteResourceDataSyncRequest,
-  DeleteResourcePolicyRequest,
-  DeregisterManagedInstanceRequest,
-  DeregisterPatchBaselineForPatchGroupRequest,
-  DeregisterPatchBaselineForPatchGroupResult,
-  DeregisterTargetFromMaintenanceWindowRequest,
-  DeregisterTargetFromMaintenanceWindowResult,
-  DeregisterTaskFromMaintenanceWindowRequest,
-  DeregisterTaskFromMaintenanceWindowResult,
-  DescribeActivationsRequest,
-  DescribeActivationsResult,
-  DescribeAssociationExecutionsRequest,
-  DescribeAssociationExecutionsResult,
-  DescribeAssociationExecutionTargetsRequest,
-  DescribeAssociationExecutionTargetsResult,
-  DescribeAssociationRequest,
-  DescribeAssociationResult,
-  DescribeAutomationExecutionsRequest,
-  DescribeAutomationExecutionsResult,
-  DescribeAutomationStepExecutionsRequest,
-  DescribeAutomationStepExecutionsResult,
-  DescribeAvailablePatchesRequest,
-  DescribeAvailablePatchesResult,
-  DescribeDocumentPermissionRequest,
-  DescribeDocumentPermissionResponse,
-  DescribeDocumentRequest,
-  DescribeDocumentResult,
-  DescribeEffectiveInstanceAssociationsRequest,
-  DescribeEffectiveInstanceAssociationsResult,
-  DescribeEffectivePatchesForPatchBaselineRequest,
-  DescribeEffectivePatchesForPatchBaselineResult,
-  DescribeInstanceAssociationsStatusRequest,
-  DescribeInstanceAssociationsStatusResult,
-  DescribeInstanceInformationRequest,
-  DescribeInstanceInformationResult,
-  DescribeInstancePatchesRequest,
-  DescribeInstancePatchesResult,
-  DescribeInstancePatchStatesForPatchGroupRequest,
-  DescribeInstancePatchStatesForPatchGroupResult,
-  DescribeInstancePatchStatesRequest,
-  DescribeInstancePatchStatesResult,
-  DescribeInstancePropertiesRequest,
-  DescribeInstancePropertiesResult,
-  DescribeInventoryDeletionsRequest,
-  DescribeInventoryDeletionsResult,
-  DescribeMaintenanceWindowExecutionsRequest,
-  DescribeMaintenanceWindowExecutionsResult,
-  DescribeMaintenanceWindowExecutionTaskInvocationsRequest,
-  DescribeMaintenanceWindowExecutionTaskInvocationsResult,
-  DescribeMaintenanceWindowExecutionTasksRequest,
-  DescribeMaintenanceWindowExecutionTasksResult,
-  DescribeMaintenanceWindowScheduleRequest,
-  DescribeMaintenanceWindowScheduleResult,
-  DescribeMaintenanceWindowsForTargetRequest,
-  DescribeMaintenanceWindowsForTargetResult,
-  DescribeMaintenanceWindowsRequest,
-  DescribeMaintenanceWindowsResult,
-  DescribeMaintenanceWindowTargetsRequest,
-  DescribeMaintenanceWindowTargetsResult,
-  DescribeMaintenanceWindowTasksRequest,
-  DescribeMaintenanceWindowTasksResult,
-  DescribeOpsItemsRequest,
-  DescribeOpsItemsResponse,
-  DescribeParametersRequest,
-  DescribeParametersResult,
-  DescribePatchBaselinesRequest,
-  DescribePatchBaselinesResult,
-  DescribePatchGroupStateRequest,
-  DescribePatchGroupStateResult,
-  DescribePatchGroupsRequest,
-  DescribePatchGroupsResult,
-  DescribePatchPropertiesRequest,
-  DescribePatchPropertiesResult,
-  DescribeSessionsRequest,
-  DescribeSessionsResponse,
-  DisassociateOpsItemRelatedItemRequest,
-  DocumentAlreadyExists,
-  DocumentLimitExceeded,
-  DocumentPermissionLimit,
-  DocumentVersionLimitExceeded,
-  DoesNotExistException,
-  DuplicateDocumentContent,
-  DuplicateDocumentVersionName,
-  DuplicateInstanceId,
-  FeatureNotAvailableException,
-  GetAccessTokenRequest,
-  GetAccessTokenResponse,
-  GetAutomationExecutionRequest,
-  GetAutomationExecutionResult,
-  GetCalendarStateRequest,
-  GetCalendarStateResponse,
-  GetCloudConnectorRequest,
-  GetCloudConnectorResult,
-  GetCommandInvocationRequest,
-  GetCommandInvocationResult,
-  GetConnectionStatusRequest,
-  GetConnectionStatusResponse,
-  GetDefaultPatchBaselineRequest,
-  GetDefaultPatchBaselineResult,
-  GetDeployablePatchSnapshotForInstanceRequest,
-  GetDeployablePatchSnapshotForInstanceResult,
-  GetDocumentRequest,
-  GetDocumentResult,
-  GetExecutionPreviewRequest,
-  GetExecutionPreviewResponse,
-  GetInventoryRequest,
-  GetInventoryResult,
-  GetInventorySchemaRequest,
-  GetInventorySchemaResult,
-  GetMaintenanceWindowExecutionRequest,
-  GetMaintenanceWindowExecutionResult,
-  GetMaintenanceWindowExecutionTaskInvocationRequest,
-  GetMaintenanceWindowExecutionTaskInvocationResult,
-  GetMaintenanceWindowExecutionTaskRequest,
-  GetMaintenanceWindowExecutionTaskResult,
-  GetMaintenanceWindowRequest,
-  GetMaintenanceWindowResult,
-  GetMaintenanceWindowTaskRequest,
-  GetMaintenanceWindowTaskResult,
-  GetOpsItemRequest,
-  GetOpsItemResponse,
-  GetOpsMetadataRequest,
-  GetOpsMetadataResult,
-  GetOpsSummaryRequest,
-  GetOpsSummaryResult,
-  GetParameterHistoryRequest,
-  GetParameterHistoryResult,
-  GetParameterRequest,
-  GetParameterResult,
-  GetParametersByPathRequest,
-  GetParametersByPathResult,
-  GetParametersRequest,
-  GetParametersResult,
-  GetPatchBaselineForPatchGroupRequest,
-  GetPatchBaselineForPatchGroupResult,
-  GetPatchBaselineRequest,
-  GetPatchBaselineResult,
-  GetResourcePoliciesRequest,
-  GetResourcePoliciesResponse,
-  GetServiceSettingRequest,
-  GetServiceSettingResult,
-  HierarchyLevelLimitExceededException,
-  HierarchyTypeMismatchException,
-  IdempotentParameterMismatch,
-  IncompatiblePolicyException,
-  InternalServerError,
-  InvalidActivation,
-  InvalidActivationId,
-  InvalidAggregatorException,
-  InvalidAllowedPatternException,
-  InvalidAssociation,
-  InvalidAssociationVersion,
-  InvalidAutomationExecutionParametersException,
-  InvalidAutomationSignalException,
-  InvalidAutomationStatusUpdateException,
-  InvalidCommandId,
-  InvalidDeleteInventoryParametersException,
-  InvalidDeletionIdException,
-  InvalidDocument,
-  InvalidDocumentContent,
-  InvalidDocumentOperation,
-  InvalidDocumentSchemaVersion,
-  InvalidDocumentType,
-  InvalidDocumentVersion,
-  InvalidFilter,
-  InvalidFilterKey,
-  InvalidFilterOption,
-  InvalidFilterValue,
-  InvalidInstanceId,
-  InvalidInstanceInformationFilterValue,
-  InvalidInstancePropertyFilterValue,
-  InvalidInventoryGroupException,
-  InvalidInventoryItemContextException,
-  InvalidInventoryRequestException,
-  InvalidItemContentException,
-  InvalidKeyId,
-  InvalidNextToken,
-  InvalidNotificationConfig,
-  InvalidOptionException,
-  InvalidOutputFolder,
-  InvalidOutputLocation,
-  InvalidParameters,
-  InvalidPermissionType,
-  InvalidPluginName,
-  InvalidPolicyAttributeException,
-  InvalidPolicyTypeException,
-  InvalidResourceId,
-  InvalidResourceType,
-  InvalidResultAttributeException,
-  InvalidRole,
-  InvalidSchedule,
-  InvalidTag,
-  InvalidTarget,
-  InvalidTargetMaps,
-  InvalidTypeNameException,
-  InvalidUpdate,
-  InvocationDoesNotExist,
-  ItemContentMismatchException,
-  ItemSizeLimitExceededException,
-  LabelParameterVersionRequest,
-  LabelParameterVersionResult,
-  ListAssociationsRequest,
-  ListAssociationsResult,
-  ListAssociationVersionsRequest,
-  ListAssociationVersionsResult,
-  ListCloudConnectorsRequest,
-  ListCloudConnectorsResult,
-  ListCommandInvocationsRequest,
-  ListCommandInvocationsResult,
-  ListCommandsRequest,
-  ListCommandsResult,
-  ListComplianceItemsRequest,
-  ListComplianceItemsResult,
-  ListComplianceSummariesRequest,
-  ListComplianceSummariesResult,
-  ListDocumentMetadataHistoryRequest,
-  ListDocumentMetadataHistoryResponse,
-  ListDocumentsRequest,
-  ListDocumentsResult,
-  ListDocumentVersionsRequest,
-  ListDocumentVersionsResult,
-  ListInventoryEntriesRequest,
-  ListInventoryEntriesResult,
-  ListNodesRequest,
-  ListNodesResult,
-  ListNodesSummaryRequest,
-  ListNodesSummaryResult,
-  ListOpsItemEventsRequest,
-  ListOpsItemEventsResponse,
-  ListOpsItemRelatedItemsRequest,
-  ListOpsItemRelatedItemsResponse,
-  ListOpsMetadataRequest,
-  ListOpsMetadataResult,
-  ListResourceComplianceSummariesRequest,
-  ListResourceComplianceSummariesResult,
-  ListResourceDataSyncRequest,
-  ListResourceDataSyncResult,
-  ListTagsForResourceRequest,
-  ListTagsForResourceResult,
-  MalformedResourcePolicyDocumentException,
-  MaxDocumentSizeExceeded,
-  ModifyDocumentPermissionRequest,
-  NoLongerSupportedException,
-  OpsItemAccessDeniedException,
-  OpsItemAlreadyExistsException,
-  OpsItemConflictException,
-  OpsItemInvalidParameterException,
-  OpsItemLimitExceededException,
-  OpsItemNotFoundException,
-  OpsItemRelatedItemAlreadyExistsException,
-  OpsItemRelatedItemAssociationNotFoundException,
-  OpsMetadataAlreadyExistsException,
-  OpsMetadataInvalidArgumentException,
-  OpsMetadataKeyLimitExceededException,
-  OpsMetadataLimitExceededException,
-  OpsMetadataNotFoundException,
-  OpsMetadataTooManyUpdatesException,
-  ParameterAlreadyExists,
-  ParameterLimitExceeded,
-  ParameterMaxVersionLimitExceeded,
-  ParameterNotFound,
-  ParameterPatternMismatchException,
-  ParameterVersionLabelLimitExceeded,
-  ParameterVersionNotFound,
-  PoliciesLimitExceededException,
-  PutComplianceItemsRequest,
-  PutInventoryRequest,
-  PutInventoryResult,
-  PutParameterRequest,
-  PutParameterResult,
-  PutResourcePolicyRequest,
-  PutResourcePolicyResponse,
-  RegisterDefaultPatchBaselineRequest,
-  RegisterDefaultPatchBaselineResult,
-  RegisterPatchBaselineForPatchGroupRequest,
-  RegisterPatchBaselineForPatchGroupResult,
-  RegisterTargetWithMaintenanceWindowRequest,
-  RegisterTargetWithMaintenanceWindowResult,
-  RegisterTaskWithMaintenanceWindowRequest,
-  RegisterTaskWithMaintenanceWindowResult,
-  RemoveTagsFromResourceRequest,
-  ResetServiceSettingRequest,
-  ResetServiceSettingResult,
-  ResourceDataSyncAlreadyExistsException,
-  ResourceDataSyncConflictException,
-  ResourceDataSyncCountExceededException,
-  ResourceDataSyncInvalidConfigurationException,
-  ResourceDataSyncNotFoundException,
-  ResourceInUseException,
-  ResourceLimitExceededException,
-  ResourceNotFoundException,
-  ResourcePolicyConflictException,
-  ResourcePolicyInvalidParameterException,
-  ResourcePolicyLimitExceededException,
-  ResourcePolicyNotFoundException,
-  ResumeSessionRequest,
-  ResumeSessionResponse,
-  SendAutomationSignalRequest,
-  SendCommandRequest,
-  SendCommandResult,
-  ServiceQuotaExceededException,
-  ServiceSettingNotFound,
-  StartAccessRequestRequest,
-  StartAccessRequestResponse,
-  StartAssociationsOnceRequest,
-  StartAutomationExecutionRequest,
-  StartAutomationExecutionResult,
-  StartChangeRequestExecutionRequest,
-  StartChangeRequestExecutionResult,
-  StartExecutionPreviewRequest,
-  StartExecutionPreviewResponse,
-  StartSessionRequest,
-  StartSessionResponse,
-  StatusUnchanged,
-  StopAutomationExecutionRequest,
-  SubTypeCountLimitExceededException,
-  TargetInUseException,
-  TargetNotConnected,
-  TerminateSessionRequest,
-  TerminateSessionResponse,
-  ThrottlingException,
-  TooManyTagsError,
-  TooManyUpdates,
-  TotalSizeLimitExceededException,
-  UnlabelParameterVersionRequest,
-  UnlabelParameterVersionResult,
-  UnsupportedCalendarException,
-  UnsupportedFeatureRequiredException,
-  UnsupportedInventoryItemContextException,
-  UnsupportedInventorySchemaVersionException,
-  UnsupportedOperatingSystem,
-  UnsupportedOperationException,
-  UnsupportedParameterType,
-  UnsupportedPlatformType,
-  UpdateAssociationRequest,
-  UpdateAssociationResult,
-  UpdateAssociationStatusRequest,
-  UpdateAssociationStatusResult,
-  UpdateCloudConnectorRequest,
-  UpdateCloudConnectorResult,
-  UpdateDocumentDefaultVersionRequest,
-  UpdateDocumentDefaultVersionResult,
-  UpdateDocumentMetadataRequest,
-  UpdateDocumentRequest,
-  UpdateDocumentResult,
-  UpdateMaintenanceWindowRequest,
-  UpdateMaintenanceWindowResult,
-  UpdateMaintenanceWindowTargetRequest,
-  UpdateMaintenanceWindowTargetResult,
-  UpdateMaintenanceWindowTaskRequest,
-  UpdateMaintenanceWindowTaskResult,
-  UpdateManagedInstanceRoleRequest,
-  UpdateOpsItemRequest,
-  UpdateOpsMetadataRequest,
-  UpdateOpsMetadataResult,
-  UpdatePatchBaselineRequest,
-  UpdatePatchBaselineResult,
-  UpdateResourceDataSyncRequest,
-  UpdateServiceSettingRequest,
-  ValidateCloudConnectorRequest,
-  ValidateCloudConnectorResult,
-  ValidationException,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 
 export const ssmService: AwsServiceDefinition = {
   service: "com.amazonaws.ssm#AmazonSSM",
@@ -562,838 +141,838 @@ const ssmErrors = {
     name: "InvalidResourceId",
     code: "InvalidResourceId",
     retryable: null,
-    schema: InvalidResourceId,
+    schema: Schemas.InvalidResourceId,
   },
   InvalidResourceType: {
     name: "InvalidResourceType",
     code: "InvalidResourceType",
     retryable: null,
-    schema: InvalidResourceType,
+    schema: Schemas.InvalidResourceType,
   },
   TooManyTagsError: {
     name: "TooManyTagsError",
     code: "TooManyTagsError",
     retryable: null,
-    schema: TooManyTagsError,
+    schema: Schemas.TooManyTagsError,
   },
   TooManyUpdates: {
     name: "TooManyUpdates",
     code: "TooManyUpdates",
     retryable: null,
-    schema: TooManyUpdates,
+    schema: Schemas.TooManyUpdates,
   },
   InternalServerError: {
     name: "InternalServerError",
     code: "InternalServerError",
     retryable: null,
-    schema: InternalServerError,
+    schema: Schemas.InternalServerError,
   },
   OpsItemConflictException: {
     name: "OpsItemConflictException",
     code: "OpsItemConflictException",
     retryable: null,
-    schema: OpsItemConflictException,
+    schema: Schemas.OpsItemConflictException,
   },
   OpsItemInvalidParameterException: {
     name: "OpsItemInvalidParameterException",
     code: "OpsItemInvalidParameterException",
     retryable: null,
-    schema: OpsItemInvalidParameterException,
+    schema: Schemas.OpsItemInvalidParameterException,
   },
   OpsItemLimitExceededException: {
     name: "OpsItemLimitExceededException",
     code: "OpsItemLimitExceededException",
     retryable: null,
-    schema: OpsItemLimitExceededException,
+    schema: Schemas.OpsItemLimitExceededException,
   },
   OpsItemNotFoundException: {
     name: "OpsItemNotFoundException",
     code: "OpsItemNotFoundException",
     retryable: null,
-    schema: OpsItemNotFoundException,
+    schema: Schemas.OpsItemNotFoundException,
   },
   OpsItemRelatedItemAlreadyExistsException: {
     name: "OpsItemRelatedItemAlreadyExistsException",
     code: "OpsItemRelatedItemAlreadyExistsException",
     retryable: null,
-    schema: OpsItemRelatedItemAlreadyExistsException,
+    schema: Schemas.OpsItemRelatedItemAlreadyExistsException,
   },
   DuplicateInstanceId: {
     name: "DuplicateInstanceId",
     code: "DuplicateInstanceId",
     retryable: null,
-    schema: DuplicateInstanceId,
+    schema: Schemas.DuplicateInstanceId,
   },
   InvalidCommandId: {
     name: "InvalidCommandId",
     code: "InvalidCommandId",
     retryable: null,
-    schema: InvalidCommandId,
+    schema: Schemas.InvalidCommandId,
   },
   InvalidInstanceId: {
     name: "InvalidInstanceId",
     code: "InvalidInstanceId",
     retryable: null,
-    schema: InvalidInstanceId,
+    schema: Schemas.InvalidInstanceId,
   },
   DoesNotExistException: {
     name: "DoesNotExistException",
     code: "DoesNotExistException",
     retryable: null,
-    schema: DoesNotExistException,
+    schema: Schemas.DoesNotExistException,
   },
   InvalidParameters: {
     name: "InvalidParameters",
     code: "InvalidParameters",
     retryable: null,
-    schema: InvalidParameters,
+    schema: Schemas.InvalidParameters,
   },
   AssociationAlreadyExists: {
     name: "AssociationAlreadyExists",
     code: "AssociationAlreadyExists",
     retryable: null,
-    schema: AssociationAlreadyExists,
+    schema: Schemas.AssociationAlreadyExists,
   },
   AssociationLimitExceeded: {
     name: "AssociationLimitExceeded",
     code: "AssociationLimitExceeded",
     retryable: null,
-    schema: AssociationLimitExceeded,
+    schema: Schemas.AssociationLimitExceeded,
   },
   InvalidDocument: {
     name: "InvalidDocument",
     code: "InvalidDocument",
     retryable: null,
-    schema: InvalidDocument,
+    schema: Schemas.InvalidDocument,
   },
   InvalidDocumentVersion: {
     name: "InvalidDocumentVersion",
     code: "InvalidDocumentVersion",
     retryable: null,
-    schema: InvalidDocumentVersion,
+    schema: Schemas.InvalidDocumentVersion,
   },
   InvalidOutputLocation: {
     name: "InvalidOutputLocation",
     code: "InvalidOutputLocation",
     retryable: null,
-    schema: InvalidOutputLocation,
+    schema: Schemas.InvalidOutputLocation,
   },
   InvalidSchedule: {
     name: "InvalidSchedule",
     code: "InvalidSchedule",
     retryable: null,
-    schema: InvalidSchedule,
+    schema: Schemas.InvalidSchedule,
   },
   InvalidTag: {
     name: "InvalidTag",
     code: "InvalidTag",
     retryable: null,
-    schema: InvalidTag,
+    schema: Schemas.InvalidTag,
   },
   InvalidTarget: {
     name: "InvalidTarget",
     code: "InvalidTarget",
     retryable: null,
-    schema: InvalidTarget,
+    schema: Schemas.InvalidTarget,
   },
   InvalidTargetMaps: {
     name: "InvalidTargetMaps",
     code: "InvalidTargetMaps",
     retryable: null,
-    schema: InvalidTargetMaps,
+    schema: Schemas.InvalidTargetMaps,
   },
   UnsupportedPlatformType: {
     name: "UnsupportedPlatformType",
     code: "UnsupportedPlatformType",
     retryable: null,
-    schema: UnsupportedPlatformType,
+    schema: Schemas.UnsupportedPlatformType,
   },
   ConflictException: {
     name: "ConflictException",
     code: "ConflictException",
     retryable: null,
-    schema: ConflictException,
+    schema: Schemas.ConflictException,
   },
   ServiceQuotaExceededException: {
     name: "ServiceQuotaExceededException",
     retryable: null,
-    schema: ServiceQuotaExceededException,
+    schema: Schemas.ServiceQuotaExceededException,
   },
   DocumentAlreadyExists: {
     name: "DocumentAlreadyExists",
     code: "DocumentAlreadyExists",
     retryable: null,
-    schema: DocumentAlreadyExists,
+    schema: Schemas.DocumentAlreadyExists,
   },
   DocumentLimitExceeded: {
     name: "DocumentLimitExceeded",
     code: "DocumentLimitExceeded",
     retryable: null,
-    schema: DocumentLimitExceeded,
+    schema: Schemas.DocumentLimitExceeded,
   },
   InvalidDocumentContent: {
     name: "InvalidDocumentContent",
     code: "InvalidDocumentContent",
     retryable: null,
-    schema: InvalidDocumentContent,
+    schema: Schemas.InvalidDocumentContent,
   },
   InvalidDocumentSchemaVersion: {
     name: "InvalidDocumentSchemaVersion",
     code: "InvalidDocumentSchemaVersion",
     retryable: null,
-    schema: InvalidDocumentSchemaVersion,
+    schema: Schemas.InvalidDocumentSchemaVersion,
   },
   MaxDocumentSizeExceeded: {
     name: "MaxDocumentSizeExceeded",
     code: "MaxDocumentSizeExceeded",
     retryable: null,
-    schema: MaxDocumentSizeExceeded,
+    schema: Schemas.MaxDocumentSizeExceeded,
   },
   NoLongerSupportedException: {
     name: "NoLongerSupportedException",
     code: "NoLongerSupported",
     retryable: null,
-    schema: NoLongerSupportedException,
+    schema: Schemas.NoLongerSupportedException,
   },
   IdempotentParameterMismatch: {
     name: "IdempotentParameterMismatch",
     code: "IdempotentParameterMismatch",
     retryable: null,
-    schema: IdempotentParameterMismatch,
+    schema: Schemas.IdempotentParameterMismatch,
   },
   ResourceLimitExceededException: {
     name: "ResourceLimitExceededException",
     code: "ResourceLimitExceededException",
     retryable: null,
-    schema: ResourceLimitExceededException,
+    schema: Schemas.ResourceLimitExceededException,
   },
   OpsItemAccessDeniedException: {
     name: "OpsItemAccessDeniedException",
     code: "OpsItemAccessDeniedException",
     retryable: null,
-    schema: OpsItemAccessDeniedException,
+    schema: Schemas.OpsItemAccessDeniedException,
   },
   OpsItemAlreadyExistsException: {
     name: "OpsItemAlreadyExistsException",
     code: "OpsItemAlreadyExistsException",
     retryable: null,
-    schema: OpsItemAlreadyExistsException,
+    schema: Schemas.OpsItemAlreadyExistsException,
   },
   OpsMetadataAlreadyExistsException: {
     name: "OpsMetadataAlreadyExistsException",
     code: "OpsMetadataAlreadyExistsException",
     retryable: null,
-    schema: OpsMetadataAlreadyExistsException,
+    schema: Schemas.OpsMetadataAlreadyExistsException,
   },
   OpsMetadataInvalidArgumentException: {
     name: "OpsMetadataInvalidArgumentException",
     code: "OpsMetadataInvalidArgumentException",
     retryable: null,
-    schema: OpsMetadataInvalidArgumentException,
+    schema: Schemas.OpsMetadataInvalidArgumentException,
   },
   OpsMetadataLimitExceededException: {
     name: "OpsMetadataLimitExceededException",
     code: "OpsMetadataLimitExceededException",
     retryable: null,
-    schema: OpsMetadataLimitExceededException,
+    schema: Schemas.OpsMetadataLimitExceededException,
   },
   OpsMetadataTooManyUpdatesException: {
     name: "OpsMetadataTooManyUpdatesException",
     code: "OpsMetadataTooManyUpdatesException",
     retryable: null,
-    schema: OpsMetadataTooManyUpdatesException,
+    schema: Schemas.OpsMetadataTooManyUpdatesException,
   },
   ResourceDataSyncAlreadyExistsException: {
     name: "ResourceDataSyncAlreadyExistsException",
     code: "ResourceDataSyncAlreadyExists",
     retryable: null,
-    schema: ResourceDataSyncAlreadyExistsException,
+    schema: Schemas.ResourceDataSyncAlreadyExistsException,
   },
   ResourceDataSyncCountExceededException: {
     name: "ResourceDataSyncCountExceededException",
     code: "ResourceDataSyncCountExceeded",
     retryable: null,
-    schema: ResourceDataSyncCountExceededException,
+    schema: Schemas.ResourceDataSyncCountExceededException,
   },
   ResourceDataSyncInvalidConfigurationException: {
     name: "ResourceDataSyncInvalidConfigurationException",
     code: "ResourceDataSyncInvalidConfiguration",
     retryable: null,
-    schema: ResourceDataSyncInvalidConfigurationException,
+    schema: Schemas.ResourceDataSyncInvalidConfigurationException,
   },
   InvalidActivation: {
     name: "InvalidActivation",
     code: "InvalidActivation",
     retryable: null,
-    schema: InvalidActivation,
+    schema: Schemas.InvalidActivation,
   },
   InvalidActivationId: {
     name: "InvalidActivationId",
     code: "InvalidActivationId",
     retryable: null,
-    schema: InvalidActivationId,
+    schema: Schemas.InvalidActivationId,
   },
   AssociationDoesNotExist: {
     name: "AssociationDoesNotExist",
     code: "AssociationDoesNotExist",
     retryable: null,
-    schema: AssociationDoesNotExist,
+    schema: Schemas.AssociationDoesNotExist,
   },
   ResourceNotFoundException: {
     name: "ResourceNotFoundException",
     code: "ResourceNotFoundException",
     retryable: null,
-    schema: ResourceNotFoundException,
+    schema: Schemas.ResourceNotFoundException,
   },
   AssociatedInstances: {
     name: "AssociatedInstances",
     code: "AssociatedInstances",
     retryable: null,
-    schema: AssociatedInstances,
+    schema: Schemas.AssociatedInstances,
   },
   InvalidDocumentOperation: {
     name: "InvalidDocumentOperation",
     code: "InvalidDocumentOperation",
     retryable: null,
-    schema: InvalidDocumentOperation,
+    schema: Schemas.InvalidDocumentOperation,
   },
   InvalidDeleteInventoryParametersException: {
     name: "InvalidDeleteInventoryParametersException",
     code: "InvalidDeleteInventoryParameters",
     retryable: null,
-    schema: InvalidDeleteInventoryParametersException,
+    schema: Schemas.InvalidDeleteInventoryParametersException,
   },
   InvalidInventoryRequestException: {
     name: "InvalidInventoryRequestException",
     code: "InvalidInventoryRequest",
     retryable: null,
-    schema: InvalidInventoryRequestException,
+    schema: Schemas.InvalidInventoryRequestException,
   },
   InvalidOptionException: {
     name: "InvalidOptionException",
     code: "InvalidOption",
     retryable: null,
-    schema: InvalidOptionException,
+    schema: Schemas.InvalidOptionException,
   },
   InvalidTypeNameException: {
     name: "InvalidTypeNameException",
     code: "InvalidTypeName",
     retryable: null,
-    schema: InvalidTypeNameException,
+    schema: Schemas.InvalidTypeNameException,
   },
   OpsMetadataNotFoundException: {
     name: "OpsMetadataNotFoundException",
     code: "OpsMetadataNotFoundException",
     retryable: null,
-    schema: OpsMetadataNotFoundException,
+    schema: Schemas.OpsMetadataNotFoundException,
   },
   ParameterNotFound: {
     name: "ParameterNotFound",
     code: "ParameterNotFound",
     retryable: null,
-    schema: ParameterNotFound,
+    schema: Schemas.ParameterNotFound,
   },
   ResourceInUseException: {
     name: "ResourceInUseException",
     code: "ResourceInUseException",
     retryable: null,
-    schema: ResourceInUseException,
+    schema: Schemas.ResourceInUseException,
   },
   ResourceDataSyncNotFoundException: {
     name: "ResourceDataSyncNotFoundException",
     code: "ResourceDataSyncNotFound",
     retryable: null,
-    schema: ResourceDataSyncNotFoundException,
+    schema: Schemas.ResourceDataSyncNotFoundException,
   },
   MalformedResourcePolicyDocumentException: {
     name: "MalformedResourcePolicyDocumentException",
     code: "MalformedResourcePolicyDocumentException",
     retryable: null,
-    schema: MalformedResourcePolicyDocumentException,
+    schema: Schemas.MalformedResourcePolicyDocumentException,
   },
   ResourcePolicyConflictException: {
     name: "ResourcePolicyConflictException",
     code: "ResourcePolicyConflictException",
     retryable: null,
-    schema: ResourcePolicyConflictException,
+    schema: Schemas.ResourcePolicyConflictException,
   },
   ResourcePolicyInvalidParameterException: {
     name: "ResourcePolicyInvalidParameterException",
     code: "ResourcePolicyInvalidParameterException",
     retryable: null,
-    schema: ResourcePolicyInvalidParameterException,
+    schema: Schemas.ResourcePolicyInvalidParameterException,
   },
   ResourcePolicyNotFoundException: {
     name: "ResourcePolicyNotFoundException",
     code: "ResourcePolicyNotFoundException",
     retryable: null,
-    schema: ResourcePolicyNotFoundException,
+    schema: Schemas.ResourcePolicyNotFoundException,
   },
   TargetInUseException: {
     name: "TargetInUseException",
     code: "TargetInUseException",
     retryable: null,
-    schema: TargetInUseException,
+    schema: Schemas.TargetInUseException,
   },
   InvalidFilter: {
     name: "InvalidFilter",
     code: "InvalidFilter",
     retryable: null,
-    schema: InvalidFilter,
+    schema: Schemas.InvalidFilter,
   },
   InvalidNextToken: {
     name: "InvalidNextToken",
     code: "InvalidNextToken",
     retryable: null,
-    schema: InvalidNextToken,
+    schema: Schemas.InvalidNextToken,
   },
   InvalidAssociationVersion: {
     name: "InvalidAssociationVersion",
     code: "InvalidAssociationVersion",
     retryable: null,
-    schema: InvalidAssociationVersion,
+    schema: Schemas.InvalidAssociationVersion,
   },
   AssociationExecutionDoesNotExist: {
     name: "AssociationExecutionDoesNotExist",
     code: "AssociationExecutionDoesNotExist",
     retryable: null,
-    schema: AssociationExecutionDoesNotExist,
+    schema: Schemas.AssociationExecutionDoesNotExist,
   },
   InvalidFilterKey: {
     name: "InvalidFilterKey",
     code: "InvalidFilterKey",
     retryable: null,
-    schema: InvalidFilterKey,
+    schema: Schemas.InvalidFilterKey,
   },
   InvalidFilterValue: {
     name: "InvalidFilterValue",
     code: "InvalidFilterValue",
     retryable: null,
-    schema: InvalidFilterValue,
+    schema: Schemas.InvalidFilterValue,
   },
   AutomationExecutionNotFoundException: {
     name: "AutomationExecutionNotFoundException",
     code: "AutomationExecutionNotFound",
     retryable: null,
-    schema: AutomationExecutionNotFoundException,
+    schema: Schemas.AutomationExecutionNotFoundException,
   },
   InvalidPermissionType: {
     name: "InvalidPermissionType",
     code: "InvalidPermissionType",
     retryable: null,
-    schema: InvalidPermissionType,
+    schema: Schemas.InvalidPermissionType,
   },
   UnsupportedOperatingSystem: {
     name: "UnsupportedOperatingSystem",
     code: "UnsupportedOperatingSystem",
     retryable: null,
-    schema: UnsupportedOperatingSystem,
+    schema: Schemas.UnsupportedOperatingSystem,
   },
   InvalidInstanceInformationFilterValue: {
     name: "InvalidInstanceInformationFilterValue",
     code: "InvalidInstanceInformationFilterValue",
     retryable: null,
-    schema: InvalidInstanceInformationFilterValue,
+    schema: Schemas.InvalidInstanceInformationFilterValue,
   },
   InvalidInstancePropertyFilterValue: {
     name: "InvalidInstancePropertyFilterValue",
     code: "InvalidInstancePropertyFilterValue",
     retryable: null,
-    schema: InvalidInstancePropertyFilterValue,
+    schema: Schemas.InvalidInstancePropertyFilterValue,
   },
   InvalidDeletionIdException: {
     name: "InvalidDeletionIdException",
     code: "InvalidDeletionId",
     retryable: null,
-    schema: InvalidDeletionIdException,
+    schema: Schemas.InvalidDeletionIdException,
   },
   InvalidFilterOption: {
     name: "InvalidFilterOption",
     code: "InvalidFilterOption",
     retryable: null,
-    schema: InvalidFilterOption,
+    schema: Schemas.InvalidFilterOption,
   },
   OpsItemRelatedItemAssociationNotFoundException: {
     name: "OpsItemRelatedItemAssociationNotFoundException",
     code: "OpsItemRelatedItemAssociationNotFoundException",
     retryable: null,
-    schema: OpsItemRelatedItemAssociationNotFoundException,
+    schema: Schemas.OpsItemRelatedItemAssociationNotFoundException,
   },
   AccessDeniedException: {
     name: "AccessDeniedException",
     retryable: null,
-    schema: AccessDeniedException,
+    schema: Schemas.AccessDeniedException,
   },
   ThrottlingException: {
     name: "ThrottlingException",
     retryable: null,
-    schema: ThrottlingException,
+    schema: Schemas.ThrottlingException,
   },
   ValidationException: {
     name: "ValidationException",
     code: "ValidationException",
     retryable: null,
-    schema: ValidationException,
+    schema: Schemas.ValidationException,
   },
   InvalidDocumentType: {
     name: "InvalidDocumentType",
     code: "InvalidDocumentType",
     retryable: null,
-    schema: InvalidDocumentType,
+    schema: Schemas.InvalidDocumentType,
   },
   UnsupportedCalendarException: {
     name: "UnsupportedCalendarException",
     code: "UnsupportedCalendarException",
     retryable: null,
-    schema: UnsupportedCalendarException,
+    schema: Schemas.UnsupportedCalendarException,
   },
   InvalidPluginName: {
     name: "InvalidPluginName",
     code: "InvalidPluginName",
     retryable: null,
-    schema: InvalidPluginName,
+    schema: Schemas.InvalidPluginName,
   },
   InvocationDoesNotExist: {
     name: "InvocationDoesNotExist",
     code: "InvocationDoesNotExist",
     retryable: null,
-    schema: InvocationDoesNotExist,
+    schema: Schemas.InvocationDoesNotExist,
   },
   UnsupportedFeatureRequiredException: {
     name: "UnsupportedFeatureRequiredException",
     code: "UnsupportedFeatureRequiredException",
     retryable: null,
-    schema: UnsupportedFeatureRequiredException,
+    schema: Schemas.UnsupportedFeatureRequiredException,
   },
   InvalidAggregatorException: {
     name: "InvalidAggregatorException",
     code: "InvalidAggregator",
     retryable: null,
-    schema: InvalidAggregatorException,
+    schema: Schemas.InvalidAggregatorException,
   },
   InvalidInventoryGroupException: {
     name: "InvalidInventoryGroupException",
     code: "InvalidInventoryGroup",
     retryable: null,
-    schema: InvalidInventoryGroupException,
+    schema: Schemas.InvalidInventoryGroupException,
   },
   InvalidResultAttributeException: {
     name: "InvalidResultAttributeException",
     code: "InvalidResultAttribute",
     retryable: null,
-    schema: InvalidResultAttributeException,
+    schema: Schemas.InvalidResultAttributeException,
   },
   InvalidKeyId: {
     name: "InvalidKeyId",
     code: "InvalidKeyId",
     retryable: null,
-    schema: InvalidKeyId,
+    schema: Schemas.InvalidKeyId,
   },
   ParameterVersionNotFound: {
     name: "ParameterVersionNotFound",
     code: "ParameterVersionNotFound",
     retryable: null,
-    schema: ParameterVersionNotFound,
+    schema: Schemas.ParameterVersionNotFound,
   },
   ServiceSettingNotFound: {
     name: "ServiceSettingNotFound",
     code: "ServiceSettingNotFound",
     retryable: null,
-    schema: ServiceSettingNotFound,
+    schema: Schemas.ServiceSettingNotFound,
   },
   ParameterVersionLabelLimitExceeded: {
     name: "ParameterVersionLabelLimitExceeded",
     code: "ParameterVersionLabelLimitExceeded",
     retryable: null,
-    schema: ParameterVersionLabelLimitExceeded,
+    schema: Schemas.ParameterVersionLabelLimitExceeded,
   },
   UnsupportedOperationException: {
     name: "UnsupportedOperationException",
     code: "UnsupportedOperation",
     retryable: null,
-    schema: UnsupportedOperationException,
+    schema: Schemas.UnsupportedOperationException,
   },
   DocumentPermissionLimit: {
     name: "DocumentPermissionLimit",
     code: "DocumentPermissionLimit",
     retryable: null,
-    schema: DocumentPermissionLimit,
+    schema: Schemas.DocumentPermissionLimit,
   },
   ComplianceTypeCountLimitExceededException: {
     name: "ComplianceTypeCountLimitExceededException",
     code: "ComplianceTypeCountLimitExceeded",
     retryable: null,
-    schema: ComplianceTypeCountLimitExceededException,
+    schema: Schemas.ComplianceTypeCountLimitExceededException,
   },
   InvalidItemContentException: {
     name: "InvalidItemContentException",
     code: "InvalidItemContent",
     retryable: null,
-    schema: InvalidItemContentException,
+    schema: Schemas.InvalidItemContentException,
   },
   ItemSizeLimitExceededException: {
     name: "ItemSizeLimitExceededException",
     code: "ItemSizeLimitExceeded",
     retryable: null,
-    schema: ItemSizeLimitExceededException,
+    schema: Schemas.ItemSizeLimitExceededException,
   },
   TotalSizeLimitExceededException: {
     name: "TotalSizeLimitExceededException",
     code: "TotalSizeLimitExceeded",
     retryable: null,
-    schema: TotalSizeLimitExceededException,
+    schema: Schemas.TotalSizeLimitExceededException,
   },
   CustomSchemaCountLimitExceededException: {
     name: "CustomSchemaCountLimitExceededException",
     code: "CustomSchemaCountLimitExceeded",
     retryable: null,
-    schema: CustomSchemaCountLimitExceededException,
+    schema: Schemas.CustomSchemaCountLimitExceededException,
   },
   InvalidInventoryItemContextException: {
     name: "InvalidInventoryItemContextException",
     code: "InvalidInventoryItemContext",
     retryable: null,
-    schema: InvalidInventoryItemContextException,
+    schema: Schemas.InvalidInventoryItemContextException,
   },
   ItemContentMismatchException: {
     name: "ItemContentMismatchException",
     code: "ItemContentMismatch",
     retryable: null,
-    schema: ItemContentMismatchException,
+    schema: Schemas.ItemContentMismatchException,
   },
   SubTypeCountLimitExceededException: {
     name: "SubTypeCountLimitExceededException",
     code: "SubTypeCountLimitExceeded",
     retryable: null,
-    schema: SubTypeCountLimitExceededException,
+    schema: Schemas.SubTypeCountLimitExceededException,
   },
   UnsupportedInventoryItemContextException: {
     name: "UnsupportedInventoryItemContextException",
     code: "UnsupportedInventoryItemContext",
     retryable: null,
-    schema: UnsupportedInventoryItemContextException,
+    schema: Schemas.UnsupportedInventoryItemContextException,
   },
   UnsupportedInventorySchemaVersionException: {
     name: "UnsupportedInventorySchemaVersionException",
     code: "UnsupportedInventorySchemaVersion",
     retryable: null,
-    schema: UnsupportedInventorySchemaVersionException,
+    schema: Schemas.UnsupportedInventorySchemaVersionException,
   },
   HierarchyLevelLimitExceededException: {
     name: "HierarchyLevelLimitExceededException",
     code: "HierarchyLevelLimitExceededException",
     retryable: null,
-    schema: HierarchyLevelLimitExceededException,
+    schema: Schemas.HierarchyLevelLimitExceededException,
   },
   HierarchyTypeMismatchException: {
     name: "HierarchyTypeMismatchException",
     code: "HierarchyTypeMismatchException",
     retryable: null,
-    schema: HierarchyTypeMismatchException,
+    schema: Schemas.HierarchyTypeMismatchException,
   },
   IncompatiblePolicyException: {
     name: "IncompatiblePolicyException",
     code: "IncompatiblePolicyException",
     retryable: null,
-    schema: IncompatiblePolicyException,
+    schema: Schemas.IncompatiblePolicyException,
   },
   InvalidAllowedPatternException: {
     name: "InvalidAllowedPatternException",
     code: "InvalidAllowedPatternException",
     retryable: null,
-    schema: InvalidAllowedPatternException,
+    schema: Schemas.InvalidAllowedPatternException,
   },
   InvalidPolicyAttributeException: {
     name: "InvalidPolicyAttributeException",
     code: "InvalidPolicyAttributeException",
     retryable: null,
-    schema: InvalidPolicyAttributeException,
+    schema: Schemas.InvalidPolicyAttributeException,
   },
   InvalidPolicyTypeException: {
     name: "InvalidPolicyTypeException",
     code: "InvalidPolicyTypeException",
     retryable: null,
-    schema: InvalidPolicyTypeException,
+    schema: Schemas.InvalidPolicyTypeException,
   },
   ParameterAlreadyExists: {
     name: "ParameterAlreadyExists",
     code: "ParameterAlreadyExists",
     retryable: null,
-    schema: ParameterAlreadyExists,
+    schema: Schemas.ParameterAlreadyExists,
   },
   ParameterLimitExceeded: {
     name: "ParameterLimitExceeded",
     code: "ParameterLimitExceeded",
     retryable: null,
-    schema: ParameterLimitExceeded,
+    schema: Schemas.ParameterLimitExceeded,
   },
   ParameterMaxVersionLimitExceeded: {
     name: "ParameterMaxVersionLimitExceeded",
     code: "ParameterMaxVersionLimitExceeded",
     retryable: null,
-    schema: ParameterMaxVersionLimitExceeded,
+    schema: Schemas.ParameterMaxVersionLimitExceeded,
   },
   ParameterPatternMismatchException: {
     name: "ParameterPatternMismatchException",
     code: "ParameterPatternMismatchException",
     retryable: null,
-    schema: ParameterPatternMismatchException,
+    schema: Schemas.ParameterPatternMismatchException,
   },
   PoliciesLimitExceededException: {
     name: "PoliciesLimitExceededException",
     code: "PoliciesLimitExceededException",
     retryable: null,
-    schema: PoliciesLimitExceededException,
+    schema: Schemas.PoliciesLimitExceededException,
   },
   UnsupportedParameterType: {
     name: "UnsupportedParameterType",
     code: "UnsupportedParameterType",
     retryable: null,
-    schema: UnsupportedParameterType,
+    schema: Schemas.UnsupportedParameterType,
   },
   ResourcePolicyLimitExceededException: {
     name: "ResourcePolicyLimitExceededException",
     code: "ResourcePolicyLimitExceededException",
     retryable: null,
-    schema: ResourcePolicyLimitExceededException,
+    schema: Schemas.ResourcePolicyLimitExceededException,
   },
   AlreadyExistsException: {
     name: "AlreadyExistsException",
     code: "AlreadyExistsException",
     retryable: null,
-    schema: AlreadyExistsException,
+    schema: Schemas.AlreadyExistsException,
   },
   FeatureNotAvailableException: {
     name: "FeatureNotAvailableException",
     code: "FeatureNotAvailableException",
     retryable: null,
-    schema: FeatureNotAvailableException,
+    schema: Schemas.FeatureNotAvailableException,
   },
   AutomationStepNotFoundException: {
     name: "AutomationStepNotFoundException",
     code: "AutomationStepNotFoundException",
     retryable: null,
-    schema: AutomationStepNotFoundException,
+    schema: Schemas.AutomationStepNotFoundException,
   },
   InvalidAutomationSignalException: {
     name: "InvalidAutomationSignalException",
     code: "InvalidAutomationSignalException",
     retryable: null,
-    schema: InvalidAutomationSignalException,
+    schema: Schemas.InvalidAutomationSignalException,
   },
   InvalidNotificationConfig: {
     name: "InvalidNotificationConfig",
     code: "InvalidNotificationConfig",
     retryable: null,
-    schema: InvalidNotificationConfig,
+    schema: Schemas.InvalidNotificationConfig,
   },
   InvalidOutputFolder: {
     name: "InvalidOutputFolder",
     code: "InvalidOutputFolder",
     retryable: null,
-    schema: InvalidOutputFolder,
+    schema: Schemas.InvalidOutputFolder,
   },
   InvalidRole: {
     name: "InvalidRole",
     code: "InvalidRole",
     retryable: null,
-    schema: InvalidRole,
+    schema: Schemas.InvalidRole,
   },
   InvalidAssociation: {
     name: "InvalidAssociation",
     code: "InvalidAssociation",
     retryable: null,
-    schema: InvalidAssociation,
+    schema: Schemas.InvalidAssociation,
   },
   AutomationDefinitionNotFoundException: {
     name: "AutomationDefinitionNotFoundException",
     code: "AutomationDefinitionNotFound",
     retryable: null,
-    schema: AutomationDefinitionNotFoundException,
+    schema: Schemas.AutomationDefinitionNotFoundException,
   },
   AutomationDefinitionVersionNotFoundException: {
     name: "AutomationDefinitionVersionNotFoundException",
     code: "AutomationDefinitionVersionNotFound",
     retryable: null,
-    schema: AutomationDefinitionVersionNotFoundException,
+    schema: Schemas.AutomationDefinitionVersionNotFoundException,
   },
   AutomationExecutionLimitExceededException: {
     name: "AutomationExecutionLimitExceededException",
     code: "AutomationExecutionLimitExceeded",
     retryable: null,
-    schema: AutomationExecutionLimitExceededException,
+    schema: Schemas.AutomationExecutionLimitExceededException,
   },
   InvalidAutomationExecutionParametersException: {
     name: "InvalidAutomationExecutionParametersException",
     code: "InvalidAutomationExecutionParameters",
     retryable: null,
-    schema: InvalidAutomationExecutionParametersException,
+    schema: Schemas.InvalidAutomationExecutionParametersException,
   },
   AutomationDefinitionNotApprovedException: {
     name: "AutomationDefinitionNotApprovedException",
     code: "AutomationDefinitionNotApproved",
     retryable: null,
-    schema: AutomationDefinitionNotApprovedException,
+    schema: Schemas.AutomationDefinitionNotApprovedException,
   },
   TargetNotConnected: {
     name: "TargetNotConnected",
     code: "TargetNotConnected",
     retryable: null,
-    schema: TargetNotConnected,
+    schema: Schemas.TargetNotConnected,
   },
   InvalidAutomationStatusUpdateException: {
     name: "InvalidAutomationStatusUpdateException",
     code: "InvalidAutomationStatusUpdateException",
     retryable: null,
-    schema: InvalidAutomationStatusUpdateException,
+    schema: Schemas.InvalidAutomationStatusUpdateException,
   },
   AssociationVersionLimitExceeded: {
     name: "AssociationVersionLimitExceeded",
     code: "AssociationVersionLimitExceeded",
     retryable: null,
-    schema: AssociationVersionLimitExceeded,
+    schema: Schemas.AssociationVersionLimitExceeded,
   },
   InvalidUpdate: {
     name: "InvalidUpdate",
     code: "InvalidUpdate",
     retryable: null,
-    schema: InvalidUpdate,
+    schema: Schemas.InvalidUpdate,
   },
   StatusUnchanged: {
     name: "StatusUnchanged",
     code: "StatusUnchanged",
     retryable: null,
-    schema: StatusUnchanged,
+    schema: Schemas.StatusUnchanged,
   },
   DocumentVersionLimitExceeded: {
     name: "DocumentVersionLimitExceeded",
     code: "DocumentVersionLimitExceeded",
     retryable: null,
-    schema: DocumentVersionLimitExceeded,
+    schema: Schemas.DocumentVersionLimitExceeded,
   },
   DuplicateDocumentContent: {
     name: "DuplicateDocumentContent",
     code: "DuplicateDocumentContent",
     retryable: null,
-    schema: DuplicateDocumentContent,
+    schema: Schemas.DuplicateDocumentContent,
   },
   DuplicateDocumentVersionName: {
     name: "DuplicateDocumentVersionName",
     code: "DuplicateDocumentVersionName",
     retryable: null,
-    schema: DuplicateDocumentVersionName,
+    schema: Schemas.DuplicateDocumentVersionName,
   },
   OpsMetadataKeyLimitExceededException: {
     name: "OpsMetadataKeyLimitExceededException",
     code: "OpsMetadataKeyLimitExceededException",
     retryable: null,
-    schema: OpsMetadataKeyLimitExceededException,
+    schema: Schemas.OpsMetadataKeyLimitExceededException,
   },
   ResourceDataSyncConflictException: {
     name: "ResourceDataSyncConflictException",
     code: "ResourceDataSyncConflictException",
     retryable: null,
-    schema: ResourceDataSyncConflictException,
+    schema: Schemas.ResourceDataSyncConflictException,
   },
 };
 
@@ -1406,13 +985,13 @@ const addTagsToResourceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: AddTagsToResourceRequest.pipe(
+    payload: Schemas.AddTagsToResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: AddTagsToResourceRequest,
+  input: Schemas.AddTagsToResourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.InvalidResourceId,
@@ -1432,14 +1011,14 @@ const associateOpsItemRelatedItemOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: AssociateOpsItemRelatedItemRequest.pipe(
+    payload: Schemas.AssociateOpsItemRelatedItemRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: AssociateOpsItemRelatedItemRequest,
-  output: AssociateOpsItemRelatedItemResponse,
+  input: Schemas.AssociateOpsItemRelatedItemRequest,
+  output: Schemas.AssociateOpsItemRelatedItemResponse,
   errors: [
     ssmErrors.OpsItemConflictException,
     ssmErrors.OpsItemInvalidParameterException,
@@ -1459,13 +1038,13 @@ const cancelCommandOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CancelCommandRequest.pipe(
+    payload: Schemas.CancelCommandRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CancelCommandRequest,
+  input: Schemas.CancelCommandRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.DuplicateInstanceId,
@@ -1484,14 +1063,14 @@ const cancelMaintenanceWindowExecutionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CancelMaintenanceWindowExecutionRequest.pipe(
+    payload: Schemas.CancelMaintenanceWindowExecutionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CancelMaintenanceWindowExecutionRequest,
-  output: CancelMaintenanceWindowExecutionResult,
+  input: Schemas.CancelMaintenanceWindowExecutionRequest,
+  output: Schemas.CancelMaintenanceWindowExecutionResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -1504,14 +1083,14 @@ const createActivationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CreateActivationRequest.pipe(
+    payload: Schemas.CreateActivationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateActivationRequest,
-  output: CreateActivationResult,
+  input: Schemas.CreateActivationRequest,
+  output: Schemas.CreateActivationResult,
   errors: [ssmErrors.InvalidParameters, ssmErrors.InternalServerError],
 } as const;
 
@@ -1524,14 +1103,14 @@ const createAssociationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CreateAssociationRequest.pipe(
+    payload: Schemas.CreateAssociationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateAssociationRequest,
-  output: CreateAssociationResult,
+  input: Schemas.CreateAssociationRequest,
+  output: Schemas.CreateAssociationResult,
   errors: [
     ssmErrors.AssociationAlreadyExists,
     ssmErrors.AssociationLimitExceeded,
@@ -1558,14 +1137,14 @@ const createAssociationBatchOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CreateAssociationBatchRequest.pipe(
+    payload: Schemas.CreateAssociationBatchRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateAssociationBatchRequest,
-  output: CreateAssociationBatchResult,
+  input: Schemas.CreateAssociationBatchRequest,
+  output: Schemas.CreateAssociationBatchResult,
   errors: [
     ssmErrors.AssociationLimitExceeded,
     ssmErrors.DuplicateInstanceId,
@@ -1591,14 +1170,14 @@ const createCloudConnectorOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CreateCloudConnectorRequest.pipe(
+    payload: Schemas.CreateCloudConnectorRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateCloudConnectorRequest,
-  output: CreateCloudConnectorResult,
+  input: Schemas.CreateCloudConnectorRequest,
+  output: Schemas.CreateCloudConnectorResult,
   errors: [
     ssmErrors.ConflictException,
     ssmErrors.ServiceQuotaExceededException,
@@ -1615,14 +1194,14 @@ const createDocumentOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CreateDocumentRequest.pipe(
+    payload: Schemas.CreateDocumentRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateDocumentRequest,
-  output: CreateDocumentResult,
+  input: Schemas.CreateDocumentRequest,
+  output: Schemas.CreateDocumentResult,
   errors: [
     ssmErrors.DocumentAlreadyExists,
     ssmErrors.DocumentLimitExceeded,
@@ -1645,14 +1224,14 @@ const createMaintenanceWindowOperation = {
   },
   idempotencyTokens: ["ClientToken"],
   requestFields: {
-    payload: CreateMaintenanceWindowRequest.pipe(
+    payload: Schemas.CreateMaintenanceWindowRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateMaintenanceWindowRequest,
-  output: CreateMaintenanceWindowResult,
+  input: Schemas.CreateMaintenanceWindowRequest,
+  output: Schemas.CreateMaintenanceWindowResult,
   errors: [
     ssmErrors.IdempotentParameterMismatch,
     ssmErrors.ResourceLimitExceededException,
@@ -1669,14 +1248,14 @@ const createOpsItemOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CreateOpsItemRequest.pipe(
+    payload: Schemas.CreateOpsItemRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateOpsItemRequest,
-  output: CreateOpsItemResponse,
+  input: Schemas.CreateOpsItemRequest,
+  output: Schemas.CreateOpsItemResponse,
   errors: [
     ssmErrors.OpsItemAccessDeniedException,
     ssmErrors.OpsItemAlreadyExistsException,
@@ -1695,14 +1274,14 @@ const createOpsMetadataOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CreateOpsMetadataRequest.pipe(
+    payload: Schemas.CreateOpsMetadataRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateOpsMetadataRequest,
-  output: CreateOpsMetadataResult,
+  input: Schemas.CreateOpsMetadataRequest,
+  output: Schemas.CreateOpsMetadataResult,
   errors: [
     ssmErrors.OpsMetadataAlreadyExistsException,
     ssmErrors.OpsMetadataInvalidArgumentException,
@@ -1722,14 +1301,14 @@ const createPatchBaselineOperation = {
   },
   idempotencyTokens: ["ClientToken"],
   requestFields: {
-    payload: CreatePatchBaselineRequest.pipe(
+    payload: Schemas.CreatePatchBaselineRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreatePatchBaselineRequest,
-  output: CreatePatchBaselineResult,
+  input: Schemas.CreatePatchBaselineRequest,
+  output: Schemas.CreatePatchBaselineResult,
   errors: [
     ssmErrors.IdempotentParameterMismatch,
     ssmErrors.ResourceLimitExceededException,
@@ -1746,13 +1325,13 @@ const createResourceDataSyncOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: CreateResourceDataSyncRequest.pipe(
+    payload: Schemas.CreateResourceDataSyncRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateResourceDataSyncRequest,
+  input: Schemas.CreateResourceDataSyncRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.ResourceDataSyncAlreadyExistsException,
@@ -1771,13 +1350,13 @@ const deleteActivationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteActivationRequest.pipe(
+    payload: Schemas.DeleteActivationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteActivationRequest,
+  input: Schemas.DeleteActivationRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.InvalidActivation,
@@ -1796,13 +1375,13 @@ const deleteAssociationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteAssociationRequest.pipe(
+    payload: Schemas.DeleteAssociationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteAssociationRequest,
+  input: Schemas.DeleteAssociationRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.AssociationDoesNotExist,
@@ -1822,14 +1401,14 @@ const deleteCloudConnectorOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteCloudConnectorRequest.pipe(
+    payload: Schemas.DeleteCloudConnectorRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteCloudConnectorRequest,
-  output: DeleteCloudConnectorResult,
+  input: Schemas.DeleteCloudConnectorRequest,
+  output: Schemas.DeleteCloudConnectorResult,
   errors: [
     ssmErrors.ConflictException,
     ssmErrors.ResourceNotFoundException,
@@ -1846,13 +1425,13 @@ const deleteDocumentOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteDocumentRequest.pipe(
+    payload: Schemas.DeleteDocumentRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteDocumentRequest,
+  input: Schemas.DeleteDocumentRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.AssociatedInstances,
@@ -1873,14 +1452,14 @@ const deleteInventoryOperation = {
   },
   idempotencyTokens: ["ClientToken"],
   requestFields: {
-    payload: DeleteInventoryRequest.pipe(
+    payload: Schemas.DeleteInventoryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteInventoryRequest,
-  output: DeleteInventoryResult,
+  input: Schemas.DeleteInventoryRequest,
+  output: Schemas.DeleteInventoryResult,
   errors: [
     ssmErrors.InvalidDeleteInventoryParametersException,
     ssmErrors.InvalidInventoryRequestException,
@@ -1899,14 +1478,14 @@ const deleteMaintenanceWindowOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteMaintenanceWindowRequest.pipe(
+    payload: Schemas.DeleteMaintenanceWindowRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteMaintenanceWindowRequest,
-  output: DeleteMaintenanceWindowResult,
+  input: Schemas.DeleteMaintenanceWindowRequest,
+  output: Schemas.DeleteMaintenanceWindowResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -1919,13 +1498,13 @@ const deleteOpsItemOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteOpsItemRequest.pipe(
+    payload: Schemas.DeleteOpsItemRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteOpsItemRequest,
+  input: Schemas.DeleteOpsItemRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.OpsItemInvalidParameterException,
@@ -1942,13 +1521,13 @@ const deleteOpsMetadataOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteOpsMetadataRequest.pipe(
+    payload: Schemas.DeleteOpsMetadataRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteOpsMetadataRequest,
+  input: Schemas.DeleteOpsMetadataRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.OpsMetadataInvalidArgumentException,
@@ -1966,13 +1545,13 @@ const deleteParameterOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteParameterRequest.pipe(
+    payload: Schemas.DeleteParameterRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteParameterRequest,
+  input: Schemas.DeleteParameterRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [ssmErrors.ParameterNotFound, ssmErrors.InternalServerError],
 } as const;
@@ -1986,14 +1565,14 @@ const deleteParametersOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteParametersRequest.pipe(
+    payload: Schemas.DeleteParametersRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteParametersRequest,
-  output: DeleteParametersResult,
+  input: Schemas.DeleteParametersRequest,
+  output: Schemas.DeleteParametersResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -2006,14 +1585,14 @@ const deletePatchBaselineOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeletePatchBaselineRequest.pipe(
+    payload: Schemas.DeletePatchBaselineRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeletePatchBaselineRequest,
-  output: DeletePatchBaselineResult,
+  input: Schemas.DeletePatchBaselineRequest,
+  output: Schemas.DeletePatchBaselineResult,
   errors: [ssmErrors.ResourceInUseException, ssmErrors.InternalServerError],
 } as const;
 
@@ -2026,13 +1605,13 @@ const deleteResourceDataSyncOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteResourceDataSyncRequest.pipe(
+    payload: Schemas.DeleteResourceDataSyncRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteResourceDataSyncRequest,
+  input: Schemas.DeleteResourceDataSyncRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.ResourceDataSyncInvalidConfigurationException,
@@ -2050,13 +1629,13 @@ const deleteResourcePolicyOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteResourcePolicyRequest.pipe(
+    payload: Schemas.DeleteResourcePolicyRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteResourcePolicyRequest,
+  input: Schemas.DeleteResourcePolicyRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.MalformedResourcePolicyDocumentException,
@@ -2077,13 +1656,13 @@ const deregisterManagedInstanceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeregisterManagedInstanceRequest.pipe(
+    payload: Schemas.DeregisterManagedInstanceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeregisterManagedInstanceRequest,
+  input: Schemas.DeregisterManagedInstanceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [ssmErrors.InvalidInstanceId, ssmErrors.InternalServerError],
 } as const;
@@ -2097,14 +1676,14 @@ const deregisterPatchBaselineForPatchGroupOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeregisterPatchBaselineForPatchGroupRequest.pipe(
+    payload: Schemas.DeregisterPatchBaselineForPatchGroupRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeregisterPatchBaselineForPatchGroupRequest,
-  output: DeregisterPatchBaselineForPatchGroupResult,
+  input: Schemas.DeregisterPatchBaselineForPatchGroupRequest,
+  output: Schemas.DeregisterPatchBaselineForPatchGroupResult,
   errors: [ssmErrors.InvalidResourceId, ssmErrors.InternalServerError],
 } as const;
 
@@ -2117,14 +1696,14 @@ const deregisterTargetFromMaintenanceWindowOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeregisterTargetFromMaintenanceWindowRequest.pipe(
+    payload: Schemas.DeregisterTargetFromMaintenanceWindowRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeregisterTargetFromMaintenanceWindowRequest,
-  output: DeregisterTargetFromMaintenanceWindowResult,
+  input: Schemas.DeregisterTargetFromMaintenanceWindowRequest,
+  output: Schemas.DeregisterTargetFromMaintenanceWindowResult,
   errors: [
     ssmErrors.DoesNotExistException,
     ssmErrors.TargetInUseException,
@@ -2141,14 +1720,14 @@ const deregisterTaskFromMaintenanceWindowOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeregisterTaskFromMaintenanceWindowRequest.pipe(
+    payload: Schemas.DeregisterTaskFromMaintenanceWindowRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeregisterTaskFromMaintenanceWindowRequest,
-  output: DeregisterTaskFromMaintenanceWindowResult,
+  input: Schemas.DeregisterTaskFromMaintenanceWindowRequest,
+  output: Schemas.DeregisterTaskFromMaintenanceWindowResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -2165,14 +1744,14 @@ const describeActivationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeActivationsRequest.pipe(
+    payload: Schemas.DescribeActivationsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeActivationsRequest,
-  output: DescribeActivationsResult,
+  input: Schemas.DescribeActivationsRequest,
+  output: Schemas.DescribeActivationsResult,
   errors: [
     ssmErrors.InvalidFilter,
     ssmErrors.InvalidNextToken,
@@ -2189,14 +1768,14 @@ const describeAssociationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribeAssociationRequest.pipe(
+    payload: Schemas.DescribeAssociationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAssociationRequest,
-  output: DescribeAssociationResult,
+  input: Schemas.DescribeAssociationRequest,
+  output: Schemas.DescribeAssociationResult,
   errors: [
     ssmErrors.AssociationDoesNotExist,
     ssmErrors.InvalidAssociationVersion,
@@ -2219,14 +1798,14 @@ const describeAssociationExecutionTargetsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeAssociationExecutionTargetsRequest.pipe(
+    payload: Schemas.DescribeAssociationExecutionTargetsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAssociationExecutionTargetsRequest,
-  output: DescribeAssociationExecutionTargetsResult,
+  input: Schemas.DescribeAssociationExecutionTargetsRequest,
+  output: Schemas.DescribeAssociationExecutionTargetsResult,
   errors: [
     ssmErrors.AssociationDoesNotExist,
     ssmErrors.AssociationExecutionDoesNotExist,
@@ -2248,14 +1827,14 @@ const describeAssociationExecutionsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeAssociationExecutionsRequest.pipe(
+    payload: Schemas.DescribeAssociationExecutionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAssociationExecutionsRequest,
-  output: DescribeAssociationExecutionsResult,
+  input: Schemas.DescribeAssociationExecutionsRequest,
+  output: Schemas.DescribeAssociationExecutionsResult,
   errors: [
     ssmErrors.AssociationDoesNotExist,
     ssmErrors.InvalidNextToken,
@@ -2276,14 +1855,14 @@ const describeAutomationExecutionsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeAutomationExecutionsRequest.pipe(
+    payload: Schemas.DescribeAutomationExecutionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAutomationExecutionsRequest,
-  output: DescribeAutomationExecutionsResult,
+  input: Schemas.DescribeAutomationExecutionsRequest,
+  output: Schemas.DescribeAutomationExecutionsResult,
   errors: [
     ssmErrors.InvalidFilterKey,
     ssmErrors.InvalidFilterValue,
@@ -2305,14 +1884,14 @@ const describeAutomationStepExecutionsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeAutomationStepExecutionsRequest.pipe(
+    payload: Schemas.DescribeAutomationStepExecutionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAutomationStepExecutionsRequest,
-  output: DescribeAutomationStepExecutionsResult,
+  input: Schemas.DescribeAutomationStepExecutionsRequest,
+  output: Schemas.DescribeAutomationStepExecutionsResult,
   errors: [
     ssmErrors.AutomationExecutionNotFoundException,
     ssmErrors.InvalidFilterKey,
@@ -2335,14 +1914,14 @@ const describeAvailablePatchesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeAvailablePatchesRequest.pipe(
+    payload: Schemas.DescribeAvailablePatchesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAvailablePatchesRequest,
-  output: DescribeAvailablePatchesResult,
+  input: Schemas.DescribeAvailablePatchesRequest,
+  output: Schemas.DescribeAvailablePatchesResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -2355,14 +1934,14 @@ const describeDocumentOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribeDocumentRequest.pipe(
+    payload: Schemas.DescribeDocumentRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeDocumentRequest,
-  output: DescribeDocumentResult,
+  input: Schemas.DescribeDocumentRequest,
+  output: Schemas.DescribeDocumentResult,
   errors: [
     ssmErrors.InvalidDocument,
     ssmErrors.InvalidDocumentVersion,
@@ -2379,14 +1958,14 @@ const describeDocumentPermissionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribeDocumentPermissionRequest.pipe(
+    payload: Schemas.DescribeDocumentPermissionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeDocumentPermissionRequest,
-  output: DescribeDocumentPermissionResponse,
+  input: Schemas.DescribeDocumentPermissionRequest,
+  output: Schemas.DescribeDocumentPermissionResponse,
   errors: [
     ssmErrors.InvalidDocument,
     ssmErrors.InvalidDocumentOperation,
@@ -2409,14 +1988,14 @@ const describeEffectiveInstanceAssociationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeEffectiveInstanceAssociationsRequest.pipe(
+    payload: Schemas.DescribeEffectiveInstanceAssociationsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeEffectiveInstanceAssociationsRequest,
-  output: DescribeEffectiveInstanceAssociationsResult,
+  input: Schemas.DescribeEffectiveInstanceAssociationsRequest,
+  output: Schemas.DescribeEffectiveInstanceAssociationsResult,
   errors: [
     ssmErrors.InvalidInstanceId,
     ssmErrors.InvalidNextToken,
@@ -2437,14 +2016,14 @@ const describeEffectivePatchesForPatchBaselineOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeEffectivePatchesForPatchBaselineRequest.pipe(
+    payload: Schemas.DescribeEffectivePatchesForPatchBaselineRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeEffectivePatchesForPatchBaselineRequest,
-  output: DescribeEffectivePatchesForPatchBaselineResult,
+  input: Schemas.DescribeEffectivePatchesForPatchBaselineRequest,
+  output: Schemas.DescribeEffectivePatchesForPatchBaselineResult,
   errors: [
     ssmErrors.DoesNotExistException,
     ssmErrors.InvalidResourceId,
@@ -2466,14 +2045,14 @@ const describeInstanceAssociationsStatusOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeInstanceAssociationsStatusRequest.pipe(
+    payload: Schemas.DescribeInstanceAssociationsStatusRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeInstanceAssociationsStatusRequest,
-  output: DescribeInstanceAssociationsStatusResult,
+  input: Schemas.DescribeInstanceAssociationsStatusRequest,
+  output: Schemas.DescribeInstanceAssociationsStatusResult,
   errors: [
     ssmErrors.InvalidInstanceId,
     ssmErrors.InvalidNextToken,
@@ -2494,14 +2073,14 @@ const describeInstanceInformationOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeInstanceInformationRequest.pipe(
+    payload: Schemas.DescribeInstanceInformationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeInstanceInformationRequest,
-  output: DescribeInstanceInformationResult,
+  input: Schemas.DescribeInstanceInformationRequest,
+  output: Schemas.DescribeInstanceInformationResult,
   errors: [
     ssmErrors.InvalidFilterKey,
     ssmErrors.InvalidInstanceId,
@@ -2524,14 +2103,14 @@ const describeInstancePatchStatesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeInstancePatchStatesRequest.pipe(
+    payload: Schemas.DescribeInstancePatchStatesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeInstancePatchStatesRequest,
-  output: DescribeInstancePatchStatesResult,
+  input: Schemas.DescribeInstancePatchStatesRequest,
+  output: Schemas.DescribeInstancePatchStatesResult,
   errors: [ssmErrors.InvalidNextToken, ssmErrors.InternalServerError],
 } as const;
 
@@ -2548,14 +2127,14 @@ const describeInstancePatchStatesForPatchGroupOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeInstancePatchStatesForPatchGroupRequest.pipe(
+    payload: Schemas.DescribeInstancePatchStatesForPatchGroupRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeInstancePatchStatesForPatchGroupRequest,
-  output: DescribeInstancePatchStatesForPatchGroupResult,
+  input: Schemas.DescribeInstancePatchStatesForPatchGroupRequest,
+  output: Schemas.DescribeInstancePatchStatesForPatchGroupResult,
   errors: [
     ssmErrors.InvalidFilter,
     ssmErrors.InvalidNextToken,
@@ -2576,14 +2155,14 @@ const describeInstancePatchesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeInstancePatchesRequest.pipe(
+    payload: Schemas.DescribeInstancePatchesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeInstancePatchesRequest,
-  output: DescribeInstancePatchesResult,
+  input: Schemas.DescribeInstancePatchesRequest,
+  output: Schemas.DescribeInstancePatchesResult,
   errors: [
     ssmErrors.InvalidFilter,
     ssmErrors.InvalidInstanceId,
@@ -2605,14 +2184,14 @@ const describeInstancePropertiesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeInstancePropertiesRequest.pipe(
+    payload: Schemas.DescribeInstancePropertiesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeInstancePropertiesRequest,
-  output: DescribeInstancePropertiesResult,
+  input: Schemas.DescribeInstancePropertiesRequest,
+  output: Schemas.DescribeInstancePropertiesResult,
   errors: [
     ssmErrors.InvalidActivationId,
     ssmErrors.InvalidDocument,
@@ -2637,14 +2216,14 @@ const describeInventoryDeletionsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeInventoryDeletionsRequest.pipe(
+    payload: Schemas.DescribeInventoryDeletionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeInventoryDeletionsRequest,
-  output: DescribeInventoryDeletionsResult,
+  input: Schemas.DescribeInventoryDeletionsRequest,
+  output: Schemas.DescribeInventoryDeletionsResult,
   errors: [
     ssmErrors.InvalidDeletionIdException,
     ssmErrors.InvalidNextToken,
@@ -2666,14 +2245,15 @@ const describeMaintenanceWindowExecutionTaskInvocationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeMaintenanceWindowExecutionTaskInvocationsRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
+    payload:
+      Schemas.DescribeMaintenanceWindowExecutionTaskInvocationsRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
   },
-  input: DescribeMaintenanceWindowExecutionTaskInvocationsRequest,
-  output: DescribeMaintenanceWindowExecutionTaskInvocationsResult,
+  input: Schemas.DescribeMaintenanceWindowExecutionTaskInvocationsRequest,
+  output: Schemas.DescribeMaintenanceWindowExecutionTaskInvocationsResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -2690,14 +2270,14 @@ const describeMaintenanceWindowExecutionTasksOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeMaintenanceWindowExecutionTasksRequest.pipe(
+    payload: Schemas.DescribeMaintenanceWindowExecutionTasksRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeMaintenanceWindowExecutionTasksRequest,
-  output: DescribeMaintenanceWindowExecutionTasksResult,
+  input: Schemas.DescribeMaintenanceWindowExecutionTasksRequest,
+  output: Schemas.DescribeMaintenanceWindowExecutionTasksResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -2714,14 +2294,14 @@ const describeMaintenanceWindowExecutionsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeMaintenanceWindowExecutionsRequest.pipe(
+    payload: Schemas.DescribeMaintenanceWindowExecutionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeMaintenanceWindowExecutionsRequest,
-  output: DescribeMaintenanceWindowExecutionsResult,
+  input: Schemas.DescribeMaintenanceWindowExecutionsRequest,
+  output: Schemas.DescribeMaintenanceWindowExecutionsResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -2738,14 +2318,14 @@ const describeMaintenanceWindowScheduleOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeMaintenanceWindowScheduleRequest.pipe(
+    payload: Schemas.DescribeMaintenanceWindowScheduleRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeMaintenanceWindowScheduleRequest,
-  output: DescribeMaintenanceWindowScheduleResult,
+  input: Schemas.DescribeMaintenanceWindowScheduleRequest,
+  output: Schemas.DescribeMaintenanceWindowScheduleResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -2762,14 +2342,14 @@ const describeMaintenanceWindowTargetsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeMaintenanceWindowTargetsRequest.pipe(
+    payload: Schemas.DescribeMaintenanceWindowTargetsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeMaintenanceWindowTargetsRequest,
-  output: DescribeMaintenanceWindowTargetsResult,
+  input: Schemas.DescribeMaintenanceWindowTargetsRequest,
+  output: Schemas.DescribeMaintenanceWindowTargetsResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -2786,14 +2366,14 @@ const describeMaintenanceWindowTasksOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeMaintenanceWindowTasksRequest.pipe(
+    payload: Schemas.DescribeMaintenanceWindowTasksRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeMaintenanceWindowTasksRequest,
-  output: DescribeMaintenanceWindowTasksResult,
+  input: Schemas.DescribeMaintenanceWindowTasksRequest,
+  output: Schemas.DescribeMaintenanceWindowTasksResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -2810,14 +2390,14 @@ const describeMaintenanceWindowsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeMaintenanceWindowsRequest.pipe(
+    payload: Schemas.DescribeMaintenanceWindowsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeMaintenanceWindowsRequest,
-  output: DescribeMaintenanceWindowsResult,
+  input: Schemas.DescribeMaintenanceWindowsRequest,
+  output: Schemas.DescribeMaintenanceWindowsResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -2834,14 +2414,14 @@ const describeMaintenanceWindowsForTargetOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeMaintenanceWindowsForTargetRequest.pipe(
+    payload: Schemas.DescribeMaintenanceWindowsForTargetRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeMaintenanceWindowsForTargetRequest,
-  output: DescribeMaintenanceWindowsForTargetResult,
+  input: Schemas.DescribeMaintenanceWindowsForTargetRequest,
+  output: Schemas.DescribeMaintenanceWindowsForTargetResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -2858,14 +2438,14 @@ const describeOpsItemsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeOpsItemsRequest.pipe(
+    payload: Schemas.DescribeOpsItemsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeOpsItemsRequest,
-  output: DescribeOpsItemsResponse,
+  input: Schemas.DescribeOpsItemsRequest,
+  output: Schemas.DescribeOpsItemsResponse,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -2882,14 +2462,14 @@ const describeParametersOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeParametersRequest.pipe(
+    payload: Schemas.DescribeParametersRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeParametersRequest,
-  output: DescribeParametersResult,
+  input: Schemas.DescribeParametersRequest,
+  output: Schemas.DescribeParametersResult,
   errors: [
     ssmErrors.InvalidFilterKey,
     ssmErrors.InvalidFilterOption,
@@ -2912,14 +2492,14 @@ const describePatchBaselinesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribePatchBaselinesRequest.pipe(
+    payload: Schemas.DescribePatchBaselinesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribePatchBaselinesRequest,
-  output: DescribePatchBaselinesResult,
+  input: Schemas.DescribePatchBaselinesRequest,
+  output: Schemas.DescribePatchBaselinesResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -2932,14 +2512,14 @@ const describePatchGroupStateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribePatchGroupStateRequest.pipe(
+    payload: Schemas.DescribePatchGroupStateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribePatchGroupStateRequest,
-  output: DescribePatchGroupStateResult,
+  input: Schemas.DescribePatchGroupStateRequest,
+  output: Schemas.DescribePatchGroupStateResult,
   errors: [ssmErrors.InvalidNextToken, ssmErrors.InternalServerError],
 } as const;
 
@@ -2956,14 +2536,14 @@ const describePatchGroupsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribePatchGroupsRequest.pipe(
+    payload: Schemas.DescribePatchGroupsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribePatchGroupsRequest,
-  output: DescribePatchGroupsResult,
+  input: Schemas.DescribePatchGroupsRequest,
+  output: Schemas.DescribePatchGroupsResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -2980,14 +2560,14 @@ const describePatchPropertiesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribePatchPropertiesRequest.pipe(
+    payload: Schemas.DescribePatchPropertiesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribePatchPropertiesRequest,
-  output: DescribePatchPropertiesResult,
+  input: Schemas.DescribePatchPropertiesRequest,
+  output: Schemas.DescribePatchPropertiesResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -3004,14 +2584,14 @@ const describeSessionsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: DescribeSessionsRequest.pipe(
+    payload: Schemas.DescribeSessionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeSessionsRequest,
-  output: DescribeSessionsResponse,
+  input: Schemas.DescribeSessionsRequest,
+  output: Schemas.DescribeSessionsResponse,
   errors: [
     ssmErrors.InvalidFilterKey,
     ssmErrors.InvalidNextToken,
@@ -3028,13 +2608,13 @@ const disassociateOpsItemRelatedItemOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DisassociateOpsItemRelatedItemRequest.pipe(
+    payload: Schemas.DisassociateOpsItemRelatedItemRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DisassociateOpsItemRelatedItemRequest,
+  input: Schemas.DisassociateOpsItemRelatedItemRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.OpsItemConflictException,
@@ -3054,14 +2634,14 @@ const getAccessTokenOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetAccessTokenRequest.pipe(
+    payload: Schemas.GetAccessTokenRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetAccessTokenRequest,
-  output: GetAccessTokenResponse,
+  input: Schemas.GetAccessTokenRequest,
+  output: Schemas.GetAccessTokenResponse,
   errors: [
     ssmErrors.AccessDeniedException,
     ssmErrors.ResourceNotFoundException,
@@ -3080,14 +2660,14 @@ const getAutomationExecutionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetAutomationExecutionRequest.pipe(
+    payload: Schemas.GetAutomationExecutionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetAutomationExecutionRequest,
-  output: GetAutomationExecutionResult,
+  input: Schemas.GetAutomationExecutionRequest,
+  output: Schemas.GetAutomationExecutionResult,
   errors: [
     ssmErrors.AutomationExecutionNotFoundException,
     ssmErrors.InternalServerError,
@@ -3103,14 +2683,14 @@ const getCalendarStateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetCalendarStateRequest.pipe(
+    payload: Schemas.GetCalendarStateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetCalendarStateRequest,
-  output: GetCalendarStateResponse,
+  input: Schemas.GetCalendarStateRequest,
+  output: Schemas.GetCalendarStateResponse,
   errors: [
     ssmErrors.InvalidDocument,
     ssmErrors.InvalidDocumentType,
@@ -3128,14 +2708,14 @@ const getCloudConnectorOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetCloudConnectorRequest.pipe(
+    payload: Schemas.GetCloudConnectorRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetCloudConnectorRequest,
-  output: GetCloudConnectorResult,
+  input: Schemas.GetCloudConnectorRequest,
+  output: Schemas.GetCloudConnectorResult,
   errors: [ssmErrors.ResourceNotFoundException, ssmErrors.InternalServerError],
 } as const;
 
@@ -3148,14 +2728,14 @@ const getCommandInvocationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetCommandInvocationRequest.pipe(
+    payload: Schemas.GetCommandInvocationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetCommandInvocationRequest,
-  output: GetCommandInvocationResult,
+  input: Schemas.GetCommandInvocationRequest,
+  output: Schemas.GetCommandInvocationResult,
   errors: [
     ssmErrors.InvalidCommandId,
     ssmErrors.InvalidInstanceId,
@@ -3174,14 +2754,14 @@ const getConnectionStatusOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetConnectionStatusRequest.pipe(
+    payload: Schemas.GetConnectionStatusRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetConnectionStatusRequest,
-  output: GetConnectionStatusResponse,
+  input: Schemas.GetConnectionStatusRequest,
+  output: Schemas.GetConnectionStatusResponse,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -3194,14 +2774,14 @@ const getDefaultPatchBaselineOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetDefaultPatchBaselineRequest.pipe(
+    payload: Schemas.GetDefaultPatchBaselineRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetDefaultPatchBaselineRequest,
-  output: GetDefaultPatchBaselineResult,
+  input: Schemas.GetDefaultPatchBaselineRequest,
+  output: Schemas.GetDefaultPatchBaselineResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -3214,14 +2794,14 @@ const getDeployablePatchSnapshotForInstanceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetDeployablePatchSnapshotForInstanceRequest.pipe(
+    payload: Schemas.GetDeployablePatchSnapshotForInstanceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetDeployablePatchSnapshotForInstanceRequest,
-  output: GetDeployablePatchSnapshotForInstanceResult,
+  input: Schemas.GetDeployablePatchSnapshotForInstanceRequest,
+  output: Schemas.GetDeployablePatchSnapshotForInstanceResult,
   errors: [
     ssmErrors.UnsupportedFeatureRequiredException,
     ssmErrors.UnsupportedOperatingSystem,
@@ -3238,14 +2818,14 @@ const getDocumentOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetDocumentRequest.pipe(
+    payload: Schemas.GetDocumentRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetDocumentRequest,
-  output: GetDocumentResult,
+  input: Schemas.GetDocumentRequest,
+  output: Schemas.GetDocumentResult,
   errors: [
     ssmErrors.InvalidDocument,
     ssmErrors.InvalidDocumentVersion,
@@ -3262,14 +2842,14 @@ const getExecutionPreviewOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetExecutionPreviewRequest.pipe(
+    payload: Schemas.GetExecutionPreviewRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetExecutionPreviewRequest,
-  output: GetExecutionPreviewResponse,
+  input: Schemas.GetExecutionPreviewRequest,
+  output: Schemas.GetExecutionPreviewResponse,
   errors: [ssmErrors.ResourceNotFoundException, ssmErrors.InternalServerError],
 } as const;
 
@@ -3286,14 +2866,14 @@ const getInventoryOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: GetInventoryRequest.pipe(
+    payload: Schemas.GetInventoryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetInventoryRequest,
-  output: GetInventoryResult,
+  input: Schemas.GetInventoryRequest,
+  output: Schemas.GetInventoryResult,
   errors: [
     ssmErrors.InvalidAggregatorException,
     ssmErrors.InvalidFilter,
@@ -3318,14 +2898,14 @@ const getInventorySchemaOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: GetInventorySchemaRequest.pipe(
+    payload: Schemas.GetInventorySchemaRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetInventorySchemaRequest,
-  output: GetInventorySchemaResult,
+  input: Schemas.GetInventorySchemaRequest,
+  output: Schemas.GetInventorySchemaResult,
   errors: [
     ssmErrors.InvalidNextToken,
     ssmErrors.InvalidTypeNameException,
@@ -3342,14 +2922,14 @@ const getMaintenanceWindowOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetMaintenanceWindowRequest.pipe(
+    payload: Schemas.GetMaintenanceWindowRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetMaintenanceWindowRequest,
-  output: GetMaintenanceWindowResult,
+  input: Schemas.GetMaintenanceWindowRequest,
+  output: Schemas.GetMaintenanceWindowResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -3362,14 +2942,14 @@ const getMaintenanceWindowExecutionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetMaintenanceWindowExecutionRequest.pipe(
+    payload: Schemas.GetMaintenanceWindowExecutionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetMaintenanceWindowExecutionRequest,
-  output: GetMaintenanceWindowExecutionResult,
+  input: Schemas.GetMaintenanceWindowExecutionRequest,
+  output: Schemas.GetMaintenanceWindowExecutionResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -3382,14 +2962,14 @@ const getMaintenanceWindowExecutionTaskOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetMaintenanceWindowExecutionTaskRequest.pipe(
+    payload: Schemas.GetMaintenanceWindowExecutionTaskRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetMaintenanceWindowExecutionTaskRequest,
-  output: GetMaintenanceWindowExecutionTaskResult,
+  input: Schemas.GetMaintenanceWindowExecutionTaskRequest,
+  output: Schemas.GetMaintenanceWindowExecutionTaskResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -3402,14 +2982,14 @@ const getMaintenanceWindowExecutionTaskInvocationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetMaintenanceWindowExecutionTaskInvocationRequest.pipe(
+    payload: Schemas.GetMaintenanceWindowExecutionTaskInvocationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetMaintenanceWindowExecutionTaskInvocationRequest,
-  output: GetMaintenanceWindowExecutionTaskInvocationResult,
+  input: Schemas.GetMaintenanceWindowExecutionTaskInvocationRequest,
+  output: Schemas.GetMaintenanceWindowExecutionTaskInvocationResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -3422,14 +3002,14 @@ const getMaintenanceWindowTaskOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetMaintenanceWindowTaskRequest.pipe(
+    payload: Schemas.GetMaintenanceWindowTaskRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetMaintenanceWindowTaskRequest,
-  output: GetMaintenanceWindowTaskResult,
+  input: Schemas.GetMaintenanceWindowTaskRequest,
+  output: Schemas.GetMaintenanceWindowTaskResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -3442,14 +3022,14 @@ const getOpsItemOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetOpsItemRequest.pipe(
+    payload: Schemas.GetOpsItemRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetOpsItemRequest,
-  output: GetOpsItemResponse,
+  input: Schemas.GetOpsItemRequest,
+  output: Schemas.GetOpsItemResponse,
   errors: [
     ssmErrors.OpsItemAccessDeniedException,
     ssmErrors.OpsItemNotFoundException,
@@ -3466,14 +3046,14 @@ const getOpsMetadataOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetOpsMetadataRequest.pipe(
+    payload: Schemas.GetOpsMetadataRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetOpsMetadataRequest,
-  output: GetOpsMetadataResult,
+  input: Schemas.GetOpsMetadataRequest,
+  output: Schemas.GetOpsMetadataResult,
   errors: [
     ssmErrors.OpsMetadataInvalidArgumentException,
     ssmErrors.OpsMetadataNotFoundException,
@@ -3494,14 +3074,14 @@ const getOpsSummaryOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: GetOpsSummaryRequest.pipe(
+    payload: Schemas.GetOpsSummaryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetOpsSummaryRequest,
-  output: GetOpsSummaryResult,
+  input: Schemas.GetOpsSummaryRequest,
+  output: Schemas.GetOpsSummaryResult,
   errors: [
     ssmErrors.InvalidAggregatorException,
     ssmErrors.InvalidFilter,
@@ -3521,14 +3101,14 @@ const getParameterOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetParameterRequest.pipe(
+    payload: Schemas.GetParameterRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetParameterRequest,
-  output: GetParameterResult,
+  input: Schemas.GetParameterRequest,
+  output: Schemas.GetParameterResult,
   errors: [
     ssmErrors.InvalidKeyId,
     ssmErrors.ParameterNotFound,
@@ -3550,14 +3130,14 @@ const getParameterHistoryOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: GetParameterHistoryRequest.pipe(
+    payload: Schemas.GetParameterHistoryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetParameterHistoryRequest,
-  output: GetParameterHistoryResult,
+  input: Schemas.GetParameterHistoryRequest,
+  output: Schemas.GetParameterHistoryResult,
   errors: [
     ssmErrors.InvalidKeyId,
     ssmErrors.InvalidNextToken,
@@ -3575,14 +3155,14 @@ const getParametersOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetParametersRequest.pipe(
+    payload: Schemas.GetParametersRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetParametersRequest,
-  output: GetParametersResult,
+  input: Schemas.GetParametersRequest,
+  output: Schemas.GetParametersResult,
   errors: [ssmErrors.InvalidKeyId, ssmErrors.InternalServerError],
 } as const;
 
@@ -3599,14 +3179,14 @@ const getParametersByPathOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: GetParametersByPathRequest.pipe(
+    payload: Schemas.GetParametersByPathRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetParametersByPathRequest,
-  output: GetParametersByPathResult,
+  input: Schemas.GetParametersByPathRequest,
+  output: Schemas.GetParametersByPathResult,
   errors: [
     ssmErrors.InvalidFilterKey,
     ssmErrors.InvalidFilterOption,
@@ -3626,14 +3206,14 @@ const getPatchBaselineOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetPatchBaselineRequest.pipe(
+    payload: Schemas.GetPatchBaselineRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetPatchBaselineRequest,
-  output: GetPatchBaselineResult,
+  input: Schemas.GetPatchBaselineRequest,
+  output: Schemas.GetPatchBaselineResult,
   errors: [
     ssmErrors.DoesNotExistException,
     ssmErrors.InvalidResourceId,
@@ -3650,14 +3230,14 @@ const getPatchBaselineForPatchGroupOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetPatchBaselineForPatchGroupRequest.pipe(
+    payload: Schemas.GetPatchBaselineForPatchGroupRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetPatchBaselineForPatchGroupRequest,
-  output: GetPatchBaselineForPatchGroupResult,
+  input: Schemas.GetPatchBaselineForPatchGroupRequest,
+  output: Schemas.GetPatchBaselineForPatchGroupResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -3674,14 +3254,14 @@ const getResourcePoliciesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: GetResourcePoliciesRequest.pipe(
+    payload: Schemas.GetResourcePoliciesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetResourcePoliciesRequest,
-  output: GetResourcePoliciesResponse,
+  input: Schemas.GetResourcePoliciesRequest,
+  output: Schemas.GetResourcePoliciesResponse,
   errors: [
     ssmErrors.ResourceNotFoundException,
     ssmErrors.ResourcePolicyInvalidParameterException,
@@ -3698,14 +3278,14 @@ const getServiceSettingOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetServiceSettingRequest.pipe(
+    payload: Schemas.GetServiceSettingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetServiceSettingRequest,
-  output: GetServiceSettingResult,
+  input: Schemas.GetServiceSettingRequest,
+  output: Schemas.GetServiceSettingResult,
   errors: [ssmErrors.ServiceSettingNotFound, ssmErrors.InternalServerError],
 } as const;
 
@@ -3718,14 +3298,14 @@ const labelParameterVersionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: LabelParameterVersionRequest.pipe(
+    payload: Schemas.LabelParameterVersionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: LabelParameterVersionRequest,
-  output: LabelParameterVersionResult,
+  input: Schemas.LabelParameterVersionRequest,
+  output: Schemas.LabelParameterVersionResult,
   errors: [
     ssmErrors.ParameterNotFound,
     ssmErrors.ParameterVersionLabelLimitExceeded,
@@ -3748,14 +3328,14 @@ const listAssociationVersionsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListAssociationVersionsRequest.pipe(
+    payload: Schemas.ListAssociationVersionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListAssociationVersionsRequest,
-  output: ListAssociationVersionsResult,
+  input: Schemas.ListAssociationVersionsRequest,
+  output: Schemas.ListAssociationVersionsResult,
   errors: [
     ssmErrors.AssociationDoesNotExist,
     ssmErrors.InvalidNextToken,
@@ -3776,14 +3356,14 @@ const listAssociationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListAssociationsRequest.pipe(
+    payload: Schemas.ListAssociationsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListAssociationsRequest,
-  output: ListAssociationsResult,
+  input: Schemas.ListAssociationsRequest,
+  output: Schemas.ListAssociationsResult,
   errors: [ssmErrors.InvalidNextToken, ssmErrors.InternalServerError],
 } as const;
 
@@ -3800,14 +3380,14 @@ const listCloudConnectorsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListCloudConnectorsRequest.pipe(
+    payload: Schemas.ListCloudConnectorsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListCloudConnectorsRequest,
-  output: ListCloudConnectorsResult,
+  input: Schemas.ListCloudConnectorsRequest,
+  output: Schemas.ListCloudConnectorsResult,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -3824,14 +3404,14 @@ const listCommandInvocationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListCommandInvocationsRequest.pipe(
+    payload: Schemas.ListCommandInvocationsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListCommandInvocationsRequest,
-  output: ListCommandInvocationsResult,
+  input: Schemas.ListCommandInvocationsRequest,
+  output: Schemas.ListCommandInvocationsResult,
   errors: [
     ssmErrors.InvalidCommandId,
     ssmErrors.InvalidFilterKey,
@@ -3854,14 +3434,14 @@ const listCommandsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListCommandsRequest.pipe(
+    payload: Schemas.ListCommandsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListCommandsRequest,
-  output: ListCommandsResult,
+  input: Schemas.ListCommandsRequest,
+  output: Schemas.ListCommandsResult,
   errors: [
     ssmErrors.InvalidCommandId,
     ssmErrors.InvalidFilterKey,
@@ -3884,14 +3464,14 @@ const listComplianceItemsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListComplianceItemsRequest.pipe(
+    payload: Schemas.ListComplianceItemsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListComplianceItemsRequest,
-  output: ListComplianceItemsResult,
+  input: Schemas.ListComplianceItemsRequest,
+  output: Schemas.ListComplianceItemsResult,
   errors: [
     ssmErrors.InvalidFilter,
     ssmErrors.InvalidNextToken,
@@ -3914,14 +3494,14 @@ const listComplianceSummariesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListComplianceSummariesRequest.pipe(
+    payload: Schemas.ListComplianceSummariesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListComplianceSummariesRequest,
-  output: ListComplianceSummariesResult,
+  input: Schemas.ListComplianceSummariesRequest,
+  output: Schemas.ListComplianceSummariesResult,
   errors: [
     ssmErrors.InvalidFilter,
     ssmErrors.InvalidNextToken,
@@ -3938,14 +3518,14 @@ const listDocumentMetadataHistoryOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ListDocumentMetadataHistoryRequest.pipe(
+    payload: Schemas.ListDocumentMetadataHistoryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListDocumentMetadataHistoryRequest,
-  output: ListDocumentMetadataHistoryResponse,
+  input: Schemas.ListDocumentMetadataHistoryRequest,
+  output: Schemas.ListDocumentMetadataHistoryResponse,
   errors: [
     ssmErrors.InvalidDocument,
     ssmErrors.InvalidDocumentVersion,
@@ -3967,14 +3547,14 @@ const listDocumentVersionsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListDocumentVersionsRequest.pipe(
+    payload: Schemas.ListDocumentVersionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListDocumentVersionsRequest,
-  output: ListDocumentVersionsResult,
+  input: Schemas.ListDocumentVersionsRequest,
+  output: Schemas.ListDocumentVersionsResult,
   errors: [
     ssmErrors.InvalidDocument,
     ssmErrors.InvalidNextToken,
@@ -3995,14 +3575,14 @@ const listDocumentsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListDocumentsRequest.pipe(
+    payload: Schemas.ListDocumentsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListDocumentsRequest,
-  output: ListDocumentsResult,
+  input: Schemas.ListDocumentsRequest,
+  output: Schemas.ListDocumentsResult,
   errors: [
     ssmErrors.InvalidFilterKey,
     ssmErrors.InvalidNextToken,
@@ -4019,14 +3599,14 @@ const listInventoryEntriesOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ListInventoryEntriesRequest.pipe(
+    payload: Schemas.ListInventoryEntriesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListInventoryEntriesRequest,
-  output: ListInventoryEntriesResult,
+  input: Schemas.ListInventoryEntriesRequest,
+  output: Schemas.ListInventoryEntriesResult,
   errors: [
     ssmErrors.InvalidFilter,
     ssmErrors.InvalidInstanceId,
@@ -4049,14 +3629,14 @@ const listNodesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListNodesRequest.pipe(
+    payload: Schemas.ListNodesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListNodesRequest,
-  output: ListNodesResult,
+  input: Schemas.ListNodesRequest,
+  output: Schemas.ListNodesResult,
   errors: [
     ssmErrors.InvalidFilter,
     ssmErrors.InvalidNextToken,
@@ -4079,14 +3659,14 @@ const listNodesSummaryOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListNodesSummaryRequest.pipe(
+    payload: Schemas.ListNodesSummaryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListNodesSummaryRequest,
-  output: ListNodesSummaryResult,
+  input: Schemas.ListNodesSummaryRequest,
+  output: Schemas.ListNodesSummaryResult,
   errors: [
     ssmErrors.InvalidAggregatorException,
     ssmErrors.InvalidFilter,
@@ -4110,14 +3690,14 @@ const listOpsItemEventsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListOpsItemEventsRequest.pipe(
+    payload: Schemas.ListOpsItemEventsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListOpsItemEventsRequest,
-  output: ListOpsItemEventsResponse,
+  input: Schemas.ListOpsItemEventsRequest,
+  output: Schemas.ListOpsItemEventsResponse,
   errors: [
     ssmErrors.OpsItemInvalidParameterException,
     ssmErrors.OpsItemLimitExceededException,
@@ -4139,14 +3719,14 @@ const listOpsItemRelatedItemsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListOpsItemRelatedItemsRequest.pipe(
+    payload: Schemas.ListOpsItemRelatedItemsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListOpsItemRelatedItemsRequest,
-  output: ListOpsItemRelatedItemsResponse,
+  input: Schemas.ListOpsItemRelatedItemsRequest,
+  output: Schemas.ListOpsItemRelatedItemsResponse,
   errors: [
     ssmErrors.OpsItemInvalidParameterException,
     ssmErrors.InternalServerError,
@@ -4166,14 +3746,14 @@ const listOpsMetadataOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListOpsMetadataRequest.pipe(
+    payload: Schemas.ListOpsMetadataRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListOpsMetadataRequest,
-  output: ListOpsMetadataResult,
+  input: Schemas.ListOpsMetadataRequest,
+  output: Schemas.ListOpsMetadataResult,
   errors: [
     ssmErrors.OpsMetadataInvalidArgumentException,
     ssmErrors.InternalServerError,
@@ -4193,14 +3773,14 @@ const listResourceComplianceSummariesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListResourceComplianceSummariesRequest.pipe(
+    payload: Schemas.ListResourceComplianceSummariesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListResourceComplianceSummariesRequest,
-  output: ListResourceComplianceSummariesResult,
+  input: Schemas.ListResourceComplianceSummariesRequest,
+  output: Schemas.ListResourceComplianceSummariesResult,
   errors: [
     ssmErrors.InvalidFilter,
     ssmErrors.InvalidNextToken,
@@ -4221,14 +3801,14 @@ const listResourceDataSyncOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListResourceDataSyncRequest.pipe(
+    payload: Schemas.ListResourceDataSyncRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListResourceDataSyncRequest,
-  output: ListResourceDataSyncResult,
+  input: Schemas.ListResourceDataSyncRequest,
+  output: Schemas.ListResourceDataSyncResult,
   errors: [
     ssmErrors.InvalidNextToken,
     ssmErrors.ResourceDataSyncInvalidConfigurationException,
@@ -4245,14 +3825,14 @@ const listTagsForResourceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ListTagsForResourceRequest.pipe(
+    payload: Schemas.ListTagsForResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListTagsForResourceRequest,
-  output: ListTagsForResourceResult,
+  input: Schemas.ListTagsForResourceRequest,
+  output: Schemas.ListTagsForResourceResult,
   errors: [
     ssmErrors.InvalidResourceId,
     ssmErrors.InvalidResourceType,
@@ -4269,13 +3849,13 @@ const modifyDocumentPermissionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ModifyDocumentPermissionRequest.pipe(
+    payload: Schemas.ModifyDocumentPermissionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ModifyDocumentPermissionRequest,
+  input: Schemas.ModifyDocumentPermissionRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.DocumentLimitExceeded,
@@ -4295,13 +3875,13 @@ const putComplianceItemsOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: PutComplianceItemsRequest.pipe(
+    payload: Schemas.PutComplianceItemsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutComplianceItemsRequest,
+  input: Schemas.PutComplianceItemsRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.ComplianceTypeCountLimitExceededException,
@@ -4323,14 +3903,14 @@ const putInventoryOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: PutInventoryRequest.pipe(
+    payload: Schemas.PutInventoryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutInventoryRequest,
-  output: PutInventoryResult,
+  input: Schemas.PutInventoryRequest,
+  output: Schemas.PutInventoryResult,
   errors: [
     ssmErrors.CustomSchemaCountLimitExceededException,
     ssmErrors.InvalidInstanceId,
@@ -4356,14 +3936,14 @@ const putParameterOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: PutParameterRequest.pipe(
+    payload: Schemas.PutParameterRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutParameterRequest,
-  output: PutParameterResult,
+  input: Schemas.PutParameterRequest,
+  output: Schemas.PutParameterResult,
   errors: [
     ssmErrors.HierarchyLevelLimitExceededException,
     ssmErrors.HierarchyTypeMismatchException,
@@ -4392,14 +3972,14 @@ const putResourcePolicyOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: PutResourcePolicyRequest.pipe(
+    payload: Schemas.PutResourcePolicyRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutResourcePolicyRequest,
-  output: PutResourcePolicyResponse,
+  input: Schemas.PutResourcePolicyRequest,
+  output: Schemas.PutResourcePolicyResponse,
   errors: [
     ssmErrors.MalformedResourcePolicyDocumentException,
     ssmErrors.ResourceNotFoundException,
@@ -4420,14 +4000,14 @@ const registerDefaultPatchBaselineOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RegisterDefaultPatchBaselineRequest.pipe(
+    payload: Schemas.RegisterDefaultPatchBaselineRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RegisterDefaultPatchBaselineRequest,
-  output: RegisterDefaultPatchBaselineResult,
+  input: Schemas.RegisterDefaultPatchBaselineRequest,
+  output: Schemas.RegisterDefaultPatchBaselineResult,
   errors: [
     ssmErrors.DoesNotExistException,
     ssmErrors.InvalidResourceId,
@@ -4444,14 +4024,14 @@ const registerPatchBaselineForPatchGroupOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RegisterPatchBaselineForPatchGroupRequest.pipe(
+    payload: Schemas.RegisterPatchBaselineForPatchGroupRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RegisterPatchBaselineForPatchGroupRequest,
-  output: RegisterPatchBaselineForPatchGroupResult,
+  input: Schemas.RegisterPatchBaselineForPatchGroupRequest,
+  output: Schemas.RegisterPatchBaselineForPatchGroupResult,
   errors: [
     ssmErrors.AlreadyExistsException,
     ssmErrors.DoesNotExistException,
@@ -4471,14 +4051,14 @@ const registerTargetWithMaintenanceWindowOperation = {
   },
   idempotencyTokens: ["ClientToken"],
   requestFields: {
-    payload: RegisterTargetWithMaintenanceWindowRequest.pipe(
+    payload: Schemas.RegisterTargetWithMaintenanceWindowRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RegisterTargetWithMaintenanceWindowRequest,
-  output: RegisterTargetWithMaintenanceWindowResult,
+  input: Schemas.RegisterTargetWithMaintenanceWindowRequest,
+  output: Schemas.RegisterTargetWithMaintenanceWindowResult,
   errors: [
     ssmErrors.DoesNotExistException,
     ssmErrors.IdempotentParameterMismatch,
@@ -4497,14 +4077,14 @@ const registerTaskWithMaintenanceWindowOperation = {
   },
   idempotencyTokens: ["ClientToken"],
   requestFields: {
-    payload: RegisterTaskWithMaintenanceWindowRequest.pipe(
+    payload: Schemas.RegisterTaskWithMaintenanceWindowRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RegisterTaskWithMaintenanceWindowRequest,
-  output: RegisterTaskWithMaintenanceWindowResult,
+  input: Schemas.RegisterTaskWithMaintenanceWindowRequest,
+  output: Schemas.RegisterTaskWithMaintenanceWindowResult,
   errors: [
     ssmErrors.DoesNotExistException,
     ssmErrors.FeatureNotAvailableException,
@@ -4523,13 +4103,13 @@ const removeTagsFromResourceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RemoveTagsFromResourceRequest.pipe(
+    payload: Schemas.RemoveTagsFromResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RemoveTagsFromResourceRequest,
+  input: Schemas.RemoveTagsFromResourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.InvalidResourceId,
@@ -4548,14 +4128,14 @@ const resetServiceSettingOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ResetServiceSettingRequest.pipe(
+    payload: Schemas.ResetServiceSettingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ResetServiceSettingRequest,
-  output: ResetServiceSettingResult,
+  input: Schemas.ResetServiceSettingRequest,
+  output: Schemas.ResetServiceSettingResult,
   errors: [
     ssmErrors.ServiceSettingNotFound,
     ssmErrors.TooManyUpdates,
@@ -4572,14 +4152,14 @@ const resumeSessionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ResumeSessionRequest.pipe(
+    payload: Schemas.ResumeSessionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ResumeSessionRequest,
-  output: ResumeSessionResponse,
+  input: Schemas.ResumeSessionRequest,
+  output: Schemas.ResumeSessionResponse,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -4592,13 +4172,13 @@ const sendAutomationSignalOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: SendAutomationSignalRequest.pipe(
+    payload: Schemas.SendAutomationSignalRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: SendAutomationSignalRequest,
+  input: Schemas.SendAutomationSignalRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.AutomationExecutionNotFoundException,
@@ -4617,14 +4197,14 @@ const sendCommandOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: SendCommandRequest.pipe(
+    payload: Schemas.SendCommandRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: SendCommandRequest,
-  output: SendCommandResult,
+  input: Schemas.SendCommandRequest,
+  output: Schemas.SendCommandResult,
   errors: [
     ssmErrors.DuplicateInstanceId,
     ssmErrors.InvalidDocument,
@@ -4649,14 +4229,14 @@ const startAccessRequestOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: StartAccessRequestRequest.pipe(
+    payload: Schemas.StartAccessRequestRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartAccessRequestRequest,
-  output: StartAccessRequestResponse,
+  input: Schemas.StartAccessRequestRequest,
+  output: Schemas.StartAccessRequestResponse,
   errors: [
     ssmErrors.AccessDeniedException,
     ssmErrors.ResourceNotFoundException,
@@ -4676,13 +4256,13 @@ const startAssociationsOnceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: StartAssociationsOnceRequest.pipe(
+    payload: Schemas.StartAssociationsOnceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartAssociationsOnceRequest,
+  input: Schemas.StartAssociationsOnceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [ssmErrors.AssociationDoesNotExist, ssmErrors.InvalidAssociation],
 } as const;
@@ -4696,14 +4276,14 @@ const startAutomationExecutionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: StartAutomationExecutionRequest.pipe(
+    payload: Schemas.StartAutomationExecutionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartAutomationExecutionRequest,
-  output: StartAutomationExecutionResult,
+  input: Schemas.StartAutomationExecutionRequest,
+  output: Schemas.StartAutomationExecutionResult,
   errors: [
     ssmErrors.AutomationDefinitionNotFoundException,
     ssmErrors.AutomationDefinitionVersionNotFoundException,
@@ -4724,14 +4304,14 @@ const startChangeRequestExecutionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: StartChangeRequestExecutionRequest.pipe(
+    payload: Schemas.StartChangeRequestExecutionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartChangeRequestExecutionRequest,
-  output: StartChangeRequestExecutionResult,
+  input: Schemas.StartChangeRequestExecutionRequest,
+  output: Schemas.StartChangeRequestExecutionResult,
   errors: [
     ssmErrors.AutomationDefinitionNotApprovedException,
     ssmErrors.AutomationDefinitionNotFoundException,
@@ -4753,14 +4333,14 @@ const startExecutionPreviewOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: StartExecutionPreviewRequest.pipe(
+    payload: Schemas.StartExecutionPreviewRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartExecutionPreviewRequest,
-  output: StartExecutionPreviewResponse,
+  input: Schemas.StartExecutionPreviewRequest,
+  output: Schemas.StartExecutionPreviewResponse,
   errors: [ssmErrors.ValidationException, ssmErrors.InternalServerError],
 } as const;
 
@@ -4773,14 +4353,14 @@ const startSessionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: StartSessionRequest.pipe(
+    payload: Schemas.StartSessionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartSessionRequest,
-  output: StartSessionResponse,
+  input: Schemas.StartSessionRequest,
+  output: Schemas.StartSessionResponse,
   errors: [
     ssmErrors.InvalidDocument,
     ssmErrors.TargetNotConnected,
@@ -4797,13 +4377,13 @@ const stopAutomationExecutionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: StopAutomationExecutionRequest.pipe(
+    payload: Schemas.StopAutomationExecutionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StopAutomationExecutionRequest,
+  input: Schemas.StopAutomationExecutionRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.AutomationExecutionNotFoundException,
@@ -4821,14 +4401,14 @@ const terminateSessionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: TerminateSessionRequest.pipe(
+    payload: Schemas.TerminateSessionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: TerminateSessionRequest,
-  output: TerminateSessionResponse,
+  input: Schemas.TerminateSessionRequest,
+  output: Schemas.TerminateSessionResponse,
   errors: [ssmErrors.InternalServerError],
 } as const;
 
@@ -4841,14 +4421,14 @@ const unlabelParameterVersionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UnlabelParameterVersionRequest.pipe(
+    payload: Schemas.UnlabelParameterVersionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UnlabelParameterVersionRequest,
-  output: UnlabelParameterVersionResult,
+  input: Schemas.UnlabelParameterVersionRequest,
+  output: Schemas.UnlabelParameterVersionResult,
   errors: [
     ssmErrors.ParameterNotFound,
     ssmErrors.ParameterVersionNotFound,
@@ -4866,14 +4446,14 @@ const updateAssociationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateAssociationRequest.pipe(
+    payload: Schemas.UpdateAssociationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateAssociationRequest,
-  output: UpdateAssociationResult,
+  input: Schemas.UpdateAssociationRequest,
+  output: Schemas.UpdateAssociationResult,
   errors: [
     ssmErrors.AssociationDoesNotExist,
     ssmErrors.AssociationVersionLimitExceeded,
@@ -4900,14 +4480,14 @@ const updateAssociationStatusOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateAssociationStatusRequest.pipe(
+    payload: Schemas.UpdateAssociationStatusRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateAssociationStatusRequest,
-  output: UpdateAssociationStatusResult,
+  input: Schemas.UpdateAssociationStatusRequest,
+  output: Schemas.UpdateAssociationStatusResult,
   errors: [
     ssmErrors.AssociationDoesNotExist,
     ssmErrors.InvalidDocument,
@@ -4927,14 +4507,14 @@ const updateCloudConnectorOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateCloudConnectorRequest.pipe(
+    payload: Schemas.UpdateCloudConnectorRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateCloudConnectorRequest,
-  output: UpdateCloudConnectorResult,
+  input: Schemas.UpdateCloudConnectorRequest,
+  output: Schemas.UpdateCloudConnectorResult,
   errors: [
     ssmErrors.ConflictException,
     ssmErrors.ResourceNotFoundException,
@@ -4951,14 +4531,14 @@ const updateDocumentOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateDocumentRequest.pipe(
+    payload: Schemas.UpdateDocumentRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateDocumentRequest,
-  output: UpdateDocumentResult,
+  input: Schemas.UpdateDocumentRequest,
+  output: Schemas.UpdateDocumentResult,
   errors: [
     ssmErrors.DocumentVersionLimitExceeded,
     ssmErrors.DuplicateDocumentContent,
@@ -4982,14 +4562,14 @@ const updateDocumentDefaultVersionOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateDocumentDefaultVersionRequest.pipe(
+    payload: Schemas.UpdateDocumentDefaultVersionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateDocumentDefaultVersionRequest,
-  output: UpdateDocumentDefaultVersionResult,
+  input: Schemas.UpdateDocumentDefaultVersionRequest,
+  output: Schemas.UpdateDocumentDefaultVersionResult,
   errors: [
     ssmErrors.InvalidDocument,
     ssmErrors.InvalidDocumentSchemaVersion,
@@ -5007,13 +4587,13 @@ const updateDocumentMetadataOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateDocumentMetadataRequest.pipe(
+    payload: Schemas.UpdateDocumentMetadataRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateDocumentMetadataRequest,
+  input: Schemas.UpdateDocumentMetadataRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.InvalidDocument,
@@ -5033,14 +4613,14 @@ const updateMaintenanceWindowOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateMaintenanceWindowRequest.pipe(
+    payload: Schemas.UpdateMaintenanceWindowRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateMaintenanceWindowRequest,
-  output: UpdateMaintenanceWindowResult,
+  input: Schemas.UpdateMaintenanceWindowRequest,
+  output: Schemas.UpdateMaintenanceWindowResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -5053,14 +4633,14 @@ const updateMaintenanceWindowTargetOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateMaintenanceWindowTargetRequest.pipe(
+    payload: Schemas.UpdateMaintenanceWindowTargetRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateMaintenanceWindowTargetRequest,
-  output: UpdateMaintenanceWindowTargetResult,
+  input: Schemas.UpdateMaintenanceWindowTargetRequest,
+  output: Schemas.UpdateMaintenanceWindowTargetResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -5073,14 +4653,14 @@ const updateMaintenanceWindowTaskOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateMaintenanceWindowTaskRequest.pipe(
+    payload: Schemas.UpdateMaintenanceWindowTaskRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateMaintenanceWindowTaskRequest,
-  output: UpdateMaintenanceWindowTaskResult,
+  input: Schemas.UpdateMaintenanceWindowTaskRequest,
+  output: Schemas.UpdateMaintenanceWindowTaskResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -5093,13 +4673,13 @@ const updateManagedInstanceRoleOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateManagedInstanceRoleRequest.pipe(
+    payload: Schemas.UpdateManagedInstanceRoleRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateManagedInstanceRoleRequest,
+  input: Schemas.UpdateManagedInstanceRoleRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [ssmErrors.InvalidInstanceId, ssmErrors.InternalServerError],
 } as const;
@@ -5113,13 +4693,13 @@ const updateOpsItemOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateOpsItemRequest.pipe(
+    payload: Schemas.UpdateOpsItemRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateOpsItemRequest,
+  input: Schemas.UpdateOpsItemRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.OpsItemAccessDeniedException,
@@ -5141,14 +4721,14 @@ const updateOpsMetadataOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateOpsMetadataRequest.pipe(
+    payload: Schemas.UpdateOpsMetadataRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateOpsMetadataRequest,
-  output: UpdateOpsMetadataResult,
+  input: Schemas.UpdateOpsMetadataRequest,
+  output: Schemas.UpdateOpsMetadataResult,
   errors: [
     ssmErrors.OpsMetadataInvalidArgumentException,
     ssmErrors.OpsMetadataKeyLimitExceededException,
@@ -5167,14 +4747,14 @@ const updatePatchBaselineOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdatePatchBaselineRequest.pipe(
+    payload: Schemas.UpdatePatchBaselineRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdatePatchBaselineRequest,
-  output: UpdatePatchBaselineResult,
+  input: Schemas.UpdatePatchBaselineRequest,
+  output: Schemas.UpdatePatchBaselineResult,
   errors: [ssmErrors.DoesNotExistException, ssmErrors.InternalServerError],
 } as const;
 
@@ -5187,13 +4767,13 @@ const updateResourceDataSyncOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateResourceDataSyncRequest.pipe(
+    payload: Schemas.UpdateResourceDataSyncRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateResourceDataSyncRequest,
+  input: Schemas.UpdateResourceDataSyncRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.ResourceDataSyncConflictException,
@@ -5212,13 +4792,13 @@ const updateServiceSettingOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateServiceSettingRequest.pipe(
+    payload: Schemas.UpdateServiceSettingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateServiceSettingRequest,
+  input: Schemas.UpdateServiceSettingRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     ssmErrors.ServiceSettingNotFound,
@@ -5240,14 +4820,14 @@ const validateCloudConnectorOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ValidateCloudConnectorRequest.pipe(
+    payload: Schemas.ValidateCloudConnectorRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ValidateCloudConnectorRequest,
-  output: ValidateCloudConnectorResult,
+  input: Schemas.ValidateCloudConnectorRequest,
+  output: Schemas.ValidateCloudConnectorResult,
   errors: [ssmErrors.ResourceNotFoundException, ssmErrors.InternalServerError],
 } as const;
 
