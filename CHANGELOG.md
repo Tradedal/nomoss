@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7-dev.3](https://github.com/Tradedal/nomoss/compare/v0.0.7-dev.2...v0.0.7-dev.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **packaging:** keep build tools out of the npm install ([44b5ab5](https://github.com/Tradedal/nomoss/commit/44b5ab5730cde1126a8c893d4eeac7cd1dd32adc))
+
 ## [0.0.7-dev.2](https://github.com/Tradedal/nomoss/compare/v0.0.7-dev.1...v0.0.7-dev.2) (2026-12-01)
 
 
