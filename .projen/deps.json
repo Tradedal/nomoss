@@ -50,6 +50,11 @@
       "type": "build"
     },
     {
+      "name": "semver",
+      "version": "^7.7.3",
+      "type": "build"
+    },
+    {
       "name": "ts-morph",
       "version": "27.0.2",
       "type": "build"

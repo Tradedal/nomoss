@@ -69,6 +69,7 @@ const project = new javascript.NodeProject({
     `typescript@${typescriptVersion}`,
 
     "projen@^0.98.34",
+    "semver@^7.7.3",
 
     // The generators use the TypeScript 6 AST API alongside the TypeScript 7 project compiler.
     "ts-morph@27.0.2",
@@ -424,18 +425,35 @@ new JsonFile(project, ".release-please-manifest.json", {
   obj: { ".": currentPackageVersion },
 });
 
+const releasePleaseConfig = {
+  $schema:
+    "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  packages: {
+    ".": {
+      "bump-patch-for-minor-pre-major": true,
+      "changelog-path": "CHANGELOG.md",
+      "include-component-in-tag": false,
+      "package-name": "nomoss",
+      "release-type": "node",
+    },
+  },
+};
+
 new JsonFile(project, "release-please-config.json", {
   marker: false,
+  obj: releasePleaseConfig,
+});
+
+new JsonFile(project, "release-please-config.dev.json", {
+  marker: false,
   obj: {
-    $schema:
-      "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+    ...releasePleaseConfig,
     packages: {
       ".": {
-        "bump-patch-for-minor-pre-major": true,
-        "changelog-path": "CHANGELOG.md",
-        "include-component-in-tag": false,
-        "package-name": "nomoss",
-        "release-type": "node",
+        ...releasePleaseConfig.packages["."],
+        prerelease: true,
+        "prerelease-type": "dev",
+        versioning: "prerelease",
       },
     },
   },
@@ -449,11 +467,13 @@ on:
   push:
     branches:
       - main
+      - dev
   workflow_dispatch: {}
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 jobs:
   release_please:
+    if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -464,8 +484,9 @@ jobs:
       - id: release
         uses: googleapis/release-please-action@v5
         with:
-          config-file: release-please-config.json
+          config-file: \${{ github.ref_name == 'dev' && 'release-please-config.dev.json' || 'release-please-config.json' }}
           manifest-file: .release-please-manifest.json
+          target-branch: \${{ github.ref_name }}
   publish_npm:
     needs: release_please
     runs-on: ubuntu-latest
@@ -519,12 +540,34 @@ jobs:
           node smoke.mts
           "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --noEmit --strict --skipLibCheck --module NodeNext --target ESNext smoke.mts
       - name: Stage npm packages
+        if: github.ref_name == 'main'
         env:
           NPM_CONFIG_PROVENANCE: "true"
         run: |
           yarn workspaces foreach --all --no-private --topological exec sh -eu -c '
             archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
             npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --access public
+          '
+      - name: Publish dev packages
+        if: github.ref_name == 'dev'
+        env:
+          NPM_CONFIG_PROVENANCE: "true"
+        run: |
+          yarn workspaces foreach --all --no-private --topological exec sh -eu -c '
+            case "$npm_package_version" in
+              *-dev|*-dev.*) ;;
+              *) echo "Expected a dev version for $npm_package_name: $npm_package_version"; exit 1 ;;
+            esac
+
+            latest_version=$(npm view "$npm_package_name@latest" version)
+            "$GITHUB_WORKSPACE/node_modules/.bin/semver" "$npm_package_version" --range ">$latest_version" --include-prerelease
+            if npm view "$npm_package_name@$npm_package_version" version >/dev/null 2>&1; then
+              echo "$npm_package_name@$npm_package_version is already published"
+              exit 0
+            fi
+
+            archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
+            npm publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public
           '
 `;
 
