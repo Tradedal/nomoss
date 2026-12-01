@@ -178,7 +178,6 @@ new JsonFile(project, `${awsSdkDirectory}/package.json`, {
     dependencies: {
       "@effect/platform-node": effectVersion,
       "@effect/platform-node-shared": effectVersion,
-      "@smithy/core": "3.38.1",
       "fast-xml-builder": "1.3.0",
       "fast-xml-parser": "5.10.1",
     },

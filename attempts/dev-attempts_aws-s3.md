@@ -30,6 +30,8 @@ The S3 Bucket declaration follows the CloudFormation Registry. The resource poli
 - [x] A signed S3 Control `ListJobs` call succeeded for the integration account with the account address variant.
 - [x] The generated Lambda client binds the request and response blobs and returns the actual HTTP status. The [live Lambda stack test](../tests/aws/native/lambda/function.integration.test.ts) verified signed synchronous invocations before and after an update.
 - [x] All 51 published clients meet the generated file layout target: 48 use two TypeScript files and three use three. The [package exports](../providers/aws/sdk/package.json) point to their client entries.
+- [x] The [shared XML codec](../providers/aws/sdk/client-core/awsRestXmlCodecs.ts) preserves qualified attributes and looks up elements by local name. The [live S3 test](../tests/aws/native/s3/bucket.integration.test.ts) verifies that a new bucket grants its canonical owner full control. The prefixed ELBv2 response still decodes, and an XML list with only namespace declarations remains empty.
+- [x] The [AWS event stream reader](../providers/aws/sdk/client-core/awsEventStream.ts) verifies both message checksums before delivering an event. The [S3 selection tests](../tests/aws/awsEventStream.test.ts) use fixed response bytes to verify that an import receives its records when AWS sends binary metadata and keeps those records if AWS later rejects the stream. The SDK and its tests run without the Smithy JavaScript packages.
 
 ## Tasks
 

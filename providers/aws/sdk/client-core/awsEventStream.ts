@@ -1,13 +1,14 @@
 import { Buffer } from "node:buffer";
 import { crc32 } from "node:zlib";
-import { EventStreamCodec, type Message } from "@smithy/core/event-streams";
 import {
   Chunk,
   Context,
   Effect,
+  HashMap,
   Layer,
   Match,
   Option,
+  Record,
   Result,
   Schema,
   Stream,
@@ -32,6 +33,95 @@ export interface AwsEventMessage {
 
 type EventResponse = HttpClientResponse.HttpClientResponse;
 
+type EventStreamMessage = {
+  readonly headers: Readonly<Record<string, string | undefined>>;
+  readonly body: Uint8Array;
+};
+
+const stringHeaderType = 7;
+const binaryHeaderType = 6;
+const headerValueLengths: ReadonlyArray<number | undefined> = [
+  0,
+  0,
+  1,
+  2,
+  4,
+  8,
+  undefined,
+  undefined,
+  8,
+  16,
+];
+
+/**
+ * The decodeHeaders helper reads the string values that select an event or
+ * rejection. It checks the length of each value so valid binary metadata
+ * can precede a dispatch header without affecting how the message is routed.
+ * Header names must be nonempty and unique within the message.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Headers Format and Amazon Event Semantics)
+ * @see ../../../../node_modules/effect/src/Stream.ts (unfold and runFoldEffect)
+ */
+const decodeHeaders = (bytes: Buffer, utf8: TextDecoder) =>
+  Stream.unfold(0, (offset) =>
+    Effect.gen(function* () {
+      const { name, type, start, valueLength } = yield* Effect.try(() => {
+        const nameStart = offset + 1;
+        const typeOffset = nameStart + bytes.readUInt8(offset);
+        const type = bytes.readUInt8(typeOffset);
+        const name = utf8.decode(bytes.subarray(nameStart, typeOffset));
+        const [start, valueLength] = Match.value(type).pipe(
+          Match.whenOr(binaryHeaderType, stringHeaderType, () =>
+            Tuple.make(typeOffset + 3, bytes.readUInt16BE(typeOffset + 1)),
+          ),
+          Match.orElse((type) =>
+            Tuple.make(typeOffset + 1, headerValueLengths[type]),
+          ),
+        );
+
+        return { name, type, start, valueLength };
+      });
+
+      const length = yield* Effect.succeed(valueLength).pipe(
+        Effect.filterOrFail(
+          (length): length is number =>
+            length !== undefined &&
+            name.length > 0 &&
+            start + length <= bytes.length,
+          () => new Error("Invalid event stream header name, type, or length"),
+        ),
+      );
+      const end = start + length;
+
+      const value = yield* Effect.try(() =>
+        Match.value(type).pipe(
+          Match.when(stringHeaderType, () =>
+            utf8.decode(bytes.subarray(start, end)),
+          ),
+          Match.orElse(() => undefined),
+        ),
+      );
+
+      return Tuple.make(Tuple.make(name, value), end);
+    }).pipe(
+      Effect.when(Effect.succeed(offset < bytes.length)),
+      Effect.map(Option.getOrUndefined),
+    ),
+  ).pipe(
+    Stream.runFoldEffect(
+      () => HashMap.empty<string, string | undefined>(),
+      (headers, [name, value]) =>
+        Effect.succeed(headers).pipe(
+          Effect.filterOrFail(
+            () => !HashMap.has(headers, name),
+            () => new Error("Repeated event stream header"),
+          ),
+          Effect.map(HashMap.set(name, value)),
+        ),
+    ),
+    Effect.map(Record.fromEntries),
+  );
+
 type ByteRead = {
   readonly parts: Chunk.Chunk<Uint8Array>;
   readonly pending: Uint8Array;
@@ -50,18 +140,10 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
       const errors = yield* AwsResponseDecoder;
 
       const utf8 = new TextDecoder("utf-8", { fatal: true });
-      const encoder = new TextEncoder();
-      const codec = new EventStreamCodec(
-        (bytes) => utf8.decode(bytes),
-        (text) => encoder.encode(text),
-      );
 
       const preludeLength = 12;
       const checksumLength = 4;
       const empty: Uint8Array = new Uint8Array();
-
-      const stringHeader = <Value extends Schema.Top>(value: Value) =>
-        Schema.Struct({ type: Schema.Literal("string"), value });
 
       /**
        * The MessageHeaders schema lets the operation trust the name it
@@ -73,17 +155,17 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
        */
       const MessageHeaders = Schema.Union([
         Schema.Struct({
-          ":message-type": stringHeader(Schema.Literal("event")),
-          ":event-type": stringHeader(Schema.NonEmptyString),
+          ":message-type": Schema.Literal("event"),
+          ":event-type": Schema.NonEmptyString,
         }),
         Schema.Struct({
-          ":message-type": stringHeader(Schema.Literal("error")),
-          ":error-code": stringHeader(Schema.NonEmptyString),
-          ":error-message": stringHeader(Schema.String),
+          ":message-type": Schema.Literal("error"),
+          ":error-code": Schema.NonEmptyString,
+          ":error-message": Schema.String,
         }),
         Schema.Struct({
-          ":message-type": stringHeader(Schema.Literal("exception")),
-          ":exception-type": stringHeader(Schema.NonEmptyString),
+          ":message-type": Schema.Literal("exception"),
+          ":exception-type": Schema.NonEmptyString,
         }),
       ]);
 
@@ -170,7 +252,8 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
        * A failed checksum or a truncated frame must leave that event
        * out of the import.
        *
-       * @see Smithy EventStreamCodec.decode.
+       * @see ../../../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Message Format)
+       * @see ../../../../node_modules/effect/src/Effect.ts (filterOrFail)
        */
       const readFrame = Effect.fnUntraced(function* (
         response: EventResponse,
@@ -195,12 +278,44 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
           Chunk.toReadonlyArray(Chunk.prepend(body.parts, prefix)),
           length,
         );
+        const headersEnd = preludeLength + prefix.readUInt32BE(4);
+        const payloadEnd = length - checksumLength;
 
-        return yield* Effect.try({
-          try: () => Tuple.make(codec.decode(frame), body.pending),
-          catch: (cause) =>
-            invalidResponse(response, "Invalid event stream message", cause),
-        });
+        return yield* Effect.void.pipe(
+          Effect.filterOrFail(
+            () =>
+              crc32(frame.subarray(0, payloadEnd)) ===
+              frame.readUInt32BE(payloadEnd),
+            () =>
+              invalidResponse(
+                response,
+                "Invalid event stream message checksum",
+              ),
+          ),
+          Effect.flatMap(() =>
+            decodeHeaders(frame.subarray(preludeLength, headersEnd), utf8).pipe(
+              Effect.mapError((cause) =>
+                invalidResponse(
+                  response,
+                  "Invalid event stream headers",
+                  cause,
+                ),
+              ),
+            ),
+          ),
+          Effect.map((headers) => {
+            const message: EventStreamMessage = {
+              headers,
+              body: new Uint8Array(
+                frame.buffer,
+                frame.byteOffset + headersEnd,
+                payloadEnd - headersEnd,
+              ),
+            };
+
+            return Tuple.make(message, body.pending);
+          }),
+        );
       });
 
       /**
@@ -236,7 +351,7 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
         service: AwsServiceDefinition,
         operation: string,
         response: EventResponse,
-        message: Message,
+        message: EventStreamMessage,
       ) {
         const headers = yield* Schema.decodeUnknownEffect(MessageHeaders)(
           message.headers,
@@ -247,22 +362,22 @@ export class AwsEventStream extends Context.Service<AwsEventStream>()(
         );
 
         const event = Match.value(headers).pipe(
-          Match.when({ ":message-type": { value: "event" } }, (event) => {
+          Match.when({ ":message-type": "event" }, (event) => {
             const value: AwsEventMessage = {
-              eventType: event[":event-type"].value,
+              eventType: event[":event-type"],
               payload: message.body,
             };
 
             return Result.succeed(value);
           }),
-          Match.when({ ":message-type": { value: "error" } }, (event) =>
+          Match.when({ ":message-type": "error" }, (event) =>
             Result.fail({
-              code: event[":error-code"].value,
-              message: event[":error-message"].value,
+              code: event[":error-code"],
+              message: event[":error-message"],
             }),
           ),
-          Match.when({ ":message-type": { value: "exception" } }, (event) => {
-            const code = event[":exception-type"].value;
+          Match.when({ ":message-type": "exception" }, (event) => {
+            const code = event[":exception-type"];
 
             return Result.fail({
               code,

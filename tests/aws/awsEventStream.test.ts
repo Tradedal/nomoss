@@ -11,33 +11,34 @@ import { AwsEventStream } from "@nomoss/aws/event-stream";
 import { AwsRegionName, AwsServiceError } from "@nomoss/aws/model";
 import { makeS3Client } from "@nomoss/aws/s3";
 import { s3Service } from "@nomoss/aws/s3/service";
-import { EventStreamCodec } from "@smithy/core/event-streams";
 import { Effect, Layer, Option, Ref, Schema, Stream } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-const codec = new EventStreamCodec(
-  (bytes) => new TextDecoder().decode(bytes),
-  (text) => new TextEncoder().encode(text),
-);
-
 const csvRow = new TextEncoder().encode("SKU-001\n");
 
-const records = codec.encode({
-  headers: {
-    ":message-type": { type: "string", value: "event" },
-    ":event-type": { type: "string", value: "Records" },
-  },
-  body: csvRow,
-});
-
-const rejected = codec.encode({
-  headers: {
-    ":message-type": { type: "string", value: "error" },
-    ":error-code": { type: "string", value: "InternalError" },
-    ":error-message": { type: "string", value: "Query interrupted" },
-  },
-  body: new Uint8Array(),
-});
+// These fixtures retain the original Smithy-encoded bytes, including both CRCs.
+// The Records frame carries binary metadata before the event name.
+// See ../../refs/smithy/docs/source-2.0/aws/amazon-eventstream.rst (Message Format and Headers Format).
+const records = Buffer.from(
+  "AAAAUwAAADurmoNWDTptZXNzYWdlLXR5cGUHAAVldmVudAhtZXRhZGF0YQYAAwABAgs6ZXZlbnQtdHlwZQcAB1JlY29yZHNTS1UtMDAxCoSS2Ds=",
+  "base64",
+);
+const rejected = Buffer.from(
+  "AAAAZQAAAFUv8YIvDTptZXNzYWdlLXR5cGUHAAVlcnJvcgs6ZXJyb3ItY29kZQcADUludGVybmFsRXJyb3IOOmVycm9yLW1lc3NhZ2UHABFRdWVyeSBpbnRlcnJ1cHRlZF6nfkg=",
+  "base64",
+);
+const exception = Buffer.from(
+  "AAAAoQAAAFhN1bCJDTptZXNzYWdlLXR5cGUHAAlleGNlcHRpb24POmV4Y2VwdGlvbi10eXBlBwALUmVhZEZhaWx1cmUNOmNvbnRlbnQtdHlwZQcAD2FwcGxpY2F0aW9uL3htbDxSZWFkRmFpbHVyZT48TWVzc2FnZT5VbmF2YWlsYWJsZTwvTWVzc2FnZT48L1JlYWRGYWlsdXJlPhJZCAE=",
+  "base64",
+);
+const progress = Buffer.from(
+  "AAAAcQAAAC3kT0pjDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcACFByb2dyZXNzPFByb2dyZXNzPjxCeXRlc1NjYW5uZWQ+MTI8L0J5dGVzU2Nhbm5lZD48L1Byb2dyZXNzPngb/MU=",
+  "base64",
+);
+const stats = Buffer.from(
+  "AAAAaQAAACoquwODDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcABVN0YXRzPFN0YXRzPjxCeXRlc1JldHVybmVkPjg8L0J5dGVzUmV0dXJuZWQ+PC9TdGF0cz4Vt73m",
+  "base64",
+);
 
 const selectionInput = {
   Bucket: "reports",
@@ -138,14 +139,6 @@ layer(AwsEventStream.layer)("Amazon Event Stream", (it) => {
         const payload = new TextEncoder().encode(
           "<ReadFailure><Message>Unavailable</Message></ReadFailure>",
         );
-        const exception = codec.encode({
-          headers: {
-            ":message-type": { type: "string", value: "exception" },
-            ":exception-type": { type: "string", value: "ReadFailure" },
-            ":content-type": { type: "string", value: "application/xml" },
-          },
-          body: payload,
-        });
 
         const failure = yield* readSelection(Stream.make(exception)).pipe(
           Stream.runDrain,
@@ -211,24 +204,8 @@ it.effect(
   "An S3 selection reports bytes scanned before final bytes returned",
   () =>
     Effect.gen(function* () {
-      const event = (name: string, payload: string) =>
-        codec.encode({
-          headers: {
-            ":message-type": { type: "string", value: "event" },
-            ":event-type": { type: "string", value: name },
-          },
-          body: new TextEncoder().encode(payload),
-        });
-
-      const messages = Stream.make(
-        event(
-          "Progress",
-          "<Progress><BytesScanned>12</BytesScanned></Progress>",
-        ),
-        event("Stats", "<Stats><BytesReturned>8</BytesReturned></Stats>"),
-      );
       const http = HttpClient.make((request) =>
-        messages.pipe(
+        Stream.make(progress, stats).pipe(
           Stream.toReadableStreamEffect<Uint8Array>(),
           Effect.map((body) => eventResponse(request, body)),
         ),

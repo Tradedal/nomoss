@@ -38,7 +38,7 @@ class BucketStillPresent extends Data.TaggedError("BucketStillPresent")<{
 }> {}
 
 it.live(
-  "A reports stack enables bucket versioning, withdraws browser access, and deletes the bucket",
+  "A reports stack retains owner control, enables versioning, withdraws browser access, and deletes the bucket",
   () =>
     Effect.gen(function* () {
       const stacks = yield* ResourceStackOperations;
@@ -80,6 +80,17 @@ it.live(
 
       assert.strictEqual(target.Bucket, stackName);
       yield* s3.headBucket(target);
+
+      const acl = yield* s3.getBucketAcl(target);
+      assert.isString(acl.Owner?.ID);
+      assert.isTrue(
+        acl.Grants?.some(
+          ({ Grantee, Permission }) =>
+            Permission === "FULL_CONTROL" &&
+            Grantee?.Type === "CanonicalUser" &&
+            Grantee.ID === acl.Owner?.ID,
+        ),
+      );
 
       const updated = yield* declare({
         VersioningConfiguration: { Status: "Enabled" },

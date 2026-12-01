@@ -17,21 +17,31 @@ import { HttpApiSchema } from "effect/http-api";
 import XMLBuilder from "fast-xml-builder";
 import { XMLParser } from "fast-xml-parser";
 
+// A list element with only an xmlns or xmlns:xsi declaration still has no
+// members. A modeled attribute such as xsi:type remains available to its schema.
+// See refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlNamespace).
+// See node_modules/fast-xml-parser/src/fxp.d.ts (ignoreAttributes).
+const xmlNamespaceDeclaration = /^xmlns(?::|$)/;
+
+const xmlLocalName = (name: string) => name.substring(name.indexOf(":") + 1);
+
 const xmlParser = new XMLParser({
   attributeNamePrefix: "@_",
-  ignoreAttributes: false,
+  ignoreAttributes: [xmlNamespaceDeclaration],
   parseTagValue: false,
-  removeNSPrefix: true,
+  transformTagName: xmlLocalName,
   trimValues: false,
 });
 
 /**
  * Query and REST XML codecs need the original text to distinguish a string
  * such as "001" from an integer. Malformed XML fails before either protocol
- * selects elements from the response.
+ * selects elements from the response. Element lookups use local names so
+ * a prefixed Query envelope uses the same codec. Qualified attributes keep
+ * their names so the S3 ACL decoder can read `xsi:type`.
  *
  * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (XML shape serialization)
- * @see ../../../../node_modules/fast-xml-parser/src/fxp.d.ts (XMLParser.parse)
+ * @see ../../../../node_modules/fast-xml-parser/src/fxp.d.ts (XMLParser.parse, ignoreAttributes and transformTagName)
  */
 export const AwsXmlDocument = Schema.String.pipe(
   Schema.decodeTo(Schema.Unknown, {
@@ -374,21 +384,11 @@ export const awsXmlStruct = <Fields extends Schema.Struct.Fields>(
   const prefixed = Record.fromEntries(
     Arr.getSomes(
       Arr.map(Record.values(names), (wire) => {
-        const separator = wire.indexOf(":");
+        const localName = xmlLocalName(wire);
 
         return Option.liftPredicate(
-          separator,
-          (separator) => separator >= 0,
-        ).pipe(
-          Option.map((separator) => {
-            const name = wire.substring(separator + 1);
-            const unprefixed = Match.value(Str.startsWith("@_")(wire)).pipe(
-              Match.when(true, () => `@_${name}`),
-              Match.orElse(() => name),
-            );
-
-            return [unprefixed, wire] as const;
-          }),
+          [localName, wire] as const,
+          () => localName !== wire && !Str.startsWith("@_")(wire),
         );
       }),
     ),
