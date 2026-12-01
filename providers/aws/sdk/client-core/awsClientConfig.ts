@@ -48,6 +48,7 @@ export const AwsClientConfiguration = Schema.Struct({
   Region: AwsRegionName,
   UseFIPS: Schema.Boolean,
   UseDualStack: Schema.Boolean,
+  UseArnRegion: Schema.optional(Schema.Boolean),
   Endpoint: Schema.UndefinedOr(Schema.String),
   maxAttempts: Schema.Int.check(Schema.isGreaterThan(0)),
 });
@@ -74,6 +75,7 @@ const AwsRequestSettings = Schema.Struct({
   Region: AwsClientConfiguration.fields.Region,
   UseFIPS: AwsAddressFlag,
   UseDualStack: AwsAddressFlag,
+  UseArnRegion: Schema.optional(AwsAddressFlag),
   Endpoint: Schema.UndefinedOr(Schema.NonEmptyString),
   maxAttempts: Schema.FiniteFromString.pipe(
     Schema.decodeTo(AwsClientConfiguration.fields.maxAttempts),
@@ -148,6 +150,7 @@ export class AwsClientConfig extends Context.Service<AwsClientConfig>()(
             region: optional("AWS_REGION"),
             fips: optional("AWS_USE_FIPS_ENDPOINT"),
             dualStack: optional("AWS_USE_DUALSTACK_ENDPOINT"),
+            arnRegion: optional("AWS_S3_USE_ARN_REGION"),
             endpoint: optional("AWS_ENDPOINT_URL"),
             maxAttempts: optional("AWS_MAX_ATTEMPTS"),
           });
@@ -174,6 +177,10 @@ export class AwsClientConfig extends Context.Service<AwsClientConfig>()(
               UseDualStack: Option.getOrElse(
                 env.dualStack,
                 () => profile.use_dualstack_endpoint ?? "false",
+              ),
+              UseArnRegion: Option.getOrElse(
+                env.arnRegion,
+                () => profile.s3_use_arn_region,
               ),
               Endpoint: Option.getOrElse(
                 env.endpoint,

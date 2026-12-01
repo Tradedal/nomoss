@@ -1,4 +1,4 @@
-import { Schema, SchemaTransformation } from "effect";
+import { Schema, SchemaTransformation, String as Str } from "effect";
 
 /**
  * The arnLabel pattern accepts a partition or service label such as
@@ -95,3 +95,20 @@ export const AwsArnFromString = Schema.TemplateLiteralParser(arnParts).pipe(
     }),
   ),
 );
+
+/**
+ * The arnResourceSeparator pattern matches the slash in `accesspoint/reports`
+ * and the colon in `accesspoint:reports`. A bare `reports` has no separator.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/rules-engine/library-functions.rst (aws.parseArn)
+ */
+const arnResourceSeparator = /[:/]/;
+
+/**
+ * The splitAwsArnResource function lets routing match either ARN separator
+ * against the same resource components. Empty components retain their position
+ * so routing can reject a missing name instead of shifting a later value.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/rules-engine/library-functions.rst (aws.parseArn resourceId)
+ */
+export const splitAwsArnResource = Str.split(arnResourceSeparator);

@@ -35,12 +35,30 @@ const AwsCompiledRoute = Schema.Struct({
   disableDoubleEncoding: Schema.optionalKey(Schema.Boolean),
   disableNormalizePath: Schema.optionalKey(Schema.Boolean),
   accountPrefix: Schema.optionalKey(Schema.Literal(true)),
+  hostPrefix: Schema.optionalKey(Schema.NonEmptyString),
 });
 
 const AwsRouteTable = Schema.Record(
   Schema.String,
   Schema.Array(AwsCompiledRoute),
 );
+
+/**
+ * The AwsArnRoutes schema lets callers select a route by the modeled ARN
+ * resource form. A table with no match means the pinned rules rejected the
+ * configuration, including an explicit refusal to use another region.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (Binding parameter values)
+ */
+const AwsArnRoutes = Schema.Struct({
+  service: Schema.NonEmptyString,
+  resource: Schema.NonEmptyArray(Schema.NonEmptyString),
+  regional: AwsRouteTable,
+  crossRegion: AwsRouteTable,
+  crossRegionDisabled: AwsRouteTable,
+});
+
+export type AwsArnRoutes = typeof AwsArnRoutes.Type;
 
 /**
  * The AwsAddressRoutes schema lets an operation supply the address variants
@@ -54,6 +72,7 @@ const AwsAddressRoutes = Schema.Union([
     member: Schema.NonEmptyString,
     general: AwsRouteTable,
     directory: AwsRouteTable,
+    arns: Schema.optionalKey(Schema.Array(AwsArnRoutes)),
   }),
   Schema.TaggedStruct("Account", {
     member: Schema.NonEmptyString,

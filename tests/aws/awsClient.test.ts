@@ -13,6 +13,7 @@ import { awsAssumeRoleCredentialsLayer } from "@nomoss/aws/credentials";
 import { AwsRegionName } from "@nomoss/aws/model";
 import { makeS3Client } from "@nomoss/aws/s3";
 import {
+  ConfigProvider,
   DateTime,
   Effect,
   Layer,
@@ -309,6 +310,89 @@ it.effect(
 const inventoryKey = { Bucket: "reports", Key: "inventory.csv" };
 const originalReport = "sku,count\nSKU-001,3\n";
 const revisedReport = "sku,count\nSKU-001,4\n";
+
+it.effect(
+  "A report reader can open an S3 object through an access point or Outposts ARN and forbid reads in another region",
+  () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const accessPoint =
+          "arn:aws:s3:us-east-1:123456789012:accesspoint:reports";
+        const outpost =
+          "arn:aws:s3-outposts:us-west-2:123456789012:outpost/op-01234567890123456/accesspoint/reports";
+        const reports: Readonly<
+          Record<string, { scope: string; body: string }>
+        > = {
+          "https://reports-123456789012.s3-accesspoint.us-east-1.amazonaws.com/inventory.csv":
+            {
+              scope: "/us-east-1/s3/aws4_request",
+              body: originalReport,
+            },
+          "https://reports-123456789012.op-01234567890123456.s3-outposts.us-west-2.amazonaws.com/inventory.csv":
+            {
+              scope: "/us-west-2/s3-outposts/aws4_request",
+              body: revisedReport,
+            },
+        };
+        const requests = yield* Ref.make(0);
+        const http = HttpClient.make((request, url) =>
+          Effect.gen(function* () {
+            yield* Ref.update(requests, (count) => count + 1);
+
+            const authorization = request.headers.authorization ?? "";
+            const reply = Record.get(reports, url.origin + url.pathname).pipe(
+              Option.filter(({ scope }) => authorization.includes(scope)),
+              Option.match({
+                onSome: ({ body }) => new Response(body),
+                onNone: () => new Response(null, { status: 403 }),
+              }),
+            );
+            return HttpClientResponse.fromWeb(request, reply);
+          }),
+        );
+        const client = yield* makeS3Client.pipe(
+          Effect.provide(
+            awsClientLayer.pipe(
+              Layer.provide([
+                previewConfiguration,
+                Layer.succeed(HttpClient.HttpClient, http),
+              ]),
+            ),
+          ),
+        );
+        const read = (bucket: string) =>
+          client.getObject({ Bucket: bucket, Key: "inventory.csv" }).pipe(
+            Effect.flatMap(({ Body }) =>
+              Body.pipe(
+                Stream.decodeText(),
+                Stream.runFold(
+                  () => "",
+                  (text, part) => text + part,
+                ),
+              ),
+            ),
+          );
+
+        expect(yield* read(accessPoint)).toBe(originalReport);
+        expect(yield* read(outpost)).toBe(revisedReport);
+
+        const failure = yield* read(accessPoint).pipe(
+          Effect.provideService(
+            ConfigProvider.ConfigProvider,
+            ConfigProvider.fromUnknown({ AWS_S3_USE_ARN_REGION: "false" }),
+          ),
+          Effect.flip,
+        );
+        expect(failure).toMatchObject({ _tag: "AwsRequestError" });
+        expect(yield* Ref.get(requests)).toBe(2);
+      }).pipe(
+        Effect.provideService(
+          ConfigProvider.ConfigProvider,
+          ConfigProvider.fromUnknown({}),
+        ),
+      ),
+    ),
+);
 
 const readReport = (published: Ref.Ref<string>) =>
   Ref.get(published).pipe(Effect.map((content) => new Response(content)));

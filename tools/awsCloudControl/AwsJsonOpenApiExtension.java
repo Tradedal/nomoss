@@ -1,5 +1,7 @@
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -151,6 +153,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
             .withMember("general", compileGeneralBucket(ruleSet, signingName, partitions, arguments))
             .withMember("directory", compileModes(ruleSet, signingName, partitions,
                 new RouteContext(arguments, false, "Bucket", DIRECTORY_PROBE, false)))
+            .withMember("arns", compileBucketArns(ruleSet, signingName, partitions, arguments))
             .build();
         case "AccountId" -> Node.objectNodeBuilder()
             .withMember("_tag", "Account")
@@ -206,6 +209,33 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   }
 
   /**
+   * The compileBucketArns method keeps separate route tables for requests that
+   * use the configured region and requests that ask to use a different region
+   * from the ARN. A table can omit an address when Smithy rejects that choice.
+   *
+   * See refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json
+   * (GetObject access point and Outposts routing cases).
+   * @see RuleEvaluator#evaluate(EndpointRuleSet, Map)
+   */
+  private static ArrayNode compileBucketArns(EndpointRuleSet rules, String signingName,
+      List<Partition> partitions, Map<Identifier, Value> arguments) {
+    return Stream.of(
+        new ArnProbe("s3", List.of("accesspoint", "{accessPoint}")),
+        new ArnProbe("s3-outposts", List.of("outpost", "{outpost}", "accesspoint", "{accessPoint}")))
+        .map(arn -> Node.objectNodeBuilder()
+            .withMember("service", arn.service())
+            .withMember("resource", arn.resource().stream().map(Node::from).collect(ArrayNode.collect()))
+            .withMember("regional", compileModes(rules, signingName, partitions,
+                new RouteContext(arguments, arn, ArnRegion.REGIONAL)))
+            .withMember("crossRegion", compileModes(rules, signingName, partitions,
+                new RouteContext(arguments, arn, ArnRegion.CROSS_REGION)))
+            .withMember("crossRegionDisabled", compileModes(rules, signingName, partitions,
+                new RouteContext(arguments, arn, ArnRegion.CROSS_REGION_DISABLED)))
+            .build())
+        .collect(ArrayNode.collect());
+  }
+
+  /**
    * The readPartitions method loads the region catalog bundled with Smithy's
    * partition rules, so generation evaluates the same region names as the
    * rule engine.
@@ -222,9 +252,12 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   private static final String FIPS = "AWS::UseFIPS";
   private static final String DUAL_STACK = "AWS::UseDualStack";
   private static final String CUSTOM_URL = "SDK::Endpoint";
-  private static final String PROBE_URL = "https://example.invalid";
+  private static final String ARN_REGION = "AWS::S3::UseArnRegion";
+  private static final String PROBE_HOST = "example.invalid";
+  private static final String PROBE_URL = "https://" + PROBE_HOST;
   private static final String BUCKET_PROBE = "nomoss-route-probe";
-  private static final String DIRECTORY_PROBE = "nomoss-route-probe--test-ab1--x-s3";
+  private static final String DIRECTORY_ZONE_PROBE = "test-ab1";
+  private static final String DIRECTORY_PROBE = BUCKET_PROBE + "--" + DIRECTORY_ZONE_PROBE + "--x-s3";
   private static final String ACCOUNT_PROBE = "123456789012";
 
   /**
@@ -281,15 +314,63 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
   private record RouteLocations(ObjectNode address, List<String> locations) {}
 
+  private record RouteAddress(String url, Optional<String> hostPrefix, Optional<Boolean> accountPrefix) {
+    RouteAddress(String url) {
+      this(url, Optional.empty(), Optional.empty());
+    }
+  }
+
   private record RuleArgument(Identifier parameter, String builtIn, Value value) {}
 
   private record AddressBinding(Map<String, StaticContextParamDefinition> parameters,
       boolean usesInput, String parameter, String member) {}
 
+  private enum ArnRegion { REGIONAL, CROSS_REGION, CROSS_REGION_DISABLED }
+
+  private record ArnProbe(String service, List<String> resource) {
+    private static final Map<String, String> VALUES = Map.of(
+        "{accessPoint}", "nomoss-access-probe", "{outpost}", "op-695e24d14c4a5f1af",
+        "{account}", ACCOUNT_PROBE);
+
+    String value(Partition partition, String region) {
+      var path = resource.stream().map(part -> VALUES.getOrDefault(part, part))
+          .collect(Collectors.joining("/"));
+      return String.join(":", "arn", partition.getId(), service, region, ACCOUNT_PROBE, path);
+    }
+
+    String template(String value) {
+      for (var entry : VALUES.entrySet()) {
+        value = value.replace(entry.getValue(), entry.getKey());
+      }
+      return value;
+    }
+  }
+
   private record RouteContext(Map<Identifier, Value> staticArguments, boolean usesInput,
-      String parameter, String probe, boolean pathStyle) {
+      String parameter, String probe, boolean pathStyle, Optional<ArnProbe> arn, ArnRegion arnRegion) {
+    RouteContext(Map<Identifier, Value> arguments, boolean usesInput,
+        String parameter, String probe, boolean pathStyle) {
+      this(arguments, usesInput, parameter, probe, pathStyle, Optional.empty(), ArnRegion.REGIONAL);
+    }
+
+    RouteContext(Map<Identifier, Value> arguments, ArnProbe arn, ArnRegion region) {
+      this(arguments, false, "Bucket", "", false, Optional.of(arn), region);
+    }
+
     String template(String text) {
-      return probe.isEmpty() ? text : text.replace(probe, "{member}");
+      if (!probe.isEmpty()) {
+        return text.replace(probe, "{member}");
+      }
+      return arn.map(value -> value.template(text)).orElse(text);
+    }
+
+    Optional<String> addressTemplate(String url) {
+      if (probe.equals(BUCKET_PROBE)) {
+        return Optional.of(url.replace(BUCKET_PROBE + ".", "").replace("/" + BUCKET_PROBE, ""));
+      }
+
+      return Optional.of(template(url))
+          .filter(value -> !probe.equals(DIRECTORY_PROBE) || !value.contains(DIRECTORY_ZONE_PROBE));
     }
   }
 
@@ -323,7 +404,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       RouteContext context) {
     var regions = partition.getRegions().keySet();
     var grouped = regions.stream()
-        .flatMap(region -> evaluateAddress(rules, signingName, mode, region, context).stream()
+        .flatMap(region -> evaluateAddress(rules, signingName, mode, partition, region, context).stream()
             .map(address -> new RegionalRoute(region, address)))
         .collect(Collectors.groupingBy(
             RegionalRoute::address,
@@ -366,9 +447,22 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    * @see EndpointValue#getHeaders
    */
   private static Optional<ObjectNode> evaluateAddress(
-      EndpointRuleSet rules, String signingName, RouteMode mode, String region,
+      EndpointRuleSet rules, String signingName, RouteMode mode, Partition partition, String region,
       RouteContext context) {
-    var arguments = ruleArguments(rules, mode.builtIns(region));
+    var clientRegion = switch (context.arnRegion()) {
+      case REGIONAL -> Optional.of(region);
+      default -> partition.getRegions().keySet().stream().filter(value -> !value.equals(region)).findFirst();
+    };
+    if (clientRegion.isEmpty()) {
+      return Optional.empty();
+    }
+
+    var builtIns = new HashMap<>(mode.builtIns(clientRegion.orElseThrow()));
+    if (context.arnRegion() == ArnRegion.CROSS_REGION_DISABLED) {
+      builtIns.put(ARN_REGION, Value.booleanValue(false));
+    }
+
+    var arguments = ruleArguments(rules, builtIns);
     var declared = arguments.stream().map(RuleArgument::builtIn).collect(Collectors.toSet());
     if (!mode.acceptsParameters(declared)) {
       return Optional.empty();
@@ -379,6 +473,8 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     if (!context.probe().isEmpty()) {
       inputs.put(Identifier.of(context.parameter()), Value.stringValue(context.probe()));
     }
+    context.arn().ifPresent(arn -> inputs.put(Identifier.of(context.parameter()),
+        Value.stringValue(arn.value(partition, region))));
     if (context.pathStyle()) {
       inputs.put(Identifier.of("ForcePathStyle"), Value.booleanValue(true));
     }
@@ -390,43 +486,67 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       return Optional.empty();
     }
 
-    var accountPrefix = mode == RouteMode.CUSTOM && context.probe().equals(ACCOUNT_PROBE)
-        && address.getUrl().equals(PROBE_URL.replace("://", "://" + ACCOUNT_PROBE + "."));
-    var resolvedUrl = accountPrefix ? PROBE_URL : address.getUrl();
-    var url = routeUrl(resolvedUrl, mode, region).map(value -> context.probe().equals(BUCKET_PROBE)
-        ? value.replace(BUCKET_PROBE + ".", "").replace("/" + BUCKET_PROBE, "")
-        : context.template(value))
-        .filter(value -> !context.probe().equals(DIRECTORY_PROBE) || !value.contains("test-ab1"));
-    if (url.isEmpty()) {
-      return Optional.empty();
-    }
-
     var headers = ObjectNode.builder();
     address.getHeaders().forEach((name, values) -> headers.withMember(name, values.stream()
         .map(context::template).map(Node::from).collect(ArrayNode.collect())));
     var routeHeaders = Optional.of(headers.build()).filter(value -> !value.isEmpty());
-    return signingProperties(address, signingName, region)
-        .filter(signing -> !context.usesInput()
-            || (routeHeaders.isEmpty() && signing.getStringMember("signingName").isEmpty()))
-        .map(signing -> Node.objectNodeBuilder()
-            .withMember("url", url.orElseThrow())
-            .withOptionalMember("headers", routeHeaders)
-            .withOptionalMember("accountPrefix", accountPrefix ? Optional.of(Node.from(true)) : Optional.empty())
-            .build().merge(signing));
+
+    return routeAddress(address.getUrl(), mode, region, context)
+        .flatMap(route -> signingProperties(address, signingName, region)
+            .filter(signing -> !context.usesInput()
+                || (routeHeaders.isEmpty() && signing.getStringMember("signingName").isEmpty()))
+            .map(signing -> Node.objectNodeBuilder()
+                .withMember("url", route.url())
+                .withOptionalMember("headers", routeHeaders)
+                .withOptionalMember("hostPrefix", route.hostPrefix().map(Node::from))
+                .withOptionalMember("accountPrefix", route.accountPrefix().map(Node::from))
+                .build().merge(signing)));
   }
 
   /**
-   * The routeUrl method keeps a custom route when the rule retains the
-   * configured base URL. A regional template can share one address
-   * across regions whose hostnames differ only by the region label.
+   * The routeAddress method lets regions share a route when Smithy's URL differs
+   * only by the region label. A custom route is available when the rule keeps
+   * the configured URL or adds a supported prefix to its host.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/specification.rst (URL field).
    */
-  private static Optional<String> routeUrl(String url, RouteMode mode, String region) {
-    if (mode == RouteMode.CUSTOM) {
-      return Optional.of(url).filter(value -> value.equals(PROBE_URL) || value.startsWith(PROBE_URL + "/"))
-          .map(value -> value.replace(PROBE_URL, "{url}"));
+  private static Optional<RouteAddress> routeAddress(
+      String url, RouteMode mode, String region, RouteContext context) {
+    if (mode != RouteMode.CUSTOM) {
+      return context.addressTemplate(url.replace("." + region + ".", ".{region}."))
+          .map(RouteAddress::new);
     }
 
-    return Optional.of(url.replace("." + region + ".", ".{region}."));
+    if (url.equals(PROBE_URL) || url.startsWith(PROBE_URL + "/")) {
+      return context.addressTemplate(url.replace(PROBE_URL, "{url}")).map(RouteAddress::new);
+    }
+
+    return customHostPrefix(url).flatMap(prefix -> {
+      if (context.probe().equals(ACCOUNT_PROBE) && prefix.equals(ACCOUNT_PROBE + ".")) {
+        return Optional.of(new RouteAddress("{url}", Optional.empty(), Optional.of(true)));
+      }
+
+      return context.arn()
+          .map(arn -> new RouteAddress("{url}", Optional.of(arn.template(prefix)), Optional.empty()));
+    });
+  }
+
+  /**
+   * The customHostPrefix method accepts a modeled change to the hostname alone.
+   * The client applies the prefix to its configured URL, so the route cannot
+   * also carry a change to the scheme, port, or path.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/standard-library.rst (URL structure).
+   * @see URI#getHost()
+   */
+  private static Optional<String> customHostPrefix(String url) {
+    try {
+      return Optional.ofNullable(new URI(url).getHost())
+          .filter(host -> host.endsWith("." + PROBE_HOST) && url.equals("https://" + host))
+          .map(host -> host.substring(0, host.length() - PROBE_HOST.length()));
+    } catch (URISyntaxException invalidUrl) {
+      return Optional.empty();
+    }
   }
 
   /**

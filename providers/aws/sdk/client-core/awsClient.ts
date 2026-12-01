@@ -7,6 +7,7 @@ import {
   Match,
   Optic,
   Option,
+  pipe,
   Record,
   Result,
   Schema,
@@ -26,12 +27,18 @@ import {
   Url,
 } from "effect/http";
 import { HttpApi, HttpApiClient, HttpApiGroup } from "effect/http-api";
-import { AwsArnFromString } from "./awsArn.js";
+import {
+  AwsAccountId,
+  AwsArnFromString,
+  AwsRegionName,
+  splitAwsArnResource,
+} from "./awsArn.js";
 import {
   AwsClientConfig,
   type AwsClientConfiguration,
 } from "./awsClientConfig.js";
 import {
+  type AwsArnRoutes,
   type AwsHttpRequestFields,
   type AwsOperation,
   AwsPagination,
@@ -225,16 +232,86 @@ const dnsLabel = /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i;
  * The hostLabels schema checks the complete hostname before signing. A
  * valid fragment can form an invalid DNS label when joined to a literal.
  */
-const hostLabels = Schema.Array(
-  Schema.String.check(Schema.isPattern(dnsLabel)),
-);
+const hostLabel = Schema.String.check(Schema.isPattern(dnsLabel));
+const hostLabels = Schema.Array(hostLabel);
 
 /** The bucketName pattern accepts ordinary names such as `reports.eu` and directory names such as `reports--usw2-az1--x-s3`. An ARN needs its own routing policy. */
 const bucketName = /^[a-z\d][a-z\d.-]{1,61}[a-z\d]$/;
 const bucket = Schema.String.check(Schema.isPattern(bucketName));
-/** The accountLabel pattern limits account substitution to the digits in the AWS account ID. */
-const accountLabel = /^\d{12}$/;
-const account = Schema.String.check(Schema.isPattern(accountLabel));
+
+const partitionFor = (region: string) =>
+  Arr.findFirst(awsPartitions, ({ regions }) => Arr.contains(regions, region));
+
+/**
+ * The selectArnRoute function uses the resource components declared by the
+ * generated route. The selected table determines whether Smithy accepted
+ * signing in a different region for the configured request settings.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (Binding parameter values)
+ */
+const selectArnRoute = Effect.fnUntraced(function* (
+  variants: ReadonlyArray<AwsArnRoutes>,
+  name: string,
+  settings: AwsClientConfiguration,
+) {
+  const arn = yield* Schema.decodeUnknownEffect(AwsArnFromString)(name);
+  const region = yield* Schema.decodeEffect(AwsRegionName)(arn.region);
+  const accountId = yield* Schema.decodeEffect(AwsAccountId)(arn.account);
+
+  const supportedPartition = partitionFor(region).pipe(
+    Option.filter(({ id }) => id === arn.partition),
+    Option.flatMap(({ id }) =>
+      partitionFor(settings.Region).pipe(
+        Option.filter((client) => client.id === id),
+      ),
+    ),
+  );
+  yield* Effect.fromOption(
+    supportedPartition,
+    () =>
+      new AwsRequestError({
+        message: "The ARN must use the configured AWS partition",
+      }),
+  );
+
+  const resource = splitAwsArnResource(arn.resource);
+  const { variant, fields } = yield* Arr.findFirst(
+    variants,
+    (variant) =>
+      variant.service === arn.service &&
+      variant.resource.length === resource.length &&
+      Arr.zip(variant.resource, resource).every(([part, value]) =>
+        Match.value(part).pipe(
+          Match.when(Str.startsWith("{"), () => Schema.is(hostLabel)(value)),
+          Match.orElse((literal) => literal === value),
+        ),
+      ),
+  ).pipe(
+    Option.map((variant) => ({
+      variant,
+      fields: pipe(
+        Arr.zip(variant.resource, resource),
+        Arr.filter(([part]) => Str.startsWith("{")(part)),
+        Arr.prepend(Tuple.make("{account}", accountId)),
+        Record.fromEntries,
+      ),
+    })),
+    Effect.fromOption(
+      () => new AwsRequestError({ message: "Unsupported AWS resource ARN" }),
+    ),
+  );
+
+  const routes = Match.value({
+    region,
+    useArnRegion: settings.UseArnRegion,
+  }).pipe(
+    Match.when({ region: settings.Region }, () => variant.regional),
+    Match.when({ useArnRegion: false }, () => variant.crossRegionDisabled),
+    Match.orElse(() => variant.crossRegion),
+  );
+
+  return { routes, region, fields, placement: "Resolved" as const, member: "" };
+});
 
 /**
  * The AwsHttpTransport service signs the URL, headers and body that the
@@ -318,42 +395,61 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
           );
 
           const selected = yield* Match.value(selection).pipe(
-            Match.tag("Bucket", ({ member, general, directory }) =>
-              Schema.decodeUnknownEffect(bucket)(input[member]).pipe(
-                Effect.map((name) => {
-                  const variant = Match.value(name).pipe(
-                    Match.when(Str.endsWith("--x-s3"), () => ({
-                      routes: directory,
-                      placement: "Resolved" as const,
-                    })),
-                    Match.when(
-                      (name) => mode !== "custom" && dnsLabel.test(name),
-                      () => ({
-                        routes: general,
-                        placement: "Hostname" as const,
-                      }),
+            Match.tag("Bucket", ({ member, general, directory, arns }) =>
+              Schema.decodeUnknownEffect(Schema.String)(input[member]).pipe(
+                Effect.flatMap((name) =>
+                  Match.value(name).pipe(
+                    Match.when(Str.startsWith("arn:"), (arn) =>
+                      selectArnRoute(arns ?? [], arn, settings),
                     ),
-                    Match.orElse(() => ({
-                      routes: general,
-                      placement: "Path" as const,
-                    })),
-                  );
+                    Match.orElse((name) =>
+                      Schema.decodeEffect(bucket)(name).pipe(
+                        Effect.map((name) => {
+                          const variant = Match.value(name).pipe(
+                            Match.when(Str.endsWith("--x-s3"), () => ({
+                              routes: directory,
+                              placement: "Resolved" as const,
+                            })),
+                            Match.when(
+                              (name) =>
+                                mode !== "custom" && dnsLabel.test(name),
+                              () => ({
+                                routes: general,
+                                placement: "Hostname" as const,
+                              }),
+                            ),
+                            Match.orElse(() => ({
+                              routes: general,
+                              placement: "Path" as const,
+                            })),
+                          );
 
-                  return {
-                    ...variant,
-                    member: encodeUri(name),
-                    bucketInAddress: true,
-                    accountInAddress: false,
-                  };
-                }),
+                          return {
+                            ...variant,
+                            member: encodeUri(name),
+                            region: settings.Region,
+                            fields: {},
+                          };
+                        }),
+                      ),
+                    ),
+                  ),
+                ),
+                Effect.map((variant) => ({
+                  ...variant,
+                  bucketInAddress: true,
+                  accountInAddress: false,
+                })),
               ),
             ),
             Match.tag("Account", ({ member, routes }) =>
-              Schema.decodeUnknownEffect(account)(input[member]).pipe(
+              Schema.decodeUnknownEffect(AwsAccountId)(input[member]).pipe(
                 Effect.map((name) => ({
                   routes,
                   member: name,
                   placement: "Resolved" as const,
+                  region: settings.Region,
+                  fields: {},
                   bucketInAddress: false,
                   accountInAddress: true,
                 })),
@@ -364,6 +460,8 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
                 routes,
                 member: "",
                 placement: "Resolved" as const,
+                region: settings.Region,
+                fields: {},
                 bucketInAddress: false,
                 accountInAddress: false,
               }),
@@ -372,13 +470,11 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
 
           const route = yield* Option.all({
             routes: Option.fromUndefinedOr(selected.routes[mode]),
-            partition: Arr.findFirst(awsPartitions, ({ regions }) =>
-              Arr.contains(regions, settings.Region),
-            ),
+            partition: partitionFor(selected.region),
           }).pipe(
             Option.flatMap(({ routes, partition }) =>
               Arr.findFirst(routes, ({ locations }) =>
-                Arr.contains(locations, settings.Region),
+                Arr.contains(locations, selected.region),
               ).pipe(
                 Option.orElse(() =>
                   Arr.findFirst(routes, ({ locations }) =>
@@ -390,16 +486,20 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
             Effect.fromOption(
               () =>
                 new AwsRequestError({
-                  message: `No compiled ${mode} address for ${service.service} in ${settings.Region}`,
+                  message: `No compiled ${mode} address for ${service.service} in ${selected.region}`,
                 }),
             ),
           );
 
-          const template = Str.replace("{region}", settings.Region)(route.url);
-          const url = Str.replace(
-            "{member}",
-            selected.member,
-          )(Str.replace("{url}", settings.Endpoint ?? "")(template));
+          const fields: Readonly<Record<string, string>> = {
+            ...selected.fields,
+            "{region}": selected.region,
+            "{member}": selected.member,
+            "{url}": settings.Endpoint ?? "",
+          };
+          const bind = (text: string) =>
+            text.replace(hostPlaceholder, (token) => fields[token] ?? token);
+          const url = bind(route.url);
           const placement = Match.value(route.accountPrefix).pipe(
             Match.when(true, (): BucketPlacement => "Hostname"),
             Match.orElse(() => selected.placement),
@@ -407,10 +507,15 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
           return {
             ...route,
             url,
+            hostPrefix: Option.fromUndefinedOr(route.hostPrefix).pipe(
+              Option.map(bind),
+              Option.getOrUndefined,
+            ),
+            signingRegion: route.signingRegion ?? selected.region,
             member: selected.member,
             placement,
             headers: Record.map(route.headers ?? {}, (values) =>
-              Arr.map(values, Str.replace("{member}", selected.member)),
+              Arr.map(values, bind),
             ),
             bucketInAddress: selected.bucketInAddress,
             accountInAddress: selected.accountInAddress,
@@ -583,11 +688,21 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
             Match.orElse(() => base),
           );
 
-          const prefix = Option.fromUndefinedOr(operation.hostPrefix).pipe(
+          const operationPrefix = Option.fromUndefinedOr(
+            operation.hostPrefix,
+          ).pipe(
             Option.filter(
               (prefix) =>
                 !(route.accountInAddress && prefix === "{AccountId}."),
             ),
+          );
+          const prefix = Option.all([
+            operationPrefix,
+            Option.fromUndefinedOr(route.hostPrefix),
+          ]).pipe(
+            Option.map(([operation, route]) => operation + route),
+            Option.orElse(() => operationPrefix),
+            Option.orElse(() => Option.fromUndefinedOr(route.hostPrefix)),
           );
           const hostname = yield* Option.match(prefix, {
             onSome: (prefix) =>
@@ -599,7 +714,7 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
             url: Url.setHostname(url, hostname).href,
             headers: route.headers,
             signingName: route.signingName,
-            signingRegion: route.signingRegion ?? settings.Region,
+            signingRegion: route.signingRegion,
             disableDoubleEncoding: route.disableDoubleEncoding ?? false,
             disableNormalizePath: route.disableNormalizePath,
             bucketInAddress: route.bucketInAddress,
