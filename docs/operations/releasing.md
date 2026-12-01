@@ -7,3 +7,9 @@ After a release PR merges, the workflow sets `@nomoss/aws` to the Nomoss release
 In the npm settings for `@nomoss/aws` and `nomoss`, grant `Tradedal/nomoss` permission to run `npm stage publish` from `release.yml`. The workflow authenticates to npm through GitHub Actions OpenID Connect.
 
 Approve `@nomoss/aws` first in npm's **Staged Packages** tab. Once that SDK version is available, approve `nomoss` so users can install it with its SDK dependency.
+
+## Dev releases
+
+Merge the work you want to preview into `dev`. Release Please opens a prerelease PR against that branch. Before merging it, check that the proposed version ends in `-dev` or `-dev.N` and is newer than npm's current `latest`.
+
+The same `release.yml` workflow builds both packages and publishes them under npm's `dev` tag. Grant that workflow `npm publish` permission in the trusted publisher settings for both packages. Install a preview with `npm install nomoss@dev` or `npm install @nomoss/aws@dev`.

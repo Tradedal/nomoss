@@ -54,5 +54,6 @@ refs/
 !/tsconfig.json
 !/.release-please-manifest.json
 !/release-please-config.json
+!/release-please-config.dev.json
 !/biome.jsonc
 !/.projenrc.js
