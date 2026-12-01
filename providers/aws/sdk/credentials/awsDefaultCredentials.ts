@@ -35,6 +35,7 @@ import {
   IdentityCenterProfile,
 } from "./awsIdentityCenter.js";
 import { awsSharedProfilesLayer } from "./awsSharedProfilesLayer.js";
+import { AwsWorkloadCredentials } from "./awsWorkloadCredentials.js";
 
 /**
  * The staticCredentials schema requires both keys before an environment or
@@ -65,9 +66,9 @@ const profileRoleRequest = AssumeRoleRequest.mapFields((fields) => ({
 /**
  * Use the awsDefaultCredentialsLayer Layer to sign with environment keys or
  * a shared profile. A profile selected by the application or `AWS_PROFILE`
- * takes precedence. Role profiles can take credentials from another profile
- * or from the environment. Supply an HTTP client for STS and IAM Identity
- * Center exchanges. Sign in with the AWS CLI before using Identity Center.
+ * takes precedence. An unselected workload can obtain credentials through
+ * web identity, ECS, or EC2. Supply an HTTP client for temporary sessions.
+ * Sign in with the AWS CLI before using Identity Center.
  *
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-node/src/defaultProvider.ts (profile precedence)
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (effect and provide)
@@ -81,6 +82,79 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     const region = yield* AwsRegion;
     const identityCenter = yield* AwsIdentityCenter;
     const assumeRole = yield* makeAwsAssumeRole;
+    const workload = yield* AwsWorkloadCredentials;
+
+    /**
+     * The resolveCredentialSource operation uses the source named by a role
+     * profile. Failure leaves that role without a session.
+     *
+     * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveCredentialSource.ts (source providers)
+     */
+    const resolveCredentialSource = Effect.fn(
+      "AwsDefaultCredentials.resolveCredentialSource",
+    )(function* (
+      name: string,
+      source: string,
+      environmentCredentials: Option.Option<AwsCredentials>,
+    ) {
+      const credentials = yield* Match.value(source).pipe(
+        Match.when("Environment", () => Effect.succeed(environmentCredentials)),
+        Match.when("EcsContainer", workload.resolveContainer),
+        Match.when("Ec2InstanceMetadata", () =>
+          workload.resolveInstance().pipe(Effect.asSome),
+        ),
+        Match.orElse(() =>
+          Effect.fail(
+            new AwsClientConfigurationError({
+              message: `AWS role profile "${name}" requires credential_source to be Environment, EcsContainer, or Ec2InstanceMetadata.`,
+            }),
+          ),
+        ),
+      );
+
+      return yield* Effect.fromOption(
+        credentials,
+        () =>
+          new AwsClientConfigurationError({
+            message: `AWS role profile "${name}" did not obtain credentials from its configured source. Check the environment keys or ECS task credential URL.`,
+          }),
+      );
+    });
+
+    /**
+     * The discoverWorkload operation selects the source for an application
+     * without environment keys or credentials in its implicit profile.
+     *
+     * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-node/src/defaultProvider.ts (provider order)
+     * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-node/src/remoteProvider.ts (container configuration)
+     */
+    const discoverWorkload = Effect.fnUntraced(function* (
+      region: Option.Option<string>,
+    ) {
+      const settings = yield* Config.all({
+        tokenFile: setting("AWS_WEB_IDENTITY_TOKEN_FILE"),
+        roleArn: setting("AWS_ROLE_ARN"),
+        sessionName: setting("AWS_ROLE_SESSION_NAME"),
+      }).pipe(
+        Effect.mapError(
+          () =>
+            new AwsClientConfigurationError({
+              message: "Check the AWS web identity environment settings.",
+            }),
+        ),
+      );
+
+      return yield* Option.match(settings.tokenFile, {
+        onSome: (tokenFile) =>
+          workload.resolveWebIdentity({
+            tokenFile,
+            roleArn: settings.roleArn,
+            sessionName: settings.sessionName,
+            region,
+          }),
+        onNone: workload.resolveMetadata,
+      });
+    });
 
     /**
      * The resolveIdentityCenter operation uses the sign-in region to obtain
@@ -133,6 +207,7 @@ export const awsDefaultCredentialsLayer = Layer.effect(
         environmentCredentials: Option.Option<AwsCredentials>,
         configuredRegion: Option.Option<string>,
         visited: ReadonlyArray<string> = [],
+        implicit = false,
       ): Effect.fn.Return<AwsCredentials, AwsClientConfigurationError> {
         const shared = yield* profiles.read(name).pipe(
           Effect.mapError(
@@ -143,6 +218,12 @@ export const awsDefaultCredentialsLayer = Layer.effect(
           ),
         );
         const { profile } = shared;
+
+        const profileRegion = Option.orElse(
+          Record.get(profile, "region"),
+          () => configuredRegion,
+        );
+
         const credentials = Schema.decodeOption(staticCredentials)({
           accessKeyId: profile.aws_access_key_id,
           secretAccessKey: profile.aws_secret_access_key,
@@ -152,6 +233,7 @@ export const awsDefaultCredentialsLayer = Layer.effect(
           credentials,
           () => visited.length > 0 || profile.role_arn === undefined,
         );
+
         const identityCenterSource =
           profile.credential_process === undefined &&
           profile.web_identity_token_file === undefined &&
@@ -163,7 +245,26 @@ export const awsDefaultCredentialsLayer = Layer.effect(
           identityCenterSource,
           cyclic: visited.includes(name),
           roleArn: Option.getOrUndefined(Record.get(profile, "role_arn")),
-          useEnvironment: profile.credential_source === "Environment",
+          tokenFile: Option.getOrUndefined(
+            Record.get(profile, "web_identity_token_file"),
+          ),
+          source: Option.getOrUndefined(
+            Record.get(profile, "credential_source"),
+          ),
+          chainedSource:
+            visited.length > 0 && profile.source_profile === undefined,
+          conflictingWebSource:
+            profile.web_identity_token_file !== undefined &&
+            (profile.source_profile !== undefined ||
+              profile.credential_source !== undefined),
+          canDiscoverWorkload:
+            implicit &&
+            profile.aws_access_key_id === undefined &&
+            profile.aws_secret_access_key === undefined &&
+            profile.credential_process === undefined &&
+            profile.login_session === undefined &&
+            profile.credential_source === undefined &&
+            profile.source_profile === undefined,
         }).pipe(
           Match.when({ staticSource: { _tag: "Some" } }, ({ staticSource }) =>
             Effect.succeed(staticSource.value),
@@ -174,6 +275,30 @@ export const awsDefaultCredentialsLayer = Layer.effect(
                 message: `AWS profile "${name}" appears twice in the source_profile chain.`,
               }),
             ),
+          ),
+          Match.when({ conflictingWebSource: true }, () =>
+            Effect.fail(
+              new AwsClientConfigurationError({
+                message: `AWS profile "${name}" must choose one source for its role.`,
+              }),
+            ),
+          ),
+          Match.when({ tokenFile: Match.defined }, ({ tokenFile }) =>
+            workload
+              .resolveWebIdentity({
+                tokenFile,
+                roleArn: Record.get(profile, "role_arn"),
+                sessionName: Record.get(profile, "role_session_name"),
+                region: profileRegion,
+              })
+              .pipe(
+                Effect.mapError(
+                  () =>
+                    new AwsClientConfigurationError({
+                      message: `AWS web identity credentials for profile "${name}" are unavailable. Check the token file, role trust policy, region, and credential source settings.`,
+                    }),
+                ),
+              ),
           ),
           Match.when({ roleArn: Match.defined }, ({ roleArn }) =>
             Effect.gen(function* () {
@@ -201,14 +326,10 @@ export const awsDefaultCredentialsLayer = Layer.effect(
                     }),
                 ),
               );
+
               const roleRegion = yield* Schema.decodeUnknownEffect(
                 awsCredentialExchangeRegion,
-              )(
-                Record.get(profile, "region").pipe(
-                  Option.orElse(() => configuredRegion),
-                  Option.getOrUndefined,
-                ),
-              ).pipe(
+              )(Option.getOrUndefined(profileRegion)).pipe(
                 Effect.mapError(
                   () =>
                     new AwsClientConfigurationError({
@@ -224,14 +345,12 @@ export const awsDefaultCredentialsLayer = Layer.effect(
                 credential_source: Option.getOrUndefined(
                   Record.get(profile, "credential_source"),
                 ),
-                interactiveSource:
-                  profile.web_identity_token_file !== undefined ||
-                  profile.mfa_serial !== undefined,
+                mfa: profile.mfa_serial !== undefined,
               }).pipe(
-                Match.when({ interactiveSource: true }, () =>
+                Match.when({ mfa: true }, () =>
                   Effect.fail(
                     new AwsClientConfigurationError({
-                      message: `AWS role profile "${name}" requires a separate credential provider for web identity or MFA.`,
+                      message: `AWS role profile "${name}" requires a separate credential provider for MFA.`,
                     }),
                   ),
                 ),
@@ -251,21 +370,19 @@ export const awsDefaultCredentialsLayer = Layer.effect(
                 Match.when(
                   {
                     source_profile: undefined,
-                    credential_source: "Environment",
+                    credential_source: Match.defined,
                   },
-                  () =>
-                    Effect.fromOption(
+                  ({ credential_source }) =>
+                    resolveCredentialSource(
+                      name,
+                      credential_source,
                       environmentCredentials,
-                      () =>
-                        new AwsClientConfigurationError({
-                          message: `AWS role profile "${name}" requires AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.`,
-                        }),
                     ),
                 ),
                 Match.orElse(() =>
                   Effect.fail(
                     new AwsClientConfigurationError({
-                      message: `AWS role profile "${name}" requires either source_profile or credential_source = Environment.`,
+                      message: `AWS role profile "${name}" requires either source_profile or credential_source.`,
                     }),
                   ),
                 ),
@@ -297,14 +414,10 @@ export const awsDefaultCredentialsLayer = Layer.effect(
               );
             }),
           ),
-          Match.when({ useEnvironment: true }, () =>
-            Effect.fromOption(
-              Option.filter(environmentCredentials, () => visited.length > 0),
-              () =>
-                new AwsClientConfigurationError({
-                  message: `AWS profile "${name}" did not supply its environment credential source.`,
-                }),
-            ),
+          Match.when(
+            { chainedSource: true, source: Match.defined },
+            ({ source }) =>
+              resolveCredentialSource(name, source, environmentCredentials),
           ),
           Match.when({ identityCenterSource: true }, () =>
             resolveIdentityCenter(shared).pipe(
@@ -313,6 +426,13 @@ export const awsDefaultCredentialsLayer = Layer.effect(
                   new AwsClientConfigurationError({
                     message: `IAM Identity Center credentials for AWS profile "${name}" are unavailable. Sign in again with the AWS CLI.`,
                   }),
+              ),
+            ),
+          ),
+          Match.when({ canDiscoverWorkload: true }, () =>
+            discoverWorkload(
+              Option.orElse(configuredRegion, () =>
+                Record.get(profile, "region"),
               ),
             ),
           ),
@@ -330,8 +450,8 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     /**
      * The discoverCredentials operation can use a Lambda execution role's
      * environment keys when neither the application nor `AWS_PROFILE`
-     * selects a profile. An incomplete key pair falls back to the default
-     * profile.
+     * selects a profile. A complete environment key pair takes precedence
+     * over the default profile and workload credential discovery.
      */
     const discoverCredentials = Effect.fnUntraced(function* () {
       const env = yield* Config.all({
@@ -360,7 +480,13 @@ export const awsDefaultCredentialsLayer = Layer.effect(
           Option.match(environmentCredentials, {
             onSome: Effect.succeed,
             onNone: () =>
-              readProfile("default", environmentCredentials, configuredRegion),
+              readProfile(
+                "default",
+                environmentCredentials,
+                configuredRegion,
+                [],
+                true,
+              ),
           }),
       });
     });
@@ -381,7 +507,8 @@ export const awsDefaultCredentialsLayer = Layer.effect(
           ({ ttl }) => ttl > 0,
           () =>
             new AwsClientConfigurationError({
-              message: "The selected AWS profile returned an expired session.",
+              message:
+                "The selected AWS credential source returned an expired session.",
             }),
         ),
       );
@@ -395,8 +522,8 @@ export const awsDefaultCredentialsLayer = Layer.effect(
 
     /**
      * Concurrent signing attempts share credential acquisition through the
-     * resolveCredentials service method. A failure tells callers to check
-     * the selected profile or sign in again without revealing any keys.
+     * resolveCredentials service method. Failures identify the affected
+     * source without revealing access keys or tokens.
      */
     const resolveCredentials = Effect.fn(
       "AwsDefaultCredentials.resolveCredentials",
@@ -420,6 +547,7 @@ export const awsDefaultCredentialsLayer = Layer.effect(
   }),
 ).pipe(
   Layer.provide(AwsIdentityCenter.layer),
+  Layer.provide(AwsWorkloadCredentials.layer),
   Layer.provide(awsCredentialExchangeClientLayer),
   Layer.provide(awsSharedProfilesLayer),
   Layer.provide(Digest.layerWebCrypto),

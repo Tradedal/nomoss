@@ -50,6 +50,8 @@ Clamping means statements from different logical steps are stacked together with
 
 - [ ] Read each changed operation and its generated result from top to bottom. Give a condition a name that states the resource rule, then keep the value or failure it selects beside it. Use a local name when a nested expression makes the reader reconstruct a schema or request before they can see what it does.
 
+- [ ] Check conditions that combine several independent tests. Give each reusable rule a named predicate and use Effect's `Predicate.Struct`, `Predicate.and`, or `Predicate.or` to compose the rules. The branch should read as a decision, such as accepting an IMDS token request, and reuse any predicate that another branch needs.
+
 - [ ] Read each rejection condition as a rule a caller must satisfy. For example, a configured value prefix requires a string property with a relationship at that exact path. Express the conditions in those terms and keep the typed failure beside the decision. Check that a reader can identify invalid input without reversing several nested tests.
 
 - [ ] Trace how the runtime finds each resource's management definition. A new type that uses an existing lifecycle must leave provider Layer composition unchanged. Check that the stack loads definitions by type and can manage a resource it knows only from saved state. Use the [resource management development guide](effect-native-development.md#develop-resource-management) to assess the design at catalog scale.
