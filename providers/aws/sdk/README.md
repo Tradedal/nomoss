@@ -1,6 +1,4 @@
-<h1 align="center">Rolling infra gathers <img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.6/media/nomoss-logo.svg" alt="Nomoss" width="168" align="middle"></h1>
-
-<p align="center">AWS clients for Effect and Node.js.</p>
+<p align="center"><strong>Rolling infra gathers</strong> <img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.6/media/nomoss-logo.svg" alt="Nomoss" width="168" align="middle"></p>
 
 ## What works
 
