@@ -3,201 +3,7 @@ import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
 import { HttpApiSchema } from "effect/http-api";
-import {
-  AccessDeniedException,
-  AccountHasOngoingImportException,
-  AccountNotFoundException,
-  AccountNotRegisteredException,
-  AccountRegisteredException,
-  AddTagsRequest,
-  CancelQueryRequest,
-  CancelQueryResponse,
-  CannotDelegateManagementAccountException,
-  ChannelAlreadyExistsException,
-  ChannelARNInvalidException,
-  ChannelExistsForEDSException,
-  ChannelMaxLimitExceededException,
-  ChannelNotFoundException,
-  CloudTrailAccessNotEnabledException,
-  CloudTrailARNInvalidException,
-  CloudTrailInvalidClientTokenIdException,
-  CloudWatchLogsDeliveryUnavailableException,
-  ConcurrentModificationException,
-  ConflictException,
-  CreateChannelRequest,
-  CreateChannelResponse,
-  CreateDashboardRequest,
-  CreateDashboardResponse,
-  CreateEventDataStoreRequest,
-  CreateEventDataStoreResponse,
-  CreateTrailRequest,
-  CreateTrailResponse,
-  DelegatedAdminAccountLimitExceededException,
-  DeleteChannelRequest,
-  DeleteDashboardRequest,
-  DeleteEventDataStoreRequest,
-  DeleteResourcePolicyRequest,
-  DeleteTrailRequest,
-  DeregisterOrganizationDelegatedAdminRequest,
-  DescribeQueryRequest,
-  DescribeQueryResponse,
-  DescribeTrailsRequest,
-  DescribeTrailsResponse,
-  DisableFederationRequest,
-  DisableFederationResponse,
-  EnableFederationRequest,
-  EnableFederationResponse,
-  EventDataStoreAlreadyExistsException,
-  EventDataStoreARNInvalidException,
-  EventDataStoreFederationEnabledException,
-  EventDataStoreHasOngoingImportException,
-  EventDataStoreMaxLimitExceededException,
-  EventDataStoreNotFoundException,
-  EventDataStoreTerminationProtectedException,
-  GenerateQueryRequest,
-  GenerateQueryResponse,
-  GenerateResponseException,
-  GetChannelRequest,
-  GetChannelResponse,
-  GetDashboardRequest,
-  GetDashboardResponse,
-  GetEventConfigurationRequest,
-  GetEventConfigurationResponse,
-  GetEventDataStoreRequest,
-  GetEventDataStoreResponse,
-  GetEventSelectorsRequest,
-  GetEventSelectorsResponse,
-  GetImportRequest,
-  GetImportResponse,
-  GetInsightSelectorsRequest,
-  GetInsightSelectorsResponse,
-  GetQueryResultsRequest,
-  GetQueryResultsResponse,
-  GetResourcePolicyRequest,
-  GetResourcePolicyResponse,
-  GetTrailRequest,
-  GetTrailResponse,
-  GetTrailStatusRequest,
-  GetTrailStatusResponse,
-  ImportNotFoundException,
-  InactiveEventDataStoreException,
-  InactiveQueryException,
-  InsightNotEnabledException,
-  InsufficientDependencyServiceAccessPermissionException,
-  InsufficientEncryptionPolicyException,
-  InsufficientIAMAccessPermissionException,
-  InsufficientS3BucketPolicyException,
-  InsufficientSnsTopicPolicyException,
-  InvalidCloudWatchLogsLogGroupArnException,
-  InvalidCloudWatchLogsRoleArnException,
-  InvalidDateRangeException,
-  InvalidEventCategoryException,
-  InvalidEventDataStoreCategoryException,
-  InvalidEventDataStoreStatusException,
-  InvalidEventSelectorsException,
-  InvalidHomeRegionException,
-  InvalidImportSourceException,
-  InvalidInsightSelectorsException,
-  InvalidKmsKeyIdException,
-  InvalidLookupAttributesException,
-  InvalidMaxResultsException,
-  InvalidNextTokenException,
-  InvalidParameterCombinationException,
-  InvalidParameterException,
-  InvalidQueryStatementException,
-  InvalidQueryStatusException,
-  InvalidS3BucketNameException,
-  InvalidS3PrefixException,
-  InvalidSnsTopicNameException,
-  InvalidSourceException,
-  InvalidTagParameterException,
-  InvalidTimeRangeException,
-  InvalidTokenException,
-  InvalidTrailNameException,
-  KmsException,
-  KmsKeyDisabledException,
-  KmsKeyNotFoundException,
-  ListChannelsRequest,
-  ListChannelsResponse,
-  ListDashboardsRequest,
-  ListDashboardsResponse,
-  ListEventDataStoresRequest,
-  ListEventDataStoresResponse,
-  ListImportFailuresRequest,
-  ListImportFailuresResponse,
-  ListImportsRequest,
-  ListImportsResponse,
-  ListInsightsDataRequest,
-  ListInsightsDataResponse,
-  ListInsightsMetricDataRequest,
-  ListInsightsMetricDataResponse,
-  ListPublicKeysRequest,
-  ListPublicKeysResponse,
-  ListQueriesRequest,
-  ListQueriesResponse,
-  ListTagsRequest,
-  ListTagsResponse,
-  ListTrailsRequest,
-  ListTrailsResponse,
-  LookupEventsRequest,
-  LookupEventsResponse,
-  MaxConcurrentQueriesException,
-  MaximumNumberOfTrailsExceededException,
-  NoManagementAccountSLRExistsException,
-  NotOrganizationManagementAccountException,
-  NotOrganizationMasterAccountException,
-  OperationNotPermittedException,
-  OrganizationNotInAllFeaturesModeException,
-  OrganizationsNotInUseException,
-  PutEventConfigurationRequest,
-  PutEventConfigurationResponse,
-  PutEventSelectorsRequest,
-  PutEventSelectorsResponse,
-  PutInsightSelectorsRequest,
-  PutInsightSelectorsResponse,
-  PutResourcePolicyRequest,
-  PutResourcePolicyResponse,
-  QueryIdNotFoundException,
-  RegisterOrganizationDelegatedAdminRequest,
-  RemoveTagsRequest,
-  ResourceARNNotValidException,
-  ResourceNotFoundException,
-  ResourcePolicyNotFoundException,
-  ResourcePolicyNotValidException,
-  ResourceTypeNotSupportedException,
-  RestoreEventDataStoreRequest,
-  RestoreEventDataStoreResponse,
-  S3BucketDoesNotExistException,
-  SearchSampleQueriesRequest,
-  SearchSampleQueriesResponse,
-  ServiceQuotaExceededException,
-  StartDashboardRefreshRequest,
-  StartDashboardRefreshResponse,
-  StartEventDataStoreIngestionRequest,
-  StartImportRequest,
-  StartImportResponse,
-  StartLoggingRequest,
-  StartQueryRequest,
-  StartQueryResponse,
-  StopEventDataStoreIngestionRequest,
-  StopImportRequest,
-  StopImportResponse,
-  StopLoggingRequest,
-  TagsLimitExceededException,
-  ThrottlingException,
-  TrailAlreadyExistsException,
-  TrailNotFoundException,
-  TrailNotProvidedException,
-  UnsupportedOperationException,
-  UpdateChannelRequest,
-  UpdateChannelResponse,
-  UpdateDashboardRequest,
-  UpdateDashboardResponse,
-  UpdateEventDataStoreRequest,
-  UpdateEventDataStoreResponse,
-  UpdateTrailRequest,
-  UpdateTrailResponse,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 
 export const cloudTrailService: AwsServiceDefinition = {
   service: "com.amazonaws.cloudtrail#CloudTrail_20131101",
@@ -237,7 +43,7 @@ export const cloudTrailService: AwsServiceDefinition = {
         url: "https://cloudtrail-fips.{region}.amazonaws.com",
       },
       {
-        locations: ["us-gov-west-1", "us-gov-east-1"],
+        locations: ["aws-us-gov"],
         url: "https://cloudtrail.{region}.amazonaws.com",
       },
       {
@@ -334,690 +140,518 @@ const cloudTrailErrors = {
   ChannelARNInvalidException: {
     name: "ChannelARNInvalidException",
     code: "ChannelARNInvalid",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ChannelARNInvalidException,
+    schema: Schemas.ChannelARNInvalidException,
   },
   CloudTrailARNInvalidException: {
     name: "CloudTrailARNInvalidException",
     code: "CloudTrailARNInvalid",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CloudTrailARNInvalidException,
+    schema: Schemas.CloudTrailARNInvalidException,
   },
   EventDataStoreARNInvalidException: {
     name: "EventDataStoreARNInvalidException",
     code: "EventDataStoreARNInvalid",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EventDataStoreARNInvalidException,
+    schema: Schemas.EventDataStoreARNInvalidException,
   },
   InactiveEventDataStoreException: {
     name: "InactiveEventDataStoreException",
     code: "InactiveEventDataStore",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InactiveEventDataStoreException,
+    schema: Schemas.InactiveEventDataStoreException,
   },
   InvalidTagParameterException: {
     name: "InvalidTagParameterException",
     code: "InvalidTagParameter",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidTagParameterException,
+    schema: Schemas.InvalidTagParameterException,
   },
   InvalidTrailNameException: {
     name: "InvalidTrailNameException",
     code: "InvalidTrailName",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidTrailNameException,
+    schema: Schemas.InvalidTrailNameException,
   },
   NotOrganizationMasterAccountException: {
     name: "NotOrganizationMasterAccountException",
     code: "NotOrganizationMasterAccount",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: NotOrganizationMasterAccountException,
+    schema: Schemas.NotOrganizationMasterAccountException,
   },
   OperationNotPermittedException: {
     name: "OperationNotPermittedException",
     code: "OperationNotPermitted",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: OperationNotPermittedException,
+    schema: Schemas.OperationNotPermittedException,
   },
   ResourceNotFoundException: {
     name: "ResourceNotFoundException",
     code: "ResourceNotFound",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ResourceNotFoundException,
+    schema: Schemas.ResourceNotFoundException,
   },
   ResourceTypeNotSupportedException: {
     name: "ResourceTypeNotSupportedException",
     code: "ResourceTypeNotSupported",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ResourceTypeNotSupportedException,
+    schema: Schemas.ResourceTypeNotSupportedException,
   },
   TagsLimitExceededException: {
     name: "TagsLimitExceededException",
     code: "TagsLimitExceeded",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TagsLimitExceededException,
+    schema: Schemas.TagsLimitExceededException,
   },
   UnsupportedOperationException: {
     name: "UnsupportedOperationException",
     code: "UnsupportedOperation",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: UnsupportedOperationException,
+    schema: Schemas.UnsupportedOperationException,
   },
   NoManagementAccountSLRExistsException: {
     name: "NoManagementAccountSLRExistsException",
     code: "NoManagementAccountSLRExists",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: NoManagementAccountSLRExistsException,
+    schema: Schemas.NoManagementAccountSLRExistsException,
   },
   ChannelNotFoundException: {
     name: "ChannelNotFoundException",
     code: "ChannelNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: ChannelNotFoundException,
+    schema: Schemas.ChannelNotFoundException,
   },
   EventDataStoreNotFoundException: {
     name: "EventDataStoreNotFoundException",
     code: "EventDataStoreNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: EventDataStoreNotFoundException,
+    schema: Schemas.EventDataStoreNotFoundException,
   },
   ConflictException: {
     name: "ConflictException",
     code: "ConflictException",
-    fault: "client",
-    httpStatus: 409,
     retryable: null,
-    schema: ConflictException,
+    schema: Schemas.ConflictException,
   },
   InactiveQueryException: {
     name: "InactiveQueryException",
     code: "InactiveQuery",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InactiveQueryException,
+    schema: Schemas.InactiveQueryException,
   },
   InvalidParameterException: {
     name: "InvalidParameterException",
     code: "InvalidParameter",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidParameterException,
+    schema: Schemas.InvalidParameterException,
   },
   QueryIdNotFoundException: {
     name: "QueryIdNotFoundException",
     code: "QueryIdNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: QueryIdNotFoundException,
+    schema: Schemas.QueryIdNotFoundException,
   },
   ChannelAlreadyExistsException: {
     name: "ChannelAlreadyExistsException",
     code: "ChannelAlreadyExists",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ChannelAlreadyExistsException,
+    schema: Schemas.ChannelAlreadyExistsException,
   },
   ChannelMaxLimitExceededException: {
     name: "ChannelMaxLimitExceededException",
     code: "ChannelMaxLimitExceeded",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ChannelMaxLimitExceededException,
+    schema: Schemas.ChannelMaxLimitExceededException,
   },
   InvalidEventDataStoreCategoryException: {
     name: "InvalidEventDataStoreCategoryException",
     code: "InvalidEventDataStoreCategory",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidEventDataStoreCategoryException,
+    schema: Schemas.InvalidEventDataStoreCategoryException,
   },
   InvalidSourceException: {
     name: "InvalidSourceException",
     code: "InvalidSource",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidSourceException,
+    schema: Schemas.InvalidSourceException,
   },
   InsufficientEncryptionPolicyException: {
     name: "InsufficientEncryptionPolicyException",
     code: "InsufficientEncryptionPolicy",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InsufficientEncryptionPolicyException,
+    schema: Schemas.InsufficientEncryptionPolicyException,
   },
   InvalidQueryStatementException: {
     name: "InvalidQueryStatementException",
     code: "InvalidQueryStatement",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidQueryStatementException,
+    schema: Schemas.InvalidQueryStatementException,
   },
   ServiceQuotaExceededException: {
     name: "ServiceQuotaExceededException",
     code: "ServiceQuotaExceeded",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ServiceQuotaExceededException,
+    schema: Schemas.ServiceQuotaExceededException,
   },
   CloudTrailAccessNotEnabledException: {
     name: "CloudTrailAccessNotEnabledException",
     code: "CloudTrailAccessNotEnabled",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CloudTrailAccessNotEnabledException,
+    schema: Schemas.CloudTrailAccessNotEnabledException,
   },
   EventDataStoreAlreadyExistsException: {
     name: "EventDataStoreAlreadyExistsException",
     code: "EventDataStoreAlreadyExists",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EventDataStoreAlreadyExistsException,
+    schema: Schemas.EventDataStoreAlreadyExistsException,
   },
   EventDataStoreMaxLimitExceededException: {
     name: "EventDataStoreMaxLimitExceededException",
     code: "EventDataStoreMaxLimitExceeded",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EventDataStoreMaxLimitExceededException,
+    schema: Schemas.EventDataStoreMaxLimitExceededException,
   },
   InsufficientDependencyServiceAccessPermissionException: {
     name: "InsufficientDependencyServiceAccessPermissionException",
     code: "InsufficientDependencyServiceAccessPermission",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InsufficientDependencyServiceAccessPermissionException,
+    schema: Schemas.InsufficientDependencyServiceAccessPermissionException,
   },
   InvalidEventSelectorsException: {
     name: "InvalidEventSelectorsException",
     code: "InvalidEventSelectors",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidEventSelectorsException,
+    schema: Schemas.InvalidEventSelectorsException,
   },
   InvalidKmsKeyIdException: {
     name: "InvalidKmsKeyIdException",
     code: "InvalidKmsKeyId",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidKmsKeyIdException,
+    schema: Schemas.InvalidKmsKeyIdException,
   },
   KmsException: {
     name: "KmsException",
     code: "KmsException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KmsException,
+    schema: Schemas.KmsException,
   },
   KmsKeyNotFoundException: {
     name: "KmsKeyNotFoundException",
     code: "KmsKeyNotFound",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KmsKeyNotFoundException,
+    schema: Schemas.KmsKeyNotFoundException,
   },
   OrganizationNotInAllFeaturesModeException: {
     name: "OrganizationNotInAllFeaturesModeException",
     code: "OrganizationNotInAllFeaturesMode",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: OrganizationNotInAllFeaturesModeException,
+    schema: Schemas.OrganizationNotInAllFeaturesModeException,
   },
   OrganizationsNotInUseException: {
     name: "OrganizationsNotInUseException",
     code: "OrganizationsNotInUse",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: OrganizationsNotInUseException,
+    schema: Schemas.OrganizationsNotInUseException,
   },
   ThrottlingException: {
     name: "ThrottlingException",
     code: "ThrottlingException",
-    fault: "client",
-    httpStatus: 429,
     retryable: null,
-    schema: ThrottlingException,
+    schema: Schemas.ThrottlingException,
   },
   CloudTrailInvalidClientTokenIdException: {
     name: "CloudTrailInvalidClientTokenIdException",
     code: "CloudTrailInvalidClientTokenId",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CloudTrailInvalidClientTokenIdException,
+    schema: Schemas.CloudTrailInvalidClientTokenIdException,
   },
   CloudWatchLogsDeliveryUnavailableException: {
     name: "CloudWatchLogsDeliveryUnavailableException",
     code: "CloudWatchLogsDeliveryUnavailable",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CloudWatchLogsDeliveryUnavailableException,
+    schema: Schemas.CloudWatchLogsDeliveryUnavailableException,
   },
   InvalidCloudWatchLogsLogGroupArnException: {
     name: "InvalidCloudWatchLogsLogGroupArnException",
     code: "InvalidCloudWatchLogsLogGroupArn",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidCloudWatchLogsLogGroupArnException,
+    schema: Schemas.InvalidCloudWatchLogsLogGroupArnException,
   },
   InvalidCloudWatchLogsRoleArnException: {
     name: "InvalidCloudWatchLogsRoleArnException",
     code: "InvalidCloudWatchLogsRoleArn",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidCloudWatchLogsRoleArnException,
+    schema: Schemas.InvalidCloudWatchLogsRoleArnException,
   },
   InvalidParameterCombinationException: {
     name: "InvalidParameterCombinationException",
     code: "InvalidParameterCombinationError",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidParameterCombinationException,
+    schema: Schemas.InvalidParameterCombinationException,
   },
   InvalidS3BucketNameException: {
     name: "InvalidS3BucketNameException",
     code: "InvalidS3BucketName",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidS3BucketNameException,
+    schema: Schemas.InvalidS3BucketNameException,
   },
   InvalidS3PrefixException: {
     name: "InvalidS3PrefixException",
     code: "InvalidS3Prefix",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidS3PrefixException,
+    schema: Schemas.InvalidS3PrefixException,
   },
   InvalidSnsTopicNameException: {
     name: "InvalidSnsTopicNameException",
     code: "InvalidSnsTopicName",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidSnsTopicNameException,
+    schema: Schemas.InvalidSnsTopicNameException,
   },
   KmsKeyDisabledException: {
     name: "KmsKeyDisabledException",
     code: "KmsKeyDisabled",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: KmsKeyDisabledException,
+    schema: Schemas.KmsKeyDisabledException,
   },
   TrailAlreadyExistsException: {
     name: "TrailAlreadyExistsException",
     code: "TrailAlreadyExists",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: TrailAlreadyExistsException,
+    schema: Schemas.TrailAlreadyExistsException,
   },
   InsufficientS3BucketPolicyException: {
     name: "InsufficientS3BucketPolicyException",
     code: "InsufficientS3BucketPolicy",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: InsufficientS3BucketPolicyException,
+    schema: Schemas.InsufficientS3BucketPolicyException,
   },
   InsufficientSnsTopicPolicyException: {
     name: "InsufficientSnsTopicPolicyException",
     code: "InsufficientSnsTopicPolicy",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: InsufficientSnsTopicPolicyException,
+    schema: Schemas.InsufficientSnsTopicPolicyException,
   },
   MaximumNumberOfTrailsExceededException: {
     name: "MaximumNumberOfTrailsExceededException",
     code: "MaximumNumberOfTrailsExceeded",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: MaximumNumberOfTrailsExceededException,
+    schema: Schemas.MaximumNumberOfTrailsExceededException,
   },
   S3BucketDoesNotExistException: {
     name: "S3BucketDoesNotExistException",
     code: "S3BucketDoesNotExist",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: S3BucketDoesNotExistException,
+    schema: Schemas.S3BucketDoesNotExistException,
   },
   TrailNotProvidedException: {
     name: "TrailNotProvidedException",
     code: "TrailNotProvided",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: TrailNotProvidedException,
+    schema: Schemas.TrailNotProvidedException,
   },
   ChannelExistsForEDSException: {
     name: "ChannelExistsForEDSException",
     code: "ChannelExistsForEDS",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ChannelExistsForEDSException,
+    schema: Schemas.ChannelExistsForEDSException,
   },
   EventDataStoreFederationEnabledException: {
     name: "EventDataStoreFederationEnabledException",
     code: "EventDataStoreFederationEnabled",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EventDataStoreFederationEnabledException,
+    schema: Schemas.EventDataStoreFederationEnabledException,
   },
   EventDataStoreHasOngoingImportException: {
     name: "EventDataStoreHasOngoingImportException",
     code: "EventDataStoreHasOngoingImport",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EventDataStoreHasOngoingImportException,
+    schema: Schemas.EventDataStoreHasOngoingImportException,
   },
   EventDataStoreTerminationProtectedException: {
     name: "EventDataStoreTerminationProtectedException",
     code: "EventDataStoreTerminationProtectedException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: EventDataStoreTerminationProtectedException,
+    schema: Schemas.EventDataStoreTerminationProtectedException,
   },
   ResourceARNNotValidException: {
     name: "ResourceARNNotValidException",
     code: "ResourceARNNotValid",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ResourceARNNotValidException,
+    schema: Schemas.ResourceARNNotValidException,
   },
   ResourcePolicyNotFoundException: {
     name: "ResourcePolicyNotFoundException",
     code: "ResourcePolicyNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: ResourcePolicyNotFoundException,
+    schema: Schemas.ResourcePolicyNotFoundException,
   },
   InvalidHomeRegionException: {
     name: "InvalidHomeRegionException",
     code: "InvalidHomeRegion",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidHomeRegionException,
+    schema: Schemas.InvalidHomeRegionException,
   },
   TrailNotFoundException: {
     name: "TrailNotFoundException",
     code: "TrailNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: TrailNotFoundException,
+    schema: Schemas.TrailNotFoundException,
   },
   AccountNotRegisteredException: {
     name: "AccountNotRegisteredException",
     code: "AccountNotRegistered",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AccountNotRegisteredException,
+    schema: Schemas.AccountNotRegisteredException,
   },
   NotOrganizationManagementAccountException: {
     name: "NotOrganizationManagementAccountException",
     code: "NotOrganizationManagementAccount",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: NotOrganizationManagementAccountException,
+    schema: Schemas.NotOrganizationManagementAccountException,
   },
   AccountNotFoundException: {
     name: "AccountNotFoundException",
     code: "AccountNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: AccountNotFoundException,
+    schema: Schemas.AccountNotFoundException,
   },
   ConcurrentModificationException: {
     name: "ConcurrentModificationException",
     code: "ConcurrentModification",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ConcurrentModificationException,
+    schema: Schemas.ConcurrentModificationException,
   },
   AccessDeniedException: {
     name: "AccessDeniedException",
     code: "ResourceAccessDenied",
-    fault: "client",
-    httpStatus: 403,
     retryable: null,
-    schema: AccessDeniedException,
+    schema: Schemas.AccessDeniedException,
   },
   GenerateResponseException: {
     name: "GenerateResponseException",
     code: "GenerateResponse",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: GenerateResponseException,
+    schema: Schemas.GenerateResponseException,
   },
   InvalidEventDataStoreStatusException: {
     name: "InvalidEventDataStoreStatusException",
     code: "InvalidEventDataStoreStatus",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidEventDataStoreStatusException,
+    schema: Schemas.InvalidEventDataStoreStatusException,
   },
   ImportNotFoundException: {
     name: "ImportNotFoundException",
     code: "ImportNotFound",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: ImportNotFoundException,
+    schema: Schemas.ImportNotFoundException,
   },
   InsightNotEnabledException: {
     name: "InsightNotEnabledException",
     code: "InsightNotEnabled",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InsightNotEnabledException,
+    schema: Schemas.InsightNotEnabledException,
   },
   InvalidMaxResultsException: {
     name: "InvalidMaxResultsException",
     code: "InvalidMaxResults",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidMaxResultsException,
+    schema: Schemas.InvalidMaxResultsException,
   },
   InvalidNextTokenException: {
     name: "InvalidNextTokenException",
     code: "InvalidNextToken",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidNextTokenException,
+    schema: Schemas.InvalidNextTokenException,
   },
   InvalidTimeRangeException: {
     name: "InvalidTimeRangeException",
     code: "InvalidTimeRange",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidTimeRangeException,
+    schema: Schemas.InvalidTimeRangeException,
   },
   InvalidTokenException: {
     name: "InvalidTokenException",
     code: "InvalidToken",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidTokenException,
+    schema: Schemas.InvalidTokenException,
   },
   InvalidDateRangeException: {
     name: "InvalidDateRangeException",
     code: "InvalidDateRange",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidDateRangeException,
+    schema: Schemas.InvalidDateRangeException,
   },
   InvalidQueryStatusException: {
     name: "InvalidQueryStatusException",
     code: "InvalidQueryStatus",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidQueryStatusException,
+    schema: Schemas.InvalidQueryStatusException,
   },
   InvalidEventCategoryException: {
     name: "InvalidEventCategoryException",
     code: "InvalidEventCategory",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidEventCategoryException,
+    schema: Schemas.InvalidEventCategoryException,
   },
   InvalidLookupAttributesException: {
     name: "InvalidLookupAttributesException",
     code: "InvalidLookupAttributes",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidLookupAttributesException,
+    schema: Schemas.InvalidLookupAttributesException,
   },
   InsufficientIAMAccessPermissionException: {
     name: "InsufficientIAMAccessPermissionException",
     code: "InsufficientIAMAccessPermission",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InsufficientIAMAccessPermissionException,
+    schema: Schemas.InsufficientIAMAccessPermissionException,
   },
   InvalidInsightSelectorsException: {
     name: "InvalidInsightSelectorsException",
     code: "InvalidInsightSelectors",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidInsightSelectorsException,
+    schema: Schemas.InvalidInsightSelectorsException,
   },
   ResourcePolicyNotValidException: {
     name: "ResourcePolicyNotValidException",
     code: "ResourcePolicyNotValid",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ResourcePolicyNotValidException,
+    schema: Schemas.ResourcePolicyNotValidException,
   },
   AccountRegisteredException: {
     name: "AccountRegisteredException",
     code: "AccountRegistered",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AccountRegisteredException,
+    schema: Schemas.AccountRegisteredException,
   },
   CannotDelegateManagementAccountException: {
     name: "CannotDelegateManagementAccountException",
     code: "CannotDelegateManagementAccount",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: CannotDelegateManagementAccountException,
+    schema: Schemas.CannotDelegateManagementAccountException,
   },
   DelegatedAdminAccountLimitExceededException: {
     name: "DelegatedAdminAccountLimitExceededException",
     code: "DelegatedAdminAccountLimitExceeded",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: DelegatedAdminAccountLimitExceededException,
+    schema: Schemas.DelegatedAdminAccountLimitExceededException,
   },
   AccountHasOngoingImportException: {
     name: "AccountHasOngoingImportException",
     code: "AccountHasOngoingImport",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AccountHasOngoingImportException,
+    schema: Schemas.AccountHasOngoingImportException,
   },
   InvalidImportSourceException: {
     name: "InvalidImportSourceException",
     code: "InvalidImportSource",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidImportSourceException,
+    schema: Schemas.InvalidImportSourceException,
   },
   MaxConcurrentQueriesException: {
     name: "MaxConcurrentQueriesException",
     code: "MaxConcurrentQueries",
-    fault: "client",
-    httpStatus: 429,
     retryable: null,
-    schema: MaxConcurrentQueriesException,
+    schema: Schemas.MaxConcurrentQueriesException,
   },
 };
 
@@ -1029,16 +663,14 @@ const addTagsOperation = {
     "x-amz-target": "CloudTrail_20131101.AddTags",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: AddTagsRequest.pipe(
+    payload: Schemas.AddTagsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: AddTagsRequest,
+  input: Schemas.AddTagsRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.ChannelARNInvalidException,
@@ -1068,17 +700,15 @@ const cancelQueryOperation = {
     "x-amz-target": "CloudTrail_20131101.CancelQuery",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CancelQueryRequest.pipe(
+    payload: Schemas.CancelQueryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CancelQueryRequest,
-  output: CancelQueryResponse,
+  input: Schemas.CancelQueryRequest,
+  output: Schemas.CancelQueryResponse,
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
     cloudTrailErrors.InactiveEventDataStoreException,
@@ -1101,17 +731,15 @@ const createChannelOperation = {
     "x-amz-target": "CloudTrail_20131101.CreateChannel",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateChannelRequest.pipe(
+    payload: Schemas.CreateChannelRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateChannelRequest,
-  output: CreateChannelResponse,
+  input: Schemas.CreateChannelRequest,
+  output: Schemas.CreateChannelResponse,
   errors: [
     cloudTrailErrors.ChannelAlreadyExistsException,
     cloudTrailErrors.ChannelMaxLimitExceededException,
@@ -1136,17 +764,15 @@ const createDashboardOperation = {
     "x-amz-target": "CloudTrail_20131101.CreateDashboard",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateDashboardRequest.pipe(
+    payload: Schemas.CreateDashboardRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateDashboardRequest,
-  output: CreateDashboardResponse,
+  input: Schemas.CreateDashboardRequest,
+  output: Schemas.CreateDashboardResponse,
   errors: [
     cloudTrailErrors.InactiveEventDataStoreException,
     cloudTrailErrors.InsufficientEncryptionPolicyException,
@@ -1167,17 +793,15 @@ const createEventDataStoreOperation = {
     "x-amz-target": "CloudTrail_20131101.CreateEventDataStore",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateEventDataStoreRequest.pipe(
+    payload: Schemas.CreateEventDataStoreRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateEventDataStoreRequest,
-  output: CreateEventDataStoreResponse,
+  input: Schemas.CreateEventDataStoreRequest,
+  output: Schemas.CreateEventDataStoreResponse,
   errors: [
     cloudTrailErrors.CloudTrailAccessNotEnabledException,
     cloudTrailErrors.EventDataStoreAlreadyExistsException,
@@ -1209,17 +833,15 @@ const createTrailOperation = {
     "x-amz-target": "CloudTrail_20131101.CreateTrail",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateTrailRequest.pipe(
+    payload: Schemas.CreateTrailRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateTrailRequest,
-  output: CreateTrailResponse,
+  input: Schemas.CreateTrailRequest,
+  output: Schemas.CreateTrailResponse,
   errors: [
     cloudTrailErrors.CloudTrailAccessNotEnabledException,
     cloudTrailErrors.CloudTrailInvalidClientTokenIdException,
@@ -1265,16 +887,14 @@ const deleteChannelOperation = {
     "x-amz-target": "CloudTrail_20131101.DeleteChannel",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteChannelRequest.pipe(
+    payload: Schemas.DeleteChannelRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteChannelRequest,
+  input: Schemas.DeleteChannelRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.ChannelARNInvalidException,
@@ -1292,16 +912,14 @@ const deleteDashboardOperation = {
     "x-amz-target": "CloudTrail_20131101.DeleteDashboard",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteDashboardRequest.pipe(
+    payload: Schemas.DeleteDashboardRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteDashboardRequest,
+  input: Schemas.DeleteDashboardRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.ResourceNotFoundException,
@@ -1318,16 +936,14 @@ const deleteEventDataStoreOperation = {
     "x-amz-target": "CloudTrail_20131101.DeleteEventDataStore",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteEventDataStoreRequest.pipe(
+    payload: Schemas.DeleteEventDataStoreRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteEventDataStoreRequest,
+  input: Schemas.DeleteEventDataStoreRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.ChannelExistsForEDSException,
@@ -1355,16 +971,14 @@ const deleteResourcePolicyOperation = {
     "x-amz-target": "CloudTrail_20131101.DeleteResourcePolicy",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteResourcePolicyRequest.pipe(
+    payload: Schemas.DeleteResourcePolicyRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteResourcePolicyRequest,
+  input: Schemas.DeleteResourcePolicyRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.OperationNotPermittedException,
@@ -1385,16 +999,14 @@ const deleteTrailOperation = {
     "x-amz-target": "CloudTrail_20131101.DeleteTrail",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteTrailRequest.pipe(
+    payload: Schemas.DeleteTrailRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteTrailRequest,
+  input: Schemas.DeleteTrailRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
@@ -1419,16 +1031,14 @@ const deregisterOrganizationDelegatedAdminOperation = {
     "x-amz-target": "CloudTrail_20131101.DeregisterOrganizationDelegatedAdmin",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeregisterOrganizationDelegatedAdminRequest.pipe(
+    payload: Schemas.DeregisterOrganizationDelegatedAdminRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeregisterOrganizationDelegatedAdminRequest,
+  input: Schemas.DeregisterOrganizationDelegatedAdminRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.AccountNotRegisteredException,
@@ -1453,17 +1063,15 @@ const describeQueryOperation = {
     "x-amz-target": "CloudTrail_20131101.DescribeQuery",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeQueryRequest.pipe(
+    payload: Schemas.DescribeQueryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeQueryRequest,
-  output: DescribeQueryResponse,
+  input: Schemas.DescribeQueryRequest,
+  output: Schemas.DescribeQueryResponse,
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
     cloudTrailErrors.InactiveEventDataStoreException,
@@ -1484,17 +1092,15 @@ const describeTrailsOperation = {
     "x-amz-target": "CloudTrail_20131101.DescribeTrails",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeTrailsRequest.pipe(
+    payload: Schemas.DescribeTrailsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeTrailsRequest,
-  output: DescribeTrailsResponse,
+  input: Schemas.DescribeTrailsRequest,
+  output: Schemas.DescribeTrailsResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.InvalidTrailNameException,
@@ -1512,17 +1118,15 @@ const disableFederationOperation = {
     "x-amz-target": "CloudTrail_20131101.DisableFederation",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DisableFederationRequest.pipe(
+    payload: Schemas.DisableFederationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DisableFederationRequest,
-  output: DisableFederationResponse,
+  input: Schemas.DisableFederationRequest,
+  output: Schemas.DisableFederationResponse,
   errors: [
     cloudTrailErrors.CloudTrailAccessNotEnabledException,
     cloudTrailErrors.ConcurrentModificationException,
@@ -1549,17 +1153,15 @@ const enableFederationOperation = {
     "x-amz-target": "CloudTrail_20131101.EnableFederation",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: EnableFederationRequest.pipe(
+    payload: Schemas.EnableFederationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: EnableFederationRequest,
-  output: EnableFederationResponse,
+  input: Schemas.EnableFederationRequest,
+  output: Schemas.EnableFederationResponse,
   errors: [
     cloudTrailErrors.CloudTrailAccessNotEnabledException,
     cloudTrailErrors.ConcurrentModificationException,
@@ -1587,17 +1189,15 @@ const generateQueryOperation = {
     "x-amz-target": "CloudTrail_20131101.GenerateQuery",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GenerateQueryRequest.pipe(
+    payload: Schemas.GenerateQueryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GenerateQueryRequest,
-  output: GenerateQueryResponse,
+  input: Schemas.GenerateQueryRequest,
+  output: Schemas.GenerateQueryResponse,
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
     cloudTrailErrors.GenerateResponseException,
@@ -1618,17 +1218,15 @@ const getChannelOperation = {
     "x-amz-target": "CloudTrail_20131101.GetChannel",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetChannelRequest.pipe(
+    payload: Schemas.GetChannelRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetChannelRequest,
-  output: GetChannelResponse,
+  input: Schemas.GetChannelRequest,
+  output: Schemas.GetChannelResponse,
   errors: [
     cloudTrailErrors.ChannelARNInvalidException,
     cloudTrailErrors.OperationNotPermittedException,
@@ -1645,17 +1243,15 @@ const getDashboardOperation = {
     "x-amz-target": "CloudTrail_20131101.GetDashboard",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetDashboardRequest.pipe(
+    payload: Schemas.GetDashboardRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetDashboardRequest,
-  output: GetDashboardResponse,
+  input: Schemas.GetDashboardRequest,
+  output: Schemas.GetDashboardResponse,
   errors: [
     cloudTrailErrors.ResourceNotFoundException,
     cloudTrailErrors.UnsupportedOperationException,
@@ -1670,17 +1266,15 @@ const getEventConfigurationOperation = {
     "x-amz-target": "CloudTrail_20131101.GetEventConfiguration",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetEventConfigurationRequest.pipe(
+    payload: Schemas.GetEventConfigurationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetEventConfigurationRequest,
-  output: GetEventConfigurationResponse,
+  input: Schemas.GetEventConfigurationRequest,
+  output: Schemas.GetEventConfigurationResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.EventDataStoreARNInvalidException,
@@ -1705,17 +1299,15 @@ const getEventDataStoreOperation = {
     "x-amz-target": "CloudTrail_20131101.GetEventDataStore",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetEventDataStoreRequest.pipe(
+    payload: Schemas.GetEventDataStoreRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetEventDataStoreRequest,
-  output: GetEventDataStoreResponse,
+  input: Schemas.GetEventDataStoreRequest,
+  output: Schemas.GetEventDataStoreResponse,
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
     cloudTrailErrors.InvalidParameterException,
@@ -1734,17 +1326,15 @@ const getEventSelectorsOperation = {
     "x-amz-target": "CloudTrail_20131101.GetEventSelectors",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetEventSelectorsRequest.pipe(
+    payload: Schemas.GetEventSelectorsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetEventSelectorsRequest,
-  output: GetEventSelectorsResponse,
+  input: Schemas.GetEventSelectorsRequest,
+  output: Schemas.GetEventSelectorsResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.InvalidTrailNameException,
@@ -1763,17 +1353,15 @@ const getImportOperation = {
     "x-amz-target": "CloudTrail_20131101.GetImport",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetImportRequest.pipe(
+    payload: Schemas.GetImportRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetImportRequest,
-  output: GetImportResponse,
+  input: Schemas.GetImportRequest,
+  output: Schemas.GetImportResponse,
   errors: [
     cloudTrailErrors.InvalidParameterException,
     cloudTrailErrors.OperationNotPermittedException,
@@ -1790,17 +1378,15 @@ const getInsightSelectorsOperation = {
     "x-amz-target": "CloudTrail_20131101.GetInsightSelectors",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetInsightSelectorsRequest.pipe(
+    payload: Schemas.GetInsightSelectorsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetInsightSelectorsRequest,
-  output: GetInsightSelectorsResponse,
+  input: Schemas.GetInsightSelectorsRequest,
+  output: Schemas.GetInsightSelectorsResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.InsightNotEnabledException,
@@ -1823,20 +1409,19 @@ const getQueryResultsOperation = {
     "x-amz-target": "CloudTrail_20131101.GetQueryResults",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: GetQueryResultsRequest.pipe(
+    payload: Schemas.GetQueryResultsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetQueryResultsRequest,
-  output: GetQueryResultsResponse,
+  input: Schemas.GetQueryResultsRequest,
+  output: Schemas.GetQueryResultsResponse,
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
     cloudTrailErrors.InactiveEventDataStoreException,
@@ -1860,17 +1445,15 @@ const getResourcePolicyOperation = {
     "x-amz-target": "CloudTrail_20131101.GetResourcePolicy",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetResourcePolicyRequest.pipe(
+    payload: Schemas.GetResourcePolicyRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetResourcePolicyRequest,
-  output: GetResourcePolicyResponse,
+  input: Schemas.GetResourcePolicyRequest,
+  output: Schemas.GetResourcePolicyResponse,
   errors: [
     cloudTrailErrors.OperationNotPermittedException,
     cloudTrailErrors.ResourceARNNotValidException,
@@ -1889,17 +1472,15 @@ const getTrailOperation = {
     "x-amz-target": "CloudTrail_20131101.GetTrail",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetTrailRequest.pipe(
+    payload: Schemas.GetTrailRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetTrailRequest,
-  output: GetTrailResponse,
+  input: Schemas.GetTrailRequest,
+  output: Schemas.GetTrailResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.InvalidTrailNameException,
@@ -1917,17 +1498,15 @@ const getTrailStatusOperation = {
     "x-amz-target": "CloudTrail_20131101.GetTrailStatus",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: GetTrailStatusRequest.pipe(
+    payload: Schemas.GetTrailStatusRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetTrailStatusRequest,
-  output: GetTrailStatusResponse,
+  input: Schemas.GetTrailStatusRequest,
+  output: Schemas.GetTrailStatusResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.InvalidTrailNameException,
@@ -1945,21 +1524,19 @@ const listChannelsOperation = {
     "x-amz-target": "CloudTrail_20131101.ListChannels",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    payload: ListChannelsRequest.pipe(
+    payload: Schemas.ListChannelsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListChannelsRequest,
-  output: ListChannelsResponse,
+  input: Schemas.ListChannelsRequest,
+  output: Schemas.ListChannelsResponse,
   errors: [
     cloudTrailErrors.InvalidNextTokenException,
     cloudTrailErrors.OperationNotPermittedException,
@@ -1975,17 +1552,15 @@ const listDashboardsOperation = {
     "x-amz-target": "CloudTrail_20131101.ListDashboards",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListDashboardsRequest.pipe(
+    payload: Schemas.ListDashboardsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListDashboardsRequest,
-  output: ListDashboardsResponse,
+  input: Schemas.ListDashboardsRequest,
+  output: Schemas.ListDashboardsResponse,
   errors: [cloudTrailErrors.UnsupportedOperationException],
 } as const;
 
@@ -1997,21 +1572,19 @@ const listEventDataStoresOperation = {
     "x-amz-target": "CloudTrail_20131101.ListEventDataStores",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    payload: ListEventDataStoresRequest.pipe(
+    payload: Schemas.ListEventDataStoresRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListEventDataStoresRequest,
-  output: ListEventDataStoresResponse,
+  input: Schemas.ListEventDataStoresRequest,
+  output: Schemas.ListEventDataStoresResponse,
   errors: [
     cloudTrailErrors.InvalidMaxResultsException,
     cloudTrailErrors.InvalidNextTokenException,
@@ -2029,22 +1602,19 @@ const listImportFailuresOperation = {
     "x-amz-target": "CloudTrail_20131101.ListImportFailures",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "Failures",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    payload: ListImportFailuresRequest.pipe(
+    payload: Schemas.ListImportFailuresRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListImportFailuresRequest,
-  output: ListImportFailuresResponse,
+  input: Schemas.ListImportFailuresRequest,
+  output: Schemas.ListImportFailuresResponse,
   errors: [
     cloudTrailErrors.InvalidNextTokenException,
     cloudTrailErrors.InvalidParameterException,
@@ -2061,22 +1631,19 @@ const listImportsOperation = {
     "x-amz-target": "CloudTrail_20131101.ListImports",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "Imports",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    payload: ListImportsRequest.pipe(
+    payload: Schemas.ListImportsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListImportsRequest,
-  output: ListImportsResponse,
+  input: Schemas.ListImportsRequest,
+  output: Schemas.ListImportsResponse,
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
     cloudTrailErrors.InvalidNextTokenException,
@@ -2094,22 +1661,19 @@ const listInsightsDataOperation = {
     "x-amz-target": "CloudTrail_20131101.ListInsightsData",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "Events",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    payload: ListInsightsDataRequest.pipe(
+    payload: Schemas.ListInsightsDataRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListInsightsDataRequest,
-  output: ListInsightsDataResponse,
+  input: Schemas.ListInsightsDataRequest,
+  output: Schemas.ListInsightsDataResponse,
   errors: [
     cloudTrailErrors.InvalidParameterException,
     cloudTrailErrors.OperationNotPermittedException,
@@ -2125,21 +1689,19 @@ const listInsightsMetricDataOperation = {
     "x-amz-target": "CloudTrail_20131101.ListInsightsMetricData",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    payload: ListInsightsMetricDataRequest.pipe(
+    payload: Schemas.ListInsightsMetricDataRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListInsightsMetricDataRequest,
-  output: ListInsightsMetricDataResponse,
+  input: Schemas.ListInsightsMetricDataRequest,
+  output: Schemas.ListInsightsMetricDataResponse,
   errors: [
     cloudTrailErrors.InvalidParameterException,
     cloudTrailErrors.InvalidTrailNameException,
@@ -2156,21 +1718,19 @@ const listPublicKeysOperation = {
     "x-amz-target": "CloudTrail_20131101.ListPublicKeys",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "PublicKeyList",
   },
   requestFields: {
-    payload: ListPublicKeysRequest.pipe(
+    payload: Schemas.ListPublicKeysRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListPublicKeysRequest,
-  output: ListPublicKeysResponse,
+  input: Schemas.ListPublicKeysRequest,
+  output: Schemas.ListPublicKeysResponse,
   errors: [
     cloudTrailErrors.InvalidTimeRangeException,
     cloudTrailErrors.InvalidTokenException,
@@ -2187,21 +1747,19 @@ const listQueriesOperation = {
     "x-amz-target": "CloudTrail_20131101.ListQueries",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    payload: ListQueriesRequest.pipe(
+    payload: Schemas.ListQueriesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListQueriesRequest,
-  output: ListQueriesResponse,
+  input: Schemas.ListQueriesRequest,
+  output: Schemas.ListQueriesResponse,
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
     cloudTrailErrors.InactiveEventDataStoreException,
@@ -2225,21 +1783,19 @@ const listTagsOperation = {
     "x-amz-target": "CloudTrail_20131101.ListTags",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "ResourceTagList",
   },
   requestFields: {
-    payload: ListTagsRequest.pipe(
+    payload: Schemas.ListTagsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListTagsRequest,
-  output: ListTagsResponse,
+  input: Schemas.ListTagsRequest,
+  output: Schemas.ListTagsResponse,
   errors: [
     cloudTrailErrors.ChannelARNInvalidException,
     cloudTrailErrors.CloudTrailARNInvalidException,
@@ -2264,21 +1820,19 @@ const listTrailsOperation = {
     "x-amz-target": "CloudTrail_20131101.ListTrails",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "Trails",
   },
   requestFields: {
-    payload: ListTrailsRequest.pipe(
+    payload: Schemas.ListTrailsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListTrailsRequest,
-  output: ListTrailsResponse,
+  input: Schemas.ListTrailsRequest,
+  output: Schemas.ListTrailsResponse,
   errors: [
     cloudTrailErrors.OperationNotPermittedException,
     cloudTrailErrors.UnsupportedOperationException,
@@ -2293,22 +1847,19 @@ const lookupEventsOperation = {
     "x-amz-target": "CloudTrail_20131101.LookupEvents",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
   pagination: {
     inputToken: "NextToken",
     outputToken: "NextToken",
-    items: "Events",
-    pageSize: "MaxResults",
   },
   requestFields: {
-    payload: LookupEventsRequest.pipe(
+    payload: Schemas.LookupEventsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: LookupEventsRequest,
-  output: LookupEventsResponse,
+  input: Schemas.LookupEventsRequest,
+  output: Schemas.LookupEventsResponse,
   errors: [
     cloudTrailErrors.InvalidEventCategoryException,
     cloudTrailErrors.InvalidLookupAttributesException,
@@ -2328,17 +1879,15 @@ const putEventConfigurationOperation = {
     "x-amz-target": "CloudTrail_20131101.PutEventConfiguration",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutEventConfigurationRequest.pipe(
+    payload: Schemas.PutEventConfigurationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutEventConfigurationRequest,
-  output: PutEventConfigurationResponse,
+  input: Schemas.PutEventConfigurationRequest,
+  output: Schemas.PutEventConfigurationResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.EventDataStoreARNInvalidException,
@@ -2370,17 +1919,15 @@ const putEventSelectorsOperation = {
     "x-amz-target": "CloudTrail_20131101.PutEventSelectors",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutEventSelectorsRequest.pipe(
+    payload: Schemas.PutEventSelectorsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutEventSelectorsRequest,
-  output: PutEventSelectorsResponse,
+  input: Schemas.PutEventSelectorsRequest,
+  output: Schemas.PutEventSelectorsResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.InsufficientDependencyServiceAccessPermissionException,
@@ -2405,17 +1952,15 @@ const putInsightSelectorsOperation = {
     "x-amz-target": "CloudTrail_20131101.PutInsightSelectors",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutInsightSelectorsRequest.pipe(
+    payload: Schemas.PutInsightSelectorsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutInsightSelectorsRequest,
-  output: PutInsightSelectorsResponse,
+  input: Schemas.PutInsightSelectorsRequest,
+  output: Schemas.PutInsightSelectorsResponse,
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
     cloudTrailErrors.InsufficientEncryptionPolicyException,
@@ -2445,17 +1990,15 @@ const putResourcePolicyOperation = {
     "x-amz-target": "CloudTrail_20131101.PutResourcePolicy",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutResourcePolicyRequest.pipe(
+    payload: Schemas.PutResourcePolicyRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutResourcePolicyRequest,
-  output: PutResourcePolicyResponse,
+  input: Schemas.PutResourcePolicyRequest,
+  output: Schemas.PutResourcePolicyResponse,
   errors: [
     cloudTrailErrors.OperationNotPermittedException,
     cloudTrailErrors.ResourceARNNotValidException,
@@ -2475,16 +2018,14 @@ const registerOrganizationDelegatedAdminOperation = {
     "x-amz-target": "CloudTrail_20131101.RegisterOrganizationDelegatedAdmin",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: RegisterOrganizationDelegatedAdminRequest.pipe(
+    payload: Schemas.RegisterOrganizationDelegatedAdminRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RegisterOrganizationDelegatedAdminRequest,
+  input: Schemas.RegisterOrganizationDelegatedAdminRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.AccountRegisteredException,
@@ -2512,16 +2053,14 @@ const removeTagsOperation = {
     "x-amz-target": "CloudTrail_20131101.RemoveTags",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: RemoveTagsRequest.pipe(
+    payload: Schemas.RemoveTagsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RemoveTagsRequest,
+  input: Schemas.RemoveTagsRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.ChannelARNInvalidException,
@@ -2550,17 +2089,15 @@ const restoreEventDataStoreOperation = {
     "x-amz-target": "CloudTrail_20131101.RestoreEventDataStore",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: RestoreEventDataStoreRequest.pipe(
+    payload: Schemas.RestoreEventDataStoreRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RestoreEventDataStoreRequest,
-  output: RestoreEventDataStoreResponse,
+  input: Schemas.RestoreEventDataStoreRequest,
+  output: Schemas.RestoreEventDataStoreResponse,
   errors: [
     cloudTrailErrors.CloudTrailAccessNotEnabledException,
     cloudTrailErrors.EventDataStoreARNInvalidException,
@@ -2586,17 +2123,15 @@ const searchSampleQueriesOperation = {
     "x-amz-target": "CloudTrail_20131101.SearchSampleQueries",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: SearchSampleQueriesRequest.pipe(
+    payload: Schemas.SearchSampleQueriesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: SearchSampleQueriesRequest,
-  output: SearchSampleQueriesResponse,
+  input: Schemas.SearchSampleQueriesRequest,
+  output: Schemas.SearchSampleQueriesResponse,
   errors: [
     cloudTrailErrors.InvalidParameterException,
     cloudTrailErrors.OperationNotPermittedException,
@@ -2612,17 +2147,15 @@ const startDashboardRefreshOperation = {
     "x-amz-target": "CloudTrail_20131101.StartDashboardRefresh",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StartDashboardRefreshRequest.pipe(
+    payload: Schemas.StartDashboardRefreshRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartDashboardRefreshRequest,
-  output: StartDashboardRefreshResponse,
+  input: Schemas.StartDashboardRefreshRequest,
+  output: Schemas.StartDashboardRefreshResponse,
   errors: [
     cloudTrailErrors.InactiveEventDataStoreException,
     cloudTrailErrors.ResourceNotFoundException,
@@ -2640,16 +2173,14 @@ const startEventDataStoreIngestionOperation = {
     "x-amz-target": "CloudTrail_20131101.StartEventDataStoreIngestion",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StartEventDataStoreIngestionRequest.pipe(
+    payload: Schemas.StartEventDataStoreIngestionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartEventDataStoreIngestionRequest,
+  input: Schemas.StartEventDataStoreIngestionRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
@@ -2674,17 +2205,15 @@ const startImportOperation = {
     "x-amz-target": "CloudTrail_20131101.StartImport",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StartImportRequest.pipe(
+    payload: Schemas.StartImportRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartImportRequest,
-  output: StartImportResponse,
+  input: Schemas.StartImportRequest,
+  output: Schemas.StartImportResponse,
   errors: [
     cloudTrailErrors.AccountHasOngoingImportException,
     cloudTrailErrors.EventDataStoreARNInvalidException,
@@ -2709,16 +2238,14 @@ const startLoggingOperation = {
     "x-amz-target": "CloudTrail_20131101.StartLogging",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StartLoggingRequest.pipe(
+    payload: Schemas.StartLoggingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartLoggingRequest,
+  input: Schemas.StartLoggingRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
@@ -2743,17 +2270,15 @@ const startQueryOperation = {
     "x-amz-target": "CloudTrail_20131101.StartQuery",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StartQueryRequest.pipe(
+    payload: Schemas.StartQueryRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartQueryRequest,
-  output: StartQueryResponse,
+  input: Schemas.StartQueryRequest,
+  output: Schemas.StartQueryResponse,
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
     cloudTrailErrors.InactiveEventDataStoreException,
@@ -2780,16 +2305,14 @@ const stopEventDataStoreIngestionOperation = {
     "x-amz-target": "CloudTrail_20131101.StopEventDataStoreIngestion",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StopEventDataStoreIngestionRequest.pipe(
+    payload: Schemas.StopEventDataStoreIngestionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StopEventDataStoreIngestionRequest,
+  input: Schemas.StopEventDataStoreIngestionRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.EventDataStoreARNInvalidException,
@@ -2814,17 +2337,15 @@ const stopImportOperation = {
     "x-amz-target": "CloudTrail_20131101.StopImport",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StopImportRequest.pipe(
+    payload: Schemas.StopImportRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StopImportRequest,
-  output: StopImportResponse,
+  input: Schemas.StopImportRequest,
+  output: Schemas.StopImportResponse,
   errors: [
     cloudTrailErrors.InvalidParameterException,
     cloudTrailErrors.OperationNotPermittedException,
@@ -2841,16 +2362,14 @@ const stopLoggingOperation = {
     "x-amz-target": "CloudTrail_20131101.StopLogging",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StopLoggingRequest.pipe(
+    payload: Schemas.StopLoggingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StopLoggingRequest,
+  input: Schemas.StopLoggingRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     cloudTrailErrors.CloudTrailARNInvalidException,
@@ -2875,17 +2394,15 @@ const updateChannelOperation = {
     "x-amz-target": "CloudTrail_20131101.UpdateChannel",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateChannelRequest.pipe(
+    payload: Schemas.UpdateChannelRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateChannelRequest,
-  output: UpdateChannelResponse,
+  input: Schemas.UpdateChannelRequest,
+  output: Schemas.UpdateChannelResponse,
   errors: [
     cloudTrailErrors.ChannelAlreadyExistsException,
     cloudTrailErrors.ChannelARNInvalidException,
@@ -2908,17 +2425,15 @@ const updateDashboardOperation = {
     "x-amz-target": "CloudTrail_20131101.UpdateDashboard",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateDashboardRequest.pipe(
+    payload: Schemas.UpdateDashboardRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateDashboardRequest,
-  output: UpdateDashboardResponse,
+  input: Schemas.UpdateDashboardRequest,
+  output: Schemas.UpdateDashboardResponse,
   errors: [
     cloudTrailErrors.InactiveEventDataStoreException,
     cloudTrailErrors.InsufficientEncryptionPolicyException,
@@ -2939,17 +2454,15 @@ const updateEventDataStoreOperation = {
     "x-amz-target": "CloudTrail_20131101.UpdateEventDataStore",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateEventDataStoreRequest.pipe(
+    payload: Schemas.UpdateEventDataStoreRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateEventDataStoreRequest,
-  output: UpdateEventDataStoreResponse,
+  input: Schemas.UpdateEventDataStoreRequest,
+  output: Schemas.UpdateEventDataStoreResponse,
   errors: [
     cloudTrailErrors.CloudTrailAccessNotEnabledException,
     cloudTrailErrors.EventDataStoreAlreadyExistsException,
@@ -2984,17 +2497,15 @@ const updateTrailOperation = {
     "x-amz-target": "CloudTrail_20131101.UpdateTrail",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateTrailRequest.pipe(
+    payload: Schemas.UpdateTrailRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateTrailRequest,
-  output: UpdateTrailResponse,
+  input: Schemas.UpdateTrailRequest,
+  output: Schemas.UpdateTrailResponse,
   errors: [
     cloudTrailErrors.CloudTrailAccessNotEnabledException,
     cloudTrailErrors.CloudTrailARNInvalidException,
