@@ -80,7 +80,45 @@ AWS_PROFILE=my-profile AWS_REGION=us-east-1 node whoami.mjs
 
 For another AWS service, import its client from the same package. For example, `@nomoss/aws/sqs` exports `makeSQSClient` and the types for its queue operations. Provide `awsClientLayerLive` once to share the same AWS configuration across clients in the program.
 
-Use the service imports and `@nomoss/aws/credentials` for ordinary AWS calls. Use `@nomoss/aws/config` to supply your own AWS settings or credential provider, and `@nomoss/aws/model` for shared AWS types such as ARNs and service errors. The `decoder`, `http-operation`, `retry`, and `signer` imports support the generated clients and Nomoss runtime; applications should call the clients through the supported imports above.
+Use the service imports and `@nomoss/aws/credentials` for ordinary AWS calls. Use `@nomoss/aws/config` to supply your own AWS settings or credential provider, and `@nomoss/aws/model` for shared AWS types such as ARNs and service errors.
+
+The [AWS client generation pipeline](../../../docs/application/generation-architecture.md#api-clients) explains how Nomoss turns Smithy models into the schemas and operation bindings used by these clients.
+
+## Services behind an AWS call
+
+Generated clients share [AwsClient](client-core/awsClient.ts), which uses the modeled operation to choose how to encode a request and decode its result. The transport resolves the service URL and signs each attempt. When AWS rejects a request, the transport decodes the error before the retry policy decides whether to send it again. The arrows show service dependencies.
+
+<!-- BEGIN GENERATED EFFECT LAYER DIAGRAM -->
+
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart LR
+  0("AwsClient<br/>Run generated operations")
+  1["AwsQueryCodec<br/>Encode and decode AWS Query"]
+  2["AwsHttpTransport<br/>Route requests and run attempts"]
+  3["AwsClientConfig<br/>Resolve settings and credentials"]
+  4["AwsCredentialProvider<br/>Supply credentials for signing"]
+  5["AwsRequestSigner<br/>Sign requests with SigV4"]
+  6["HttpClient<br/>Send HTTP requests"]
+  7["AwsResponseDecoder<br/>Decode AWS errors"]
+  8["AwsRetryPolicy<br/>Decide when to retry"]
+  9["AwsEventStream<br/>Read AWS event frames"]
+  0 --> 1
+  3 --> 4
+  2 --> 3
+  2 --> 5
+  2 --> 6
+  2 --> 7
+  2 --> 8
+  0 --> 2
+  9 --> 7
+  0 --> 9
+```
+
+<!-- END GENERATED EFFECT LAYER DIAGRAM -->
 
 ## How the SDK chooses credentials and a region
 

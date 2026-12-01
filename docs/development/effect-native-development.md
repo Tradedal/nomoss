@@ -46,6 +46,17 @@ Use Layer.buildWithMemoMap when the caller must supply a [Layer](https://github.
 
 Stop the active stream before its replacement starts. Give each stream its own scope and close that scope to stop it, or store the active fiber in service state and interrupt it directly. Apply that cleanup when a change of identity or runtime requires a new stream.
 
+### Regenerate Effect Layer diagrams
+
+From the repository root, run the [diagram generator](../../tools/generateEffectLayerDiagrams.ts) after changing the dependencies of a documented service. For each view, the generator starts at a service used by the application and reads its constructor's inferred Effect requirements through the TypeScript checker. The view selects the services to explain and gives each one a short label. The requirements determine the arrows. Effect's `Graph.toMermaid` writes the graph between the diagram markers, and Mermaid lays it out when the document renders.
+
+```sh
+yarn exec tsx tools/generateEffectLayerDiagrams.ts
+yarn exec tsx tools/generateEffectLayerDiagrams.ts --check
+```
+
+Use `--check` to verify that the diagrams match the current service dependencies. It exits with an error if a diagram needs regeneration and leaves the files unchanged.
+
 ## Develop resource management
 
 Resource declarations and lifecycle operations must accept the full API defined by their provider schemas. Handwritten types, field lists, configuration, and mappings must not narrow that API.
