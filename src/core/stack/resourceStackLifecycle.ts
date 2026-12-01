@@ -628,6 +628,16 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                     resourceInstanceKey(replacement.node),
                 );
 
+                // Dependency refresh can leave an immutable input unchanged.
+                // In that case only changed mutable inputs need an update.
+                const replace =
+                  started ||
+                  !replacement.conditional ||
+                  planner.requiresReplacement(
+                    requested.node,
+                    replacement.current,
+                  );
+
                 const needsExecution = Predicate.or(
                   () => started,
                   Predicate.not((node: ResourceNode) =>
@@ -636,22 +646,38 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                 )(requested.node);
 
                 const retirement = replacementRetirement(replacement);
-                const operations = Arr.map(
-                  Arr.filter(
-                    replacement.operations,
-                    (operation) =>
-                      !Option.exists(
-                        retirement,
-                        (deferred) => deferred === operation,
-                      ),
+                const operations = Match.value(replace).pipe(
+                  Match.when(
+                    false,
+                    (): ReadonlyArray<ResourceOperation> => [
+                      PlanAction.Update({
+                        node: {
+                          ...requested.node,
+                          generation: resourceGeneration(replacement.current),
+                        },
+                        current: replacement.current,
+                      }),
+                    ],
                   ),
-                  (operation) =>
-                    Match.value(operation).pipe(
-                      Match.tag("Create", () =>
-                        PlanAction.Create({ node: requested.node }),
+                  Match.orElse(() =>
+                    Arr.map(
+                      Arr.filter(
+                        replacement.operations,
+                        (operation) =>
+                          !Option.exists(
+                            retirement,
+                            (deferred) => deferred === operation,
+                          ),
                       ),
-                      Match.orElse(() => operation),
+                      (operation) =>
+                        Match.value(operation).pipe(
+                          Match.tag("Create", () =>
+                            PlanAction.Create({ node: requested.node }),
+                          ),
+                          Match.orElse(() => operation),
+                        ),
                     ),
+                  ),
                 );
 
                 const results = yield* applyActions(
@@ -665,7 +691,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                   replacement.node.key,
                 );
 
-                const expected = Match.value(needsExecution).pipe(
+                const expected = Match.value(needsExecution && replace).pipe(
                   Match.when(false, () => replacement.current),
                   Match.orElse(() => replacement.node),
                 );
@@ -684,7 +710,12 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                     Arr.some(results, (result) => result.operation !== "NoOp"),
                   ),
                 ).pipe(
-                  Match.when(true, () => "Replace" as const),
+                  Match.when(true, () =>
+                    Match.value(replace).pipe(
+                      Match.when(true, () => "Replace" as const),
+                      Match.orElse(() => "Update" as const),
+                    ),
+                  ),
                   Match.orElse(() => "NoOp" as const),
                 );
                 const result: ResourceActionResult = {

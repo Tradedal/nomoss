@@ -4,6 +4,39 @@
 import { awsXmlList, awsXmlStruct } from "@nomoss/aws/rest-xml-codecs";
 import { Schema } from "effect";
 
+export type RouteTableAssociationStateCode =
+  | "associating"
+  | "associated"
+  | "disassociating"
+  | "disassociated"
+  | "failed";
+
+export const RouteTableAssociationStateCode = Schema.Literals([
+  "associating",
+  "associated",
+  "disassociating",
+  "disassociated",
+  "failed",
+]).annotate({ identifier: "RouteTableAssociationStateCode" });
+
+export type RouteTableAssociationState = {
+  readonly State?: RouteTableAssociationStateCode;
+  readonly StatusMessage?: string;
+};
+
+export const RouteTableAssociationState = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      State: Schema.optionalKey(RouteTableAssociationStateCode),
+      StatusMessage: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "RouteTableAssociationState" }),
+    {
+      State: "state",
+      StatusMessage: "statusMessage",
+    },
+  ),
+);
+
 export type SubnetCidrBlockStateCode =
   | "associating"
   | "associated"
@@ -79,6 +112,57 @@ export const SubnetIpv6CidrBlockAssociation = Schema.revealCodec(
   ),
 );
 
+export type AttachmentStatus =
+  | "attaching"
+  | "attached"
+  | "detaching"
+  | "detached"
+  | "available";
+
+export const AttachmentStatus = Schema.Literals([
+  "attaching",
+  "attached",
+  "detaching",
+  "detached",
+  "available",
+]).annotate({ identifier: "AttachmentStatus" });
+
+export type VpcAttachment = {
+  readonly VpcId?: string;
+  readonly State?: AttachmentStatus;
+};
+
+export const VpcAttachment = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      VpcId: Schema.optionalKey(Schema.String),
+      State: Schema.optionalKey(AttachmentStatus),
+    }).annotate({ identifier: "VpcAttachment" }),
+    {
+      VpcId: "vpcId",
+      State: "state",
+    },
+  ),
+);
+
+export type InternetGatewayAttachment = {
+  readonly State?: AttachmentStatus;
+  readonly VpcId?: string;
+};
+
+export const InternetGatewayAttachment = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      State: Schema.optionalKey(AttachmentStatus),
+      VpcId: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "InternetGatewayAttachment" }),
+    {
+      State: "state",
+      VpcId: "vpcId",
+    },
+  ),
+);
+
 export type Tag = { readonly Key?: string; readonly Value?: string };
 
 export const Tag = Schema.revealCodec(
@@ -90,6 +174,202 @@ export const Tag = Schema.revealCodec(
     {
       Key: "key",
       Value: "value",
+    },
+  ),
+);
+
+export type InternetGateway = {
+  readonly Attachments?: globalThis.ReadonlyArray<InternetGatewayAttachment>;
+  readonly InternetGatewayId?: string;
+  readonly OwnerId?: string;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+};
+
+export const InternetGateway = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      Attachments: Schema.optionalKey(
+        awsXmlList(Schema.Array(InternetGatewayAttachment), "item"),
+      ),
+      InternetGatewayId: Schema.optionalKey(Schema.String),
+      OwnerId: Schema.optionalKey(Schema.String),
+      Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+    }).annotate({ identifier: "InternetGateway" }),
+    {
+      Attachments: "attachmentSet",
+      InternetGatewayId: "internetGatewayId",
+      OwnerId: "ownerId",
+      Tags: "tagSet",
+    },
+  ),
+);
+
+export type RouteTableAssociation = {
+  readonly Main?: boolean;
+  readonly RouteTableAssociationId?: string;
+  readonly RouteTableId?: string;
+  readonly SubnetId?: string;
+  readonly GatewayId?: string;
+  readonly PublicIpv4Pool?: string;
+  readonly AssociationState?: RouteTableAssociationState;
+};
+
+export const RouteTableAssociation = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      Main: Schema.optionalKey(Schema.Boolean),
+      RouteTableAssociationId: Schema.optionalKey(Schema.String),
+      RouteTableId: Schema.optionalKey(Schema.String),
+      SubnetId: Schema.optionalKey(Schema.String),
+      GatewayId: Schema.optionalKey(Schema.String),
+      PublicIpv4Pool: Schema.optionalKey(Schema.String),
+      AssociationState: Schema.optionalKey(RouteTableAssociationState),
+    }).annotate({ identifier: "RouteTableAssociation" }),
+    {
+      Main: "main",
+      RouteTableAssociationId: "routeTableAssociationId",
+      RouteTableId: "routeTableId",
+      SubnetId: "subnetId",
+      GatewayId: "gatewayId",
+      PublicIpv4Pool: "publicIpv4Pool",
+      AssociationState: "associationState",
+    },
+  ),
+);
+
+export type PropagatingVgw = { readonly GatewayId?: string };
+
+export const PropagatingVgw = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({ GatewayId: Schema.optionalKey(Schema.String) }).annotate({
+      identifier: "PropagatingVgw",
+    }),
+    {
+      GatewayId: "gatewayId",
+    },
+  ),
+);
+
+export type RouteOrigin =
+  | "CreateRouteTable"
+  | "CreateRoute"
+  | "EnableVgwRoutePropagation"
+  | "Advertisement";
+
+export const RouteOrigin = Schema.Literals([
+  "CreateRouteTable",
+  "CreateRoute",
+  "EnableVgwRoutePropagation",
+  "Advertisement",
+]).annotate({ identifier: "RouteOrigin" });
+
+export type RouteState = "active" | "blackhole" | "filtered";
+
+export const RouteState = Schema.Literals([
+  "active",
+  "blackhole",
+  "filtered",
+]).annotate({ identifier: "RouteState" });
+
+export type Route = {
+  readonly DestinationCidrBlock?: string;
+  readonly DestinationIpv6CidrBlock?: string;
+  readonly DestinationPrefixListId?: string;
+  readonly EgressOnlyInternetGatewayId?: string;
+  readonly GatewayId?: string;
+  readonly InstanceId?: string;
+  readonly InstanceOwnerId?: string;
+  readonly NatGatewayId?: string;
+  readonly TransitGatewayId?: string;
+  readonly LocalGatewayId?: string;
+  readonly CarrierGatewayId?: string;
+  readonly NetworkInterfaceId?: string;
+  readonly Origin?: RouteOrigin;
+  readonly State?: RouteState;
+  readonly VpcPeeringConnectionId?: string;
+  readonly CoreNetworkArn?: string;
+  readonly OdbNetworkArn?: string;
+  readonly IpAddress?: string;
+};
+
+export const Route = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      DestinationCidrBlock: Schema.optionalKey(Schema.String),
+      DestinationIpv6CidrBlock: Schema.optionalKey(Schema.String),
+      DestinationPrefixListId: Schema.optionalKey(Schema.String),
+      EgressOnlyInternetGatewayId: Schema.optionalKey(Schema.String),
+      GatewayId: Schema.optionalKey(Schema.String),
+      InstanceId: Schema.optionalKey(Schema.String),
+      InstanceOwnerId: Schema.optionalKey(Schema.String),
+      NatGatewayId: Schema.optionalKey(Schema.String),
+      TransitGatewayId: Schema.optionalKey(Schema.String),
+      LocalGatewayId: Schema.optionalKey(Schema.String),
+      CarrierGatewayId: Schema.optionalKey(Schema.String),
+      NetworkInterfaceId: Schema.optionalKey(Schema.String),
+      Origin: Schema.optionalKey(RouteOrigin),
+      State: Schema.optionalKey(RouteState),
+      VpcPeeringConnectionId: Schema.optionalKey(Schema.String),
+      CoreNetworkArn: Schema.optionalKey(Schema.String),
+      OdbNetworkArn: Schema.optionalKey(Schema.String),
+      IpAddress: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "Route" }),
+    {
+      DestinationCidrBlock: "destinationCidrBlock",
+      DestinationIpv6CidrBlock: "destinationIpv6CidrBlock",
+      DestinationPrefixListId: "destinationPrefixListId",
+      EgressOnlyInternetGatewayId: "egressOnlyInternetGatewayId",
+      GatewayId: "gatewayId",
+      InstanceId: "instanceId",
+      InstanceOwnerId: "instanceOwnerId",
+      NatGatewayId: "natGatewayId",
+      TransitGatewayId: "transitGatewayId",
+      LocalGatewayId: "localGatewayId",
+      CarrierGatewayId: "carrierGatewayId",
+      NetworkInterfaceId: "networkInterfaceId",
+      Origin: "origin",
+      State: "state",
+      VpcPeeringConnectionId: "vpcPeeringConnectionId",
+      CoreNetworkArn: "coreNetworkArn",
+      OdbNetworkArn: "odbNetworkArn",
+      IpAddress: "ipAddress",
+    },
+  ),
+);
+
+export type RouteTable = {
+  readonly Associations?: globalThis.ReadonlyArray<RouteTableAssociation>;
+  readonly PropagatingVgws?: globalThis.ReadonlyArray<PropagatingVgw>;
+  readonly RouteTableId?: string;
+  readonly Routes?: globalThis.ReadonlyArray<Route>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+  readonly VpcId?: string;
+  readonly OwnerId?: string;
+};
+
+export const RouteTable = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      Associations: Schema.optionalKey(
+        awsXmlList(Schema.Array(RouteTableAssociation), "item"),
+      ),
+      PropagatingVgws: Schema.optionalKey(
+        awsXmlList(Schema.Array(PropagatingVgw), "item"),
+      ),
+      RouteTableId: Schema.optionalKey(Schema.String),
+      Routes: Schema.optionalKey(awsXmlList(Schema.Array(Route), "item")),
+      Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+      VpcId: Schema.optionalKey(Schema.String),
+      OwnerId: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "RouteTable" }),
+    {
+      Associations: "associationSet",
+      PropagatingVgws: "propagatingVgwSet",
+      RouteTableId: "routeTableId",
+      Routes: "routeSet",
+      Tags: "tagSet",
+      VpcId: "vpcId",
+      OwnerId: "ownerId",
     },
   ),
 );
@@ -849,6 +1129,74 @@ export const AttributeBooleanValue = Schema.revealCodec(
   ),
 );
 
+export type VpnState = "pending" | "available" | "deleting" | "deleted";
+
+export const VpnState = Schema.Literals([
+  "pending",
+  "available",
+  "deleting",
+  "deleted",
+]).annotate({ identifier: "VpnState" });
+
+export type GatewayType = "ipsec.1";
+
+export const GatewayType = Schema.Literal("ipsec.1").annotate({
+  identifier: "GatewayType",
+});
+
+export type VpnGateway = {
+  readonly AmazonSideAsn?: number;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
+  readonly VpnGatewayId?: string;
+  readonly State?: VpnState;
+  readonly Type?: GatewayType;
+  readonly AvailabilityZone?: string;
+  readonly VpcAttachments?: globalThis.ReadonlyArray<VpcAttachment>;
+};
+
+export const VpnGateway = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      AmazonSideAsn: Schema.optionalKey(Schema.Finite),
+      Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+      VpnGatewayId: Schema.optionalKey(Schema.String),
+      State: Schema.optionalKey(VpnState),
+      Type: Schema.optionalKey(GatewayType),
+      AvailabilityZone: Schema.optionalKey(Schema.String),
+      VpcAttachments: Schema.optionalKey(
+        awsXmlList(Schema.Array(VpcAttachment), "item"),
+      ),
+    }).annotate({ identifier: "VpnGateway" }),
+    {
+      AmazonSideAsn: "amazonSideAsn",
+      Tags: "tagSet",
+      VpnGatewayId: "vpnGatewayId",
+      State: "state",
+      Type: "type",
+      AvailabilityZone: "availabilityZone",
+      VpcAttachments: "attachments",
+    },
+  ),
+);
+
+export type AssociateRouteTableResult = {
+  readonly AssociationId?: string;
+  readonly AssociationState?: RouteTableAssociationState;
+};
+
+export const AssociateRouteTableResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      AssociationId: Schema.optionalKey(Schema.String),
+      AssociationState: Schema.optionalKey(RouteTableAssociationState),
+    }),
+    {
+      AssociationId: "associationId",
+      AssociationState: "associationState",
+    },
+  ),
+);
+
 export type AssociateSubnetCidrBlockResult = {
   readonly Ipv6CidrBlockAssociation?: SubnetIpv6CidrBlockAssociation;
   readonly SubnetId?: string;
@@ -869,6 +1217,56 @@ export const AssociateSubnetCidrBlockResult = Schema.revealCodec(
   ),
 );
 
+export type AttachVpnGatewayResult = { readonly VpcAttachment?: VpcAttachment };
+
+export const AttachVpnGatewayResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({ VpcAttachment: Schema.optionalKey(VpcAttachment) }),
+    {
+      VpcAttachment: "attachment",
+    },
+  ),
+);
+
+export type CreateInternetGatewayResult = {
+  readonly InternetGateway?: InternetGateway;
+};
+
+export const CreateInternetGatewayResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({ InternetGateway: Schema.optionalKey(InternetGateway) }),
+    {
+      InternetGateway: "internetGateway",
+    },
+  ),
+);
+
+export type CreateRouteResult = { readonly Return?: boolean };
+
+export const CreateRouteResult = Schema.revealCodec(
+  awsXmlStruct(Schema.Struct({ Return: Schema.optionalKey(Schema.Boolean) }), {
+    Return: "return",
+  }),
+);
+
+export type CreateRouteTableResult = {
+  readonly RouteTable?: RouteTable;
+  readonly ClientToken?: string;
+};
+
+export const CreateRouteTableResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      RouteTable: Schema.optionalKey(RouteTable),
+      ClientToken: Schema.optionalKey(Schema.String),
+    }),
+    {
+      RouteTable: "routeTable",
+      ClientToken: "clientToken",
+    },
+  ),
+);
+
 export type CreateSubnetResult = { readonly Subnet?: Subnet };
 
 export const CreateSubnetResult = Schema.revealCodec(
@@ -883,6 +1281,26 @@ export const CreateVpcResult = Schema.revealCodec(
   awsXmlStruct(Schema.Struct({ Vpc: Schema.optionalKey(Vpc) }), {
     Vpc: "vpc",
   }),
+);
+
+export type DescribeInternetGatewaysResult = {
+  readonly InternetGateways?: globalThis.ReadonlyArray<InternetGateway>;
+  readonly NextToken?: string;
+};
+
+export const DescribeInternetGatewaysResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      InternetGateways: Schema.optionalKey(
+        awsXmlList(Schema.Array(InternetGateway), "item"),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+    {
+      InternetGateways: "internetGatewaySet",
+      NextToken: "nextToken",
+    },
+  ),
 );
 
 export type DescribeNetworkAclsResult = {
@@ -900,6 +1318,26 @@ export const DescribeNetworkAclsResult = Schema.revealCodec(
     }),
     {
       NetworkAcls: "networkAclSet",
+      NextToken: "nextToken",
+    },
+  ),
+);
+
+export type DescribeRouteTablesResult = {
+  readonly RouteTables?: globalThis.ReadonlyArray<RouteTable>;
+  readonly NextToken?: string;
+};
+
+export const DescribeRouteTablesResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      RouteTables: Schema.optionalKey(
+        awsXmlList(Schema.Array(RouteTable), "item"),
+      ),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+    {
+      RouteTables: "routeTableSet",
       NextToken: "nextToken",
     },
   ),
@@ -983,6 +1421,23 @@ export const DescribeVpcsResult = Schema.revealCodec(
     {
       NextToken: "nextToken",
       Vpcs: "vpcSet",
+    },
+  ),
+);
+
+export type DescribeVpnGatewaysResult = {
+  readonly VpnGateways?: globalThis.ReadonlyArray<VpnGateway>;
+};
+
+export const DescribeVpnGatewaysResult = Schema.revealCodec(
+  awsXmlStruct(
+    Schema.Struct({
+      VpnGateways: Schema.optionalKey(
+        awsXmlList(Schema.Array(VpnGateway), "item"),
+      ),
+    }),
+    {
+      VpnGateways: "vpnGatewaySet",
     },
   ),
 );
@@ -1376,6 +1831,22 @@ export const VpcTenancy = Schema.Literal("default").annotate({
   identifier: "VpcTenancy",
 });
 
+export type AssociateRouteTableRequest = {
+  readonly GatewayId?: string;
+  readonly PublicIpv4Pool?: string;
+  readonly DryRun?: boolean;
+  readonly SubnetId?: string;
+  readonly RouteTableId: string;
+};
+
+export const AssociateRouteTableRequest = Schema.Struct({
+  GatewayId: Schema.optionalKey(Schema.String),
+  PublicIpv4Pool: Schema.optionalKey(Schema.String),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  SubnetId: Schema.optionalKey(Schema.String),
+  RouteTableId: Schema.String,
+});
+
 export type AssociateSubnetCidrBlockRequest = {
   readonly Ipv6IpamPoolId?: string;
   readonly Ipv6NetmaskLength?: number;
@@ -1389,6 +1860,102 @@ export const AssociateSubnetCidrBlockRequest = Schema.Struct({
   SubnetId: Schema.String,
   Ipv6CidrBlock: Schema.optionalKey(Schema.String),
 });
+
+export type AttachInternetGatewayRequest = {
+  readonly DryRun?: boolean;
+  readonly InternetGatewayId: string;
+  readonly VpcId: string;
+};
+
+export const AttachInternetGatewayRequest = Schema.Struct({
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  InternetGatewayId: Schema.String,
+  VpcId: Schema.String,
+});
+
+export type AttachVpnGatewayRequest = {
+  readonly VpcId: string;
+  readonly VpnGatewayId: string;
+  readonly DryRun?: boolean;
+};
+
+export const AttachVpnGatewayRequest = Schema.Struct({
+  VpcId: Schema.String,
+  VpnGatewayId: Schema.String,
+  DryRun: Schema.optionalKey(Schema.Boolean),
+});
+
+export type CreateInternetGatewayRequest = {
+  readonly TagSpecifications?: globalThis.ReadonlyArray<TagSpecification>;
+  readonly DryRun?: boolean;
+};
+
+export const CreateInternetGatewayRequest = Schema.Struct({
+  TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification)),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+}).pipe(
+  Schema.encodeKeys({
+    TagSpecifications: "TagSpecification",
+  }),
+);
+
+export type CreateRouteRequest = {
+  readonly DestinationPrefixListId?: string;
+  readonly VpcEndpointId?: string;
+  readonly TransitGatewayId?: string;
+  readonly LocalGatewayId?: string;
+  readonly CarrierGatewayId?: string;
+  readonly CoreNetworkArn?: string;
+  readonly OdbNetworkArn?: string;
+  readonly DryRun?: boolean;
+  readonly RouteTableId: string;
+  readonly DestinationCidrBlock?: string;
+  readonly GatewayId?: string;
+  readonly DestinationIpv6CidrBlock?: string;
+  readonly EgressOnlyInternetGatewayId?: string;
+  readonly InstanceId?: string;
+  readonly NetworkInterfaceId?: string;
+  readonly VpcPeeringConnectionId?: string;
+  readonly NatGatewayId?: string;
+};
+
+export const CreateRouteRequest = Schema.Struct({
+  DestinationPrefixListId: Schema.optionalKey(Schema.String),
+  VpcEndpointId: Schema.optionalKey(Schema.String),
+  TransitGatewayId: Schema.optionalKey(Schema.String),
+  LocalGatewayId: Schema.optionalKey(Schema.String),
+  CarrierGatewayId: Schema.optionalKey(Schema.String),
+  CoreNetworkArn: Schema.optionalKey(Schema.String),
+  OdbNetworkArn: Schema.optionalKey(Schema.String),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  RouteTableId: Schema.String,
+  DestinationCidrBlock: Schema.optionalKey(Schema.String),
+  GatewayId: Schema.optionalKey(Schema.String),
+  DestinationIpv6CidrBlock: Schema.optionalKey(Schema.String),
+  EgressOnlyInternetGatewayId: Schema.optionalKey(Schema.String),
+  InstanceId: Schema.optionalKey(Schema.String),
+  NetworkInterfaceId: Schema.optionalKey(Schema.String),
+  VpcPeeringConnectionId: Schema.optionalKey(Schema.String),
+  NatGatewayId: Schema.optionalKey(Schema.String),
+});
+
+export type CreateRouteTableRequest = {
+  readonly TagSpecifications?: globalThis.ReadonlyArray<TagSpecification>;
+  readonly ClientToken?: string;
+  readonly DryRun?: boolean;
+  readonly VpcId: string;
+};
+
+export const CreateRouteTableRequest = Schema.Struct({
+  TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification)),
+  ClientToken: Schema.optionalKey(Schema.String),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  VpcId: Schema.String,
+}).pipe(
+  Schema.encodeKeys({
+    TagSpecifications: "TagSpecification",
+  }),
+);
 
 export type CreateSubnetRequest = {
   readonly TagSpecifications?: globalThis.ReadonlyArray<TagSpecification>;
@@ -1479,6 +2046,42 @@ export const CreateVpcRequest = Schema.Struct({
   }),
 );
 
+export type DeleteInternetGatewayRequest = {
+  readonly DryRun?: boolean;
+  readonly InternetGatewayId: string;
+};
+
+export const DeleteInternetGatewayRequest = Schema.Struct({
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  InternetGatewayId: Schema.String,
+});
+
+export type DeleteRouteRequest = {
+  readonly DestinationPrefixListId?: string;
+  readonly DryRun?: boolean;
+  readonly RouteTableId: string;
+  readonly DestinationCidrBlock?: string;
+  readonly DestinationIpv6CidrBlock?: string;
+};
+
+export const DeleteRouteRequest = Schema.Struct({
+  DestinationPrefixListId: Schema.optionalKey(Schema.String),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  RouteTableId: Schema.String,
+  DestinationCidrBlock: Schema.optionalKey(Schema.String),
+  DestinationIpv6CidrBlock: Schema.optionalKey(Schema.String),
+});
+
+export type DeleteRouteTableRequest = {
+  readonly DryRun?: boolean;
+  readonly RouteTableId: string;
+};
+
+export const DeleteRouteTableRequest = Schema.Struct({
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  RouteTableId: Schema.String,
+});
+
 export type DeleteSubnetRequest = {
   readonly SubnetId: string;
   readonly DryRun?: boolean;
@@ -1516,6 +2119,37 @@ export const DeleteVpcRequest = Schema.Struct({
   DryRun: Schema.optionalKey(Schema.Boolean),
 });
 
+export type DescribeInternetGatewaysRequest = {
+  readonly NextToken?: string;
+  readonly MaxResults?: number;
+  readonly DryRun?: boolean;
+  readonly InternetGatewayIds?: globalThis.ReadonlyArray<string>;
+  readonly Filters?: globalThis.ReadonlyArray<Filter>;
+};
+
+export const DescribeInternetGatewaysRequest = Schema.Struct({
+  NextToken: Schema.optionalKey(Schema.String),
+  MaxResults: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(5).annotate({
+        expected: "a value greater than or equal to 5",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(1000).annotate({
+        expected: "a value less than or equal to 1000",
+      }),
+    ),
+  ),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  InternetGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  Filters: Schema.optionalKey(Schema.Array(Filter)),
+}).pipe(
+  Schema.encodeKeys({
+    InternetGatewayIds: "InternetGatewayId",
+    Filters: "Filter",
+  }),
+);
+
 export type DescribeNetworkAclsRequest = {
   readonly NextToken?: string;
   readonly MaxResults?: number;
@@ -1543,6 +2177,37 @@ export const DescribeNetworkAclsRequest = Schema.Struct({
 }).pipe(
   Schema.encodeKeys({
     NetworkAclIds: "NetworkAclId",
+    Filters: "Filter",
+  }),
+);
+
+export type DescribeRouteTablesRequest = {
+  readonly NextToken?: string;
+  readonly MaxResults?: number;
+  readonly DryRun?: boolean;
+  readonly RouteTableIds?: globalThis.ReadonlyArray<string>;
+  readonly Filters?: globalThis.ReadonlyArray<Filter>;
+};
+
+export const DescribeRouteTablesRequest = Schema.Struct({
+  NextToken: Schema.optionalKey(Schema.String),
+  MaxResults: Schema.optionalKey(
+    Schema.Finite.check(
+      Schema.isGreaterThanOrEqualTo(5).annotate({
+        expected: "a value greater than or equal to 5",
+      }),
+    ).check(
+      Schema.isLessThanOrEqualTo(100).annotate({
+        expected: "a value less than or equal to 100",
+      }),
+    ),
+  ),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  RouteTableIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  Filters: Schema.optionalKey(Schema.Array(Filter)),
+}).pipe(
+  Schema.encodeKeys({
+    RouteTableIds: "RouteTableId",
     Filters: "Filter",
   }),
 );
@@ -1655,6 +2320,57 @@ export const DescribeVpcsRequest = Schema.Struct({
   }),
 );
 
+export type DescribeVpnGatewaysRequest = {
+  readonly Filters?: globalThis.ReadonlyArray<Filter>;
+  readonly VpnGatewayIds?: globalThis.ReadonlyArray<string>;
+  readonly DryRun?: boolean;
+};
+
+export const DescribeVpnGatewaysRequest = Schema.Struct({
+  Filters: Schema.optionalKey(Schema.Array(Filter)),
+  VpnGatewayIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+}).pipe(
+  Schema.encodeKeys({
+    Filters: "Filter",
+    VpnGatewayIds: "VpnGatewayId",
+  }),
+);
+
+export type DetachInternetGatewayRequest = {
+  readonly DryRun?: boolean;
+  readonly InternetGatewayId: string;
+  readonly VpcId: string;
+};
+
+export const DetachInternetGatewayRequest = Schema.Struct({
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  InternetGatewayId: Schema.String,
+  VpcId: Schema.String,
+});
+
+export type DetachVpnGatewayRequest = {
+  readonly VpcId: string;
+  readonly VpnGatewayId: string;
+  readonly DryRun?: boolean;
+};
+
+export const DetachVpnGatewayRequest = Schema.Struct({
+  VpcId: Schema.String,
+  VpnGatewayId: Schema.String,
+  DryRun: Schema.optionalKey(Schema.Boolean),
+});
+
+export type DisassociateRouteTableRequest = {
+  readonly DryRun?: boolean;
+  readonly AssociationId: string;
+};
+
+export const DisassociateRouteTableRequest = Schema.Struct({
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  AssociationId: Schema.String,
+});
+
 export type DisassociateSubnetCidrBlockRequest = {
   readonly AssociationId: string;
 };
@@ -1719,4 +2435,46 @@ export const ModifyVpcTenancyRequest = Schema.Struct({
   VpcId: Schema.String,
   InstanceTenancy: VpcTenancy,
   DryRun: Schema.optionalKey(Schema.Boolean),
+});
+
+export type ReplaceRouteRequest = {
+  readonly DestinationPrefixListId?: string;
+  readonly VpcEndpointId?: string;
+  readonly LocalTarget?: boolean;
+  readonly TransitGatewayId?: string;
+  readonly LocalGatewayId?: string;
+  readonly CarrierGatewayId?: string;
+  readonly CoreNetworkArn?: string;
+  readonly OdbNetworkArn?: string;
+  readonly DryRun?: boolean;
+  readonly RouteTableId: string;
+  readonly DestinationCidrBlock?: string;
+  readonly GatewayId?: string;
+  readonly DestinationIpv6CidrBlock?: string;
+  readonly EgressOnlyInternetGatewayId?: string;
+  readonly InstanceId?: string;
+  readonly NetworkInterfaceId?: string;
+  readonly VpcPeeringConnectionId?: string;
+  readonly NatGatewayId?: string;
+};
+
+export const ReplaceRouteRequest = Schema.Struct({
+  DestinationPrefixListId: Schema.optionalKey(Schema.String),
+  VpcEndpointId: Schema.optionalKey(Schema.String),
+  LocalTarget: Schema.optionalKey(Schema.Boolean),
+  TransitGatewayId: Schema.optionalKey(Schema.String),
+  LocalGatewayId: Schema.optionalKey(Schema.String),
+  CarrierGatewayId: Schema.optionalKey(Schema.String),
+  CoreNetworkArn: Schema.optionalKey(Schema.String),
+  OdbNetworkArn: Schema.optionalKey(Schema.String),
+  DryRun: Schema.optionalKey(Schema.Boolean),
+  RouteTableId: Schema.String,
+  DestinationCidrBlock: Schema.optionalKey(Schema.String),
+  GatewayId: Schema.optionalKey(Schema.String),
+  DestinationIpv6CidrBlock: Schema.optionalKey(Schema.String),
+  EgressOnlyInternetGatewayId: Schema.optionalKey(Schema.String),
+  InstanceId: Schema.optionalKey(Schema.String),
+  NetworkInterfaceId: Schema.optionalKey(Schema.String),
+  VpcPeeringConnectionId: Schema.optionalKey(Schema.String),
+  NatGatewayId: Schema.optionalKey(Schema.String),
 });

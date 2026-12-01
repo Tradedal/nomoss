@@ -153,12 +153,13 @@ const dependentQueueResources = Effect.fnUntraced(function* (
   ordersVisibilityTimeout = 45,
 ) {
   const outputs = yield* queueResources(45, ordersVisibilityTimeout);
+  const operations = yield* ResourceStackOperations;
   const graph = yield* ResourceGraphStore;
 
-  yield* graph.addDependency(
+  yield* operations.requireBefore(
     { logicalId: "Receipts" },
     { logicalId: "Orders" },
-    { kind: "prerequisite", reason: "Orders uses Receipts" },
+    "Orders uses Receipts",
   );
 
   yield* Effect.forEach(

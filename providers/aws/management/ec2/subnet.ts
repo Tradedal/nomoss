@@ -19,10 +19,6 @@ import {
   ResourceModel,
   type ResourceNode,
 } from "../../../../src/core/resource/model.js";
-import {
-  prepareResourceEntries,
-  reconcileResourceEntries,
-} from "../../../../src/core/resource/resourceEntries.js";
 import { ResourceLifecycle } from "../../../../src/core/resource/resourceLifecycle.js";
 import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
 import {
@@ -30,6 +26,7 @@ import {
   AWSSubnetRequestSchema,
   AWSSubnetResourceSchema,
 } from "../../generated/resources/ec2/subnet.js";
+import { ec2ResourceTags, ec2TagSpecifications } from "./resourceTags.js";
 
 /** The subnetIdentity schema keeps the EC2 ID for teardown after the declaration is gone. */
 const subnetIdentity = Schema.Struct({
@@ -53,8 +50,6 @@ const observation = Schema.Struct({
 });
 
 const tag = AWSSubnetRequestSchema.fields.Tags.schema.value;
-const tagKey = ({ Key }: typeof tag.Type) => Key;
-const sameTag = Schema.toEquivalence(tag);
 const missingSubnet = Schema.is(
   Schema.TaggedStruct("AwsServiceError", {
     code: Schema.Literal("InvalidSubnetID.NotFound"),
@@ -101,6 +96,7 @@ export const makeSubnetManagement = Effect.gen(function* () {
   const ec2 = yield* makeEC2Client;
   const model = yield* ResourceModel;
   const stabilization = yield* ResourceStabilization;
+  const ec2Tags = ec2ResourceTags(ec2, tag);
 
   yield* model.registerOutputsSchema(
     AWSSubnetResourceSchema,
@@ -199,12 +195,7 @@ export const makeSubnetManagement = Effect.gen(function* () {
   /** The prepare helper validates all caller settings before either lifecycle writes or tag changes. */
   const prepare = Effect.fn("Subnet.prepare")(function* (node: ResourceNode) {
     const props = yield* model.decodeProps(node, AWSSubnetRequestSchema);
-    const tags = yield* prepareResourceEntries(
-      "Tags",
-      props.Tags ?? [],
-      tagKey,
-      sameTag,
-    );
+    const tags = yield* ec2Tags.prepare(props.Tags ?? []);
 
     const hostname = props.PrivateDnsNameOptionsOnLaunch?.HostnameType;
     const hostnameType = yield* Schema.decodeUnknownEffect(
@@ -224,16 +215,9 @@ export const makeSubnetManagement = Effect.gen(function* () {
    */
   const submit = Effect.fn("Subnet.submit")(function* (node: ResourceNode) {
     const { props, tags } = yield* prepare(node);
-    const values = Record.values(tags);
-    const specifications = Arr.match(values, {
-      onEmpty: () => ({}),
-      onNonEmpty: (Tags) => ({
-        TagSpecifications: [{ ResourceType: "subnet" as const, Tags }],
-      }),
-    });
     const request = yield* Schema.decodeEffect(
       Schema.toType(CreateSubnetRequest),
-    )(Struct.assign(props, specifications));
+    )(Struct.assign(props, ec2TagSpecifications("subnet", tags)));
 
     const { Subnet: subnet } = yield* ec2.createSubnet(request);
 
@@ -476,34 +460,14 @@ export const makeSubnetManagement = Effect.gen(function* () {
       previous,
     );
 
-    const tagsMatch = yield* reconcileResourceEntries(
+    const tagsMatch = yield* ec2Tags.reconcile(
+      SubnetId,
+      readSubnet(observed).pipe(
+        Effect.flatMap(Effect.fromOption),
+        Effect.map(({ Tags }) => Tags ?? []),
+      ),
       desired.tags,
-      previous?.tags ?? {},
-      {
-        key: tagKey,
-        equivalent: sameTag,
-        read: readSubnet(observed).pipe(
-          Effect.flatMap(Effect.fromOption),
-          Effect.flatMap(({ Tags }) =>
-            Schema.decodeUnknownEffect(Schema.Array(tag))(Tags ?? []),
-          ),
-        ),
-        write: (changed, removed) =>
-          ec2
-            .deleteTags({ Resources: [SubnetId], Tags: removed })
-            .pipe(
-              Effect.when(Effect.succeed(Arr.isReadonlyArrayNonEmpty(removed))),
-              Effect.andThen(
-                ec2
-                  .createTags({ Resources: [SubnetId], Tags: changed })
-                  .pipe(
-                    Effect.when(
-                      Effect.succeed(Arr.isReadonlyArrayNonEmpty(changed)),
-                    ),
-                  ),
-              ),
-            ),
-      },
+      previous?.tags,
     );
 
     return ({ subnet }: typeof observation.Type) =>
