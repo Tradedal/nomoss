@@ -1,35 +1,21 @@
 import {
   AwsClientConfigurationError,
   AwsCredentialProvider,
-  AwsCredentials,
+  type AwsCredentials,
   AwsRegion,
-  AwsSessionToken,
 } from "@nomoss/aws/config";
 import { AwsArn, AwsRegionName } from "@nomoss/aws/model";
 import { makeSTSClient } from "@nomoss/aws/sts";
 import type { AssumeRoleRequest } from "@nomoss/aws/sts/schemas";
 import { Clock, Effect, Exit, Layer, Option, Schema } from "effect";
 import { FetchHttpClient } from "effect/http";
+import {
+  AwsSessionCredentials,
+  credentialSessionTtl,
+} from "../client-core/awsCredentialSession.js";
 import { awsCredentialExchangeClientLayer } from "./awsCredentialExchange.js";
-import { credentialSessionTtl } from "./awsCredentialSession.js";
 
-/**
- * The AwsStsCredentials schema requires an expiration
- * and session token with each key. The expiration determines when the
- * provider must obtain a new session.
- */
-export const AwsStsCredentials = AwsCredentials.mapFields((fields) => ({
-  ...fields,
-  sessionToken: AwsSessionToken,
-  expiration: Schema.DateFromString,
-})).pipe(
-  Schema.encodeKeys({
-    accessKeyId: "AccessKeyId",
-    secretAccessKey: "SecretAccessKey",
-    sessionToken: "SessionToken",
-    expiration: "Expiration",
-  }),
-);
+export { AwsSessionCredentials as AwsStsCredentials };
 
 /**
  * The awsAssumeRoleCredentialsLayer Layer lets an application sign AWS
@@ -65,7 +51,7 @@ export const awsAssumeRoleCredentialsLayer = (
         const response = yield* sts.assumeRole({ ...request, RoleArn });
 
         const credentials: AwsCredentials = yield* Schema.decodeUnknownEffect(
-          AwsStsCredentials,
+          AwsSessionCredentials,
         )(response.Credentials);
 
         const now = yield* Clock.currentTimeMillis;

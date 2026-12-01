@@ -3177,7 +3177,7 @@ export type DistributionSummary = {
   readonly ViewerCertificate: ViewerCertificate;
   readonly Restrictions: Restrictions;
   readonly WebACLId: string;
-  readonly HttpVersion: HttpVersion;
+  readonly HttpVersion: string;
   readonly IsIPV6Enabled: boolean;
   readonly AliasICPRecordals?: globalThis.ReadonlyArray<AliasICPRecordal>;
   readonly Staging: boolean;
@@ -3206,7 +3206,7 @@ export const DistributionSummary = Schema.Struct({
   ViewerCertificate: ViewerCertificate,
   Restrictions: Restrictions,
   WebACLId: Schema.String,
-  HttpVersion: HttpVersion,
+  HttpVersion: Schema.String,
   IsIPV6Enabled: Schema.Boolean,
   AliasICPRecordals: Schema.optionalKey(
     awsXmlList(Schema.Array(AliasICPRecordal), "AliasICPRecordal"),

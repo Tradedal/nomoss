@@ -1,5 +1,7 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
+import { max128CodePoints } from "@nomoss/aws/json-codecs";
 import { Schema } from "effect";
 
 export type _String2b51q9tud948o = string;
@@ -8,12 +10,7 @@ export const _String2b51q9tud948o = Schema.String.check(
   Schema.isMinLength(1).annotate({
     expected: "a value with a length of at least 1",
   }),
-).check(
-  Schema.isMaxCodePoints(128).annotate({
-    expected: "a string with at most 128 code points",
-    identifier: "_String2b51q9tud948o",
-  }),
-);
+).check(max128CodePoints.annotate({ identifier: "_String2b51q9tud948o" }));
 
 export type _String2kf2le5wn1rwd = string;
 
@@ -146,11 +143,7 @@ export const _String2os1mbwpuk8s5 = Schema.String.check(
     expected: "a string with at least 3 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^[a-zA-Z0-9._\\-]+$", "u"),
@@ -245,11 +238,7 @@ export const _String26k3xmhqqacdw = Schema.String.check(
     expected: "a string with at least 3 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-]+$", "u")).annotate(
       {
@@ -346,6 +335,22 @@ export const _String20rcq4q7kh2v0 = Schema.String.check(
     }),
   );
 
+export type _StringMax128 = string;
+
+export const _StringMax128 = Schema.String.check(
+  Schema.isMinCodePoints(3).annotate({
+    expected: "a string with at least 3 code points",
+  }),
+)
+  .check(max128CodePoints)
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[a-zA-Z0-9._\\-]+$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^[a-zA-Z0-9._\\-]+$",
+    }),
+  );
+
 export type _String20k3jt1ixdygx = string;
 
 export const _String20k3jt1ixdygx = Schema.String.check(
@@ -353,11 +358,7 @@ export const _String20k3jt1ixdygx = Schema.String.check(
     expected: "a value with a length of at least 1",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^[a-zA-Z0-9._\\- ]+$", "u"),
@@ -373,25 +374,7 @@ export const ViewPropertiesMap = Schema.Record(
   Schema.String,
   _String20k3jt1ixdygx,
 ).check(
-  Schema.isPropertyNames(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9._\\-]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9._\\-]+$",
-        }),
-      ),
-  ).annotate({
+  Schema.isPropertyNames(_StringMax128).annotate({
     expected: "an object with property names matching the schema",
     identifier: "ViewPropertiesMap",
   }),
@@ -1461,11 +1444,7 @@ export const _String2uxnxkfn2d7k7 = Schema.String.check(
     expected: "a string with at least 0 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(new globalThis.RegExp("^[A-Za-z0-9_]+$", "u")).annotate({
       expected: "a string matching the RegExp ^[A-Za-z0-9_]+$",
@@ -1480,11 +1459,7 @@ export const _String2hfurm5903adq = Schema.String.check(
     expected: "a string with at least 0 code points",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^[\\w\\d\\s_.,\\-:\\[\\]]+$", "u"),
@@ -1662,6 +1637,22 @@ export const SearchSampleQueriesSearchResult = Schema.Struct({
   ),
 }).annotate({ identifier: "SearchSampleQueriesSearchResult" });
 
+export type _StringMax128_1 = string;
+
+export const _StringMax128_1 = Schema.String.check(
+  Schema.isMinCodePoints(3).annotate({
+    expected: "a string with at least 3 code points",
+  }),
+)
+  .check(max128CodePoints)
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[a-zA-Z0-9._/\\-:$]+$", "u"),
+    ).annotate({
+      expected: "a string matching the RegExp ^[a-zA-Z0-9._/\\-:$]+$",
+    }),
+  );
+
 export type _String25pzg37g14pic = string;
 
 export const _String25pzg37g14pic = Schema.String.check(
@@ -1669,11 +1660,7 @@ export const _String25pzg37g14pic = Schema.String.check(
     expected: "a value with a length of at least 1",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^[a-zA-Z0-9._/\\-:]+$", "u"),
@@ -1691,25 +1678,7 @@ export const QueryParameterValues = Schema.Record(
   Schema.String,
   _String25pzg37g14pic,
 ).check(
-  Schema.isPropertyNames(
-    Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9._/\\-:$]+$", "u"),
-        ).annotate({
-          expected: "a string matching the RegExp ^[a-zA-Z0-9._/\\-:$]+$",
-        }),
-      ),
-  ).annotate({
+  Schema.isPropertyNames(_StringMax128_1).annotate({
     expected: "an object with property names matching the schema",
     identifier: "QueryParameterValues",
   }),

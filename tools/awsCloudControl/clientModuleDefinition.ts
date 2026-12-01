@@ -26,6 +26,7 @@ import {
   literal,
   namedImport,
   property,
+  yieldAll,
 } from "../codegen/typeScriptNodes.js";
 import type { AwsClientModel } from "./clientModelReader.js";
 import { AwsHttpRequestDefinition } from "./httpRequestDefinition.js";
@@ -134,7 +135,12 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         name: string,
         contract: string,
         events: Option.Option<ts.Expression>,
+        isSessionExchange: boolean,
       ) => {
+        const session = Option.liftPredicate(
+          { name, contract },
+          () => isSessionExchange,
+        );
         const streaming = Option.fromUndefinedOr(operation.xml).pipe(
           Option.map(({ response }) => response),
           Option.filter((response) => response._tag === "Stream"),
@@ -231,7 +237,10 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           },
         });
         const method = documented(
-          property(name, implementation),
+          Option.match(session, {
+            onNone: () => property(name, implementation),
+            onSome: () => factory.createShorthandPropertyAssignment(name),
+          }),
           description + usage,
         );
         const pages = Option.map(pageBinder, (pageBinder) =>
@@ -246,12 +255,13 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           binder,
           method,
           pages,
+          session,
         };
       };
 
       const operationPlan = (
         operation: AwsClientModel["operations"][number],
-        { protocol }: AwsClientModel["service"],
+        { protocol, service }: AwsClientModel["service"],
         schemaNames: Readonly<Record<string, string>>,
         queryInputs: Readonly<Record<string, string>>,
         withRest: boolean,
@@ -478,6 +488,8 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           name,
           contract,
           Option.map(events, ({ expression }) => expression),
+          service === "com.amazonaws.s3#AmazonS3" &&
+            operation.name === "CreateSession",
         );
 
         return {
@@ -587,6 +599,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         operations: ReadonlyArray<ts.Statement>,
         bindings: ReadonlyArray<ReturnType<typeof publicMethod>>,
       ) => {
+        const session = Arr.findFirst(bindings, ({ session }) =>
+          Option.isSome(session),
+        ).pipe(Option.flatMap(({ session }) => session));
         const pages = Arr.getSomes(Arr.map(bindings, ({ pages }) => pages));
         const binders = Arr.appendAll(
           Arr.dedupe(Arr.map(bindings, ({ binder }) => binder)),
@@ -597,11 +612,14 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           ),
         );
 
+        const service = identifier(serviceIdentifier);
+        const sessionProvider = identifier("sessions");
+        const binderArguments = Arr.prepend(
+          Option.toArray(Option.map(session, () => sessionProvider)),
+          service,
+        );
         const bindOperations = Arr.map(binders, (binder) =>
-          constant(
-            binder,
-            call(access("aws", binder), [identifier(serviceIdentifier)]),
-          ),
+          constant(binder, call(access("aws", binder), binderArguments)),
         );
 
         // The generated client binds Query operations to the version that
@@ -641,28 +659,70 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           factory.createObjectLiteralExpression(methods, true),
         );
 
-        const body = factory.createBlock(
-          Arr.flatten([bindOperations, query, operations, [result]]),
-          true,
-        );
-        const aws = factory.createParameterDeclaration(
-          undefined,
-          undefined,
-          "aws",
-        );
-        const buildClient = factory.createArrowFunction(
-          undefined,
-          undefined,
-          [aws],
-          undefined,
-          undefined,
-          body,
-        );
-
-        const acquire = call(access(access("Fx", "Effect"), "map"), [
-          identifier("AwsClient"),
-          buildClient,
+        const statements = Arr.flatten([
+          bindOperations,
+          query,
+          operations,
+          [result],
         ]);
+
+        // The generated S3 client shares the public CreateSession binding with
+        // its credential cache. The AWS client uses that operation to acquire
+        // bucket credentials with the configured principal.
+        // See ../../refs/aws-sdk-js-v3/clients/client-s3/src/S3Client.ts (resolveS3Config).
+        const fx = access("Fx", "Effect");
+        const client = identifier("AwsClient");
+        const acquire = Option.match(session, {
+          onNone: () =>
+            call(access(fx, "map"), [
+              client,
+              factory.createArrowFunction(
+                undefined,
+                undefined,
+                [
+                  factory.createParameterDeclaration(
+                    undefined,
+                    undefined,
+                    "aws",
+                  ),
+                ],
+                undefined,
+                undefined,
+                factory.createBlock(statements, true),
+              ),
+            ]),
+          onSome: ({ name, contract }) => {
+            const aws = constant("aws", yieldAll(client));
+            const exchange = constant(
+              name,
+              call(call(access("aws", "bindOperation"), [service]), [
+                identifier(contract),
+              ]),
+            );
+            const sessions = constant(
+              "sessions",
+              yieldAll(
+                call(access("aws", "makeS3ExpressSessions"), [
+                  identifier(name),
+                ]),
+              ),
+            );
+            return call(access(fx, "gen"), [
+              factory.createFunctionExpression(
+                undefined,
+                factory.createToken(ts.SyntaxKind.AsteriskToken),
+                undefined,
+                undefined,
+                [],
+                undefined,
+                factory.createBlock(
+                  Arr.prependAll(statements, [aws, exchange, sessions]),
+                  true,
+                ),
+              ),
+            ]);
+          },
+        });
         const factoryName = `make${serviceName}Client`;
 
         return documented(

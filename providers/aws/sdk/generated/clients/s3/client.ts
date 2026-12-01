@@ -6859,11 +6859,20 @@ const writeGetObjectResponseOperation = {
 } as const;
 
 /** The makeS3Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
-  const bindOperation = aws.bindOperation(s3Service);
-  const bindStreamingOperation = aws.bindStreamingOperation(s3Service);
-  const bindEventStreamOperation = aws.bindEventStreamOperation(s3Service);
-  const bindOperationPages = aws.bindOperationPages(s3Service);
+export const makeS3Client = Fx.Effect.gen(function* () {
+  const aws = yield* AwsClient;
+  const createSession = aws.bindOperation(s3Service)(createSessionOperation);
+  const sessions = yield* aws.makeS3ExpressSessions(createSession);
+  const bindOperation = aws.bindOperation(s3Service, sessions);
+  const bindStreamingOperation = aws.bindStreamingOperation(
+    s3Service,
+    sessions,
+  );
+  const bindEventStreamOperation = aws.bindEventStreamOperation(
+    s3Service,
+    sessions,
+  );
+  const bindOperationPages = aws.bindOperationPages(s3Service, sessions);
   return {
     /** This operation aborts a multipart upload. After a multipart upload is aborted, no additional parts can be uploaded using that upload ID. The storage consumed by any previously uploaded parts will be freed. However, if any part uploads are currently in progress, those part uploads might or might not succeed. As a result, it might be necessary to abort a given multipart upload multiple times in order to completely free all storage consumed by all parts. */
     abortMultipartUpload: bindOperation(abortMultipartUploadOperation),
@@ -6884,7 +6893,7 @@ export const makeS3Client = Fx.Effect.map(AwsClient, (aws) => {
     /** End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025, the request will receive an HTTP 405 (Method Not Allowed) error. */
     createMultipartUpload: bindOperation(createMultipartUploadOperation),
     /** Creates a session that establishes temporary security credentials to support fast authentication and authorization for the Zonal endpoint API operations on directory buckets. For more information about Zonal endpoint API operations that include the Availability Zone in the request endpoint, see S3 Express One Zone APIs in the Amazon S3 User Guide. */
-    createSession: bindOperation(createSessionOperation),
+    createSession,
     /** Deletes the S3 bucket. All objects (including all object versions and delete markers) in the bucket must be deleted before the bucket itself can be deleted. Success means AWS accepted the request. */
     deleteBucket: bindOperation(deleteBucketOperation),
     /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
