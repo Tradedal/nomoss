@@ -132,11 +132,12 @@ export const AwsRpcRequest = Schema.TaggedStruct("Rpc", {
 });
 
 /**
- * The AwsRestRequest schema requires the full input reference because
- * OpenAPI separates the body from parameters. The generated method can
- * then validate every argument before assigning fields to HTTP locations.
+ * The AwsRestRequest schema requires the full input reference so the client
+ * can validate arguments across the separate body and parameter definitions
+ * in OpenAPI. The binary request metadata identifies a blob that takes the
+ * entire HTTP body, so the client can send its bytes without a JSON wrapper.
  *
- * @see Smithy IDL, HTTP bindings (HTTP message bindings)
+ * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (HTTP message bindings and httpPayload)
  */
 export const AwsRestRequest = Schema.TaggedStruct("Rest", {
   "x-aws-input": OpenApiComponentReference,
@@ -144,13 +145,7 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
   "x-aws-http-bindings": Schema.Record(
     Schema.String,
     Schema.Struct({
-      location: Schema.Literals([
-        "LABEL",
-        "QUERY",
-        "HEADER",
-        "DOCUMENT",
-        "PAYLOAD",
-      ]),
+      location: Schema.Literals(["LABEL", "QUERY", "HEADER", "DOCUMENT"]),
       name: Schema.NonEmptyString,
     }),
   ),

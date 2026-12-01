@@ -46,6 +46,30 @@ export const identifier = (name: string) => {
 };
 
 /**
+ * The namedImport helper lets a generator emit type references without loading
+ * the imported module at runtime. Use `typeOnly` when every imported name is
+ * used as a type.
+ */
+export const namedImport = (
+  module: string,
+  names: ReadonlyArray<string>,
+  typeOnly = false,
+) => {
+  const factory = ts.factory;
+  const bindings = factory.createNamedImports(
+    Arr.map(names, (name) =>
+      factory.createImportSpecifier(false, undefined, identifier(name)),
+    ),
+  );
+
+  return factory.createImportDeclaration(
+    undefined,
+    factory.createImportClause(typeOnly, undefined, bindings),
+    literal(module),
+  );
+};
+
+/**
  * The property helper requires callers to quote a field's name when it cannot
  * appear as a TypeScript identifier. The literal and print helpers supply that
  * quoted form for a field in a generated object.

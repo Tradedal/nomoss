@@ -24,6 +24,7 @@ import {
   expressionArrow,
   identifier,
   literal,
+  namedImport,
   property,
 } from "../codegen/typeScriptNodes.js";
 import type { AwsClientModel } from "./clientModelReader.js";
@@ -90,24 +91,6 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         );
       };
 
-      const namedImport = (
-        module: string,
-        names: ReadonlyArray<string>,
-        typeOnly = false,
-      ) => {
-        const bindings = factory.createNamedImports(
-          Arr.map(names, (name) =>
-            factory.createImportSpecifier(false, undefined, identifier(name)),
-          ),
-        );
-
-        return factory.createImportDeclaration(
-          undefined,
-          factory.createImportClause(typeOnly, undefined, bindings),
-          literal(module),
-        );
-      };
-
       const namespaceImport = (module: string, name: string) =>
         factory.createImportDeclaration(
           undefined,
@@ -124,6 +107,9 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       ]);
       const emptyRpcOutputImport = namedImport("@nomoss/aws/json-codecs", [
         "awsJsonRpcEmptyOutput",
+      ]);
+      const blobBodyImport = namedImport("@nomoss/aws/json-codecs", [
+        "awsHttpBlobBody",
       ]);
       const xmlOutputImport = namespaceImport(
         "@nomoss/aws/rest-xml-codecs",
@@ -268,7 +254,8 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         withRest: boolean,
         errors: ts.Expression,
       ) => {
-        const { output, rest } = operation;
+        const { output, rest, xml, successStatus } = operation;
+
         // The operationPlan helper uses the EC2 form input when present.
         // An XML definition of the same shape can have different names for
         // its members. See refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst
@@ -286,15 +273,25 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           onSome: (name) => access("Schemas", schemaNames[name]),
         });
 
-        // A bodyless REST reply needs a codec for its status. An XML
-        // document needs a codec for the modeled root element before the
-        // method can return its contents. See Effect HttpApiSchema (Empty)
-        // and Smithy IDL, Protocol traits (xmlName).
-        const response = Match.value({ ...operation, protocol }).pipe(
+        // The operationPlan helper lets a client accept a successful REST
+        // response with an empty body at the status declared by Smithy. For
+        // a REST XML document, the modeled root element identifies the
+        // document whose fields the operation returns.
+        // See ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (http)
+        // and ../../refs/effect/packages/effect/src/http-api/HttpApiSchema.ts (Empty).
+        // See ../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (xmlName).
+        const response = Match.value({
+          output,
+          rest,
+          xml,
+          successStatus,
+          protocol,
+        }).pipe(
           Match.when(
             { rest: { binaryResponse: Match.defined } },
             ({ rest: { binaryResponse } }) => {
               const { member, headers, contentType } = binaryResponse;
+
               return {
                 expression: xmlResponses.responseWithHeaders(
                   outputSchema,
@@ -307,7 +304,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
                     members: [member],
                   },
                 ),
-                imports: [httpApiSchemaImport],
+                imports: [httpApiSchemaImport, blobBodyImport],
               };
             },
           ),
@@ -362,14 +359,15 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           Option.fromUndefinedOr(operation.xml),
           (xml) => requests.restXmlFields(input, xml, withRest),
         );
+        const jsonRequest = Option.map(
+          Option.fromUndefinedOr(rest),
+          (request) => requests.restJsonFields(input, request, withRest),
+        );
 
         const requestFields = Match.value(protocol).pipe(
           Match.when(Match.is("awsQuery", "ec2Query"), () => Option.none()),
           Match.orElse(() =>
-            Option.fromUndefinedOr(rest).pipe(
-              Option.map((request) =>
-                requests.restJsonFields(input, request, withRest),
-              ),
+            Option.map(jsonRequest, ({ expression }) => expression).pipe(
               Option.orElse(() =>
                 Option.map(xmlRequest, ({ expression }) => expression),
               ),
@@ -419,26 +417,14 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             xmlResponses.eventUnionExpression(events, schemaNames),
           ),
         );
-        const imports = Arr.appendAll(
+
+        const imports = Arr.flatten([
           response.imports,
+          Option.match(jsonRequest, {
+            onNone: () => [],
+            onSome: ({ imports }) => imports,
+          }),
           Arr.getSomes([
-            Option.liftPredicate(
-              Arr.getSomes([
-                Option.liftPredicate(
-                  "awsHttpBlobBody",
-                  () => rest?.binaryResponse !== undefined,
-                ),
-                Option.liftPredicate(
-                  "awsHttpBlobRequest",
-                  () => rest?.requestBlob !== undefined,
-                ),
-              ]),
-              Arr.isArrayNonEmpty,
-            ).pipe(
-              Option.map((names) =>
-                namedImport("@nomoss/aws/json-codecs", names),
-              ),
-            ),
             Option.liftPredicate(
               xmlOutputImport,
               () =>
@@ -452,7 +438,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
                 Option.exists(xmlRequest, ({ payload }) => payload),
             ),
           ]),
-        );
+        ]);
 
         const method = publicMethod(
           operation,

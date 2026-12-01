@@ -16,6 +16,7 @@ import {
   expressionArrow,
   identifier,
   literal,
+  namedImport,
   property,
 } from "../codegen/typeScriptNodes.js";
 import type { AwsOpenApiDocument, AwsOpenApiInvocation } from "./model.js";
@@ -65,13 +66,13 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         ]);
 
       /**
-       * The requestFieldSchemas helper selects the original input codecs for
-       * each HTTP location. When Smithy supplies a distinct name, the request uses
-       * that name while the caller still supplies the field from the input schema.
+       * The requestFieldSchemas helper lets callers supply values under their
+       * modeled member names when Smithy gives a header or query parameter a
+       * different HTTP name.
        *
-       * @see Effect Schema (Struct.mapFields, StructWithRest and encodeKeys)
-       * @see Effect Array (groupBy and getSomes)
-       * @see Smithy IDL, HTTP bindings (httpLabel, httpQuery and httpHeader)
+       * @see ../../refs/effect/packages/effect/src/Schema.ts (Struct.mapFields, StructWithRest and encodeKeys)
+       * @see ../../refs/effect/packages/effect/src/Array.ts (groupBy and getSomes)
+       * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpLabel, httpQuery and httpHeader)
        */
       const requestFieldSchemas = (
         input: ts.Expression,
@@ -472,12 +473,37 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         );
 
       /**
-       * The restJsonFields method gives each HTTP location the original
-       * field codecs, so a field still has the modeled constraints when
-       * Effect serializes it outside the JSON body.
+       * The jsonCodec helper lets a client module import a codec once even
+       * when several operations use it. Create one function per codec because
+       * the module identifies duplicate imports by node identity.
        *
-       * @see Effect Schema (Struct.mapFields)
-       * @see Smithy IDL, HTTP bindings (HTTP message bindings)
+       * @see ./clientModuleDefinition.ts (operationPlans)
+       * @see ../../refs/effect/packages/effect/src/Array.ts (dedupe)
+       */
+      const jsonCodec = (name: string) => {
+        const importDeclaration = namedImport("@nomoss/aws/json-codecs", [
+          name,
+        ]);
+
+        return (
+          field: "query" | "payload",
+          args: ReadonlyArray<ts.Expression>,
+        ) => ({
+          field,
+          expression: call(identifier(name), args),
+          importDeclaration,
+        });
+      };
+
+      const blobRequest = jsonCodec("awsHttpBlobRequest");
+
+      /**
+       * The restJsonFields method lets the emitter send a blob as the entire
+       * request body while keeping the modeled constraints on headers and
+       * query parameters.
+       *
+       * @see ../../refs/effect/packages/effect/src/Schema.ts (Struct.mapFields)
+       * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)
        */
       const restJsonFields = (
         input: ts.Expression,
@@ -495,21 +521,29 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           withRest,
         );
 
-        return requestFieldsExpression(
-          Option.match(Option.fromUndefinedOr(requestBlob), {
-            onNone: () => fields,
-            onSome: ({ member, contentType }) =>
-              Record.set(
-                fields,
-                "payload",
-                call(identifier("awsHttpBlobRequest"), [
-                  input,
-                  expressionArrow("value", access("value", member)),
-                  literal(contentType),
-                ]),
-              ),
-          }),
-        );
+        const codecs = Arr.getSomes([
+          Option.map(
+            Option.fromUndefinedOr(requestBlob),
+            ({ member, contentType }) =>
+              blobRequest("payload", [
+                input,
+                expressionArrow("value", access("value", member)),
+                literal(contentType),
+              ]),
+          ),
+        ]);
+
+        return {
+          expression: requestFieldsExpression(
+            Arr.reduce(codecs, fields, (fields, { field, expression }) =>
+              Record.set(fields, field, expression),
+            ),
+          ),
+          imports: Arr.map(
+            codecs,
+            ({ importDeclaration }) => importDeclaration,
+          ),
+        };
       };
 
       /**

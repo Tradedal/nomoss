@@ -1,7 +1,6 @@
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -886,17 +885,32 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     }
 
     /**
-     * The addRestJsonMetadata method gives the TypeScript emitter the complete
-     * input shape. OpenAPI separates the body from labels, headers, and query
-     * parameters, but the generated method accepts them in one input object.
+     * The addRestJsonMetadata method lets the emitter validate the caller's
+     * input as one object even though OpenAPI describes the body and parameters
+     * separately. A buffered blob bound with httpPayload takes the entire body,
+     * so the emitter receives it only in the binary request metadata.
      *
      * @see HttpBindingIndex#getRequestBindings
+     * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)"
      */
     private static void addRestJsonMetadata(
         Context<? extends Trait> context, OperationShape shape, OperationObject.Builder result) {
       var model = context.getModel();
       var index = HttpBindingIndex.of(model);
-      var request = index.getRequestBindings(shape).values();
+      var converter = context.getJsonSchemaConverter();
+      var fields = Node.objectNodeBuilder();
+
+      for (var binding : index.getRequestBindings(shape).values()) {
+        var member = binding.getMember();
+        var name = converter.toPropertyName(member);
+
+        if (binding.getLocation() == HttpBinding.Location.PAYLOAD) {
+          result.putExtension("x-aws-binary-request",
+              restJsonBinaryRequest(model, index, shape, member, name));
+        } else {
+          fields.withMember(name, restJsonBinding(shape, binding));
+        }
+      }
 
       var errors = OperationIndex.of(model).getErrors(shape).stream()
           .map(context::createRef)
@@ -904,33 +918,24 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
       result.putExtension("x-aws-input", operationInputRef(context, shape).toNode())
           .putExtension("x-aws-errors", errors)
-          .putExtension("x-aws-http-bindings",
-              httpBindings(context.getJsonSchemaConverter(), shape, request));
+          .putExtension("x-aws-http-bindings", fields.build());
 
-      restJsonBinaryRequest(context, index, shape)
-          .ifPresent(metadata -> result.putExtension("x-aws-binary-request", metadata));
       restJsonBinaryResponse(context, index, shape)
           .ifPresent(metadata -> result.putExtension("x-aws-binary-response", metadata));
     }
 
     /**
-     * The restJsonBinaryRequest method supplies the member and media type for
-     * a blob that takes the entire HTTP body. Smithy resolves the media type
-     * from the payload shape. A request that binds a different payload shape
-     * or a stream fails generation because this client has no codec for it.
+     * The restJsonBinaryRequest method lets the emitter send a buffered blob
+     * using the media type Smithy derives from its payload shape. An operation
+     * that binds a stream or a non-blob shape to the entire body fails
+     * generation because this client has no request codec for it.
      *
      * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-restjson1-protocol.rst (Content-Type)"
      * @see HttpBindingIndex#determineRequestContentType
      */
-    private static Optional<ObjectNode> restJsonBinaryRequest(
-        Context<? extends Trait> context, HttpBindingIndex index, OperationShape operation) {
-      var payload = index.getRequestBindings(operation, HttpBinding.Location.PAYLOAD);
-      if (payload.isEmpty()) {
-        return Optional.empty();
-      }
-
-      var member = payload.get(0).getMember();
-      var target = context.getModel().expectShape(member.getTarget());
+    private static ObjectNode restJsonBinaryRequest(
+        Model model, HttpBindingIndex index, OperationShape operation, MemberShape member, String name) {
+      var target = model.expectShape(member.getTarget());
       if (!isBufferedBlob(target)) {
         throw new IllegalArgumentException(
             operation.getId() + " requires a REST JSON payload codec for " + target.getType());
@@ -938,11 +943,10 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
       var contentType = index.determineRequestContentType(operation, "application/json")
           .orElseThrow();
-      var name = context.getJsonSchemaConverter().toPropertyName(member);
 
-      return Optional.of(Node.objectNode()
+      return Node.objectNode()
           .withMember("member", name)
-          .withMember("contentType", contentType));
+          .withMember("contentType", contentType);
     }
 
     /**
@@ -997,28 +1001,15 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     }
 
     /**
-     * The httpBindings method indexes the wire locations under the
-     * encoded input member names the shared client receives.
+     * The restJsonBinding method lets the emitter use the header name declared
+     * by Smithy while the caller keeps the modeled member name.
      *
-     * @see JsonSchemaConverter#toPropertyName
-     */
-    private static ObjectNode httpBindings(
-        JsonSchemaConverter converter, OperationShape shape, Collection<HttpBinding> request) {
-      return request.stream().collect(ObjectNode.collectStringKeys(
-          binding -> converter.toPropertyName(binding.getMember()),
-          binding -> restJsonBinding(shape, binding)));
-    }
-
-    /**
-     * The restJsonBinding method preserves the distinction between a member
-     * that takes the entire body and one that belongs in a JSON object.
-     * Generation fails for HTTP locations the client has no codec for.
-     *
-     * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)"
+     * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpHeader)"
+     * @see HttpBindingIndex#getRequestBindings
      */
     private static ObjectNode restJsonBinding(OperationShape shape, HttpBinding binding) {
       return switch (binding.getLocation()) {
-        case LABEL, QUERY, HEADER, DOCUMENT, PAYLOAD -> Node.objectNode()
+        case LABEL, QUERY, HEADER, DOCUMENT -> Node.objectNode()
             .withMember("location", binding.getLocation().toString())
             .withMember("name", binding.getLocationName());
         default -> throw new IllegalArgumentException(
