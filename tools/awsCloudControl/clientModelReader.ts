@@ -424,8 +424,13 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               ]),
             ),
           );
-          const events = Arr.flatMap(operations, ({ restXml }) =>
-            Record.values(restXml?.outputEvents ?? {}),
+          const events = Arr.flatMap(
+            Arr.getSomes(
+              Arr.map(operations, ({ eventStream }) =>
+                Option.fromUndefinedOr(eventStream),
+              ),
+            ),
+            ({ events }) => Record.values(events),
           );
           const eventNames = HashSet.fromIterable(events);
           const xmlProjections = HashSet.fromIterable(

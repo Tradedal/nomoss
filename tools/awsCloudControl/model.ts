@@ -89,9 +89,6 @@ export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
       }),
     ),
     response: AwsXmlBindings,
-    outputEvents: Schema.optionalKey(
-      Schema.Record(Identifier, OpenApiComponentName),
-    ),
     query: Schema.Record(Schema.String, Schema.String),
     greedyLabelIndex: Schema.optionalKey(
       Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
@@ -194,6 +191,12 @@ export const AwsOpenApiOperation = Schema.Struct({
   responses: ClientOperation.fields.responses,
   "x-aws-idempotency-tokens": Schema.Array(Identifier),
   "x-aws-pagination": Schema.optionalKey(AwsPagination),
+  "x-aws-event-stream": Schema.optionalKey(
+    Schema.Struct({
+      events: Schema.Record(Identifier, OpenApiComponentName),
+      httpVersion: Schema.optionalKey(Schema.Literal("h2")),
+    }),
+  ),
 });
 
 /**
@@ -259,5 +262,6 @@ export interface AwsOpenApiInvocation {
     | undefined;
   readonly idempotencyTokens: ReadonlyArray<string>;
   readonly pagination: typeof AwsPagination.Type | undefined;
+  readonly eventStream: (typeof AwsOpenApiOperation.Type)["x-aws-event-stream"];
   readonly errors: ReadonlyArray<typeof AwsOpenApiError.Type>;
 }

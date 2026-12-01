@@ -480,6 +480,7 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
           successMediaTypes,
           successStatus,
           output,
+          eventStream,
         }: AwsOpenApiInvocation,
         bindings: RestXml,
         readDocument: ReturnType<typeof documentReader>,
@@ -529,7 +530,7 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
             Arr.isReadonlyArrayEmpty(body),
           mediaType,
           output,
-          outputEvents: bindings.outputEvents,
+          eventStream,
           hasPrefixHeaders: Option.isSome(prefixHeaders),
           hasHeaders: !Record.isEmptyRecord(headers),
           wholeBody: payload.pipe(
@@ -576,14 +577,14 @@ export class AwsRestXmlModelReader extends Context.Service<AwsRestXmlModelReader
             {
               mediaType: "application/vnd.amazon.eventstream",
               output: Match.string,
-              outputEvents: Match.defined,
+              eventStream: Match.defined,
               hasPrefixHeaders: false,
               hasHeaders: false,
               wholeBody: { binding: { type: "union", streaming: true } },
             },
-            ({ mediaType, outputEvents }) =>
+            ({ mediaType, eventStream }) =>
               Result.all(
-                Record.map(outputEvents, (component) =>
+                Record.map(eventStream.events, (component) =>
                   readEvent(component, readDocument),
                 ),
               ).pipe(

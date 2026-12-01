@@ -17,6 +17,7 @@ import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.auth.SigV4Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait;
+import software.amazon.smithy.aws.traits.protocols.AwsProtocolTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryCompatibleTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryErrorTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
@@ -29,6 +30,8 @@ import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
 import software.amazon.smithy.jsonschema.Schema;
 import software.amazon.smithy.model.Model;
+import software.amazon.smithy.model.knowledge.EventStreamIndex;
+import software.amazon.smithy.model.knowledge.EventStreamInfo;
 import software.amazon.smithy.model.knowledge.HttpBinding;
 import software.amazon.smithy.model.knowledge.HttpBindingIndex;
 import software.amazon.smithy.model.knowledge.PaginatedIndex;
@@ -757,7 +760,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    *
    * @see "AWS JSON 1.0 and 1.1, Identification for claiming"
    */
-  public static final class AwsJsonProtocol<P extends Trait> implements OpenApiProtocol<P> {
+  public static final class AwsJsonProtocol<P extends AwsProtocolTrait> implements OpenApiProtocol<P> {
     private final Class<P> protocolType;
     private final String contentType;
 
@@ -804,12 +807,20 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     @Override
     public Optional<Operation> createOperation(
         Context<P> context, OperationShape operation) {
+      var events = EventStreamIndex.of(context.getModel()).getOutputInfo(operation);
       var description = OperationObject.builder()
           .operationId(operation.getId().getName())
           .addParameter(targetHeader(context.getService(), operation))
           .requestBody(requestBody(context, operation))
-          .putResponse("200", successResponse(context, operation));
+          .putResponse("200", successResponse(context, operation, events));
 
+      events.ifPresent(info -> {
+        if (info.hasInitialMessage()) {
+          throw new IllegalArgumentException("Initial event response is unsupported for " + operation.getId());
+        }
+
+        description.putExtension("x-aws-event-stream", eventStreamMetadata(context, info));
+      });
       addModeledResponses(context, operation, description);
 
       var method = getOperationMethod(context, operation);
@@ -853,7 +864,17 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
      *
      * @see "AWS JSON 1.0, Empty body serialization"
      */
-    private ResponseObject successResponse(Context<P> context, OperationShape operation) {
+    private ResponseObject successResponse(
+        Context<P> context, OperationShape operation, Optional<EventStreamInfo> events) {
+      if (events.isPresent()) {
+        return ResponseObject.builder()
+            .description("Successful operation response")
+            .putContent("application/vnd.amazon.eventstream", MediaTypeObject.builder()
+                .schema(Schema.builder().type("string").format("binary").build())
+                .build())
+            .build();
+      }
+
       var content = Optional.of(operation.getOutputShape())
           .filter(id -> !id.equals(UnitTypeTrait.UNIT))
           .map(id -> context.getModel().expectShape(id, StructureShape.class))
@@ -903,6 +924,36 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           .putContent(contentType, content)
           .build();
     }
+  }
+
+  /**
+   * AWS event headers name the union member that supplies the payload schema.
+   * A service can require HTTP/2 for the event response while ordinary requests
+   * use HTTP/1.1.
+   *
+   * See refs/smithy/docs/source-2.0/spec/streaming.rst (Client behavior) and
+   * refs/smithy/docs/source-2.0/aws/protocols/aws-json-1_1-protocol.rst (eventStreamHttp).
+   * @see EventStreamInfo#getEvents
+   * @see AwsProtocolTrait#getEventStreamHttp
+   */
+  static ObjectNode eventStreamMetadata(Context<? extends AwsProtocolTrait> context, EventStreamInfo info) {
+    var events = info.getEvents().entrySet().stream()
+        .sorted(Map.Entry.comparingByKey())
+        .collect(ObjectNode.collectStringKeys(
+            Map.Entry::getKey, event -> context.createRef(event.getValue()).toNode()));
+
+    var protocol = context.getProtocolTrait();
+    var http2 = Stream.of(protocol.getEventStreamHttp(), protocol.getHttp())
+        .filter(versions -> !versions.isEmpty())
+        .findFirst()
+        .map(versions -> versions.stream().filter(List.of("http/1.1", "h2")::contains).findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("Unsupported event stream HTTP versions " + versions)))
+        .filter("h2"::equals);
+
+    return Node.objectNodeBuilder()
+        .withMember("events", events)
+        .withOptionalMember("httpVersion", http2.map(Node::from))
+        .build();
   }
 
   /**

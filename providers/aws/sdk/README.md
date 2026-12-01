@@ -1,5 +1,7 @@
 # @nomoss/aws
 
+<p align="center"><img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.6/media/nomoss-logo.svg" alt="Nomoss" width="168"></p>
+
 [Tradedal](https://github.com/Tradedal) develops `@nomoss/aws` as part of Nomoss, an open source tool for managing infrastructure declared in TypeScript. When Nomoss applies a stack that declares AWS resources, it uses this SDK to make the AWS API calls. The SDK generates its clients from AWS Smithy models, so the TypeScript inputs and results follow the shapes AWS defines for each operation.
 
 Developers can use the SDK on its own to call AWS from Effect applications on Node.js 24 or later. For example, a worker can read messages from an existing SQS queue using the same SDK that Nomoss uses to manage queues.
@@ -8,7 +10,7 @@ The SDK runs on Effect and uses Effect's `@effect/platform-node-shared` package 
 
 ## SDK feature support
 
-The SDK exports 56 AWS service clients. The [service inventory](../../../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage for each service and the results of live AWS calls.
+The SDK exports 57 AWS service clients. The [service inventory](../../../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage for each service and the results of live AWS calls.
 
 | Area | Feature | Status | What works | What is missing and why |
 | --- | --- | --- | --- | --- |
@@ -27,7 +29,7 @@ The SDK exports 56 AWS service clients. The [service inventory](../../../docs/ap
 | Protocols and transport | EC2 Query | Partial | `@nomoss/aws/ec2` exports VPC lifecycle operations and paginated subnet reads. The VPC lifecycle and subnet reads ran against AWS in `us-east-1`. | The [EC2 manifest](../../../tools/awsServiceResources/sources/ec2.json) lists the available operations. |
 | Protocols and transport | Smithy RPC v2 CBOR | Unavailable | | The SDK has no serializer or decoder for this protocol. |
 | Protocols and transport | S3 Select event stream | Supported | `SelectObjectContent` returns an Effect stream of AWS events. Stopping consumption closes the response. | The SDK reads one response and keeps no position from which to resume after a read failure. |
-| Protocols and transport | Outbound event streams and HTTP/2 | Unavailable | The live SDK layer supplies a Node.js HTTP transport. The shared event reader decodes incoming frames. | The SDK has no outbound event stream encoder and does not configure an HTTP/2 transport for its operations. |
+| Protocols and transport | AWS event streams over HTTP/2 | Partial | The live SDK layer uses HTTP/2 when the generated operation requires it. The shared event reader decodes incoming frames for Kinesis `SubscribeToShard`. | The SDK has no outbound event stream encoder. |
 | Transfers and integrity | S3 object uploads and downloads | Partial | `PutObject` accepts bytes or an Effect stream. `GetObject` returns response headers and a byte stream. Closing the Effect scope releases the response. | A download can retry while opening the response. A read failure after the caller receives the stream ends the download because a fresh request could repeat bytes already read. |
 | Transfers and integrity | Request and response checksums | Partial | For modeled requirements, the SDK computes CRC32, MD5, SHA-1, and SHA-256 over buffered bodies. It accepts a supplied checksum and exposes modeled checksum fields in responses. | The SDK has no CRC32C or CRC64NVME calculation, checksum trailers for streamed uploads, automatic response checksum validation, or SQS message MD5 verification. Supply a checksum for a streamed upload when required and verify returned checksums in the application. |
 | Transfers and integrity | Request compression | Unavailable | The SDK sends the request body produced by the operation's codec. | It does not gzip requests based on the model and payload size, as AWS SDK v3 can for CloudWatch `PutMetricData`. |
@@ -37,7 +39,7 @@ The SDK exports 56 AWS service clients. The [service inventory](../../../docs/ap
 | Retries and pagination | Modeled waiters | Unavailable | Applications can call the operation that reads the state they need. | The SDK does not generate polling helpers that wait for a modeled state, such as a resource becoming available. |
 | Service coverage and helpers | Lambda | Partial | The client exports 24 of 88 modeled operations. It can manage function code and settings and invoke a function. `Invoke` returns the response bytes, modeled headers, and HTTP status. | The client does not export alias, event source mapping, or function URL operations. The manifest lists the published operations. |
 | Service coverage and helpers | API Gateway and API Gateway V2 | Supported | API Gateway exports all 124 modeled operations, and API Gateway V2 exports all 103. Both clients return exported definitions as bytes. | The client contract and signed export requests were verified against HTTP fixtures. Native stack management for these resources is tracked in the [provider inventory](../../../docs/application/aws-resource-coverage.md#api-gateway-v2). |
-| Service coverage and helpers | Kinesis Data Streams | Unavailable | The SDK exports no Kinesis client. | `SubscribeToShard` requires an HTTP/2 event stream. The generator treats its response as ordinary JSON. |
+| Service coverage and helpers | Kinesis Data Streams | Supported | `@nomoss/aws/kinesis` exports all 45 modeled operations. `SubscribeToShard` returns an Effect stream of tagged events and releases the response when the caller stops reading. | After AWS closes a subscription, the caller can open another with the last continuation sequence number it received. |
 | Service coverage and helpers | Managed S3 multipart uploads | Unavailable | The S3 client exposes operations to start an upload, upload parts, complete it, or abort it. | The application must coordinate parts and cleanup. The SDK has no equivalent of the AWS SDK v3 `Upload` helper for parallel multipart uploads. |
 | Service coverage and helpers | DynamoDB Document Client | Unavailable | The DynamoDB client accepts and returns modeled `AttributeValue` values. | The application must convert ordinary JavaScript values to and from `AttributeValue` because the SDK has no Document Client. |
 
