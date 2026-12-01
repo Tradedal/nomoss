@@ -4,8 +4,14 @@ import { awsClientLayer } from "@nomoss/aws";
 import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
 import { Console, Effect, Layer } from "effect";
 import { Command } from "effect/cli";
-import { nomossCliVersion, renderCliFailure } from "nomoss/cli";
+import {
+  nomossCliVersion,
+  renderCliFailure,
+  stackCommandRuntimeLayer,
+  withStackCommands,
+} from "nomoss/cli";
 import { AwsEnvironment } from "nomoss/providers/aws";
+import { roleVerificationStack } from "./roleVerificationStack.js";
 
 const environment = AwsEnvironment.layer.pipe(
   Layer.provide(awsClientLayer),
@@ -29,6 +35,18 @@ NodeRuntime.runMain(
           ).pipe(
             Command.withDescription("Show the AWS identity Nomoss uses"),
             Command.provide(environment),
+          ),
+          Command.make("test-role").pipe(
+            Command.withDescription(
+              "Manage an IAM role for testing credentials",
+            ),
+            withStackCommands(roleVerificationStack),
+            Command.provide(
+              stackCommandRuntimeLayer.pipe(
+                Layer.provideMerge(roleVerificationStack.providers),
+                Layer.provide(roleVerificationStack.state),
+              ),
+            ),
           ),
         ]),
         Command.run({ version }),
