@@ -1,6 +1,6 @@
 <h1 align="center">Rolling infra gathers <img src="media/nomoss-logo.svg" alt="Nomoss" width="168" align="middle"></h1>
 
-<p align="center">Declare cloud infrastructure in TypeScript and manage it with Effect.</p>
+<p align="center">Declare infrastructure in TypeScript and manage it with Effect.</p>
 
 ## How it works
 

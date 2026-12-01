@@ -54,7 +54,7 @@ The catalog includes declarations for [Route 53 hosted zones](../../providers/aw
 
 ## Foundational SDK inventory
 
-The [SDK feature table](../../providers/aws/sdk/README.md#sdk-feature-support) describes protocol, routing, and credential support. This inventory records operation coverage and the results of AWS calls in `us-east-1`. An empty list confirms that the client decoded the response; a separate read verifies how it handles an existing resource.
+The [SDK feature table](aws-sdk-feature-support.md) describes protocol, routing, and credential support. This inventory records operation coverage and the results of AWS calls in `us-east-1`. An empty list confirms that the client decoded the response; a separate read verifies how it handles an existing resource.
 
 | Service | Pinned manifest | SDK result | Live verification |
 | --- | --- | --- | --- |
