@@ -166,7 +166,7 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
       const emitSchema = (
         module: SourceFile,
         name: string,
-        code: SchemaRepresentation.Code,
+        code: CompiledSchemas["codes"][number],
         isExported = false,
       ) => {
         const typeName = Match.value(

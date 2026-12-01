@@ -19,7 +19,10 @@ import {
 import type { ts } from "ts-morph";
 import type { OpenApiSpecification } from "../codegen/catalogSchemas.js";
 import { OperationCatalogs } from "../codegen/operationCatalogs.js";
-import { SchemaCompilation } from "../codegen/schemaCompilation.js";
+import {
+  SchemaCompilation,
+  type SchemaDeclarationGenerator,
+} from "../codegen/schemaCompilation.js";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
 import { access, call, identifier, print } from "../codegen/typeScriptNodes.js";
 import {
@@ -66,7 +69,7 @@ const decodeSmithyStringEnum = Schema.decodeUnknownOption(SmithyStringEnum, {
 
 const streamingBody = { upload: "AwsUploadBody", download: "AwsDownloadBody" };
 type XmlMembers = typeof AwsXmlMembers.Type;
-type DeclarationInput = SchemaRepresentation.Generation.DeclarationInput;
+type DeclarationInput = Parameters<SchemaDeclarationGenerator>[0];
 
 /**
  * The AwsClientModelReader service accepts a modeled shape name from multiple
@@ -575,6 +578,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
           // See Smithy JsonSchemaShapeVisitor (structureShape and mapShape) and
           // ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (closeObjects).
           const imported = yield* compilation.importSchemas(normalized, {
+            // @effect-diagnostics-next-line experimentalApiUsage:off
             closeObjects: true,
             patterns: "apply",
             onEnter: (input) => {

@@ -16,6 +16,7 @@ import {
   type ResourceRequestMapping,
   type ResourceType,
 } from "../../src/core/resource/model.js";
+import type { SchemaDeclarationGenerator } from "./schemaCompilation.js";
 import { jsonExpression } from "./typeScriptJson.js";
 import { identifier, print, printer } from "./typeScriptNodes.js";
 
@@ -161,18 +162,18 @@ export const applyResourceRelationships = (
                         const json = Schema.declare<ResourceInputJson>(
                           Schema.is(ResourceInputJsonSchema),
                           {
+                            // @effect-diagnostics-next-line experimentalApiUsage:off
                             toCode: () => {
-                              const code: SchemaRepresentation.Generation.DeclarationOutput =
-                                {
-                                  runtime: print(
-                                    identifier("ResourceInputJsonSchema"),
+                              const code = {
+                                runtime: print(
+                                  identifier("ResourceInputJsonSchema"),
+                                ),
+                                Type: print(
+                                  factory.createTypeReferenceNode(
+                                    "ResourceInputJson",
                                   ),
-                                  Type: print(
-                                    factory.createTypeReferenceNode(
-                                      "ResourceInputJson",
-                                    ),
-                                  ),
-                                };
+                                ),
+                              };
 
                               return code;
                             },
@@ -325,9 +326,7 @@ export const referenceSchema = <Type extends ResourceType>(
   // it through ResourceReferenceSchema. Both forms carry the same identity and
   // output mapping, allowing core to save and later resolve the dependency.
   const reference = ResourceReferenceSchema(resourceType, mapping).annotate({
-    toCode: ({
-      typeParameters,
-    }: SchemaRepresentation.Generation.DeclarationInput) => {
+    toCode: ({ typeParameters }: Parameters<SchemaDeclarationGenerator>[0]) => {
       // Effect supplies runtime and type expressions as source fragments.
       // Parse them as AST nodes before embedding them in the codec and entity
       // types so composed resource identities retain their original structure.
@@ -360,7 +359,7 @@ export const referenceSchema = <Type extends ResourceType>(
         [entityType],
       );
 
-      const code: SchemaRepresentation.Generation.DeclarationOutput = {
+      const code = {
         runtime: printer.printNode(
           ts.EmitHint.Expression,
           runtime,

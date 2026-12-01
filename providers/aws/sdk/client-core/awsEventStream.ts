@@ -3,6 +3,7 @@ import { crc32 } from "node:zlib";
 import {
   Chunk,
   Context,
+  Data,
   Effect,
   HashMap,
   Layer,
@@ -37,6 +38,10 @@ type EventStreamMessage = {
   readonly headers: Readonly<Record<string, string | undefined>>;
   readonly body: Uint8Array;
 };
+
+class InvalidEventStreamHeader extends Data.TaggedError(
+  "InvalidEventStreamHeader",
+)<{ readonly message: string }> {}
 
 const stringHeaderType = 7;
 const binaryHeaderType = 6;
@@ -88,7 +93,10 @@ const decodeHeaders = (bytes: Buffer, utf8: TextDecoder) =>
             length !== undefined &&
             name.length > 0 &&
             start + length <= bytes.length,
-          () => new Error("Invalid event stream header name, type, or length"),
+          () =>
+            new InvalidEventStreamHeader({
+              message: "Invalid event stream header name, type, or length",
+            }),
         ),
       );
       const end = start + length;
@@ -114,7 +122,10 @@ const decodeHeaders = (bytes: Buffer, utf8: TextDecoder) =>
         Effect.succeed(headers).pipe(
           Effect.filterOrFail(
             () => !HashMap.has(headers, name),
-            () => new Error("Repeated event stream header"),
+            () =>
+              new InvalidEventStreamHeader({
+                message: "Repeated event stream header",
+              }),
           ),
           Effect.map(HashMap.set(name, value)),
         ),

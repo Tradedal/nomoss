@@ -16,10 +16,25 @@ import {
 } from "effect";
 import { Node, Project } from "ts-morph";
 
+/**
+ * The SchemaDeclarationGenerator type uses Effect's annotation contract so
+ * custom declarations receive the source fragments that Effect later resolves.
+ *
+ * @see ../../node_modules/effect/src/Schema.ts (DeclarationCodeGenerationAnnotations)
+ */
+export type SchemaDeclarationGenerator = NonNullable<
+  Schema.Annotations.Declaration<unknown>["toCode"]
+>;
+
+type CompiledSchema = Pick<
+  ReturnType<SchemaDeclarationGenerator>,
+  "runtime" | "Type"
+>;
+
 /** Provider emitters name the ordered roots and share referenced schemas in Effect's initialization order. */
 export interface CompiledSchemas {
-  readonly codes: ReadonlyArray<SchemaRepresentation.Code>;
-  readonly references: Readonly<Record<string, SchemaRepresentation.Code>>;
+  readonly codes: ReadonlyArray<CompiledSchema>;
+  readonly references: Readonly<Record<string, CompiledSchema>>;
   readonly support: ReadonlyArray<string>;
 }
 

@@ -6,7 +6,6 @@ import {
   Match,
   Option,
   Record,
-  type SchemaRepresentation,
   String as Str,
 } from "effect";
 import {
@@ -31,7 +30,7 @@ const factory = ts.factory;
 interface StripeSchemaDeclaration {
   readonly name: string;
   readonly typeName: string;
-  readonly code: SchemaRepresentation.Code;
+  readonly code: CompiledSchemas["codes"][number];
 }
 
 /**
