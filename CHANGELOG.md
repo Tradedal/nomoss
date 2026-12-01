@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7-dev](https://github.com/Tradedal/nomoss/compare/v0.0.6...v0.0.7-dev) (2026-12-01)
+
+
+### Features
+
+* **aws:** add Kinesis client with HTTP/2 event streaming ([4ef001b](https://github.com/Tradedal/nomoss/commit/4ef001b7a021d04852881e6b6fa2dcd5ca260345))
+* **aws:** add Kinesis streaming and update package READMEs ([2cb78f9](https://github.com/Tradedal/nomoss/commit/2cb78f91bfaa5b624d52774196b6b457cf251db2))
+
 ## [0.0.6](https://github.com/Tradedal/nomoss/compare/v0.0.5...v0.0.6) (2026-12-01)
 
 
