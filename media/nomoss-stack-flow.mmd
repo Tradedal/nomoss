@@ -1,0 +1,25 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+  themeVariables:
+    background: "#fafafa"
+    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    textColor: "#1e40af"
+    lineColor: "#757575"
+    edgeLabelBackground: "#fafafa"
+  themeCSS: |
+    .node *, .edgePath * { filter: none !important; box-shadow: none !important; }
+---
+flowchart LR
+  Specs["Provider specifications"] --> Definitions["Generated TypeScript resource definitions"]
+  Specs --> Clients["Generated API clients"]
+  Definitions --> App["Your infrastructure declaration"]
+  App --> Deploy["Nomoss deploys your resources"]
+  Clients --> Deploy
+
+  classDef default fill:#eff6ff,stroke:#1d4ed8,color:#172554,stroke-width:1px
+  classDef data fill:#ecfdf5,stroke:#022c22,color:#022c22,stroke-width:1px
+  class Specs,Definitions,Clients data
+  linkStyle default stroke:#757575,stroke-width:2.5px

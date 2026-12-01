@@ -1,5 +1,7 @@
 # @nomoss/aws
 
+<p align="center"><img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.6/media/nomoss-logo.svg" alt="Nomoss" width="168"></p>
+
 [Tradedal](https://github.com/Tradedal) develops `@nomoss/aws` as part of Nomoss, an open source tool for managing infrastructure declared in TypeScript. When Nomoss applies a stack that declares AWS resources, it uses this SDK to make the AWS API calls. The SDK generates its clients from AWS Smithy models, so the TypeScript inputs and results follow the shapes AWS defines for each operation.
 
 Developers can use the SDK on its own to call AWS from Effect applications on Node.js 24 or later. For example, a worker can read messages from an existing SQS queue using the same SDK that Nomoss uses to manage queues.
