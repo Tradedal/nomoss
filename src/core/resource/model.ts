@@ -1089,7 +1089,7 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
       const decodeJson = Effect.fn("ResourceModel.decodeJson")(function* <
         Resource,
       >(schema: Schema.Schema<Resource>, encoded: Schema.Json) {
-        const decoded: Resource = yield* Schema.decodeUnknownEffect(
+        const decoded: Resource = yield* Schema.decodeEffect(
           Schema.toCodecJson(Schema.toType(schema)),
         )(encoded);
 

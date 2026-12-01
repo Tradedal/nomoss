@@ -4,8 +4,10 @@ import { AwsClientConfig } from "@nomoss/aws/config";
 import { makeIAMClient } from "@nomoss/aws/iam";
 import { AwsServiceError } from "@nomoss/aws/model";
 import { makePipesClient } from "@nomoss/aws/pipes";
-import { BucketLocationConstraint, makeS3Client } from "@nomoss/aws/s3";
-import { type GetQueueAttributesResult, makeSQSClient } from "@nomoss/aws/sqs";
+import { makeS3Client } from "@nomoss/aws/s3";
+import { BucketLocationConstraint } from "@nomoss/aws/s3/schemas";
+import { makeSQSClient } from "@nomoss/aws/sqs";
+import type { GetQueueAttributesResult } from "@nomoss/aws/sqs/schemas";
 import { makeSSMClient } from "@nomoss/aws/ssm";
 import { makeSTSClient } from "@nomoss/aws/sts";
 import {
@@ -45,7 +47,7 @@ class TemporaryBucketStillPresent extends Data.TaggedError(
 
 /** Each check uses the generated client and the credentials configured for the integration run. */
 class AwsClientValidation extends Context.Service<AwsClientValidation>()(
-  "nomoss/tests/AwsClientValidation",
+  "nomoss/tests/awsServiceResources.integration.test/AwsClientValidation",
   {
     make: Effect.gen(function* () {
       const sts = yield* makeSTSClient;
@@ -323,7 +325,7 @@ class AwsClientValidation extends Context.Service<AwsClientValidation>()(
   },
 ) {}
 
-const liveLookupLayer = Layer.effect(
+const liveValidationLayer = Layer.effect(
   AwsClientValidation,
   AwsClientValidation.make,
 ).pipe(Layer.provideMerge(Layer.merge(liveClientLayer, NomossTracingLive)));
@@ -342,13 +344,7 @@ describe("Generated AWS client validation", () => {
           `nomoss-bucket-${yield* random.uuidV4()}`,
           Region,
         );
-      }).pipe(
-        Effect.provide(
-          Layer.effect(AwsClientValidation, AwsClientValidation.make),
-        ),
-        Effect.provide(liveClientLayer),
-        Effect.provide(NomossTracingLive),
-      ),
+      }).pipe(Effect.provide(liveValidationLayer)),
     90_000,
   );
   it.live(
@@ -363,13 +359,7 @@ describe("Generated AWS client validation", () => {
           `nomoss-client-${yield* random.uuidV4()}`,
           Region,
         );
-      }).pipe(
-        Effect.provide(
-          Layer.effect(AwsClientValidation, AwsClientValidation.make),
-        ),
-        Effect.provide(liveClientLayer),
-        Effect.provide(NomossTracingLive),
-      ),
+      }).pipe(Effect.provide(liveValidationLayer)),
     90_000,
   );
   it.live("STS identifies the configured integration principal", () =>
@@ -380,13 +370,7 @@ describe("Generated AWS client validation", () => {
       );
       const arn = yield* Config.NonEmptyString("NOMOSS_AWS_INTEGRATION_ARN");
       yield* validation.checkCallerIdentity(account, arn);
-    }).pipe(
-      Effect.provide(
-        Layer.effect(AwsClientValidation, AwsClientValidation.make),
-      ),
-      Effect.provide(liveClientLayer),
-      Effect.provide(NomossTracingLive),
-    ),
+    }).pipe(Effect.provide(liveValidationLayer)),
   );
   it.live("IAM identifies the configured role and reports an absent role", () =>
     Effect.gen(function* () {
@@ -404,11 +388,7 @@ describe("Generated AWS client validation", () => {
       );
     }).pipe(
       Effect.withSpan("AwsClientValidation.roles"),
-      Effect.provide(
-        Layer.effect(AwsClientValidation, AwsClientValidation.make),
-      ),
-      Effect.provide(liveClientLayer),
-      Effect.provide(NomossTracingLive),
+      Effect.provide(liveValidationLayer),
     ),
   );
 
@@ -419,7 +399,7 @@ describe("Generated AWS client validation", () => {
       const absentName = `/nomoss-validation/${yield* random.uuidV4()}`;
 
       yield* validation.checkParameterLookup(absentName);
-    }).pipe(Effect.provide(liveLookupLayer)),
+    }).pipe(Effect.provide(liveValidationLayer)),
   );
 
   it.live(
@@ -431,7 +411,7 @@ describe("Generated AWS client validation", () => {
         const absentName = `nomoss-validation-${yield* random.uuidV4()}`;
 
         yield* validation.checkPipeLookup(absentName);
-      }).pipe(Effect.provide(liveLookupLayer)),
+      }).pipe(Effect.provide(liveValidationLayer)),
   );
 });
 

@@ -165,22 +165,33 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
       });
 
       /**
-       * The confirm operation waits for the provider to report the expected
-       * state at the recorded identity. A read failure or an expired deadline
-       * prevents the mutation from being reported as complete.
+       * The confirm operation waits for the provider to report the requested
+       * state at the saved identity. Its predicate can use a separate operation
+       * to check configuration, so removal can still use the identity read on
+       * its own. A failed read or expired deadline leaves the change unfinished.
        *
        * @see ./resourceStabilization.ts (waitForPresence)
+       * @see Effect Effect.when and Match.boolean
        */
-      const confirm = Effect.fnUntraced(function* <E, R>(
+      const confirm = Effect.fnUntraced(function* <E = never, R = never>(
         node: ResourceNode,
-        accepts: (outputs: Outputs) => Effect.Effect<boolean, E, R>,
+        accepts: Confirmation<Outputs, E, R>,
       ) {
         const observed = yield* read(node).pipe(
           Effect.flatMap(
             Option.match({
               onNone: () => Effect.succeedNone,
               onSome: (state) =>
-                Effect.succeed(state).pipe(Effect.when(accepts(state.outputs))),
+                Effect.succeed(state).pipe(
+                  Effect.when(
+                    Match.value(accepts(state.outputs)).pipe(
+                      Match.when(Match.boolean, (ready) =>
+                        Effect.succeed(ready),
+                      ),
+                      Match.orElse((effect) => effect),
+                    ),
+                  ),
+                ),
             }),
           ),
           stabilization.waitForPresence(timeout),
@@ -329,6 +340,8 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
         R,
         ConfigureFailure = never,
         ConfigureServices = never,
+        ConfirmFailure = never,
+        ConfirmServices = never,
         RollbackFailure = never,
         RollbackServices = never,
       >(
@@ -339,7 +352,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
             node: ResourceNode,
             outputs: Outputs,
           ) => Effect.Effect<
-            (observed: Outputs) => boolean,
+            Confirmation<Outputs, ConfirmFailure, ConfirmServices>,
             ConfigureFailure,
             ConfigureServices
           >;
@@ -377,7 +390,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
             );
 
             const observed = yield* confirm(identified, (outputs) =>
-              Effect.succeed(matches(created, outputs)),
+              matches(created, outputs),
             );
 
             const confirmed = yield* Option.match(
@@ -386,11 +399,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
                 onNone: () => Effect.succeed(observed),
                 onSome: (configure) =>
                   configure(identified, observed.outputs).pipe(
-                    Effect.flatMap((accepts) =>
-                      confirm(identified, (outputs) =>
-                        Effect.succeed(accepts(outputs)),
-                      ),
-                    ),
+                    Effect.flatMap((accepts) => confirm(identified, accepts)),
                   ),
               },
             );
@@ -482,12 +491,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
           const accepts = yield* request(node, current);
 
           const identified = yield* model.withOutputs(node, current.outputs);
-          const observed = yield* confirm(identified, (outputs) =>
-            Match.value(accepts(outputs)).pipe(
-              Match.when(Match.boolean, (ready) => Effect.succeed(ready)),
-              Match.orElse((effect) => effect),
-            ),
-          );
+          const observed = yield* confirm(identified, accepts);
 
           yield* Option.fromUndefinedOr(verify).pipe(
             Option.map((verify) => verify(identified, observed.outputs)),

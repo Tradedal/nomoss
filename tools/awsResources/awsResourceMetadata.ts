@@ -234,7 +234,7 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
                     propertyTasks(properties, [], new Set()),
                     (pending) =>
                       Arr.match(pending, {
-                        onEmpty: () => Effect.succeed(undefined),
+                        onEmpty: () => Effect.undefined,
                         onNonEmpty: ([task, ...remaining]) =>
                           Effect.gen(function* () {
                             const { type, propertyPath, visited } = task;

@@ -990,15 +990,9 @@ export class AwsClient extends Context.Service<AwsClient>()(
 
       return {
         queryCodec,
-        prepareInput,
-        encodeRequest,
-        decodeBodylessResponse,
-        execute,
         bindOperation,
         bindStreamingOperation,
         bindEventStreamOperation,
-        selectContinuationToken,
-        paginateOperation,
         bindOperationPages,
       };
     }),

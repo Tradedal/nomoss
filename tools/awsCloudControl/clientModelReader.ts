@@ -439,7 +439,6 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                 ]),
             ),
           );
-          const componentReference = Schema.encodeSync(OpenApiComponentName);
           const names = Arr.dedupe(
             Arr.appendAll(
               Arr.flatMap(operations, ({ input, output, errors }) =>
@@ -464,10 +463,12 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                   message: `Missing OpenAPI component ${name}`,
                 }),
             ).pipe(
-              Effect.map((schema) =>
+              Effect.flatMap((schema) =>
                 Match.value(HashSet.has(eventNames, name)).pipe(
-                  Match.when(true, () => componentReference(name)),
-                  Match.orElse(() => schema),
+                  Match.when(true, () =>
+                    Schema.encodeEffect(OpenApiComponentName)(name),
+                  ),
+                  Match.orElse(() => Effect.succeed(schema)),
                 ),
               ),
             ),

@@ -17,6 +17,7 @@ import {
   Predicate,
   Record,
   String as Str,
+  Struct,
 } from "effect";
 
 import {
@@ -271,16 +272,30 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
         onNone: () => resourceGeneration(current) + 1,
         onSome: (state) => resourceGeneration(state.node),
       });
-      const target: ResourceNode = { ...node, generation };
-
-      const rule = Option.match(pending, {
-        onNone: () => node.schema.replacement,
-        onSome: (state) => state.node.schema.replacement,
+      // Successors saved by the former name conflict rule can still carry a
+      // destroy-first order. Use the current declaration's rule for those
+      // records so a retry cannot execute that order.
+      const savedRule = pending.pipe(
+        Option.flatMap((state) =>
+          Option.fromUndefinedOr(state.node.schema.replacement),
+        ),
+        Option.filter(({ conflict }) => conflict === undefined),
+      );
+      const rule = Option.orElse(savedRule, () =>
+        Option.fromUndefinedOr(node.schema.replacement),
+      );
+      const schema = Option.match(rule, {
+        onNone: () => node.schema,
+        onSome: (replacement) => Struct.assign(node.schema, { replacement }),
       });
+      const target: ResourceNode = { ...node, schema, generation };
       const create = PlanAction.Create({ node: target });
       const remove = PlanAction.Destroy({ node: current });
       //CLEANUP_Q [DERAIL] The planner groups both steps before dependent updates. An IAM role with a managed inline policy must keep its previous instance until the policy has moved.
-      const ordered = Match.value(rule?.order).pipe(
+      const order = Option.map(rule, ({ order }) => order).pipe(
+        Option.getOrUndefined,
+      );
+      const ordered = Match.value(order).pipe(
         Match.when("createBeforeDestroy", () => [create, remove]),
         Match.orElse(() => [remove, create]),
       );

@@ -174,9 +174,7 @@ export class StripeClient extends Context.Service<StripeClient>()(
 
         yield* Effect.when(
           Effect.gen(function* () {
-            const decoded = yield* Schema.decodeUnknownEffect(operation.error)(
-              json,
-            );
+            const decoded = yield* Schema.decodeEffect(operation.error)(json);
             const details: Schema.Json = yield* Schema.encodeEffect(
               operation.error,
             )(decoded);
@@ -184,22 +182,20 @@ export class StripeClient extends Context.Service<StripeClient>()(
               decoded.error.message ??
               `Stripe ${operation.name} failed with HTTP ${response.status}`;
 
-            return yield* Effect.fail(
-              new StripeApiError({
-                operation: operation.name,
-                statusCode: response.status,
-                requestId: response.headers["request-id"],
-                message,
-                details,
-              }),
-            );
+            return yield* new StripeApiError({
+              operation: operation.name,
+              statusCode: response.status,
+              requestId: response.headers["request-id"],
+              message,
+              details,
+            });
           }),
           Effect.succeed(response.status < 200 || response.status >= 300),
         );
 
-        const result: Output = yield* Schema.decodeUnknownEffect(
-          operation.output,
-        )(json);
+        const result: Output = yield* Schema.decodeEffect(operation.output)(
+          json,
+        );
 
         return result;
       });
