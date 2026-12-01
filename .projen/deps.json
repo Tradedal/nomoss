@@ -46,6 +46,11 @@
       "type": "build"
     },
     {
+      "name": "esbuild",
+      "version": "^0.27.0",
+      "type": "build"
+    },
+    {
       "name": "projen",
       "type": "build"
     },
@@ -62,6 +67,11 @@
     {
       "name": "ts-morph",
       "version": "27.0.2",
+      "type": "build"
+    },
+    {
+      "name": "tsx",
+      "version": "^4.20.6",
       "type": "build"
     },
     {
@@ -100,18 +110,8 @@
       "type": "runtime"
     },
     {
-      "name": "esbuild",
-      "version": "^0.27.0",
-      "type": "runtime"
-    },
-    {
       "name": "fflate",
       "version": "^0.8.3",
-      "type": "runtime"
-    },
-    {
-      "name": "tsx",
-      "version": "^4.20.6",
       "type": "runtime"
     },
     {

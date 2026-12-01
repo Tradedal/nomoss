@@ -47,10 +47,12 @@ jspm_packages/
 !/.github/pull_request_template.md
 !/providers/aws/sdk/package.json
 !/providers/aws/sdk/tsconfig.build.json
+!/tsconfig.build.json
 .nomoss/
 /.vscode/
 refs/
 /providers/aws/sdk/dist/
+/dist/package/
 !/tsconfig.json
 !/.release-please-manifest.json
 !/release-please-config.json

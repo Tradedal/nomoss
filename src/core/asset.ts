@@ -14,12 +14,13 @@ import {
   Record,
   Ref,
   Schema,
+  Stream,
   Struct,
   Tuple,
 } from "effect";
 import { Digest } from "effect/crypto";
 import { Base64 } from "effect/encoding";
-import { build } from "esbuild";
+import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { type Zippable, type ZippableFile, zipSync } from "fflate";
 
 /** The sourceSchema schema selects file packaging or a source build before Nomoss computes the deployment digest. */
@@ -82,12 +83,12 @@ export const Asset = {
 
   /**
    * The fromBuild function selects an entry point and build settings. Planning
-   * bundles its imports into index.mjs or index.cjs and packages that output.
-   * The format defaults to ESM. Imports listed in external must be available
-   * in the deployment runtime. Relative paths use the process's working directory.
+   * runs the project's esbuild CLI. Install esbuild as a development dependency
+   * and launch Nomoss through a package script that puts it on PATH. The
+   * format defaults to ESM. Imports listed in external must be available in
+   * the deployment runtime. Relative paths use the process's working directory.
    *
-   * @see ../../refs/aws-sdk-js-v3/packages-internal/core/scripts/browser-build/esbuild.js (build)
-   * @see ../../node_modules/esbuild/lib/main.d.ts (BuildOptions.write and BuildResult.outputFiles)
+   * @see ../../refs/aws-cdk-generator/packages/aws-cdk-lib/aws-lambda-nodejs/README.md (Local bundling)
    */
   fromBuild: (
     entry: string | URL,
@@ -131,6 +132,9 @@ export class Assets extends Context.Service<Assets>()(
       const hashing = yield* Digest.Digest;
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
+      const processes = yield* Effect.serviceOption(
+        ChildProcessSpawner.ChildProcessSpawner,
+      );
 
       const archive = Effect.fn("Assets.archive")(
         (path: string, files: Zippable) =>
@@ -185,44 +189,80 @@ export class Assets extends Context.Service<Assets>()(
         return yield* archive(directory, Record.fromEntries(files));
       });
 
-      /** The compile function builds an entry point through the build API and packages its output files. */
       const compile = Effect.fn("Assets.compile")(function* (
         source: Extract<typeof sourceSchema.Type, { readonly _tag: "Build" }>,
       ) {
-        const outfile = Match.value(source.format).pipe(
-          Match.when("esm", () => "index.mjs"),
-          Match.orElse(() => "index.cjs"),
-        );
-        const result = yield* Effect.tryPromise({
-          try: () =>
-            build({
-              entryPoints: [source.path],
-              platform: source.platform,
-              target: source.target,
-              format: source.format,
-              external: Arr.fromIterable(source.external),
-              bundle: true,
-              write: false,
-              outfile,
-              logLevel: "silent",
-            }),
-          catch: (cause) =>
-            new AssetError({
-              path: source.path,
-              message: `Could not build asset ${source.path}. Check that the entry exists and that its imports and build settings are valid.`,
-              cause,
-            }),
-        });
-
-        return yield* archive(
-          source.path,
-          Record.fromEntries(
-            Arr.map(result.outputFiles, (file) =>
-              Tuple.make(path.basename(file.path), file.contents),
-            ),
+        const spawner = yield* Effect.fromOption(processes).pipe(
+          Effect.mapError(
+            () =>
+              new AssetError({
+                path: source.path,
+                message: "Source builds require a child process service.",
+              }),
           ),
         );
-      });
+        const directory = yield* fs.makeTempDirectoryScoped();
+        const outfile = path.join(
+          directory,
+          Match.value(source.format).pipe(
+            Match.when("esm", () => "index.mjs"),
+            Match.when("cjs", () => "index.cjs"),
+            Match.exhaustive,
+          ),
+        );
+        const command = ChildProcess.make(
+          "esbuild",
+          [
+            path.resolve(source.path),
+            "--bundle",
+            `--platform=${source.platform}`,
+            `--target=${source.target}`,
+            `--format=${source.format}`,
+            `--outfile=${outfile}`,
+            "--log-level=error",
+            ...Arr.map(source.external, (name) => `--external:${name}`),
+          ],
+          { stdout: "ignore" },
+        );
+        const process = yield* spawner.spawn(command).pipe(
+          Effect.mapError(
+            (cause) =>
+              new AssetError({
+                path: source.path,
+                message:
+                  "Could not start esbuild. Install it as a development dependency and run Nomoss from a package script.",
+                cause,
+              }),
+          ),
+        );
+        yield* Effect.all(
+          [
+            process.exitCode,
+            process.stderr.pipe(Stream.decodeText(), Stream.mkString),
+          ],
+          { concurrency: "unbounded" },
+        ).pipe(
+          Effect.filterOrFail(
+            ([exitCode]) => exitCode === 0,
+            ([, stderr]) =>
+              new AssetError({
+                path: source.path,
+                message: `Could not build asset ${source.path}: ${stderr.trim()}`,
+              }),
+          ),
+        );
+
+        const names = yield* fs.readDirectory(directory);
+        const files = yield* Effect.forEach(
+          Arr.sort(names, Order.String),
+          (name) =>
+            fs
+              .readFile(path.join(directory, name))
+              .pipe(Effect.map((bytes) => Tuple.make(name, bytes))),
+        );
+
+        return yield* archive(source.path, Record.fromEntries(files));
+      }, Effect.scoped);
 
       const read = Effect.fn("Assets.read")(function* (
         source: Extract<typeof sourceSchema.Type, { readonly _tag: "File" }>,
