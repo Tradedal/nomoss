@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7-dev.2](https://github.com/Tradedal/nomoss/compare/v0.0.7-dev.1...v0.0.7-dev.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **aws:** reconcile S3 bucket access and delivery settings ([d07eb1b](https://github.com/Tradedal/nomoss/commit/d07eb1bb7f17ea3355e4eff97d0ddd596870b065))
+* **packaging:** share Effect and remove the Redis runtime declaration ([77df636](https://github.com/Tradedal/nomoss/commit/77df636188a9afd369336170bddb07aaa144bfeb))
+
 ## [0.0.7-dev.1](https://github.com/Tradedal/nomoss/compare/v0.0.7-dev...v0.0.7-dev.1) (2026-12-01)
 
 
