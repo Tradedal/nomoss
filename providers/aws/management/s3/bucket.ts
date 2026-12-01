@@ -6,7 +6,14 @@ import {
   type HeadBucketRequest,
 } from "@nomoss/aws/s3/schemas";
 import { makeS3ControlClient } from "@nomoss/aws/s3-control";
-import { Boolean as Bool, Effect, Option, Schema, String as Str } from "effect";
+import {
+  Boolean as Bool,
+  Effect,
+  Option,
+  Schema,
+  String as Str,
+  Struct,
+} from "effect";
 import { Digest } from "effect/crypto";
 import {
   ResourceModel,
@@ -36,10 +43,9 @@ const bucketName = Schema.String.check(
   Schema.isPattern(/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/),
 ).pipe(Schema.brand("AwsS3BucketName"));
 const identity = Schema.Struct({ BucketName: bucketName, Arn: AwsArn });
-const outputs = AWSBucketOutputsSchema.mapFields((fields) => ({
-  ...fields,
-  ...identity.fields,
-}));
+const outputs = AWSBucketOutputsSchema.mapFields((fields) =>
+  Struct.assign(fields, identity.fields),
+);
 const nameSeed = Schema.fromJsonString(
   Schema.Tuple([
     Schema.String,
@@ -124,25 +130,62 @@ export const makeS3BucketManagement = Effect.gen(function* () {
           );
           const websiteHost = `s3-website${separator}${env.region}.${suffix}`;
 
-          return yield* Schema.decodeUnknownEffect(outputs)(
-            defined({
-              BucketName,
-              Arn: BucketArn ?? saved.Arn,
-              DomainName: `${BucketName}.s3.${suffix}`,
-              RegionalDomainName: `${BucketName}.s3.${env.region}.${suffix}`,
-              DualStackDomainName: Option.liftPredicate(
-                supportsDualStack,
-                (value) => value,
-              ).pipe(
-                Option.map(
-                  () => `${BucketName}.s3.dualstack.${env.region}.${suffix}`,
+          const metadata = yield* Effect.all({
+            MetadataConfiguration: s3
+              .getBucketMetadataConfiguration(request)
+              .pipe(
+                Effect.map(({ GetBucketMetadataConfigurationResult }) =>
+                  Option.fromUndefinedOr(
+                    GetBucketMetadataConfigurationResult,
+                  ).pipe(
+                    Option.filter(
+                      ({ MetadataConfigurationResult }) =>
+                        MetadataConfigurationResult.JournalTableConfigurationResult !==
+                        undefined,
+                    ),
+                    Option.map(({ MetadataConfigurationResult: result }) =>
+                      defined({
+                        Destination: result.DestinationResult,
+                        JournalTableConfiguration:
+                          result.JournalTableConfigurationResult,
+                        InventoryTableConfiguration:
+                          result.InventoryTableConfigurationResult,
+                        AnnotationTableConfiguration:
+                          result.AnnotationTableConfigurationResult,
+                      }),
+                    ),
+                    Option.getOrUndefined,
+                  ),
                 ),
-                Option.getOrUndefined,
+                Effect.catchIf(bucketMissing, () => Effect.undefined),
+                Effect.when(
+                  Effect.succeed(props.MetadataConfiguration !== undefined),
+                ),
+                Effect.map(Option.getOrUndefined),
               ),
-              WebsiteURL:
-                props.WebsiteConfiguration &&
-                `http://${BucketName}.${websiteHost}`,
-            }),
+          });
+
+          return yield* Schema.decodeUnknownEffect(outputs)(
+            defined(
+              Struct.assign(metadata, {
+                BucketName,
+                Arn: BucketArn ?? saved.Arn,
+                DomainName: `${BucketName}.s3.${suffix}`,
+                RegionalDomainName: `${BucketName}.s3.${env.region}.${suffix}`,
+                DualStackDomainName: Option.liftPredicate(
+                  supportsDualStack,
+                  (value) => value,
+                ).pipe(
+                  Option.map(
+                    () => `${BucketName}.s3.dualstack.${env.region}.${suffix}`,
+                  ),
+                  Option.getOrUndefined,
+                ),
+                WebsiteURL:
+                  props.WebsiteConfiguration &&
+                  `http://${BucketName}.${websiteHost}`,
+              }),
+            ),
           );
         }),
       ),
@@ -182,7 +225,18 @@ export const makeS3BucketManagement = Effect.gen(function* () {
       previous,
     );
 
-    return yield* apply;
+    const confirmConfiguration = yield* apply;
+
+    return (observed: typeof outputs.Type) =>
+      confirmConfiguration().pipe(
+        Effect.map(
+          (ready) =>
+            ready &&
+            (desired.MetadataConfiguration === undefined ||
+              observed.MetadataConfiguration?.JournalTableConfiguration
+                .TableArn !== undefined),
+        ),
+      );
   });
 
   /**

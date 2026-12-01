@@ -969,24 +969,6 @@ const prepareBucketMetadata = Effect.fnUntraced(function* (
   const oldV2 = previous.MetadataConfiguration;
   const destination = (value: NonNullable<typeof v1>) =>
     Struct.pick(value, ["TableBucketArn", "TableName"]);
-  const journal = (value: NonNullable<typeof v2>) =>
-    Struct.pick(value.JournalTableConfiguration, [
-      "RecordExpiration",
-      "EncryptionConfiguration",
-    ]);
-  const inventory = (value: NonNullable<typeof v2>) =>
-    value.InventoryTableConfiguration &&
-    Struct.pick(value.InventoryTableConfiguration, [
-      "ConfigurationState",
-      "EncryptionConfiguration",
-    ]);
-  const annotation = (value: NonNullable<typeof v2>) =>
-    value.AnnotationTableConfiguration &&
-    Struct.pick(value.AnnotationTableConfiguration, [
-      "ConfigurationState",
-      "EncryptionConfiguration",
-      "Role",
-    ]);
 
   yield* invalidBucketWhen(
     v1 !== undefined && v2 !== undefined,
@@ -996,8 +978,8 @@ const prepareBucketMetadata = Effect.fnUntraced(function* (
     v2 !== undefined &&
       oldV2 !== undefined &&
       !Equal.equals(
-        journal(v2).EncryptionConfiguration,
-        journal(oldV2).EncryptionConfiguration,
+        v2.JournalTableConfiguration.EncryptionConfiguration,
+        oldV2.JournalTableConfiguration.EncryptionConfiguration,
       ),
     "S3 only accepts journal table encryption when the metadata configuration is created",
   );
@@ -1026,22 +1008,18 @@ const prepareBucketMetadata = Effect.fnUntraced(function* (
       )({
         ...target,
         ...checksummed,
-        MetadataConfiguration: defined({
-          JournalTableConfiguration: journal(value),
-          InventoryTableConfiguration: inventory(value),
-          AnnotationTableConfiguration: annotation(value),
-        }),
+        MetadataConfiguration: value,
       }),
     ),
     Effect.transposeOption,
   );
 
-  const expiration = v2 && journal(v2).RecordExpiration;
-  const oldExpiration = oldV2 && journal(oldV2).RecordExpiration;
-  const nextInventory = v2 && inventory(v2);
-  const nextAnnotation = v2 && annotation(v2);
-  const oldInventory = oldV2 && inventory(oldV2);
-  const oldAnnotation = oldV2 && annotation(oldV2);
+  const expiration = v2?.JournalTableConfiguration.RecordExpiration;
+  const oldExpiration = oldV2?.JournalTableConfiguration.RecordExpiration;
+  const nextInventory = v2?.InventoryTableConfiguration;
+  const nextAnnotation = v2?.AnnotationTableConfiguration;
+  const oldInventory = oldV2?.InventoryTableConfiguration;
+  const oldAnnotation = oldV2?.AnnotationTableConfiguration;
   const apply = Effect.all(
     [
       s3.deleteBucketMetadataConfiguration(target).pipe(

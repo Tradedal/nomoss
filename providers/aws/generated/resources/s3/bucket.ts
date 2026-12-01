@@ -1155,34 +1155,6 @@ const MetadataTableConfiguration = Schema.Struct({
   identifier: "MetadataTableConfiguration",
 });
 
-interface MetadataDestination {
-  readonly TableBucketType: "aws" | "customer";
-  readonly TableBucketArn?: string;
-  readonly TableNamespace?: string;
-}
-
-const MetadataDestination = Schema.Struct({
-  TableBucketType: Schema.Literals(["aws", "customer"]).annotate({
-    description:
-      "The type of the table bucket where the metadata configuration is stored. The ``aws`` value indicates an AWS managed table bucket, and the ``customer`` value indicates a customer-managed table bucket. V2 metadata configurations are stored in AWS managed table buckets, and V1 metadata configurations are stored in customer-managed table buckets.",
-  }),
-  TableBucketArn: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The Amazon Resource Name (ARN) of the table bucket where the metadata configuration is stored.",
-    }),
-  ),
-  TableNamespace: Schema.optionalKey(
-    Schema.String.annotate({
-      description:
-        "The namespace in the table bucket where the metadata tables for a metadata configuration are stored.",
-    }),
-  ),
-}).annotate({
-  description: "The destination information for the S3 Metadata configuration.",
-  identifier: "MetadataDestination",
-});
-
 interface RecordExpiration {
   readonly Expiration: "ENABLED" | "DISABLED";
   readonly Days?: number;
@@ -1228,21 +1200,11 @@ const MetadataTableEncryptionConfiguration = Schema.Struct({
 });
 
 interface JournalTableConfiguration {
-  readonly TableName?: string;
-  readonly TableArn?: string;
   readonly RecordExpiration: RecordExpiration;
   readonly EncryptionConfiguration?: MetadataTableEncryptionConfiguration;
 }
 
 const JournalTableConfiguration = Schema.Struct({
-  TableName: Schema.optionalKey(
-    Schema.String.annotate({ description: "The name of the journal table." }),
-  ),
-  TableArn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Amazon Resource Name (ARN) for the journal table.",
-    }),
-  ),
   RecordExpiration: RecordExpiration,
   EncryptionConfiguration: Schema.optionalKey(
     MetadataTableEncryptionConfiguration,
@@ -1254,21 +1216,11 @@ const JournalTableConfiguration = Schema.Struct({
 });
 
 interface InventoryTableConfiguration {
-  readonly TableName?: string;
-  readonly TableArn?: string;
   readonly ConfigurationState: "ENABLED" | "DISABLED";
   readonly EncryptionConfiguration?: MetadataTableEncryptionConfiguration;
 }
 
 const InventoryTableConfiguration = Schema.Struct({
-  TableName: Schema.optionalKey(
-    Schema.String.annotate({ description: "The name of the inventory table." }),
-  ),
-  TableArn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The Amazon Resource Name (ARN) for the inventory table.",
-    }),
-  ),
   ConfigurationState: Schema.Literals(["ENABLED", "DISABLED"]).annotate({
     description:
       "The configuration state of the inventory table, indicating whether the inventory table is enabled or disabled.",
@@ -1283,22 +1235,12 @@ const InventoryTableConfiguration = Schema.Struct({
 });
 
 interface AnnotationTableConfiguration {
-  readonly TableName?: string;
-  readonly TableArn?: string;
   readonly ConfigurationState: "ENABLED" | "DISABLED";
   readonly EncryptionConfiguration?: MetadataTableEncryptionConfiguration;
   readonly Role?: string;
 }
 
 const AnnotationTableConfiguration = Schema.Struct({
-  TableName: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "The name of the annotation table.",
-    }),
-  ),
-  TableArn: Schema.optionalKey(
-    Schema.String.annotate({ description: "The ARN of the annotation table." }),
-  ),
   ConfigurationState: Schema.Literals(["ENABLED", "DISABLED"]).annotate({
     description:
       "Specifies whether annotation table configuration is enabled or disabled.",
@@ -1315,14 +1257,12 @@ const AnnotationTableConfiguration = Schema.Struct({
 }).annotate({ description: "", identifier: "AnnotationTableConfiguration" });
 
 interface MetadataConfiguration {
-  readonly Destination?: MetadataDestination;
   readonly JournalTableConfiguration: JournalTableConfiguration;
   readonly InventoryTableConfiguration?: InventoryTableConfiguration;
   readonly AnnotationTableConfiguration?: AnnotationTableConfiguration;
 }
 
 const MetadataConfiguration = Schema.Struct({
-  Destination: Schema.optionalKey(MetadataDestination),
   JournalTableConfiguration: JournalTableConfiguration,
   InventoryTableConfiguration: Schema.optionalKey(InventoryTableConfiguration),
   AnnotationTableConfiguration: Schema.optionalKey(
@@ -2326,6 +2266,112 @@ const Arn = Schema.String.annotate({
   identifier: "Arn",
 });
 
+interface MetadataDestination {
+  readonly TableBucketType: "aws" | "customer";
+  readonly TableBucketArn?: string;
+  readonly TableNamespace?: string;
+}
+
+const MetadataDestination = Schema.Struct({
+  TableBucketType: Schema.Literals(["aws", "customer"]).annotate({
+    description:
+      "The type of the table bucket where the metadata configuration is stored. The ``aws`` value indicates an AWS managed table bucket, and the ``customer`` value indicates a customer-managed table bucket. V2 metadata configurations are stored in AWS managed table buckets, and V1 metadata configurations are stored in customer-managed table buckets.",
+  }),
+  TableBucketArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The Amazon Resource Name (ARN) of the table bucket where the metadata configuration is stored.",
+    }),
+  ),
+  TableNamespace: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The namespace in the table bucket where the metadata tables for a metadata configuration are stored.",
+    }),
+  ),
+}).annotate({
+  description: "The destination information for the S3 Metadata configuration.",
+  identifier: "MetadataDestination",
+});
+
+interface JournalTableConfiguration_1 {
+  readonly TableName?: string;
+  readonly TableArn?: string;
+}
+
+const JournalTableConfiguration_1 = Schema.Struct({
+  TableName: Schema.optionalKey(
+    Schema.String.annotate({ description: "The name of the journal table." }),
+  ),
+  TableArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The Amazon Resource Name (ARN) for the journal table.",
+    }),
+  ),
+}).annotate({
+  description:
+    "The journal table configuration for an S3 Metadata configuration.",
+  identifier: "JournalTableConfiguration_1",
+});
+
+interface InventoryTableConfiguration_1 {
+  readonly TableName?: string;
+  readonly TableArn?: string;
+}
+
+const InventoryTableConfiguration_1 = Schema.Struct({
+  TableName: Schema.optionalKey(
+    Schema.String.annotate({ description: "The name of the inventory table." }),
+  ),
+  TableArn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The Amazon Resource Name (ARN) for the inventory table.",
+    }),
+  ),
+}).annotate({
+  description:
+    "The inventory table configuration for an S3 Metadata configuration.",
+  identifier: "InventoryTableConfiguration_1",
+});
+
+interface AnnotationTableConfiguration_1 {
+  readonly TableName?: string;
+  readonly TableArn?: string;
+}
+
+const AnnotationTableConfiguration_1 = Schema.Struct({
+  TableName: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The name of the annotation table.",
+    }),
+  ),
+  TableArn: Schema.optionalKey(
+    Schema.String.annotate({ description: "The ARN of the annotation table." }),
+  ),
+}).annotate({ description: "", identifier: "AnnotationTableConfiguration_1" });
+
+interface MetadataConfiguration_1 {
+  readonly Destination?: MetadataDestination;
+  readonly JournalTableConfiguration: JournalTableConfiguration_1;
+  readonly InventoryTableConfiguration?: InventoryTableConfiguration_1;
+  readonly AnnotationTableConfiguration?: AnnotationTableConfiguration_1;
+}
+
+const MetadataConfiguration_1 = Schema.Struct({
+  Destination: Schema.optionalKey(MetadataDestination),
+  JournalTableConfiguration: JournalTableConfiguration_1,
+  InventoryTableConfiguration: Schema.optionalKey(
+    InventoryTableConfiguration_1,
+  ),
+  AnnotationTableConfiguration: Schema.optionalKey(
+    AnnotationTableConfiguration_1,
+  ),
+}).annotate({
+  description:
+    "Creates a V2 S3 Metadata configuration of a general purpose bucket. For more information, see [Accelerating data discovery with S3 Metadata](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html) in the *Amazon S3 User Guide*.",
+  identifier: "MetadataConfiguration_1",
+});
+
 interface Destination_2 {
   readonly BucketArn: string;
   readonly BucketAccountId?: string;
@@ -2901,6 +2947,7 @@ export interface AWSBucketOutputs {
   readonly DomainName?: string;
   readonly DualStackDomainName?: string;
   readonly RegionalDomainName?: string;
+  readonly MetadataConfiguration?: MetadataConfiguration_1;
   readonly WebsiteURL?: string;
   readonly BucketName?: string;
 }
@@ -2927,6 +2974,7 @@ export const AWSBucketOutputsSchema = Schema.Struct({
       examples: ["mystack-mybucket-kdwwxmddtr2g.s3.us-east-2.amazonaws.com"],
     }),
   ),
+  MetadataConfiguration: Schema.optionalKey(MetadataConfiguration_1),
   WebsiteURL: Schema.optionalKey(
     Schema.String.annotate({
       description: "",
@@ -3140,6 +3188,21 @@ export class AWSBucketResource<Props = AWSBucketProps> extends ResourceEntity<{
         this.key,
         "RegionalDomainName",
         Schema.requiredKey(AWSBucketOutputsSchema.fields.RegionalDomainName),
+      );
+    return value;
+  }
+
+  /**
+   * Successful lifecycle writes update this value for declarations owned by the stack.
+   * Reading an unavailable value throws ResourceOutputResolutionMissing.
+   */
+  get MetadataConfiguration(): Required<AWSBucketOutputs>["MetadataConfiguration"] {
+    const value: Required<AWSBucketOutputs>["MetadataConfiguration"] =
+      ResourceOutputBinding.value(
+        this.binding,
+        this.key,
+        "MetadataConfiguration",
+        Schema.requiredKey(AWSBucketOutputsSchema.fields.MetadataConfiguration),
       );
     return value;
   }
