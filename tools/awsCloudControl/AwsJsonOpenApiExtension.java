@@ -662,7 +662,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   @Override
   public List<JsonSchemaMapper> getJsonSchemaMappers() {
     return List.of(
-        new AwsEmptyInput(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata(), validators);
+        new AwsEmptyStructure(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata(), validators);
   }
 
   /**
@@ -742,20 +742,29 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
   }
 
   /**
-   * The AwsEmptyInput mapper distinguishes an operation input with zero
-   * Smithy members from a free-form object. The caller can pass an empty
-   * record; the generated schema rejects any supplied member.
+   * An empty REST XML structure can carry meaning through the presence of
+   * its element. S3 uses one to indicate that EventBridge delivery is enabled.
+   * Closing the schema lets the XML codec recognize that element as a structure.
    *
+   * @see ../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (structure serialization)
    * @see JsonSchemaMapper#updateSchema
-   * @see InputTrait
    */
-  private static final class AwsEmptyInput implements JsonSchemaMapper {
+  private static final class AwsEmptyStructure implements JsonSchemaMapper {
     /** {@inheritDoc} */
     @Override
     public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
       var shape = context.getShape();
-      if (shape.hasTrait(InputTrait.class) && shape.members().isEmpty()) {
+      if (!shape.isStructureShape() || !shape.members().isEmpty()) {
+        return builder;
+      }
+
+      if (shape.hasTrait(InputTrait.class)) {
         return builder.additionalProperties(NO_ADDITIONAL_PROPERTIES);
+      }
+
+      var service = context.getModel().expectShape(context.getConfig().getService());
+      if (service.hasTrait(RestXmlTrait.ID) && !shape.hasTrait(ErrorTrait.ID)) {
+        return builder.additionalProperties(Schema.fromNode(Node.from(false)));
       }
 
       return builder;

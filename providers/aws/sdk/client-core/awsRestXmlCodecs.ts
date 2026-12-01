@@ -63,7 +63,13 @@ export const AwsXmlDocument = Schema.String.pipe(
   }),
 );
 
-const emptyXmlList = Schema.Trim.check(Schema.isMaxLength(0)).pipe(
+// Whitespace inside a container with no child elements does not supply a
+// member value. Scalar codecs keep the text returned by the XML parser.
+// See ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (XML shape serialization)
+// and ../../../../node_modules/effect/src/Schema.ts (Trim).
+const emptyXmlContent = Schema.Trim.check(Schema.isMaxLength(0));
+
+const emptyXmlList = emptyXmlContent.pipe(
   Schema.decodeTo(
     Schema.Tuple([]),
     SchemaTransformation.transform({
@@ -139,7 +145,7 @@ export const awsRestXmlEventPayload = <S extends Schema.Decoder<unknown>>(
 const xmlFields = Schema.Record(Schema.String, Schema.Unknown);
 
 const xmlStructure = Schema.Union([
-  Schema.Literal("").pipe(
+  emptyXmlContent.pipe(
     Schema.decodeTo(xmlFields, {
       decode: SchemaGetter.transform(() => ({})),
       encode: SchemaGetter.forbiddenEncoding,
@@ -167,6 +173,18 @@ const xmlEncoded = <S extends Schema.Constraint>(
           SchemaTransformation.passthrough(),
         ),
     },
+  );
+
+/**
+ * An empty structure can carry meaning through the presence of its XML element.
+ * The generated schema still restricts the object to its modeled members.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (structure serialization)
+ * @see ../../../../node_modules/effect/src/Schema.ts (toCodecStringTree)
+ */
+export const awsXmlEmptyStructure = <S extends Schema.Constraint>(schema: S) =>
+  xmlEncoded(schema, () =>
+    xmlStructure.pipe(Schema.decodeTo(Schema.toCodecStringTree(schema))),
   );
 
 /**

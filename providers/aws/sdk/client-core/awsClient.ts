@@ -824,13 +824,18 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
             HttpClientRequest.setHeaders(address.headers ?? {}),
           );
 
-          return Option.match(
-            Option.fromUndefinedOr(operation.requestChecksum),
-            {
+          return Option.fromUndefinedOr(operation.requestChecksum).pipe(
+            Option.filter(
+              ({ algorithmHeader, whenSpecified }) =>
+                !whenSpecified ||
+                (algorithmHeader !== undefined &&
+                  Headers.has(prepared.headers, algorithmHeader)),
+            ),
+            Option.match({
               onNone: () => Effect.succeed(prepared),
               onSome: (checksum) =>
                 includeChecksum(prepared, operation, checksum),
-            },
+            }),
           );
         },
       );
