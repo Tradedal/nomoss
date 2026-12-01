@@ -398,6 +398,15 @@ const biomeConfig = {
   },
   formatter: { enabled: true, indentStyle: "space", indentWidth: 2 },
   javascript: { formatter: { quoteStyle: "double" } },
+  // Biome formats its generated configuration during CI. Keep Projen's
+  // multiline JSON layout so the build leaves the file unchanged.
+  // See node_modules/@biomejs/biome/configuration_schema.json (JsonFormatterConfiguration.expand).
+  overrides: [
+    {
+      includes: ["biome.jsonc"],
+      json: { formatter: { expand: "always" } },
+    },
+  ],
   linter: {
     enabled: true,
     rules: { preset: "recommended", style: { useConst: "error" } },

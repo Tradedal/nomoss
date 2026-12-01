@@ -24,6 +24,18 @@
       "quoteStyle": "double"
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "biome.jsonc"
+      ],
+      "json": {
+        "formatter": {
+          "expand": "always"
+        }
+      }
+    }
+  ],
   "linter": {
     "enabled": true,
     "rules": {
