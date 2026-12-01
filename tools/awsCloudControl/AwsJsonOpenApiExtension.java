@@ -192,7 +192,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     var host = compileModes(rules, signingName, partitions,
         new RouteContext(arguments, false, "Bucket", BUCKET_PROBE, false));
     for (var mode : RouteMode.values()) {
-      if (mode != RouteMode.CUSTOM && !path.expectMember(mode.key).equals(host.expectMember(mode.key))) {
+      if (!mode.usesCustomUrl() && !path.expectMember(mode.key).equals(host.expectMember(mode.key))) {
         throw new IllegalStateException("S3 host and path placement require different " + mode.key + " routes");
       }
     }
@@ -203,7 +203,10 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       List<Partition> partitions, RouteContext context) {
     var routes = ObjectNode.builder();
     for (var mode : RouteMode.values()) {
-      routes.withMember(mode.key, routesForMode(rules, signingName, mode, partitions, context));
+      var locations = routesForMode(rules, signingName, mode, partitions, context);
+      if (!mode.usesCustomUrl() || mode == RouteMode.CUSTOM || !locations.isEmpty()) {
+        routes.withMember(mode.key, locations);
+      }
     }
     return routes.build();
   }
@@ -262,15 +265,22 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
 
   /**
    * The RouteMode enum names the combinations the client can request. A
-   * mode that enables FIPS or dual stack requires its built-in parameter;
-   * otherwise evaluation would describe a different mode.
+   * mode that enables FIPS or dual stack requires its built-in parameter.
+   * Smithy evaluates those flags along with the custom URL so services can
+   * accept or reject the same combination independently.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (Rules engine built-ins)
+   * and refs/smithy/docs/source-2.0/aws/rules-engine/built-ins.rst (AWS::UseFIPS and AWS::UseDualStack).
    */
   private enum RouteMode {
     STANDARD("standard"),
     FIPS_ONLY("fips", FIPS),
     DUAL_STACK_ONLY("dualStack", DUAL_STACK),
     FIPS_DUAL_STACK("fipsDualStack", FIPS, DUAL_STACK),
-    CUSTOM("custom", CUSTOM_URL);
+    CUSTOM("custom", CUSTOM_URL),
+    CUSTOM_FIPS("customFips", CUSTOM_URL, FIPS),
+    CUSTOM_DUAL_STACK("customDualStack", CUSTOM_URL, DUAL_STACK),
+    CUSTOM_FIPS_DUAL_STACK("customFipsDualStack", CUSTOM_URL, FIPS, DUAL_STACK);
 
     private final String key;
     private final Set<String> enabled;
@@ -278,6 +288,10 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     RouteMode(String key, String... enabled) {
       this.key = key;
       this.enabled = Set.of(enabled);
+    }
+
+    boolean usesCustomUrl() {
+      return enabled.contains(CUSTOM_URL);
     }
 
     /**
@@ -290,7 +304,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
           FIPS, Value.booleanValue(enabled.contains(FIPS)),
           DUAL_STACK, Value.booleanValue(enabled.contains(DUAL_STACK)));
 
-      if (this != CUSTOM) {
+      if (!usesCustomUrl()) {
         return defaults;
       }
 
@@ -512,7 +526,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    */
   private static Optional<RouteAddress> routeAddress(
       String url, RouteMode mode, String region, RouteContext context) {
-    if (mode != RouteMode.CUSTOM) {
+    if (!mode.usesCustomUrl()) {
       return context.addressTemplate(url.replace("." + region + ".", ".{region}."))
           .map(RouteAddress::new);
     }

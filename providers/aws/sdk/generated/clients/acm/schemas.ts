@@ -1,44 +1,85 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
-
 import { Schema } from "effect";
 
-export type Tag = { readonly Key: string; readonly Value?: string };
+export type _String29chlgnnc4uyq = string;
 
-export const Tag = Schema.Struct({
-  Key: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
+export const _String29chlgnnc4uyq = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
     }),
   )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
-  Value: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ).check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
-  ),
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
+      identifier: "_String29chlgnnc4uyq",
+    }),
+  );
+
+export type _String2qejpkgoc2jon = string;
+
+export const _String2qejpkgoc2jon = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+      identifier: "_String2qejpkgoc2jon",
+    }),
+  );
+
+export type _String2iipo5oy7csnj = string;
+
+export const _String2iipo5oy7csnj = Schema.String.check(
+  Schema.isMaxCodePoints(256).annotate({
+    expected: "a string with at most 256 code points",
+  }),
+).check(
+  Schema.isPattern(
+    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+  ).annotate({
+    expected:
+      "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+    identifier: "_String2iipo5oy7csnj",
+  }),
+);
+
+export type Tag = {
+  readonly Key: _String2qejpkgoc2jon;
+  readonly Value?: _String2iipo5oy7csnj;
+};
+
+export const Tag = Schema.Struct({
+  Key: _String2qejpkgoc2jon,
+  Value: Schema.optionalKey(_String2iipo5oy7csnj),
 }).annotate({ identifier: "Tag" });
+
+export type _Error2ppvw460fl6gx = { readonly message?: string };
+
+export const _Error2ppvw460fl6gx = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2ppvw460fl6gx" });
 
 export type ThrottlingReason = {
   readonly reason?: string;
@@ -49,6 +90,66 @@ export const ThrottlingReason = Schema.Struct({
   reason: Schema.optionalKey(Schema.String),
   resource: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "ThrottlingReason" });
+
+export type _Error2anzcaweek0yu = {
+  readonly message?: string;
+  readonly throttlingReasons?: globalThis.ReadonlyArray<ThrottlingReason>;
+};
+
+export const _Error2anzcaweek0yu = Schema.Struct({
+  message: Schema.optionalKey(Schema.String),
+  throttlingReasons: Schema.optionalKey(Schema.Array(ThrottlingReason)),
+}).annotate({ identifier: "_Error2anzcaweek0yu" });
+
+export type _String296c7c9m15sai = string;
+
+export const _String296c7c9m15sai = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(200).annotate({
+      expected: "a string with at most 200 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
+      identifier: "_String296c7c9m15sai",
+    }),
+  );
+
+export type _String25oxj3zini0jm = string;
+
+export const _String25oxj3zini0jm = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(253).annotate({
+      expected: "a string with at most 253 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+      identifier: "_String25oxj3zini0jm",
+    }),
+  );
 
 export type DomainScopeOption = "ENABLED" | "DISABLED";
 
@@ -69,30 +170,33 @@ export const DomainScope = Schema.Struct({
   Wildcards: Schema.optionalKey(DomainScopeOption),
 }).annotate({ identifier: "DomainScope" });
 
+export type _String2tdxt3v1m4err = string;
+
+export const _String2tdxt3v1m4err = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(32).annotate({
+      expected: "a string with at most 32 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^Z[A-Z0-9]+$", "u")).annotate({
+      expected: "a string matching the RegExp ^Z[A-Z0-9]+$",
+      identifier: "_String2tdxt3v1m4err",
+    }),
+  );
+
 export type DnsPrevalidationOptions = {
   readonly DomainScope?: DomainScope;
-  readonly HostedZoneId?: string;
+  readonly HostedZoneId?: _String2tdxt3v1m4err;
 };
 
 export const DnsPrevalidationOptions = Schema.Struct({
   DomainScope: Schema.optionalKey(DomainScope),
-  HostedZoneId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(32).annotate({
-          expected: "a string with at most 32 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^Z[A-Z0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^Z[A-Z0-9]+$",
-        }),
-      ),
-  ),
+  HostedZoneId: Schema.optionalKey(_String2tdxt3v1m4err),
 }).annotate({ identifier: "DnsPrevalidationOptions" });
 
 export type PrevalidationOptions = {
@@ -107,6 +211,37 @@ export const PrevalidationOptions = Schema.Union(
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "PrevalidationOptions" });
+
+export type _String2a3ozsz9awjap = string;
+
+export const _String2a3ozsz9awjap = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(200).annotate({
+      expected: "a string with at most 200 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
+      identifier: "_String2a3ozsz9awjap",
+    }),
+  );
+
+export type _Error2amntzmcc0nwv = { readonly Message?: string };
+
+export const _Error2amntzmcc0nwv = Schema.Struct({
+  Message: Schema.optionalKey(Schema.String),
+}).annotate({ identifier: "_Error2amntzmcc0nwv" });
 
 export type AcmeAuthorizationBehavior = "PRE_APPROVED";
 
@@ -150,6 +285,28 @@ export const CertificateAuthority = Schema.Union(
   { mode: "oneOf" },
 ).annotate({ identifier: "CertificateAuthority" });
 
+export type _String22rkvsyimb8cf = string;
+
+export const _String22rkvsyimb8cf = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$",
+      identifier: "_String22rkvsyimb8cf",
+    }),
+  );
+
 export type TimeType = "MINUTES" | "HOURS" | "DAYS";
 
 export const TimeType = Schema.Literals(["MINUTES", "HOURS", "DAYS"]).annotate({
@@ -169,10 +326,35 @@ export const Expiration = Schema.Struct({
   Type: TimeType,
 }).annotate({ identifier: "Expiration" });
 
+export type _String2busdylfb18br = string;
+
+export const _String2busdylfb18br = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(200).annotate({
+      expected: "a string with at most 200 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
+      identifier: "_String2busdylfb18br",
+    }),
+  );
+
 export type AcmeExternalAccountBinding = {
-  readonly AcmeExternalAccountBindingArn?: string;
-  readonly AcmeEndpointArn?: string;
-  readonly RoleArn?: string;
+  readonly AcmeExternalAccountBindingArn?: _String2busdylfb18br;
+  readonly AcmeEndpointArn?: _String296c7c9m15sai;
+  readonly RoleArn?: _String22rkvsyimb8cf;
   readonly ExpiresAt?: number;
   readonly RevokedAt?: number;
   readonly LastUsedAt?: number;
@@ -181,75 +363,9 @@ export type AcmeExternalAccountBinding = {
 };
 
 export const AcmeExternalAccountBinding = Schema.Struct({
-  AcmeExternalAccountBindingArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
+  AcmeExternalAccountBindingArn: Schema.optionalKey(_String2busdylfb18br),
+  AcmeEndpointArn: Schema.optionalKey(_String296c7c9m15sai),
+  RoleArn: Schema.optionalKey(_String22rkvsyimb8cf),
   ExpiresAt: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -290,7 +406,7 @@ export type AcmeAccount = {
   readonly PublicKeyThumbprint?: string;
   readonly Status?: AcmeAccountStatus;
   readonly CreatedAt?: number;
-  readonly AcmeExternalAccountBindingArn?: string;
+  readonly AcmeExternalAccountBindingArn?: _String2busdylfb18br;
   readonly Contacts?: globalThis.ReadonlyArray<string>;
 };
 
@@ -303,29 +419,7 @@ export const AcmeAccount = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  AcmeExternalAccountBindingArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
+  AcmeExternalAccountBindingArn: Schema.optionalKey(_String2busdylfb18br),
   Contacts: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({ format: "password" }),
   ),
@@ -357,29 +451,13 @@ export const ResourceRecord = Schema.Struct({
 
 export type DnsPrevalidationDetails = {
   readonly DomainScope?: DomainScope;
-  readonly HostedZoneId?: string;
+  readonly HostedZoneId?: _String2tdxt3v1m4err;
   readonly ResourceRecord?: ResourceRecord;
 };
 
 export const DnsPrevalidationDetails = Schema.Struct({
   DomainScope: Schema.optionalKey(DomainScope),
-  HostedZoneId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(32).annotate({
-          expected: "a string with at most 32 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^Z[A-Z0-9]+$", "u")).annotate({
-          expected: "a string matching the RegExp ^Z[A-Z0-9]+$",
-        }),
-      ),
-  ),
+  HostedZoneId: Schema.optionalKey(_String2tdxt3v1m4err),
   ResourceRecord: Schema.optionalKey(ResourceRecord),
 }).annotate({ identifier: "DnsPrevalidationDetails" });
 
@@ -443,9 +521,9 @@ export const FailureDetails = Schema.Struct({
 }).annotate({ identifier: "FailureDetails" });
 
 export type AcmeDomainValidation = {
-  readonly AcmeDomainValidationArn?: string;
-  readonly AcmeEndpointArn?: string;
-  readonly DomainName?: string;
+  readonly AcmeDomainValidationArn?: _String2a3ozsz9awjap;
+  readonly AcmeEndpointArn?: _String296c7c9m15sai;
+  readonly DomainName?: _String25oxj3zini0jm;
   readonly PrevalidationType?: PrevalidationType;
   readonly PrevalidationDetails?: PrevalidationDetails;
   readonly Status?: AcmeDomainValidationStatus;
@@ -455,75 +533,9 @@ export type AcmeDomainValidation = {
 };
 
 export const AcmeDomainValidation = Schema.Struct({
-  AcmeDomainValidationArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
-  DomainName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(253).annotate({
-          expected: "a string with at most 253 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
-        }),
-      ),
-  ),
+  AcmeDomainValidationArn: Schema.optionalKey(_String2a3ozsz9awjap),
+  AcmeEndpointArn: Schema.optionalKey(_String296c7c9m15sai),
+  DomainName: Schema.optionalKey(_String25oxj3zini0jm),
   PrevalidationType: Schema.optionalKey(PrevalidationType),
   PrevalidationDetails: Schema.optionalKey(PrevalidationDetails),
   Status: Schema.optionalKey(AcmeDomainValidationStatus),
@@ -550,7 +562,7 @@ export const AcmeEndpointStatus = Schema.Literals([
 ]).annotate({ identifier: "AcmeEndpointStatus" });
 
 export type AcmeEndpoint = {
-  readonly AcmeEndpointArn?: string;
+  readonly AcmeEndpointArn?: _String296c7c9m15sai;
   readonly EndpointUrl?: string;
   readonly Status?: AcmeEndpointStatus;
   readonly FailureReason?: string;
@@ -563,29 +575,7 @@ export type AcmeEndpoint = {
 };
 
 export const AcmeEndpoint = Schema.Struct({
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
+  AcmeEndpointArn: Schema.optionalKey(_String296c7c9m15sai),
   EndpointUrl: Schema.optionalKey(Schema.String),
   Status: Schema.optionalKey(AcmeEndpointStatus),
   FailureReason: Schema.optionalKey(Schema.String),
@@ -616,6 +606,31 @@ export const AcmeEndpoint = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "AcmeEndpoint" });
+
+export type _String2dewqhio4lx83 = string;
+
+export const _String2dewqhio4lx83 = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(253).annotate({
+      expected: "a string with at most 253 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
+      identifier: "_String2dewqhio4lx83",
+    }),
+  );
 
 export type CertificateManagedBy = "CLOUDFRONT";
 
@@ -650,9 +665,9 @@ export const ValidationMethod = Schema.Literals([
 ]).annotate({ identifier: "ValidationMethod" });
 
 export type DomainValidation = {
-  readonly DomainName: string;
+  readonly DomainName: _String2dewqhio4lx83;
   readonly ValidationEmails?: globalThis.ReadonlyArray<string>;
-  readonly ValidationDomain?: string;
+  readonly ValidationDomain?: _String2dewqhio4lx83;
   readonly ValidationStatus?: DomainStatus;
   readonly ResourceRecord?: ResourceRecord;
   readonly HttpRedirect?: HttpRedirect;
@@ -660,51 +675,9 @@ export type DomainValidation = {
 };
 
 export const DomainValidation = Schema.Struct({
-  DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-      }),
-    ),
+  DomainName: _String2dewqhio4lx83,
   ValidationEmails: Schema.optionalKey(Schema.Array(Schema.String)),
-  ValidationDomain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(253).annotate({
-          expected: "a string with at most 253 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-        }),
-      ),
-  ),
+  ValidationDomain: Schema.optionalKey(_String2dewqhio4lx83),
   ValidationStatus: Schema.optionalKey(DomainStatus),
   ResourceRecord: Schema.optionalKey(ResourceRecord),
   HttpRedirect: Schema.optionalKey(HttpRedirect),
@@ -1030,10 +1003,23 @@ export const CertificateKeyPairOrigin = Schema.Literals([
   "CUSTOMER_PROVIDED",
 ]).annotate({ identifier: "CertificateKeyPairOrigin" });
 
+export type _String2j7q505u4whjf = string;
+
+export const _String2j7q505u4whjf = Schema.String.check(
+  Schema.isMinCodePoints(36).annotate({
+    expected: "a string with at least 36 code points",
+  }),
+).check(
+  Schema.isMaxCodePoints(36).annotate({
+    expected: "a string with at most 36 code points",
+    identifier: "_String2j7q505u4whjf",
+  }),
+);
+
 export type CertificateDetail = {
-  readonly CertificateArn?: string;
-  readonly DomainName?: string;
-  readonly SubjectAlternativeNames?: globalThis.ReadonlyArray<string>;
+  readonly CertificateArn?: _String29chlgnnc4uyq;
+  readonly DomainName?: _String2dewqhio4lx83;
+  readonly SubjectAlternativeNames?: globalThis.ReadonlyArray<_String2dewqhio4lx83>;
   readonly ManagedBy?: CertificateManagedBy;
   readonly DomainValidationOptions?: globalThis.ReadonlyArray<DomainValidation>;
   readonly Serial?: string;
@@ -1055,86 +1041,20 @@ export type CertificateDetail = {
   readonly RenewalSummary?: RenewalSummary;
   readonly KeyUsages?: globalThis.ReadonlyArray<KeyUsage>;
   readonly ExtendedKeyUsages?: globalThis.ReadonlyArray<ExtendedKeyUsage>;
-  readonly CertificateAuthorityArn?: string;
+  readonly CertificateAuthorityArn?: _String29chlgnnc4uyq;
   readonly RenewalEligibility?: RenewalEligibility;
   readonly Options?: CertificateOptions;
   readonly UpdateSummary?: UpdateSummary;
   readonly CertificateKeyPairOrigin?: CertificateKeyPairOrigin;
-  readonly AcmeEndpointArn?: string;
-  readonly AcmeAccountId?: string;
+  readonly AcmeEndpointArn?: _String29chlgnnc4uyq;
+  readonly AcmeAccountId?: _String2j7q505u4whjf;
 };
 
 export const CertificateDetail = Schema.Struct({
-  CertificateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
-  DomainName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(253).annotate({
-          expected: "a string with at most 253 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-        }),
-      ),
-  ),
+  CertificateArn: Schema.optionalKey(_String29chlgnnc4uyq),
+  DomainName: Schema.optionalKey(_String2dewqhio4lx83),
   SubjectAlternativeNames: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(253).annotate({
-            expected: "a string with at most 253 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          }),
-        ),
-    )
+    Schema.Array(_String2dewqhio4lx83)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -1203,68 +1123,109 @@ export const CertificateDetail = Schema.Struct({
   RenewalSummary: Schema.optionalKey(RenewalSummary),
   KeyUsages: Schema.optionalKey(Schema.Array(KeyUsage)),
   ExtendedKeyUsages: Schema.optionalKey(Schema.Array(ExtendedKeyUsage)),
-  CertificateAuthorityArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
+  CertificateAuthorityArn: Schema.optionalKey(_String29chlgnnc4uyq),
   RenewalEligibility: Schema.optionalKey(RenewalEligibility),
   Options: Schema.optionalKey(CertificateOptions),
   UpdateSummary: Schema.optionalKey(UpdateSummary),
   CertificateKeyPairOrigin: Schema.optionalKey(CertificateKeyPairOrigin),
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
-  AcmeAccountId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  AcmeEndpointArn: Schema.optionalKey(_String29chlgnnc4uyq),
+  AcmeAccountId: Schema.optionalKey(_String2j7q505u4whjf),
 }).annotate({ identifier: "CertificateDetail" });
+
+export type _String2dxf4g2bbqchp = string;
+
+export const _String2dxf4g2bbqchp = Schema.String.annotate({
+  contentEncoding: "byte",
+})
+  .check(
+    Schema.isMinCodePoints(4).annotate({
+      expected: "a string with at least 4 code points",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+      identifier: "_String2dxf4g2bbqchp",
+    }),
+  );
+
+export type _String2kg0miz3j0fmd = string;
+
+export const _String2kg0miz3j0fmd = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(32768).annotate({
+      expected: "a string with at most 32768 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
+      identifier: "_String2kg0miz3j0fmd",
+    }),
+  );
+
+export type _String1y4atockfx8el = string;
+
+export const _String1y4atockfx8el = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2097152).annotate({
+      expected: "a string with at most 2097152 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^(-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}\\u000D?\\u000A)*-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^(-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}\\u000D?\\u000A)*-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
+      identifier: "_String1y4atockfx8el",
+    }),
+  );
+
+export type _String2cx97tlob39bs = string;
+
+export const _String2cx97tlob39bs = Schema.String.annotate({
+  format: "password",
+})
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(524288).annotate({
+      expected: "a string with at most 524288 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^-{5}BEGIN PRIVATE KEY-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END PRIVATE KEY-{5}(\\u000D?\\u000A)?$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^-{5}BEGIN PRIVATE KEY-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END PRIVATE KEY-{5}(\\u000D?\\u000A)?$",
+      identifier: "_String2cx97tlob39bs",
+    }),
+  );
 
 export type ExpiryEventsConfiguration = { readonly DaysBeforeExpiry?: number };
 
@@ -1280,12 +1241,63 @@ export const ExpiryEventsConfiguration = Schema.Struct({
   ),
 }).annotate({ identifier: "ExpiryEventsConfiguration" });
 
+export type _String2102qtsnpdrn6 = string;
+
+export const _String2102qtsnpdrn6 = Schema.String.annotate({
+  contentEncoding: "byte",
+})
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(32768).annotate({
+      expected: "a string with at most 32768 code points",
+      identifier: "_String2102qtsnpdrn6",
+    }),
+  );
+
+export type _String2si5jbn19ff7q = string;
+
+export const _String2si5jbn19ff7q = Schema.String.annotate({
+  contentEncoding: "byte",
+})
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(8192).annotate({
+      expected: "a string with at most 8192 code points",
+      identifier: "_String2si5jbn19ff7q",
+    }),
+  );
+
+export type _String2olbev8qs6mhe = string;
+
+export const _String2olbev8qs6mhe = Schema.String.annotate({
+  contentEncoding: "byte",
+})
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxCodePoints(2097152).annotate({
+      expected: "a string with at most 2097152 code points",
+      identifier: "_String2olbev8qs6mhe",
+    }),
+  );
+
 export type AcmeAccountSummary = {
   readonly AccountUrl?: string;
   readonly PublicKeyThumbprint?: string;
   readonly Status?: AcmeAccountStatus;
   readonly CreatedAt?: number;
-  readonly AcmeExternalAccountBindingArn?: string;
+  readonly AcmeExternalAccountBindingArn?: _String2busdylfb18br;
   readonly Contacts?: globalThis.ReadonlyArray<string>;
 };
 
@@ -1298,38 +1310,16 @@ export const AcmeAccountSummary = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  AcmeExternalAccountBindingArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
+  AcmeExternalAccountBindingArn: Schema.optionalKey(_String2busdylfb18br),
   Contacts: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({ format: "password" }),
   ),
 }).annotate({ identifier: "AcmeAccountSummary" });
 
 export type AcmeDomainValidationSummary = {
-  readonly AcmeDomainValidationArn?: string;
-  readonly AcmeEndpointArn?: string;
-  readonly DomainName?: string;
+  readonly AcmeDomainValidationArn?: _String2a3ozsz9awjap;
+  readonly AcmeEndpointArn?: _String296c7c9m15sai;
+  readonly DomainName?: _String25oxj3zini0jm;
   readonly PrevalidationType?: PrevalidationType;
   readonly PrevalidationDetails?: PrevalidationDetails;
   readonly Status?: AcmeDomainValidationStatus;
@@ -1339,75 +1329,9 @@ export type AcmeDomainValidationSummary = {
 };
 
 export const AcmeDomainValidationSummary = Schema.Struct({
-  AcmeDomainValidationArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
-  DomainName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(253).annotate({
-          expected: "a string with at most 253 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
-        }),
-      ),
-  ),
+  AcmeDomainValidationArn: Schema.optionalKey(_String2a3ozsz9awjap),
+  AcmeEndpointArn: Schema.optionalKey(_String296c7c9m15sai),
+  DomainName: Schema.optionalKey(_String25oxj3zini0jm),
   PrevalidationType: Schema.optionalKey(PrevalidationType),
   PrevalidationDetails: Schema.optionalKey(PrevalidationDetails),
   Status: Schema.optionalKey(AcmeDomainValidationStatus),
@@ -1425,7 +1349,7 @@ export const AcmeDomainValidationSummary = Schema.Struct({
 }).annotate({ identifier: "AcmeDomainValidationSummary" });
 
 export type AcmeEndpointSummary = {
-  readonly AcmeEndpointArn?: string;
+  readonly AcmeEndpointArn?: _String296c7c9m15sai;
   readonly EndpointUrl?: string;
   readonly Status?: AcmeEndpointStatus;
   readonly FailureReason?: string;
@@ -1438,29 +1362,7 @@ export type AcmeEndpointSummary = {
 };
 
 export const AcmeEndpointSummary = Schema.Struct({
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
+  AcmeEndpointArn: Schema.optionalKey(_String296c7c9m15sai),
   EndpointUrl: Schema.optionalKey(Schema.String),
   Status: Schema.optionalKey(AcmeEndpointStatus),
   FailureReason: Schema.optionalKey(Schema.String),
@@ -1493,9 +1395,9 @@ export const AcmeEndpointSummary = Schema.Struct({
 }).annotate({ identifier: "AcmeEndpointSummary" });
 
 export type AcmeExternalAccountBindingSummary = {
-  readonly AcmeExternalAccountBindingArn?: string;
-  readonly AcmeEndpointArn?: string;
-  readonly RoleArn?: string;
+  readonly AcmeExternalAccountBindingArn?: _String2busdylfb18br;
+  readonly AcmeEndpointArn?: _String296c7c9m15sai;
+  readonly RoleArn?: _String22rkvsyimb8cf;
   readonly ExpiresAt?: number;
   readonly RevokedAt?: number;
   readonly LastUsedAt?: number;
@@ -1504,75 +1406,9 @@ export type AcmeExternalAccountBindingSummary = {
 };
 
 export const AcmeExternalAccountBindingSummary = Schema.Struct({
-  AcmeExternalAccountBindingArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
-  RoleArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$",
-        }),
-      ),
-  ),
+  AcmeExternalAccountBindingArn: Schema.optionalKey(_String2busdylfb18br),
+  AcmeEndpointArn: Schema.optionalKey(_String296c7c9m15sai),
+  RoleArn: Schema.optionalKey(_String22rkvsyimb8cf),
   ExpiresAt: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -1600,36 +1436,61 @@ export const AcmeExternalAccountBindingSummary = Schema.Struct({
   ),
 }).annotate({ identifier: "AcmeExternalAccountBindingSummary" });
 
+export type _String2e9s4bndo39zg = string;
+
+export const _String2e9s4bndo39zg = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:certificate\\/[\\w+=,.@-]+",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:certificate\\/[\\w+=,.@-]+",
+      identifier: "_String2e9s4bndo39zg",
+    }),
+  );
+
+export type _String2te6ed3z4ubea = string;
+
+export const _String2te6ed3z4ubea = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(10000).annotate({
+      expected: "a string with at most 10000 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
+      identifier: "_String2te6ed3z4ubea",
+    }),
+  );
+
 export type EmailValidationChallenge = {
   readonly ValidationEmails?: globalThis.ReadonlyArray<string>;
-  readonly ValidationDomain?: string;
+  readonly ValidationDomain?: _String2dewqhio4lx83;
 };
 
 export const EmailValidationChallenge = Schema.Struct({
   ValidationEmails: Schema.optionalKey(Schema.Array(Schema.String)),
-  ValidationDomain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(253).annotate({
-          expected: "a string with at most 253 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-        }),
-      ),
-  ),
+  ValidationDomain: Schema.optionalKey(_String2dewqhio4lx83),
 }).annotate({ identifier: "EmailValidationChallenge" });
 
 export type DnsValidationChallenge = {
@@ -1669,33 +1530,13 @@ export const ValidationConfiguration = Schema.Struct({
 }).annotate({ identifier: "ValidationConfiguration" });
 
 export type DomainValidationSummary = {
-  readonly DomainName: string;
+  readonly DomainName: _String2dewqhio4lx83;
   readonly ActiveValidationConfiguration?: ValidationConfiguration;
   readonly RequestedValidationConfiguration?: ValidationConfiguration;
 };
 
 export const DomainValidationSummary = Schema.Struct({
-  DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-      }),
-    ),
+  DomainName: _String2dewqhio4lx83,
   ActiveValidationConfiguration: Schema.optionalKey(ValidationConfiguration),
   RequestedValidationConfiguration: Schema.optionalKey(ValidationConfiguration),
 }).annotate({ identifier: "DomainValidationSummary" });
@@ -1729,9 +1570,9 @@ export const SortOrder = Schema.Literals(["ASCENDING", "DESCENDING"]).annotate({
 });
 
 export type CertificateSummary = {
-  readonly CertificateArn?: string;
-  readonly DomainName?: string;
-  readonly SubjectAlternativeNameSummaries?: globalThis.ReadonlyArray<string>;
+  readonly CertificateArn?: _String29chlgnnc4uyq;
+  readonly DomainName?: _String2dewqhio4lx83;
+  readonly SubjectAlternativeNameSummaries?: globalThis.ReadonlyArray<_String2dewqhio4lx83>;
   readonly HasAdditionalSubjectAlternativeNames?: boolean;
   readonly Status?: CertificateStatus;
   readonly Type?: CertificateType;
@@ -1753,76 +1594,10 @@ export type CertificateSummary = {
 };
 
 export const CertificateSummary = Schema.Struct({
-  CertificateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
-  DomainName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(253).annotate({
-          expected: "a string with at most 253 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-        }),
-      ),
-  ),
+  CertificateArn: Schema.optionalKey(_String29chlgnnc4uyq),
+  DomainName: Schema.optionalKey(_String2dewqhio4lx83),
   SubjectAlternativeNameSummaries: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(253).annotate({
-            expected: "a string with at most 253 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          }),
-        ),
-    )
+    Schema.Array(_String2dewqhio4lx83)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -1878,55 +1653,72 @@ export const CertificateSummary = Schema.Struct({
   CertificateKeyPairOrigin: Schema.optionalKey(CertificateKeyPairOrigin),
 }).annotate({ identifier: "CertificateSummary" });
 
+export type _String2vl0imm59g6xo = string;
+
+export const _String2vl0imm59g6xo = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(32).annotate({
+      expected: "a string with at most 32 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(new globalThis.RegExp("^\\w+$", "u")).annotate({
+      expected: "a string matching the RegExp ^\\w+$",
+      identifier: "_String2vl0imm59g6xo",
+    }),
+  );
+
 export type DomainValidationOption = {
-  readonly DomainName: string;
-  readonly ValidationDomain: string;
+  readonly DomainName: _String2dewqhio4lx83;
+  readonly ValidationDomain: _String2dewqhio4lx83;
 };
 
 export const DomainValidationOption = Schema.Struct({
-  DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-      }),
-    ),
-  ValidationDomain: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-      }),
-    ),
+  DomainName: _String2dewqhio4lx83,
+  ValidationDomain: _String2dewqhio4lx83,
 }).annotate({ identifier: "DomainValidationOption" });
+
+export type _String2j2rocsyuwy68 = string;
+
+export const _String2j2rocsyuwy68 = Schema.String.check(
+  Schema.isMinCodePoints(20).annotate({
+    expected: "a string with at least 20 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(2048).annotate({
+      expected: "a string with at most 2048 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp(
+        "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
+        "u",
+      ),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
+      identifier: "_String2j2rocsyuwy68",
+    }),
+  );
+
+export type _String2kf2le5wn1rwd = string;
+
+export const _String2kf2le5wn1rwd = Schema.String.check(
+  Schema.isMinLength(1).annotate({
+    expected: "a value with a length of at least 1",
+  }),
+).check(
+  Schema.isMaxCodePoints(256).annotate({
+    expected: "a string with at most 256 code points",
+    identifier: "_String2kf2le5wn1rwd",
+  }),
+);
 
 export type ComparisonOperator = "CONTAINS" | "EQUALS";
 
@@ -1936,20 +1728,12 @@ export const ComparisonOperator = Schema.Literals([
 ]).annotate({ identifier: "ComparisonOperator" });
 
 export type CommonNameFilter = {
-  readonly Value: string;
+  readonly Value: _String2kf2le5wn1rwd;
   readonly ComparisonOperator: ComparisonOperator;
 };
 
 export const CommonNameFilter = Schema.Struct({
-  Value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
+  Value: _String2kf2le5wn1rwd,
   ComparisonOperator: ComparisonOperator,
 }).annotate({ identifier: "CommonNameFilter" });
 
@@ -1965,20 +1749,12 @@ export const SubjectFilter = Schema.Union(
 ).annotate({ identifier: "SubjectFilter" });
 
 export type DnsNameFilter = {
-  readonly Value: string;
+  readonly Value: _String2kf2le5wn1rwd;
   readonly ComparisonOperator: ComparisonOperator;
 };
 
 export const DnsNameFilter = Schema.Struct({
-  Value: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
+  Value: _String2kf2le5wn1rwd,
   ComparisonOperator: ComparisonOperator,
 }).annotate({ identifier: "DnsNameFilter" });
 
@@ -1988,6 +1764,28 @@ export const SubjectAlternativeNameFilter = Schema.Union(
   [Schema.Struct({ DnsName: DnsNameFilter }).annotate({ title: "DnsName" })],
   { mode: "oneOf" },
 ).annotate({ identifier: "SubjectAlternativeNameFilter" });
+
+export type _String2tu0oc4plj2th = string;
+
+export const _String2tu0oc4plj2th = Schema.String.check(
+  Schema.isMinCodePoints(2).annotate({
+    expected: "a string with at least 2 code points",
+  }),
+)
+  .check(
+    Schema.isMaxCodePoints(59).annotate({
+      expected: "a string with at most 59 code points",
+    }),
+  )
+  .check(
+    Schema.isPattern(
+      new globalThis.RegExp("^[0-9a-f]{2}(:[0-9a-f]{2}){1,19}$", "u"),
+    ).annotate({
+      expected:
+        "a string matching the RegExp ^[0-9a-f]{2}(:[0-9a-f]{2}){1,19}$",
+      identifier: "_String2tu0oc4plj2th",
+    }),
+  );
 
 export type TimestampRange = { readonly Start?: number; readonly End?: number };
 
@@ -2010,7 +1808,7 @@ export type X509AttributeFilter =
   | { readonly ExtendedKeyUsage: ExtendedKeyUsageName }
   | { readonly KeyUsage: KeyUsageName }
   | { readonly KeyAlgorithm: KeyAlgorithm }
-  | { readonly SerialNumber: string }
+  | { readonly SerialNumber: _String2tu0oc4plj2th }
   | { readonly NotAfter: TimestampRange }
   | { readonly NotBefore: TimestampRange };
 
@@ -2027,26 +1825,9 @@ export const X509AttributeFilter = Schema.Union(
     Schema.Struct({ KeyAlgorithm: KeyAlgorithm }).annotate({
       title: "KeyAlgorithm",
     }),
-    Schema.Struct({
-      SerialNumber: Schema.String.check(
-        Schema.isMinCodePoints(2).annotate({
-          expected: "a string with at least 2 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(59).annotate({
-            expected: "a string with at most 59 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[0-9a-f]{2}(:[0-9a-f]{2}){1,19}$", "u"),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^[0-9a-f]{2}(:[0-9a-f]{2}){1,19}$",
-          }),
-        ),
-    }).annotate({ title: "SerialNumber" }),
+    Schema.Struct({ SerialNumber: _String2tu0oc4plj2th }).annotate({
+      title: "SerialNumber",
+    }),
     Schema.Struct({ NotAfter: TimestampRange }).annotate({ title: "NotAfter" }),
     Schema.Struct({ NotBefore: TimestampRange }).annotate({
       title: "NotBefore",
@@ -2065,8 +1846,8 @@ export type AcmCertificateMetadataFilter =
   | { readonly ManagedBy: CertificateManagedBy }
   | { readonly ValidationMethod: ValidationMethod }
   | { readonly CertificateKeyPairOrigin: CertificateKeyPairOrigin }
-  | { readonly AcmeEndpointArn: string }
-  | { readonly AcmeAccountId: string };
+  | { readonly AcmeEndpointArn: _String29chlgnnc4uyq }
+  | { readonly AcmeAccountId: _String2j7q505u4whjf };
 
 export const AcmCertificateMetadataFilter = Schema.Union(
   [
@@ -2089,74 +1870,26 @@ export const AcmCertificateMetadataFilter = Schema.Union(
     Schema.Struct({
       CertificateKeyPairOrigin: CertificateKeyPairOrigin,
     }).annotate({ title: "CertificateKeyPairOrigin" }),
-    Schema.Struct({
-      AcmeEndpointArn: Schema.String.check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(2048).annotate({
-            expected: "a string with at most 2048 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          }),
-        ),
-    }).annotate({ title: "AcmeEndpointArn" }),
-    Schema.Struct({
-      AcmeAccountId: Schema.String.check(
-        Schema.isMinCodePoints(36).annotate({
-          expected: "a string with at least 36 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      ),
-    }).annotate({ title: "AcmeAccountId" }),
+    Schema.Struct({ AcmeEndpointArn: _String29chlgnnc4uyq }).annotate({
+      title: "AcmeEndpointArn",
+    }),
+    Schema.Struct({ AcmeAccountId: _String2j7q505u4whjf }).annotate({
+      title: "AcmeAccountId",
+    }),
   ],
   { mode: "oneOf" },
 ).annotate({ identifier: "AcmCertificateMetadataFilter" });
 
 export type CertificateFilter =
-  | { readonly CertificateArn: string }
+  | { readonly CertificateArn: _String29chlgnnc4uyq }
   | { readonly X509AttributeFilter: X509AttributeFilter }
   | { readonly AcmCertificateMetadataFilter: AcmCertificateMetadataFilter };
 
 export const CertificateFilter = Schema.Union(
   [
-    Schema.Struct({
-      CertificateArn: Schema.String.check(
-        Schema.isMinCodePoints(20).annotate({
-          expected: "a string with at least 20 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(2048).annotate({
-            expected: "a string with at most 2048 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          }),
-        ),
-    }).annotate({ title: "CertificateArn" }),
+    Schema.Struct({ CertificateArn: _String29chlgnnc4uyq }).annotate({
+      title: "CertificateArn",
+    }),
     Schema.Struct({ X509AttributeFilter: X509AttributeFilter }).annotate({
       title: "X509AttributeFilter",
     }),
@@ -2373,7 +2106,7 @@ export type X509Attributes = {
   readonly ExtendedKeyUsages?: globalThis.ReadonlyArray<ExtendedKeyUsageName>;
   readonly KeyAlgorithm?: KeyAlgorithm;
   readonly KeyUsages?: globalThis.ReadonlyArray<KeyUsageName>;
-  readonly SerialNumber?: string;
+  readonly SerialNumber?: _String2tu0oc4plj2th;
   readonly NotAfter?: number;
   readonly NotBefore?: number;
 };
@@ -2385,26 +2118,7 @@ export const X509Attributes = Schema.Struct({
   ExtendedKeyUsages: Schema.optionalKey(Schema.Array(ExtendedKeyUsageName)),
   KeyAlgorithm: Schema.optionalKey(KeyAlgorithm),
   KeyUsages: Schema.optionalKey(Schema.Array(KeyUsageName)),
-  SerialNumber: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(59).annotate({
-          expected: "a string with at most 59 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[0-9a-f]{2}(:[0-9a-f]{2}){1,19}$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[0-9a-f]{2}(:[0-9a-f]{2}){1,19}$",
-        }),
-      ),
-  ),
+  SerialNumber: Schema.optionalKey(_String2tu0oc4plj2th),
   NotAfter: Schema.optionalKey(
     Schema.Number.annotate({ format: "double" }).check(
       Schema.isFinite().annotate({ expected: "a finite number" }),
@@ -2432,8 +2146,8 @@ export type AcmCertificateMetadata = {
   readonly ManagedBy?: CertificateManagedBy;
   readonly ValidationMethod?: ValidationMethod;
   readonly CertificateKeyPairOrigin?: CertificateKeyPairOrigin;
-  readonly AcmeEndpointArn?: string;
-  readonly AcmeAccountId?: string;
+  readonly AcmeEndpointArn?: _String29chlgnnc4uyq;
+  readonly AcmeAccountId?: _String2j7q505u4whjf;
 };
 
 export const AcmCertificateMetadata = Schema.Struct({
@@ -2467,40 +2181,8 @@ export const AcmCertificateMetadata = Schema.Struct({
   ManagedBy: Schema.optionalKey(CertificateManagedBy),
   ValidationMethod: Schema.optionalKey(ValidationMethod),
   CertificateKeyPairOrigin: Schema.optionalKey(CertificateKeyPairOrigin),
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
-  AcmeAccountId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(36).annotate({
-        expected: "a string with at least 36 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-    ),
-  ),
+  AcmeEndpointArn: Schema.optionalKey(_String29chlgnnc4uyq),
+  AcmeAccountId: Schema.optionalKey(_String2j7q505u4whjf),
 }).annotate({ identifier: "AcmCertificateMetadata" });
 
 export type CertificateMetadata = {
@@ -2517,66 +2199,24 @@ export const CertificateMetadata = Schema.Union(
 ).annotate({ identifier: "CertificateMetadata" });
 
 export type CertificateSearchResult = {
-  readonly CertificateArn?: string;
+  readonly CertificateArn?: _String29chlgnnc4uyq;
   readonly X509Attributes?: X509Attributes;
   readonly CertificateMetadata?: CertificateMetadata;
 };
 
 export const CertificateSearchResult = Schema.Struct({
-  CertificateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
+  CertificateArn: Schema.optionalKey(_String29chlgnnc4uyq),
   X509Attributes: Schema.optionalKey(X509Attributes),
   CertificateMetadata: Schema.optionalKey(CertificateMetadata),
 }).annotate({ identifier: "CertificateSearchResult" });
 
 export type AddTagsToCertificateRequest = {
-  readonly CertificateArn: string;
+  readonly CertificateArn: _String29chlgnnc4uyq;
   readonly Tags: globalThis.ReadonlyArray<Tag>;
 };
 
 export const AddTagsToCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
   Tags: Schema.Array(Tag)
     .check(
       Schema.isMinLength(1).annotate({
@@ -2590,110 +2230,50 @@ export const AddTagsToCertificateRequest = Schema.Struct({
     ),
 });
 
-export type InvalidArnException = { readonly message?: string };
+export type InvalidArnException = _Error2ppvw460fl6gx;
 
-export const InvalidArnException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidArnException = _Error2ppvw460fl6gx;
 
-export type InvalidParameterException = { readonly message?: string };
+export type InvalidParameterException = _Error2ppvw460fl6gx;
 
-export const InvalidParameterException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidParameterException = _Error2ppvw460fl6gx;
 
-export type InvalidTagException = { readonly message?: string };
+export type InvalidTagException = _Error2ppvw460fl6gx;
 
-export const InvalidTagException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidTagException = _Error2ppvw460fl6gx;
 
-export type ResourceNotFoundException = { readonly message?: string };
+export type ResourceNotFoundException = _Error2ppvw460fl6gx;
 
-export const ResourceNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ResourceNotFoundException = _Error2ppvw460fl6gx;
 
-export type TagPolicyException = { readonly message?: string };
+export type TagPolicyException = _Error2ppvw460fl6gx;
 
-export const TagPolicyException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const TagPolicyException = _Error2ppvw460fl6gx;
 
-export type ThrottlingException = {
-  readonly message?: string;
-  readonly throttlingReasons?: globalThis.ReadonlyArray<ThrottlingReason>;
-};
+export type ThrottlingException = _Error2anzcaweek0yu;
 
-export const ThrottlingException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-  throttlingReasons: Schema.optionalKey(Schema.Array(ThrottlingReason)),
-});
+export const ThrottlingException = _Error2anzcaweek0yu;
 
-export type TooManyTagsException = { readonly message?: string };
+export type TooManyTagsException = _Error2ppvw460fl6gx;
 
-export const TooManyTagsException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const TooManyTagsException = _Error2ppvw460fl6gx;
 
-export type ValidationException = { readonly message?: string };
+export type ValidationException = _Error2ppvw460fl6gx;
 
-export const ValidationException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ValidationException = _Error2ppvw460fl6gx;
 
 export type CreateAcmeDomainValidationRequest = {
   readonly IdempotencyToken?: string;
-  readonly AcmeEndpointArn: string;
-  readonly DomainName: string;
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
+  readonly DomainName: _String25oxj3zini0jm;
   readonly PrevalidationOptions: PrevalidationOptions;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const CreateAcmeDomainValidationRequest = Schema.Struct({
   IdempotencyToken: Schema.optionalKey(Schema.String),
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
-  DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
+  DomainName: _String25oxj3zini0jm,
   PrevalidationOptions: PrevalidationOptions,
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
@@ -2711,56 +2291,28 @@ export const CreateAcmeDomainValidationRequest = Schema.Struct({
 });
 
 export type CreateAcmeDomainValidationResponse = {
-  readonly AcmeDomainValidationArn: string;
+  readonly AcmeDomainValidationArn: _String2a3ozsz9awjap;
 };
 
 export const CreateAcmeDomainValidationResponse = Schema.Struct({
-  AcmeDomainValidationArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeDomainValidationArn: _String2a3ozsz9awjap,
 });
 
-export type ConflictException = { readonly message?: string };
+export type ConflictException = _Error2ppvw460fl6gx;
 
-export const ConflictException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ConflictException = _Error2ppvw460fl6gx;
 
-export type ServiceQuotaExceededException = { readonly message?: string };
+export type ServiceQuotaExceededException = _Error2ppvw460fl6gx;
 
-export const ServiceQuotaExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ServiceQuotaExceededException = _Error2ppvw460fl6gx;
 
-export type AccessDeniedException = { readonly Message?: string };
+export type AccessDeniedException = _Error2amntzmcc0nwv;
 
-export const AccessDeniedException = Schema.Struct({
-  Message: Schema.optionalKey(Schema.String),
-});
+export const AccessDeniedException = _Error2amntzmcc0nwv;
 
-export type InternalServerException = { readonly message?: string };
+export type InternalServerException = _Error2ppvw460fl6gx;
 
-export const InternalServerException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InternalServerException = _Error2ppvw460fl6gx;
 
 export type CreateAcmeEndpointRequest = {
   readonly IdempotencyToken?: string;
@@ -2808,83 +2360,26 @@ export const CreateAcmeEndpointRequest = Schema.Struct({
   ),
 });
 
-export type CreateAcmeEndpointResponse = { readonly AcmeEndpointArn?: string };
+export type CreateAcmeEndpointResponse = {
+  readonly AcmeEndpointArn?: _String296c7c9m15sai;
+};
 
 export const CreateAcmeEndpointResponse = Schema.Struct({
-  AcmeEndpointArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(200).annotate({
-          expected: "a string with at most 200 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-        }),
-      ),
-  ),
+  AcmeEndpointArn: Schema.optionalKey(_String296c7c9m15sai),
 });
 
 export type CreateAcmeExternalAccountBindingRequest = {
   readonly IdempotencyToken?: string;
-  readonly AcmeEndpointArn: string;
-  readonly RoleArn: string;
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
+  readonly RoleArn: _String22rkvsyimb8cf;
   readonly Expiration?: Expiration;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const CreateAcmeExternalAccountBindingRequest = Schema.Struct({
   IdempotencyToken: Schema.optionalKey(Schema.String),
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
-  RoleArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
+  RoleArn: _String22rkvsyimb8cf,
   Expiration: Schema.optionalKey(Expiration),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
@@ -2910,146 +2405,48 @@ export const CreateAcmeExternalAccountBindingResponse = Schema.Struct({
 });
 
 export type DeleteAcmeDomainValidationRequest = {
-  readonly AcmeDomainValidationArn: string;
+  readonly AcmeDomainValidationArn: _String2a3ozsz9awjap;
 };
 
 export const DeleteAcmeDomainValidationRequest = Schema.Struct({
-  AcmeDomainValidationArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeDomainValidationArn: _String2a3ozsz9awjap,
 });
 
-export type DeleteAcmeEndpointRequest = { readonly AcmeEndpointArn: string };
+export type DeleteAcmeEndpointRequest = {
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
+};
 
 export const DeleteAcmeEndpointRequest = Schema.Struct({
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
 });
 
 export type DeleteAcmeExternalAccountBindingRequest = {
-  readonly AcmeExternalAccountBindingArn: string;
+  readonly AcmeExternalAccountBindingArn: _String2busdylfb18br;
 };
 
 export const DeleteAcmeExternalAccountBindingRequest = Schema.Struct({
-  AcmeExternalAccountBindingArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeExternalAccountBindingArn: _String2busdylfb18br,
 });
 
-export type DeleteCertificateRequest = { readonly CertificateArn: string };
+export type DeleteCertificateRequest = {
+  readonly CertificateArn: _String29chlgnnc4uyq;
+};
 
 export const DeleteCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
 });
 
-export type ResourceInUseException = { readonly message?: string };
+export type ResourceInUseException = _Error2ppvw460fl6gx;
 
-export const ResourceInUseException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ResourceInUseException = _Error2ppvw460fl6gx;
 
 export type DescribeAcmeAccountRequest = {
-  readonly AcmeEndpointArn: string;
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
   readonly AccountUrl: string;
 };
 
 export const DescribeAcmeAccountRequest = Schema.Struct({
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
   AccountUrl: Schema.String,
 });
 
@@ -3062,31 +2459,11 @@ export const DescribeAcmeAccountResponse = Schema.Struct({
 });
 
 export type DescribeAcmeDomainValidationRequest = {
-  readonly AcmeDomainValidationArn: string;
+  readonly AcmeDomainValidationArn: _String2a3ozsz9awjap;
 };
 
 export const DescribeAcmeDomainValidationRequest = Schema.Struct({
-  AcmeDomainValidationArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeDomainValidationArn: _String2a3ozsz9awjap,
 });
 
 export type DescribeAcmeDomainValidationResponse = {
@@ -3097,30 +2474,12 @@ export const DescribeAcmeDomainValidationResponse = Schema.Struct({
   AcmeDomainValidation: Schema.optionalKey(AcmeDomainValidation),
 });
 
-export type DescribeAcmeEndpointRequest = { readonly AcmeEndpointArn: string };
+export type DescribeAcmeEndpointRequest = {
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
+};
 
 export const DescribeAcmeEndpointRequest = Schema.Struct({
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
 });
 
 export type DescribeAcmeEndpointResponse = {
@@ -3132,31 +2491,11 @@ export const DescribeAcmeEndpointResponse = Schema.Struct({
 });
 
 export type DescribeAcmeExternalAccountBindingRequest = {
-  readonly AcmeExternalAccountBindingArn: string;
+  readonly AcmeExternalAccountBindingArn: _String2busdylfb18br;
 };
 
 export const DescribeAcmeExternalAccountBindingRequest = Schema.Struct({
-  AcmeExternalAccountBindingArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeExternalAccountBindingArn: _String2busdylfb18br,
 });
 
 export type DescribeAcmeExternalAccountBindingResponse = {
@@ -3167,30 +2506,12 @@ export const DescribeAcmeExternalAccountBindingResponse = Schema.Struct({
   ExternalAccountBinding: Schema.optionalKey(AcmeExternalAccountBinding),
 });
 
-export type DescribeCertificateRequest = { readonly CertificateArn: string };
+export type DescribeCertificateRequest = {
+  readonly CertificateArn: _String29chlgnnc4uyq;
+};
 
 export const DescribeCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
 });
 
 export type DescribeCertificateResponse = {
@@ -3202,129 +2523,30 @@ export const DescribeCertificateResponse = Schema.Struct({
 });
 
 export type ExportCertificateRequest = {
-  readonly CertificateArn: string;
-  readonly Passphrase: string;
+  readonly CertificateArn: _String29chlgnnc4uyq;
+  readonly Passphrase: _String2dxf4g2bbqchp;
 };
 
 export const ExportCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
-  Passphrase: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinCodePoints(4).annotate({
-        expected: "a string with at least 4 code points",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
+  Passphrase: _String2dxf4g2bbqchp,
 });
 
 export type ExportCertificateResponse = {
-  readonly Certificate?: string;
-  readonly CertificateChain?: string;
-  readonly PrivateKey?: string;
+  readonly Certificate?: _String2kg0miz3j0fmd;
+  readonly CertificateChain?: _String1y4atockfx8el;
+  readonly PrivateKey?: _String2cx97tlob39bs;
 };
 
 export const ExportCertificateResponse = Schema.Struct({
-  Certificate: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(32768).annotate({
-          expected: "a string with at most 32768 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-        }),
-      ),
-  ),
-  CertificateChain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2097152).annotate({
-          expected: "a string with at most 2097152 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}\\u000D?\\u000A)*-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}\\u000D?\\u000A)*-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-        }),
-      ),
-  ),
-  PrivateKey: Schema.optionalKey(
-    Schema.String.annotate({ format: "password" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(524288).annotate({
-          expected: "a string with at most 524288 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^-{5}BEGIN PRIVATE KEY-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END PRIVATE KEY-{5}(\\u000D?\\u000A)?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^-{5}BEGIN PRIVATE KEY-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END PRIVATE KEY-{5}(\\u000D?\\u000A)?$",
-        }),
-      ),
-  ),
+  Certificate: Schema.optionalKey(_String2kg0miz3j0fmd),
+  CertificateChain: Schema.optionalKey(_String1y4atockfx8el),
+  PrivateKey: Schema.optionalKey(_String2cx97tlob39bs),
 });
 
-export type RequestInProgressException = { readonly message?: string };
+export type RequestInProgressException = _Error2ppvw460fl6gx;
 
-export const RequestInProgressException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const RequestInProgressException = _Error2ppvw460fl6gx;
 
 export type Unit = { readonly [x: string]: never };
 
@@ -3339,31 +2561,11 @@ export const GetAccountConfigurationResponse = Schema.Struct({
 });
 
 export type GetAcmeExternalAccountBindingCredentialsRequest = {
-  readonly AcmeExternalAccountBindingArn: string;
+  readonly AcmeExternalAccountBindingArn: _String2busdylfb18br;
 };
 
 export const GetAcmeExternalAccountBindingCredentialsRequest = Schema.Struct({
-  AcmeExternalAccountBindingArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeExternalAccountBindingArn: _String2busdylfb18br,
 });
 
 export type GetAcmeExternalAccountBindingCredentialsResponse = {
@@ -3376,153 +2578,37 @@ export const GetAcmeExternalAccountBindingCredentialsResponse = Schema.Struct({
   MacKey: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
 });
 
-export type GetCertificateRequest = { readonly CertificateArn: string };
+export type GetCertificateRequest = {
+  readonly CertificateArn: _String29chlgnnc4uyq;
+};
 
 export const GetCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
 });
 
 export type GetCertificateResponse = {
-  readonly Certificate?: string;
-  readonly CertificateChain?: string;
+  readonly Certificate?: _String2kg0miz3j0fmd;
+  readonly CertificateChain?: _String1y4atockfx8el;
 };
 
 export const GetCertificateResponse = Schema.Struct({
-  Certificate: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(32768).annotate({
-          expected: "a string with at most 32768 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-        }),
-      ),
-  ),
-  CertificateChain: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2097152).annotate({
-          expected: "a string with at most 2097152 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}\\u000D?\\u000A)*-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}\\u000D?\\u000A)*-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-        }),
-      ),
-  ),
+  Certificate: Schema.optionalKey(_String2kg0miz3j0fmd),
+  CertificateChain: Schema.optionalKey(_String1y4atockfx8el),
 });
 
 export type ImportCertificateRequest = {
-  readonly CertificateArn?: string;
-  readonly Certificate: string;
-  readonly PrivateKey: string;
-  readonly CertificateChain?: string;
+  readonly CertificateArn?: _String29chlgnnc4uyq;
+  readonly Certificate: _String2102qtsnpdrn6;
+  readonly PrivateKey: _String2si5jbn19ff7q;
+  readonly CertificateChain?: _String2olbev8qs6mhe;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 };
 
 export const ImportCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
-  Certificate: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(32768).annotate({
-        expected: "a string with at most 32768 code points",
-      }),
-    ),
-  PrivateKey: Schema.String.annotate({ contentEncoding: "byte" })
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxCodePoints(8192).annotate({
-        expected: "a string with at most 8192 code points",
-      }),
-    ),
-  CertificateChain: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(2097152).annotate({
-          expected: "a string with at most 2097152 code points",
-        }),
-      ),
-  ),
+  CertificateArn: Schema.optionalKey(_String29chlgnnc4uyq),
+  Certificate: _String2102qtsnpdrn6,
+  PrivateKey: _String2si5jbn19ff7q,
+  CertificateChain: Schema.optionalKey(_String2olbev8qs6mhe),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -3538,44 +2624,22 @@ export const ImportCertificateRequest = Schema.Struct({
   ),
 });
 
-export type ImportCertificateResponse = { readonly CertificateArn?: string };
+export type ImportCertificateResponse = {
+  readonly CertificateArn?: _String29chlgnnc4uyq;
+};
 
 export const ImportCertificateResponse = Schema.Struct({
-  CertificateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
+  CertificateArn: Schema.optionalKey(_String29chlgnnc4uyq),
 });
 
-export type LimitExceededException = { readonly message?: string };
+export type LimitExceededException = _Error2ppvw460fl6gx;
 
-export const LimitExceededException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const LimitExceededException = _Error2ppvw460fl6gx;
 
 export type ListAcmeAccountsRequest = {
   readonly NextToken?: string;
   readonly MaxResults?: number;
-  readonly AcmeEndpointArn: string;
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
 };
 
 export const ListAcmeAccountsRequest = Schema.Struct({
@@ -3594,27 +2658,7 @@ export const ListAcmeAccountsRequest = Schema.Struct({
         }),
       ),
   ),
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
 });
 
 export type ListAcmeAccountsResponse = {
@@ -3630,7 +2674,7 @@ export const ListAcmeAccountsResponse = Schema.Struct({
 export type ListAcmeDomainValidationsRequest = {
   readonly NextToken?: string;
   readonly MaxResults?: number;
-  readonly AcmeEndpointArn: string;
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
 };
 
 export const ListAcmeDomainValidationsRequest = Schema.Struct({
@@ -3649,27 +2693,7 @@ export const ListAcmeDomainValidationsRequest = Schema.Struct({
         }),
       ),
   ),
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
 });
 
 export type ListAcmeDomainValidationsResponse = {
@@ -3720,7 +2744,7 @@ export const ListAcmeEndpointsResponse = Schema.Struct({
 export type ListAcmeExternalAccountBindingsRequest = {
   readonly NextToken?: string;
   readonly MaxResults?: number;
-  readonly AcmeEndpointArn: string;
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
 };
 
 export const ListAcmeExternalAccountBindingsRequest = Schema.Struct({
@@ -3739,27 +2763,7 @@ export const ListAcmeExternalAccountBindingsRequest = Schema.Struct({
         }),
       ),
   ),
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
 });
 
 export type ListAcmeExternalAccountBindingsResponse = {
@@ -3775,56 +2779,14 @@ export const ListAcmeExternalAccountBindingsResponse = Schema.Struct({
 });
 
 export type ListCertificateDomainValidationsRequest = {
-  readonly CertificateArn: string;
-  readonly NextToken?: string;
+  readonly CertificateArn: _String2e9s4bndo39zg;
+  readonly NextToken?: _String2te6ed3z4ubea;
   readonly MaxItems?: number;
 };
 
 export const ListCertificateDomainValidationsRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:certificate\\/[\\w+=,.@-]+",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:certificate\\/[\\w+=,.@-]+",
-      }),
-    ),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(10000).annotate({
-          expected: "a string with at most 10000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
+  CertificateArn: _String2e9s4bndo39zg,
+  NextToken: Schema.optionalKey(_String2te6ed3z4ubea),
   MaxItems: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -3843,49 +2805,25 @@ export const ListCertificateDomainValidationsRequest = Schema.Struct({
 
 export type ListCertificateDomainValidationsResponse = {
   readonly DomainValidationSummaryList?: globalThis.ReadonlyArray<DomainValidationSummary>;
-  readonly NextToken?: string;
+  readonly NextToken?: _String2te6ed3z4ubea;
 };
 
 export const ListCertificateDomainValidationsResponse = Schema.Struct({
   DomainValidationSummaryList: Schema.optionalKey(
     Schema.Array(DomainValidationSummary),
   ),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(10000).annotate({
-          expected: "a string with at most 10000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
+  NextToken: Schema.optionalKey(_String2te6ed3z4ubea),
 });
 
-export type InvalidArgsException = { readonly message?: string };
+export type InvalidArgsException = _Error2ppvw460fl6gx;
 
-export const InvalidArgsException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidArgsException = _Error2ppvw460fl6gx;
 
 export type ListCertificatesRequest = {
   readonly CertificateStatuses?: globalThis.ReadonlyArray<CertificateStatus>;
   readonly CertificateKeyPairOrigins?: globalThis.ReadonlyArray<CertificateKeyPairOrigin>;
   readonly Includes?: Filters;
-  readonly NextToken?: string;
+  readonly NextToken?: _String2te6ed3z4ubea;
   readonly MaxItems?: number;
   readonly SortBy?: SortBy;
   readonly SortOrder?: SortOrder;
@@ -3907,29 +2845,7 @@ export const ListCertificatesRequest = Schema.Struct({
       ),
   ),
   Includes: Schema.optionalKey(Filters),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(10000).annotate({
-          expected: "a string with at most 10000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
+  NextToken: Schema.optionalKey(_String2te6ed3z4ubea),
   MaxItems: Schema.optionalKey(
     Schema.Number.annotate({ format: "int32" })
       .check(Schema.isInt().annotate({ expected: "an integer" }))
@@ -3949,61 +2865,21 @@ export const ListCertificatesRequest = Schema.Struct({
 });
 
 export type ListCertificatesResponse = {
-  readonly NextToken?: string;
+  readonly NextToken?: _String2te6ed3z4ubea;
   readonly CertificateSummaryList?: globalThis.ReadonlyArray<CertificateSummary>;
 };
 
 export const ListCertificatesResponse = Schema.Struct({
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(10000).annotate({
-          expected: "a string with at most 10000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
+  NextToken: Schema.optionalKey(_String2te6ed3z4ubea),
   CertificateSummaryList: Schema.optionalKey(Schema.Array(CertificateSummary)),
 });
 
-export type ListTagsForCertificateRequest = { readonly CertificateArn: string };
+export type ListTagsForCertificateRequest = {
+  readonly CertificateArn: _String29chlgnnc4uyq;
+};
 
 export const ListTagsForCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
 });
 
 export type ListTagsForCertificateResponse = {
@@ -4026,30 +2902,12 @@ export const ListTagsForCertificateResponse = Schema.Struct({
   ),
 });
 
-export type ListTagsForResourceRequest = { readonly ResourceArn: string };
+export type ListTagsForResourceRequest = {
+  readonly ResourceArn: _String29chlgnnc4uyq;
+};
 
 export const ListTagsForResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  ResourceArn: _String29chlgnnc4uyq,
 });
 
 export type ListTagsForResourceResponse = {
@@ -4074,55 +2932,21 @@ export const ListTagsForResourceResponse = Schema.Struct({
 
 export type PutAccountConfigurationRequest = {
   readonly ExpiryEvents?: ExpiryEventsConfiguration;
-  readonly IdempotencyToken: string;
+  readonly IdempotencyToken: _String2vl0imm59g6xo;
 };
 
 export const PutAccountConfigurationRequest = Schema.Struct({
   ExpiryEvents: Schema.optionalKey(ExpiryEventsConfiguration),
-  IdempotencyToken: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(new globalThis.RegExp("^\\w+$", "u")).annotate({
-        expected: "a string matching the RegExp ^\\w+$",
-      }),
-    ),
+  IdempotencyToken: _String2vl0imm59g6xo,
 });
 
 export type RemoveTagsFromCertificateRequest = {
-  readonly CertificateArn: string;
+  readonly CertificateArn: _String29chlgnnc4uyq;
   readonly Tags: globalThis.ReadonlyArray<Tag>;
 };
 
 export const RemoveTagsFromCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
   Tags: Schema.Array(Tag)
     .check(
       Schema.isMinLength(1).annotate({
@@ -4136,92 +2960,32 @@ export const RemoveTagsFromCertificateRequest = Schema.Struct({
     ),
 });
 
-export type RenewCertificateRequest = { readonly CertificateArn: string };
+export type RenewCertificateRequest = {
+  readonly CertificateArn: _String29chlgnnc4uyq;
+};
 
 export const RenewCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
 });
 
 export type RequestCertificateRequest = {
-  readonly DomainName: string;
+  readonly DomainName: _String2dewqhio4lx83;
   readonly ValidationMethod?: ValidationMethod;
-  readonly SubjectAlternativeNames?: globalThis.ReadonlyArray<string>;
-  readonly IdempotencyToken?: string;
+  readonly SubjectAlternativeNames?: globalThis.ReadonlyArray<_String2dewqhio4lx83>;
+  readonly IdempotencyToken?: _String2vl0imm59g6xo;
   readonly DomainValidationOptions?: globalThis.ReadonlyArray<DomainValidationOption>;
   readonly Options?: CertificateOptions;
-  readonly CertificateAuthorityArn?: string;
+  readonly CertificateAuthorityArn?: _String2j2rocsyuwy68;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly KeyAlgorithm?: KeyAlgorithm;
   readonly ManagedBy?: CertificateManagedBy;
 };
 
 export const RequestCertificateRequest = Schema.Struct({
-  DomainName: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-      }),
-    ),
+  DomainName: _String2dewqhio4lx83,
   ValidationMethod: Schema.optionalKey(ValidationMethod),
   SubjectAlternativeNames: Schema.optionalKey(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(253).annotate({
-            expected: "a string with at most 253 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          }),
-        ),
-    )
+    Schema.Array(_String2dewqhio4lx83)
       .check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
@@ -4233,23 +2997,7 @@ export const RequestCertificateRequest = Schema.Struct({
         }),
       ),
   ),
-  IdempotencyToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(32).annotate({
-          expected: "a string with at most 32 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("^\\w+$", "u")).annotate({
-          expected: "a string matching the RegExp ^\\w+$",
-        }),
-      ),
-  ),
+  IdempotencyToken: Schema.optionalKey(_String2vl0imm59g6xo),
   DomainValidationOptions: Schema.optionalKey(
     Schema.Array(DomainValidationOption)
       .check(
@@ -4264,29 +3012,7 @@ export const RequestCertificateRequest = Schema.Struct({
       ),
   ),
   Options: Schema.optionalKey(CertificateOptions),
-  CertificateAuthorityArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
+  CertificateAuthorityArn: Schema.optionalKey(_String2j2rocsyuwy68),
   Tags: Schema.optionalKey(
     Schema.Array(Tag)
       .check(
@@ -4304,240 +3030,74 @@ export const RequestCertificateRequest = Schema.Struct({
   ManagedBy: Schema.optionalKey(CertificateManagedBy),
 });
 
-export type RequestCertificateResponse = { readonly CertificateArn?: string };
-
-export const RequestCertificateResponse = Schema.Struct({
-  CertificateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
-});
-
-export type InvalidDomainValidationOptionsException = {
-  readonly message?: string;
+export type RequestCertificateResponse = {
+  readonly CertificateArn?: _String29chlgnnc4uyq;
 };
 
-export const InvalidDomainValidationOptionsException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
+export const RequestCertificateResponse = Schema.Struct({
+  CertificateArn: Schema.optionalKey(_String29chlgnnc4uyq),
 });
 
+export type InvalidDomainValidationOptionsException = _Error2ppvw460fl6gx;
+
+export const InvalidDomainValidationOptionsException = _Error2ppvw460fl6gx;
+
 export type ResendValidationEmailRequest = {
-  readonly CertificateArn: string;
-  readonly Domain: string;
-  readonly ValidationDomain: string;
+  readonly CertificateArn: _String29chlgnnc4uyq;
+  readonly Domain: _String2dewqhio4lx83;
+  readonly ValidationDomain: _String2dewqhio4lx83;
 };
 
 export const ResendValidationEmailRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
-  Domain: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-      }),
-    ),
-  ValidationDomain: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(253).annotate({
-        expected: "a string with at most 253 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
+  Domain: _String2dewqhio4lx83,
+  ValidationDomain: _String2dewqhio4lx83,
 });
 
-export type InvalidStateException = { readonly message?: string };
+export type InvalidStateException = _Error2ppvw460fl6gx;
 
-export const InvalidStateException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const InvalidStateException = _Error2ppvw460fl6gx;
 
 export type RevokeAcmeAccountRequest = {
-  readonly AcmeEndpointArn: string;
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
   readonly AccountUrl: string;
 };
 
 export const RevokeAcmeAccountRequest = Schema.Struct({
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
   AccountUrl: Schema.String,
 });
 
 export type RevokeAcmeExternalAccountBindingRequest = {
-  readonly AcmeExternalAccountBindingArn: string;
+  readonly AcmeExternalAccountBindingArn: _String2busdylfb18br;
 };
 
 export const RevokeAcmeExternalAccountBindingRequest = Schema.Struct({
-  AcmeExternalAccountBindingArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeExternalAccountBindingArn: _String2busdylfb18br,
 });
 
 export type RevokeCertificateRequest = {
-  readonly CertificateArn: string;
+  readonly CertificateArn: _String29chlgnnc4uyq;
   readonly RevocationReason: RevocationReason;
 };
 
 export const RevokeCertificateRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
   RevocationReason: RevocationReason,
 });
 
-export type RevokeCertificateResponse = { readonly CertificateArn?: string };
+export type RevokeCertificateResponse = {
+  readonly CertificateArn?: _String29chlgnnc4uyq;
+};
 
 export const RevokeCertificateResponse = Schema.Struct({
-  CertificateArn: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(2048).annotate({
-          expected: "a string with at most 2048 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-        }),
-      ),
-  ),
+  CertificateArn: Schema.optionalKey(_String29chlgnnc4uyq),
 });
 
 export type SearchCertificatesRequest = {
   readonly FilterStatement?: CertificateFilterStatement;
   readonly MaxResults?: number;
-  readonly NextToken?: string;
+  readonly NextToken?: _String2te6ed3z4ubea;
   readonly SortBy?: SearchCertificatesSortBy;
   readonly SortOrder?: SearchCertificatesSortOrder;
 };
@@ -4558,29 +3118,7 @@ export const SearchCertificatesRequest = Schema.Struct({
         }),
       ),
   ),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(10000).annotate({
-          expected: "a string with at most 10000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
+  NextToken: Schema.optionalKey(_String2te6ed3z4ubea),
   SortBy: Schema.optionalKey(
     Schema.suspend(
       (): Schema.Codec<SearchCertificatesSortBy> => SearchCertificatesSortBy,
@@ -4596,63 +3134,21 @@ export const SearchCertificatesRequest = Schema.Struct({
 
 export type SearchCertificatesResponse = {
   readonly Results?: globalThis.ReadonlyArray<CertificateSearchResult>;
-  readonly NextToken?: string;
+  readonly NextToken?: _String2te6ed3z4ubea;
 };
 
 export const SearchCertificatesResponse = Schema.Struct({
   Results: Schema.optionalKey(Schema.Array(CertificateSearchResult)),
-  NextToken: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(10000).annotate({
-          expected: "a string with at most 10000 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$",
-        }),
-      ),
-  ),
+  NextToken: Schema.optionalKey(_String2te6ed3z4ubea),
 });
 
 export type TagResourceRequest = {
-  readonly ResourceArn: string;
+  readonly ResourceArn: _String29chlgnnc4uyq;
   readonly Tags: globalThis.ReadonlyArray<Tag>;
 };
 
 export const TagResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  ResourceArn: _String29chlgnnc4uyq,
   Tags: Schema.Array(Tag)
     .check(
       Schema.isMinLength(1).annotate({
@@ -4667,52 +3163,13 @@ export const TagResourceRequest = Schema.Struct({
 });
 
 export type UntagResourceRequest = {
-  readonly ResourceArn: string;
-  readonly TagKeys: globalThis.ReadonlyArray<string>;
+  readonly ResourceArn: _String29chlgnnc4uyq;
+  readonly TagKeys: globalThis.ReadonlyArray<_String2qejpkgoc2jon>;
 };
 
 export const UntagResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
-  TagKeys: Schema.Array(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
-  )
+  ResourceArn: _String29chlgnnc4uyq,
+  TagKeys: Schema.Array(_String2qejpkgoc2jon)
     .check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
@@ -4726,95 +3183,35 @@ export const UntagResourceRequest = Schema.Struct({
 });
 
 export type UpdateAcmeDomainValidationRequest = {
-  readonly AcmeDomainValidationArn: string;
+  readonly AcmeDomainValidationArn: _String2a3ozsz9awjap;
   readonly PrevalidationOptions?: PrevalidationOptions;
 };
 
 export const UpdateAcmeDomainValidationRequest = Schema.Struct({
-  AcmeDomainValidationArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeDomainValidationArn: _String2a3ozsz9awjap,
   PrevalidationOptions: Schema.optionalKey(PrevalidationOptions),
 });
 
 export type UpdateAcmeEndpointRequest = {
-  readonly AcmeEndpointArn: string;
+  readonly AcmeEndpointArn: _String296c7c9m15sai;
   readonly AuthorizationBehavior?: AcmeAuthorizationBehavior;
   readonly Contact?: AcmeContact;
   readonly CertificateAuthority?: CertificateAuthority;
 };
 
 export const UpdateAcmeEndpointRequest = Schema.Struct({
-  AcmeEndpointArn: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
-      }),
-    ),
+  AcmeEndpointArn: _String296c7c9m15sai,
   AuthorizationBehavior: Schema.optionalKey(AcmeAuthorizationBehavior),
   Contact: Schema.optionalKey(AcmeContact),
   CertificateAuthority: Schema.optionalKey(CertificateAuthority),
 });
 
 export type UpdateCertificateOptionsRequest = {
-  readonly CertificateArn: string;
+  readonly CertificateArn: _String29chlgnnc4uyq;
   readonly Options: CertificateOptions;
 };
 
 export const UpdateCertificateOptionsRequest = Schema.Struct({
-  CertificateArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(2048).annotate({
-        expected: "a string with at most 2048 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-          "u",
-        ),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
-      }),
-    ),
+  CertificateArn: _String29chlgnnc4uyq,
   Options: CertificateOptions,
 });

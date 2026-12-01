@@ -3,90 +3,7 @@ import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
 import { HttpApiSchema } from "effect/http-api";
-import {
-  AccessDeniedException,
-  AddTagsToCertificateRequest,
-  ConflictException,
-  CreateAcmeDomainValidationRequest,
-  CreateAcmeDomainValidationResponse,
-  CreateAcmeEndpointRequest,
-  CreateAcmeEndpointResponse,
-  CreateAcmeExternalAccountBindingRequest,
-  CreateAcmeExternalAccountBindingResponse,
-  DeleteAcmeDomainValidationRequest,
-  DeleteAcmeEndpointRequest,
-  DeleteAcmeExternalAccountBindingRequest,
-  DeleteCertificateRequest,
-  DescribeAcmeAccountRequest,
-  DescribeAcmeAccountResponse,
-  DescribeAcmeDomainValidationRequest,
-  DescribeAcmeDomainValidationResponse,
-  DescribeAcmeEndpointRequest,
-  DescribeAcmeEndpointResponse,
-  DescribeAcmeExternalAccountBindingRequest,
-  DescribeAcmeExternalAccountBindingResponse,
-  DescribeCertificateRequest,
-  DescribeCertificateResponse,
-  ExportCertificateRequest,
-  ExportCertificateResponse,
-  GetAccountConfigurationResponse,
-  GetAcmeExternalAccountBindingCredentialsRequest,
-  GetAcmeExternalAccountBindingCredentialsResponse,
-  GetCertificateRequest,
-  GetCertificateResponse,
-  ImportCertificateRequest,
-  ImportCertificateResponse,
-  InternalServerException,
-  InvalidArgsException,
-  InvalidArnException,
-  InvalidDomainValidationOptionsException,
-  InvalidParameterException,
-  InvalidStateException,
-  InvalidTagException,
-  LimitExceededException,
-  ListAcmeAccountsRequest,
-  ListAcmeAccountsResponse,
-  ListAcmeDomainValidationsRequest,
-  ListAcmeDomainValidationsResponse,
-  ListAcmeEndpointsRequest,
-  ListAcmeEndpointsResponse,
-  ListAcmeExternalAccountBindingsRequest,
-  ListAcmeExternalAccountBindingsResponse,
-  ListCertificateDomainValidationsRequest,
-  ListCertificateDomainValidationsResponse,
-  ListCertificatesRequest,
-  ListCertificatesResponse,
-  ListTagsForCertificateRequest,
-  ListTagsForCertificateResponse,
-  ListTagsForResourceRequest,
-  ListTagsForResourceResponse,
-  PutAccountConfigurationRequest,
-  RemoveTagsFromCertificateRequest,
-  RenewCertificateRequest,
-  RequestCertificateRequest,
-  RequestCertificateResponse,
-  RequestInProgressException,
-  ResendValidationEmailRequest,
-  ResourceInUseException,
-  ResourceNotFoundException,
-  RevokeAcmeAccountRequest,
-  RevokeAcmeExternalAccountBindingRequest,
-  RevokeCertificateRequest,
-  RevokeCertificateResponse,
-  SearchCertificatesRequest,
-  SearchCertificatesResponse,
-  ServiceQuotaExceededException,
-  TagPolicyException,
-  TagResourceRequest,
-  ThrottlingException,
-  TooManyTagsException,
-  Unit,
-  UntagResourceRequest,
-  UpdateAcmeDomainValidationRequest,
-  UpdateAcmeEndpointRequest,
-  UpdateCertificateOptionsRequest,
-  ValidationException,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 
 export const acmService: AwsServiceDefinition = {
   service: "com.amazonaws.acm#CertificateManager",
@@ -241,6 +158,48 @@ export const acmService: AwsServiceDefinition = {
             url: "{url}",
           },
         ],
+        customFips: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
+        customDualStack: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
+        customFipsDualStack: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
       },
     },
     {
@@ -294,6 +253,48 @@ export const acmService: AwsServiceDefinition = {
             url: "{url}",
           },
         ],
+        customFips: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
+        customDualStack: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
+        customFipsDualStack: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
       },
     },
   ],
@@ -303,95 +304,95 @@ const acmErrors = {
   InvalidArnException: {
     name: "InvalidArnException",
     retryable: null,
-    schema: InvalidArnException,
+    schema: Schemas.InvalidArnException,
   },
   InvalidParameterException: {
     name: "InvalidParameterException",
     retryable: null,
-    schema: InvalidParameterException,
+    schema: Schemas.InvalidParameterException,
   },
   InvalidTagException: {
     name: "InvalidTagException",
     retryable: null,
-    schema: InvalidTagException,
+    schema: Schemas.InvalidTagException,
   },
   ResourceNotFoundException: {
     name: "ResourceNotFoundException",
     retryable: null,
-    schema: ResourceNotFoundException,
+    schema: Schemas.ResourceNotFoundException,
   },
   TagPolicyException: {
     name: "TagPolicyException",
     retryable: null,
-    schema: TagPolicyException,
+    schema: Schemas.TagPolicyException,
   },
   ThrottlingException: {
     name: "ThrottlingException",
     code: "Throttling",
     retryable: null,
-    schema: ThrottlingException,
+    schema: Schemas.ThrottlingException,
   },
   TooManyTagsException: {
     name: "TooManyTagsException",
     retryable: null,
-    schema: TooManyTagsException,
+    schema: Schemas.TooManyTagsException,
   },
   ValidationException: {
     name: "ValidationException",
     code: "ValidationError",
     retryable: null,
-    schema: ValidationException,
+    schema: Schemas.ValidationException,
   },
   ConflictException: {
     name: "ConflictException",
     retryable: null,
-    schema: ConflictException,
+    schema: Schemas.ConflictException,
   },
   ServiceQuotaExceededException: {
     name: "ServiceQuotaExceededException",
     retryable: null,
-    schema: ServiceQuotaExceededException,
+    schema: Schemas.ServiceQuotaExceededException,
   },
   AccessDeniedException: {
     name: "AccessDeniedException",
     code: "AccessDenied",
     retryable: null,
-    schema: AccessDeniedException,
+    schema: Schemas.AccessDeniedException,
   },
   InternalServerException: {
     name: "InternalServerException",
     retryable: {},
-    schema: InternalServerException,
+    schema: Schemas.InternalServerException,
   },
   ResourceInUseException: {
     name: "ResourceInUseException",
     retryable: null,
-    schema: ResourceInUseException,
+    schema: Schemas.ResourceInUseException,
   },
   RequestInProgressException: {
     name: "RequestInProgressException",
     retryable: null,
-    schema: RequestInProgressException,
+    schema: Schemas.RequestInProgressException,
   },
   LimitExceededException: {
     name: "LimitExceededException",
     retryable: null,
-    schema: LimitExceededException,
+    schema: Schemas.LimitExceededException,
   },
   InvalidArgsException: {
     name: "InvalidArgsException",
     retryable: null,
-    schema: InvalidArgsException,
+    schema: Schemas.InvalidArgsException,
   },
   InvalidDomainValidationOptionsException: {
     name: "InvalidDomainValidationOptionsException",
     retryable: null,
-    schema: InvalidDomainValidationOptionsException,
+    schema: Schemas.InvalidDomainValidationOptionsException,
   },
   InvalidStateException: {
     name: "InvalidStateException",
     retryable: null,
-    schema: InvalidStateException,
+    schema: Schemas.InvalidStateException,
   },
 };
 
@@ -404,13 +405,13 @@ const addTagsToCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: AddTagsToCertificateRequest.pipe(
+    payload: Schemas.AddTagsToCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: AddTagsToCertificateRequest,
+  input: Schemas.AddTagsToCertificateRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.InvalidArnException,
@@ -434,14 +435,14 @@ const createAcmeDomainValidationOperation = {
   },
   idempotencyTokens: ["IdempotencyToken"],
   requestFields: {
-    payload: CreateAcmeDomainValidationRequest.pipe(
+    payload: Schemas.CreateAcmeDomainValidationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateAcmeDomainValidationRequest,
-  output: CreateAcmeDomainValidationResponse,
+  input: Schemas.CreateAcmeDomainValidationRequest,
+  output: Schemas.CreateAcmeDomainValidationResponse,
   errors: [
     acmErrors.ConflictException,
     acmErrors.ResourceNotFoundException,
@@ -463,14 +464,14 @@ const createAcmeEndpointOperation = {
   },
   idempotencyTokens: ["IdempotencyToken"],
   requestFields: {
-    payload: CreateAcmeEndpointRequest.pipe(
+    payload: Schemas.CreateAcmeEndpointRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateAcmeEndpointRequest,
-  output: CreateAcmeEndpointResponse,
+  input: Schemas.CreateAcmeEndpointRequest,
+  output: Schemas.CreateAcmeEndpointResponse,
   errors: [
     acmErrors.ConflictException,
     acmErrors.ServiceQuotaExceededException,
@@ -491,14 +492,14 @@ const createAcmeExternalAccountBindingOperation = {
   },
   idempotencyTokens: ["IdempotencyToken"],
   requestFields: {
-    payload: CreateAcmeExternalAccountBindingRequest.pipe(
+    payload: Schemas.CreateAcmeExternalAccountBindingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateAcmeExternalAccountBindingRequest,
-  output: CreateAcmeExternalAccountBindingResponse,
+  input: Schemas.CreateAcmeExternalAccountBindingRequest,
+  output: Schemas.CreateAcmeExternalAccountBindingResponse,
   errors: [
     acmErrors.ConflictException,
     acmErrors.ResourceNotFoundException,
@@ -519,13 +520,13 @@ const deleteAcmeDomainValidationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteAcmeDomainValidationRequest.pipe(
+    payload: Schemas.DeleteAcmeDomainValidationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteAcmeDomainValidationRequest,
+  input: Schemas.DeleteAcmeDomainValidationRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,
@@ -545,13 +546,13 @@ const deleteAcmeEndpointOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteAcmeEndpointRequest.pipe(
+    payload: Schemas.DeleteAcmeEndpointRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteAcmeEndpointRequest,
+  input: Schemas.DeleteAcmeEndpointRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,
@@ -571,13 +572,13 @@ const deleteAcmeExternalAccountBindingOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteAcmeExternalAccountBindingRequest.pipe(
+    payload: Schemas.DeleteAcmeExternalAccountBindingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteAcmeExternalAccountBindingRequest,
+  input: Schemas.DeleteAcmeExternalAccountBindingRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ThrottlingException,
@@ -596,13 +597,13 @@ const deleteCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DeleteCertificateRequest.pipe(
+    payload: Schemas.DeleteCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteCertificateRequest,
+  input: Schemas.DeleteCertificateRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,
@@ -624,14 +625,14 @@ const describeAcmeAccountOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribeAcmeAccountRequest.pipe(
+    payload: Schemas.DescribeAcmeAccountRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAcmeAccountRequest,
-  output: DescribeAcmeAccountResponse,
+  input: Schemas.DescribeAcmeAccountRequest,
+  output: Schemas.DescribeAcmeAccountResponse,
   errors: [
     acmErrors.ResourceNotFoundException,
     acmErrors.ThrottlingException,
@@ -650,14 +651,14 @@ const describeAcmeDomainValidationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribeAcmeDomainValidationRequest.pipe(
+    payload: Schemas.DescribeAcmeDomainValidationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAcmeDomainValidationRequest,
-  output: DescribeAcmeDomainValidationResponse,
+  input: Schemas.DescribeAcmeDomainValidationRequest,
+  output: Schemas.DescribeAcmeDomainValidationResponse,
   errors: [
     acmErrors.ResourceNotFoundException,
     acmErrors.ThrottlingException,
@@ -676,14 +677,14 @@ const describeAcmeEndpointOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribeAcmeEndpointRequest.pipe(
+    payload: Schemas.DescribeAcmeEndpointRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAcmeEndpointRequest,
-  output: DescribeAcmeEndpointResponse,
+  input: Schemas.DescribeAcmeEndpointRequest,
+  output: Schemas.DescribeAcmeEndpointResponse,
   errors: [
     acmErrors.ResourceNotFoundException,
     acmErrors.ThrottlingException,
@@ -702,14 +703,14 @@ const describeAcmeExternalAccountBindingOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribeAcmeExternalAccountBindingRequest.pipe(
+    payload: Schemas.DescribeAcmeExternalAccountBindingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeAcmeExternalAccountBindingRequest,
-  output: DescribeAcmeExternalAccountBindingResponse,
+  input: Schemas.DescribeAcmeExternalAccountBindingRequest,
+  output: Schemas.DescribeAcmeExternalAccountBindingResponse,
   errors: [
     acmErrors.ResourceNotFoundException,
     acmErrors.ThrottlingException,
@@ -728,14 +729,14 @@ const describeCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: DescribeCertificateRequest.pipe(
+    payload: Schemas.DescribeCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeCertificateRequest,
-  output: DescribeCertificateResponse,
+  input: Schemas.DescribeCertificateRequest,
+  output: Schemas.DescribeCertificateResponse,
   errors: [
     acmErrors.InvalidArnException,
     acmErrors.ResourceNotFoundException,
@@ -752,14 +753,14 @@ const exportCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ExportCertificateRequest.pipe(
+    payload: Schemas.ExportCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ExportCertificateRequest,
-  output: ExportCertificateResponse,
+  input: Schemas.ExportCertificateRequest,
+  output: Schemas.ExportCertificateResponse,
   errors: [
     acmErrors.InvalidArnException,
     acmErrors.RequestInProgressException,
@@ -778,14 +779,14 @@ const getAccountConfigurationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: Unit.pipe(
+    payload: Schemas.Unit.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: Unit,
-  output: GetAccountConfigurationResponse,
+  input: Schemas.Unit,
+  output: Schemas.GetAccountConfigurationResponse,
   errors: [acmErrors.ThrottlingException, acmErrors.AccessDeniedException],
 } as const;
 
@@ -799,14 +800,14 @@ const getAcmeExternalAccountBindingCredentialsOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetAcmeExternalAccountBindingCredentialsRequest.pipe(
+    payload: Schemas.GetAcmeExternalAccountBindingCredentialsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetAcmeExternalAccountBindingCredentialsRequest,
-  output: GetAcmeExternalAccountBindingCredentialsResponse,
+  input: Schemas.GetAcmeExternalAccountBindingCredentialsRequest,
+  output: Schemas.GetAcmeExternalAccountBindingCredentialsResponse,
   errors: [
     acmErrors.ResourceNotFoundException,
     acmErrors.ThrottlingException,
@@ -825,14 +826,14 @@ const getCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: GetCertificateRequest.pipe(
+    payload: Schemas.GetCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: GetCertificateRequest,
-  output: GetCertificateResponse,
+  input: Schemas.GetCertificateRequest,
+  output: Schemas.GetCertificateResponse,
   errors: [
     acmErrors.InvalidArnException,
     acmErrors.RequestInProgressException,
@@ -850,14 +851,14 @@ const importCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ImportCertificateRequest.pipe(
+    payload: Schemas.ImportCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ImportCertificateRequest,
-  output: ImportCertificateResponse,
+  input: Schemas.ImportCertificateRequest,
+  output: Schemas.ImportCertificateResponse,
   errors: [
     acmErrors.ConflictException,
     acmErrors.InvalidArnException,
@@ -884,14 +885,14 @@ const listAcmeAccountsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListAcmeAccountsRequest.pipe(
+    payload: Schemas.ListAcmeAccountsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListAcmeAccountsRequest,
-  output: ListAcmeAccountsResponse,
+  input: Schemas.ListAcmeAccountsRequest,
+  output: Schemas.ListAcmeAccountsResponse,
   errors: [
     acmErrors.ResourceNotFoundException,
     acmErrors.ThrottlingException,
@@ -914,14 +915,14 @@ const listAcmeDomainValidationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListAcmeDomainValidationsRequest.pipe(
+    payload: Schemas.ListAcmeDomainValidationsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListAcmeDomainValidationsRequest,
-  output: ListAcmeDomainValidationsResponse,
+  input: Schemas.ListAcmeDomainValidationsRequest,
+  output: Schemas.ListAcmeDomainValidationsResponse,
   errors: [
     acmErrors.ResourceNotFoundException,
     acmErrors.ThrottlingException,
@@ -944,14 +945,14 @@ const listAcmeEndpointsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListAcmeEndpointsRequest.pipe(
+    payload: Schemas.ListAcmeEndpointsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListAcmeEndpointsRequest,
-  output: ListAcmeEndpointsResponse,
+  input: Schemas.ListAcmeEndpointsRequest,
+  output: Schemas.ListAcmeEndpointsResponse,
   errors: [
     acmErrors.ThrottlingException,
     acmErrors.ValidationException,
@@ -973,14 +974,14 @@ const listAcmeExternalAccountBindingsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListAcmeExternalAccountBindingsRequest.pipe(
+    payload: Schemas.ListAcmeExternalAccountBindingsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListAcmeExternalAccountBindingsRequest,
-  output: ListAcmeExternalAccountBindingsResponse,
+  input: Schemas.ListAcmeExternalAccountBindingsRequest,
+  output: Schemas.ListAcmeExternalAccountBindingsResponse,
   errors: [
     acmErrors.ResourceNotFoundException,
     acmErrors.ThrottlingException,
@@ -1003,14 +1004,14 @@ const listCertificateDomainValidationsOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListCertificateDomainValidationsRequest.pipe(
+    payload: Schemas.ListCertificateDomainValidationsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListCertificateDomainValidationsRequest,
-  output: ListCertificateDomainValidationsResponse,
+  input: Schemas.ListCertificateDomainValidationsRequest,
+  output: Schemas.ListCertificateDomainValidationsResponse,
   errors: [
     acmErrors.InvalidArgsException,
     acmErrors.ResourceNotFoundException,
@@ -1032,14 +1033,14 @@ const listCertificatesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: ListCertificatesRequest.pipe(
+    payload: Schemas.ListCertificatesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListCertificatesRequest,
-  output: ListCertificatesResponse,
+  input: Schemas.ListCertificatesRequest,
+  output: Schemas.ListCertificatesResponse,
   errors: [acmErrors.InvalidArgsException, acmErrors.ValidationException],
 } as const;
 
@@ -1052,14 +1053,14 @@ const listTagsForCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ListTagsForCertificateRequest.pipe(
+    payload: Schemas.ListTagsForCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListTagsForCertificateRequest,
-  output: ListTagsForCertificateResponse,
+  input: Schemas.ListTagsForCertificateRequest,
+  output: Schemas.ListTagsForCertificateResponse,
   errors: [
     acmErrors.InvalidArnException,
     acmErrors.ResourceNotFoundException,
@@ -1076,14 +1077,14 @@ const listTagsForResourceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ListTagsForResourceRequest.pipe(
+    payload: Schemas.ListTagsForResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListTagsForResourceRequest,
-  output: ListTagsForResourceResponse,
+  input: Schemas.ListTagsForResourceRequest,
+  output: Schemas.ListTagsForResourceResponse,
   errors: [acmErrors.ResourceNotFoundException, acmErrors.ValidationException],
 } as const;
 
@@ -1096,13 +1097,13 @@ const putAccountConfigurationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: PutAccountConfigurationRequest.pipe(
+    payload: Schemas.PutAccountConfigurationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutAccountConfigurationRequest,
+  input: Schemas.PutAccountConfigurationRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,
@@ -1121,13 +1122,13 @@ const removeTagsFromCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RemoveTagsFromCertificateRequest.pipe(
+    payload: Schemas.RemoveTagsFromCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RemoveTagsFromCertificateRequest,
+  input: Schemas.RemoveTagsFromCertificateRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.InvalidArnException,
@@ -1149,13 +1150,13 @@ const renewCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RenewCertificateRequest.pipe(
+    payload: Schemas.RenewCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RenewCertificateRequest,
+  input: Schemas.RenewCertificateRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.InvalidArnException,
@@ -1174,14 +1175,14 @@ const requestCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RequestCertificateRequest.pipe(
+    payload: Schemas.RequestCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RequestCertificateRequest,
-  output: RequestCertificateResponse,
+  input: Schemas.RequestCertificateRequest,
+  output: Schemas.RequestCertificateResponse,
   errors: [
     acmErrors.InvalidArnException,
     acmErrors.InvalidDomainValidationOptionsException,
@@ -1202,13 +1203,13 @@ const resendValidationEmailOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: ResendValidationEmailRequest.pipe(
+    payload: Schemas.ResendValidationEmailRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ResendValidationEmailRequest,
+  input: Schemas.ResendValidationEmailRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.InvalidArnException,
@@ -1228,13 +1229,13 @@ const revokeAcmeAccountOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RevokeAcmeAccountRequest.pipe(
+    payload: Schemas.RevokeAcmeAccountRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RevokeAcmeAccountRequest,
+  input: Schemas.RevokeAcmeAccountRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,
@@ -1255,13 +1256,13 @@ const revokeAcmeExternalAccountBindingOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RevokeAcmeExternalAccountBindingRequest.pipe(
+    payload: Schemas.RevokeAcmeExternalAccountBindingRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RevokeAcmeExternalAccountBindingRequest,
+  input: Schemas.RevokeAcmeExternalAccountBindingRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,
@@ -1282,14 +1283,14 @@ const revokeCertificateOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: RevokeCertificateRequest.pipe(
+    payload: Schemas.RevokeCertificateRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RevokeCertificateRequest,
-  output: RevokeCertificateResponse,
+  input: Schemas.RevokeCertificateRequest,
+  output: Schemas.RevokeCertificateResponse,
   errors: [
     acmErrors.ConflictException,
     acmErrors.InvalidArnException,
@@ -1314,14 +1315,14 @@ const searchCertificatesOperation = {
     outputToken: "NextToken",
   },
   requestFields: {
-    payload: SearchCertificatesRequest.pipe(
+    payload: Schemas.SearchCertificatesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: SearchCertificatesRequest,
-  output: SearchCertificatesResponse,
+  input: Schemas.SearchCertificatesRequest,
+  output: Schemas.SearchCertificatesResponse,
   errors: [
     acmErrors.ThrottlingException,
     acmErrors.ValidationException,
@@ -1338,13 +1339,13 @@ const tagResourceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: TagResourceRequest.pipe(
+    payload: Schemas.TagResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: TagResourceRequest,
+  input: Schemas.TagResourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ResourceNotFoundException,
@@ -1362,13 +1363,13 @@ const untagResourceOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UntagResourceRequest.pipe(
+    payload: Schemas.UntagResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UntagResourceRequest,
+  input: Schemas.UntagResourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [acmErrors.ResourceNotFoundException, acmErrors.ValidationException],
 } as const;
@@ -1382,13 +1383,13 @@ const updateAcmeDomainValidationOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateAcmeDomainValidationRequest.pipe(
+    payload: Schemas.UpdateAcmeDomainValidationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateAcmeDomainValidationRequest,
+  input: Schemas.UpdateAcmeDomainValidationRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,
@@ -1409,13 +1410,13 @@ const updateAcmeEndpointOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateAcmeEndpointRequest.pipe(
+    payload: Schemas.UpdateAcmeEndpointRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateAcmeEndpointRequest,
+  input: Schemas.UpdateAcmeEndpointRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,
@@ -1436,13 +1437,13 @@ const updateCertificateOptionsOperation = {
     "content-type": "application/x-amz-json-1.1",
   },
   requestFields: {
-    payload: UpdateCertificateOptionsRequest.pipe(
+    payload: Schemas.UpdateCertificateOptionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateCertificateOptionsRequest,
+  input: Schemas.UpdateCertificateOptionsRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     acmErrors.ConflictException,

@@ -22,7 +22,16 @@ interface AwsServiceClient {
 export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
   ...awsCredentialClients,
   { service: "acm", serviceId: "com.amazonaws.acm#CertificateManager" },
+  {
+    service: "cloudfront",
+    serviceId: "com.amazonaws.cloudfront#Cloudfront2020_05_31",
+    separateServiceDefinition: true,
+  },
   { service: "ec2", serviceId: "com.amazonaws.ec2#AmazonEC2" },
+  {
+    service: "auto-scaling",
+    serviceId: "com.amazonaws.autoscaling#AutoScaling_2011_01_01",
+  },
   {
     service: "cognito-identity",
     serviceId: "com.amazonaws.cognitoidentity#AWSCognitoIdentityService",

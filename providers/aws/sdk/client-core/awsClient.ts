@@ -360,20 +360,22 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
               message: `Unsupported S3 Control resource address for ${operation}`,
             }),
           ).pipe(Effect.when(Effect.succeed(needsSpecialAccountAddress)));
-          const mode = Match.value(settings).pipe(
-            Match.when(
-              { Endpoint: Match.string, UseFIPS: false, UseDualStack: false },
-              () => "custom",
+          const [regionalMode, customMode] = Match.value(settings).pipe(
+            Match.when({ UseFIPS: true, UseDualStack: true }, () =>
+              Tuple.make("fipsDualStack", "customFipsDualStack"),
             ),
-            Match.when({ Endpoint: Match.string }, () => "unsupported"),
-            Match.when(
-              { UseFIPS: true, UseDualStack: true },
-              () => "fipsDualStack",
+            Match.when({ UseFIPS: true }, () =>
+              Tuple.make("fips", "customFips"),
             ),
-            Match.when({ UseFIPS: true }, () => "fips"),
-            Match.when({ UseDualStack: true }, () => "dualStack"),
-            Match.orElse(() => "standard"),
+            Match.when({ UseDualStack: true }, () =>
+              Tuple.make("dualStack", "customDualStack"),
+            ),
+            Match.orElse(() => Tuple.make("standard", "custom")),
           );
+          const mode = Option.match(Option.fromUndefinedOr(settings.Endpoint), {
+            onNone: () => regionalMode,
+            onSome: () => customMode,
+          });
 
           const selection = yield* Option.fromUndefinedOr(service.routes).pipe(
             Option.flatMap((table) =>
@@ -412,7 +414,8 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
                             })),
                             Match.when(
                               (name) =>
-                                mode !== "custom" && dnsLabel.test(name),
+                                settings.Endpoint === undefined &&
+                                dnsLabel.test(name),
                               () => ({
                                 routes: general,
                                 placement: "Hostname" as const,

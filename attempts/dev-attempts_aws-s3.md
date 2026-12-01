@@ -10,7 +10,7 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-Nomoss exports 54 AWS service clients. The [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records service coverage. This tracker covers S3 Bucket lifecycle verification and AWS client gaps that affect resource management.
+Nomoss exports 56 AWS service clients. The [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records service coverage. This tracker covers S3 Bucket lifecycle verification and AWS client gaps that affect resource management.
 
 ## Direction
 
@@ -31,20 +31,21 @@ The S3 Bucket declaration follows the CloudFormation Registry. The resource poli
 - [x] Signed S3 Control calls applied, changed, and removed a tag on a general purpose bucket. Reads confirmed each change, and `HeadBucket` returned HTTP 404 after cleanup.
 - [x] A signed S3 Control `ListJobs` call succeeded for the integration account with the account address variant.
 - [x] The generated Lambda client binds the request and response blobs and returns the actual HTTP status. The [live Lambda stack test](../tests/aws/native/lambda/function.integration.test.ts) verified signed synchronous invocations before and after an update.
-- [x] The [package exports](../providers/aws/sdk/package.json) point to the generated client entries. Of the 54 clients, 51 use two TypeScript files and three use three.
+- [x] The [package exports](../providers/aws/sdk/package.json) point to the generated client entries. Of the 56 clients, 52 use two TypeScript files and four use three.
 - [x] The [shared XML codec](../providers/aws/sdk/client-core/awsRestXmlCodecs.ts) preserves qualified attributes and looks up elements by local name. The [live S3 test](../tests/aws/native/s3/bucket.integration.test.ts) verifies that a new bucket grants its canonical owner full control. The prefixed ELBv2 response still decodes, and an XML list with only namespace declarations remains empty.
 - [x] The [AWS event stream reader](../providers/aws/sdk/client-core/awsEventStream.ts) verifies both message checksums before delivering an event. The [S3 selection tests](../tests/aws/awsEventStream.test.ts) use fixed response bytes to verify that an import receives its records when AWS sends binary metadata and keeps those records if AWS later rejects the stream. The SDK and its tests run without the Smithy JavaScript packages.
 - [x] API Gateway, API Gateway V2, and EventBridge Schemas export every modeled operation. Signed calls against HTTP fixtures returned the YAML export and code binding source as bytes. The [API import regression](../tests/aws/awsClient.test.ts) covers a regional import that supplies a query map and an explicit warning setting. The named setting takes precedence over the conflicting map entry.
 - [x] The AppSync client exports all 74 operations. The [AppSync regression](../tests/aws/awsClient.test.ts) verifies that a required list still identifies its scalar item type when the service sends null for optional fields. Signed `ListGraphqlApis` and `GetGraphqlApi` calls returned the same API ID and hyphenated name. `ListTagsForResource` returned the same CloudFormation system tags as the API list. AppSync reserves the `aws:` prefix for system tags.
-- [x] The S3 client uses generated routes for regional access point and Outposts ARNs. The [GetObject regression](../tests/aws/awsClient.test.ts#L314) reads separate reports through both ARNs using the modeled hosts and signing scopes. It also verifies that `AWS_S3_USE_ARN_REGION=false` rejects a region mismatch before HTTP. The existing general purpose bucket workflow still passes.
+- [x] The S3 client uses generated routes for regional access point and Outposts ARNs. The [GetObject regression](../tests/aws/awsClient.test.ts#L545) reads separate reports through both ARNs using the modeled hosts and signing scopes. It also verifies that `AWS_S3_USE_ARN_REGION=false` rejects a region mismatch before HTTP. The existing general purpose bucket workflow still passes.
+- [x] The client looks up custom URL support with the requested FIPS and dual stack flags. Signed HTTP fixtures verified that ACM reads certificate expiry settings from the configured URL with either flag, IAM rejects both combinations before HTTP, and standard IAM calls use the global host and sign in `us-east-1`. [AWS client tests](../tests/aws/awsClient.test.ts)
+- [x] The package exports all 167 CloudFront operations and 68 EC2 Auto Scaling operations from the pinned models. CloudFront's three generated source files total 585,020 bytes. EC2 Auto Scaling's two total 401,607 bytes. Each source file is below 1 MiB, and the package build emits TypeScript declarations for both clients. Signed AWS calls decoded an empty public key list from CloudFront and an empty group list from EC2 Auto Scaling. Signed HTTP fixtures also verified reads with existing distribution tags and a named scaling group. [SDK inventory](../docs/application/aws-resource-coverage.md#foundational-sdk-inventory)
 
 ## Tasks
 
 ### SDK generation priorities
 
 - [ ] Support S3 Express when the [pinned S3 model](../tools/awsServiceResources/sources/s3.json) selects `sigv4-s3express`. `CreateSession` must use the configured AWS credentials to obtain temporary credentials for the directory bucket. Verify that `GetObject` sends the request to the modeled zonal URL and signs it with those credentials and the `x-amz-s3session-token` header. Verify that the client replaces expired credentials and that operations using ordinary SigV4 keep using the configured AWS credentials.
-- [ ] Verify custom URLs and FIPS and dual stack settings against the pinned Smithy cases. Two ACM cases expect a custom URL even when an address flag is set. Check the final host and signing region, including IAM's partition-wide address.
-- [ ] Regenerate CloudFront and EC2 Auto Scaling from their pinned models and measure the current files. Publish each client once its full operation list passes TypeScript and the existing 1 MiB limit per file. Verify one signed read through each published client.
+- [ ] Verify why the CloudFront `ListDistributions` response fails validation at `DistributionList.Items.DistributionSummary.HttpVersion`. Compare the field AWS returns with the pinned model and confirm that the client can decode a distribution before closing the task.
 - [ ] Generate Kinesis `SubscribeToShard` as an HTTP/2 event stream. Verify ordered events, modeled errors after data, and response release on cancellation. [Kinesis manifest](../tools/awsServiceResources/sources/kinesis.json)
 
 ### Reduce the generator and SDK

@@ -1,8 +1,11 @@
 import { expect, it, layer } from "@effect/vitest";
 import { awsClientLayer } from "@nomoss/aws";
+import { makeACMClient } from "@nomoss/aws/acm";
 import { makeAPIGatewayClient } from "@nomoss/aws/apigateway";
 import { makeAppSyncClient } from "@nomoss/aws/appsync";
+import { makeAutoScalingClient } from "@nomoss/aws/auto-scaling";
 import { makeCloudControlClient } from "@nomoss/aws/cloudcontrol";
+import { makeCloudFrontClient } from "@nomoss/aws/cloudfront";
 import {
   AwsCredentials,
   AwsRegion,
@@ -10,6 +13,7 @@ import {
   awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
 import { awsAssumeRoleCredentialsLayer } from "@nomoss/aws/credentials";
+import { makeIAMClient } from "@nomoss/aws/iam";
 import { AwsRegionName } from "@nomoss/aws/model";
 import { makeS3Client } from "@nomoss/aws/s3";
 import {
@@ -223,6 +227,233 @@ const previewConfiguration = Layer.provide(awsClientConfigLayerFromProvider, [
   ),
   Layer.succeed(AwsRegion, Option.some(AwsRegionName.make("us-west-2"))),
 ]);
+
+const addressFlags = ["AWS_USE_FIPS_ENDPOINT", "AWS_USE_DUALSTACK_ENDPOINT"];
+
+it.effect(
+  "A certificate operator can read the expiry policy at a custom URL with FIPS or dual stack enabled",
+  () =>
+    Effect.gen(function* () {
+      const customUrl = "https://example.com";
+      const http = HttpClient.make((request, url) => {
+        const accepted =
+          url.origin === customUrl &&
+          request.headers.authorization?.includes(
+            "/us-west-2/acm/aws4_request",
+          );
+        const response = Match.value(Boolean(accepted)).pipe(
+          Match.when(true, () =>
+            Response.json({ ExpiryEvents: { DaysBeforeExpiry: 30 } }),
+          ),
+          Match.orElse(() => new Response(null, { status: 403 })),
+        );
+
+        return Effect.succeed(HttpClientResponse.fromWeb(request, response));
+      });
+      const client = yield* makeACMClient.pipe(
+        Effect.provide(
+          Layer.provide(awsClientLayer, [
+            previewConfiguration,
+            Layer.succeed(HttpClient.HttpClient, http),
+          ]),
+        ),
+      );
+
+      yield* Effect.forEach(
+        addressFlags,
+        (flag) =>
+          client.getAccountConfiguration({}).pipe(
+            Effect.provideService(
+              ConfigProvider.ConfigProvider,
+              ConfigProvider.fromUnknown({
+                AWS_ENDPOINT_URL: customUrl,
+                [flag]: "true",
+              }),
+            ),
+            Effect.map((result) =>
+              expect(result.ExpiryEvents?.DaysBeforeExpiry).toBe(30),
+            ),
+          ),
+        { discard: true },
+      );
+    }),
+);
+
+it.effect(
+  "An IAM administrator can read the global account summary and a custom URL with either flag is rejected",
+  () =>
+    Effect.gen(function* () {
+      const requests = yield* Ref.make(0);
+      const http = HttpClient.make((request, url) =>
+        Effect.gen(function* () {
+          yield* Ref.update(requests, (count) => count + 1);
+
+          const accepted =
+            url.origin === "https://iam.amazonaws.com" &&
+            request.headers.authorization?.includes(
+              "/us-east-1/iam/aws4_request",
+            );
+          const response = Match.value(Boolean(accepted)).pipe(
+            Match.when(
+              true,
+              () =>
+                new Response(
+                  "<GetAccountSummaryResponse><GetAccountSummaryResult><SummaryMap><entry><key>Users</key><value>3</value></entry></SummaryMap></GetAccountSummaryResult></GetAccountSummaryResponse>",
+                ),
+            ),
+            Match.orElse(() => new Response(null, { status: 403 })),
+          );
+
+          return HttpClientResponse.fromWeb(request, response);
+        }),
+      );
+      const client = yield* makeIAMClient.pipe(
+        Effect.provide(
+          Layer.provide(awsClientLayer, [
+            previewConfiguration,
+            Layer.succeed(HttpClient.HttpClient, http),
+          ]),
+        ),
+      );
+
+      const summary = yield* client
+        .getAccountSummary({})
+        .pipe(
+          Effect.provideService(
+            ConfigProvider.ConfigProvider,
+            ConfigProvider.fromUnknown({}),
+          ),
+        );
+      expect(summary.SummaryMap?.Users).toBe(3);
+
+      yield* Effect.forEach(
+        addressFlags,
+        (flag) =>
+          client.getAccountSummary({}).pipe(
+            Effect.provideService(
+              ConfigProvider.ConfigProvider,
+              ConfigProvider.fromUnknown({
+                AWS_ENDPOINT_URL: "https://example.com",
+                [flag]: "true",
+              }),
+            ),
+            Effect.flip,
+            Effect.map((failure) =>
+              expect(failure).toMatchObject({ _tag: "AwsRequestError" }),
+            ),
+          ),
+        { discard: true },
+      );
+      expect(yield* Ref.get(requests)).toBe(1);
+    }),
+);
+
+it.effect(
+  "A distribution owner can read CloudFront ownership tags by ARN",
+  () =>
+    Effect.gen(function* () {
+      const distributionArn =
+        "arn:aws:cloudfront::123456789012:distribution/E1REPORTS";
+      const http = HttpClient.make((request, url) => {
+        const accepted =
+          url.origin === "https://cloudfront.amazonaws.com" &&
+          url.pathname === "/2020-05-31/tagging" &&
+          url.searchParams.get("Resource") === distributionArn &&
+          request.headers.authorization?.includes(
+            "/us-east-1/cloudfront/aws4_request",
+          );
+        const reply = Match.value(Boolean(accepted)).pipe(
+          Match.when(
+            true,
+            () =>
+              new Response(
+                "<Tags><Items><Tag><Key>Owner</Key><Value>Reports</Value></Tag></Items></Tags>",
+              ),
+          ),
+          Match.orElse(() => new Response(null, { status: 403 })),
+        );
+
+        return Effect.succeed(HttpClientResponse.fromWeb(request, reply));
+      });
+      const client = yield* makeCloudFrontClient.pipe(
+        Effect.provide(
+          Layer.provide(awsClientLayer, [
+            previewConfiguration,
+            Layer.succeed(HttpClient.HttpClient, http),
+          ]),
+        ),
+      );
+
+      const result = yield* client.listTagsForResource({
+        Resource: distributionArn,
+      });
+      expect(result.Tags.Items).toContainEqual({
+        Key: "Owner",
+        Value: "Reports",
+      });
+    }).pipe(
+      Effect.provideService(
+        ConfigProvider.ConfigProvider,
+        ConfigProvider.fromUnknown({}),
+      ),
+    ),
+);
+
+it.effect(
+  "An EC2 operator can read the desired capacity of a named Auto Scaling group",
+  () =>
+    Effect.gen(function* () {
+      const groupName = "reports-workers";
+      const http = HttpClient.make((request, url) => {
+        const form = Match.value(request.body).pipe(
+          Match.tag(
+            "Uint8Array",
+            ({ body }) => new URLSearchParams(new TextDecoder().decode(body)),
+          ),
+          Match.orElse(() => new URLSearchParams()),
+        );
+        const accepted =
+          url.origin === "https://autoscaling.us-west-2.amazonaws.com" &&
+          form.get("Action") === "DescribeAutoScalingGroups" &&
+          form.get("AutoScalingGroupNames.member.1") === groupName &&
+          request.headers.authorization?.includes(
+            "/us-west-2/autoscaling/aws4_request",
+          );
+        const reply = Match.value(Boolean(accepted)).pipe(
+          Match.when(
+            true,
+            () =>
+              new Response(
+                `<DescribeAutoScalingGroupsResponse><DescribeAutoScalingGroupsResult><AutoScalingGroups><member><AutoScalingGroupName>${groupName}</AutoScalingGroupName><MinSize>1</MinSize><MaxSize>5</MaxSize><DesiredCapacity>3</DesiredCapacity><DefaultCooldown>300</DefaultCooldown><AvailabilityZones><member>us-west-2a</member></AvailabilityZones><HealthCheckType>EC2</HealthCheckType><CreatedTime>2026-01-01T00:00:00Z</CreatedTime></member></AutoScalingGroups></DescribeAutoScalingGroupsResult></DescribeAutoScalingGroupsResponse>`,
+              ),
+          ),
+          Match.orElse(() => new Response(null, { status: 403 })),
+        );
+
+        return Effect.succeed(HttpClientResponse.fromWeb(request, reply));
+      });
+      const client = yield* makeAutoScalingClient.pipe(
+        Effect.provide(
+          Layer.provide(awsClientLayer, [
+            previewConfiguration,
+            Layer.succeed(HttpClient.HttpClient, http),
+          ]),
+        ),
+      );
+
+      const result = yield* client.describeAutoScalingGroups({
+        AutoScalingGroupNames: [groupName],
+      });
+      expect(result.AutoScalingGroups).toMatchObject([
+        { AutoScalingGroupName: groupName, DesiredCapacity: 3 },
+      ]);
+    }).pipe(
+      Effect.provideService(
+        ConfigProvider.ConfigProvider,
+        ConfigProvider.fromUnknown({}),
+      ),
+    ),
+);
 
 const bucketName = "reports-provisioning";
 const bucketUrl = `https://${bucketName}.s3.us-west-2.amazonaws.com/`;

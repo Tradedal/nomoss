@@ -370,6 +370,23 @@ export const awsRestXmlRequest = <
 };
 
 /**
+ * The AwsXmlStruct type preserves the struct fields a generated operation can
+ * select for its body and headers. It names the shared shape so TypeScript
+ * can emit declarations for nested XML structs without expanding each view.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (Struct.mapFields)
+ */
+export type AwsXmlStruct<Fields extends Schema.Struct.Fields> = ReturnType<
+  typeof xmlEncoded<Schema.Struct<Fields>>
+> & {
+  readonly fields: Fields;
+  readonly mapFields: Schema.Struct<Fields>["mapFields"];
+  readonly xmlFields: <K extends keyof Fields>(
+    members: ReadonlyArray<K>,
+  ) => ReturnType<typeof xmlEncoded<Schema.Struct<Readonly<Pick<Fields, K>>>>>;
+};
+
+/**
  * A shape's encoded names apply only to the XML body. HTTP bindings can
  * select fields from the struct and apply their own names for headers.
  * An empty XML element still has to satisfy the shape's required fields.
@@ -380,7 +397,7 @@ export const awsRestXmlRequest = <
 export const awsXmlStruct = <Fields extends Schema.Struct.Fields>(
   struct: Schema.Struct<Fields>,
   names: Readonly<Record<string, string>> = {},
-) => {
+): AwsXmlStruct<Fields> => {
   const prefixed = Record.fromEntries(
     Arr.getSomes(
       Arr.map(Record.values(names), (wire) => {

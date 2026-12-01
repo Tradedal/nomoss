@@ -51,8 +51,13 @@
     "./sts/schemas": "./generated/clients/sts/schemas.ts",
     "./acm": "./generated/clients/acm/client.ts",
     "./acm/schemas": "./generated/clients/acm/schemas.ts",
+    "./cloudfront": "./generated/clients/cloudfront/client.ts",
+    "./cloudfront/schemas": "./generated/clients/cloudfront/schemas.ts",
+    "./cloudfront/service": "./generated/clients/cloudfront/service.ts",
     "./ec2": "./generated/clients/ec2/client.ts",
     "./ec2/schemas": "./generated/clients/ec2/schemas.ts",
+    "./auto-scaling": "./generated/clients/auto-scaling/client.ts",
+    "./auto-scaling/schemas": "./generated/clients/auto-scaling/schemas.ts",
     "./cognito-identity": "./generated/clients/cognito-identity/client.ts",
     "./cognito-identity/schemas": "./generated/clients/cognito-identity/schemas.ts",
     "./ecs": "./generated/clients/ecs/client.ts",
@@ -246,6 +251,18 @@
         "types": "./dist/generated/clients/acm/schemas.d.ts",
         "default": "./dist/generated/clients/acm/schemas.js"
       },
+      "./cloudfront": {
+        "types": "./dist/generated/clients/cloudfront/client.d.ts",
+        "default": "./dist/generated/clients/cloudfront/client.js"
+      },
+      "./cloudfront/schemas": {
+        "types": "./dist/generated/clients/cloudfront/schemas.d.ts",
+        "default": "./dist/generated/clients/cloudfront/schemas.js"
+      },
+      "./cloudfront/service": {
+        "types": "./dist/generated/clients/cloudfront/service.d.ts",
+        "default": "./dist/generated/clients/cloudfront/service.js"
+      },
       "./ec2": {
         "types": "./dist/generated/clients/ec2/client.d.ts",
         "default": "./dist/generated/clients/ec2/client.js"
@@ -253,6 +270,14 @@
       "./ec2/schemas": {
         "types": "./dist/generated/clients/ec2/schemas.d.ts",
         "default": "./dist/generated/clients/ec2/schemas.js"
+      },
+      "./auto-scaling": {
+        "types": "./dist/generated/clients/auto-scaling/client.d.ts",
+        "default": "./dist/generated/clients/auto-scaling/client.js"
+      },
+      "./auto-scaling/schemas": {
+        "types": "./dist/generated/clients/auto-scaling/schemas.d.ts",
+        "default": "./dist/generated/clients/auto-scaling/schemas.js"
       },
       "./cognito-identity": {
         "types": "./dist/generated/clients/cognito-identity/client.d.ts",
