@@ -4,13 +4,11 @@
 import { optionalRestJsonMember } from "@nomoss/aws/json-codecs";
 import { Schema } from "effect";
 
-export type ScheduleState = "ENABLED" | "DISABLED" | string;
+export type ScheduleState = string;
 
-export const ScheduleState = Schema.Union([
-  Schema.Literal("ENABLED"),
-  Schema.Literal("DISABLED"),
-  Schema.String,
-]).annotate({ identifier: "ScheduleState" });
+export const ScheduleState = Schema.String.annotate({
+  identifier: "ScheduleState",
+});
 
 export type DeadLetterConfig = { readonly Arn?: string };
 
@@ -76,22 +74,15 @@ export const RetryPolicy = Schema.Struct({
   ),
 }).annotate({ identifier: "RetryPolicy" });
 
-export type LaunchType = "EC2" | "FARGATE" | "EXTERNAL" | string;
+export type LaunchType = string;
 
-export const LaunchType = Schema.Union([
-  Schema.Literal("EC2"),
-  Schema.Literal("FARGATE"),
-  Schema.Literal("EXTERNAL"),
-  Schema.String,
-]).annotate({ identifier: "LaunchType" });
+export const LaunchType = Schema.String.annotate({ identifier: "LaunchType" });
 
-export type AssignPublicIp = "ENABLED" | "DISABLED" | string;
+export type AssignPublicIp = string;
 
-export const AssignPublicIp = Schema.Union([
-  Schema.Literal("ENABLED"),
-  Schema.Literal("DISABLED"),
-  Schema.String,
-]).annotate({ identifier: "AssignPublicIp" });
+export const AssignPublicIp = Schema.String.annotate({
+  identifier: "AssignPublicIp",
+});
 
 export type AwsVpcConfiguration = {
   readonly Subnets: globalThis.ReadonlyArray<string>;
@@ -209,13 +200,11 @@ export const CapacityProviderStrategyItem = Schema.Struct({
   ),
 }).annotate({ identifier: "CapacityProviderStrategyItem" });
 
-export type PlacementConstraintType = "distinctInstance" | "memberOf" | string;
+export type PlacementConstraintType = string;
 
-export const PlacementConstraintType = Schema.Union([
-  Schema.Literal("distinctInstance"),
-  Schema.Literal("memberOf"),
-  Schema.String,
-]).annotate({ identifier: "PlacementConstraintType" });
+export const PlacementConstraintType = Schema.String.annotate({
+  identifier: "PlacementConstraintType",
+});
 
 export type PlacementConstraint = {
   readonly type?: PlacementConstraintType;
@@ -235,14 +224,11 @@ export const PlacementConstraint = Schema.Struct({
   ),
 }).annotate({ identifier: "PlacementConstraint" });
 
-export type PlacementStrategyType = "random" | "spread" | "binpack" | string;
+export type PlacementStrategyType = string;
 
-export const PlacementStrategyType = Schema.Union([
-  Schema.Literal("random"),
-  Schema.Literal("spread"),
-  Schema.Literal("binpack"),
-  Schema.String,
-]).annotate({ identifier: "PlacementStrategyType" });
+export const PlacementStrategyType = Schema.String.annotate({
+  identifier: "PlacementStrategyType",
+});
 
 export type PlacementStrategy = {
   readonly type?: PlacementStrategyType;
@@ -262,9 +248,9 @@ export const PlacementStrategy = Schema.Struct({
   ),
 }).annotate({ identifier: "PlacementStrategy" });
 
-export type PropagateTags = "TASK_DEFINITION";
+export type PropagateTags = string;
 
-export const PropagateTags = Schema.Literal("TASK_DEFINITION").annotate({
+export const PropagateTags = Schema.String.annotate({
   identifier: "PropagateTags",
 });
 
@@ -624,13 +610,11 @@ export const Target = Schema.Struct({
   SqsParameters: Schema.optionalKey(optionalRestJsonMember(SqsParameters)),
 }).annotate({ identifier: "Target" });
 
-export type FlexibleTimeWindowMode = "OFF" | "FLEXIBLE" | string;
+export type FlexibleTimeWindowMode = string;
 
-export const FlexibleTimeWindowMode = Schema.Union([
-  Schema.Literal("OFF"),
-  Schema.Literal("FLEXIBLE"),
-  Schema.String,
-]).annotate({ identifier: "FlexibleTimeWindowMode" });
+export const FlexibleTimeWindowMode = Schema.String.annotate({
+  identifier: "FlexibleTimeWindowMode",
+});
 
 export type FlexibleTimeWindow = {
   readonly Mode: FlexibleTimeWindowMode;
@@ -654,13 +638,11 @@ export const FlexibleTimeWindow = Schema.Struct({
   ),
 }).annotate({ identifier: "FlexibleTimeWindow" });
 
-export type ActionAfterCompletion = "NONE" | "DELETE" | string;
+export type ActionAfterCompletion = string;
 
-export const ActionAfterCompletion = Schema.Union([
-  Schema.Literal("NONE"),
-  Schema.Literal("DELETE"),
-  Schema.String,
-]).annotate({ identifier: "ActionAfterCompletion" });
+export const ActionAfterCompletion = Schema.String.annotate({
+  identifier: "ActionAfterCompletion",
+});
 
 export type Tag = { readonly Key: string; readonly Value: string };
 
@@ -685,13 +667,11 @@ export const Tag = Schema.Struct({
   ),
 }).annotate({ identifier: "Tag" });
 
-export type ScheduleGroupState = "ACTIVE" | "DELETING" | string;
+export type ScheduleGroupState = string;
 
-export const ScheduleGroupState = Schema.Union([
-  Schema.Literal("ACTIVE"),
-  Schema.Literal("DELETING"),
-  Schema.String,
-]).annotate({ identifier: "ScheduleGroupState" });
+export const ScheduleGroupState = Schema.String.annotate({
+  identifier: "ScheduleGroupState",
+});
 
 export type ScheduleGroupSummary = {
   readonly Arn?: string;

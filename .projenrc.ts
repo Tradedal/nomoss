@@ -127,7 +127,7 @@ const awsSdkEntries = Record.fromEntries([
   ["./credentials", "credentials/index"],
   ["./decoder", "client-core/awsResponseDecoder"],
   ["./event-stream", "client-core/awsEventStream"],
-  ["./http-operation", "client-core/awsHttpOperation"],
+  ["./json-codecs", "client-core/awsJsonCodecs"],
   ["./model", "client-core/awsClientModel"],
   ["./rest-xml-codecs", "client-core/awsRestXmlCodecs"],
   ["./retry", "client-core/awsRetryPolicy"],

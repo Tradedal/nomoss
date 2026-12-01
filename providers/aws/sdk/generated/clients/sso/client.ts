@@ -1,15 +1,7 @@
 import { AwsClient } from "@nomoss/aws";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
-import { Schema } from "effect";
-import {
-  GetRoleCredentialsRequest,
-  GetRoleCredentialsResponseContent,
-  InvalidRequestException,
-  ResourceNotFoundException,
-  TooManyRequestsException,
-  UnauthorizedException,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 
 export const ssoService: AwsServiceDefinition = {
   service: "com.amazonaws.sso#SWBPortalService",
@@ -145,31 +137,23 @@ export const ssoService: AwsServiceDefinition = {
 const ssoErrors = {
   InvalidRequestException: {
     name: "InvalidRequestException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidRequestException,
+    schema: Schemas.InvalidRequestException,
   },
   ResourceNotFoundException: {
     name: "ResourceNotFoundException",
-    fault: "client",
-    httpStatus: 404,
     retryable: null,
-    schema: ResourceNotFoundException,
+    schema: Schemas.ResourceNotFoundException,
   },
   TooManyRequestsException: {
     name: "TooManyRequestsException",
-    fault: "client",
-    httpStatus: 429,
     retryable: null,
-    schema: TooManyRequestsException,
+    schema: Schemas.TooManyRequestsException,
   },
   UnauthorizedException: {
     name: "UnauthorizedException",
-    fault: "client",
-    httpStatus: 401,
     retryable: null,
-    schema: UnauthorizedException,
+    schema: Schemas.UnauthorizedException,
   },
 };
 
@@ -178,32 +162,28 @@ const getRoleCredentialsOperation = {
   unsigned: true,
   method: "GET",
   path: "/federation/credentials",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   rest: {
     status: 200,
-    body: false,
   },
   requestFields: {
-    query: GetRoleCredentialsRequest.mapFields(
+    query: Schemas.GetRoleCredentialsRequest.mapFields(
       Fx.Struct.pick(["accountId", "roleName"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         accountId: "account_id",
         roleName: "role_name",
       }),
     ),
-    headers: GetRoleCredentialsRequest.mapFields(
+    headers: Schemas.GetRoleCredentialsRequest.mapFields(
       Fx.Struct.pick(["accessToken"]),
     ).pipe(
-      Schema.encodeKeys({
+      Fx.Schema.encodeKeys({
         accessToken: "x-amz-sso_bearer_token",
       }),
     ),
   },
-  input: GetRoleCredentialsRequest,
-  output: GetRoleCredentialsResponseContent,
+  input: Schemas.GetRoleCredentialsRequest,
+  output: Schemas.GetRoleCredentialsResponseContent,
   errors: [
     ssoErrors.InvalidRequestException,
     ssoErrors.ResourceNotFoundException,

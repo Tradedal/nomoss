@@ -232,6 +232,7 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
       const signer = yield* AwsRequestSigner;
       const errors = yield* AwsResponseDecoder;
       const digest = yield* Digest.Digest;
+      const retry = yield* AwsRetryPolicy;
 
       /**
        * The resolveRoute method fails before signing when no rule result covers
@@ -300,12 +301,11 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
       );
 
       /**
-       * The includeChecksum method hashes the encoded HTTP body before
-       * signing. A caller-provided checksum for the selected algorithm
-       * takes precedence. This path requires the request body to be in memory.
+       * The includeChecksum method requires the complete body in memory to
+       * calculate a missing checksum. It adds the checksum before signing
+       * because the signature covers the checksum header.
        *
-       * @see Smithy AWS Core, "HTTP request checksums".
-       * @see Effect Digest.digest and Base64.encode.
+       * @see ../../../../refs/smithy/docs/source-2.0/aws/aws-core.rst (HTTP request checksums)
        */
       const includeChecksum = Effect.fn("AwsHttpTransport.includeChecksum")(
         function* (
@@ -318,66 +318,70 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
             onNone: () => "MD5",
             onSome: (name) => request.headers[Str.toLowerCase(name)] ?? "CRC32",
           });
+
           const header = Option.match(selection, {
             onNone: () => "content-md5",
             onSome: () => `x-amz-checksum-${Str.toLowerCase(algorithm)}`,
           });
+
           const selected = Option.match(selection, {
             onNone: () => request,
             onSome: (name) =>
               HttpClientRequest.setHeader(request, name, algorithm),
           });
 
-          return yield* Option.match(
-            Option.fromUndefinedOr(request.headers[header]),
-            {
-              onSome: () => Effect.succeed(selected),
-              onNone: () =>
-                Match.value(request.body).pipe(
-                  Match.tag("Uint8Array", ({ body }) => Effect.succeed(body)),
-                  Match.tag("Empty", () => Effect.succeed(new Uint8Array())),
-                  Match.orElse(() =>
-                    Effect.fail(
-                      new AwsRequestError({
-                        message: `${operation.name} requires a checksum for an in-memory body`,
-                      }),
-                    ),
-                  ),
-                  Effect.flatMap((body) =>
-                    Match.value(algorithm).pipe(
-                      Match.when("CRC32", () =>
-                        Effect.sync(() => {
-                          const bytes = new Uint8Array(4);
-                          new DataView(bytes.buffer).setUint32(0, crc32(body));
+          // A caller can supply the checksum header for a streamed upload.
+          // Effect.suspend defers the body check so Effect.when can skip it
+          // when that header is present.
+          // See ../../../../refs/effect/packages/effect/src/Effect.ts (suspend and when).
+          return yield* Effect.suspend(() =>
+            Match.value(request.body).pipe(
+              Match.tag("Uint8Array", ({ body }) => Effect.succeed(body)),
+              Match.tag("Empty", () => Effect.succeed(new Uint8Array())),
+              Match.orElse(() =>
+                Effect.fail(
+                  new AwsRequestError({
+                    message: `${operation.name} requires a checksum for an in-memory body`,
+                  }),
+                ),
+              ),
+            ),
+          ).pipe(
+            Effect.flatMap((body) =>
+              Match.value(algorithm).pipe(
+                Match.when("CRC32", () =>
+                  Effect.sync(() => {
+                    const bytes = new Uint8Array(4);
+                    new DataView(bytes.buffer).setUint32(0, crc32(body));
 
-                          return bytes;
-                        }),
-                      ),
-                      Match.when("SHA1", () =>
-                        digest.digest(Digest.sha1, body),
-                      ),
-                      Match.when("SHA256", () =>
-                        digest.digest(Digest.sha256, body),
-                      ),
-                      Match.when("MD5", () => digest.digest(Digest.md5, body)),
-                      Match.orElse(() =>
-                        Effect.fail(
-                          new AwsRequestError({
-                            message: `${operation.name} uses an unsupported checksum algorithm: ${algorithm}`,
-                          }),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Effect.map((bytes) =>
-                    HttpClientRequest.setHeader(
-                      selected,
-                      header,
-                      Base64.encode(bytes),
-                    ),
+                    return bytes;
+                  }),
+                ),
+                Match.when("SHA1", () => digest.digest(Digest.sha1, body)),
+                Match.when("SHA256", () => digest.digest(Digest.sha256, body)),
+                Match.when("MD5", () => digest.digest(Digest.md5, body)),
+                Match.orElse(() =>
+                  Effect.fail(
+                    new AwsRequestError({
+                      message: `${operation.name} uses an unsupported checksum algorithm: ${algorithm}`,
+                    }),
                   ),
                 ),
-            },
+              ),
+            ),
+            Effect.when(Effect.succeed(!Headers.has(request.headers, header))),
+
+            Effect.map(
+              Option.match({
+                onNone: () => selected,
+                onSome: (bytes) =>
+                  HttpClientRequest.setHeader(
+                    selected,
+                    header,
+                    Base64.encode(bytes),
+                  ),
+              }),
+            ),
           );
         },
       );
@@ -461,26 +465,21 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
         },
       );
 
-      /**
-       * The prepareRequest method accepts the encoded HTTP request. The
-       * signature includes any query literals from the Smithy HTTP binding.
-       * Each signed attempt can use refreshed credentials. An operation
-       * marked unsigned skips credential resolution.
-       */
-      const prepareRequest = Effect.fn("AwsHttpTransport.prepareRequest")(
-        function* (
-          service: AwsServiceDefinition,
+      const prepareUnsignedRequest = Effect.fn(
+        "AwsHttpTransport.prepareUnsignedRequest",
+      )(
+        (
           operation: AwsOperation,
           address: AwsAddress,
           relative: HttpClientRequest.HttpClientRequest,
-        ) {
+        ) => {
           const prepared = relative.pipe(
             HttpClientRequest.prependUrl(address.url),
             HttpClientRequest.setUrlParams(operation.restXml?.query ?? {}),
             HttpClientRequest.setHeaders(operation.headers ?? {}),
           );
 
-          const request = yield* Option.match(
+          return Option.match(
             Option.fromUndefinedOr(operation.requestChecksum),
             {
               onNone: () => Effect.succeed(prepared),
@@ -488,8 +487,17 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
                 includeChecksum(prepared, operation, checksum),
             },
           );
+        },
+      );
 
-          return yield* Match.value(operation.unsigned).pipe(
+      const signAttempt = Effect.fn("AwsHttpTransport.signAttempt")(
+        (
+          service: AwsServiceDefinition,
+          operation: AwsOperation,
+          address: AwsAddress,
+          request: HttpClientRequest.HttpClientRequest,
+        ) =>
+          Match.value(operation.unsigned).pipe(
             Match.when(true, () => Effect.succeed(request)),
             Match.orElse(() =>
               config.resolveCredentials().pipe(
@@ -504,15 +512,37 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
                 ),
               ),
             ),
-          );
-        },
+          ),
       );
 
       /**
-       * The forOperation method supplies the configured HTTP client and
-       * attempt limit for a call. Effect's HttpClient.mapRequestEffect runs
-       * request preparation on each send, so retrying the client signs a
-       * fresh request while keeping the resolved address.
+       * Use the prepareRequest method to sign one encoded request. The
+       * signature covers fixed query values from the Smithy HTTP binding.
+       * An operation marked unsigned can be prepared without credentials.
+       *
+       * @see ../../../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (URI pattern)
+       */
+      const prepareRequest = Effect.fn("AwsHttpTransport.prepareRequest")(
+        (
+          service: AwsServiceDefinition,
+          operation: AwsOperation,
+          address: AwsAddress,
+          relative: HttpClientRequest.HttpClientRequest,
+        ) =>
+          prepareUnsignedRequest(operation, address, relative).pipe(
+            Effect.flatMap((request) =>
+              signAttempt(service, operation, address, request),
+            ),
+          ),
+      );
+
+      /**
+       * The HTTP client returned by forOperation reuses the encoded body and
+       * checksum across attempts. It resolves credentials again before each
+       * send. A streaming body gets one attempt because a failed send may
+       * consume the stream.
+       *
+       * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (makeWith separates request preparation from the response effect)
        */
       const forOperation = Effect.fn("AwsHttpTransport.forOperation")(
         function* (
@@ -528,20 +558,42 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
             input,
           );
 
-          const client = http.pipe(
-            HttpClient.mapRequestEffect((request) =>
-              prepareRequest(service, operation, address, request),
-            ),
-            HttpClient.transformResponse(
-              Effect.filterOrElse(
-                (response: HttpClientResponse.HttpClientResponse) =>
-                  response.status < 300,
-                (response) =>
-                  errors
-                    .decodeError(service, operation, response)
-                    .pipe(Effect.flatMap(Effect.fail)),
+          const prepare = (request: HttpClientRequest.HttpClientRequest) =>
+            Option.match(Option.fromUndefinedOr(operation.greedyLabelIndex), {
+              onNone: () => Effect.succeed(request),
+              onSome: (index) => encodeGreedyLabel(request, index),
+            }).pipe(
+              Effect.flatMap(http.preprocess),
+              Effect.flatMap((relative) =>
+                prepareUnsignedRequest(operation, address, relative),
               ),
-            ),
+            );
+
+          const client = HttpClient.makeWith(
+            (prepared) =>
+              prepared.pipe(
+                Effect.flatMap((request) => {
+                  const attemptLimit = Match.value(request.body).pipe(
+                    Match.tag("Stream", () => 1),
+                    Match.orElse(() => settings.maxAttempts),
+                  );
+
+                  return signAttempt(service, operation, address, request).pipe(
+                    Effect.flatMap((signed) =>
+                      http.postprocess(Effect.succeed(signed)),
+                    ),
+                    Effect.filterOrElse(
+                      (response) => response.status < 300,
+                      (response) =>
+                        errors
+                          .decodeError(service, operation, response)
+                          .pipe(Effect.flatMap(Effect.fail)),
+                    ),
+                    Effect.retry(retry.schedule(attemptLimit)),
+                  );
+                }),
+              ),
+            prepare,
           );
 
           return { client, maxAttempts: settings.maxAttempts };
@@ -571,6 +623,7 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
       awsResponseDecoderLayer,
       awsRequestSignerLayer,
       Digest.layerWebCrypto,
+      Layer.effect(AwsRetryPolicy, AwsRetryPolicy.make),
     ]),
   );
 }
@@ -585,7 +638,6 @@ export class AwsClient extends Context.Service<AwsClient>()(
   {
     make: Effect.gen(function* () {
       const transport = yield* AwsHttpTransport;
-      const retry = yield* AwsRetryPolicy;
       const eventStream = yield* AwsEventStream;
       const queryCodec = yield* AwsQueryCodec;
       const random = yield* SecureRandom.SecureRandom;
@@ -652,20 +704,38 @@ export class AwsClient extends Context.Service<AwsClient>()(
       );
 
       /**
-       * The attempt limit returned by prepareCall includes the first send.
-       * A streaming upload gets a single attempt because the HTTP client
-       * can consume its input before the attempt fails.
+       * A response opened by executeCall stays available until the caller's
+       * scope closes. A download can retry while opening its response. Once
+       * the caller starts reading, a read failure ends that response because
+       * a new request could deliver bytes the caller has already read.
+       *
+       * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (withScope)
+       * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (response modes)
        */
-      const prepareCall = Effect.fn("AwsClient.prepareCall")(function* <
+      const executeCall = Effect.fnUntraced(function* <
         Output extends Schema.Top,
+        const Mode extends
+          | "decoded-only"
+          | "decoded-and-response"
+          | "response-only",
       >(
         service: AwsServiceDefinition,
-        operation: AwsOperation & {
-          readonly input: Schema.Encoder<unknown>;
-          readonly output: Output;
-        },
+        operation: AwsOperation & { readonly output: Output },
         input: unknown,
+        responseMode: Mode,
       ) {
+        yield* Effect.when(
+          Effect.fail(
+            new AwsRequestError({
+              message: `${operation.name} uses AWS Query, which the shared client cannot execute`,
+            }),
+          ),
+          Effect.succeed(
+            service.protocol === "awsQuery" &&
+              operation.requestFields?.payload === undefined,
+          ),
+        );
+
         const requestFields = yield* Effect.fromOption(
           Option.fromUndefinedOr(operation.requestFields),
           () =>
@@ -674,14 +744,16 @@ export class AwsClient extends Context.Service<AwsClient>()(
             }),
         );
         const payload = yield* prepareInput(operation, input);
-
-        const { client: transportClient, maxAttempts } =
-          yield* transport.forOperation(service, operation, payload);
-
+        const { client } = yield* transport.forOperation(
+          service,
+          operation,
+          payload,
+        );
         const { request, streamPayload } = yield* encodeRequest(
           requestFields,
           payload,
         );
+
         const api = HttpApi.make("aws").add(
           HttpApiGroup.make("service").add(
             awsHttpEndpoint<"call", Output>(
@@ -692,25 +764,13 @@ export class AwsClient extends Context.Service<AwsClient>()(
             ),
           ),
         );
+        const call = yield* HttpApiClient.endpoint(api, {
+          group: "service",
+          endpoint: "call",
+          httpClient: HttpClient.withScope(client),
+        });
 
-        const attemptLimit = Match.value(Option.isSome(streamPayload)).pipe(
-          Match.when(true, () => 1),
-          Match.orElse(() => maxAttempts),
-        );
-        // Effect's mapRequestInputEffect runs before the AWS client's
-        // request transforms, so the signer sees the path the transport sends.
-        const client = Option.match(
-          Option.fromUndefinedOr(operation.greedyLabelIndex),
-          {
-            onNone: () => transportClient,
-            onSome: (index) =>
-              HttpClient.mapRequestInputEffect(transportClient, (request) =>
-                encodeGreedyLabel(request, index),
-              ),
-          },
-        );
-
-        return { api, client, request, attemptLimit };
+        return yield* call<Mode>(Struct.assign(request, { responseMode }));
       });
 
       /**
@@ -743,106 +803,54 @@ export class AwsClient extends Context.Service<AwsClient>()(
       );
 
       /**
-       * The execute method reuses the prepared input for each retry. A
-       * streaming request gets one attempt because the first can consume
-       * its body. A service that declares AWS Query requires a form encoder
-       * and an XML decoder. A Query operation with no generated form
-       * encoder fails before signing or sending a request.
+       * The execute method releases the HTTP response before it returns a
+       * decoded result. For an operation such as HeadObject, the result can
+       * come entirely from the headers.
        *
-       * @see AWS Query protocol, "Overview".
-       * @see Effect.when.
+       * @see ../../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (response-only)
        */
-      const execute = Effect.fnUntraced(
-        function* <I, O>(
-          service: AwsServiceDefinition,
-          operation: Operation<I, O>,
-          input: unknown,
-        ) {
-          yield* Effect.when(
-            Effect.fail(
-              new AwsRequestError({
-                message: `${operation.name} uses AWS Query, which the shared client cannot execute`,
-              }),
-            ),
-            Effect.succeed(
-              service.protocol === "awsQuery" &&
-                operation.requestFields?.payload === undefined,
+      const execute = <I, O>(
+        service: AwsServiceDefinition,
+        operation: Operation<I, O>,
+        input: unknown,
+      ) => {
+        const bodyless = Match.value(operation.restXml).pipe(
+          Match.when({ successBody: Match.is("empty", "headers") }, (rest) =>
+            Option.some(rest),
+          ),
+          Match.orElse(() => Option.none()),
+        );
+        const readBodyless = ({
+          status,
+          successBody,
+        }: Option.Option.Value<typeof bodyless>) =>
+          executeCall<Schema.Decoder<O>, "response-only">(
+            service,
+            operation,
+            input,
+            "response-only",
+          ).pipe(
+            Effect.flatMap((response) =>
+              decodeBodylessResponse(
+                response,
+                operation.output,
+                status,
+                successBody,
+              ),
             ),
           );
 
-          const { api, client, request, attemptLimit } = yield* prepareCall<
-            Schema.Decoder<O>
-          >(service, operation, input);
-
-          const call = yield* HttpApiClient.endpoint(api, {
-            group: "service",
-            endpoint: "call",
-            httpClient: client,
-          });
-
-          const bodyless = Match.value(operation.restXml).pipe(
-            Match.when({ successBody: Match.is("empty", "headers") }, (rest) =>
-              Option.some(rest),
+        return Option.match(bodyless, {
+          onNone: () =>
+            executeCall<Schema.Decoder<O>, "decoded-only">(
+              service,
+              operation,
+              input,
+              "decoded-only",
             ),
-            Match.orElse(() => Option.none()),
-          );
-
-          return yield* Option.match(bodyless, {
-            onNone: () => call(request),
-            onSome: ({ status, successBody }) =>
-              Effect.gen(function* () {
-                const response = yield* call(
-                  Struct.assign(request, {
-                    responseMode: "response-only",
-                  } as const),
-                );
-
-                return yield* decodeBodylessResponse(
-                  response,
-                  operation.output,
-                  status,
-                  successBody,
-                );
-              }),
-          }).pipe(Effect.retry(retry.schedule(attemptLimit)));
-        },
-        (call, _, operation) => Effect.withSpan(call, operation.name),
-      );
-
-      /**
-       * The executeStreaming method applies the retry policy while opening
-       * the response. Once the stream reaches the caller, a
-       * read failure cannot start another request; the caller may already
-       * have acted on the bytes it received.
-       *
-       * @see Effect HttpClient.withScope and HttpApiClient.endpoint.
-       */
-      const executeStreaming = Effect.fnUntraced(
-        function* <
-          I,
-          Output extends AwsStreamingOutput,
-          const Mode extends "decoded-only" | "decoded-and-response",
-        >(
-          service: AwsServiceDefinition,
-          operation: StreamingOperation<I, Output>,
-          input: I,
-          responseMode: Mode,
-        ) {
-          const { api, client, request, attemptLimit } =
-            yield* prepareCall<Output>(service, operation, input);
-
-          const call = yield* HttpApiClient.endpoint(api, {
-            group: "service",
-            endpoint: "call",
-            httpClient: HttpClient.withScope(client),
-          });
-
-          return yield* call(Struct.assign(request, { responseMode })).pipe(
-            Effect.retry(retry.schedule(attemptLimit)),
-          );
-        },
-        (call, _, operation) => Effect.withSpan(call, operation.name),
-      );
+          onSome: readBodyless,
+        }).pipe(Effect.scoped, Effect.withSpan(operation.name));
+      };
 
       /**
        * The bindOperation method lets a generated client bind an operation
@@ -867,7 +875,12 @@ export class AwsClient extends Context.Service<AwsClient>()(
           operation: StreamingOperation<I, Output>,
         ) =>
         (input: I) =>
-          executeStreaming(service, operation, input, "decoded-only");
+          executeCall<Output, "decoded-only">(
+            service,
+            operation,
+            input,
+            "decoded-only",
+          ).pipe(Effect.withSpan(operation.name));
 
       /**
        * A method bound by bindEventStreamOperation opens the response when
@@ -887,12 +900,13 @@ export class AwsClient extends Context.Service<AwsClient>()(
           },
         ) =>
         (input: I) =>
-          executeStreaming(
+          executeCall<Output, "decoded-and-response">(
             service,
             operation,
             input,
             "decoded-and-response",
           ).pipe(
+            Effect.withSpan(operation.name),
             Effect.map(([, response]) =>
               eventStream.read(service, operation.name, response).pipe(
                 Stream.mapEffect((message) =>
@@ -978,11 +992,9 @@ export class AwsClient extends Context.Service<AwsClient>()(
         queryCodec,
         prepareInput,
         encodeRequest,
-        prepareCall,
         decodeBodylessResponse,
         execute,
         bindOperation,
-        executeStreaming,
         bindStreamingOperation,
         bindEventStreamOperation,
         selectContinuationToken,
@@ -1003,7 +1015,6 @@ export const awsClientLayer = Layer.effect(AwsClient, AwsClient.make).pipe(
     AwsHttpTransport.layer,
     AwsEventStream.layer,
     AwsQueryCodec.layer,
-    Layer.effect(AwsRetryPolicy, AwsRetryPolicy.make),
     SecureRandom.layerWebCrypto,
   ]),
 );

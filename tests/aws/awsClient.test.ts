@@ -23,7 +23,12 @@ import {
   Stream,
   Struct,
 } from "effect";
-import { Headers, HttpClient, HttpClientResponse } from "effect/http";
+import {
+  Headers,
+  HttpClient,
+  HttpClientRequest,
+  HttpClientResponse,
+} from "effect/http";
 
 const identifier = "https://sqs.us-west-2.amazonaws.com/123456789012/created";
 const role = "arn:aws:iam::123456789012:role/Deployment";
@@ -215,6 +220,188 @@ const previewConfiguration = Layer.provide(awsClientConfigLayerFromProvider, [
   ),
   Layer.succeed(AwsRegion, Option.some(AwsRegionName.make("us-west-2"))),
 ]);
+
+const inventoryKey = { Bucket: "reports", Key: "inventory.csv" };
+const originalReport = "sku,count\nSKU-001,3\n";
+const revisedReport = "sku,count\nSKU-001,4\n";
+
+const readReport = (published: Ref.Ref<string>) =>
+  Ref.get(published).pipe(Effect.map((content) => new Response(content)));
+
+const readPublishedInventory = Effect.fnUntraced(function* () {
+  const { getObject } = yield* makeS3Client;
+  const { Body } = yield* getObject(inventoryKey);
+
+  return yield* Body.pipe(
+    Stream.decodeText(),
+    Stream.runFold(
+      () => "",
+      (text, part) => text + part,
+    ),
+  );
+}, Effect.scoped);
+
+const reportRetryLayer = Layer.provide(awsClientLayer, [
+  previewConfiguration,
+  Layer.effect(
+    HttpClient.HttpClient,
+    Effect.gen(function* () {
+      const pending = yield* Ref.make(originalReport);
+      const published = yield* Ref.make("");
+      const writeReport = Effect.fnUntraced(function* (
+        request: HttpClientRequest.HttpClientRequest,
+      ) {
+        const content = Match.value(request.body).pipe(
+          Match.tag("Uint8Array", ({ body }) => new TextDecoder().decode(body)),
+          Match.orElse(() => ""),
+        );
+        const previous = yield* Ref.getAndSet(published, content);
+        const first = previous === "";
+
+        // S3 stored the first report, but the response failed. The next
+        // source revision must wait for a new publication.
+        yield* Ref.set(pending, revisedReport).pipe(
+          Effect.when(Effect.succeed(first)),
+        );
+
+        const status = Match.value(first).pipe(
+          Match.when(true, () => 503),
+          Match.orElse(() => 200),
+        );
+
+        return new Response(null, { status });
+      });
+      const prepareReport = (request: HttpClientRequest.HttpClientRequest) =>
+        Ref.get(pending).pipe(
+          Effect.map((content) =>
+            HttpClientRequest.bodyText(request, content, "text/csv"),
+          ),
+        );
+
+      return HttpClient.make((request) =>
+        Match.value(request.method).pipe(
+          Match.when("PUT", () => writeReport(request)),
+          Match.when("GET", () => readReport(published)),
+          Match.orElse(() => Effect.die("Unexpected S3 operation")),
+          Effect.map((reply) => HttpClientResponse.fromWeb(request, reply)),
+        ),
+      ).pipe(
+        HttpClient.mapRequestEffect((request) =>
+          Match.value(request.method).pipe(
+            Match.when("PUT", () => prepareReport(request)),
+            Match.orElse(() => Effect.succeed(request)),
+          ),
+        ),
+      );
+    }),
+  ),
+]);
+
+layer(reportRetryLayer, { excludeTestServices: true })(
+  "Inventory publication retries",
+  (it) => {
+    it.effect(
+      "An inventory retry publishes the original report after the source changes",
+      () =>
+        Effect.gen(function* () {
+          const { putObject } = yield* makeS3Client;
+
+          yield* putObject(
+            Struct.assign(inventoryKey, {
+              Body: new TextEncoder().encode(originalReport),
+            }),
+          );
+
+          expect(yield* readPublishedInventory()).toBe(originalReport);
+        }),
+    );
+  },
+);
+
+const rejectedUploadLayer = Layer.provide(awsClientLayer, [
+  previewConfiguration,
+  Layer.effect(
+    HttpClient.HttpClient,
+    Effect.gen(function* () {
+      const consumed = yield* Ref.make(false);
+      const published = yield* Ref.make(originalReport);
+      const writeReport = Effect.fnUntraced(function* (
+        request: HttpClientRequest.HttpClientRequest,
+      ) {
+        const content = yield* Match.value(request.body).pipe(
+          Match.tag("Stream", ({ stream }) =>
+            stream.pipe(
+              Stream.orDie,
+              Stream.decodeText(),
+              Stream.runFold(
+                () => "",
+                (text, part) => text + part,
+              ),
+            ),
+          ),
+          Match.orElse(() => Effect.die("Expected a streaming upload")),
+        );
+        const previous = yield* Ref.getAndSet(consumed, true);
+
+        // S3 consumed the replacement before rejecting it. An automatic
+        // replay could overwrite the report that inventory readers use.
+        yield* Ref.set(published, content).pipe(
+          Effect.when(Effect.succeed(previous)),
+        );
+
+        return Match.value(previous).pipe(
+          Match.when(true, () => new Response()),
+          Match.orElse(
+            () =>
+              new Response("<Error><Code>ServiceUnavailable</Code></Error>", {
+                status: 503,
+                headers: {
+                  "content-type": "application/xml",
+                  "x-amz-request-id": "inventory-upload-failed",
+                },
+              }),
+          ),
+        );
+      });
+
+      return HttpClient.make((request) =>
+        Match.value(request.method).pipe(
+          Match.when("PUT", () => writeReport(request)),
+          Match.when("GET", () => readReport(published)),
+          Match.orElse(() => Effect.die("Unexpected S3 operation")),
+          Effect.map((reply) => HttpClientResponse.fromWeb(request, reply)),
+        ),
+      );
+    }),
+  ),
+]);
+
+layer(rejectedUploadLayer, { excludeTestServices: true })(
+  "Streamed inventory publication",
+  (it) => {
+    it.effect(
+      "A rejected replacement leaves the previous inventory report available",
+      () =>
+        Effect.gen(function* () {
+          const { putObject } = yield* makeS3Client;
+          const bytes = new TextEncoder().encode(revisedReport);
+
+          const failure = yield* putObject(
+            Struct.assign(inventoryKey, {
+              Body: Stream.make(bytes),
+              ContentLength: bytes.byteLength,
+            }),
+          ).pipe(Effect.flip);
+
+          expect(failure).toMatchObject({
+            _tag: "AwsServiceError",
+            requestId: "inventory-upload-failed",
+          });
+          expect(yield* readPublishedInventory()).toBe(originalReport);
+        }),
+    );
+  },
+);
 
 const reportMetadataTransportLayer = Layer.effect(
   HttpClient.HttpClient,

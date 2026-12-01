@@ -1,21 +1,7 @@
 import { AwsClient } from "@nomoss/aws";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
-import {
-  AccessDeniedException,
-  AuthorizationPendingException,
-  CreateTokenRequest,
-  CreateTokenResponseContent,
-  ExpiredTokenException,
-  InternalServerException,
-  InvalidClientException,
-  InvalidGrantException,
-  InvalidRequestException,
-  InvalidScopeException,
-  SlowDownException,
-  UnauthorizedClientException,
-  UnsupportedGrantTypeException,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 
 export const ssooidcService: AwsServiceDefinition = {
   service: "com.amazonaws.ssooidc#AWSSSOOIDCService",
@@ -151,80 +137,58 @@ export const ssooidcService: AwsServiceDefinition = {
 const ssooidcErrors = {
   AccessDeniedException: {
     name: "AccessDeniedException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AccessDeniedException,
+    schema: Schemas.AccessDeniedException,
   },
   AuthorizationPendingException: {
     name: "AuthorizationPendingException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AuthorizationPendingException,
+    schema: Schemas.AuthorizationPendingException,
   },
   ExpiredTokenException: {
     name: "ExpiredTokenException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ExpiredTokenException,
+    schema: Schemas.ExpiredTokenException,
   },
   InternalServerException: {
     name: "InternalServerException",
-    fault: "server",
-    httpStatus: 500,
     retryable: null,
-    schema: InternalServerException,
+    schema: Schemas.InternalServerException,
   },
   InvalidClientException: {
     name: "InvalidClientException",
-    fault: "client",
-    httpStatus: 401,
     retryable: null,
-    schema: InvalidClientException,
+    schema: Schemas.InvalidClientException,
   },
   InvalidGrantException: {
     name: "InvalidGrantException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidGrantException,
+    schema: Schemas.InvalidGrantException,
   },
   InvalidRequestException: {
     name: "InvalidRequestException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidRequestException,
+    schema: Schemas.InvalidRequestException,
   },
   InvalidScopeException: {
     name: "InvalidScopeException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidScopeException,
+    schema: Schemas.InvalidScopeException,
   },
   SlowDownException: {
     name: "SlowDownException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: SlowDownException,
+    schema: Schemas.SlowDownException,
   },
   UnauthorizedClientException: {
     name: "UnauthorizedClientException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: UnauthorizedClientException,
+    schema: Schemas.UnauthorizedClientException,
   },
   UnsupportedGrantTypeException: {
     name: "UnsupportedGrantTypeException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: UnsupportedGrantTypeException,
+    schema: Schemas.UnsupportedGrantTypeException,
   },
 };
 
@@ -233,15 +197,11 @@ const createTokenOperation = {
   unsigned: true,
   method: "POST",
   path: "/token",
-  headers: {},
-  idempotencyTokens: [],
-  pagination: {},
   rest: {
     status: 200,
-    body: true,
   },
   requestFields: {
-    payload: CreateTokenRequest.mapFields(
+    payload: Schemas.CreateTokenRequest.mapFields(
       Fx.Struct.pick([
         "redirectUri",
         "clientId",
@@ -255,8 +215,8 @@ const createTokenOperation = {
       ]),
     ),
   },
-  input: CreateTokenRequest,
-  output: CreateTokenResponseContent,
+  input: Schemas.CreateTokenRequest,
+  output: Schemas.CreateTokenResponseContent,
   errors: [
     ssooidcErrors.AccessDeniedException,
     ssooidcErrors.AuthorizationPendingException,
