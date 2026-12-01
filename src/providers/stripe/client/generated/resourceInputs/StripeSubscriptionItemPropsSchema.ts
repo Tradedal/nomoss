@@ -6,16 +6,22 @@ import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
 } from "../../../../../core/resource/model.js";
+import {
+  StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives,
+  StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_1,
+  StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_2,
+  StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_3,
+  StripeSubscriptionItemPropsSchemaInputResourceInputItems,
+  StripeSubscriptionItemPropsSchemaInputResourceInputProperties,
+  StripeSubscriptionItemPropsSchemaInputResourceInputProperties_1,
+  StripeSubscriptionItemPropsSchemaInputResourceInputProperties_2,
+} from "./StripeSubscriptionItemPropsValidators.js";
 
 export type StripeSubscriptionItemProps = {
-  readonly billing_thresholds?:
-    | ({ readonly usage_gte: number } & { readonly [x: string]: Schema.Json })
-    | "";
-  readonly current_trial?: { readonly trial_offer: string } & {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly billing_thresholds?: StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives;
+  readonly current_trial?: StripeSubscriptionItemPropsSchemaInputResourceInputProperties;
   readonly discounts?:
-    | ReadonlyArray<
+    | globalThis.ReadonlyArray<
         {
           readonly coupon?: string;
           readonly discount?: string;
@@ -23,30 +29,16 @@ export type StripeSubscriptionItemProps = {
         } & { readonly [x: string]: Schema.Json }
       >
     | "";
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string };
-  readonly payment_behavior?:
-    | "allow_incomplete"
-    | "default_incomplete"
-    | "error_if_incomplete"
-    | "pending_if_incomplete";
+  readonly expand?: StripeSubscriptionItemPropsSchemaInputResourceInputItems;
+  readonly metadata?: StripeSubscriptionItemPropsSchemaInputResourceInputProperties_1;
+  readonly payment_behavior?: StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_1;
   readonly price?: string;
-  readonly price_data?: {
-    readonly currency: string;
-    readonly product: string;
-    readonly recurring: {
-      readonly interval: "day" | "month" | "week" | "year";
-      readonly interval_count?: number;
-    } & { readonly [x: string]: Schema.Json };
-    readonly tax_behavior?: "exclusive" | "inclusive" | "unspecified";
-    readonly unit_amount?: number;
-    readonly unit_amount_decimal?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly proration_behavior?: "always_invoice" | "create_prorations" | "none";
+  readonly price_data?: StripeSubscriptionItemPropsSchemaInputResourceInputProperties_2;
+  readonly proration_behavior?: StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_2;
   readonly proration_date?: number;
   readonly quantity?: number;
   readonly subscription: string;
-  readonly tax_rates?: ReadonlyArray<string> | "";
+  readonly tax_rates?: StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_3;
 };
 
 export const StripeSubscriptionItemResourceSchema =
@@ -61,38 +53,10 @@ export const StripeSubscriptionItemResourceSchema =
 export const StripeSubscriptionItemPropsSchema = annotateResourceSchema(
   Schema.Struct({
     billing_thresholds: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(Schema.Struct({ usage_gte: Schema.Int }), [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ]).annotate({ title: "item_billing_thresholds_param" }),
-        Schema.Literal(""),
-      ]).annotate({
-        description:
-          "Define thresholds at which an invoice will be sent, and the subscription advanced to a new billing period. Pass an empty string to remove previously-defined thresholds.",
-      }),
+      StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives,
     ),
     current_trial: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          trial_offer: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "current_trial_param",
-        description: "The trial offer to apply to this subscription item.",
-      }),
+      StripeSubscriptionItemPropsSchemaInputResourceInputProperties,
     ),
     discounts: Schema.optionalKey(
       Schema.Union([
@@ -136,33 +100,13 @@ export const StripeSubscriptionItemPropsSchema = annotateResourceSchema(
       }),
     ),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripeSubscriptionItemPropsSchemaInputResourceInputItems,
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeSubscriptionItemPropsSchemaInputResourceInputProperties_1,
     ),
     payment_behavior: Schema.optionalKey(
-      Schema.Literals([
-        "allow_incomplete",
-        "default_incomplete",
-        "error_if_incomplete",
-        "pending_if_incomplete",
-      ]).annotate({
-        description:
-          "Controls how Stripe handles payment when a subscription update requires payment and `collection_method=charge_automatically`.",
-      }),
+      StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_1,
     ),
     price: Schema.optionalKey(
       Schema.String.annotate({
@@ -174,53 +118,10 @@ export const StripeSubscriptionItemPropsSchema = annotateResourceSchema(
       ),
     ),
     price_data: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          currency: Schema.String.annotate({ format: "currency" }),
-          product: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          recurring: Schema.StructWithRest(
-            Schema.Struct({
-              interval: Schema.Literals(["day", "month", "week", "year"]),
-              interval_count: Schema.optionalKey(Schema.Int),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "recurring_adhoc" }),
-          tax_behavior: Schema.optionalKey(
-            Schema.Literals(["exclusive", "inclusive", "unspecified"]),
-          ),
-          unit_amount: Schema.optionalKey(Schema.Int),
-          unit_amount_decimal: Schema.optionalKey(
-            Schema.String.annotate({ format: "decimal" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "recurring_price_data",
-        description:
-          "Data used to generate a new [Price](https://docs.stripe.com/api/prices) object inline.",
-      }),
+      StripeSubscriptionItemPropsSchemaInputResourceInputProperties_2,
     ),
     proration_behavior: Schema.optionalKey(
-      Schema.Literals(["always_invoice", "create_prorations", "none"]).annotate(
-        {
-          description:
-            "Determines how to handle [prorations](https://docs.stripe.com/billing/subscriptions/prorations) when the billing cycle changes (e.g., when switching plans, resetting `billing_cycle_anchor=now`, or starting a trial), or if an item's `quantity` changes. The default value is `create_prorations`.",
-        },
-      ),
+      StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_2,
     ),
     proration_date: Schema.optionalKey(
       Schema.Number.annotate({
@@ -243,19 +144,7 @@ export const StripeSubscriptionItemPropsSchema = annotateResourceSchema(
       }),
     ),
     tax_rates: Schema.optionalKey(
-      Schema.Union([
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        ),
-        Schema.Literal(""),
-      ]).annotate({
-        description:
-          "A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will override the [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates) on the Subscription. When updating, pass an empty string to remove previously-defined tax rates.",
-      }),
+      StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives_3,
     ),
   }),
   StripeSubscriptionItemResourceSchema,

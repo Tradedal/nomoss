@@ -60,6 +60,8 @@ Writing must establish what the subject does and why, and supply the context nee
 
 ## Architecture and design discussions
 
+For a design walkthrough, follow [Design walkthroughs](docs/development/design-walkthroughs.md) from the initial request through the review of the finished example.
+
 When the user asks about architectural direction, design drift, shortcuts, or bypasses, first establish the product's purpose and the application behavior it promises. Read the project overview, active task, and relevant architecture contracts, then follow the affected application workflow through its services. Check which requirements the upstream tools actually supply and which decisions the application must own.
 
 Answer at the level of the requested design decision. Explain how the implementation changes the project's direction, maintenance responsibility, or guarantees to application authors. For example, assess whether one successful integration has become the assumed model for substantially different integrations, whether generation adds behavior the project must maintain, or whether a fallback weakens the promised application workflow. Make each conclusion specific to the checked implementation and distinguish established facts from consequences inferred from them.
@@ -106,9 +108,13 @@ Validate input with canonical schemas, implement domain behavior in composable s
 
 Keep each Effect operation in one continuous pipeline or expression. Let TypeScript infer Effect and Layer channels from the service composition, and resolve dependency errors in that graph. Run services and their reactive consumers through the same Layer graph and runtime.
 
+The [provider generator workflow](docs/development/effect-native-development.md#change-a-provider-generator) requires a trace from the provider rule through the public API to the generated declaration before the first edit. Extend the existing hook that already reads the modeled value. Stop before adding a handwritten traversal or storing a second copy of a binding. Show the missing value, the public APIs and existing hooks checked, and the generated behavior that needs it. Obtain explicit approval before implementing that exception.
+
 Follow the [resource management development guide](docs/development/effect-native-development.md#develop-resource-management) before you add or change a resource lifecycle. If a design requires a new provider-wide command entry or a separate implementation of shared lifecycle behavior, fix the design before you extend it.
 
 ## Effect primitives
+
+Use static imports in source and generated code.
 
 Locate and use the full set of Effect constructs applicable to the service being implemented. Read the relevant Effect source in `node_modules/effect/src`. Use the Effect patterns established in this repository. Treat code that reimplements an Effect capability as a foundation defect and replace it with the corresponding Effect construct.
 
@@ -122,11 +128,13 @@ Keep each Markdown paragraph or list item on one physical line.
 
 ## Execution and validation
 
+Run commands from inside the current checkout. Every write, including temporary files, must resolve to a repository-defined location inside it. Stop and get the user's explicit approval before running a command or writing files outside the checkout.
+
 Do not create tests or test infrastructure that reproduce implementation details or confirm documented library behavior. Use existing behavior coverage and operational evidence before expanding test code.
 
 Use documented internal tools and checked-in repository utilities with their declared configuration. Change that configuration only at the user's explicit direction. Read external package documentation in `refs/`.
 
-Configure shared tooling through Projen at the project root.
+Only Projen may write its managed files. Run it from the project root only when the task requires it.
 
 Investigate a failed operation through its operating procedure and existing `DEBUG` logging. Collect evidence about that operation. Use debuggers or write diagnostic code only at the user's explicit request.
 

@@ -17,6 +17,7 @@ import {
   Predicate,
   Record,
   String as Str,
+  Struct,
 } from "effect";
 
 import {
@@ -26,6 +27,7 @@ import {
   ResourceModel,
   type ResourceNode,
   type ResourcePlan,
+  type ResourcePropertyPath,
   resourceGeneration,
   resourceInstanceKey,
   resourceModelLayer,
@@ -216,6 +218,29 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
     const resourceModel = yield* ResourceModel;
 
     /**
+     * The pointer helper preserves a property name that contains a literal
+     * slash when the planner compares that name with a JSON Patch path.
+     *
+     * @see ../../../refs/effect/packages/effect/src/JsonPointer.ts (escapeToken)
+     */
+    const pointer = (path: ResourcePropertyPath) =>
+      Arr.match(path, {
+        onEmpty: () => "",
+        onNonEmpty: (segments) =>
+          `/${Arr.join(Arr.map(segments, JsonPointer.escapeToken), "/")}`,
+      });
+
+    /**
+     * The overlaps helper counts a change to a containing object as a possible
+     * change to an immutable member. A change to a child also counts when the
+     * containing object is immutable.
+     */
+    const overlaps = (left: string, right: string) =>
+      left === right ||
+      Str.startsWith(`${left}/`)(right) ||
+      Str.startsWith(`${right}/`)(left);
+
+    /**
      * The currentResourcesByKey helper requires one last-applied instance per
      * logical resource. Matching by declaration identity lets a changed request
      * retain ownership of its existing provider object during planning.
@@ -238,19 +263,9 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
           onNone: () => true,
           onSome: (properties) =>
             Arr.some(JsonPatch.get(current.props, node.props), (change) =>
-              Arr.some(properties, (path) => {
-                const pointer = Arr.match(path, {
-                  onEmpty: () => "",
-                  onNonEmpty: (segments) =>
-                    `/${Arr.join(Arr.map(segments, JsonPointer.escapeToken), "/")}`,
-                });
-
-                return Predicate.some([
-                  Equal.equals(pointer),
-                  (value: string) => Str.startsWith(`${pointer}/`)(value),
-                  (value: string) => Str.startsWith(`${value}/`)(pointer),
-                ])(change.path);
-              }),
+              Arr.some(properties, (path) =>
+                overlaps(pointer(path), change.path),
+              ),
             ),
         }),
       );
@@ -271,16 +286,29 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
         onNone: () => resourceGeneration(current) + 1,
         onSome: (state) => resourceGeneration(state.node),
       });
-      const target: ResourceNode = { ...node, generation };
-
-      const rule = Option.match(pending, {
-        onNone: () => node.schema.replacement,
-        onSome: (state) => state.node.schema.replacement,
+      // Successors saved by the former name conflict rule can still carry a
+      // destroy-first order. Use the current declaration's rule for those
+      // records so a retry cannot execute that order.
+      const savedRule = pending.pipe(
+        Option.flatMap((state) =>
+          Option.fromUndefinedOr(state.node.schema.replacement),
+        ),
+        Option.filter(({ conflict }) => conflict === undefined),
+      );
+      const rule = Option.orElse(savedRule, () =>
+        Option.fromUndefinedOr(node.schema.replacement),
+      );
+      const schema = Option.match(rule, {
+        onNone: () => node.schema,
+        onSome: (replacement) => Struct.assign(node.schema, { replacement }),
       });
+      const target: ResourceNode = { ...node, schema, generation };
       const create = PlanAction.Create({ node: target });
       const remove = PlanAction.Destroy({ node: current });
-      //CLEANUP_Q [DERAIL] The planner groups both steps before dependent updates. An IAM role with a managed inline policy must keep its previous instance until the policy has moved.
-      const ordered = Match.value(rule?.order).pipe(
+      const order = Option.map(rule, ({ order }) => order).pipe(
+        Option.getOrUndefined,
+      );
+      const ordered = Match.value(order).pipe(
         Match.when("createBeforeDestroy", () => [create, remove]),
         Match.orElse(() => [remove, create]),
       );
@@ -334,21 +362,20 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
         ordered,
         HashMap.empty<Graph.NodeIndex, SelectedAction>(),
         (selected, [index, node]) => {
-          const sourceChanged = Arr.some(
+          const refreshed = Arr.flatMap(
             Graph.incomingEdges(desired, index),
             (edge) =>
               Graph.getEdge(desired, edge).pipe(
-                Option.exists((edge) =>
-                  Predicate.and(
-                    Predicate.Struct({
-                      kind: Predicate.or(
-                        Equal.equals("property"),
-                        Equal.equals("relationship"),
-                      ),
-                    }),
-                    () => HashMap.has(selected, edge.source),
-                  )(edge.data),
+                Option.filter(({ source }) => HashMap.has(selected, source)),
+                Option.flatMap(({ data }) =>
+                  Match.value(data).pipe(
+                    Match.when({ kind: "prerequisite" }, () => Option.none()),
+                    Match.orElse(({ property }) =>
+                      Option.some(pointer(property)),
+                    ),
+                  ),
                 ),
+                Option.toArray,
               ),
           );
 
@@ -367,7 +394,7 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
                     Predicate.not((candidate: ResourceNode) =>
                       resourceModel.propsEqual(candidate, node),
                     ),
-                    () => sourceChanged,
+                    () => Arr.isReadonlyArrayNonEmpty(refreshed),
                   ),
                 ),
                 {
@@ -392,15 +419,25 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
                       ),
                     );
 
-                    const action = Match.value(
-                      Predicate.or(
-                        () => Option.isSome(pending),
-                        (desired: ResourceNode) =>
-                          requiresReplacement(desired, candidate),
-                      )(node),
-                    ).pipe(
-                      Match.when(true, () =>
+                    const replace =
+                      Option.isSome(pending) ||
+                      requiresReplacement(node, candidate);
+                    const conditional = Arr.some(
+                      node.schema.replacement?.properties ?? [],
+                      (path) =>
+                        Arr.some(refreshed, (property) =>
+                          overlaps(pointer(path), property),
+                        ),
+                    );
+                    const action = Match.value({ replace, conditional }).pipe(
+                      Match.when({ replace: true }, () =>
                         replacementAction(node, candidate, states, pending),
+                      ),
+                      Match.when({ conditional: true }, () =>
+                        Struct.assign(
+                          replacementAction(node, candidate, states, pending),
+                          { conditional: true as const },
+                        ),
                       ),
                       Match.orElse(() =>
                         PlanAction.Update({
@@ -648,6 +685,7 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
     });
 
     return {
+      requiresReplacement,
       createOrUpdateBatches,
       deleteBatches,
       destroyBatches,

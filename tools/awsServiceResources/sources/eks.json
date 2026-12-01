@@ -1,0 +1,9 @@
+{
+  "serviceName": "EKS",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/eks/service/2017-11-01/eks-2017-11-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "902db9b19c620b6bf1e314767cd72700df17237aecf0f48e28ed7b3212295ac6",
+    "serviceId": "com.amazonaws.eks#AWSWesleyFrontend"
+  }
+}

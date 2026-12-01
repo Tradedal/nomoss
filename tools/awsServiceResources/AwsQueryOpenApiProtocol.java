@@ -1,52 +1,111 @@
-import java.util.ArrayDeque;
-import java.util.HashSet;
 import java.util.Optional;
-import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
+import java.util.Set;
+import software.amazon.smithy.jsonschema.Schema;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.OperationIndex;
 import software.amazon.smithy.model.node.ArrayNode;
-import software.amazon.smithy.model.node.Node;
-import software.amazon.smithy.model.node.ObjectNode;
-import software.amazon.smithy.model.shapes.CollectionShape;
-import software.amazon.smithy.model.shapes.MapShape;
 import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
-import software.amazon.smithy.model.shapes.Shape;
-import software.amazon.smithy.model.shapes.ShapeId;
+import software.amazon.smithy.model.shapes.ShapeType;
 import software.amazon.smithy.model.shapes.StructureShape;
 import software.amazon.smithy.model.traits.Trait;
 import software.amazon.smithy.model.traits.UnitTypeTrait;
+import software.amazon.smithy.model.traits.XmlNameTrait;
 import software.amazon.smithy.openapi.fromsmithy.Context;
 import software.amazon.smithy.openapi.fromsmithy.OpenApiProtocol;
 import software.amazon.smithy.openapi.model.MediaTypeObject;
 import software.amazon.smithy.openapi.model.OperationObject;
+import software.amazon.smithy.openapi.model.RequestBodyObject;
 import software.amazon.smithy.openapi.model.ResponseObject;
 
 /**
- * The AwsQueryOpenApiProtocol class preserves the member names and XML
- * traits that the generated client needs to encode forms and read replies.
+ * The AwsQueryOpenApiProtocol class keeps Smithy member names in the schema
+ * callers use. A generated client can then apply the service's form rules
+ * and send different keys for the same modeled input.
  *
- * See refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst
+ * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Query key resolution)"
+ * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)"
  */
-public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTrait> {
-  @Override
-  public Class<AwsQueryTrait> getProtocolType() {
-    return AwsQueryTrait.class;
+public final class AwsQueryOpenApiProtocol<P extends Trait> implements OpenApiProtocol<P> {
+  private final Class<P> protocolType;
+  private final boolean describeSimpleForm;
+
+  /**
+   * The AwsQueryOpenApiProtocol constructor accepts the exact trait that
+   * Smithy will match. Enable describeSimpleForm only when the modeled
+   * scalar names can describe the actual request fields. EC2 Query can
+   * rename even a scalar field, so its registration disables this option.
+   *
+   * @see OpenApiProtocol#getProtocolType
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)"
+   */
+  public AwsQueryOpenApiProtocol(Class<P> protocolType, boolean describeSimpleForm) {
+    this.protocolType = protocolType;
+    this.describeSimpleForm = describeSimpleForm;
   }
 
+  /**
+   * The FORM_PROPERTY_TYPES set covers values the converter can describe
+   * with their original scalar schema. Other Query values can require a
+   * different wire representation, such as Base64 for a blob.
+   */
+  private static final Set<ShapeType> FORM_PROPERTY_TYPES = Set.of(
+      ShapeType.STRING,
+      ShapeType.ENUM,
+      ShapeType.BOOLEAN,
+      ShapeType.BYTE,
+      ShapeType.SHORT,
+      ShapeType.INTEGER,
+      ShapeType.LONG,
+      ShapeType.INT_ENUM);
+
+  /**
+   * The getProtocolType method supplies the trait class Smithy compares
+   * against the service protocol. A match requires the exact trait class.
+   *
+   * @see OpenApiProtocol#getProtocolType
+   */
   @Override
-  public String getOperationMethod(Context<AwsQueryTrait> context, OperationShape operation) {
+  public Class<P> getProtocolType() {
+    return protocolType;
+  }
+
+  /**
+   * The getOperationMethod method gives the converter a POST binding even
+   * when the Query operation has no HTTP trait. The form body identifies
+   * the operation by its Action value.
+   *
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-query-serialization.rst.template (Request serialization)"
+   */
+  @Override
+  public String getOperationMethod(Context<P> context, OperationShape operation) {
     return "POST";
   }
 
+  /**
+   * The getOperationUri method supplies the shared service root. A client
+   * sends each action to that path even when the operation has no URI trait.
+   *
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-query-serialization.rst.template (Request serialization)"
+   */
   @Override
-  public String getOperationUri(Context<AwsQueryTrait> context, OperationShape operation) {
+  public String getOperationUri(Context<P> context, OperationShape operation) {
     return "/";
   }
 
+  /**
+   * The createOperation method lets the generator tell whether an XML reply
+   * carries a modeled result. If Smithy declares a {@code Unit} output, the
+   * generated client checks for the operation's response element and returns
+   * no value.
+   *
+   * @see OpenApiProtocol#createOperation
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Response serialization)"
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Response serialization)"
+   */
   @Override
   public Optional<Operation> createOperation(
-      Context<AwsQueryTrait> context, OperationShape operation) {
+      Context<P> context, OperationShape operation) {
     Model model = context.getModel();
     StructureShape input = model.expectShape(operation.getInputShape(), StructureShape.class);
     var output = operation.getOutputShape();
@@ -56,14 +115,7 @@ public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTr
             .map(error -> context.createRef(error).toNode())
             .collect(ArrayNode.collect());
 
-    var wire =
-        Node.objectNodeBuilder()
-            .withMember("input", input.getId().toString())
-            .withMember("output", output.toString())
-            .withMember("shapes", wireShapes(model, input.getId(), output))
-            .build();
-
-    var success = ResponseObject.builder().description("Successful AWS Query response");
+    var success = ResponseObject.builder().description("Successful Query response");
 
     Optional.of(output)
         .filter(id -> !id.equals(UnitTypeTrait.UNIT))
@@ -71,111 +123,62 @@ public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTr
         .map(schema -> MediaTypeObject.builder().schema(schema).build())
         .ifPresent(content -> success.putContent("text/xml", content));
 
-    var tokens =
-        input.members().stream()
-            .filter(member -> member.hasTrait("smithy.api#idempotencyToken"))
-            .map(MemberShape::getMemberName)
-            .map(Node::from)
-            .collect(ArrayNode.collect());
-
-    var pagination =
-        operation.findTrait("smithy.api#paginated").map(Trait::toNode).orElse(Node.objectNode());
-    var waiters =
-        operation.findTrait("smithy.waiters#waitable").map(Trait::toNode).orElse(Node.objectNode());
-
-    // The runtime uses Smithy's marker names and wait conditions after it
-    // decodes the XML result. Keep those traits beside the wire schema.
-    // See refs/smithy/docs/source-2.0/spec/behavior-traits.rst (paginated and waitable).
+    var inputSchema = AwsJsonOpenApiExtension.operationInputRef(context, operation);
     var projected =
         OperationObject.builder()
             .operationId(operation.getId().getName())
             .putResponse("200", success.build())
-            .putExtension("x-aws-input", context.createRef(input).toNode())
-            .putExtension("x-aws-errors", errors)
-            .putExtension("x-aws-query", wire)
-            .putExtension("x-aws-idempotency-tokens", tokens)
-            .putExtension("x-aws-pagination", pagination)
-            .putExtension("x-aws-waiters", waiters);
+            .putExtension("x-aws-input", inputSchema.toNode())
+            .putExtension("x-aws-errors", errors);
 
-    return Optional.of(Operation.create("POST", "/", projected));
+    if (describeSimpleForm) {
+      formBody(model, input, inputSchema).ifPresent(projected::requestBody);
+    }
+
+    return Optional.of(Operation.create(
+        getOperationMethod(context, operation), getOperationUri(context, operation), projected));
   }
 
   /**
-   * The wireShapes method records each reachable Smithy shape once. A member
-   * refers to its target by shape ID, including when the model is recursive.
+   * The formBody method lets OpenAPI readers use the input schema as a form
+   * when the input has members and each member maps to one field with its
+   * modeled name and type. When this method leaves the form out, the
+   * generator can build it from the operation's full input schema.
    *
-   * See refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst
-   * (Query key resolution and XML shape serialization).
+   * @see "AWS Query protocol, x-www-form-urlencoded shape serialization"
    */
-  private static ObjectNode wireShapes(Model model, ShapeId input, ShapeId output) {
-    var pending = new ArrayDeque<ShapeId>();
-    var seen = new HashSet<ShapeId>();
-    var shapes = Node.objectNodeBuilder();
-
-    pending.add(input);
-    pending.add(output);
-
-    while (!pending.isEmpty()) {
-      var id = pending.removeFirst();
-      if (seen.add(id)) {
-        var shape = model.expectShape(id);
-        shapes.withMember(id.toString(), wireShape(shape));
-        shape.members().forEach(member -> pending.add(member.getTarget()));
-      }
+  private static Optional<RequestBodyObject> formBody(
+      Model model, StructureShape input, Schema inputSchema) {
+    var members = input.members();
+    if (members.isEmpty()) {
+      return Optional.empty();
     }
 
-    return shapes.build();
+    var canUseModeledSchema = members.stream().allMatch(member -> isFormProperty(model, member));
+    if (!canUseModeledSchema) {
+      return Optional.empty();
+    }
+
+    var content = MediaTypeObject.builder().schema(inputSchema).build();
+    return Optional.of(RequestBodyObject.builder()
+        .required(true)
+        .putContent("application/x-www-form-urlencoded", content)
+        .build());
   }
 
   /**
-   * The wireShape method identifies how the client must interpret a
-   * member's value. A shape outside the supported protocol fails generation
-   * rather than producing a client that sends the wrong wire value.
+   * The isFormProperty method checks whether an OpenAPI property can describe
+   * one field as AWS receives it. AWS Query uses {@code xmlName} to replace
+   * a member's key and gives each item in a list a numbered key.
+   *
+   * @see "AWS Query protocol, Query key resolution"
+   * @see "AWS Query protocol, x-www-form-urlencoded shape serialization"
    */
-  private static ObjectNode wireShape(Shape shape) {
-    if (shape.getId().equals(UnitTypeTrait.UNIT)) {
-      return Node.objectNode().withMember("type", "unit");
+  private static boolean isFormProperty(Model model, MemberShape member) {
+    if (member.hasTrait(XmlNameTrait.ID)) {
+      return false;
     }
 
-    var wire = Node.objectNodeBuilder();
-    switch (shape.getType()) {
-      case STRING, ENUM, BLOB -> wire.withMember("type", "string");
-      case BYTE, SHORT, INTEGER, LONG, FLOAT, DOUBLE, INT_ENUM -> wire.withMember("type", "number");
-      case BOOLEAN -> wire.withMember("type", "boolean");
-      case TIMESTAMP -> {
-        wire.withMember("type", "timestamp");
-        shape.findTrait("smithy.api#timestampFormat")
-            .ifPresent(trait -> wire.withMember("timestampFormat", trait.toNode()));
-      }
-      case STRUCTURE, UNION -> {
-        var members = Node.objectNodeBuilder();
-        shape.members().forEach(member -> members.withMember(member.getMemberName(), wireMember(member)));
-        wire.withMember("type", "structure").withMember("members", members.build());
-      }
-      case LIST, SET -> wire.withMember("type", "list")
-          .withMember("member", wireMember(((CollectionShape) shape).getMember()));
-      case MAP -> {
-        var map = (MapShape) shape;
-        wire.withMember("type", "map")
-            .withMember("key", wireMember(map.getKey()))
-            .withMember("value", wireMember(map.getValue()));
-      }
-      default -> throw new IllegalArgumentException("Unsupported AWS Query shape: " + shape.getId());
-    }
-
-    return wire.build();
-  }
-
-  /**
-   * The wireMember method keeps XML traits on the member that declares
-   * them. Two members that target the same shape can use different names.
-   */
-  private static ObjectNode wireMember(MemberShape member) {
-    return Node.objectNode()
-        .withMember("target", member.getTarget().toString())
-        .withOptionalMember("xmlName", member.findTrait("smithy.api#xmlName"))
-        .withOptionalMember("timestampFormat", member.findTrait("smithy.api#timestampFormat"))
-        .withOptionalMember("flattened", member.findTrait("smithy.api#xmlFlattened").map(trait -> Node.from(true)))
-        .withOptionalMember("attribute", member.findTrait("smithy.api#xmlAttribute").map(trait -> Node.from(true)));
+    return FORM_PROPERTY_TYPES.contains(model.expectShape(member.getTarget()).getType());
   }
 }

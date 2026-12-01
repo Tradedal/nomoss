@@ -75,7 +75,7 @@ const TracingConfig = Schema.Struct({
 
 interface VpcConfig {
   readonly Ipv6AllowedForDualStack?: boolean;
-  readonly SecurityGroupIds?: ReadonlyArray<
+  readonly SecurityGroupIds?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -83,7 +83,7 @@ interface VpcConfig {
       }>
     | string
   >;
-  readonly SubnetIds?: ReadonlyArray<
+  readonly SubnetIds?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "ec2";
@@ -341,6 +341,13 @@ const FileSystemConfig = Schema.Struct({
   identifier: "FileSystemConfig",
 });
 
+type ResourceInputAlternatives = "Image" | "Zip";
+
+const ResourceInputAlternatives = Schema.Literals(["Image", "Zip"]).annotate({
+  description:
+    "The type of deployment package. Set to ``Image`` for container image and set ``Zip`` for .zip file archive.",
+});
+
 interface TenancyConfig {
   readonly TenantIsolationMode: "PER_TENANT";
 }
@@ -392,10 +399,21 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems = Schema.Array(Tag)
+  .annotate({
+    description:
+      "A list of [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to apply to the function.\n  You must have the ``lambda:TagResource``, ``lambda:UntagResource``, and ``lambda:ListTags`` permissions for your [principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) to manage the CFN stack. If you don't have these permissions, there might be unexpected behavior with stack-level tags propagating to the resource during resource creation and update.",
+  })
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface ImageConfig {
   readonly WorkingDirectory?: string;
-  readonly Command?: ReadonlyArray<string>;
-  readonly EntryPoint?: ReadonlyArray<string>;
+  readonly Command?: globalThis.ReadonlyArray<string>;
+  readonly EntryPoint?: globalThis.ReadonlyArray<string>;
 }
 
 const ImageConfig = Schema.Struct({
@@ -586,6 +604,26 @@ const LambdaManagedInstancesCapacityProviderConfig = Schema.Struct({
   identifier: "LambdaManagedInstancesCapacityProviderConfig",
 });
 
+interface CapacityProviderConfig {
+  readonly LambdaManagedInstancesCapacityProviderConfig: LambdaManagedInstancesCapacityProviderConfig;
+}
+
+const CapacityProviderConfig = Schema.Struct({
+  LambdaManagedInstancesCapacityProviderConfig:
+    LambdaManagedInstancesCapacityProviderConfig,
+}).annotate({
+  description:
+    "Configuration for the capacity provider that manages compute resources for Lambda functions.",
+  identifier: "CapacityProviderConfig",
+});
+
+type ResourceInputAlternatives_1 = "COPY" | "REFERENCE";
+
+const ResourceInputAlternatives_1 = Schema.Literals([
+  "COPY",
+  "REFERENCE",
+]).annotate({ description: "" });
+
 interface Code {
   readonly SourceKMSKeyArn?: string;
   readonly S3ObjectVersion?: string;
@@ -598,7 +636,7 @@ interface Code {
     | string;
   readonly ZipFile?: string;
   readonly S3Key?: string;
-  readonly S3ObjectStorageMode?: "COPY" | "REFERENCE";
+  readonly S3ObjectStorageMode?: ResourceInputAlternatives_1;
   readonly ImageUri?: string;
 }
 
@@ -700,9 +738,7 @@ const Code = Schema.Struct({
         }),
       ),
   ),
-  S3ObjectStorageMode: Schema.optionalKey(
-    Schema.Literals(["COPY", "REFERENCE"]).annotate({ description: "" }),
-  ),
+  S3ObjectStorageMode: Schema.optionalKey(ResourceInputAlternatives_1),
   ImageUri: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -715,15 +751,47 @@ const Code = Schema.Struct({
   identifier: "Code",
 });
 
+type ResourceInputAlternatives_2 = "Text" | "JSON";
+
+const ResourceInputAlternatives_2 = Schema.Literals(["Text", "JSON"]).annotate({
+  description:
+    "The format in which Lambda sends your function's application and system logs to CloudWatch. Select between plain text and structured JSON.",
+});
+
+type ResourceInputAlternatives_3 =
+  | "TRACE"
+  | "DEBUG"
+  | "INFO"
+  | "WARN"
+  | "ERROR"
+  | "FATAL";
+
+const ResourceInputAlternatives_3 = Schema.Literals([
+  "TRACE",
+  "DEBUG",
+  "INFO",
+  "WARN",
+  "ERROR",
+  "FATAL",
+]).annotate({
+  description:
+    "Set this property to filter the application logs for your function that Lambda sends to CloudWatch. Lambda only sends application logs at the selected level of detail and lower, where ``TRACE`` is the highest level and ``FATAL`` is the lowest.",
+});
+
+type ResourceInputAlternatives_4 = "DEBUG" | "INFO" | "WARN";
+
+const ResourceInputAlternatives_4 = Schema.Literals([
+  "DEBUG",
+  "INFO",
+  "WARN",
+]).annotate({
+  description:
+    "Set this property to filter the system logs for your function that Lambda sends to CloudWatch. Lambda only sends system logs at the selected level of detail and lower, where ``DEBUG`` is the highest level and ``WARN`` is the lowest.",
+});
+
 interface LoggingConfig {
-  readonly LogFormat?: "Text" | "JSON";
-  readonly ApplicationLogLevel?:
-    | "TRACE"
-    | "DEBUG"
-    | "INFO"
-    | "WARN"
-    | "ERROR"
-    | "FATAL";
+  readonly LogFormat?: ResourceInputAlternatives_2;
+  readonly ApplicationLogLevel?: ResourceInputAlternatives_3;
   readonly LogGroup?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -731,29 +799,12 @@ interface LoggingConfig {
         readonly resource: "loggroup";
       }>
     | string;
-  readonly SystemLogLevel?: "DEBUG" | "INFO" | "WARN";
+  readonly SystemLogLevel?: ResourceInputAlternatives_4;
 }
 
 const LoggingConfig = Schema.Struct({
-  LogFormat: Schema.optionalKey(
-    Schema.Literals(["Text", "JSON"]).annotate({
-      description:
-        "The format in which Lambda sends your function's application and system logs to CloudWatch. Select between plain text and structured JSON.",
-    }),
-  ),
-  ApplicationLogLevel: Schema.optionalKey(
-    Schema.Literals([
-      "TRACE",
-      "DEBUG",
-      "INFO",
-      "WARN",
-      "ERROR",
-      "FATAL",
-    ]).annotate({
-      description:
-        "Set this property to filter the application logs for your function that Lambda sends to CloudWatch. Lambda only sends application logs at the selected level of detail and lower, where ``TRACE`` is the highest level and ``FATAL`` is the lowest.",
-    }),
-  ),
+  LogFormat: Schema.optionalKey(ResourceInputAlternatives_2),
+  ApplicationLogLevel: Schema.optionalKey(ResourceInputAlternatives_3),
   LogGroup: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -797,12 +848,7 @@ const LoggingConfig = Schema.Struct({
         ),
     ]),
   ),
-  SystemLogLevel: Schema.optionalKey(
-    Schema.Literals(["DEBUG", "INFO", "WARN"]).annotate({
-      description:
-        "Set this property to filter the system logs for your function that Lambda sends to CloudWatch. Lambda only sends system logs at the selected level of detail and lower, where ``DEBUG`` is the highest level and ``WARN`` is the lowest.",
-    }),
-  ),
+  SystemLogLevel: Schema.optionalKey(ResourceInputAlternatives_4),
 }).annotate({
   description: "The function's Amazon CloudWatch Logs configuration settings.",
   identifier: "LoggingConfig",
@@ -868,6 +914,27 @@ const EphemeralStorage = Schema.Struct({
   identifier: "EphemeralStorage",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<"x86_64" | "arm64">;
+
+const ResourceInputItems_1 = Schema.Array(Schema.Literals(["x86_64", "arm64"]))
+  .annotate({
+    description:
+      "The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is ``x86_64``.",
+  })
+  .check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+  .check(
+    Schema.isMaxLength(1).annotate({
+      expected: "a value with a length of at most 1",
+    }),
+  )
+  .check(
+    Schema.isUnique().annotate({ expected: "an array with unique items" }),
+  );
+
 interface SnapStartResponse {
   readonly OptimizationStatus?: "On" | "Off";
   readonly ApplyOn?: "PublishedVersions" | "None";
@@ -894,8 +961,8 @@ const SnapStartResponse = Schema.Struct({
 
 interface VpcConfig_1 {
   readonly Ipv6AllowedForDualStack?: boolean;
-  readonly SecurityGroupIds?: ReadonlyArray<string>;
-  readonly SubnetIds?: ReadonlyArray<string>;
+  readonly SecurityGroupIds?: globalThis.ReadonlyArray<string>;
+  readonly SubnetIds?: globalThis.ReadonlyArray<string>;
 }
 
 const VpcConfig_1 = Schema.Struct({
@@ -1010,7 +1077,7 @@ interface Code_1 {
   readonly S3Bucket?: string;
   readonly ZipFile?: string;
   readonly S3Key?: string;
-  readonly S3ObjectStorageMode?: "COPY" | "REFERENCE";
+  readonly S3ObjectStorageMode?: ResourceInputAlternatives_1;
   readonly ImageUri?: string;
 }
 
@@ -1092,9 +1159,7 @@ const Code_1 = Schema.Struct({
         }),
       ),
   ),
-  S3ObjectStorageMode: Schema.optionalKey(
-    Schema.Literals(["COPY", "REFERENCE"]).annotate({ description: "" }),
-  ),
+  S3ObjectStorageMode: Schema.optionalKey(ResourceInputAlternatives_1),
   ImageUri: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1108,38 +1173,15 @@ const Code_1 = Schema.Struct({
 });
 
 interface LoggingConfig_1 {
-  readonly LogFormat?: "Text" | "JSON";
-  readonly ApplicationLogLevel?:
-    | "TRACE"
-    | "DEBUG"
-    | "INFO"
-    | "WARN"
-    | "ERROR"
-    | "FATAL";
+  readonly LogFormat?: ResourceInputAlternatives_2;
+  readonly ApplicationLogLevel?: ResourceInputAlternatives_3;
   readonly LogGroup?: string;
-  readonly SystemLogLevel?: "DEBUG" | "INFO" | "WARN";
+  readonly SystemLogLevel?: ResourceInputAlternatives_4;
 }
 
 const LoggingConfig_1 = Schema.Struct({
-  LogFormat: Schema.optionalKey(
-    Schema.Literals(["Text", "JSON"]).annotate({
-      description:
-        "The format in which Lambda sends your function's application and system logs to CloudWatch. Select between plain text and structured JSON.",
-    }),
-  ),
-  ApplicationLogLevel: Schema.optionalKey(
-    Schema.Literals([
-      "TRACE",
-      "DEBUG",
-      "INFO",
-      "WARN",
-      "ERROR",
-      "FATAL",
-    ]).annotate({
-      description:
-        "Set this property to filter the application logs for your function that Lambda sends to CloudWatch. Lambda only sends application logs at the selected level of detail and lower, where ``TRACE`` is the highest level and ``FATAL`` is the lowest.",
-    }),
-  ),
+  LogFormat: Schema.optionalKey(ResourceInputAlternatives_2),
+  ApplicationLogLevel: Schema.optionalKey(ResourceInputAlternatives_3),
   LogGroup: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1163,28 +1205,10 @@ const LoggingConfig_1 = Schema.Struct({
         }),
       ),
   ),
-  SystemLogLevel: Schema.optionalKey(
-    Schema.Literals(["DEBUG", "INFO", "WARN"]).annotate({
-      description:
-        "Set this property to filter the system logs for your function that Lambda sends to CloudWatch. Lambda only sends system logs at the selected level of detail and lower, where ``DEBUG`` is the highest level and ``WARN`` is the lowest.",
-    }),
-  ),
+  SystemLogLevel: Schema.optionalKey(ResourceInputAlternatives_4),
 }).annotate({
   description: "The function's Amazon CloudWatch Logs configuration settings.",
   identifier: "LoggingConfig_1",
-});
-
-interface CapacityProviderConfig {
-  readonly LambdaManagedInstancesCapacityProviderConfig: LambdaManagedInstancesCapacityProviderConfig;
-}
-
-const CapacityProviderConfig = Schema.Struct({
-  LambdaManagedInstancesCapacityProviderConfig:
-    LambdaManagedInstancesCapacityProviderConfig,
-}).annotate({
-  description:
-    "Configuration for the capacity provider that manages compute resources for Lambda functions.",
-  identifier: "CapacityProviderConfig",
 });
 
 export interface AWSFunctionProps {
@@ -1196,7 +1220,7 @@ export interface AWSFunctionProps {
   readonly DurableConfig?: DurableConfig;
   readonly ReservedConcurrentExecutions?: number;
   readonly SnapStart?: SnapStart;
-  readonly FileSystemConfigs?: ReadonlyArray<FileSystemConfig>;
+  readonly FileSystemConfigs?: globalThis.ReadonlyArray<FileSystemConfig>;
   readonly FunctionName?: string;
   readonly Runtime?: string;
   readonly KmsKeyArn?:
@@ -1207,7 +1231,7 @@ export interface AWSFunctionProps {
       }>
     | string;
   readonly PublishToLatestPublished?: boolean;
-  readonly PackageType?: "Image" | "Zip";
+  readonly PackageType?: ResourceInputAlternatives;
   readonly CodeSigningConfigArn?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -1215,7 +1239,7 @@ export interface AWSFunctionProps {
         readonly resource: "codesigningconfig";
       }>
     | string;
-  readonly Layers?: ReadonlyArray<
+  readonly Layers?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "lambda";
@@ -1224,7 +1248,7 @@ export interface AWSFunctionProps {
     | string
   >;
   readonly TenancyConfig?: TenancyConfig;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly ImageConfig?: ImageConfig;
   readonly MemorySize?: number;
   readonly DeadLetterConfig?: DeadLetterConfig;
@@ -1243,7 +1267,7 @@ export interface AWSFunctionProps {
   readonly RecursiveLoop?: RecursiveLoop;
   readonly Environment?: Environment;
   readonly EphemeralStorage?: EphemeralStorage;
-  readonly Architectures?: ReadonlyArray<"x86_64" | "arm64">;
+  readonly Architectures?: ResourceInputItems_1;
 }
 
 export const AWSFunctionResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -1355,12 +1379,7 @@ export const AWSFunctionPropsSchema = annotateResourceSchema(
     PublishToLatestPublished: Schema.optionalKey(
       Schema.Boolean.annotate({ description: "" }),
     ),
-    PackageType: Schema.optionalKey(
-      Schema.Literals(["Image", "Zip"]).annotate({
-        description:
-          "The type of deployment package. Set to ``Image`` for container image and set ``Zip`` for .zip file archive.",
-      }),
-    ),
+    PackageType: Schema.optionalKey(ResourceInputAlternatives),
     CodeSigningConfigArn: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -1426,18 +1445,7 @@ export const AWSFunctionPropsSchema = annotateResourceSchema(
       }),
     ),
     TenancyConfig: Schema.optionalKey(TenancyConfig),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag)
-        .annotate({
-          description:
-            "A list of [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to apply to the function.\n  You must have the ``lambda:TagResource``, ``lambda:UntagResource``, and ``lambda:ListTags`` permissions for your [principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) to manage the CFN stack. If you don't have these permissions, there might be unexpected behavior with stack-level tags propagating to the resource during resource creation and update.",
-        })
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems),
     ImageConfig: Schema.optionalKey(ImageConfig),
     MemorySize: Schema.optionalKey(
       Schema.Number.annotate({
@@ -1514,28 +1522,7 @@ export const AWSFunctionPropsSchema = annotateResourceSchema(
     RecursiveLoop: Schema.optionalKey(RecursiveLoop),
     Environment: Schema.optionalKey(Environment),
     EphemeralStorage: Schema.optionalKey(EphemeralStorage),
-    Architectures: Schema.optionalKey(
-      Schema.Array(Schema.Literals(["x86_64", "arm64"]))
-        .annotate({
-          description:
-            "The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is ``x86_64``.",
-        })
-        .check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        )
-        .check(
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
-        )
-        .check(
-          Schema.isUnique().annotate({
-            expected: "an array with unique items",
-          }),
-        ),
-    ),
+    Architectures: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSFunctionResourceSchema,
 );
@@ -1570,16 +1557,16 @@ export interface AWSFunctionRequest {
   readonly DurableConfig?: DurableConfig;
   readonly ReservedConcurrentExecutions?: number;
   readonly SnapStart?: SnapStart;
-  readonly FileSystemConfigs?: ReadonlyArray<FileSystemConfig_1>;
+  readonly FileSystemConfigs?: globalThis.ReadonlyArray<FileSystemConfig_1>;
   readonly FunctionName?: string;
   readonly Runtime?: string;
   readonly KmsKeyArn?: string;
   readonly PublishToLatestPublished?: boolean;
-  readonly PackageType?: "Image" | "Zip";
+  readonly PackageType?: ResourceInputAlternatives;
   readonly CodeSigningConfigArn?: string;
-  readonly Layers?: ReadonlyArray<string>;
+  readonly Layers?: globalThis.ReadonlyArray<string>;
   readonly TenancyConfig?: TenancyConfig;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems;
   readonly ImageConfig?: ImageConfig;
   readonly MemorySize?: number;
   readonly DeadLetterConfig?: DeadLetterConfig_1;
@@ -1592,7 +1579,7 @@ export interface AWSFunctionRequest {
   readonly RecursiveLoop?: RecursiveLoop;
   readonly Environment?: Environment;
   readonly EphemeralStorage?: EphemeralStorage;
-  readonly Architectures?: ReadonlyArray<"x86_64" | "arm64">;
+  readonly Architectures?: ResourceInputItems_1;
 }
 
 export const AWSFunctionRequestSchema = Schema.Struct({
@@ -1670,12 +1657,7 @@ export const AWSFunctionRequestSchema = Schema.Struct({
   PublishToLatestPublished: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
   ),
-  PackageType: Schema.optionalKey(
-    Schema.Literals(["Image", "Zip"]).annotate({
-      description:
-        "The type of deployment package. Set to ``Image`` for container image and set ``Zip`` for .zip file archive.",
-    }),
-  ),
+  PackageType: Schema.optionalKey(ResourceInputAlternatives),
   CodeSigningConfigArn: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -1699,16 +1681,7 @@ export const AWSFunctionRequestSchema = Schema.Struct({
     }),
   ),
   TenancyConfig: Schema.optionalKey(TenancyConfig),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag)
-      .annotate({
-        description:
-          "A list of [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to apply to the function.\n  You must have the ``lambda:TagResource``, ``lambda:UntagResource``, and ``lambda:ListTags`` permissions for your [principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) to manage the CFN stack. If you don't have these permissions, there might be unexpected behavior with stack-level tags propagating to the resource during resource creation and update.",
-      })
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems),
   ImageConfig: Schema.optionalKey(ImageConfig),
   MemorySize: Schema.optionalKey(
     Schema.Number.annotate({
@@ -1765,26 +1738,7 @@ export const AWSFunctionRequestSchema = Schema.Struct({
   RecursiveLoop: Schema.optionalKey(RecursiveLoop),
   Environment: Schema.optionalKey(Environment),
   EphemeralStorage: Schema.optionalKey(EphemeralStorage),
-  Architectures: Schema.optionalKey(
-    Schema.Array(Schema.Literals(["x86_64", "arm64"]))
-      .annotate({
-        description:
-          "The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is ``x86_64``.",
-      })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      )
-      .check(
-        Schema.isUnique().annotate({ expected: "an array with unique items" }),
-      ),
-  ),
+  Architectures: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**

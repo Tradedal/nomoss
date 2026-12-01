@@ -40,6 +40,13 @@ const Policy = Schema.Struct({
   identifier: "Policy",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Policy>;
+
+const ResourceInputItems = Schema.Array(Policy).annotate({
+  description:
+    "Adds or updates an inline policy document that is embedded in the specified IAM user. To view AWS::IAM::User snippets, see [Declaring an User Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-user).\n  The name of each policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a user, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
+});
+
 interface LoginProfile {
   readonly PasswordResetRequired?: boolean;
   readonly Password: string;
@@ -79,9 +86,16 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_1 = Schema.Array(Tag).annotate({
+  description:
+    "A list of tags that you want to attach to the new user. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.\n  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.",
+});
+
 export interface AWSUserProps {
   readonly Path?: string;
-  readonly ManagedPolicyArns?: ReadonlyArray<
+  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "iam";
@@ -89,9 +103,9 @@ export interface AWSUserProps {
       }>
     | string
   >;
-  readonly Policies?: ReadonlyArray<Policy>;
+  readonly Policies?: ResourceInputItems;
   readonly UserName?: string;
-  readonly Groups?: ReadonlyArray<
+  readonly Groups?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "iam";
@@ -100,7 +114,7 @@ export interface AWSUserProps {
     | string
   >;
   readonly LoginProfile?: LoginProfile;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
   readonly PermissionsBoundary?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -165,12 +179,7 @@ export const AWSUserPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    Policies: Schema.optionalKey(
-      Schema.Array(Policy).annotate({
-        description:
-          "Adds or updates an inline policy document that is embedded in the specified IAM user. To view AWS::IAM::User snippets, see [Declaring an User Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-user).\n  The name of each policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a user, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
-      }),
-    ),
+    Policies: Schema.optionalKey(ResourceInputItems),
     UserName: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -205,12 +214,7 @@ export const AWSUserPropsSchema = annotateResourceSchema(
       }),
     ),
     LoginProfile: Schema.optionalKey(LoginProfile),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "A list of tags that you want to attach to the new user. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.\n  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_1),
     PermissionsBoundary: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -258,12 +262,12 @@ export const AWSUserOutputsSchema = Schema.Struct({
 
 export interface AWSUserRequest {
   readonly Path?: string;
-  readonly ManagedPolicyArns?: ReadonlyArray<string>;
-  readonly Policies?: ReadonlyArray<Policy>;
+  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<string>;
+  readonly Policies?: ResourceInputItems;
   readonly UserName?: string;
-  readonly Groups?: ReadonlyArray<string>;
+  readonly Groups?: globalThis.ReadonlyArray<string>;
   readonly LoginProfile?: LoginProfile;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
   readonly PermissionsBoundary?: string;
 }
 
@@ -284,12 +288,7 @@ export const AWSUserRequestSchema = Schema.Struct({
         Schema.isUnique().annotate({ expected: "an array with unique items" }),
       ),
   ),
-  Policies: Schema.optionalKey(
-    Schema.Array(Policy).annotate({
-      description:
-        "Adds or updates an inline policy document that is embedded in the specified IAM user. To view AWS::IAM::User snippets, see [Declaring an User Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-user).\n  The name of each policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a user, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
-    }),
-  ),
+  Policies: Schema.optionalKey(ResourceInputItems),
   UserName: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -302,12 +301,7 @@ export const AWSUserRequestSchema = Schema.Struct({
     }),
   ),
   LoginProfile: Schema.optionalKey(LoginProfile),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "A list of tags that you want to attach to the new user. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.\n  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_1),
   PermissionsBoundary: Schema.optionalKey(
     Schema.String.annotate({
       description:

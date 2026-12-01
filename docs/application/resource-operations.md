@@ -28,11 +28,13 @@ Product and BillingPortalConfiguration use a hint to select POST with active: fa
 
 ## Replace a resource
 
-The plan identifies changes that require replacement and orders ordinary creation and removal according to the resource policy. Nomoss records each completed step. Recovery can then skip a successful creation and retain ownership of both objects until removal succeeds. Dependent requests use the successor's identity, and the resource's retention contract governs its outputs.
+The plan identifies changes that require replacement. When the strategy creates the successor first, the stack confirms it and uses its identity in dependent requests. After those requests complete, the stack removes the replaced instances in reverse dependency order. A failed dependent request leaves the predecessors owned for recovery.
+
+When an earlier action can change an immutable input through a reference, the plan shows that replacement may be required. Apply compares the resolved input with its saved value. If the immutable input is unchanged, the stack can apply changes to mutable properties on the existing instance.
 
 Where the provider leaves replacement behavior unspecified, hints identify the triggering properties and execution order. The reviewed plan shows that order. Price releases its lookup key when it retires the previous price, then creates its successor. Webhook rotation creates the successor first.
 
-Each owned instance has its own lifecycle record and protected outputs. A completed removal remains on record until the operation finishes so a retry can skip it. Teardown during an unfinished operation removes every instance the stack still owns. Applied outputs remain available until Nomoss commits the successor.
+Each owned instance has its own lifecycle record and protected outputs. A completed removal remains on record until the operation finishes so a retry can skip it. When the provider confirms that it rejected a create request before creating anything, the stack can release that attempt and accept a corrected declaration. If the outcome is uncertain or the stack has saved a provider identity, it retains the record for retry or teardown.
 
 ## Validate and execute generated operations
 

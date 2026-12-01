@@ -1,0 +1,27 @@
+{
+  "serviceName": "StorageGateway",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "f9ef5fbb6f41ea6f18c4366b22004c9445c9de8fed15916eeb34067cb2ad14c6",
+    "serviceId": "com.amazonaws.storagegateway#StorageGateway_20130630",
+    "corrections": [
+      {
+        "id": "storage-gateway-snapshot-id-unicode-pattern",
+        "reason": "The Java pattern requires a complete match with \\A and \\z. The ECMAScript anchors keep that requirement because Effect enables Unicode mode without multiline mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.storagegateway#SnapshotId", "traits", "smithy.api#pattern"],
+        "expected": "^\\Asnap-([0-9A-Fa-f]{8}|[0-9A-Fa-f]{17})\\z$",
+        "value": "^snap-([0-9A-Fa-f]{8}|[0-9A-Fa-f]{17})$"
+      },
+      {
+        "id": "storage-gateway-notification-policy-unicode-pattern",
+        "reason": "The policy pattern permits double quotes and ends with a literal closing brace. Use the escapes required by ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.storagegateway#NotificationPolicy", "traits", "smithy.api#pattern"],
+        "expected": "^\\{[\\w\\s:\\{\\}\\[\\]\"]*}$",
+        "value": "^\\{[\\w\\s:\\{\\}\\[\\]\"]*\\}$"
+      }
+    ]
+  }
+}

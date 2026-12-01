@@ -1,8 +1,6 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.Optional;
-import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
 import software.amazon.smithy.build.FileManifest;
@@ -11,6 +9,8 @@ import software.amazon.smithy.model.knowledge.TopDownIndex;
 import software.amazon.smithy.model.loader.ModelAssembler;
 import software.amazon.smithy.model.node.Node;
 import software.amazon.smithy.model.shapes.ServiceShape;
+import software.amazon.smithy.model.shapes.OperationShape;
+import software.amazon.smithy.model.traits.EndpointTrait;
 import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.shapes.ShapeId;
 import software.amazon.smithy.model.transform.ModelTransformer;
@@ -41,23 +41,13 @@ public final class Convert {
     Files.createDirectories(directory);
 
     var names = List.of(args).subList(3, args.length);
-    var requested = Optional.of(names).filter(selection -> !selection.isEmpty());
+    var selectedOperations = resolveOperations(model, service, names);
 
-    var selectedOperations =
-        requested
-            .map(selection -> resolveOperations(model, service, selection))
-            .orElseGet(() -> service.getAllOperations().stream().sorted().toList());
-
-    // A named selection can exclude shapes belonging only to unselected calls.
-    // Unfiltered conversion keeps the service's original set of components.
-    UnaryOperator<Model> project =
-        requested
-            .<UnaryOperator<Model>>map(selection -> ModelTransformer.create()::removeUnreferencedShapes)
-            .orElseGet(UnaryOperator::identity);
+    var routes = AwsJsonOpenApiExtension.compileAddresses(model, service, selectedOperations);
 
     FileManifest output = FileManifest.create(directory);
     for (var operation : selectedOperations) {
-      String document = renderOperation(model, service, operation, project);
+      String document = renderOperation(model, service, operation, routes);
       output.writeFile(operation.getName() + ".json", document);
     }
   }
@@ -70,16 +60,30 @@ public final class Convert {
    * and refs/smithy/smithy-build FileManifest#writeFile.
    */
   private static String renderOperation(
-      Model model, ServiceShape service, ShapeId operation, UnaryOperator<Model> project) {
-    ServiceShape selected =
-        service.toBuilder().clearResources().operations(List.of(operation)).build();
+      Model model, ServiceShape service, ShapeId operation, Node routes) {
+    var selectedBuilder = service.toBuilder().clearResources().operations(List.of(operation))
+        .removeTrait("smithy.rules#endpointRuleSet").removeTrait("smithy.rules#endpointBdd")
+        .removeTrait("smithy.rules#endpointTests");
+    // These modeled names would shadow JavaScript globals in the generated SDK module.
+    for (String name : List.of("Error", "Object")) {
+      ShapeId id = ShapeId.fromParts(service.getId().getNamespace(), name);
+      if (model.getShape(id).isPresent() && !service.getRename().containsKey(id)) {
+        selectedBuilder.putRename(id, name + "Shape");
+      }
+    }
+    ServiceShape selected = selectedBuilder.build();
 
-    Model operationModel = model.toBuilder().addShape(selected).build();
-
-    // An unsupported trait on an unrelated call can fail conversion.
-    // ModelTransformer.removeUnreferencedShapes keeps the shapes the
-    // selected operation depends on.
-    Model projection = project.apply(operationModel);
+    var builder = model.toBuilder().addShape(selected);
+    var operationShape = model.expectShape(operation, OperationShape.class);
+    var prefix = operationShape.getTrait(EndpointTrait.class).map(EndpointTrait::getHostPrefix);
+    // OpenAPI paths omit the host. Keep a literal operation prefix in the
+    // document extension so the client signs the prefixed host.
+    // See refs/smithy/docs/source-2.0/spec/endpoint-traits.rst (Client Behavior).
+    prefix.ifPresent(pattern -> {
+      builder.addShape(operationShape.toBuilder().removeTrait(EndpointTrait.ID).build());
+    });
+    Model projection = builder.build();
+    projection = ModelTransformer.create().removeUnreferencedShapes(projection);
 
     OpenApiConfig config = new OpenApiConfig();
     config.setService(service.getId());
@@ -95,9 +99,13 @@ public final class Convert {
     config.setVersion(OpenApiVersion.VERSION_3_1_0);
     config.setKeepUnusedComponents(true);
 
-    var document = OpenApiConverter.create().config(config).convertToNode(projection);
+    var converted = OpenApiConverter.create().config(config).convertToNode(projection).expectObjectNode();
+    var document = converted.withMember("x-aws-service",
+        converted.expectObjectMember("x-aws-service").withMember("routes", routes));
 
-    return Node.prettyPrintJson(document) + "\n";
+    var result = prefix.map(pattern -> document.expectObjectNode()
+        .withMember("x-aws-host-prefix", pattern.toString())).orElse(document.expectObjectNode());
+    return Node.prettyPrintJson(result) + "\n";
   }
 
   /**
@@ -111,6 +119,10 @@ public final class Convert {
   private static List<ShapeId> resolveOperations(
       Model model, ServiceShape service, List<String> names) {
     var contained = TopDownIndex.of(model).getContainedOperations(service);
+    if (names.isEmpty()) {
+      return contained.stream().map(Shape::getId).sorted().toList();
+    }
+
     var available =
         contained.stream().map(Shape::getId).collect(Collectors.groupingBy(ShapeId::getName));
 

@@ -1,0 +1,19 @@
+{
+  "serviceName": "ECR",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ecr/service/2015-09-21/ecr-2015-09-21.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b92c19ab149a91971550fb3a8ec0ac73c800b9e29c8b0a49dc4352e9515a2aad",
+    "serviceId": "com.amazonaws.ecr#AmazonEC2ContainerRegistry_V20150921",
+    "corrections": [
+      {
+        "id": "ecr-credential-arn-unicode-pattern",
+        "reason": "The secret name contains a literal hyphen. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.ecr#CredentialArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws(-\\w+)*:secretsmanager:[a-zA-Z0-9-:]+:secret:ecr\\-pullthroughcache\\/[a-zA-Z0-9\\/_+=.@-]+$",
+        "value": "^arn:aws(-\\w+)*:secretsmanager:[a-zA-Z0-9-:]+:secret:ecr-pullthroughcache\\/[a-zA-Z0-9\\/_+=.@-]+$"
+      }
+    ]
+  }
+}

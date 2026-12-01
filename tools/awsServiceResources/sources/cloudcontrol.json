@@ -1,0 +1,8 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudcontrol/service/2021-09-30/cloudcontrol-2021-09-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "28bb7a61913fc5b0692160ca26547c57893d5a50198a7b82c7afa3b1c8d836ce",
+    "serviceId": "com.amazonaws.cloudcontrol#CloudApiService"
+  }
+}

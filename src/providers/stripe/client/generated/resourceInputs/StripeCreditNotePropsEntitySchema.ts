@@ -10,72 +10,53 @@ import {
   ResourceReferenceSchema,
 } from "../../../../../core/resource/model.js";
 import { StripeCreditNoteResourceSchema } from "./StripeCreditNotePropsSchema.js";
-import { StripeResourceEntityInputAlternatives_20 } from "./StripeResourceEntityInputAlternatives_20.js";
-import { StripeResourceEntityInputAlternatives_21 } from "./StripeResourceEntityInputAlternatives_21.js";
+import {
+  StripeCreditNotePropsSchemaInputResourceInputAlternatives,
+  StripeCreditNotePropsSchemaInputResourceInputAlternatives_1,
+  StripeCreditNotePropsSchemaInputResourceInputAlternatives_2,
+  StripeCreditNotePropsSchemaInputResourceInputAlternatives_3,
+  StripeCreditNotePropsSchemaInputResourceInputAlternatives_4,
+  StripeCreditNotePropsSchemaInputResourceInputItems,
+  StripeCreditNotePropsSchemaInputResourceInputItems_1,
+  StripeCreditNotePropsSchemaInputResourceInputProperties,
+  StripeCreditNotePropsSchemaInputResourceInputProperties_1,
+} from "./StripeCreditNotePropsValidators.js";
 
 export type StripeCreditNotePropsEntity = {
   readonly amount?: number;
   readonly credit_amount?: number;
   readonly effective_at?: number;
-  readonly email_type?: "credit_note" | "none";
-  readonly expand?: ReadonlyArray<string>;
+  readonly email_type?: StripeCreditNotePropsSchemaInputResourceInputAlternatives;
+  readonly expand?: StripeCreditNotePropsSchemaInputResourceInputItems;
   readonly invoice: ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "invoice";
   }>;
-  readonly lines?: ReadonlyArray<
-    {
-      readonly amount?: number;
-      readonly description?: string;
-      readonly invoice_line_item?: string;
-      readonly metadata?: { readonly [x: string]: string };
-      readonly quantity?: number;
-      readonly tax_amounts?:
-        | ReadonlyArray<
-            {
-              readonly amount: number;
-              readonly tax_rate: string;
-              readonly taxable_amount: number;
-            } & { readonly [x: string]: Schema.Json }
-          >
-        | "";
-      readonly tax_rates?: ReadonlyArray<string> | "";
-      readonly type: "custom_line_item" | "invoice_line_item";
-      readonly unit_amount?: number;
-      readonly unit_amount_decimal?: string;
-    } & { readonly [x: string]: Schema.Json }
-  >;
+  readonly lines?: StripeCreditNotePropsSchemaInputResourceInputItems_1;
   readonly memo?: string;
-  readonly metadata?: { readonly [x: string]: string };
+  readonly metadata?: StripeCreditNotePropsSchemaInputResourceInputProperties;
   readonly out_of_band_amount?: number;
-  readonly reason?:
-    | "duplicate"
-    | "fraudulent"
-    | "order_change"
-    | "product_unsatisfactory";
+  readonly reason?: StripeCreditNotePropsSchemaInputResourceInputAlternatives_1;
   readonly refund_amount?: number;
-  readonly refunds?: ReadonlyArray<
+  readonly refunds?: globalThis.ReadonlyArray<
     {
       readonly amount_refunded?: number;
-      readonly payment_record_refund?: {
-        readonly payment_record: string;
-        readonly refund_group: string;
-      } & { readonly [x: string]: Schema.Json };
-      readonly refund?: StripeResourceEntityInputAlternatives_20;
-      readonly type?: "payment_record_refund" | "refund";
+      readonly payment_record_refund?: StripeCreditNotePropsSchemaInputResourceInputProperties_1;
+      readonly refund?: StripeCreditNotePropsSchemaInputResourceInputAlternatives_3;
+      readonly type?: StripeCreditNotePropsSchemaInputResourceInputAlternatives_2;
     } & {
       readonly [x: string]:
         | ResourceInputJson
-        | StripeResourceEntityInputAlternatives_20;
+        | StripeCreditNotePropsSchemaInputResourceInputAlternatives_3;
     }
   >;
   readonly shipping_cost?: {
-    readonly shipping_rate?: StripeResourceEntityInputAlternatives_21;
+    readonly shipping_rate?: StripeCreditNotePropsSchemaInputResourceInputAlternatives_4;
   } & {
     readonly [x: string]:
       | ResourceInputJson
-      | StripeResourceEntityInputAlternatives_21;
+      | StripeCreditNotePropsSchemaInputResourceInputAlternatives_4;
   };
 };
 
@@ -101,22 +82,10 @@ export const StripeCreditNotePropsEntitySchema = annotateResourceSchema(
       }).check(Schema.isInt().annotate({ expected: "an integer" })),
     ),
     email_type: Schema.optionalKey(
-      Schema.Literals(["credit_note", "none"]).annotate({
-        description:
-          "Type of email to send to the customer, one of `credit_note` or `none` and the default is `credit_note`.",
-      }),
+      StripeCreditNotePropsSchemaInputResourceInputAlternatives,
     ),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripeCreditNotePropsSchemaInputResourceInputItems,
     ),
     invoice: Schema.Union([
       Schema.Union([
@@ -139,81 +108,7 @@ export const StripeCreditNotePropsEntitySchema = annotateResourceSchema(
       ]),
     ]),
     lines: Schema.optionalKey(
-      Schema.Array(
-        Schema.StructWithRest(
-          Schema.Struct({
-            amount: Schema.optionalKey(Schema.Int),
-            description: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            invoice_line_item: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
-            ),
-            quantity: Schema.optionalKey(Schema.Int),
-            tax_amounts: Schema.optionalKey(
-              Schema.Union([
-                Schema.Array(
-                  Schema.StructWithRest(
-                    Schema.Struct({
-                      amount: Schema.Int,
-                      tax_rate: Schema.String.check(
-                        Schema.isMaxCodePoints(5000).annotate({
-                          expected: "a string with at most 5000 code points",
-                        }),
-                      ),
-                      taxable_amount: Schema.Int,
-                    }),
-                    [
-                      Schema.Record(
-                        Schema.String,
-                        Schema.Json.annotate({ expected: "JSON value" }),
-                      ),
-                    ],
-                  ).annotate({ title: "tax_amount_with_tax_rate_param" }),
-                ),
-                Schema.Literal(""),
-              ]),
-            ),
-            tax_rates: Schema.optionalKey(
-              Schema.Union([
-                Schema.Array(
-                  Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                ),
-                Schema.Literal(""),
-              ]),
-            ),
-            type: Schema.Literals(["custom_line_item", "invoice_line_item"]),
-            unit_amount: Schema.optionalKey(Schema.Int),
-            unit_amount_decimal: Schema.optionalKey(
-              Schema.String.annotate({ format: "decimal" }),
-            ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "credit_note_line_item_params" }),
-      ).annotate({
-        description:
-          "Line items that make up the credit note. One of `amount`, `lines`, or `shipping_cost` must be provided.",
-      }),
+      StripeCreditNotePropsSchemaInputResourceInputItems_1,
     ),
     memo: Schema.optionalKey(
       Schema.String.annotate({
@@ -225,10 +120,7 @@ export const StripeCreditNotePropsEntitySchema = annotateResourceSchema(
       ),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeCreditNotePropsSchemaInputResourceInputProperties,
     ),
     out_of_band_amount: Schema.optionalKey(
       Schema.Number.annotate({
@@ -237,15 +129,7 @@ export const StripeCreditNotePropsEntitySchema = annotateResourceSchema(
       }).check(Schema.isInt().annotate({ expected: "an integer" })),
     ),
     reason: Schema.optionalKey(
-      Schema.Literals([
-        "duplicate",
-        "fraudulent",
-        "order_change",
-        "product_unsatisfactory",
-      ]).annotate({
-        description:
-          "Reason for issuing this credit note, one of `duplicate`, `fraudulent`, `order_change`, or `product_unsatisfactory`",
-      }),
+      StripeCreditNotePropsSchemaInputResourceInputAlternatives_1,
     ),
     refund_amount: Schema.optionalKey(
       Schema.Number.annotate({
@@ -259,32 +143,13 @@ export const StripeCreditNotePropsEntitySchema = annotateResourceSchema(
           Schema.Struct({
             amount_refunded: Schema.optionalKey(Schema.Int),
             payment_record_refund: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  payment_record: Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                  refund_group: Schema.String.check(
-                    Schema.isMaxCodePoints(5000).annotate({
-                      expected: "a string with at most 5000 code points",
-                    }),
-                  ),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "payment_record_refund_params" }),
+              StripeCreditNotePropsSchemaInputResourceInputProperties_1,
             ),
             refund: Schema.optionalKey(
-              StripeResourceEntityInputAlternatives_20,
+              StripeCreditNotePropsSchemaInputResourceInputAlternatives_3,
             ),
             type: Schema.optionalKey(
-              Schema.Literals(["payment_record_refund", "refund"]),
+              StripeCreditNotePropsSchemaInputResourceInputAlternatives_2,
             ),
           }),
           [
@@ -292,7 +157,7 @@ export const StripeCreditNotePropsEntitySchema = annotateResourceSchema(
               Schema.String,
               Schema.Union([
                 ResourceInputJsonSchema,
-                StripeResourceEntityInputAlternatives_20,
+                StripeCreditNotePropsSchemaInputResourceInputAlternatives_3,
               ]),
             ),
           ],
@@ -303,7 +168,7 @@ export const StripeCreditNotePropsEntitySchema = annotateResourceSchema(
       Schema.StructWithRest(
         Schema.Struct({
           shipping_rate: Schema.optionalKey(
-            StripeResourceEntityInputAlternatives_21,
+            StripeCreditNotePropsSchemaInputResourceInputAlternatives_4,
           ),
         }),
         [
@@ -311,7 +176,7 @@ export const StripeCreditNotePropsEntitySchema = annotateResourceSchema(
             Schema.String,
             Schema.Union([
               ResourceInputJsonSchema,
-              StripeResourceEntityInputAlternatives_21,
+              StripeCreditNotePropsSchemaInputResourceInputAlternatives_4,
             ]),
           ),
         ],

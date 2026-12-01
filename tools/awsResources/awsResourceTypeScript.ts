@@ -18,54 +18,11 @@ import {
   ts,
   VariableDeclarationKind,
 } from "ts-morph";
+import type { CompiledSchemas } from "../codegen/schemaCompilation.js";
 import type { CloudFormationResourceDefinition } from "./awsResourceDefinition.js";
 
 const factory = ts.factory;
 const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
-const expressionFile = ts.createSourceFile(
-  "expression.ts",
-  "",
-  ts.ScriptTarget.Latest,
-);
-
-const printExpression = (
-  expression: ts.Expression,
-  sourceFile: ts.SourceFile = expressionFile,
-): string => {
-  const source: string = printer.printNode(
-    ts.EmitHint.Expression,
-    expression,
-    sourceFile,
-  );
-
-  return source;
-};
-
-const access = (
-  name: string,
-  property: string,
-): ts.PropertyAccessExpression => {
-  const expression: ts.PropertyAccessExpression =
-    factory.createPropertyAccessExpression(
-      factory.createIdentifier(name),
-      property,
-    );
-
-  return expression;
-};
-
-const call = (
-  expression: ts.Expression,
-  arguments_: readonly ts.Expression[],
-): ts.CallExpression => {
-  const invocation: ts.CallExpression = factory.createCallExpression(
-    expression,
-    undefined,
-    arguments_,
-  );
-
-  return invocation;
-};
 
 /**
  * AwsResourceTypeScript generates resource inputs and applied output values from
@@ -199,34 +156,22 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
       };
 
       /**
-       * The compileSchemas helper compiles the Registry input and output views
-       * together so their shared definitions have consistent generated names.
-       */
-      const compileSchemas = (definition: CloudFormationResourceDefinition) => {
-        const imported = importSchemas(definition);
-        const code: SchemaRepresentation.CodeDocument =
-          SchemaRepresentation.toCodeDocument(
-            SchemaRepresentation.toRepresentations([
-              imported[0].ast,
-              imported[1].ast,
-            ]),
-          );
-
-        return code;
-      };
-
-      /**
        * The emitSchema helper preserves Registry constraints through the
        * validation expression compiled by Effect without another interpretation
-       * of those constraints.
+       * of those constraints. Shared types retain the names Effect uses in
+       * references, including Registry definitions such as `KeySchema`.
+       *
+       * @see Effect Codegen (Module.addSchemas)
        */
       const emitSchema = (
         module: SourceFile,
         name: string,
-        code: SchemaRepresentation.Code,
+        code: CompiledSchemas["codes"][number],
         isExported = false,
       ) => {
-        const typeName = Match.value(Str.endsWith("Schema")(name)).pipe(
+        const typeName = Match.value(
+          isExported && Str.endsWith("Schema")(name),
+        ).pipe(
           Match.when(true, () => Str.substring(0, name.length - 6)(name)),
           Match.orElse(() => name),
         );
@@ -296,38 +241,6 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
       };
 
       /**
-       * The emitRecursiveSchema helper defers recursive references until their
-       * model declarations are available. Their public types remain those
-       * produced by Effect.
-       */
-      const emitRecursiveSchema = (
-        module: SourceFile,
-        name: string,
-        code: SchemaRepresentation.Code,
-      ) => {
-        const statement = emitSchema(module, name, code);
-        const declaration = statement.getDeclarations()[0];
-        const deferred = factory.createArrowFunction(
-          undefined,
-          undefined,
-          [],
-          factory.createTypeReferenceNode("Schema.Codec", [
-            factory.createTypeReferenceNode(name),
-          ]),
-          factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
-          declaration.getInitializerOrThrow().compilerNode,
-        );
-        declaration.setInitializer(
-          printExpression(
-            call(access("Schema", "suspend"), [deferred]),
-            module.compilerNode,
-          ),
-        );
-
-        return statement;
-      };
-
-      /**
        * The emitSchemas helper supplies property and output roots for resource
        * annotations and provider validation. Shared models have one declaration
        * so references in both roots retain the same definition.
@@ -335,25 +248,12 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
       const emitSchemas = (
         module: SourceFile,
         definition: CloudFormationResourceDefinition,
-        code: SchemaRepresentation.CodeDocument,
+        code: CompiledSchemas,
         resourceName = Str.split(definition.registry.typeName, "::")[2],
       ) => {
-        Arr.forEach(code.artifacts, (artifact) =>
-          Match.value(artifact).pipe(
-            Match.tag("Import", ({ importDeclaration }) => {
-              module.addStatements(importDeclaration);
-            }),
-            Match.orElse(({ identifier, code }) => {
-              emitSchema(module, identifier, code);
-            }),
-          ),
-        );
-        Arr.forEach(
-          Record.toEntries(code.references.recursives),
-          ([name, schema]) => emitRecursiveSchema(module, name, schema),
-        );
-        Arr.forEach(code.references.nonRecursives, ({ $ref, code }) =>
-          emitSchema(module, $ref, code),
+        module.addStatements(code.support);
+        Arr.forEach(Record.toEntries(code.references), ([name, schema]) =>
+          emitSchema(module, name, schema),
         );
         Arr.forEach(["Props", "Outputs"], (kind, index) => {
           const statement = emitSchema(
@@ -369,9 +269,7 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
       return {
         createModule,
         importSchemas,
-        compileSchemas,
         emitSchema,
-        emitRecursiveSchema,
         emitSchemas,
       };
     }),

@@ -1,0 +1,19 @@
+{
+  "serviceName": "Organizations",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/organizations/service/2016-11-28/organizations-2016-11-28.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "6b19c42cc6e6dbde37af67a2b6eb6ae5076ad3f48481601d10cbabb61606cf80",
+    "serviceId": "com.amazonaws.organizations#AWSOrganizationsV20161128",
+    "corrections": [
+      {
+        "id": "organizations-path-unicode-pattern",
+        "reason": "The path uses a literal hyphen after ou. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.organizations#Path", "traits", "smithy.api#pattern"],
+        "expected": "^(o-[a-z0-9]{10,32}\\/r-[0-9a-z]{4,32}(\\/ou\\-[0-9a-z]{4,32}-[a-z0-9]{8,32})*(\\/\\d{12})*)\\/$",
+        "value": "^(o-[a-z0-9]{10,32}\\/r-[0-9a-z]{4,32}(\\/ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})*(\\/\\d{12})*)\\/$"
+      }
+    ]
+  }
+}

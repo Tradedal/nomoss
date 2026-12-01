@@ -1,4 +1,4 @@
-import { Array as Arr, Match } from "effect";
+import { Array as Arr, Match, Option } from "effect";
 import { ts } from "ts-morph";
 
 export const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
@@ -46,6 +46,30 @@ export const identifier = (name: string) => {
 };
 
 /**
+ * The namedImport helper lets a generator emit type references without loading
+ * the imported module at runtime. Use `typeOnly` when every imported name is
+ * used as a type.
+ */
+export const namedImport = (
+  module: string,
+  names: ReadonlyArray<string>,
+  typeOnly = false,
+) => {
+  const factory = ts.factory;
+  const bindings = factory.createNamedImports(
+    Arr.map(names, (name) =>
+      factory.createImportSpecifier(false, undefined, identifier(name)),
+    ),
+  );
+
+  return factory.createImportDeclaration(
+    undefined,
+    factory.createImportClause(typeOnly, undefined, bindings),
+    literal(module),
+  );
+};
+
+/**
  * The property helper requires callers to quote a field's name when it cannot
  * appear as a TypeScript identifier. The literal and print helpers supply that
  * quoted form for a field in a generated object.
@@ -77,10 +101,14 @@ export const strings = (values: ReadonlyArray<string>) => {
  * be absent, so the read does not require a previous observation.
  */
 export const access = (
-  target: ts.Expression,
+  target: string | ts.Expression,
   name: string,
   optional = false,
 ) => {
+  const receiver = Match.value(target).pipe(
+    Match.when(Match.string, identifier),
+    Match.orElse((expression) => expression),
+  );
   const token = Match.value(optional).pipe(
     Match.when(true, () =>
       ts.factory.createToken(ts.SyntaxKind.QuestionDotToken),
@@ -92,10 +120,10 @@ export const access = (
     /^[$_\p{ID_Start}](?:[$\p{ID_Continue}]|\u200C|\u200D)*$/u.test(name),
   ).pipe(
     Match.when(true, () =>
-      ts.factory.createPropertyAccessChain(target, token, name),
+      ts.factory.createPropertyAccessChain(receiver, token, name),
     ),
     Match.orElse(() =>
-      ts.factory.createElementAccessChain(target, token, literal(name)),
+      ts.factory.createElementAccessChain(receiver, token, literal(name)),
     ),
   );
 
@@ -153,6 +181,40 @@ export const yieldAll = (value: ts.Expression) => {
   );
 
   return expression;
+};
+
+/**
+ * The expressionArrow helper lets codecs return a computed object. Parentheses
+ * keep an object literal from becoming the body block of the generated arrow.
+ * Leave the name undefined when the expression needs no parameter.
+ */
+export const expressionArrow = (
+  name: string | ts.Identifier | undefined,
+  expression: ts.Expression,
+) => {
+  const body = Match.value(expression).pipe(
+    Match.when(
+      ts.isObjectLiteralExpression,
+      ts.factory.createParenthesizedExpression,
+    ),
+    Match.orElse((value) => value),
+  );
+
+  const parameters = Option.fromUndefinedOr(name).pipe(
+    Option.map((name) =>
+      ts.factory.createParameterDeclaration(undefined, undefined, name),
+    ),
+    Option.toArray,
+  );
+
+  return ts.factory.createArrowFunction(
+    undefined,
+    undefined,
+    parameters,
+    undefined,
+    undefined,
+    body,
+  );
 };
 
 /**

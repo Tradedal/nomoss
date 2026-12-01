@@ -1,0 +1,51 @@
+{
+  "serviceName": "AppSync",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/appsync/service/2017-07-25/appsync-2017-07-25.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5db1d883689ffe44163ff9a72c4a5df42683a2a5b52d1eebded1e96557324642",
+    "serviceId": "com.amazonaws.appsync#AWSDeepdishControlPlaneService",
+    "corrections": [
+      {
+        "id": "appsync-api-name-unicode-pattern",
+        "reason": "API names permit a literal space. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.appsync#ApiName", "traits", "smithy.api#pattern"],
+        "expected": "^[A-Za-z0-9_\\-\\ ]+$",
+        "value": "^[A-Za-z0-9_\\- ]+$"
+      },
+      {
+        "id": "appsync-owner-contact-unicode-pattern",
+        "reason": "Owner contacts permit a literal space. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.appsync#OwnerContact", "traits", "smithy.api#pattern"],
+        "expected": "^[A-Za-z0-9_\\-\\ \\.]+$",
+        "value": "^[A-Za-z0-9_\\- \\.]+$"
+      },
+      {
+        "id": "appsync-graphql-api-response-name",
+        "reason": "ListGraphqlApis returned a name containing a hyphen. Use the same name shape as CreateGraphqlApi and UpdateGraphqlApi so callers can read back an API they name.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.appsync#GraphqlApi", "members", "name", "target"],
+        "expected": "com.amazonaws.appsync#ResourceName",
+        "value": "com.amazonaws.appsync#String"
+      },
+      {
+        "id": "appsync-graphql-api-response-tags",
+        "reason": "AppSync returns CloudFormation system tags in GraphqlApi. Preserve those tags for reads and keep the separate TagMap constraints on tagging requests.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.appsync#GraphqlApi", "members", "tags", "target"],
+        "expected": "com.amazonaws.appsync#TagMap",
+        "value": "com.amazonaws.appsync#MapOfStringToString"
+      },
+      {
+        "id": "appsync-list-tags-response-map",
+        "reason": "ListTagsForResource returned the same CloudFormation system tags as ListGraphqlApis. Decode those keys without changing the tagging request contract.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.appsync#ListTagsForResourceResponse", "members", "tags", "target"],
+        "expected": "com.amazonaws.appsync#TagMap",
+        "value": "com.amazonaws.appsync#MapOfStringToString"
+      }
+    ]
+  }
+}

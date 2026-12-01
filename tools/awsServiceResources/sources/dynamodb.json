@@ -1,0 +1,23 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "5354d5d1273f30882dd3057b0f3948c031c3430c4a2e1c38f6ae8ebcd916ffc7",
+    "serviceId": "com.amazonaws.dynamodb#DynamoDB_20120810",
+    "corrections": [{
+      "id": "dynamodb-contributor-insights-rule-pattern",
+      "reason": "The source character class uses a redundant escape before a literal underscore that ECMAScript Unicode mode rejects.",
+      "op": "replace",
+      "path": ["shapes", "com.amazonaws.dynamodb#ContributorInsightsRule", "traits", "smithy.api#pattern"],
+      "expected": "^[A-Za-z0-9][A-Za-z0-9\\-\\_\\.]{0,126}[A-Za-z0-9]$",
+      "value": "^[A-Za-z0-9][-A-Za-z0-9_.]{0,126}[A-Za-z0-9]$"
+    }, {
+      "id": "dynamodb-autoscaling-policy-name-pattern",
+      "reason": "Java's default POSIX Print character class covers printable ASCII from space through tilde. ECMAScript does not recognize Print as a Unicode property.",
+      "op": "replace",
+      "path": ["shapes", "com.amazonaws.dynamodb#AutoScalingPolicyName", "traits", "smithy.api#pattern"],
+      "expected": "^\\p{Print}+$",
+      "value": "^[ -~]+$"
+    }]
+  }
+}

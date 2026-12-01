@@ -6,7 +6,8 @@
     "url": "https://github.com/Tradedal/nomoss.git"
   },
   "scripts": {
-    "check": "yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "check": "yarn check:aws-client-generator && yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
     "format": "biome check --write",
     "format:staged": "biome check --write --staged --no-errors-on-unmatched",
     "generate:aws-resources": "tsx tools/compileAwsServiceResourceDeclarations.ts && yarn generate:aws-management",
@@ -27,9 +28,7 @@
     "@aws-cdk/service-spec-types": "0.0.289",
     "@biomejs/biome": "2.6.9",
     "@effect/tsgo": "0.73.4",
-    "@effect/vitest": "4.1.4",
-    "@tradedal/aws-client-cloudcontrol": "workspace:^",
-    "@tradedal/aws-client-sqs": "workspace:^",
+    "@effect/vitest": "4.1.7",
     "@tradedal/linteffect": "0.1.2-dev",
     "@types/node": "^24.0.0",
     "commit-and-tag-version": "^12",
@@ -42,12 +41,9 @@
     "vitest": "^5.0.5"
   },
   "dependencies": {
-    "@effect/platform-node": "4.1.4",
-    "@tradedal/aws-client-core": "workspace:^",
-    "@tradedal/aws-client-iam": "workspace:^",
-    "@tradedal/aws-client-sts": "workspace:^",
-    "@tradedal/aws-credentials": "workspace:^",
-    "effect": "4.1.4",
+    "@effect/platform-node": "4.1.7",
+    "@nomoss/aws": "workspace:^",
+    "effect": "4.1.7",
     "esbuild": "^0.27.0",
     "fflate": "^0.8.3",
     "redis": "^6.3.1",
@@ -80,9 +76,7 @@
     "./providers/stripe": "./src/providers/stripe/index.ts"
   },
   "workspaces": [
-    "providers/aws/generated/clients/*",
-    "providers/aws/client-core",
-    "providers/aws/credentials"
+    "providers/aws/sdk"
   ],
   "files": [
     "/README.md",

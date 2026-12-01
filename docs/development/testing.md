@@ -28,6 +28,8 @@ Give each independent outcome its own case. Keep successive actions together whe
 
 Exercise the resource relationships the application relies on. If an update or removal affects one part of the workflow, read the provider state to check the intended change and confirm that unrelated state survives. Use a provider authorization check when the requirement concerns effective permissions.
 
+To verify a managed integration, create the resources and their supporting policies through the stack. Then exercise the application path they provide. For example, invoke the route after removing a Lambda environment variable and check that the function's response reflects the removal. A provider configuration read alone cannot establish what the application observes while the change propagates.
+
 For the AWS suites, select the integration account and region as described in [Test AWS workflows](#test-aws-workflows). Run `yarn exec vitest run --config vitest.integration.config.ts tests/aws/native/ --pool forks`. Use the path of a suite or service directory to limit the run.
 
 Put the application declaration in a named fixture when its properties would obscure the workflow. Supply stable configuration there and let the case specify the change an application author makes.
@@ -85,6 +87,24 @@ Give each native AWS case a name, a declaration that uses a unique name where AW
 For an in-place change, add the revised declaration and the expected provider values to the same case. Each phase reads the resource from saved state and verifies that its identity stayed the same. A rejection phase specifies the diagnostic and the provider values that must remain after the failed apply.
 
 Set `NOMOSS_AWS_INTEGRATION_PROFILE` to your local AWS profile. Set `NOMOSS_AWS_INTEGRATION_REGION` to select a region; it defaults to `us-east-1`.
+
+To validate the generated clients before using them in a stack, set `NOMOSS_AWS_INTEGRATION_ACCOUNT` and `NOMOSS_AWS_INTEGRATION_ARN` to the account and caller ARN you expect STS to return. Set `NOMOSS_AWS_INTEGRATION_ROLE_NAME` and `NOMOSS_AWS_INTEGRATION_ROLE_ARN` to an existing role the profile can read. The IAM check also looks up a fresh name to verify that AWS reports an absent role. Run the two read-only checks from the repository root:
+
+```sh
+yarn exec vitest run --config vitest.integration.config.ts tests/awsServiceResources.integration.test.ts -t 'Generated AWS client validation'
+```
+
+Omit the name filter to include the SQS case, which creates a queue, changes its visibility timeout and deletes it. Use the [tracing procedure](../operations/observability-sop.md) to inspect the identity and role checks in Jaeger.
+
+The HTTP API case deploys a Lambda package from S3. Set `NOMOSS_AWS_INTEGRATION_ARTIFACT_BUCKET` to an integration bucket in the selected region. From the project root, publish the fixture before the first run and whenever its handler changes. The bucket and package belong to the test environment and survive stack teardown.
+
+```sh
+fixture_dir=$(mktemp -d)
+zip -j "$fixture_dir/settings.zip" tests/aws/native/apigatewayv2/fixtures/settings.mjs
+aws s3 cp "$fixture_dir/settings.zip" "s3://$NOMOSS_AWS_INTEGRATION_ARTIFACT_BUCKET/nomoss/fixtures/http-api/settings.zip" --profile "$NOMOSS_AWS_INTEGRATION_PROFILE"
+rm "$fixture_dir/settings.zip"
+rmdir "$fixture_dir"
+```
 
 ```sh
 NOMOSS_AWS_INTEGRATION_PROFILE=your-integration-profile yarn exec vitest run --config vitest.integration.config.ts tests/aws/native/ --pool forks --reporter=verbose

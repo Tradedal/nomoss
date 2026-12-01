@@ -15,6 +15,7 @@
     ".release-please-manifest.json",
     ".yarnrc.yml",
     "LICENSE",
+    "providers/aws/sdk/tsconfig.build.json",
     "release-please-config.json",
     "tsconfig.json"
   ],

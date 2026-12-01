@@ -1,30 +1,59 @@
-import java.util.Collection;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.UUID;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import software.amazon.smithy.aws.traits.auth.SigV4Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
+import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait;
+import software.amazon.smithy.aws.traits.protocols.AwsQueryCompatibleTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryErrorTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
+import software.amazon.smithy.aws.traits.protocols.Ec2QueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
+import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
+import software.amazon.smithy.jsonschema.JsonSchemaConfig;
+import software.amazon.smithy.jsonschema.JsonSchemaConverter;
 import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
 import software.amazon.smithy.jsonschema.Schema;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.HttpBinding;
 import software.amazon.smithy.model.knowledge.HttpBindingIndex;
+import software.amazon.smithy.model.knowledge.PaginatedIndex;
 import software.amazon.smithy.model.knowledge.OperationIndex;
 import software.amazon.smithy.model.node.ArrayNode;
 import software.amazon.smithy.model.node.Node;
 import software.amazon.smithy.model.node.ObjectNode;
 import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
+import software.amazon.smithy.model.shapes.ServiceShape;
+import software.amazon.smithy.model.shapes.Shape;
+import software.amazon.smithy.model.shapes.ShapeId;
 import software.amazon.smithy.model.shapes.StructureShape;
-import software.amazon.smithy.model.traits.JsonNameTrait;
+import software.amazon.smithy.model.traits.ErrorTrait;
+import software.amazon.smithy.model.traits.IdempotencyTokenTrait;
+import software.amazon.smithy.model.traits.InputTrait;
+import software.amazon.smithy.model.traits.LengthTrait;
+import software.amazon.smithy.model.traits.PaginatedTrait;
+import software.amazon.smithy.model.traits.PatternTrait;
+import software.amazon.smithy.model.traits.RetryableTrait;
+import software.amazon.smithy.model.traits.StreamingTrait;
 import software.amazon.smithy.model.traits.TimestampFormatTrait;
 import software.amazon.smithy.model.traits.Trait;
 import software.amazon.smithy.model.traits.UnitTypeTrait;
+import software.amazon.smithy.model.traits.XmlNamespaceTrait;
 import software.amazon.smithy.openapi.OpenApiConfig;
 import software.amazon.smithy.openapi.fromsmithy.Context;
 import software.amazon.smithy.openapi.fromsmithy.OpenApiMapper;
@@ -36,249 +65,908 @@ import software.amazon.smithy.openapi.model.OperationObject;
 import software.amazon.smithy.openapi.model.ParameterObject;
 import software.amazon.smithy.openapi.model.RequestBodyObject;
 import software.amazon.smithy.openapi.model.ResponseObject;
+import software.amazon.smithy.rulesengine.aws.language.functions.partition.Partition;
+import software.amazon.smithy.rulesengine.aws.language.functions.partition.Partitions;
+import software.amazon.smithy.rulesengine.language.EndpointRuleSet;
+import software.amazon.smithy.rulesengine.language.evaluation.RuleEvaluator;
+import software.amazon.smithy.rulesengine.language.evaluation.value.EndpointValue;
+import software.amazon.smithy.rulesengine.language.evaluation.value.Value;
+import software.amazon.smithy.rulesengine.language.syntax.Identifier;
+import software.amazon.smithy.rulesengine.traits.ContextIndex;
+import software.amazon.smithy.rulesengine.traits.EndpointRuleSetTrait;
+import software.amazon.smithy.rulesengine.traits.StaticContextParamDefinition;
+import software.amazon.smithy.rulesengine.traits.StaticContextParamsTrait;
 
 /**
- * The AwsJsonOpenApiExtension class lets Smithy's converter describe AWS JSON
- * and AWS Query operations. Its mappers also retain the service and error
- * metadata Nomoss needs to call the converted operations.
+ * The AwsJsonOpenApiExtension class registers protocols and metadata mappers
+ * for SDK generation. The operation documents retain information that the
+ * standard OpenAPI format omits, such as a route's signing region and a
+ * modeled rejection's retry trait.
  *
- * See refs/smithy/smithy-openapi Smithy2OpenApiExtension.
+ * @see Smithy2OpenApiExtension
  */
 public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
-  @Override
-  public List<OpenApiProtocol<? extends Trait>> getProtocols() {
-    return List.of(new AwsJsonProtocol(), new AwsQueryOpenApiProtocol());
-  }
+  private final AwsJsonValidators validators = new AwsJsonValidators();
+  /**
+   * The NO_ADDITIONAL_PROPERTIES schema gives an empty operation input
+   * no valid member values. Effect's JSON Schema importer treats this
+   * additionalProperties schema as Never and emits an empty record.
+   *
+   * @see Schema.Builder#not
+   */
+  private static final Schema NO_ADDITIONAL_PROPERTIES =
+      Schema.builder().not(Schema.builder().build()).build();
 
-  @Override
-  public List<OpenApiMapper> getOpenApiMappers() {
-    return List.of(new AwsServiceMetadata());
-  }
+  /**
+   * Operation static context can select a different host for the same region
+   * and mode. Compile one table per distinct context. If the service uses
+   * several contexts, each table identifies the operations that supply it.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (staticContextParams).
+   *
+   * @see ContextIndex#getStaticContextParams
+   * @see RuleEvaluator#evaluate(EndpointRuleSet, Map)
+   */
+  static Node compileAddresses(Model model, ServiceShape service, List<ShapeId> operations) {
+    var ruleSet = service.expectTrait(EndpointRuleSetTrait.class).getEndpointRuleSet();
+    var signingName = service.expectTrait(SigV4Trait.class).getName();
+    var partitions = readPartitions().getPartitions();
+    var contextIndex = ContextIndex.of(model);
 
-  @Override
-  public List<JsonSchemaMapper> getJsonSchemaMappers() {
-    return List.of(new AwsErrorMetadata());
+    var operationsByContext =
+        new LinkedHashMap<AddressBinding, ArrayNode.Builder>();
+    var namespace = service.getId().getNamespace();
+    for (var operationId : operations) {
+      var operation = model.expectShape(operationId);
+      var parameters = contextIndex.getStaticContextParams(operation)
+          .map(StaticContextParamsTrait::getParameters)
+          .orElse(Map.of());
+
+      var members = contextIndex.getContextParams(operation);
+      var usesInput = !members.isEmpty()
+          || contextIndex.getOperationContextParams(operation).isPresent();
+      var parameter = switch (namespace) {
+        case "com.amazonaws.s3" -> "Bucket";
+        case "com.amazonaws.s3control" -> "AccountId";
+        default -> "";
+      };
+      var member = members.entrySet().stream()
+          .filter(entry -> entry.getValue().getName().equals(parameter))
+          .map(entry -> entry.getKey().getMemberName()).findFirst().orElse("");
+      var context = new AddressBinding(parameters, usesInput, parameter, member);
+      operationsByContext.computeIfAbsent(context, ignored -> ArrayNode.builder())
+          .withValue(operationId.getName());
+    }
+
+    var sharedContext = operationsByContext.size() == 1;
+    var groupedRoutes = new LinkedHashMap<ObjectNode, ArrayNode.Builder>();
+    for (var context : operationsByContext.entrySet()) {
+      var arguments = new HashMap<Identifier, Value>();
+      var binding = context.getKey();
+      binding.parameters().forEach((name, parameter) ->
+          arguments.put(Identifier.of(name), Value.fromNode(parameter.getValue())));
+
+      var routes = switch (binding.member().isEmpty() ? "" : binding.parameter()) {
+        case "Bucket" -> Node.objectNodeBuilder()
+            .withMember("_tag", "Bucket")
+            .withMember("member", binding.member())
+            .withMember("general", compileGeneralBucket(ruleSet, signingName, partitions, arguments))
+            .withMember("directory", compileModes(ruleSet, signingName, partitions,
+                new RouteContext(arguments, false, "Bucket", DIRECTORY_PROBE, false)))
+            .withMember("arns", compileBucketArns(ruleSet, signingName, partitions, arguments))
+            .build();
+        case "AccountId" -> Node.objectNodeBuilder()
+            .withMember("_tag", "Account")
+            .withMember("member", binding.member())
+            .withMember("routes", compileModes(ruleSet, signingName, partitions,
+                new RouteContext(arguments, false, "AccountId", ACCOUNT_PROBE, false)))
+            .build();
+        default -> compileModes(ruleSet, signingName, partitions,
+            new RouteContext(arguments, binding.usesInput(), "", "", false));
+      };
+      if (sharedContext) {
+        return routes;
+      }
+
+      var names = groupedRoutes.computeIfAbsent(routes, ignored -> ArrayNode.builder());
+      context.getValue().build().getElements().forEach(names::withValue);
+    }
+
+    return groupedRoutes.entrySet().stream()
+        .map(group -> Node.objectNode().withMember("operations", group.getValue().build())
+            .withMember("routes", group.getKey()))
+        .collect(ArrayNode.collect());
   }
 
   /**
-   * The protocol implementation describes the POST body, target header, and
-   * responses of one AWS JSON 1.0 operation. Each service projection contains
-   * one operation to preserve header-based selection in OpenAPI.
+   * The compileGeneralBucket method shares an address when the model changes
+   * only where the request puts the bucket name. Custom URLs use path style.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (built-in bindings).
+   * @see RuleEvaluator#evaluate(EndpointRuleSet, Map)
    */
-  public static final class AwsJsonProtocol implements OpenApiProtocol<AwsJson1_0Trait> {
-    private static final String CONTENT_TYPE = "application/x-amz-json-1.0";
+  private static ObjectNode compileGeneralBucket(EndpointRuleSet rules, String signingName,
+      List<Partition> partitions, Map<Identifier, Value> arguments) {
+    var path = compileModes(rules, signingName, partitions,
+        new RouteContext(arguments, false, "Bucket", BUCKET_PROBE, true));
+    var host = compileModes(rules, signingName, partitions,
+        new RouteContext(arguments, false, "Bucket", BUCKET_PROBE, false));
+    for (var mode : RouteMode.values()) {
+      if (!mode.usesCustomUrl() && !path.expectMember(mode.key).equals(host.expectMember(mode.key))) {
+        throw new IllegalStateException("S3 host and path placement require different " + mode.key + " routes");
+      }
+    }
+    return path;
+  }
 
-    @Override
-    public Class<AwsJson1_0Trait> getProtocolType() {
-      return AwsJson1_0Trait.class;
+  private static ObjectNode compileModes(EndpointRuleSet rules, String signingName,
+      List<Partition> partitions, RouteContext context) {
+    var routes = ObjectNode.builder();
+    for (var mode : RouteMode.values()) {
+      var locations = routesForMode(rules, signingName, mode, partitions, context);
+      if (!mode.usesCustomUrl() || mode == RouteMode.CUSTOM || !locations.isEmpty()) {
+        routes.withMember(mode.key, locations);
+      }
+    }
+    return routes.build();
+  }
+
+  /**
+   * The compileBucketArns method keeps separate route tables for requests that
+   * use the configured region and requests that ask to use a different region
+   * from the ARN. A table can omit an address when Smithy rejects that choice.
+   *
+   * See refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json
+   * (GetObject access point and Outposts routing cases).
+   * @see RuleEvaluator#evaluate(EndpointRuleSet, Map)
+   */
+  private static ArrayNode compileBucketArns(EndpointRuleSet rules, String signingName,
+      List<Partition> partitions, Map<Identifier, Value> arguments) {
+    return Stream.of(
+        new ArnProbe("s3", List.of("accesspoint", "{accessPoint}")),
+        new ArnProbe("s3-outposts", List.of("outpost", "{outpost}", "accesspoint", "{accessPoint}")))
+        .map(arn -> Node.objectNodeBuilder()
+            .withMember("service", arn.service())
+            .withMember("resource", arn.resource().stream().map(Node::from).collect(ArrayNode.collect()))
+            .withMember("regional", compileModes(rules, signingName, partitions,
+                new RouteContext(arguments, arn, ArnRegion.REGIONAL)))
+            .withMember("crossRegion", compileModes(rules, signingName, partitions,
+                new RouteContext(arguments, arn, ArnRegion.CROSS_REGION)))
+            .withMember("crossRegionDisabled", compileModes(rules, signingName, partitions,
+                new RouteContext(arguments, arn, ArnRegion.CROSS_REGION_DISABLED)))
+            .build())
+        .collect(ArrayNode.collect());
+  }
+
+  /**
+   * The readPartitions method loads the region catalog bundled with Smithy's
+   * partition rules, so generation evaluates the same region names as the
+   * rule engine.
+   */
+  private static Partitions readPartitions() {
+    try (var catalog = Partitions.class.getResourceAsStream("partitions.json")) {
+      return Partitions.fromNode(Node.parse(catalog));
+    } catch (IOException failure) {
+      throw new UncheckedIOException(failure);
+    }
+  }
+
+  private static final String REGION = "AWS::Region";
+  private static final String FIPS = "AWS::UseFIPS";
+  private static final String DUAL_STACK = "AWS::UseDualStack";
+  private static final String CUSTOM_URL = "SDK::Endpoint";
+  private static final String ARN_REGION = "AWS::S3::UseArnRegion";
+  private static final String PROBE_HOST = "example.invalid";
+  private static final String PROBE_URL = "https://" + PROBE_HOST;
+  private static final String BUCKET_PROBE = "nomoss-route-probe";
+  private static final String DIRECTORY_ZONE_PROBE = "test-ab1";
+  private static final String DIRECTORY_PROBE = BUCKET_PROBE + "--" + DIRECTORY_ZONE_PROBE + "--x-s3";
+  private static final String ACCOUNT_PROBE = "123456789012";
+
+  /**
+   * The RouteMode enum names the combinations the client can request. A
+   * mode that enables FIPS or dual stack requires its built-in parameter.
+   * Smithy evaluates those flags along with the custom URL so services can
+   * accept or reject the same combination independently.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (Rules engine built-ins)
+   * and refs/smithy/docs/source-2.0/aws/rules-engine/built-ins.rst (AWS::UseFIPS and AWS::UseDualStack).
+   */
+  private enum RouteMode {
+    STANDARD("standard"),
+    FIPS_ONLY("fips", FIPS),
+    DUAL_STACK_ONLY("dualStack", DUAL_STACK),
+    FIPS_DUAL_STACK("fipsDualStack", FIPS, DUAL_STACK),
+    CUSTOM("custom", CUSTOM_URL),
+    CUSTOM_FIPS("customFips", CUSTOM_URL, FIPS),
+    CUSTOM_DUAL_STACK("customDualStack", CUSTOM_URL, DUAL_STACK),
+    CUSTOM_FIPS_DUAL_STACK("customFipsDualStack", CUSTOM_URL, FIPS, DUAL_STACK);
+
+    private final String key;
+    private final Set<String> enabled;
+
+    RouteMode(String key, String... enabled) {
+      this.key = key;
+      this.enabled = Set.of(enabled);
     }
 
+    boolean usesCustomUrl() {
+      return enabled.contains(CUSTOM_URL);
+    }
+
+    /**
+     * The builtIns method supplies standard defaults and a probe that
+     * identifies rules that accept a custom URL unchanged.
+     */
+    Map<String, Value> builtIns(String region) {
+      var defaults = Map.of(
+          REGION, Value.stringValue(region),
+          FIPS, Value.booleanValue(enabled.contains(FIPS)),
+          DUAL_STACK, Value.booleanValue(enabled.contains(DUAL_STACK)));
+
+      if (!usesCustomUrl()) {
+        return defaults;
+      }
+
+      var custom = new HashMap<>(defaults);
+      custom.put(CUSTOM_URL, Value.stringValue(PROBE_URL));
+      return custom;
+    }
+
+    /**
+     * The acceptsParameters method verifies the enabled address flags. A
+     * rule's acceptance of the custom URL is checked against its result.
+     */
+    boolean acceptsParameters(Set<String> declared) {
+      return enabled.stream()
+          .filter(flag -> !flag.equals(CUSTOM_URL))
+          .allMatch(declared::contains);
+    }
+  }
+
+  private record RegionalRoute(String region, ObjectNode address) {}
+
+  private record RouteLocations(ObjectNode address, List<String> locations) {}
+
+  private record RouteAddress(String url, Optional<String> hostPrefix, Optional<Boolean> accountPrefix) {
+    RouteAddress(String url) {
+      this(url, Optional.empty(), Optional.empty());
+    }
+  }
+
+  private record RuleArgument(Identifier parameter, String builtIn, Value value) {}
+
+  private record AddressBinding(Map<String, StaticContextParamDefinition> parameters,
+      boolean usesInput, String parameter, String member) {}
+
+  private enum ArnRegion { REGIONAL, CROSS_REGION, CROSS_REGION_DISABLED }
+
+  private record ArnProbe(String service, List<String> resource) {
+    private static final Map<String, String> VALUES = Map.of(
+        "{accessPoint}", "nomoss-access-probe", "{outpost}", "op-695e24d14c4a5f1af",
+        "{account}", ACCOUNT_PROBE);
+
+    String value(Partition partition, String region) {
+      var path = resource.stream().map(part -> VALUES.getOrDefault(part, part))
+          .collect(Collectors.joining("/"));
+      return String.join(":", "arn", partition.getId(), service, region, ACCOUNT_PROBE, path);
+    }
+
+    String template(String value) {
+      for (var entry : VALUES.entrySet()) {
+        value = value.replace(entry.getValue(), entry.getKey());
+      }
+      return value;
+    }
+  }
+
+  private record RouteContext(Map<Identifier, Value> staticArguments, boolean usesInput,
+      String parameter, String probe, boolean pathStyle, Optional<ArnProbe> arn, ArnRegion arnRegion) {
+    RouteContext(Map<Identifier, Value> arguments, boolean usesInput,
+        String parameter, String probe, boolean pathStyle) {
+      this(arguments, usesInput, parameter, probe, pathStyle, Optional.empty(), ArnRegion.REGIONAL);
+    }
+
+    RouteContext(Map<Identifier, Value> arguments, ArnProbe arn, ArnRegion region) {
+      this(arguments, false, "Bucket", "", false, Optional.of(arn), region);
+    }
+
+    String template(String text) {
+      if (!probe.isEmpty()) {
+        return text.replace(probe, "{member}");
+      }
+      return arn.map(value -> value.template(text)).orElse(text);
+    }
+
+    Optional<String> addressTemplate(String url) {
+      if (probe.equals(BUCKET_PROBE)) {
+        return Optional.of(url.replace(BUCKET_PROBE + ".", "").replace("/" + BUCKET_PROBE, ""));
+      }
+
+      return Optional.of(template(url))
+          .filter(value -> !probe.equals(DIRECTORY_PROBE) || !value.contains(DIRECTORY_ZONE_PROBE));
+    }
+  }
+
+  /**
+   * The routesForMode method combines equal addresses and signing settings
+   * across partitions. A location entry can name a region or a partition.
+   */
+  private static ArrayNode routesForMode(
+      EndpointRuleSet rules, String signingName, RouteMode mode, List<Partition> partitions,
+      RouteContext context) {
+    var grouped = partitions.stream()
+        .flatMap(partition -> partitionRoutes(rules, signingName, mode, partition, context).stream())
+        .collect(Collectors.groupingBy(
+            RouteLocations::address,
+            LinkedHashMap::new,
+            Collectors.flatMapping(route -> route.locations().stream(), Collectors.toList())));
+
+    return grouped.entrySet().stream()
+        .map(entry -> entry.getKey().withMember(
+            "locations", entry.getValue().stream().map(Node::from).collect(ArrayNode.collect())))
+        .collect(ArrayNode.collect());
+  }
+
+  /**
+   * The partitionRoutes method publishes a partition ID only if every
+   * catalogued region resolves to the same route. A partial match retains
+   * individual region names so the client can detect unsupported settings.
+   */
+  private static List<RouteLocations> partitionRoutes(
+      EndpointRuleSet rules, String signingName, RouteMode mode, Partition partition,
+      RouteContext context) {
+    var regions = partition.getRegions().keySet();
+    var grouped = regions.stream()
+        .flatMap(region -> evaluateAddress(rules, signingName, mode, partition, region, context).stream()
+            .map(address -> new RegionalRoute(region, address)))
+        .collect(Collectors.groupingBy(
+            RegionalRoute::address,
+            LinkedHashMap::new,
+            Collectors.mapping(RegionalRoute::region, Collectors.toList())));
+
+    var defaultAddress = grouped.values().stream().mapToInt(List::size).sum() == regions.size()
+        ? grouped.entrySet().stream().max(Map.Entry.comparingByValue(
+            java.util.Comparator.comparingInt(List::size))).map(Map.Entry::getKey)
+        : Optional.<ObjectNode>empty();
+    return grouped.entrySet().stream()
+        .map(entry -> new RouteLocations(
+            entry.getKey(),
+            defaultAddress.filter(entry.getKey()::equals).isPresent()
+                ? List.of(partition.getId())
+                : entry.getValue()))
+        .toList();
+  }
+
+  /**
+   * The ruleArguments method supplies only built-ins declared by the rule.
+   * Smithy's evaluator fills in the rule's own parameter defaults.
+   */
+  private static List<RuleArgument> ruleArguments(
+      EndpointRuleSet rules, Map<String, Value> builtIns) {
+    return rules.getParameters().toList().stream()
+        .flatMap(parameter -> parameter.getBuiltIn().stream()
+            .filter(builtIns::containsKey)
+            .map(key -> new RuleArgument(parameter.getName(), key, builtIns.get(key))))
+        .toList();
+  }
+
+  /**
+   * The evaluateAddress method keeps headers and signing overrides for a
+   * context that resolves independently of the request. Without the Bucket
+   * member, for example, CreateBucket selects an S3 Express signing name
+   * even when the actual request names a general purpose bucket.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/parameters.rst (contextParam).
+   * @see EndpointValue#getHeaders
+   */
+  private static Optional<ObjectNode> evaluateAddress(
+      EndpointRuleSet rules, String signingName, RouteMode mode, Partition partition, String region,
+      RouteContext context) {
+    var clientRegion = switch (context.arnRegion()) {
+      case REGIONAL -> Optional.of(region);
+      default -> partition.getRegions().keySet().stream().filter(value -> !value.equals(region)).findFirst();
+    };
+    if (clientRegion.isEmpty()) {
+      return Optional.empty();
+    }
+
+    var builtIns = new HashMap<>(mode.builtIns(clientRegion.orElseThrow()));
+    if (context.arnRegion() == ArnRegion.CROSS_REGION_DISABLED) {
+      builtIns.put(ARN_REGION, Value.booleanValue(false));
+    }
+
+    var arguments = ruleArguments(rules, builtIns);
+    var declared = arguments.stream().map(RuleArgument::builtIn).collect(Collectors.toSet());
+    if (!mode.acceptsParameters(declared)) {
+      return Optional.empty();
+    }
+
+    var inputs = arguments.stream().collect(Collectors.toMap(
+        RuleArgument::parameter, RuleArgument::value, (previous, current) -> current, HashMap::new));
+    if (!context.probe().isEmpty()) {
+      inputs.put(Identifier.of(context.parameter()), Value.stringValue(context.probe()));
+    }
+    context.arn().ifPresent(arn -> inputs.put(Identifier.of(context.parameter()),
+        Value.stringValue(arn.value(partition, region))));
+    if (context.pathStyle()) {
+      inputs.put(Identifier.of("ForcePathStyle"), Value.booleanValue(true));
+    }
+    // Smithy's staticContextParams take precedence over client and built-in values.
+    inputs.putAll(context.staticArguments());
+
+    var result = RuleEvaluator.evaluate(rules, inputs);
+    if (!(result instanceof EndpointValue address)) {
+      return Optional.empty();
+    }
+
+    var headers = ObjectNode.builder();
+    address.getHeaders().forEach((name, values) -> headers.withMember(name, values.stream()
+        .map(context::template).map(Node::from).collect(ArrayNode.collect())));
+    var routeHeaders = Optional.of(headers.build()).filter(value -> !value.isEmpty());
+
+    return routeAddress(address.getUrl(), mode, region, context)
+        .flatMap(route -> signingProperties(address, signingName, region)
+            .filter(signing -> !context.usesInput()
+                || (routeHeaders.isEmpty() && signing.getStringMember("signingName").isEmpty()))
+            .map(signing -> Node.objectNodeBuilder()
+                .withMember("url", route.url())
+                .withOptionalMember("headers", routeHeaders)
+                .withOptionalMember("hostPrefix", route.hostPrefix().map(Node::from))
+                .withOptionalMember("accountPrefix", route.accountPrefix().map(Node::from))
+                .build().merge(signing)));
+  }
+
+  /**
+   * The routeAddress method lets regions share a route when Smithy's URL differs
+   * only by the region label. A custom route is available when the rule keeps
+   * the configured URL or adds a supported prefix to its host.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/specification.rst (URL field).
+   */
+  private static Optional<RouteAddress> routeAddress(
+      String url, RouteMode mode, String region, RouteContext context) {
+    if (!mode.usesCustomUrl()) {
+      return context.addressTemplate(url.replace("." + region + ".", ".{region}."))
+          .map(RouteAddress::new);
+    }
+
+    if (url.equals(PROBE_URL) || url.startsWith(PROBE_URL + "/")) {
+      return context.addressTemplate(url.replace(PROBE_URL, "{url}")).map(RouteAddress::new);
+    }
+
+    return customHostPrefix(url).flatMap(prefix -> {
+      if (context.probe().equals(ACCOUNT_PROBE) && prefix.equals(ACCOUNT_PROBE + ".")) {
+        return Optional.of(new RouteAddress("{url}", Optional.empty(), Optional.of(true)));
+      }
+
+      return context.arn()
+          .map(arn -> new RouteAddress("{url}", Optional.of(arn.template(prefix)), Optional.empty()));
+    });
+  }
+
+  /**
+   * The customHostPrefix method accepts a modeled change to the hostname alone.
+   * The client applies the prefix to its configured URL, so the route cannot
+   * also carry a change to the scheme, port, or path.
+   *
+   * See refs/smithy/docs/source-2.0/additional-specs/rules-engine/standard-library.rst (URL structure).
+   * @see URI#getHost()
+   */
+  private static Optional<String> customHostPrefix(String url) {
+    try {
+      return Optional.ofNullable(new URI(url).getHost())
+          .filter(host -> host.endsWith("." + PROBE_HOST) && url.equals("https://" + host))
+          .map(host -> host.substring(0, host.length() - PROBE_HOST.length()));
+    } catch (URISyntaxException invalidUrl) {
+      return Optional.empty();
+    }
+  }
+
+  /**
+   * The signingProperties method takes overrides from the SigV4 entry. A
+   * service can require a different signing name for a particular URL.
+   *
+   * See refs/smithy/docs/source-2.0/aws/rules-engine/auth-schemes.rst (sigv4 authentication scheme validator).
+   */
+  private static Optional<ObjectNode> signingProperties(
+      EndpointValue address, String signingName, String region) {
+    var auth = address.getProperties().get("authSchemes");
+    if (auth == null) {
+      return Optional.of(Node.objectNode());
+    }
+
+    return auth.toNode().expectArrayNode().getElements().stream()
+        .map(Node::expectObjectNode)
+        .filter(scheme -> scheme.expectStringMember("name").getValue().equals("sigv4"))
+        .findFirst()
+        .map(scheme -> signingOverrides(scheme, signingName, region));
+  }
+
+  /**
+   * The signingOverrides method preserves the separate Smithy settings for
+   * path normalization and percent encoding. A route can share an entry
+   * across regions when each request signs in its own region.
+   */
+  private static ObjectNode signingOverrides(
+      ObjectNode scheme, String serviceSigningName, String region) {
+    return Node.objectNodeBuilder()
+        .withOptionalMember("signingName", scheme.getStringMember("signingName")
+            .filter(name -> !name.getValue().equals(serviceSigningName)))
+        .withOptionalMember("signingRegion", scheme.getStringMember("signingRegion")
+            .filter(name -> !name.getValue().equals(region)))
+        .withOptionalMember(
+            "disableDoubleEncoding", scheme.getBooleanMember("disableDoubleEncoding"))
+        .withOptionalMember("disableNormalizePath", scheme.getBooleanMember("disableNormalizePath"))
+        .build();
+  }
+
+  /**
+   * The operationInputRef method supplies a component even when Smithy
+   * uses Unit. An operation with no input fields can still require an
+   * empty document or carry protocol fields in its request.
+   *
+   * @see Context#putSynthesizedSchema
+   */
+  static Schema operationInputRef(Context<? extends Trait> context, OperationShape operation) {
+    var input = operation.getInputShape();
+    if (input.equals(UnitTypeTrait.UNIT)) {
+      var name = context.getService().getContextualName(input);
+      var empty = Schema.builder().type("object")
+          .additionalProperties(NO_ADDITIONAL_PROPERTIES).build();
+      var pointer = context.putSynthesizedSchema(name, empty);
+      return Schema.builder().ref(pointer).build();
+    }
+
+    return context.createRef(input);
+  }
+
+  /**
+   * The getProtocols method registers AWS Query and EC2 Query separately
+   * because Smithy selects a provider by the exact trait on the service.
+   * A provider registered for AWS Query alone cannot convert the EC2 model.
+   *
+   * @see OpenApiProtocol#getProtocolType
+   * @see "refs/smithy/docs/source-2.0/guides/model-translations/converting-to-openapi.rst (protocol)"
+   */
+  @Override
+  public List<OpenApiProtocol<? extends Trait>> getProtocols() {
+    return List.of(
+        new AwsJsonProtocol<>(AwsJson1_0Trait.class, "application/x-amz-json-1.0"),
+        new AwsJsonProtocol<>(AwsJson1_1Trait.class, "application/x-amz-json-1.1"),
+        new AwsQueryOpenApiProtocol<>(AwsQueryTrait.class, true),
+        new AwsQueryOpenApiProtocol<>(Ec2QueryTrait.class, false),
+        new AwsRestXmlOpenApiProtocol());
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public List<OpenApiMapper> getOpenApiMappers() {
+    return List.of(new AwsServiceMetadata(), validators);
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public List<JsonSchemaMapper> getJsonSchemaMappers() {
+    return List.of(
+        new AwsEmptyInput(), new AwsErrorMetadata(), new AwsRestXmlOpenApiProtocol.XmlMetadata(), validators);
+  }
+
+  /**
+   * The AwsJsonValidators mapper lets separate operation documents refer to
+   * the same validator after Smithy has applied the shape and member traits.
+   * Each error component retains its own code and retry policy for error dispatch.
+   *
+   * @see JsonSchemaMapper#updateSchema
+   * @see OpenApiMapper#after
+   */
+  private static final class AwsJsonValidators implements JsonSchemaMapper, OpenApiMapper {
+    private final Map<String, Schema> definitions = new TreeMap<>();
+
+    @Override
+    public byte getOrder() {
+      return Byte.MAX_VALUE;
+    }
+
+    @Override
+    public void updateDefaultSettings(Model model, OpenApiConfig config) {
+      definitions.clear();
+    }
+
+    @Override
+    public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
+      var model = context.getModel();
+      var shape = context.getShape();
+      var config = context.getConfig();
+      var service = model.expectShape(config.getService());
+      if (!(service.hasTrait(AwsJson1_0Trait.ID) || service.hasTrait(AwsJson1_1Trait.ID))) {
+        return builder;
+      }
+
+      if (shape.hasTrait(ErrorTrait.ID)) {
+        var schema = builder.build();
+        var check = schema.toBuilder().description(null).removeExtension("x-aws-error").build();
+        return Schema.builder()
+            .ref(sharedReference(config, "_Error", check))
+            .description(schema.getDescription().orElse(null))
+            .putExtension("x-aws-error", schema.getExtension("x-aws-error").orElseThrow());
+      }
+
+      if (!shape.isMemberShape()
+          || (shape.getMemberTrait(model, LengthTrait.class).isEmpty()
+              && shape.getMemberTrait(model, PatternTrait.class).isEmpty())) {
+        return builder;
+      }
+
+      var schema = builder.build();
+      if (schema.getType().filter("string"::equals).isEmpty()) {
+        return builder;
+      }
+
+      var check = schema.toBuilder()
+          .description(null)
+          .defaultValue(schema.getDefaultValue().filter(value -> !value.isNullNode()).orElse(null))
+          .build();
+      return Schema.builder()
+          .ref(sharedReference(config, "_String", check))
+          .description(schema.getDescription().orElse(null));
+    }
+
+    private String sharedReference(JsonSchemaConfig config, String prefix, Schema check) {
+      var identity = UUID.nameUUIDFromBytes(Node.printJson(check.toNode()).getBytes(StandardCharsets.UTF_8));
+      var name = prefix + Long.toUnsignedString(identity.getLeastSignificantBits(), 36);
+      definitions.put(name, check);
+
+      return config.getDefinitionPointer() + "/" + name;
+    }
+
+    @Override
+    public OpenApi after(Context<? extends Trait> context, OpenApi openapi) {
+      var components = openapi.getComponents().toBuilder();
+      definitions.forEach(components::putSchema);
+      return openapi.toBuilder().components(components.build()).build();
+    }
+  }
+
+  /**
+   * The AwsEmptyInput mapper distinguishes an operation input with zero
+   * Smithy members from a free-form object. The caller can pass an empty
+   * record; the generated schema rejects any supplied member.
+   *
+   * @see JsonSchemaMapper#updateSchema
+   * @see InputTrait
+   */
+  private static final class AwsEmptyInput implements JsonSchemaMapper {
+    /** {@inheritDoc} */
+    @Override
+    public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
+      var shape = context.getShape();
+      if (shape.hasTrait(InputTrait.class) && shape.members().isEmpty()) {
+        return builder.additionalProperties(NO_ADDITIONAL_PROPERTIES);
+      }
+
+      return builder;
+    }
+  }
+
+  /**
+   * The AwsJsonProtocol class gives each projected operation a separate
+   * OpenAPI document. The HTTP path is shared, so the X-Amz-Target header
+   * identifies the operation on the wire. The selected protocol version
+   * determines the media type for requests and responses.
+   *
+   * @see "AWS JSON 1.0 and 1.1, Identification for claiming"
+   */
+  public static final class AwsJsonProtocol<P extends Trait> implements OpenApiProtocol<P> {
+    private final Class<P> protocolType;
+    private final String contentType;
+
+    private AwsJsonProtocol(Class<P> protocolType, String contentType) {
+      this.protocolType = protocolType;
+      this.contentType = contentType;
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    public Class<P> getProtocolType() {
+      return protocolType;
+    }
+
+    /**
+     * The updateDefaultSettings method uses the AWS JSON default timestamp
+     * format and keeps integral shapes distinct from fractional numbers.
+     *
+     * @see "AWS JSON 1.0, Shape serialization"
+     */
     @Override
     public void updateDefaultSettings(Model model, OpenApiConfig config) {
       config.setDefaultTimestampFormat(TimestampFormatTrait.Format.EPOCH_SECONDS);
       config.setUseIntegerType(true);
     }
 
+    /** {@inheritDoc} */
     @Override
-    public String getOperationUri(Context<AwsJson1_0Trait> context, OperationShape operation) {
+    public String getOperationUri(Context<P> context, OperationShape operation) {
       return "/";
     }
 
+    /** {@inheritDoc} */
     @Override
-    public String getOperationMethod(Context<AwsJson1_0Trait> context, OperationShape operation) {
+    public String getOperationMethod(Context<P> context, OperationShape operation) {
       return "POST";
     }
 
+    /**
+     * The createOperation method describes the target header and JSON body
+     * together, so two operations that share the HTTP path can still have
+     * distinct input and response schemas.
+     */
     @Override
     public Optional<Operation> createOperation(
-        Context<AwsJson1_0Trait> context, OperationShape operation) {
-      String target = context.getService().getId().getName() + "." + operation.getId().getName();
-      Model model = context.getModel();
-      StructureShape input = model.expectShape(operation.getInputShape(), StructureShape.class);
+        Context<P> context, OperationShape operation) {
+      var description = OperationObject.builder()
+          .operationId(operation.getId().getName())
+          .addParameter(targetHeader(context.getService(), operation))
+          .requestBody(requestBody(context, operation))
+          .putResponse("200", successResponse(context, operation));
 
-      var tokens =
-          input.members().stream()
-              .filter(member -> member.hasTrait("smithy.api#idempotencyToken"))
-              .map(member -> Node.from(member.getMemberName()))
-              .collect(ArrayNode.collect());
+      addModeledResponses(context, operation, description);
 
-      ResponseObject.Builder success =
-          ResponseObject.builder().description("Successful operation response");
+      var method = getOperationMethod(context, operation);
+      var uri = getOperationUri(context, operation);
+      return Optional.of(Operation.create(method, uri, description));
+    }
 
-      // An operation with no output fields can succeed with an empty body.
-      // Leave the body schema out so the client accepts that response.
-      // See Empty body serialization in
-      // refs/smithy/docs/source-2.0/aws/protocols/aws-json.rst.template.
-      Optional.of(operation.getOutputShape())
+    /**
+     * The targetHeader method constrains X-Amz-Target to the Smithy
+     * service name and operation name that AWS expects.
+     */
+    private static ParameterObject targetHeader(ServiceShape service, OperationShape operation) {
+      var target = service.getId().getName() + "." + operation.getId().getName();
+      var schema = Schema.builder().type("string").enumValues(List.of(target)).build();
+
+      return ParameterObject.builder()
+          .name("X-Amz-Target")
+          .in("header")
+          .required(true)
+          .schema(schema)
+          .build();
+    }
+
+    /**
+     * The requestBody method requires a JSON document even when the
+     * operation has no input members.
+     *
+     * @see "AWS JSON 1.0, Empty body serialization"
+     */
+    private RequestBodyObject requestBody(Context<P> context, OperationShape operation) {
+      var inputSchema = operationInputRef(context, operation);
+      var content = MediaTypeObject.builder().schema(inputSchema).build();
+
+      return RequestBodyObject.builder().required(true).putContent(contentType, content).build();
+    }
+
+    /**
+     * The successResponse method leaves the body schema absent when the
+     * operation has no output members. The generated client can then
+     * accept a successful reply with an empty body.
+     *
+     * @see "AWS JSON 1.0, Empty body serialization"
+     */
+    private ResponseObject successResponse(Context<P> context, OperationShape operation) {
+      var content = Optional.of(operation.getOutputShape())
           .filter(id -> !id.equals(UnitTypeTrait.UNIT))
-          .map(id -> model.expectShape(id, StructureShape.class))
+          .map(id -> context.getModel().expectShape(id, StructureShape.class))
           .filter(output -> !output.members().isEmpty())
           .map(context::createRef)
           .map(schema -> MediaTypeObject.builder().schema(schema).build())
-          .ifPresent(content -> success.putContent(CONTENT_TYPE, content));
+          .map(media -> Map.of(contentType, media))
+          .orElseGet(Map::of);
 
-      var targetValue = Schema.builder().type("string").enumValues(List.of(target)).build();
-      var targetHeader =
-          ParameterObject.builder()
-              .name("X-Amz-Target")
-              .in("header")
-              .required(true)
-              .schema(targetValue)
-              .build();
+      return ResponseObject.builder()
+          .description("Successful operation response")
+          .content(content)
+          .build();
+    }
 
-      var inputSchema = context.createRef(operation.getInputShape());
-      var requestContent = MediaTypeObject.builder().schema(inputSchema).build();
-      var requestBody =
-          RequestBodyObject.builder()
-              .required(true)
-              .putContent(CONTENT_TYPE, requestContent)
-              .build();
+    /**
+     * The addModeledResponses method keeps every modeled error for a status.
+     * OpenAPI has a single response per status, even when AWS can return
+     * several different error types for it.
+     *
+     * @see OperationIndex#getErrors
+     */
+    private void addModeledResponses(
+        Context<P> context,
+        OperationShape operation,
+        OperationObject.Builder description) {
+      var errorsByStatus = OperationIndex.of(context.getModel()).getErrors(operation).stream()
+          .collect(Collectors.groupingBy(
+              error -> getOperationResponseStatusCode(context, error),
+              TreeMap::new,
+              Collectors.mapping(context::createRef, Collectors.toList())));
 
-      var pagination =
-          operation.findTrait("smithy.api#paginated").map(Trait::toNode).orElse(Node.objectNode());
-      var waiters =
-          operation.findTrait("smithy.waiters#waitable").map(Trait::toNode).orElse(Node.objectNode());
+      errorsByStatus.forEach(
+          (status, errors) -> description.putResponse(status, errorResponse(errors)));
+    }
 
-      OperationObject.Builder result =
-          OperationObject.builder()
-              .operationId(operation.getId().getName())
-              .addParameter(targetHeader)
-              .requestBody(requestBody)
-              .putResponse("200", success.build())
-              .putExtension("x-aws-idempotency-tokens", tokens)
-              .putExtension("x-aws-pagination", pagination)
-              .putExtension("x-aws-waiters", waiters);
+    /**
+     * The errorResponse method uses a direct schema reference for one error
+     * and an OpenAPI anyOf when the status can carry multiple shapes.
+     */
+    private ResponseObject errorResponse(List<Schema> errors) {
+      var schema = errors.size() == 1 ? errors.get(0) : Schema.builder().anyOf(errors).build();
+      var content = MediaTypeObject.builder().schema(schema).build();
 
-      var responses =
-          OperationIndex.of(model).getErrors(operation).stream()
-              .collect(
-                  Collectors.groupingBy(
-                      error -> getOperationResponseStatusCode(context, error),
-                      TreeMap::new,
-                      Collectors.mapping(context::createRef, Collectors.toList())));
-
-      // OpenAPI allows one response per status. Preserve every modeled
-      // error at that status so the generated client can decode its payload.
-      responses.forEach(
-          (status, errors) -> {
-            Schema errorSchema =
-                switch (errors.size()) {
-                  case 1 -> errors.get(0);
-                  default -> Schema.builder().anyOf(errors).build();
-                };
-
-            var content = MediaTypeObject.builder().schema(errorSchema).build();
-            var response =
-                ResponseObject.builder()
-                    .description("Modeled AWS failure")
-                    .putContent(CONTENT_TYPE, content)
-                    .build();
-
-            result.putResponse(status, response);
-          });
-
-      return Optional.of(
-          Operation.create(
-              getOperationMethod(context, operation), getOperationUri(context, operation), result));
+      return ResponseObject.builder()
+          .description("Modeled AWS failure")
+          .putContent(contentType, content)
+          .build();
     }
   }
 
   /**
-   * The AwsServiceMetadata mapper retains the protocol, signing name, and
-   * regional rules that AwsClient uses for each generated operation.
+   * The AwsServiceMetadata mapper lets the TypeScript generator keep
+   * transport traits beside the operation schemas. In REST JSON, it
+   * retains the relationship between modeled members and their wire names.
+   *
+   * @see OpenApiMapper
    */
   public static final class AwsServiceMetadata implements OpenApiMapper {
     /**
-     * The jsonMemberName method supplies the JSON name for a modeled member.
-     * Using the same name for a request field and its token lets the client find
-     * the field after schema encoding.
-     *
-     * See refs/smithy/docs/source-2.0/spec/protocol-traits.rst (jsonName).
-     */
-    private static String jsonMemberName(MemberShape member) {
-      return member
-          .getTrait(JsonNameTrait.class)
-          .map(JsonNameTrait::getValue)
-          .orElseGet(member::getMemberName);
-    }
-
-    /**
-     * The jsonNames method lets generated resource codecs use a Smithy member
-     * name even when AWS spells it differently in JSON. Request codecs need
-     * aliases for the complete input. Response codecs need only those for
-     * members present in the response body.
-     *
-     * See refs/smithy/smithy-openapi JsonValueNodeTransformer#getKey and
-     * refs/smithy/docs/source-2.0/spec/http-bindings.rst. The ObjectNode
-     * collector preserves the bindings' order in the generated document.
-     */
-    private static ObjectNode jsonNames(Collection<HttpBinding> bindings) {
-      return bindings.stream()
-          .map(HttpBinding::getMember)
-          .map(member -> Map.entry(member.getMemberName(), jsonMemberName(member)))
-          .filter(name -> !name.getKey().equals(name.getValue()))
-          .collect(
-              ObjectNode.collectStringKeys(
-                  Map.Entry::getKey, entry -> Node.from(entry.getValue())));
-    }
-
-    /**
-     * The before mapper supplies service metadata used for address resolution
-     * and signing. AWS Query also needs the namespace to decode XML replies.
-     *
-     * See refs/smithy/smithy-openapi OpenApiMapper#before and
-     * refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst.
+     * The before mapper supplies the signing name and protocol traits
+     * required across the service. An AWS Query projection requires its
+     * service's XML namespace.
      */
     @Override
     public void before(Context<? extends Trait> context, OpenApi.Builder builder) {
       var service = context.getService();
+      var protocol = context.getProtocolTrait();
+      var signingName = service.expectTrait(SigV4Trait.class).getName();
+      var queryCompatible = service.getTrait(AwsQueryCompatibleTrait.class)
+          .map(trait -> Node.from(true));
+      var restXml = Optional.of(protocol).filter(RestXmlTrait.class::isInstance);
 
-      var protocolTrait = context.getProtocolTrait();
-      String protocol = protocolTrait.toShapeId().getName();
+      var metadata = Node.objectNodeBuilder()
+          .withMember("service", service.getId().toString())
+          .withMember("version", service.getVersion())
+          .withMember("protocol", protocol.toShapeId().getName())
+          .withMember("signingName", signingName)
+          .withOptionalMember("awsQueryCompatible", queryCompatible)
+          .withOptionalMember("xmlNamespace", xmlNamespace(service, protocol))
+          .withOptionalMember("restXml", restXml)
+          .build();
 
-      var signingName =
-          service
-              .findTrait("aws.auth#sigv4")
-              .orElseThrow()
-              .toNode()
-              .expectObjectNode()
-              .expectStringMember("name");
-
-      var endpointRules =
-          service.findTrait("smithy.rules#endpointRuleSet").map(Trait::toNode).orElseThrow();
-
-      var metadata =
-          Node.objectNodeBuilder()
-              .withMember("service", service.getId().toString())
-              .withMember("version", service.getVersion())
-              .withMember("protocol", protocol)
-              .withMember("signingName", signingName)
-              .withMember("endpointRules", endpointRules);
-
-      if (protocolTrait instanceof AwsQueryTrait) {
-        var namespace =
-            service
-                .findTrait("smithy.api#xmlNamespace")
-                .orElseThrow()
-                .toNode()
-                .expectObjectNode()
-                .expectStringMember("uri");
-
-        metadata.withMember("xmlNamespace", namespace);
-      }
-
-      builder.putExtension("x-aws-service", metadata.build());
+      builder.putExtension("x-aws-service", metadata);
     }
 
     /**
-     * The updateOperation mapper preserves the REST JSON input structure that
-     * callers pass to the client. Smithy publishes body fields and labels
-     * separately. HttpBindingIndex identifies which input members the client
-     * must send outside the JSON document.
+     * The xmlNamespace method records the modeled namespace for REST XML
+     * and both Query protocols. AWS Query projection fails if its service
+     * supplies no namespace. The EC2 Query trait requires a namespace on
+     * the service model itself.
      *
-     * See refs/smithy/docs/source-2.0/spec/http-bindings.rst and
-     * refs/smithy/smithy-openapi OpenApiMapper#updateOperation. The ObjectNode
-     * collector retains the request bindings' order in the generated document.
+     * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (ec2Query trait and Response serialization)"
+     */
+    private static Optional<Node> xmlNamespace(ServiceShape service, Trait protocol) {
+      if (!(protocol instanceof RestXmlTrait || protocol instanceof AwsQueryTrait || protocol instanceof Ec2QueryTrait)) {
+        return Optional.empty();
+      }
+
+      var namespace = service.getTrait(XmlNamespaceTrait.class);
+      if (protocol instanceof AwsQueryTrait && namespace.isEmpty()) {
+        throw new IllegalArgumentException(
+            service.getId() + " requires an XML namespace for AWS Query");
+      }
+
+      return namespace.map(XmlNamespaceTrait::getUri).map(Node::from);
+    }
+
+    /**
+     * Continuation tokens can inherit their member names from the service.
+     * Resolve them through PaginatedIndex#getPaginationInfo so the client can
+     * copy the reply token into the next request. See refs/smithy/docs/source-2.0/spec/behavior-traits.rst
+     * (paginated trait) and smithy-jsonschema JsonSchemaConverter#toPropertyName.
      */
     @Override
     public OperationObject updateOperation(
@@ -287,113 +975,224 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
         OperationObject operation,
         String method,
         String path) {
-      if (!(context.getProtocolTrait() instanceof RestJson1Trait)) {
-        return operation;
+      var restJson = context.getProtocolTrait() instanceof RestJson1Trait;
+      var input = context.getModel().expectShape(shape.getInputShape(), StructureShape.class);
+      var converter = context.getJsonSchemaConverter();
+
+      var result = operation.toBuilder()
+          .putExtension("x-aws-idempotency-tokens", tokenNames(converter, input));
+
+      if (shape.hasTrait(PaginatedTrait.ID)) {
+        var pagination = PaginatedIndex.of(context.getModel())
+            .getPaginationInfo(context.getService(), shape)
+            .orElseThrow(() -> new IllegalArgumentException("Invalid pagination for " + shape.getId()));
+
+        var outputToken = pagination.getOutputTokenMemberPath().stream()
+            .map(converter::toPropertyName)
+            .collect(Collectors.joining("."));
+
+        result.putExtension("x-aws-pagination", Node.objectNode()
+            .withMember("inputToken", converter.toPropertyName(pagination.getInputTokenMember()))
+            .withMember("outputToken", outputToken));
       }
 
+      if (restJson) {
+        addRestJsonMetadata(context, shape, result);
+      }
+
+      return result.build();
+    }
+
+    /**
+     * The tokenNames method uses the name the request schema encodes.
+     * A REST JSON jsonName override must match the field the client
+     * inspects before supplying a missing token.
+     *
+     * @see JsonSchemaConverter#toPropertyName
+     */
+    private static ArrayNode tokenNames(JsonSchemaConverter converter, StructureShape input) {
+      return input.members().stream()
+          .filter(member -> member.hasTrait(IdempotencyTokenTrait.ID))
+          .map(converter::toPropertyName)
+          .map(Node::from)
+          .collect(ArrayNode.collect());
+    }
+
+    /**
+     * The addRestJsonMetadata method lets the emitter validate the caller's
+     * input as one object even though OpenAPI describes the body and parameters
+     * separately. Smithy permits one {@code httpPayload} member per input. A
+     * buffered blob with that trait takes the entire body, so the emitter
+     * receives it only in the binary request metadata.
+     *
+     * @see HttpBindingIndex#getRequestBindings
+     * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)"
+     */
+    private static void addRestJsonMetadata(
+        Context<? extends Trait> context, OperationShape shape, OperationObject.Builder result) {
       var model = context.getModel();
       var index = HttpBindingIndex.of(model);
-      var bindings = index.getRequestBindings(shape);
+      var converter = context.getJsonSchemaConverter();
 
-      var requestParameters = bindings.values().stream().filter(binding -> {
-        var location = binding.getLocation();
-        return switch (location) {
-          case LABEL, QUERY, HEADER -> true;
-          case DOCUMENT -> false;
-          default -> throw new IllegalArgumentException(
-              shape.getId() + " uses an unsupported REST JSON binding: " + location);
-        };
-      });
+      var bindings = index.getRequestBindings(shape).values().stream()
+          .collect(Collectors.partitioningBy(
+              binding -> binding.getLocation() == HttpBinding.Location.PAYLOAD));
 
-      var parameters =
-          requestParameters
-              .collect(
-                  ObjectNode.collectStringKeys(
-                      binding -> jsonMemberName(binding.getMember()),
-                      binding ->
-                          Node.objectNodeBuilder()
-                              .withMember("location", binding.getLocation().toString())
-                              .withMember("name", binding.getLocationName())
-                              .build()));
+      var fields = bindings.get(false).stream()
+          .collect(ObjectNode.collectStringKeys(
+              binding -> converter.toPropertyName(binding.getMember()),
+              binding -> restJsonBinding(shape, binding)));
 
-      var input = model.expectShape(shape.getInputShape(), StructureShape.class);
+      var payload = bindings.get(true).stream()
+          .findFirst()
+          .map(HttpBinding::getMember)
+          .map(member -> restJsonBinaryRequest(
+              model, index, shape, member, converter.toPropertyName(member)));
 
-      var tokens =
-          input.members().stream()
-              .filter(member -> member.hasTrait("smithy.api#idempotencyToken"))
-              .map(AwsServiceMetadata::jsonMemberName)
-              .map(Node::from)
-              .collect(ArrayNode.collect());
+      var errors = OperationIndex.of(model).getErrors(shape).stream()
+          .map(context::createRef)
+          .collect(ArrayNode.collect());
 
-      var errors =
-          OperationIndex.of(model).getErrors(shape).stream()
-              .map(error -> context.createRef(error).toNode())
-              .collect(ArrayNode.collect());
+      result.putExtension("x-aws-input", operationInputRef(context, shape).toNode())
+          .putExtension("x-aws-errors", errors)
+          .putExtension("x-aws-http-bindings", fields);
 
-      var inputNames = jsonNames(bindings.values());
-      var outputNames = jsonNames(index.getResponseBindings(shape, HttpBinding.Location.DOCUMENT));
+      payload.ifPresent(metadata -> result.putExtension("x-aws-binary-request", metadata));
+      restJsonBinaryResponse(context, index, shape)
+          .ifPresent(metadata -> result.putExtension("x-aws-binary-response", metadata));
+    }
 
-      var pagination =
-          shape.findTrait("smithy.api#paginated").map(Trait::toNode).orElse(Node.objectNode());
-      var waiters =
-          shape.findTrait("smithy.waiters#waitable").map(Trait::toNode).orElse(Node.objectNode());
-
-      var result = operation.toBuilder();
-
-      if (!inputNames.getMembers().isEmpty() || !outputNames.getMembers().isEmpty()) {
-        var memberNames =
-            Node.objectNode().withMember("input", inputNames).withMember("output", outputNames);
-
-        result.putExtension("x-aws-member-names", memberNames);
+    /**
+     * The restJsonBinaryRequest method lets the emitter send a buffered blob
+     * using the media type Smithy derives from its payload shape. An operation
+     * that binds a stream or a non-blob shape to the entire body fails
+     * generation because this client has no request codec for it.
+     *
+     * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-restjson1-protocol.rst (Content-Type)"
+     * @see HttpBindingIndex#determineRequestContentType
+     */
+    private static ObjectNode restJsonBinaryRequest(
+        Model model, HttpBindingIndex index, OperationShape operation, MemberShape member, String name) {
+      var target = model.expectShape(member.getTarget());
+      if (!isBufferedBlob(target)) {
+        throw new IllegalArgumentException(
+            operation.getId() + " requires a REST JSON payload codec for " + target.getType());
       }
 
-      return result
-          .putExtension("x-aws-input", context.createRef(shape.getInputShape()).toNode())
-          .putExtension("x-aws-errors", errors)
-          .putExtension("x-aws-http-bindings", parameters)
-          .putExtension("x-aws-idempotency-tokens", tokens)
-          .putExtension("x-aws-pagination", pagination)
-          .putExtension("x-aws-waiters", waiters)
-          .build();
+      var contentType = index.determineRequestContentType(operation, "application/json")
+          .orElseThrow();
+
+      return Node.objectNode()
+          .withMember("member", name)
+          .withMember("contentType", contentType);
+    }
+
+    /**
+     * The restJsonBinaryResponse method lets the emitter use the full output
+     * shape for replies such as Lambda Invoke. The body carries the raw bytes
+     * and a function error can arrive in the FunctionError header. The client
+     * fills an {@code httpResponseCode} member from the received HTTP status,
+     * which can vary by invocation type. Replies without a buffered blob use
+     * the OpenAPI response schema.
+     *
+     * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload, httpHeader, and httpResponseCode)"
+     * @see HttpBindingIndex#determineResponseContentType
+     */
+    private static Optional<ObjectNode> restJsonBinaryResponse(
+        Context<? extends Trait> context, HttpBindingIndex index, OperationShape operation) {
+      var payload = index.getResponseBindings(operation, HttpBinding.Location.PAYLOAD);
+      if (payload.isEmpty()) {
+        return Optional.empty();
+      }
+
+      var member = payload.get(0).getMember();
+      var target = context.getModel().expectShape(member.getTarget());
+      if (!isBufferedBlob(target)) {
+        return Optional.empty();
+      }
+
+      var converter = context.getJsonSchemaConverter();
+      var headers = index.getResponseBindings(operation, HttpBinding.Location.HEADER).stream()
+          .collect(ObjectNode.collectStringKeys(
+              header -> converter.toPropertyName(header.getMember()),
+              header -> Node.from(header.getLocationName().toLowerCase(Locale.ROOT))));
+      var status = index.getResponseBindings(operation, HttpBinding.Location.RESPONSE_CODE)
+          .stream()
+          .findFirst()
+          .map(binding -> Node.from(converter.toPropertyName(binding.getMember())));
+
+      var contentType = index.determineResponseContentType(operation, "application/json")
+          .orElseThrow();
+      var output = context.createRef(operation.getOutputShape()).toNode();
+
+      return Optional.of(Node.objectNodeBuilder()
+          .withMember("output", output)
+          .withMember("member", converter.toPropertyName(member))
+          .withMember("contentType", contentType)
+          .withMember("headers", headers)
+          .withOptionalMember("status", status)
+          .build());
+    }
+
+    private static boolean isBufferedBlob(Shape target) {
+      return target.isBlobShape() && !target.hasTrait(StreamingTrait.ID);
+    }
+
+    /**
+     * The restJsonBinding method lets the emitter distinguish query map entries
+     * from named parameters. In API Gateway GetExport, each key in
+     * {@code parameters}, such as {@code extensions}, is an HTTP query name.
+     *
+     * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpQueryParams)"
+     * @see HttpBindingIndex#getRequestBindings
+     */
+    private static ObjectNode restJsonBinding(OperationShape shape, HttpBinding binding) {
+      return switch (binding.getLocation()) {
+        case LABEL, QUERY, QUERY_PARAMS, HEADER, DOCUMENT -> Node.objectNode()
+            .withMember("location", binding.getLocation().toString())
+            .withMember("name", binding.getLocationName());
+        default -> throw new IllegalArgumentException(
+            shape.getId() + " uses an unsupported REST JSON binding: " + binding.getLocation());
+      };
     }
   }
 
   /**
-   * The AwsErrorMetadata mapper attaches retry traits and the wire error
-   * code to modeled failures. A Query error can use a code or status
-   * different from its Smithy shape name or ordinary HTTP binding.
+   * The AwsErrorMetadata mapper lets the generated client match a wire
+   * error code to its schema even when a Query trait changes the code or
+   * HTTP status from its ordinary Smithy value.
    *
-   * See refs/smithy/smithy-jsonschema JsonSchemaMapper#updateSchema and
-   * refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst.
+   * @see JsonSchemaMapper#updateSchema
    */
   public static final class AwsErrorMetadata implements JsonSchemaMapper {
+    /** {@inheritDoc} */
     @Override
     public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
+      var error = context.getShape().getTrait(ErrorTrait.class);
+
+      return error.map(trait -> builder.putExtension("x-aws-error", metadata(context)))
+          .orElse(builder);
+    }
+
+    /**
+     * A Query response can identify an error by a code that differs from its
+     * shape name. Preserve that code and the retryable trait for the client;
+     * the response supplies the HTTP status. See refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst
+     * (awsQueryError trait) and refs/smithy/docs/source-2.0/spec/behavior-traits.rst (retryable trait).
+     */
+    private static ObjectNode metadata(JsonSchemaMapperContext context) {
       var shape = context.getShape();
-      var error = shape.findTrait("smithy.api#error");
+      var query = shape.getTrait(AwsQueryErrorTrait.class);
+      var code = query.map(AwsQueryErrorTrait::getCode).map(Node::from);
+      var retryable = shape.getTrait(RetryableTrait.class)
+          .map(Trait::toNode)
+          .orElse(Node.nullNode());
 
-      if (error.isEmpty()) {
-        return builder;
-      }
-
-      var queryError = shape.getTrait(AwsQueryErrorTrait.class);
-      int status =
-          queryError
-              .map(AwsQueryErrorTrait::getHttpResponseCode)
-              .orElseGet(() -> HttpBindingIndex.of(context.getModel()).getResponseCode(shape.getId()));
-      var code = queryError.map(AwsQueryErrorTrait::getCode).map(Node::from);
-      var retryable = shape.findTrait("smithy.api#retryable").map(Trait::toNode).orElse(Node.nullNode());
-
-      var metadata = Node.objectNodeBuilder()
+      return Node.objectNodeBuilder()
           .withMember("name", shape.getId().getName())
-          .withMember("fault", error.get().toNode())
-          .withMember("httpStatus", status)
           .withMember("retryable", retryable)
-          .withOptionalMember("code", code);
-
-      builder.putExtension("x-aws-error", metadata.build());
-
-      return builder;
+          .withOptionalMember("code", code)
+          .build();
     }
   }
 }

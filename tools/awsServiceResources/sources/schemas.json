@@ -1,0 +1,9 @@
+{
+  "serviceName": "Schemas",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/schemas/service/2019-12-02/schemas-2019-12-02.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "801f795ec5f7973bcd2c6bae14dc03859c3e54e718f3e4b85b8445f47d798a68",
+    "serviceId": "com.amazonaws.schemas#schemas"
+  }
+}

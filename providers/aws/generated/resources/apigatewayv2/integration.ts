@@ -11,6 +11,35 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  Schema.String,
+).annotate({ description: "A key-value map specifying parameters." });
+
+interface ResourceInputProperties_1 {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  Schema.String,
+).annotate({
+  description:
+    "A map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client.",
+});
+
 interface ResponseParameter {
   readonly Destination?: string;
   readonly Source?: string;
@@ -24,19 +53,7 @@ const ResponseParameter = Schema.Struct({
   identifier: "ResponseParameter",
 });
 
-interface TlsConfig {
-  readonly ServerNameToVerify?: string;
-}
-
-const TlsConfig = Schema.Struct({
-  ServerNameToVerify: Schema.optionalKey(Schema.String),
-}).annotate({
-  description:
-    "The TlsConfig property specifies the TLS configuration for a private integration. Supported only for HTTP APIs.",
-  identifier: "TlsConfig",
-});
-
-type ResponseParameterList = ReadonlyArray<ResponseParameter>;
+type ResponseParameterList = globalThis.ReadonlyArray<ResponseParameter>;
 
 const ResponseParameterList = Schema.Array(ResponseParameter).annotate({
   description: "list of response parameters",
@@ -52,6 +69,34 @@ const ResponseParameterMap = Schema.Struct({
 }).annotate({
   description: "map of response parameter lists",
   identifier: "ResponseParameterMap",
+});
+
+interface ResourceInputProperties_2 {
+  readonly [x: string]: ResponseParameterMap;
+}
+
+const ResourceInputProperties_2 = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+      expected: "a string matching the RegExp [a-zA-Z0-9]+",
+    }),
+  ),
+  ResponseParameterMap,
+).annotate({
+  description:
+    "Parameters that transform the HTTP response from a backend integration before returning the response to clients. Supported only for HTTP APIs.",
+});
+
+interface TlsConfig {
+  readonly ServerNameToVerify?: string;
+}
+
+const TlsConfig = Schema.Struct({
+  ServerNameToVerify: Schema.optionalKey(Schema.String),
+}).annotate({
+  description:
+    "The TlsConfig property specifies the TLS configuration for a private integration. Supported only for HTTP APIs.",
+  identifier: "TlsConfig",
 });
 
 export interface AWSIntegrationProps {
@@ -79,15 +124,9 @@ export interface AWSIntegrationProps {
     | string;
   readonly PassthroughBehavior?: string;
   readonly PayloadFormatVersion?: string;
-  readonly RequestParameters?: {
-    readonly [x: string]: string;
-  };
-  readonly RequestTemplates?: {
-    readonly [x: string]: string;
-  };
-  readonly ResponseParameters?: {
-    readonly [x: string]: ResponseParameterMap;
-  };
+  readonly RequestParameters?: ResourceInputProperties;
+  readonly RequestTemplates?: ResourceInputProperties_1;
+  readonly ResponseParameters?: ResourceInputProperties_2;
   readonly TemplateSelectionExpression?: string;
   readonly TimeoutInMillis?: number;
   readonly TlsConfig?: TlsConfig;
@@ -222,42 +261,9 @@ export const AWSIntegrationPropsSchema = annotateResourceSchema(
           "Specifies the format of the payload sent to an integration. Required for HTTP APIs. For HTTP APIs, supported values for Lambda proxy integrations are 1.0 and 2.0 For all other integrations, 1.0 is the only supported value.",
       }),
     ),
-    RequestParameters: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
-        Schema.String,
-      ).annotate({ description: "A key-value map specifying parameters." }),
-    ),
-    RequestTemplates: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
-        Schema.String,
-      ).annotate({
-        description:
-          "A map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client.",
-      }),
-    ),
-    ResponseParameters: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate(
-            { expected: "a string matching the RegExp [a-zA-Z0-9]+" },
-          ),
-        ),
-        ResponseParameterMap,
-      ).annotate({
-        description:
-          "Parameters that transform the HTTP response from a backend integration before returning the response to clients. Supported only for HTTP APIs.",
-      }),
-    ),
+    RequestParameters: Schema.optionalKey(ResourceInputProperties),
+    RequestTemplates: Schema.optionalKey(ResourceInputProperties_1),
+    ResponseParameters: Schema.optionalKey(ResourceInputProperties_2),
     TemplateSelectionExpression: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -300,15 +306,9 @@ export interface AWSIntegrationRequest {
   readonly IntegrationUri?: string;
   readonly PassthroughBehavior?: string;
   readonly PayloadFormatVersion?: string;
-  readonly RequestParameters?: {
-    readonly [x: string]: string;
-  };
-  readonly RequestTemplates?: {
-    readonly [x: string]: string;
-  };
-  readonly ResponseParameters?: {
-    readonly [x: string]: ResponseParameterMap;
-  };
+  readonly RequestParameters?: ResourceInputProperties;
+  readonly RequestTemplates?: ResourceInputProperties_1;
+  readonly ResponseParameters?: ResourceInputProperties_2;
   readonly TemplateSelectionExpression?: string;
   readonly TimeoutInMillis?: number;
   readonly TlsConfig?: TlsConfig;
@@ -387,42 +387,9 @@ export const AWSIntegrationRequestSchema = Schema.Struct({
         "Specifies the format of the payload sent to an integration. Required for HTTP APIs. For HTTP APIs, supported values for Lambda proxy integrations are 1.0 and 2.0 For all other integrations, 1.0 is the only supported value.",
     }),
   ),
-  RequestParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({ description: "A key-value map specifying parameters." }),
-  ),
-  RequestTemplates: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      Schema.String,
-    ).annotate({
-      description:
-        "A map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client.",
-    }),
-  ),
-  ResponseParameters: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-          expected: "a string matching the RegExp [a-zA-Z0-9]+",
-        }),
-      ),
-      ResponseParameterMap,
-    ).annotate({
-      description:
-        "Parameters that transform the HTTP response from a backend integration before returning the response to clients. Supported only for HTTP APIs.",
-    }),
-  ),
+  RequestParameters: Schema.optionalKey(ResourceInputProperties),
+  RequestTemplates: Schema.optionalKey(ResourceInputProperties_1),
+  ResponseParameters: Schema.optionalKey(ResourceInputProperties_2),
   TemplateSelectionExpression: Schema.optionalKey(
     Schema.String.annotate({
       description:

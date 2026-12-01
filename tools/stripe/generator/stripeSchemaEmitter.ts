@@ -6,7 +6,6 @@ import {
   Match,
   Option,
   Record,
-  type SchemaRepresentation,
   String as Str,
 } from "effect";
 import {
@@ -18,6 +17,7 @@ import {
   VariableDeclarationKind,
   type VariableStatementStructure,
 } from "ts-morph";
+import type { CompiledSchemas } from "../../codegen/schemaCompilation.js";
 import {
   access,
   call,
@@ -30,7 +30,7 @@ const factory = ts.factory;
 interface StripeSchemaDeclaration {
   readonly name: string;
   readonly typeName: string;
-  readonly code: SchemaRepresentation.Code;
+  readonly code: CompiledSchemas["codes"][number];
 }
 
 /**
@@ -58,23 +58,14 @@ export class StripeSchemaEmitter extends Context.Service<StripeSchemaEmitter>()(
         project: Project,
         modulePath: string,
         names: ReadonlyArray<string>,
-        code: SchemaRepresentation.CodeDocument,
+        code: CompiledSchemas,
         rootNames: ReadonlyArray<string>,
         deferModelDependencies = false,
       ) {
         const schemas = yield* Effect.forEach(
           names,
           Effect.fnUntraced(function* (name) {
-            const schema = yield* Record.get(
-              code.references.recursives,
-              name,
-            ).pipe(
-              Option.orElse(() =>
-                Arr.findFirst(
-                  code.references.nonRecursives,
-                  (reference) => reference.$ref === name,
-                ).pipe(Option.map((reference) => reference.code)),
-              ),
+            const schema = yield* Record.get(code.references, name).pipe(
               Option.orElse(() =>
                 Arr.findFirstIndex(rootNames, (root) => root === name).pipe(
                   Option.flatMap((index) => Arr.get(code.codes, index)),
@@ -121,6 +112,7 @@ export class StripeSchemaEmitter extends Context.Service<StripeSchemaEmitter>()(
                 "// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.",
               ),
         });
+        schemaModule.addStatements(code.support);
 
         schemaModule.addTypeAliases(
           Arr.map(schemas, (schema) => ({
@@ -159,10 +151,7 @@ export class StripeSchemaEmitter extends Context.Service<StripeSchemaEmitter>()(
          * until callers use the validator. Catalog roots retain their Struct
          * fields for resource declarations.
          */
-        const sharedNames = Arr.appendAll(
-          Record.keys(code.references.recursives),
-          Arr.map(code.references.nonRecursives, (reference) => reference.$ref),
-        );
+        const sharedNames = Record.keys(code.references);
 
         const dependentModels = Arr.filter(
           schemaModule.getVariableDeclarations(),

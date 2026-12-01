@@ -8,6 +8,7 @@ import {
   ResourceReferenceSchema,
 } from "../../../../../core/resource/model.js";
 import { StripeBillingConfigurationExportResourceSchema } from "./StripeBillingConfigurationExportPropsSchema.js";
+import { StripeBillingConfigurationExportPropsSchemaInputResourceInputAlternatives } from "./StripeBillingConfigurationExportPropsValidators.js";
 
 export type StripeBillingConfigurationExportPropsEntity = {
   readonly apiVersion: string;
@@ -16,7 +17,7 @@ export type StripeBillingConfigurationExportPropsEntity = {
     readonly service: "billing";
     readonly resource: "billing-portal-configuration";
   }>;
-  readonly mode: "test" | "live";
+  readonly mode: StripeBillingConfigurationExportPropsSchemaInputResourceInputAlternatives;
   readonly outputPath: string;
   readonly prices: {
     readonly activeMonthly: ResourceEntity<{
@@ -83,7 +84,7 @@ export const StripeBillingConfigurationExportPropsEntitySchema =
           },
         ).annotate({ expected: "ResourceEntity" }),
       ]),
-      mode: Schema.Literals(["test", "live"]),
+      mode: StripeBillingConfigurationExportPropsSchemaInputResourceInputAlternatives,
       outputPath: Schema.String.check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",

@@ -7,7 +7,6 @@ import {
   Option,
   Path,
   Record,
-  type SchemaRepresentation,
   String as Str,
   Tuple,
 } from "effect";
@@ -31,6 +30,7 @@ import type {
   OpenApiResourcePreparation,
   ResourceOutputCatalog,
 } from "../../codegen/resourceSchemas.js";
+import type { CompiledSchemas } from "../../codegen/schemaCompilation.js";
 import { literal, print } from "../../codegen/typeScriptNodes.js";
 import type { StripeOpenApiInvocation, StripeOpenApiSource } from "../model.js";
 import { StripeCatalogEmitter } from "./stripeCatalogEmitter.js";
@@ -155,7 +155,7 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
 
       /**
        * The emitModules service method returns a complete client that callers
-       * can inspect before publication changes any files. The CodeDocument roots
+       * can inspect before publication changes any files. The schema roots
        * must follow the supplied order of operations and resources, and metadata
        * must identify selected operations. The returned modules give resource
        * declarations their validation and dispatch rules, with imports resolved
@@ -167,7 +167,7 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
           source: typeof StripeOpenApiSource.Type,
           catalog: OperationCatalog,
           operations: ReadonlyArray<StripeOpenApiInvocation>,
-          code: SchemaRepresentation.CodeDocument,
+          code: CompiledSchemas,
           metadata: ReadonlyArray<OperationMetadata>,
           resources: ReadonlyArray<ResourceOutputCatalog>,
           localResources: ReadonlyArray<JsonSchemaResourcePreparation>,
@@ -211,13 +211,7 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
             ...responseNames,
           ];
 
-          const sharedNames = Arr.appendAll(
-            Record.keys(code.references.recursives),
-            Arr.map(
-              code.references.nonRecursives,
-              (reference) => reference.$ref,
-            ),
-          );
+          const sharedNames = Record.keys(code.references);
 
           const modelAssignments = Arr.map(sharedNames, (name) => {
             const family = Arr.findFirst(
@@ -336,26 +330,11 @@ export class StripeModuleEmitter extends Context.Service<StripeModuleEmitter>()(
             resources,
           );
 
-          /**
-           * The declaration schemas accept dependencies whose values become
-           * available during resource execution. Provider invocation schemas
-           * require resolved values and cannot validate those declarations.
-           */
-          const inputContracts: ReadonlyArray<"values" | "entities"> = [
-            "values",
-            "entities",
-          ];
-          const inputs = Arr.flatten(
-            yield* Effect.forEach(inputContracts, (contract) =>
-              resourceInputs.emitResourceInputModules(
-                project,
-                catalog,
-                resourceCatalog,
-                contract,
-                [],
-                localResources,
-              ),
-            ),
+          const inputs = yield* resourceInputs.emitResourceInputModules(
+            project,
+            catalog,
+            resourceCatalog,
+            localResources,
           );
 
           const executableResources = Arr.filter(

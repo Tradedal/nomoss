@@ -299,13 +299,22 @@ export const ResourceInputJsonSchema: Schema.Codec<ResourceInputJson> =
 /**
  * The ResourceReplacementSchema schema requires a reviewed operation order
  * because providers differ in whether creation or removal must finish first.
- * Omitting property paths applies the rule to every selected change.
- * Supplied paths restrict replacement to changes affecting those properties.
+ * Property paths select which changes require replacement. When the paths
+ * are absent, the rule applies to every selected change.
+ * The former name conflict marker identifies saved orders that the planner
+ * must recover using the current declaration's rule.
  */
 export const ResourceReplacementSchema = Schema.Struct({
   order: Schema.Literals(["createBeforeDestroy", "destroyBeforeCreate"]),
   properties: Schema.optionalKey(
     Schema.NonEmptyArray(ResourcePropertyPathSchema),
+  ),
+  conflict: Schema.optionalKey(
+    Schema.Struct({
+      input: Schema.NonEmptyString,
+      output: Schema.NonEmptyString,
+      comparison: Schema.Literals(["exact", "caseInsensitive"]),
+    }),
   ),
 });
 
@@ -463,6 +472,7 @@ export type PlanAction =
       readonly node: ResourceNode;
       readonly current: ResourceNode;
       readonly operations: ReadonlyArray<ResourceOperation>;
+      readonly conditional?: true;
     };
 
 export const PlanAction = Data.taggedEnum<PlanAction>();
@@ -1080,7 +1090,7 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
       const decodeJson = Effect.fn("ResourceModel.decodeJson")(function* <
         Resource,
       >(schema: Schema.Schema<Resource>, encoded: Schema.Json) {
-        const decoded: Resource = yield* Schema.decodeUnknownEffect(
+        const decoded: Resource = yield* Schema.decodeEffect(
           Schema.toCodecJson(Schema.toType(schema)),
         )(encoded);
 

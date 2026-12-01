@@ -11,6 +11,23 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+type ResourceInputAlternatives =
+  | {
+      readonly [x: string]: Schema.Json;
+    }
+  | string;
+
+const ResourceInputAlternatives = Schema.Union([
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+  Schema.String,
+]).annotate({
+  description:
+    "The trust policy that is associated with this role. Trust policies define which entities can assume the role. You can associate only one trust policy with a role. For an example of a policy that can be used to assume a role, see [Template Examples](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#aws-resource-iam-role--examples). For more information about the elements that you can use in an IAM policy, see [Policy Elements Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *User Guide*.",
+});
+
 interface Policy {
   readonly PolicyDocument:
     | string
@@ -40,6 +57,13 @@ const Policy = Schema.Struct({
   identifier: "Policy",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Policy>;
+
+const ResourceInputItems = Schema.Array(Policy).annotate({
+  description:
+    "Adds or updates an inline policy document that is embedded in the specified IAM role.\n When you embed an inline policy in a role, the inline policy is used as part of the role's access (permissions) policy. The role's trust policy is created at the same time as the role. You can update a role's trust policy later. For more information about IAM roles, go to [Using Roles to Delegate Permissions and Federate Identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-toplevel.html).\n A role can also have an attached managed policy. For information about policies, see [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.\n For information about limits on the number of inline policies that you can embed with a role, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.\n  If an external policy (such as ``AWS::IAM::Policy`` or ``AWS::IAM::ManagedPolicy``) has a ``Ref`` to a role and if a resource (such as ``AWS::ECS::Service``) also has a ``Ref`` to the same role, add a ``DependsOn`` attribute to the resource to make the resource depend on the external policy. This dependency ensures that the role's policy is available throughout the resource's lifecycle. For example, when you delete a stack with an ``AWS::ECS::Service`` resource, the ``DependsOn`` attribute ensures that CFN deletes the ``AWS::ECS::Service`` resource before deleting its role's policy.",
+});
+
 interface Tag {
   readonly Key: string;
   readonly Value: string;
@@ -60,14 +84,17 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
+type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
+
+const ResourceInputItems_1 = Schema.Array(Tag).annotate({
+  description:
+    "A list of tags that are attached to the role. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.",
+});
+
 export interface AWSRoleProps {
-  readonly AssumeRolePolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly AssumeRolePolicyDocument: ResourceInputAlternatives;
   readonly Description?: string;
-  readonly ManagedPolicyArns?: ReadonlyArray<
+  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "iam";
@@ -84,9 +111,9 @@ export interface AWSRoleProps {
         readonly resource: "managedpolicy";
       }>
     | string;
-  readonly Policies?: ReadonlyArray<Policy>;
+  readonly Policies?: ResourceInputItems;
   readonly RoleName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
 }
 
 export const AWSRoleResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -104,16 +131,7 @@ export const AWSRoleResourceSchema = ResourceSchemaAnnotationSchema.make({
 
 export const AWSRolePropsSchema = annotateResourceSchema(
   Schema.Struct({
-    AssumeRolePolicyDocument: Schema.Union([
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ),
-      Schema.String,
-    ]).annotate({
-      description:
-        "The trust policy that is associated with this role. Trust policies define which entities can assume the role. You can associate only one trust policy with a role. For an example of a policy that can be used to assume a role, see [Template Examples](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#aws-resource-iam-role--examples). For more information about the elements that you can use in an IAM policy, see [Policy Elements Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *User Guide*.",
-    }),
+    AssumeRolePolicyDocument: ResourceInputAlternatives,
     Description: Schema.optionalKey(
       Schema.String.annotate({
         description: "A description of the role that you provide.",
@@ -191,24 +209,14 @@ export const AWSRolePropsSchema = annotateResourceSchema(
         }),
       ]),
     ),
-    Policies: Schema.optionalKey(
-      Schema.Array(Policy).annotate({
-        description:
-          "Adds or updates an inline policy document that is embedded in the specified IAM role.\n When you embed an inline policy in a role, the inline policy is used as part of the role's access (permissions) policy. The role's trust policy is created at the same time as the role. You can update a role's trust policy later. For more information about IAM roles, go to [Using Roles to Delegate Permissions and Federate Identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-toplevel.html).\n A role can also have an attached managed policy. For information about policies, see [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.\n For information about limits on the number of inline policies that you can embed with a role, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.\n  If an external policy (such as ``AWS::IAM::Policy`` or ``AWS::IAM::ManagedPolicy``) has a ``Ref`` to a role and if a resource (such as ``AWS::ECS::Service``) also has a ``Ref`` to the same role, add a ``DependsOn`` attribute to the resource to make the resource depend on the external policy. This dependency ensures that the role's policy is available throughout the resource's lifecycle. For example, when you delete a stack with an ``AWS::ECS::Service`` resource, the ``DependsOn`` attribute ensures that CFN deletes the ``AWS::ECS::Service`` resource before deleting its role's policy.",
-      }),
-    ),
+    Policies: Schema.optionalKey(ResourceInputItems),
     RoleName: Schema.optionalKey(
       Schema.String.annotate({
         description:
           'A name for the IAM role, up to 64 characters in length. For valid values, see the ``RoleName`` parameter for the [CreateRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html) action in the *User Guide*.\n This parameter allows (per its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-. The role name must be unique within the account. Role names are not distinguished by case. For example, you cannot create roles named both "Role1" and "role1".\n If you don\'t specify a name, CFN generates a unique physical ID and uses that ID for the role name.\n If you specify a name, you must specify the ``CAPABILITY_NAMED_IAM`` value to acknowledge your template\'s capabilities. For more information, see [Acknowledging Resources in Templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-template.html#using-iam-capabilities).\n  Naming an IAM resource can cause an unrecoverable error if you reuse the same template in multiple Regions. To prevent this, we recommend using ``Fn::Join`` and ``AWS::Region`` to create a Region-specific name, as in the following example: ``{"Fn::Join": ["", [{"Ref": "AWS::Region"}, {"Ref": "MyResourceName"}]]}``.',
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).annotate({
-        description:
-          "A list of tags that are attached to the role. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputItems_1),
   }),
   AWSRoleResourceSchema,
 );
@@ -231,32 +239,19 @@ export const AWSRoleOutputsSchema = Schema.Struct({
 });
 
 export interface AWSRoleRequest {
-  readonly AssumeRolePolicyDocument:
-    | {
-        readonly [x: string]: Schema.Json;
-      }
-    | string;
+  readonly AssumeRolePolicyDocument: ResourceInputAlternatives;
   readonly Description?: string;
-  readonly ManagedPolicyArns?: ReadonlyArray<string>;
+  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<string>;
   readonly MaxSessionDuration?: number;
   readonly Path?: string;
   readonly PermissionsBoundary?: string;
-  readonly Policies?: ReadonlyArray<Policy>;
+  readonly Policies?: ResourceInputItems;
   readonly RoleName?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: ResourceInputItems_1;
 }
 
 export const AWSRoleRequestSchema = Schema.Struct({
-  AssumeRolePolicyDocument: Schema.Union([
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-    Schema.String,
-  ]).annotate({
-    description:
-      "The trust policy that is associated with this role. Trust policies define which entities can assume the role. You can associate only one trust policy with a role. For an example of a policy that can be used to assume a role, see [Template Examples](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#aws-resource-iam-role--examples). For more information about the elements that you can use in an IAM policy, see [Policy Elements Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *User Guide*.",
-  }),
+  AssumeRolePolicyDocument: ResourceInputAlternatives,
   Description: Schema.optionalKey(
     Schema.String.annotate({
       description: "A description of the role that you provide.",
@@ -290,24 +285,14 @@ export const AWSRoleRequestSchema = Schema.Struct({
         "The ARN of the policy used to set the permissions boundary for the role.\n For more information about permissions boundaries, see [Permissions boundaries for IAM identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) in the *IAM User Guide*.",
     }),
   ),
-  Policies: Schema.optionalKey(
-    Schema.Array(Policy).annotate({
-      description:
-        "Adds or updates an inline policy document that is embedded in the specified IAM role.\n When you embed an inline policy in a role, the inline policy is used as part of the role's access (permissions) policy. The role's trust policy is created at the same time as the role. You can update a role's trust policy later. For more information about IAM roles, go to [Using Roles to Delegate Permissions and Federate Identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-toplevel.html).\n A role can also have an attached managed policy. For information about policies, see [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.\n For information about limits on the number of inline policies that you can embed with a role, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.\n  If an external policy (such as ``AWS::IAM::Policy`` or ``AWS::IAM::ManagedPolicy``) has a ``Ref`` to a role and if a resource (such as ``AWS::ECS::Service``) also has a ``Ref`` to the same role, add a ``DependsOn`` attribute to the resource to make the resource depend on the external policy. This dependency ensures that the role's policy is available throughout the resource's lifecycle. For example, when you delete a stack with an ``AWS::ECS::Service`` resource, the ``DependsOn`` attribute ensures that CFN deletes the ``AWS::ECS::Service`` resource before deleting its role's policy.",
-    }),
-  ),
+  Policies: Schema.optionalKey(ResourceInputItems),
   RoleName: Schema.optionalKey(
     Schema.String.annotate({
       description:
         'A name for the IAM role, up to 64 characters in length. For valid values, see the ``RoleName`` parameter for the [CreateRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html) action in the *User Guide*.\n This parameter allows (per its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-. The role name must be unique within the account. Role names are not distinguished by case. For example, you cannot create roles named both "Role1" and "role1".\n If you don\'t specify a name, CFN generates a unique physical ID and uses that ID for the role name.\n If you specify a name, you must specify the ``CAPABILITY_NAMED_IAM`` value to acknowledge your template\'s capabilities. For more information, see [Acknowledging Resources in Templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-template.html#using-iam-capabilities).\n  Naming an IAM resource can cause an unrecoverable error if you reuse the same template in multiple Regions. To prevent this, we recommend using ``Fn::Join`` and ``AWS::Region`` to create a Region-specific name, as in the following example: ``{"Fn::Join": ["", [{"Ref": "AWS::Region"}, {"Ref": "MyResourceName"}]]}``.',
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Array(Tag).annotate({
-      description:
-        "A list of tags that are attached to the role. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputItems_1),
 });
 
 /**

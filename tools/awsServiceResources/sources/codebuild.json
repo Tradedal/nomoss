@@ -1,0 +1,9 @@
+{
+  "serviceName": "CodeBuild",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "aadda1f2127d1fc013f88a014bfe1c2a74805147d222b7445df0276ff1b47372",
+    "serviceId": "com.amazonaws.codebuild#CodeBuild_20161006"
+  }
+}

@@ -21,6 +21,27 @@ const AccessLogSettings = Schema.Struct({
   DestinationArn: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "AccessLogSettings" });
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({ description: "Route settings for the stage." });
+
+interface ResourceInputProperties_1 {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&=,]+.",
+});
+
 interface RouteSettings {
   readonly LoggingLevel?: string;
   readonly DataTraceEnabled?: boolean;
@@ -37,19 +58,27 @@ const RouteSettings = Schema.Struct({
   ThrottlingRateLimit: Schema.optionalKey(Schema.Finite),
 }).annotate({ identifier: "RouteSettings" });
 
+interface ResourceInputProperties_2 {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties_2 = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The collection of tags. Each tag element is associated with a given resource.",
+});
+
 export interface AWSStageProps {
   readonly ClientCertificateId?: string;
   readonly DeploymentId?: string;
   readonly Description?: string;
   readonly AutoDeploy?: boolean;
   readonly AccessLogSettings?: AccessLogSettings;
-  readonly RouteSettings?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly RouteSettings?: ResourceInputProperties;
   readonly StageName: string;
-  readonly StageVariables?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly StageVariables?: ResourceInputProperties_1;
   readonly ApiId:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -58,9 +87,7 @@ export interface AWSStageProps {
       }>
     | string;
   readonly DefaultRouteSettings?: RouteSettings;
-  readonly Tags?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly Tags?: ResourceInputProperties_2;
 }
 
 export const AWSStageResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -102,25 +129,12 @@ export const AWSStagePropsSchema = annotateResourceSchema(
       }),
     ),
     AccessLogSettings: Schema.optionalKey(AccessLogSettings),
-    RouteSettings: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({ description: "Route settings for the stage." }),
-    ),
+    RouteSettings: Schema.optionalKey(ResourceInputProperties),
     StageName: Schema.String.annotate({
       description:
         "The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.",
     }),
-    StageVariables: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&=,]+.",
-      }),
-    ),
+    StageVariables: Schema.optionalKey(ResourceInputProperties_1),
     ApiId: Schema.Union([
       Schema.Union([
         ResourceReferenceSchema(
@@ -143,15 +157,7 @@ export const AWSStagePropsSchema = annotateResourceSchema(
       Schema.String.annotate({ description: "The API identifier." }),
     ]),
     DefaultRouteSettings: Schema.optionalKey(RouteSettings),
-    Tags: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "The collection of tags. Each tag element is associated with a given resource.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputProperties_2),
   }),
   AWSStageResourceSchema,
 );
@@ -175,18 +181,12 @@ export interface AWSStageRequest {
   readonly Description?: string;
   readonly AutoDeploy?: boolean;
   readonly AccessLogSettings?: AccessLogSettings;
-  readonly RouteSettings?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly RouteSettings?: ResourceInputProperties;
   readonly StageName: string;
-  readonly StageVariables?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly StageVariables?: ResourceInputProperties_1;
   readonly ApiId: string;
   readonly DefaultRouteSettings?: RouteSettings;
-  readonly Tags?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly Tags?: ResourceInputProperties_2;
 }
 
 export const AWSStageRequestSchema = Schema.Struct({
@@ -214,36 +214,15 @@ export const AWSStageRequestSchema = Schema.Struct({
     }),
   ),
   AccessLogSettings: Schema.optionalKey(AccessLogSettings),
-  RouteSettings: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({ description: "Route settings for the stage." }),
-  ),
+  RouteSettings: Schema.optionalKey(ResourceInputProperties),
   StageName: Schema.String.annotate({
     description:
       "The stage name. Stage names can contain only alphanumeric characters, hyphens, and underscores, or be $default. Maximum length is 128 characters.",
   }),
-  StageVariables: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "A map that defines the stage variables for a Stage. Variable names can have alphanumeric and underscore characters, and the values must match [A-Za-z0-9-._~:/?#&=,]+.",
-    }),
-  ),
+  StageVariables: Schema.optionalKey(ResourceInputProperties_1),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
   DefaultRouteSettings: Schema.optionalKey(RouteSettings),
-  Tags: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The collection of tags. Each tag element is associated with a given resource.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputProperties_2),
 });
 
 /**

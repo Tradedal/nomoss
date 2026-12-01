@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudFormation",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c30e706bb5ad7d662cb0c500d9fe767264d736d1e69a10cecaf3c43fb9b97808",
+    "serviceId": "com.amazonaws.cloudformation#CloudFormation"
+  }
+}

@@ -87,6 +87,7 @@ export const OperationResponseStatus = Schema.String.check(
  * The ClientOperation schema preserves request body alternatives, responses,
  * and provider extensions after runtime schema selection so schema preparation
  * retains the resolved HTTP operation's declarations.
+ * An empty security list lets an operation opt out of the service's requirements.
  */
 export const ClientOperation = Schema.Struct({
   operationId: Schema.NonEmptyString,
@@ -105,6 +106,9 @@ export const ClientOperation = Schema.Struct({
   parameters: Schema.Array(OperationParameter),
   requestBody: Schema.optionalKey(OperationRequestBody),
   responses: Schema.Record(OperationResponseStatus, OperationResponse),
+  security: Schema.optional(
+    Schema.Array(Schema.Record(Schema.String, Schema.Array(Schema.String))),
+  ),
   extensions: Schema.JsonObject,
 });
 

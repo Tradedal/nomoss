@@ -1,0 +1,40 @@
+# AWS client designs
+
+## Tracker maintenance
+
+Update a row when its generator output, core client support, or standalone validation changes. Record which behavior the local check exercised. A standalone check runs against the walkthrough with a local transport or response fixture.
+
+## Scope statement
+
+Track the proposed API, emitted code, and shared client support for each walkthrough. The table distinguishes operation inspection modules from clients available through the public package import.
+
+## Direction
+
+Use Smithy for operation facts and Effect for the HTTP contract. Standalone validation checks the HTTP message, returned value, or stream lifetime that the walkthrough promises.
+
+## Completed work
+
+- [x] Documented the proposed generated methods and their application examples in the seven walkthroughs below.
+
+The [SDK export map](../providers/aws/sdk/package.json) points `@nomoss/aws/s3` at an index that is absent from this checkout. Generated IAM and STS definitions now use the same [Query shape metadata](../providers/aws/sdk/client-core/awsClientModel.ts) that the generator validates. The [credential renewal test](../tests/aws/awsClient.test.ts) still fails during AssumeRole because the shared client rejects Query calls before sending HTTP.
+
+| Walkthrough / API need | Generator state | Core client state | Standalone validation test |
+| --- | --- | --- | --- |
+| [Lambda GetPolicy](../docs/application/designs/lambdaGetPolicyRequest.ts): put the function name in the path and the optional alias in the query. | The full Lambda client and the operation inspection module declare separate `params` and `query` codecs. | The public Lambda method passed through [AwsClient](../providers/aws/sdk/client-core/awsClient.ts) and signing. The local transport received the modeled GET with the qualifier when supplied and without it when omitted. Both replies returned the policy text and revision. | Passed. The walkthrough sent the correct path and optional qualifier and returned the policy string. |
+| [GetBucketTagging](../docs/application/designs/getBucketTaggingResponseDecoding.ts): turn XML tags into an array. | The regenerated operation inspection module supplies the bucket path and optional owner header codecs. It declares HTTP 200 and uses the REST XML codec for zero, one, or repeated tags. | The generated operation passed through the core and signer. The transport received `tagging` once and the owner header only when supplied. Effect selected HTTP 200 and decoded the XML to an array, preserving text such as `"001"` and spaces. Malformed XML and an undeclared status failed. Public S3 import validation remains pending. | Passed. The walkthrough sent the fixed query and optional owner header and decoded empty, single, and repeated tag sets while preserving `"001"`. |
+| [AbortMultipartUpload](../docs/application/designs/getBucketTaggingResponseDecoding.ts): return the optional charge header from HTTP 204. | The operation inspection module emits the empty success body and the `x-amz-request-charged` header codec. | The generated call returned `RequestCharged` when HTTP 204 included the header and an empty object when it was absent. It rejected an undeclared HTTP 200. The public S3 call still needs validation. | Pending. The walkthrough describes the 204 contract but has no standalone call for this operation. |
+| [S3 request bodies](../docs/application/designs/awsRequestBodyEncoding.ts): send policy text, object bytes, and tag XML. | The inspection modules emit a text codec for PutBucketPolicy, a codec for in-memory bytes for PutObject, and an XML codec for PutBucketTagging. | The generated operations sent the expected bodies and fixed query values through the shared client. PutObject still encodes the slash in `folder/object` as `%2F`. | Passed in isolation. The transport received literal policy text, the bytes `00 ff`, and the XML tag value `R&amp;D`. |
+| [Step Functions StartExecution](../docs/application/designs/awsRequestBodyEncoding.ts): encode the execution input as a string inside a JSON request. | The public client and the operation inspection module emit an AWS JSON 1.0 payload codec. | The generated client sent a signed request with `AWSStepFunctions.StartExecution` as its target. The `input` member retained the original JSON text, and the call returned the execution ARN. | Passed in isolation. The request was valid JSON and the `input` member decoded to the original text. |
+| [STS GetCallerIdentity](../docs/application/designs/awsRequestBodyEncoding.ts): send the Query action and version as form fields. | The generated operation carries shape metadata that conforms to [AwsQueryWire](../providers/aws/sdk/client-core/awsClientModel.ts). The generator still needs to emit the form codec. | The generated call returned `AwsRequestError` before sending HTTP. | Passed in isolation. The form contained `Action=GetCallerIdentity` and `Version=2011-06-15`. |
+| [GetObject download](../docs/application/designs/s3GetObjectDownload.ts): expose response headers before the caller reads object bytes. | The converter describes headers and a binary response. The emitter still needs to generate that combined response contract. | [AwsClient](../providers/aws/sdk/client-core/awsClient.ts) can return the modeled headers and an open stream. The caller's scope closes the response even if it skips the body. | Passed. The walkthrough read the first CSV line across two chunks. A [shared client test](../tests/aws/awsClient.test.ts) returned the CSV preview, skipped a non-CSV body, and verified that both HTTP requests closed. |
+| [PutObject and HeadObject metadata](../docs/application/designs/s3ObjectMetadata.ts): write and read the `x-amz-meta-*` headers. | The inspected PutObject input rejects `Metadata`. The REST XML response emitter rejects the header prefix binding required by HeadObject. | [awsHttpRequest](../providers/aws/sdk/client-core/awsHttpContract.ts) places individually named headers. The core has no handling for header prefixes. | Passed. PutObject sent `x-amz-meta-source: inventory`. HeadObject exposed the metadata separately from `ContentType` and returned an empty map when the prefix was absent. |
+| [CreateBucket modeled errors](../docs/application/designs/createBucketModeledErrors.ts): distinguish the two errors on HTTP 409. | The emitter builds operation error catalogs. There is no CreateBucket inspection module or public S3 client in this checkout. | [AwsResponseDecoder](../providers/aws/sdk/client-core/awsResponseDecoder.ts) uses the REST XML `Code` to select the modeled error schema. The local HTTP fixture verified NoSuchUpload through AbortMultipartUpload. CreateBucket still needs a generated call. | Passed. The valid PUT fixture produced `AlreadyOwned` and `ChooseAnotherName` from the two XML 409 replies. A 200 preserved the optional location, and other failures propagated. |
+| [SelectObjectContent events](../docs/application/designs/selectObjectContentEvents.ts): give the caller a stream of event names and original payload bytes. | The converter describes a binary event stream. The generated operation still needs to connect the scoped call, shared reader, and modeled event union. | The [shared reader](../providers/aws/sdk/client-core/awsEventStream.ts) reads frames across HTTP chunks and returns the event names and original bytes. The operation or consumer decides what each payload and a clean close mean. | The standalone walkthrough passed with an injected reader. [Tests of the shared reader](../tests/aws/awsEventStream.test.ts) verified that an import keeps records delivered before an error, a partial frame fails the import, and a preview releases its source after one record. |
+
+## Tasks
+
+Follow the [AWS client validation tracker](dev-attempts_aws-client-validation.md#tasks) for generation and public client acceptance.
+
+## Deferred
+
+- [ ] **Upload checksums and retries.** This is shared client work and is on hold. The open decision is how the client supplies the checksum and length for the transmitted bytes and determines whether it can reproduce those bytes after a partial send.

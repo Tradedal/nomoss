@@ -6,7 +6,6 @@ import {
   Option,
   Record,
   type Schema,
-  type SchemaRepresentation,
 } from "effect";
 import type { ResourceOutputCatalog } from "../../codegen/resourceSchemas.js";
 import { SchemaCompilation } from "../../codegen/schemaCompilation.js";
@@ -33,7 +32,7 @@ export class StripeSchemaCompiler extends Context.Service<StripeSchemaCompiler>(
        * supply the same operation and resource order to the StripeModuleEmitter
        * service so each name identifies its intended validator.
        *
-       * The returned CodeDocument lists each operation's input, output, and
+       * The returned schemas list each operation's input, output, and
        * error roots in operation order. Resource outputs follow in resource
        * order, with provider outputs before native Effect schemas. Callers must
        * place native Effect resources last in resources and pass their output
@@ -106,16 +105,13 @@ export class StripeSchemaCompiler extends Context.Service<StripeSchemaCompiler>(
             ...Arr.drop(imported, outputCount),
           ]).pipe(Effect.filterOrFail(Arr.isArrayNonEmpty));
 
-          const code: SchemaRepresentation.CodeDocument =
-            yield* compilation.compileSchemas(schemas, {
-              referencePolicy: ({ identifier }) =>
-                Option.fromUndefinedOr(identifier).pipe(
-                  Option.map((name) => `Stripe${name}`),
-                  Option.getOrUndefined,
-                ),
-            });
-
-          return code;
+          return yield* compilation.compileSchemas(schemas, {
+            referencePolicy: ({ identifier }) =>
+              Option.fromUndefinedOr(identifier).pipe(
+                Option.map((name) => `Stripe${name}`),
+                Option.getOrUndefined,
+              ),
+          });
         },
       );
 

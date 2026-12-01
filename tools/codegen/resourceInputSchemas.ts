@@ -1,6 +1,8 @@
 import {
   Array as Arr,
   Match,
+  Number as Num,
+  Option,
   Schema,
   SchemaAST,
   SchemaGetter,
@@ -14,12 +16,42 @@ import {
   type ResourceRequestMapping,
   type ResourceType,
 } from "../../src/core/resource/model.js";
+import type { SchemaDeclarationGenerator } from "./schemaCompilation.js";
 import { jsonExpression } from "./typeScriptJson.js";
 import { identifier, print, printer } from "./typeScriptNodes.js";
 
 const factory = ts.factory;
 
 const expressionProject = new Project({ useInMemoryFileSystem: true });
+
+const aggregateReferences = [
+  [SchemaAST.isObjects, "ResourceInputProperties"],
+  [SchemaAST.isArrays, "ResourceInputItems"],
+  [SchemaAST.isUnion, "ResourceInputAlternatives"],
+] as const;
+
+/**
+ * The resourceInputReference policy shares the aggregate validators that
+ * declaration and request schemas retain from the same provider input.
+ *
+ * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (ReferencePolicy)
+ */
+export const resourceInputReference: SchemaRepresentation.ReferencePolicy = ({
+  ast,
+  identifier,
+  occurrences,
+}) =>
+  Option.fromUndefinedOr(identifier).pipe(
+    Option.orElse(() =>
+      Option.liftPredicate(occurrences, Num.isGreaterThan(1)).pipe(
+        Option.flatMap(() =>
+          Arr.findFirst(aggregateReferences, ([accepts]) => accepts(ast)),
+        ),
+        Option.map(([, name]) => name),
+      ),
+    ),
+    Option.getOrUndefined,
+  );
 
 /**
  * The applyResourceRelationships function includes changed fields' entity
@@ -130,18 +162,18 @@ export const applyResourceRelationships = (
                         const json = Schema.declare<ResourceInputJson>(
                           Schema.is(ResourceInputJsonSchema),
                           {
+                            // @effect-diagnostics-next-line experimentalApiUsage:off
                             toCode: () => {
-                              const code: SchemaRepresentation.Generation.DeclarationOutput =
-                                {
-                                  runtime: print(
-                                    identifier("ResourceInputJsonSchema"),
+                              const code = {
+                                runtime: print(
+                                  identifier("ResourceInputJsonSchema"),
+                                ),
+                                Type: print(
+                                  factory.createTypeReferenceNode(
+                                    "ResourceInputJson",
                                   ),
-                                  Type: print(
-                                    factory.createTypeReferenceNode(
-                                      "ResourceInputJson",
-                                    ),
-                                  ),
-                                };
+                                ),
+                              };
 
                               return code;
                             },
@@ -294,9 +326,7 @@ export const referenceSchema = <Type extends ResourceType>(
   // it through ResourceReferenceSchema. Both forms carry the same identity and
   // output mapping, allowing core to save and later resolve the dependency.
   const reference = ResourceReferenceSchema(resourceType, mapping).annotate({
-    toCode: ({
-      typeParameters,
-    }: SchemaRepresentation.Generation.DeclarationInput) => {
+    toCode: ({ typeParameters }: Parameters<SchemaDeclarationGenerator>[0]) => {
       // Effect supplies runtime and type expressions as source fragments.
       // Parse them as AST nodes before embedding them in the codec and entity
       // types so composed resource identities retain their original structure.
@@ -329,7 +359,7 @@ export const referenceSchema = <Type extends ResourceType>(
         [entityType],
       );
 
-      const code: SchemaRepresentation.Generation.DeclarationOutput = {
+      const code = {
         runtime: printer.printNode(
           ts.EmitHint.Expression,
           runtime,

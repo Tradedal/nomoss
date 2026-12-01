@@ -1,0 +1,67 @@
+{
+  "serviceName": "Backup",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/backup/service/2018-11-15/backup-2018-11-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "42fd0f16fd8896247137607430b54f69079678c8fb461afe3fe54a4fdf00f65d",
+    "serviceId": "com.amazonaws.backup#CryoControllerUserManager",
+    "corrections": [
+      {
+        "id": "backup-backup-option-key-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.backup#BackupOptionKey", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.]{1,50}$",
+        "value": "^[a-zA-Z0-9\\-_\\.]{1,50}$"
+      },
+      {
+        "id": "backup-backup-option-value-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.backup#BackupOptionValue", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.]{1,50}$",
+        "value": "^[a-zA-Z0-9\\-_\\.]{1,50}$"
+      },
+      {
+        "id": "backup-backup-rule-name-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.backup#BackupRuleName", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.]{1,50}$",
+        "value": "^[a-zA-Z0-9\\-_\\.]{1,50}$"
+      },
+      {
+        "id": "backup-backup-selection-name-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.backup#BackupSelectionName", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.]{1,50}$",
+        "value": "^[a-zA-Z0-9\\-_\\.]{1,50}$"
+      },
+      {
+        "id": "backup-resource-type-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.backup#ResourceType", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_\\.]{1,50}$",
+        "value": "^[a-zA-Z0-9\\-_\\.]{1,50}$"
+      },
+      {
+        "id": "backup-backup-vault-name-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.backup#BackupVaultName", "traits", "smithy.api#pattern"],
+        "expected": "^[a-zA-Z0-9\\-\\_]{2,50}$",
+        "value": "^[a-zA-Z0-9\\-_]{2,50}$"
+      },
+      {
+        "id": "backup-backup-vault-name-or-wildcard-unicode-pattern",
+        "reason": "The pattern permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.backup#BackupVaultNameOrWildcard", "traits", "smithy.api#pattern"],
+        "expected": "^(\\*|[a-zA-Z0-9\\-\\_]{2,50})$",
+        "value": "^(\\*|[a-zA-Z0-9\\-_]{2,50})$"
+      }
+    ]
+  }
+}

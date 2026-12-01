@@ -10,64 +10,13 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSServiceLinkedRoleProps {
+interface ResourceInputProperties {
   readonly CustomSuffix?: string;
   readonly Description?: string;
   readonly AWSServiceName?: string;
 }
 
-export const AWSServiceLinkedRoleResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "iam",
-    resource: "servicelinkedrole",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [["CustomSuffix"], ["AWSServiceName"]],
-    },
-    primaryIdentifier: ["/properties/RoleName"],
-  });
-
-export const AWSServiceLinkedRolePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    CustomSuffix: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "A string that you provide, which is combined with the service-provided prefix to form the complete role name.",
-      }),
-    ),
-    Description: Schema.optionalKey(
-      Schema.String.annotate({ description: "The description of the role." }),
-    ),
-    AWSServiceName: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "The service principal for the AWS service to which this role is attached.",
-      }),
-    ),
-  }),
-  AWSServiceLinkedRoleResourceSchema,
-);
-
-export interface AWSServiceLinkedRoleOutputs {
-  readonly RoleName?: string;
-}
-
-export const AWSServiceLinkedRoleOutputsSchema = Schema.Struct({
-  RoleName: Schema.optionalKey(
-    Schema.String.annotate({ description: "The name of the role." }),
-  ),
-});
-
-export interface AWSServiceLinkedRoleRequest {
-  readonly CustomSuffix?: string;
-  readonly Description?: string;
-  readonly AWSServiceName?: string;
-}
-
-export const AWSServiceLinkedRoleRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   CustomSuffix: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -84,6 +33,41 @@ export const AWSServiceLinkedRoleRequestSchema = Schema.Struct({
     }),
   ),
 });
+
+export type AWSServiceLinkedRoleProps = ResourceInputProperties;
+
+export const AWSServiceLinkedRoleResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "iam",
+    resource: "servicelinkedrole",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [["CustomSuffix"], ["AWSServiceName"]],
+    },
+    primaryIdentifier: ["/properties/RoleName"],
+  });
+
+export const AWSServiceLinkedRolePropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSServiceLinkedRoleResourceSchema,
+);
+
+export interface AWSServiceLinkedRoleOutputs {
+  readonly RoleName?: string;
+}
+
+export const AWSServiceLinkedRoleOutputsSchema = Schema.Struct({
+  RoleName: Schema.optionalKey(
+    Schema.String.annotate({ description: "The name of the role." }),
+  ),
+});
+
+export type AWSServiceLinkedRoleRequest = ResourceInputProperties;
+
+export const AWSServiceLinkedRoleRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSServiceLinkedRoleRelationshipIssues array lists inputs that can use several outputs

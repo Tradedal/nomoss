@@ -7,6 +7,198 @@
   },
   "resources": [
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-api.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "075daa285ea3ea2daf187bd47c319610266177c3d548007acb6b42f5c0d8520f",
+      "corrections": [
+        {
+          "id": "appsync-api-apiname-unicode-pattern",
+          "reason": "Use literal spaces in the character class so ECMAScript Unicode mode can compile the Registry pattern.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "ApiName",
+            "pattern"
+          ],
+          "expected": "[A-Za-z0-9_\\-\\ ]+",
+          "value": "[A-Za-z0-9_\\- ]+"
+        },
+        {
+          "id": "appsync-api-ownercontact-unicode-pattern",
+          "reason": "Use literal spaces in the character class so ECMAScript Unicode mode can compile the Registry pattern.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "OwnerContact",
+            "pattern"
+          ],
+          "expected": "[A-Za-z0-9_\\-\\ \\.]+",
+          "value": "[A-Za-z0-9_\\- \\.]+"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-endpoint.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "069a07e8f408545389b2c3172c8084f38db9fcdb3bf47674e3d952c64d605289",
+      "corrections": [
+        {
+          "id": "events-endpoint-healthcheck-unicode-pattern",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "HealthCheck",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:route53:::healthcheck/[\\-a-z0-9]+$",
+          "value": "^arn:aws([a-z]|-)*:route53:::healthcheck/[\\-a-z0-9]+$"
+        },
+        {
+          "id": "events-endpoint-arn-unicode-pattern",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Arn",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:endpoint\\/[/\\.\\-_A-Za-z0-9]+$",
+          "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:endpoint\\/[/\\.\\-_A-Za-z0-9]+$"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-eventschemas-discoverer.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "02dd628d391af73e1cf010f90813f3fc52c27f0f776c9c76119859043e2abc49"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-eventschemas-registry.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "860c7169de397bb8ca6c07bd0f0319a10ccf98f9993004efdfd3f26573a5090d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-eventschemas-registrypolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "331b0bea62931263c4066a48dee2d3bc011e8cf71be5a152a53ccf7a17e5018c"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-eventschemas-schema.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7f693a9fada74fe55a5b0b30d5b3caed26efb71b5b54b6ae062574da9d3906dd"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-association.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "33c0ab09e5a4ff19ec6438a266808392be699906515287ec4025b85696ca5af1"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-document.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "d2434557783ebacbfb2c19c73bec81b189b91256242b58ea1389b9069fcc90ba",
+      "corrections": [
+        {
+          "id": "ssm-document-targettype-unicode-pattern",
+          "reason": "Use a literal colon in the character class so ECMAScript Unicode mode can compile the Registry pattern.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "TargetType",
+            "pattern"
+          ],
+          "expected": "^\\/[\\w\\.\\-\\:\\/]*$",
+          "value": "^\\/[\\w\\.\\-:\\/]*$"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindow.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "27872aa79730fda930101579dd95166ffff51e06f9e6de3d01fa64b436830b9f"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindowtarget.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "2a8cc61a715333519d80469190184d665d26b16900b6ed09130b12c7b00abb40"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-maintenancewindowtask.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "43c446ed1b33292f383c111e2e0f8265fbe6a5e6412b5c26692ae8158c969741"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-patchbaseline.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "e2112596ac0fd8b50dc53451bff234a35141d5d14b2dc8f7fb049acb0f91d603"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-resourcedatasync.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "220ea0b35f309dfc9a536ae19eef574f97344b98a1e9b131b2af81c117c21913"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-resourcepolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a525e0aeaded03faf8566fc50a9d0861c3cca4c3e5f75bbfd873292f145ed463"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-apicache.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7cf3457d8dcb3929eb16695d1efb2055f47aa36e863af18278556235c58fa465"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-apikey.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "5f740d7d981f6e7a979484e22445df25127e2c73ffebdba201f969e00d750fca",
+      "stateSecretOutputKeys": ["ApiKey"]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-channelnamespace.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "020c2e73104a8a6461884c0851ba3395654901eecaf0f0196159105e2e80e1f9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-datasource.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "de944995f015d7aec4f72ca00c21ea061ab40e2ace6889d5f15cb38ff008df5d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-domainname.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "d4c41d6f0f2c33cc1ee216e2ae0f8e5315c6ec70193ba9a66d872fc2f7f8fd60"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-domainnameapiassociation.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "68b7b5efc01b5cab203493726aaf5dd06aa35a5eea0a72468e631b514ada17fe"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-functionconfiguration.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "995714845a909dfd0268414b5771d64885cb3a8a0dba9c2069efceb2e4577b21"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-graphqlapi.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c2bac0c45abfeb10771b7e37db2eecd46f871cf631b72a40d2f6be582224feff"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-graphqlschema.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "05b674d3d5b516a19df6c8bd625e82404940831e5c8b2d73a962fa92ae287b98"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-resolver.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "5a86889fe501bcece6b16486d9c1f428f9dc9fff6007cdbb41860ca914b1db34"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-appsync-sourceapiassociation.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "afaae94ee54b360e661672fc11f488f1cfa4647b6496bbde8d562dd8e079c510"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-accesskey.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "b1f36ca9cad383e463115003fbc6ad85be054f18ae72685a5fdf3c86ae4001c9",
@@ -171,6 +363,11 @@
       "sha256": "8b8cbc049eb3625b75144520c05c28498e936d6a4170aaa2f61490b08affedb3"
     },
     {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-model.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "e21054770692bf206da845d3cff12c719d5650e868f049278e91bbcda760aeae"
+    },
+    {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-route.json",
       "relationshipValuePrefixes": { "Target": "integrations/" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
@@ -180,9 +377,1169 @@
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-stage.json",
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d257a8bc9dbb7e6c47f3396fc4021a60b5cb9cf7920117a3187d1f8f6c2b30e8"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-apimapping.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9d6ccc289e73a3c32644288cbf04952733a5b0c94ef2eaaad1a132b4a1f41bc6"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-authorizer.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "6f2e4de42cba36e5677311f0b1b5e7af6367e1c495ed94f6e428f2f1529fe8d9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-deployment.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "537c5828705eb96ccbd0fe23126828387953d920a1e9226003c2f3c793810c86"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-domainname.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "842a0b499246b3aaa17c1660df54a9c0f4e32ee1c26129340767c480157c575d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-integrationresponse.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "90faa00ac0cbf0ddc7950dbf06b221baf40348de71df8e961e0ed64beb5024ed"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-routeresponse.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c4061a1cb0444733218c059c8a38d39b3c90337813fd85682658ba5a07e30627"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-routingrule.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "667712bef9103fd4e85a36e0d3506945320db42cf75ba8ebc0af48c4e0885e49"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-vpclink.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "f0e0038095b0b7de96a649d4c30012ee04a2f2bd7a8e84f256edbfe248ecb105"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-apikey.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9810600170d3ada7163b5b8b97c2f00df9ab9449d42a0c89becdea1852ccb396"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-authorizer.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a2d35126dd9c2a558b849e467c882be9d0d42b083727147bc86682d805f9eb7a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-basepathmapping.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a379ad837c5204d289f2c0181d13d43ab9dffbf1e214cfeaa86e34701b37cd94"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-deployment.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "11c4f83a10150d0492a56b789616dd615901afdb39f4e7799247e8a2cc271be7"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-domainname.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "b5c90264233b65b3e3e3af666a43ce0fbf9ac83d26a968933bb149e7ea6b97a7"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-gatewayresponse.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "62d1e96c6e1cdc1e6605fe3658d7a166ac6d91b270634515d0c424c79163722a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-method.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "66737afb317a5e7be5672b71bda74d4ec13db19dfb9044671f0a3c1e5b0b9e2f"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-model.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "6b65c7f60f60b2111966ad665834a5bc877482f277362c1278b7dc50e310a62f"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-requestvalidator.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a4db5e7f50ec6685de85e1bacef4883f4af137a53981eca6fba52742faa33d37"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-resource.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7c40d299287d7d030a9fbdae53429503683373dcd6f0417f69af057a5c47c92d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-restapi.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "909890980bd8b1e915e64e3e6f30cd48729631ab3beb69254fdd6b0fede63d17"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-stage.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "b7977d0340646d1c749f3e6adab11a865892d616a1f38c08e203b5c5d6b13e08"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-usageplan.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "102d50be9967e5211acb6ce987562956a24b557213e970a6c8b8130639f337d4"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigateway-usageplankey.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "1a8886bac1575363bca8ca9cae606c53366bd4ef37ee7f47eb3b8c38ca8346e3"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-alias.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ca698d63d3c733628333d0547082017378964c3c47913411b8e0474e7b29f1a8"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-codesigningconfig.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "f8ce1ec2714d8f1c74fb085fc485443638739d7326d2e7864a31a74263ffbf8a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-eventinvokeconfig.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "b685863d6e2eff4eea0303f341119b2b06be02f55c5370d1b25074754667dc3e"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-eventsourcemapping.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "83d69b207366a137d4a29439614ef0fc7e9079a932c0daefd23d98d32cc0551a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-layerversion.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "28aca4a39404a0855b84e75ddb7f55b656a04eb3a6ee9eb978174e70ec9c0e15"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-layerversionpermission.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "b687a253e25a3ae23c4981f7a3d83430e47f8e66807ef1cc97b4f0816d412b8e"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-url.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "63cf852f64be7a4377dfdb55356de4842ea237dfd9c7cd28f6057b8c05452234"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-version.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0ebbb8ddf880d60709dd9ed42ed1f4411b3a0a8dd4c3c6064f1573d90e7005a0"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-accesspoint.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "8537fc1991ee89ea64b993a52d553b636ee713dd3a8257e2ce60e6e97c97b814"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-bucketpolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "d08297940ff85be93a54c50ea61df0832c481b1d1d3b7e0dad520cef973d68d9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sqs-queueinlinepolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "44dd300abb1f47fa87b56bd408f7156d951592f15aa81ebbddaf7bea202cc33a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sqs-queuepolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "19d0ea9b388b679d7654641ed26650020ddf8f243586f7304556d1e65f7ade9e"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-subscription.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "6256238c1be4a86f15ed35e096d8bd18f6c7b37c8fd720aa9f88767fd209fe21"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-topicinlinepolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "e49a2fe5125ed1f957dc51342cba3c79156f57dfbaf1c91a8c9f3f554661a22e"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sns-topicpolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "36d733caf7010da3833ec5b6473cbd682476af7f6c87e12ab35ae213afc02cd1"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-apidestination.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "8295cbdd53a71d8d20fe908ce90edbc260698dc1e3e047e1345b8a602b380a8b",
+      "corrections": [
+        {
+          "id": "events-apidestination-unicode-pattern-properties-connectionarn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "ConnectionArn",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:connection/[\\.\\-_A-Za-z0-9]+/[\\-A-Za-z0-9]+$",
+          "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection/[\\.\\-_A-Za-z0-9]+/[\\-A-Za-z0-9]+$"
+        },
+        {
+          "id": "events-apidestination-unicode-pattern-properties-arn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Arn",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:api-destination/[\\.\\-_A-Za-z0-9]+/[\\-A-Za-z0-9]+$",
+          "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination/[\\.\\-_A-Za-z0-9]+/[\\-A-Za-z0-9]+$"
+        },
+        {
+          "id": "events-apidestination-unicode-pattern-properties-arnforpolicy",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "ArnForPolicy",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:api-destination/[\\.\\-_A-Za-z0-9]+$",
+          "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:api-destination/[\\.\\-_A-Za-z0-9]+$"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-archive.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ddf2bccad6bd1412351446d5453f90153a8a512f6a8085c5d51b963f88c327a1",
+      "corrections": [
+        {
+          "id": "events-archive-unicode-pattern-properties-arn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Arn",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/.+$",
+          "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:.+\\/.+$"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-connection.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "5d1518d03d62ec589bdd5500119942467862666fbaab53484b4b7b3091c46dc4",
+      "corrections": [
+        {
+          "id": "events-connection-unicode-pattern-properties-arn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Arn",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$",
+          "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+\\/[\\-A-Za-z0-9]+$"
+        },
+        {
+          "id": "events-connection-unicode-pattern-properties-arnforpolicy",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "ArnForPolicy",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+$",
+          "value": "^arn:aws([a-z]|-)*:events:([a-z]|\\d|-)*:([0-9]{12})?:connection\\/[\\.\\-_A-Za-z0-9]+$"
+        },
+        {
+          "id": "events-connection-unicode-pattern-properties-secretarn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "SecretArn",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]|\\d|\\-)*:([0-9]{12})?:secret:([a-z]|\\d|\\-)*(!)*[\\/_+=\\.@\\-A-Za-z0-9]+$",
+          "value": "^arn:aws([a-z]|-)*:secretsmanager:([a-z]|\\d|-)*:([0-9]{12})?:secret:([a-z]|\\d|-)*(!)*[\\/_+=\\.@\\-A-Za-z0-9]+$"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-eventbus.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c32f19f1190f0df701cd9918c64bdf3b8b02cde2dac14efb7cc5ce1776aa73f7"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-eventbuspolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "24c2fbc5f8b54e9f1dfdb5633406b21f9c46130c71369c5740ef9547786dcd67"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-rule.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7f4dd98f7a0da54fa79553d98afa6f971612504c3f9064e5d6ce3163c24017e9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-scheduler-schedule.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "02944a06747c2f03e8b26dc03add9abcc709e0b8312f4c97c7b7e0e9b9118413"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-scheduler-schedulegroup.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "52a23a8d1a315607b1fd2768cb305951a98d2ef8e32d5b2b50329871382ebeb5"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-pipes-pipe.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7a3b3b264f59256fe7358c6a8ea4b8322e2d083cc3355c53b853dbf570a67298",
+      "corrections": [
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-cloudwatchlogslogdestination-properties-loggrouparn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "CloudwatchLogsLogDestination",
+            "properties",
+            "LogGroupArn",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:logs:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):log-group:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:logs:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):log-group:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-firehoselogdestination-properties-deliverystreamarn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "FirehoseLogDestination",
+            "properties",
+            "DeliveryStreamArn",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:firehose:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):deliverystream/.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:firehose:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):deliverystream/.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-mqbrokeraccesscredentials-oneof-0-properties-basicauth",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "MQBrokerAccessCredentials",
+            "oneOf",
+            0,
+            "properties",
+            "BasicAuth",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-mskaccesscredentials-oneof-0-properties-saslscram512auth",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "MSKAccessCredentials",
+            "oneOf",
+            0,
+            "properties",
+            "SaslScram512Auth",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-mskaccesscredentials-oneof-1-properties-clientcertificatetlsauth",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "MSKAccessCredentials",
+            "oneOf",
+            1,
+            "properties",
+            "ClientCertificateTlsAuth",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-pipesourceselfmanagedkafkaparameters-properties-serverrootcacertificate",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "PipeSourceSelfManagedKafkaParameters",
+            "properties",
+            "ServerRootCaCertificate",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-pipetargetredshiftdataparameters-properties-secretmanagerarn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "PipeTargetRedshiftDataParameters",
+            "properties",
+            "SecretManagerArn",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)|(\\$(\\.[\\w/_-]+(\\[(\\d+|\\*)\\])*)*)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-selfmanagedkafkaaccessconfigurationcredentials-oneof-0-properties-basicauth",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "SelfManagedKafkaAccessConfigurationCredentials",
+            "oneOf",
+            0,
+            "properties",
+            "BasicAuth",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-selfmanagedkafkaaccessconfigurationcredentials-oneof-1-properties-saslscram512auth",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "SelfManagedKafkaAccessConfigurationCredentials",
+            "oneOf",
+            1,
+            "properties",
+            "SaslScram512Auth",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-selfmanagedkafkaaccessconfigurationcredentials-oneof-2-properties-saslscram256auth",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "SelfManagedKafkaAccessConfigurationCredentials",
+            "oneOf",
+            2,
+            "properties",
+            "SaslScram256Auth",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-definitions-selfmanagedkafkaaccessconfigurationcredentials-oneof-3-properties-clientcertificatetlsauth",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "SelfManagedKafkaAccessConfigurationCredentials",
+            "oneOf",
+            3,
+            "properties",
+            "ClientCertificateTlsAuth",
+            "pattern"
+          ],
+          "expected": "^(^arn:aws([a-z]|\\-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$",
+          "value": "^(^arn:aws([a-z]|-)*:secretsmanager:([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}):(\\d{12}):secret:.+)$"
+        },
+        {
+          "id": "pipes-pipe-unicode-pattern-properties-arn",
+          "reason": "Use a literal hyphen outside character classes because ECMAScript Unicode mode rejects the escaped form there.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "Arn",
+            "pattern"
+          ],
+          "expected": "^arn:aws([a-z]|\\-)*:([a-zA-Z0-9\\-]+):([a-z]|\\d|\\-)*:([0-9]{12})?:(.+)$",
+          "value": "^arn:aws([a-z]|-)*:([a-zA-Z0-9\\-]+):([a-z]|\\d|-)*:([0-9]{12})?:(.+)$"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-stepfunctions-activity.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "01bcb0557e6623e1ee6627349e45d30fc328a5890f83cf56a7a41006d21d6f24"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-stepfunctions-statemachinealias.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0eaf9c8f81c6450aa50fe3fd9fa5046a918378df8525b6cebf55a01e88bf6419"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-stepfunctions-statemachineversion.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "6635dde65101aa804ac5fd3ec146fcb09b0ac5e0a268ab340e2bacebd485471a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-dynamodb-globaltable.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "188170dd35631129d94616e7852b2e51830dd98b87bb41db94e3b94db7130e72",
+      "corrections": [
+        {
+          "id": "dynamodb-globaltable-recovery-period-requires-enabled-setting",
+          "reason": "Use two object alternatives to preserve the Registry requirement that specifying a recovery period also requires the point in time recovery setting.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "PointInTimeRecoverySpecification"
+          ],
+          "expected": {
+            "additionalProperties": false,
+            "type": "object",
+            "properties": {
+              "PointInTimeRecoveryEnabled": {
+                "type": "boolean"
+              },
+              "RecoveryPeriodInDays": {
+                "maximum": 35,
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "dependencies": {
+              "RecoveryPeriodInDays": [
+                "PointInTimeRecoveryEnabled"
+              ]
+            }
+          },
+          "value": {
+            "additionalProperties": false,
+            "type": "object",
+            "properties": {
+              "PointInTimeRecoveryEnabled": {
+                "type": "boolean"
+              },
+              "RecoveryPeriodInDays": {
+                "maximum": 35,
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "anyOf": [
+              {
+                "type": "object",
+                "maxProperties": 0
+              },
+              {
+                "type": "object",
+                "required": [
+                  "PointInTimeRecoveryEnabled"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-dynamodb-table.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c8ddc8141afab41bddceaae5ad368109be24890d68a0c4637fe71b450f0db490",
+      "corrections": [
+        {
+          "id": "dynamodb-table-recovery-period-requires-enabled-setting",
+          "reason": "Use two object alternatives to preserve the Registry requirement that specifying a recovery period also requires the point in time recovery setting.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "PointInTimeRecoverySpecification"
+          ],
+          "expected": {
+            "description": "The settings used to enable point in time recovery.",
+            "additionalProperties": false,
+            "type": "object",
+            "properties": {
+              "PointInTimeRecoveryEnabled": {
+                "description": "Indicates whether point in time recovery is enabled (true) or disabled (false) on the table.",
+                "type": "boolean"
+              },
+              "RecoveryPeriodInDays": {
+                "maximum": 35,
+                "description": "The number of preceding days for which continuous backups are taken and maintained. Your table data is only recoverable to any point-in-time from within the configured recovery period. This parameter is optional. If no value is provided, the value will default to 35.",
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "dependencies": {
+              "RecoveryPeriodInDays": [
+                "PointInTimeRecoveryEnabled"
+              ]
+            }
+          },
+          "value": {
+            "description": "The settings used to enable point in time recovery.",
+            "additionalProperties": false,
+            "type": "object",
+            "properties": {
+              "PointInTimeRecoveryEnabled": {
+                "description": "Indicates whether point in time recovery is enabled (true) or disabled (false) on the table.",
+                "type": "boolean"
+              },
+              "RecoveryPeriodInDays": {
+                "maximum": 35,
+                "description": "The number of preceding days for which continuous backups are taken and maintained. Your table data is only recoverable to any point-in-time from within the configured recovery period. This parameter is optional. If no value is provided, the value will default to 35.",
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "anyOf": [
+              {
+                "type": "object",
+                "maxProperties": 0
+              },
+              {
+                "type": "object",
+                "required": [
+                  "PointInTimeRecoveryEnabled"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-loggroup.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a86156f6226d740725f827fc78151029c369cad79a375f7cb10126a9fc4ca40e",
+      "corrections": [
+        {
+          "id": "logs-loggroup-unicode-pattern-properties-loggroupname",
+          "reason": "Use the ECMAScript end assertion to require the complete log group name or KMS ARN to match the Registry pattern.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "LogGroupName",
+            "pattern"
+          ],
+          "expected": "^[.\\-_/#A-Za-z0-9]{1,512}\\Z",
+          "value": "^[.\\-_/#A-Za-z0-9]{1,512}$"
+        },
+        {
+          "id": "logs-loggroup-unicode-pattern-properties-kmskeyid",
+          "reason": "Use the ECMAScript end assertion to require the complete log group name or KMS ARN to match the Registry pattern.",
+          "op": "replace",
+          "path": [
+            "properties",
+            "KmsKeyId",
+            "pattern"
+          ],
+          "expected": "^arn:[a-z0-9-]+:kms:[a-z0-9-]+:\\d{12}:(key|alias)/.+\\Z",
+          "value": "^arn:[a-z0-9-]+:kms:[a-z0-9-]+:\\d{12}:(key|alias)/.+$"
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-logstream.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9a2e1bc1993d0339bbb02e917cbf1737e5774f7990ca9e93a299eca285e121c9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-metricfilter.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "63440221f99fff848e7f42acb39908207cb5c5f19a9ec976fca3bb88f66037a9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-resourcepolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "dd550169475733c9add946c93b47063c5111c86ef0189ffde36f6b77ea31477f"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-subscriptionfilter.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "78543de7d8efb9e46d50f5ab7c4e7e9158a9fed8887c1c53c4316c76f85b5bf2"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-alarm.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "51ded20218e80d44b41e03133b674d34adffd62268600870d82558fe293d13db"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-compositealarm.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "425e2cf95b5182f1e1c1087ef41a92155a0b0a63cdc6299eda6ad14b6ea81359"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-dashboard.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "77c8aef94259cbe81f27aa370ed4ba6de627a52028a05ba62374e946c51c2493"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kms-alias.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c715355fa489a30981f76f113c9f840ccc9e75a4232fb186cecee3d563c5cbc0"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-kms-replicakey.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a570cd7db72ab652deecc54329e77542c1f640aba08634527b2e9d7d929e3f27"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-secretsmanager-resourcepolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "38e5ca77df35af634cee4144e8776089997c96ee360c48e84ad0fdc17430e508"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-secretsmanager-rotationschedule.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "befd855117dcca605e98548c8a193829c0202f5f4e5f977b67d7eb55e2a85c38"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-secretsmanager-secret.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "115930e5ea70ef399c0712344fab87abca1afada3c3d3058597aa1589e6b5a78"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-secretsmanager-secrettargetattachment.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "afe0afa25798203c961c187a3cbdf2e00e26c6703aa4fbcfbcd630a94e0e71f9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-parameter.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c66511f6449c91d3ec397ddd960c2e1db8092251f2cd9f98c8dff77d54da5fe8"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-eip.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "5535ce5ff4d5d78345875558140cfedf2e200114c7d9817b728948bf2521ab8c"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-instance.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c10556b71e5fd2eab2a8a16112d55e89a57523d905aec49a04affaad35ca7e94"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-internetgateway.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ce27f44a162586dddeb02a65d3bd97632042abb67bf2bd692d6d4a7b0a1efdde"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-launchtemplate.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "4ae12e1c047ff8fe8313691ca75f7fb4b413e522b07a554d4954a2d2c4d4dbb2"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-natgateway.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "6c4bdaf68dc379e8ccdbc9d4f81616f6e3522a601322fe4b6b8337c2c7a08ca6"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-route.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "d20ad0ace3f56bd216511de685c9b67d52bd989094e7eb19ff5eb6ff6ffe3d89"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-routetable.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7d832ee1aff1c2b791459a1e1064c846c8c013f0ebe31c20f8bef225b760786c"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-securitygroup.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "c175ace3d86d75f6bb4517eaff2bb4126b96899ab558897a14cb1530e53afe14"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-securitygroupegress.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "f3c640d96a4946cb8c7286af6f24f97133947169bdea5834882f739fa7ea39d5"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-securitygroupingress.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "65311d490390cc379cf01e94d7faf52220911c2970e3a6cc8854a26d2b9dbe70"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-subnet.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0a098354c0e16766e1639575a6f574ffe7b706c13e2b759db2aca10a6fc5d7d7"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-subnetroutetableassociation.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "5915cad081236bafdc5ad8181b7d2b8630e96b36c0a48b23bb777e7f363a35d1"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-volume.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "2ced7e2cbfd4838f3fd2a704a195c820be933d46fe78b458a2a6ea9fc2e0c387"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-volumeattachment.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "4c691c6ee510a7a609fb472f242c205fbae7f5f7ed74887bfda28940a3001f9a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-vpc.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "d7334fabc026b2b09246c50674282a09e89c31009a0da52282b96074d48a8b6a"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-vpcendpoint.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "ffce6f406713227a168e986953f431096f6ca5f12e5dca69bce7149915a44790"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-vpcgatewayattachment.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "760c9efa46f250671981f523f70cb85b9f40e883c2d2fb3569ae336b4556e8e5"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-vpcpeeringconnection.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "68726afc51c01d17cc6e6bf43b6746408025b086b661699b61de062a4fe3339f"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-cachepolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "d1b79501c0af8aabfad345bcee54b6b14db2b2f9c995c133af62c2e3798a9ae1"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-distribution.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "e31efc5761497cd2b6ce91aeda7893790fb038deeb5b2ee3a8686df708112c6f"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-function.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "e9ecc313524e40f8a2efed0cee1db43dcd13704df05a86eb10a6477250fdf8b6"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originaccesscontrol.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "8da07949408f364515b8078c1801f9247969775521be31a920cb51126ce9e214"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originrequestpolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "b1ad67ab8887ccd7847abd441f96c22bacd2540147b20a88c4cd08fc643a313d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-responseheaderspolicy.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "cce3cd7decb4be11ca5b9fb8f66d8f8ad3152298f7b6f489928501acb3a3c923"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-healthcheck.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "94a2e048e2f884a16c9a1418eec99c1e34a9c234216a2c9f08474f305a11acdf"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-hostedzone.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9b3df2fb63c541371928c3f17174317b56f02023737d3456f97aeb28d8a137c9"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-recordset.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "9a3e881c2e70560bc028a994377a8b6d78f9ea60c61df3bb86fc6d8e22ab81d5"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-recordsetgroup.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "728cf4a25d6d61c3baf6813f7a3c4d7fe01d6d43cf039d0d5cc85956159d58eb"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-certificatemanager-certificate.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "03dd732268062957813e696aa8c4a1c96f5bfea736383c58506facefb4ecef47"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-listener.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "fc1f9c53021da203555909b212b5f88fbcb9530bbd3f51c773d2a9d5726e5cf8",
+      "corrections": [
+        {
+          "id": "listener-authenticatecognitoconfig-extra-parameter-map",
+          "reason": "The ListenerRule Registry schema defines the same authentication parameters as a closed map with the same key pattern and string values.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "AuthenticateCognitoConfig",
+            "properties",
+            "AuthenticationRequestExtraParams"
+          ],
+          "expected": {
+            "patternProperties": {
+              "[a-zA-Z0-9]+": {
+                "type": "string"
+              }
+            },
+            "description": "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
+            "type": "object"
+          },
+          "value": {
+            "patternProperties": {
+              "[a-zA-Z0-9]+": {
+                "type": "string"
+              }
+            },
+            "description": "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
+            "type": "object",
+            "additionalProperties": false
+          }
+        },
+        {
+          "id": "listener-authenticateoidcconfig-extra-parameter-map",
+          "reason": "The ListenerRule Registry schema defines the same authentication parameters as a closed map with the same key pattern and string values.",
+          "op": "replace",
+          "path": [
+            "definitions",
+            "AuthenticateOidcConfig",
+            "properties",
+            "AuthenticationRequestExtraParams"
+          ],
+          "expected": {
+            "patternProperties": {
+              "[a-zA-Z0-9]+": {
+                "type": "string"
+              }
+            },
+            "description": "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
+            "type": "object"
+          },
+          "value": {
+            "patternProperties": {
+              "[a-zA-Z0-9]+": {
+                "type": "string"
+              }
+            },
+            "description": "The query parameters (up to 10) to include in the redirect request to the authorization endpoint.",
+            "type": "object",
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-listenercertificate.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "273e758ff96add4b742bb8b651c145ec1507a577064f74640ac7c0d1ff6c5398"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-listenerrule.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "4fa970449b5474c780fcee742fd03e30efd5928bfbc49edf51b315536c9195e7"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-loadbalancer.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "bc8681ae20a7598f902d09a369ea2f3944cd09ff99aef4120878e59c76160cdf"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-elasticloadbalancingv2-targetgroup.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "8df2f6a9aeae98a6524d842703bd7609fd65697586045897a4546c728e583d4b"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-identitypool.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7111c5e227a41548de346d1c3ba0b3b05523b8af87249517908090a88c868a05"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-identitypoolroleattachment.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7bbf860707f93ff8314ca44fd9a6f5a73f1c937f8b3ca59fdc047238a01c6a6f"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpool.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "426349712c9b66a3fc28aa0fbf2b52b75d5b125273a237aba489f121ec8309e5"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpoolclient.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "0ed7c9358804bf2f53e28afc5173d45bdbc76abce35536f88e2f426587c9a3c8"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpooldomain.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "694b7905d5c1dd0884097073cdd4e10131768957ccc6bf61dffd029366efbab2"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpoolgroup.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "bb5f61fcddf893355b7da5d9e5cb03ed391fcba35eb0a12e2ddaebade0f1753d"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpoolidentityprovider.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "cc6de3894a0e1407d5a408a228c75880d2aca43bbee323e4621c908cc9068936"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpoolresourceserver.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "11df8a56c948128d21c7ba49582d50264b5d13b188852637f69ee9f409459531"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecr-repository.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "3b9147da82c65d16c602a97a223efb210e13abb31aefa6552335f1b3e6b63d21"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-cluster.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "3f1760fdd339c35e2fcf2ffbfaa5e6718243706760285676735738b94a44a71c"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-service.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "7577cbe03e981bc8afd7d3fd620b543e9ca53f53a82b6d2e54105effcf5c2626"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ecs-taskdefinition.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "710444fd7b8bf47f89606809b0af4b2a9f7b6a87ff2a7bfc611b8f5b2c52794b"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbcluster.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "bfb4dd541bacb86c22f4c923eb7d60dc4d496626558e255b24504243a6f4cfad"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbinstance.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "db182092033e631ad72b8278c77107d1ff2d3268d79601a3da38aebe3027380e"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-rds-dbsubnetgroup.json",
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "a7edbf8b6a0f3212d20e44f4cfc153ac46f9df46da859cccef8eb0a5c0b55ae5"
     }
   ],
   "relationshipOverrides": {
+    "AWS::AppSync::ApiKey": {
+      "relationships": {
+        "ApiId": [
+          {
+            "cloudformationType": "AWS::AppSync::GraphQLApi",
+            "propertyPath": "/properties/ApiId"
+          },
+          {
+            "cloudformationType": "AWS::AppSync::Api",
+            "propertyPath": "/properties/ApiId"
+          }
+        ]
+      }
+    },
+    "AWS::AppSync::ChannelNamespace": {
+      "relationships": {
+        "ApiId": [
+          {
+            "cloudformationType": "AWS::AppSync::Api",
+            "propertyPath": "/properties/ApiId"
+          }
+        ]
+      }
+    },
+    "AWS::AppSync::DataSource": {
+      "relationships": {
+        "ApiId": [
+          {
+            "cloudformationType": "AWS::AppSync::GraphQLApi",
+            "propertyPath": "/properties/ApiId"
+          },
+          {
+            "cloudformationType": "AWS::AppSync::Api",
+            "propertyPath": "/properties/ApiId"
+          }
+        ]
+      }
+    },
+    "AWS::AppSync::DomainNameApiAssociation": {
+      "relationships": {
+        "ApiId": [
+          {
+            "cloudformationType": "AWS::AppSync::GraphQLApi",
+            "propertyPath": "/properties/ApiId"
+          },
+          {
+            "cloudformationType": "AWS::AppSync::Api",
+            "propertyPath": "/properties/ApiId"
+          }
+        ]
+      }
+    },
+    "AWS::AppSync::GraphQLSchema": {
+      "relationships": {
+        "ApiId": [
+          {
+            "cloudformationType": "AWS::AppSync::GraphQLApi",
+            "propertyPath": "/properties/ApiId"
+          }
+        ]
+      }
+    },
+    "AWS::EventSchemas::Registry": {
+      "relationships": {
+        "RegistryName": []
+      }
+    },
+    "AWS::EventSchemas::RegistryPolicy": {
+      "relationships": {
+        "RegistryName": [
+          {
+            "cloudformationType": "AWS::EventSchemas::Registry",
+            "propertyPath": "/properties/RegistryName"
+          }
+        ]
+      }
+    },
+    "AWS::EventSchemas::Schema": {
+      "relationships": {
+        "RegistryName": [
+          {
+            "cloudformationType": "AWS::EventSchemas::Registry",
+            "propertyPath": "/properties/RegistryName"
+          }
+        ]
+      }
+    },
+    "AWS::SSM::MaintenanceWindowTarget": {
+      "relationships": {
+        "WindowId": [
+          {
+            "cloudformationType": "AWS::SSM::MaintenanceWindow",
+            "propertyPath": "/properties/WindowId"
+          }
+        ]
+      }
+    },
+    "AWS::SSM::MaintenanceWindowTask": {
+      "relationships": {
+        "WindowId": [
+          {
+            "cloudformationType": "AWS::SSM::MaintenanceWindow",
+            "propertyPath": "/properties/WindowId"
+          }
+        ]
+      }
+    },
     "AWS::IAM::RolePolicy": {
       "relationships": {
         "RoleName": [

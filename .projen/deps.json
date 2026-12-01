@@ -22,17 +22,7 @@
     },
     {
       "name": "@effect/vitest",
-      "version": "4.1.4",
-      "type": "build"
-    },
-    {
-      "name": "@tradedal/aws-client-cloudcontrol",
-      "version": "workspace:^",
-      "type": "build"
-    },
-    {
-      "name": "@tradedal/aws-client-sqs",
-      "version": "workspace:^",
+      "version": "4.1.7",
       "type": "build"
     },
     {
@@ -86,32 +76,17 @@
     },
     {
       "name": "@effect/platform-node",
-      "version": "4.1.4",
+      "version": "4.1.7",
       "type": "runtime"
     },
     {
-      "name": "@tradedal/aws-client-core",
-      "version": "workspace:^",
-      "type": "runtime"
-    },
-    {
-      "name": "@tradedal/aws-client-iam",
-      "version": "workspace:^",
-      "type": "runtime"
-    },
-    {
-      "name": "@tradedal/aws-client-sts",
-      "version": "workspace:^",
-      "type": "runtime"
-    },
-    {
-      "name": "@tradedal/aws-credentials",
+      "name": "@nomoss/aws",
       "version": "workspace:^",
       "type": "runtime"
     },
     {
       "name": "effect",
-      "version": "4.1.4",
+      "version": "4.1.7",
       "type": "runtime"
     },
     {

@@ -1,0 +1,9 @@
+{
+  "serviceName": "CloudFront",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2f9f41e5bbcf7d2cf2817ac4f343c5122deeecebdd76b933af9e976451bb6dc9",
+    "serviceId": "com.amazonaws.cloudfront#Cloudfront2020_05_31"
+  }
+}

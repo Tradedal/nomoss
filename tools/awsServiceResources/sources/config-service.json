@@ -1,0 +1,27 @@
+{
+  "serviceName": "ConfigService",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/config-service/service/2014-11-12/config-service-2014-11-12.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "140b2f862c302d6d747c170e61f22a3108d517b42af3623c3e329027d373862b",
+    "serviceId": "com.amazonaws.configservice#StarlingDoveService",
+    "corrections": [
+      {
+        "id": "config-service-policy-runtime-unicode-pattern",
+        "reason": "The runtime name has a literal hyphen. ECMAScript Unicode mode rejects the backslash before it.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.configservice#PolicyRuntime", "traits", "smithy.api#pattern"],
+        "expected": "^guard\\-2\\.x\\.x$",
+        "value": "^guard-2\\.x\\.x$"
+      },
+      {
+        "id": "config-service-query-arn-unicode-pattern",
+        "reason": "The query ID permits a literal hyphen. Put it at the end of the character class to keep it separate from the digit shorthand.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.configservice#QueryArn", "traits", "smithy.api#pattern"],
+        "expected": "^arn:aws[a-z\\-]*:config:[a-z\\-\\d]+:\\d+:stored-query/[a-zA-Z0-9-_]+/query-[a-zA-Z\\d-_/]+$",
+        "value": "^arn:aws[a-z\\-]*:config:[a-z\\-\\d]+:\\d+:stored-query/[a-zA-Z0-9-_]+/query-[a-zA-Z\\d_/-]+$"
+      }
+    ]
+  }
+}

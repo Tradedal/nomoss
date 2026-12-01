@@ -1,0 +1,9 @@
+{
+  "serviceName": "ACM",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/acm/service/2015-12-08/acm-2015-12-08.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "aa4c9286116cccb56d96061ae0a9a2b658d858575ed9b846c5c89283c90b62d0",
+    "serviceId": "com.amazonaws.acm#CertificateManager"
+  }
+}

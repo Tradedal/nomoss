@@ -6,12 +6,16 @@ import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
 } from "../../../../../core/resource/model.js";
+import {
+  StripeTerminalReaderPropsSchemaInputResourceInputAlternatives,
+  StripeTerminalReaderPropsSchemaInputResourceInputItems,
+} from "./StripeTerminalReaderPropsValidators.js";
 
 export type StripeTerminalReaderProps = {
-  readonly expand?: ReadonlyArray<string>;
+  readonly expand?: StripeTerminalReaderPropsSchemaInputResourceInputItems;
   readonly label?: string;
   readonly location?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
+  readonly metadata?: StripeTerminalReaderPropsSchemaInputResourceInputAlternatives;
   readonly registration_code: string;
 };
 
@@ -27,16 +31,7 @@ export const StripeTerminalReaderResourceSchema =
 export const StripeTerminalReaderPropsSchema = annotateResourceSchema(
   Schema.Struct({
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripeTerminalReaderPropsSchemaInputResourceInputItems,
     ),
     label: Schema.optionalKey(
       Schema.String.annotate({
@@ -58,13 +53,7 @@ export const StripeTerminalReaderPropsSchema = annotateResourceSchema(
       ),
     ),
     metadata: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
-        Schema.Literal(""),
-      ]).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeTerminalReaderPropsSchemaInputResourceInputAlternatives,
     ),
     registration_code: Schema.String.annotate({
       description:

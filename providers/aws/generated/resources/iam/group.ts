@@ -37,9 +37,16 @@ const Policy = Schema.Struct({
   identifier: "Policy",
 });
 
+type ResourceInputItems = globalThis.ReadonlyArray<Policy>;
+
+const ResourceInputItems = Schema.Array(Policy).annotate({
+  description:
+    "Adds or updates an inline policy document that is embedded in the specified IAM group. To view AWS::IAM::Group snippets, see [Declaring an Group Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-group).\n  The name of each inline policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a group, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
+});
+
 export interface AWSGroupProps {
   readonly GroupName?: string;
-  readonly ManagedPolicyArns?: ReadonlyArray<
+  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<
     | ResourceEntity<{
         readonly provider: "aws";
         readonly service: "iam";
@@ -48,7 +55,7 @@ export interface AWSGroupProps {
     | string
   >;
   readonly Path?: string;
-  readonly Policies?: ReadonlyArray<Policy>;
+  readonly Policies?: ResourceInputItems;
 }
 
 export const AWSGroupResourceSchema = ResourceSchemaAnnotationSchema.make({
@@ -112,12 +119,7 @@ export const AWSGroupPropsSchema = annotateResourceSchema(
           "The path to the group. For more information about paths, see [IAM identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.\n This parameter is optional. If it is not included, it defaults to a slash (/).\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (``\\u0021``) through the DEL character (``\\u007F``), including most punctuation characters, digits, and upper and lowercased letters.",
       }),
     ),
-    Policies: Schema.optionalKey(
-      Schema.Array(Policy).annotate({
-        description:
-          "Adds or updates an inline policy document that is embedded in the specified IAM group. To view AWS::IAM::Group snippets, see [Declaring an Group Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-group).\n  The name of each inline policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a group, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
-      }),
-    ),
+    Policies: Schema.optionalKey(ResourceInputItems),
   }),
   AWSGroupResourceSchema,
 );
@@ -139,9 +141,9 @@ export const AWSGroupOutputsSchema = Schema.Struct({
 
 export interface AWSGroupRequest {
   readonly GroupName?: string;
-  readonly ManagedPolicyArns?: ReadonlyArray<string>;
+  readonly ManagedPolicyArns?: globalThis.ReadonlyArray<string>;
   readonly Path?: string;
-  readonly Policies?: ReadonlyArray<Policy>;
+  readonly Policies?: ResourceInputItems;
 }
 
 export const AWSGroupRequestSchema = Schema.Struct({
@@ -167,12 +169,7 @@ export const AWSGroupRequestSchema = Schema.Struct({
         "The path to the group. For more information about paths, see [IAM identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.\n This parameter is optional. If it is not included, it defaults to a slash (/).\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (``\\u0021``) through the DEL character (``\\u007F``), including most punctuation characters, digits, and upper and lowercased letters.",
     }),
   ),
-  Policies: Schema.optionalKey(
-    Schema.Array(Policy).annotate({
-      description:
-        "Adds or updates an inline policy document that is embedded in the specified IAM group. To view AWS::IAM::Group snippets, see [Declaring an Group Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-group).\n  The name of each inline policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a group, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
-    }),
-  ),
+  Policies: Schema.optionalKey(ResourceInputItems),
 });
 
 /**

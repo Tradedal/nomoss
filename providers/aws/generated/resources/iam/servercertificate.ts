@@ -49,200 +49,16 @@ const Tag = Schema.Struct({
   identifier: "Tag",
 });
 
-export interface AWSServerCertificateProps {
+interface ResourceInputProperties {
   readonly CertificateBody?: string;
   readonly CertificateChain?: string;
   readonly ServerCertificateName?: string;
   readonly Path?: string;
   readonly PrivateKey?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
+  readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
 
-export const AWSServerCertificateResourceSchema =
-  ResourceSchemaAnnotationSchema.make({
-    provider: "aws",
-    service: "iam",
-    resource: "servercertificate",
-    operation: "create",
-    stateSecretOutputKeys: [],
-    replacement: {
-      order: "createBeforeDestroy",
-      properties: [
-        ["ServerCertificateName"],
-        ["PrivateKey"],
-        ["CertificateBody"],
-        ["CertificateChain"],
-      ],
-    },
-    primaryIdentifier: ["/properties/ServerCertificateName"],
-  });
-
-export const AWSServerCertificatePropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    CertificateBody: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(16384).annotate({
-            expected: "a string with at most 16384 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp [\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-          }),
-        ),
-    ),
-    CertificateChain: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(2097152).annotate({
-            expected: "a string with at most 2097152 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp [\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-          }),
-        ),
-    ),
-    ServerCertificateName: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(new globalThis.RegExp("[\\w+=,.@-]+", "u")).annotate(
-            { expected: "a string matching the RegExp [\\w+=,.@-]+" },
-          ),
-        ),
-    ),
-    Path: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(512).annotate({
-            expected: "a string with at most 512 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "(\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp (\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)",
-          }),
-        ),
-    ),
-    PrivateKey: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(16384).annotate({
-            expected: "a string with at most 16384 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-              "u",
-            ),
-          ).annotate({
-            expected:
-              "a string matching the RegExp [\\u0009\\u000A\\u000D\\u0020-\\u00FF]+",
-          }),
-        ),
-    ),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-  }),
-  AWSServerCertificateResourceSchema,
-);
-
-export interface AWSServerCertificateOutputs {
-  readonly Arn?: string;
-  readonly ServerCertificateName?: string;
-}
-
-export const AWSServerCertificateOutputsSchema = Schema.Struct({
-  Arn: Schema.optionalKey(
-    Schema.String.annotate({
-      description: "Amazon Resource Name (ARN) of the server certificate",
-    })
-      .check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-      .check(
-        Schema.isMaxCodePoints(1600).annotate({
-          expected: "a string with at most 1600 code points",
-        }),
-      ),
-  ),
-  ServerCertificateName: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(128).annotate({
-          expected: "a string with at most 128 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(new globalThis.RegExp("[\\w+=,.@-]+", "u")).annotate({
-          expected: "a string matching the RegExp [\\w+=,.@-]+",
-        }),
-      ),
-  ),
-});
-
-export interface AWSServerCertificateRequest {
-  readonly CertificateBody?: string;
-  readonly CertificateChain?: string;
-  readonly ServerCertificateName?: string;
-  readonly Path?: string;
-  readonly PrivateKey?: string;
-  readonly Tags?: ReadonlyArray<Tag>;
-}
-
-export const AWSServerCertificateRequestSchema = Schema.Struct({
+const ResourceInputProperties = Schema.Struct({
   CertificateBody: Schema.optionalKey(
     Schema.String.check(
       Schema.isMinLength(1).annotate({
@@ -345,6 +161,76 @@ export const AWSServerCertificateRequestSchema = Schema.Struct({
   ),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
 });
+
+export type AWSServerCertificateProps = ResourceInputProperties;
+
+export const AWSServerCertificateResourceSchema =
+  ResourceSchemaAnnotationSchema.make({
+    provider: "aws",
+    service: "iam",
+    resource: "servercertificate",
+    operation: "create",
+    stateSecretOutputKeys: [],
+    replacement: {
+      order: "createBeforeDestroy",
+      properties: [
+        ["ServerCertificateName"],
+        ["PrivateKey"],
+        ["CertificateBody"],
+        ["CertificateChain"],
+      ],
+    },
+    primaryIdentifier: ["/properties/ServerCertificateName"],
+  });
+
+export const AWSServerCertificatePropsSchema = annotateResourceSchema(
+  ResourceInputProperties,
+  AWSServerCertificateResourceSchema,
+);
+
+export interface AWSServerCertificateOutputs {
+  readonly Arn?: string;
+  readonly ServerCertificateName?: string;
+}
+
+export const AWSServerCertificateOutputsSchema = Schema.Struct({
+  Arn: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "Amazon Resource Name (ARN) of the server certificate",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(1600).annotate({
+          expected: "a string with at most 1600 code points",
+        }),
+      ),
+  ),
+  ServerCertificateName: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+      .check(
+        Schema.isMaxCodePoints(128).annotate({
+          expected: "a string with at most 128 code points",
+        }),
+      )
+      .check(
+        Schema.isPattern(new globalThis.RegExp("[\\w+=,.@-]+", "u")).annotate({
+          expected: "a string matching the RegExp [\\w+=,.@-]+",
+        }),
+      ),
+  ),
+});
+
+export type AWSServerCertificateRequest = ResourceInputProperties;
+
+export const AWSServerCertificateRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSServerCertificateRelationshipIssues array lists inputs that can use several outputs

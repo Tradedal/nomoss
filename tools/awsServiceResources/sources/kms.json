@@ -1,0 +1,9 @@
+{
+  "serviceName": "KMS",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/kms/service/2014-11-01/kms-2014-11-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "956200a78952920521f16237dfae906b5ac6625246805a56d9d7cdd9ee136101",
+    "serviceId": "com.amazonaws.kms#TrentService"
+  }
+}

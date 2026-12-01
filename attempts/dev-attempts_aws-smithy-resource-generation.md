@@ -18,6 +18,8 @@ The Queue batch covers settings, saved identity, tags, propagation, and confirme
 
 CloudFormation supplies property and identity rules. Smithy supplies operation contracts and execution traits. Record the source for each mapping. Use existing metadata APIs and reviewed configuration for choices the sources cannot express.
 
+Generate declarations for commonly used AWS resources in batches. Add native management in the order applications need it. Establish a basic lifecycle with a real stack workflow before claiming deployment coverage, then expand the recorded coverage as the stack supports more properties, relationships, and recovery cases.
+
 Reuse the Effect Layer graph, native schema compilation, and AST emission. Verify source checksums and expected values before corrections. Reject invalid schemas and unresolved lifecycle mappings before publishing affected operations. Preserve import diagnostics beside their definitions.
 
 ## Completed work
@@ -40,25 +42,23 @@ Reuse the Effect Layer graph, native schema compilation, and AST emission. Verif
 
 - [x] The state machine example declares its execution role and tears both resources down through the graph. Generated JSON RPC contracts with no output members accept an empty reply or an empty JSON object. [State machine example](../examples/state-machine/application.ts) · [Pinned protocol](../refs/smithy/docs/source-2.0/aws/protocols/aws-json.rst.template)
 
+- [x] API Gateway Route and Model use one definition pattern for native create, read, update, and removal. The route case verifies that a target change keeps the saved route ID and that teardown leaves the sibling route active. The model case covers a workflow the route case cannot prove: it changes a WebSocket validation document, reads the revised object at the original model ID, and removes the model from AWS and saved state. [Direct lifecycle](../providers/aws/management/directResourceLifecycle.ts) · [Live cases](../tests/aws/native/apigatewayv2/)
+
+- [x] The declaration generator exposes 168 AWS resource types across 28 services, including the full pinned AppSync, Systems Manager, and EventBridge catalogs. It retains nested replacement rules such as the starting position of a DynamoDB stream in an EventBridge Pipe. The management registry continues to list the resources with native lifecycles. [Declaration manifest](../tools/awsServiceResources/sources/resources.json) · [Coverage reference](../docs/application/aws-resource-coverage.md)
+
 ## Tasks
 
-### Cleanup before the next native AWS registration
+### Native AWS registrations
 
-The native SQS registration was removed because the attribute-map path embedded SQS rules in shared code and ran a separate lifecycle. The existing native stack tests are disabled pending a generated registration. [SQS workflow](../tests/awsServiceResources.integration.test.ts)
+The [management repair tracker](dev-attempts_aws-resource-management-repair.md#iam-and-http-management) owns the IAM Group policy and the policies needed for the HTTP workload. The [workload tracker](dev-attempts_aws-management-acceleration.md#tasks) owns the HTTP acceptance check. The [S3 Bucket tracker](dev-attempts_aws-s3.md#s3-bucket-verification) owns bucket management.
 
-- [ ] Make the staged AWS changes build on their own. The staged snapshot produced 51 compiler errors. Its runtime imports lifecycle services that exist only in the working tree, its generated command registry includes only SQS, and its generator and parser disagree with their consumers about `renderPolicies` and `memberNames`. Verify the intended registrations against the manifest, then run `effect-tsgo tsc --build . --force` on a fresh export of the index. The staged build must finish with zero errors or warnings using only the source and dependency records in that export.
-
-- [ ] Resolve the Effect compiler suggestions in the changed AWS code. The working tree compiles, but Lambda's update and the shared AWS mapping and policy services pass already-typed values to unknown-input decoders. Use the typed decoder where the input satisfies the schema and keep validation where provider data enters the application. Rerun the project compiler and check the diagnostics for the changed files. [Lint and compiler guidance](../docs/development/linting.md)
-
-- [ ] Remove the manual channels from `retryPropagation`. Biome flags its `Effect.Effect<A, E, R>` parameter in `resourceStabilization.ts`. Compose the native retry operation with the shared timing policy. Verify that Lambda retries the role propagation failure within the configured window and that other failures reach the caller. Include the lint rule's Yarn patch with the dependency records and confirm that a fresh install passes the same check. [Stabilization service](../src/core/resource/resourceStabilization.ts)
-
-- [ ] Trace the four `useLiteralKeys` findings in the generated API Gateway route to the expression that emits those keys. Correct the generator, regenerate the route, and verify that changing its target keeps the same route ID. Rerun `yarn lint` and report the separate warning in the Stripe emitter if it persists. [Generated route](../providers/aws/generated/resources/apigatewayv2/route.ts) · [Route update test](../tests/aws/apiGatewayRoute.integration.test.ts)
-
-- [ ] Review the IAM, Lambda, and API Gateway registrations together. Trace create, update, and removal through the generated command registry. Where registrations repeat the same sequence, put it in the existing lifecycle, version, or stabilization service and supply its dependencies through Layers. Keep AWS-specific choices visible at the registration, including which IAM versions may be retired and when Lambda can accept a code update. Verify that managed policy updates retain the ARN, Lambda waits for configuration before it changes code, and a route update preserves unrelated routes. [Shared lifecycle](../src/core/resource/resourceLifecycle.ts) · [AWS runtime](../providers/aws/runtime.ts)
+- [ ] Restore the SQS Queue policy using the shared lifecycle. Verify that a stack can create the queue, update and clear declared attributes and tags at the saved identity, and confirm removal. The [SDK workflow](../tests/awsServiceResources.integration.test.ts) already exercises those queue operations directly.
+- [ ] Add the Lambda route helper after the explicit HTTP workload passes. The helper must create the same route, integration, and scoped invocation permission, and remove their owned configuration when the application removes the helper declaration.
+- [ ] Expand API Gateway composition after the HTTP workload passes. Verify valid and invalid JWT requests, a private integration through a VPC link, and EventBridge publication restricted to the declared bus. Add a caller grant for routes that require IAM authorization. [CDK integration examples](../refs/aws-cdk/packages/aws-cdk-lib/aws-apigatewayv2-integrations/README.md) · [CDK authorizer examples](../refs/aws-cdk/packages/aws-cdk-lib/aws-apigatewayv2-authorizers/README.md)
 
 ### AWS resource creation recovery
 
-- [ ] Preserve ownership when AWS accepts creation before Nomoss saves a validated result. A failed readiness read can leave a creation record without the provider ID that AWS already returned. Save that identity before waiting for readiness. A process exit before the response arrives requires a separate recovery rule. For example, the pinned API Gateway model defines an AWS-assigned integration ID and supplies neither a caller token nor tags on `CreateIntegration`. Define what evidence identifies the created object and what a retry does when ownership remains uncertain. Verify that a later command can recover or remove the same object while preserving unrelated objects and avoiding duplicate creation. [API Gateway Smithy model](../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json) · [Current AWS registration](../providers/aws/management/resourceLifecycleRegistration.ts) · [Lifecycle recovery contract](../docs/application/resource-lifecycle-tracker.md)
+- [ ] Recover safely when AWS accepts a create request and Nomoss exits before receiving the response. The [shared lifecycle](../src/core/resource/resourceLifecycle.ts) already saves a returned identity before confirmation when the policy supplies a checkpoint. API Gateway `CreateIntegration` assigns the identity and accepts neither a caller token nor tags. Define what evidence establishes ownership in that case. Verify that retry and teardown preserve unrelated integrations and do not create a duplicate when ownership remains uncertain. [API Gateway Smithy model](../refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json) · [Lifecycle recovery contract](../docs/application/resource-lifecycle-tracker.md)
 
 ### IAM policies and grants
 
@@ -70,7 +70,7 @@ The native SQS registration was removed because the attribute-map path embedded 
 
 - [ ] Add state machine `grantStartExecution` and `grantStartSyncExecution`. Each grant must authorize its named operation on the selected state machine. Synchronous execution applies to an Express workflow. Removing the grant must revoke access.
 
-- [ ] Register user, group, and instance profile lifecycles. Verify membership changes and role replacement in an instance profile without deleting unrelated principals. Define the scope for federation providers, service-linked roles, and credentials separately because AWS gives them different creation and recovery contracts. Login passwords, private keys, and access key secrets must follow the existing secret handling rules before credential resources can be managed. [Lifecycle secret handling](../docs/application/resource-lifecycle-tracker.md#secrets-across-runs)
+- [ ] Register User and Instance Profile policies. Use the Group policy tracked in the [management repair tracker](dev-attempts_aws-resource-management-repair.md#iam-and-http-management) for group updates. Verify membership changes and role replacement in an instance profile without deleting unrelated principals. Follow the [secret handling contract](../docs/application/resource-lifecycle-tracker.md#secrets-across-runs) before managing login passwords, private keys, or access key secrets. Record separate recovery rules for federation providers and service-linked roles.
 
 ### Encryption and notification delivery
 

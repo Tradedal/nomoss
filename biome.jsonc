@@ -24,6 +24,18 @@
       "quoteStyle": "double"
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "biome.jsonc"
+      ],
+      "json": {
+        "formatter": {
+          "expand": "always"
+        }
+      }
+    }
+  ],
   "linter": {
     "enabled": true,
     "rules": {
@@ -61,7 +73,10 @@
     "./node_modules/@tradedal/linteffect/rules/no-return-in-arrow.grit",
     {
       "path": "./node_modules/@tradedal/linteffect/rules/warn-native-collections.grit",
-      "includes": ["**", "!**/generated/**"]
+      "includes": [
+        "**",
+        "!**/generated/**"
+      ]
     },
     "./node_modules/@tradedal/linteffect/rules/no-atom-registry-effect-sync.grit",
     "./node_modules/@tradedal/linteffect/rules/no-inline-runtime-provide.grit",

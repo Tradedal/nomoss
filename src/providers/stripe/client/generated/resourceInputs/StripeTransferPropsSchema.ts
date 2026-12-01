@@ -6,16 +6,21 @@ import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
 } from "../../../../../core/resource/model.js";
+import {
+  StripeTransferPropsSchemaInputResourceInputAlternatives,
+  StripeTransferPropsSchemaInputResourceInputItems,
+  StripeTransferPropsSchemaInputResourceInputProperties,
+} from "./StripeTransferPropsValidators.js";
 
 export type StripeTransferProps = {
   readonly amount?: number;
   readonly currency: string;
   readonly description?: string;
   readonly destination: string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string };
+  readonly expand?: StripeTransferPropsSchemaInputResourceInputItems;
+  readonly metadata?: StripeTransferPropsSchemaInputResourceInputProperties;
   readonly source_transaction?: string;
-  readonly source_type?: "bank_account" | "card" | "fpx";
+  readonly source_type?: StripeTransferPropsSchemaInputResourceInputAlternatives;
   readonly transfer_group?: string;
 };
 
@@ -57,22 +62,10 @@ export const StripeTransferPropsSchema = annotateResourceSchema(
         'The ID of a connected Stripe account. <a href="/docs/connect/separate-charges-and-transfers">See the Connect documentation</a> for details.',
     }),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripeTransferPropsSchemaInputResourceInputItems,
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeTransferPropsSchemaInputResourceInputProperties,
     ),
     source_transaction: Schema.optionalKey(
       Schema.String.annotate({
@@ -81,10 +74,7 @@ export const StripeTransferPropsSchema = annotateResourceSchema(
       }),
     ),
     source_type: Schema.optionalKey(
-      Schema.Literals(["bank_account", "card", "fpx"]).annotate({
-        description:
-          "The source balance to use for this transfer. One of `bank_account`, `card`, or `fpx`. For most users, this will default to `card`.",
-      }),
+      StripeTransferPropsSchemaInputResourceInputAlternatives,
     ),
     transfer_group: Schema.optionalKey(
       Schema.String.annotate({

@@ -13,6 +13,10 @@
       "GetIntegration",
       "UpdateIntegration",
       "DeleteIntegration",
+      "CreateModel",
+      "GetModel",
+      "UpdateModel",
+      "DeleteModel",
       "CreateRoute",
       "GetRoute",
       "UpdateRoute",
@@ -21,6 +25,24 @@
       "GetStage",
       "UpdateStage",
       "DeleteStage"
+    ],
+    "corrections": [
+      {
+        "id": "apigatewayv2-update-model-status",
+        "reason": "UpdateModel returned HTTP 201 for a live WebSocket API in us-east-1. The generated client must accept the successful update response before the stack reads back the model.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.apigatewayv2#UpdateModel", "traits", "smithy.api#http", "code"],
+        "expected": 200,
+        "value": 201
+      },
+      {
+        "id": "apigatewayv2-update-route-status",
+        "reason": "UpdateRoute returned HTTP 201 for a live WebSocket API in us-east-1. The generated client must accept the successful update response before the stack reads back the route.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.apigatewayv2#UpdateRoute", "traits", "smithy.api#http", "code"],
+        "expected": 200,
+        "value": 201
+      }
     ]
   },
   "cloudFormation": {

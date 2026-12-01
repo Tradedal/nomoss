@@ -100,13 +100,22 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
                     `\u001b[32m[+] ${model.resourceLabel(node)}\u001b[0m`,
                   Update: ({ node }) =>
                     `\u001b[33m[~] ${model.resourceLabel(node)}\u001b[0m`,
-                  Replace: ({ node, operations }) =>
-                    `\u001b[33m[+-] ${model.resourceLabel(node)} replace (${Arr.join(
+                  Replace: ({ node, operations, conditional }) => {
+                    const label = Match.value(conditional).pipe(
+                      Match.when(
+                        true,
+                        () => "update or replace after resolving inputs",
+                      ),
+                      Match.orElse(() => "replace"),
+                    );
+
+                    return `\u001b[33m[+-] ${model.resourceLabel(node)} ${label} (${Arr.join(
                       Arr.map(operations, (operation) =>
                         Str.toLowerCase(operation._tag),
                       ),
                       " then ",
-                    )})\u001b[0m`,
+                    )})\u001b[0m`;
+                  },
                   Delete: ({ node }) =>
                     `\u001b[31m[-] ${model.resourceLabel(node)}\u001b[0m`,
                   Destroy: ({ node }) =>

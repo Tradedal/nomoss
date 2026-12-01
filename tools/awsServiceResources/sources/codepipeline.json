@@ -1,0 +1,9 @@
+{
+  "serviceName": "CodePipeline",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "a0aaf9f82870cde0895a2094912907c31ae10ef0984de32dcf342bc93bea3712",
+    "serviceId": "com.amazonaws.codepipeline#CodePipeline_20150709"
+  }
+}

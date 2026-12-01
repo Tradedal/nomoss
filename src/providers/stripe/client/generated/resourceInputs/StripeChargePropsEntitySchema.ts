@@ -10,35 +10,22 @@ import {
   ResourceReferenceSchema,
 } from "../../../../../core/resource/model.js";
 import { StripeChargeResourceSchema } from "./StripeChargePropsSchema.js";
-import { StripeResourceEntityInputAlternatives_13 } from "./StripeResourceEntityInputAlternatives_13.js";
+import {
+  StripeChargePropsSchemaInputResourceInputAlternatives,
+  StripeChargePropsSchemaInputResourceInputAlternatives_1,
+  StripeChargePropsSchemaInputResourceInputAlternatives_2,
+  StripeChargePropsSchemaInputResourceInputAlternatives_3,
+  StripeChargePropsSchemaInputResourceInputItems,
+  StripeChargePropsSchemaInputResourceInputProperties,
+  StripeChargePropsSchemaInputResourceInputProperties_1,
+} from "./StripeChargePropsValidators.js";
 
 export type StripeChargePropsEntity = {
   readonly amount?: number;
   readonly application_fee?: number;
   readonly application_fee_amount?: number;
   readonly capture?: boolean;
-  readonly card?:
-    | ({
-        readonly address_city?: string;
-        readonly address_country?: string;
-        readonly address_line1?: string;
-        readonly address_line2?: string;
-        readonly address_state?: string;
-        readonly address_zip?: string;
-        readonly cvc?: string;
-        readonly encrypted?: string;
-        readonly exp_month: number;
-        readonly exp_year: number;
-        readonly metadata?: { readonly [x: string]: string };
-        readonly name?: string;
-        readonly network_token?: { readonly number?: string } & {
-          readonly [x: string]: Schema.Json;
-        };
-        readonly number: string;
-        readonly object?: "card";
-        readonly swipe_data?: string;
-      } & { readonly [x: string]: Schema.Json })
-    | string;
+  readonly card?: StripeChargePropsSchemaInputResourceInputAlternatives;
   readonly currency?: string;
   readonly customer?: ResourceEntity<{
     readonly provider: "stripe";
@@ -46,47 +33,28 @@ export type StripeChargePropsEntity = {
     readonly resource: "customer";
   }>;
   readonly description?: string;
-  readonly destination?:
-    | ({ readonly account: string; readonly amount?: number } & {
-        readonly [x: string]: Schema.Json;
-      })
-    | string;
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string } | "";
+  readonly destination?: StripeChargePropsSchemaInputResourceInputAlternatives_1;
+  readonly expand?: StripeChargePropsSchemaInputResourceInputItems;
+  readonly metadata?: StripeChargePropsSchemaInputResourceInputAlternatives_2;
   readonly on_behalf_of?: ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "v1-account";
   }>;
-  readonly radar_options?: { readonly session?: string } & {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly radar_options?: StripeChargePropsSchemaInputResourceInputProperties;
   readonly receipt_email?: string;
-  readonly shipping?: {
-    readonly address: {
-      readonly city?: string;
-      readonly country?: string;
-      readonly line1?: string;
-      readonly line2?: string;
-      readonly postal_code?: string;
-      readonly state?: string;
-    } & { readonly [x: string]: Schema.Json };
-    readonly carrier?: string;
-    readonly name: string;
-    readonly phone?: string;
-    readonly tracking_number?: string;
-  } & { readonly [x: string]: Schema.Json };
+  readonly shipping?: StripeChargePropsSchemaInputResourceInputProperties_1;
   readonly source?: string;
   readonly statement_descriptor?: string;
   readonly statement_descriptor_suffix?: string;
   readonly transfer_data?: {
     readonly amount?: number;
     readonly description?: string;
-    readonly destination: StripeResourceEntityInputAlternatives_13;
+    readonly destination: StripeChargePropsSchemaInputResourceInputAlternatives_3;
   } & {
     readonly [x: string]:
       | ResourceInputJson
-      | StripeResourceEntityInputAlternatives_13;
+      | StripeChargePropsSchemaInputResourceInputAlternatives_3;
   };
   readonly transfer_group?: string;
 };
@@ -113,126 +81,7 @@ export const StripeChargePropsEntitySchema = annotateResourceSchema(
       }),
     ),
     card: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(
-          Schema.Struct({
-            address_city: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            address_country: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            address_line1: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            address_line2: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            address_state: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            address_zip: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            cvc: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            encrypted: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            exp_month: Schema.Int,
-            exp_year: Schema.Int,
-            metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
-            ),
-            name: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-            network_token: Schema.optionalKey(
-              Schema.StructWithRest(
-                Schema.Struct({
-                  number: Schema.optionalKey(
-                    Schema.String.check(
-                      Schema.isMaxCodePoints(5000).annotate({
-                        expected: "a string with at most 5000 code points",
-                      }),
-                    ),
-                  ),
-                }),
-                [
-                  Schema.Record(
-                    Schema.String,
-                    Schema.Json.annotate({ expected: "JSON value" }),
-                  ),
-                ],
-              ).annotate({ title: "source_deprecated_card_network_token" }),
-            ),
-            number: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            object: Schema.optionalKey(Schema.Literal("card")),
-            swipe_data: Schema.optionalKey(
-              Schema.String.check(
-                Schema.isMaxCodePoints(5000).annotate({
-                  expected: "a string with at most 5000 code points",
-                }),
-              ),
-            ),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "customer_payment_source_card" }),
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ]).annotate({
-        description:
-          "A token, like the ones returned by [Stripe.js](https://stripe.com/docs/js).",
-      }),
+      StripeChargePropsSchemaInputResourceInputAlternatives,
     ),
     currency: Schema.optionalKey(
       Schema.String.annotate({
@@ -274,46 +123,11 @@ export const StripeChargePropsEntitySchema = annotateResourceSchema(
       ),
     ),
     destination: Schema.optionalKey(
-      Schema.Union([
-        Schema.StructWithRest(
-          Schema.Struct({
-            account: Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-            amount: Schema.optionalKey(Schema.Int),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({ title: "destination_specs" }),
-        Schema.String,
-      ]),
+      StripeChargePropsSchemaInputResourceInputAlternatives_1,
     ),
-    expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
-    ),
+    expand: Schema.optionalKey(StripeChargePropsSchemaInputResourceInputItems),
     metadata: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
-        Schema.Literal(""),
-      ]).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeChargePropsSchemaInputResourceInputAlternatives_2,
     ),
     on_behalf_of: Schema.optionalKey(
       Schema.Union([
@@ -338,27 +152,7 @@ export const StripeChargePropsEntitySchema = annotateResourceSchema(
       ]),
     ),
     radar_options: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          session: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "radar_options_with_hidden_options",
-        description:
-          "Options to configure Radar. See [Radar Session](https://docs.stripe.com/radar/radar-session) for more information.",
-      }),
+      StripeChargePropsSchemaInputResourceInputProperties,
     ),
     receipt_email: Schema.optionalKey(
       Schema.String.annotate({
@@ -371,98 +165,7 @@ export const StripeChargePropsEntitySchema = annotateResourceSchema(
       ),
     ),
     shipping: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          address: Schema.StructWithRest(
-            Schema.Struct({
-              city: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              country: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line1: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              line2: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              postal_code: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-              state: Schema.optionalKey(
-                Schema.String.check(
-                  Schema.isMaxCodePoints(5000).annotate({
-                    expected: "a string with at most 5000 code points",
-                  }),
-                ),
-              ),
-            }),
-            [
-              Schema.Record(
-                Schema.String,
-                Schema.Json.annotate({ expected: "JSON value" }),
-              ),
-            ],
-          ).annotate({ title: "optional_fields_address" }),
-          carrier: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          name: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          phone: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-          tracking_number: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "optional_fields_shipping",
-        description:
-          "Shipping information for the charge. Helps prevent fraud on charges for physical goods.",
-      }),
+      StripeChargePropsSchemaInputResourceInputProperties_1,
     ),
     source: Schema.optionalKey(
       Schema.String.annotate({
@@ -505,14 +208,14 @@ export const StripeChargePropsEntitySchema = annotateResourceSchema(
               }),
             ),
           ),
-          destination: StripeResourceEntityInputAlternatives_13,
+          destination: StripeChargePropsSchemaInputResourceInputAlternatives_3,
         }),
         [
           Schema.Record(
             Schema.String,
             Schema.Union([
               ResourceInputJsonSchema,
-              StripeResourceEntityInputAlternatives_13,
+              StripeChargePropsSchemaInputResourceInputAlternatives_3,
             ]),
           ),
         ],

@@ -208,6 +208,44 @@ A generated definition can replace handwritten code once the shared lifecycle ha
 
 An integration case follows the managed object through its provider result, saved identity, and dependent outputs. It exercises recovery after failure and confirms removal at teardown. Review identifies which handwritten policies and overrides the generated operation replaces.
 
+## Services that plan and apply a stack
+
+When a caller applies a reviewed plan, [stack operations](../../src/core/stack/resourceStackOperations.ts) and [lifecycle execution](../../src/core/stack/resourceStackLifecycle.ts) share the declarations and saved state used during planning. The diagram shows which services own planning, reference resolution, and provider commands. An arrow points from a service to one of its dependencies.
+
+<!-- BEGIN GENERATED EFFECT LAYER DIAGRAM -->
+
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart LR
+  0("ResourceStackOperations<br/>Prepare and run a reviewed plan")
+  1["ResourceGraphStore<br/>Store declarations and dependencies"]
+  2["ResourceModel<br/>Validate resource properties and outputs"]
+  3["ResourceStateStore<br/>Read and save applied resources"]
+  4["ResourceStackLifecycle<br/>Run resource actions"]
+  5["ResourceOutputResolver<br/>Resolve references from applied outputs"]
+  6["ResourceCommandPolicy<br/>Dispatch commands to the provider"]
+  7["ResourcePlanner<br/>Compare declarations with saved state"]
+  1 --> 2
+  0 --> 1
+  0 --> 3
+  4 --> 1
+  4 --> 3
+  4 --> 2
+  5 --> 2
+  4 --> 5
+  4 --> 6
+  7 --> 2
+  4 --> 7
+  0 --> 4
+```
+
+<!-- END GENERATED EFFECT LAYER DIAGRAM -->
+
+[Regenerate the Effect Layer diagrams](../development/effect-native-development.md#regenerate-effect-layer-diagrams) after changing this composition.
+
 ## Declare resources, execute commands, and save state
 
 Provider resource functions validate declarations and register canonical schemas internally. A declaration returns a typed entity with a stable identity before any provider mutation. Relationship properties accept compatible entities. Ordinary properties keep their provider constraints, and applications can read applied outputs directly.

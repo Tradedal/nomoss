@@ -9,10 +9,10 @@ import {
   Record,
   Schema,
   type SchemaAST,
-  type SchemaRepresentation,
   String as Str,
 } from "effect";
 import {
+  Node,
   type Project,
   type SourceFile,
   ts,
@@ -25,6 +25,7 @@ import { ResourceSourceInvalid } from "../../codegen/resourceErrors.js";
 import {
   applyResourceRelationships,
   referenceSchema,
+  resourceInputReference,
 } from "../../codegen/resourceInputSchemas.js";
 import type {
   JsonSchemaResourcePreparation,
@@ -59,36 +60,14 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
       const emitter = yield* StripeSchemaEmitter;
       const annotations = yield* StripeAnnotations;
 
-      /**
-       * The prepareResourceInputSchemas service method gives callers schemas
-       * that validate declarations before their dependencies have values.
-       * Entity mode requires compatible resource entities at resolved
-       * relationship fields; value mode retains the provider request schemas.
-       * Ordinary fields keep their constraints, and dictionaries keep nested
-       * dependencies when saved. The nonempty result follows the order of
-       * executable resources in the catalog.
-       *
-       * Resource types select roots for focused generation. Relationship targets
-       * still resolve against the complete catalog, so the selection does not
-       * restrict which resources a declaration may depend on.
-       *
-       * Each provider resource must belong to this catalog's source and
-       * identify a schema for creation in that document. Local resources supply
-       * native validators from their own declarations and follow the provider
-       * inputs in the result. Their explicit references must select catalog
-       * resources and outputs. The method fails with
-       * ResourceSourceInvalid if the source differs, the schema cannot be
-       * resolved, or no executable inputs exist. Invalid components and failures
-       * from schema conversion through Effect also propagate to the caller.
-       */
-      const prepareResourceInputSchemas = Effect.fn(
-        "StripeResourceInputs.prepareResourceInputSchemas",
+      const prepareInputContracts = Effect.fn(
+        "StripeResourceInputs.prepareInputContracts",
       )(function* (
         catalog: OperationCatalog,
         resources: OpenApiResourceCatalog,
-        relationships: "entities" | "values" = "entities",
-        resourceTypes: ReadonlyArray<string> = [],
-        localResources: ReadonlyArray<JsonSchemaResourcePreparation> = [],
+        resourceTypes: ReadonlyArray<string>,
+        localResources: ReadonlyArray<JsonSchemaResourcePreparation>,
+        includeEntities = true,
       ) {
         const definitions = Arr.filter(
           Record.values(resources),
@@ -188,77 +167,75 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
          * depend on. When no target resolves, the field keeps its provider
          * validation and does not accept a reference to a deferred output.
          */
-        const result: ReadonlyArray<Schema.toType<Schema.Top>> = Arr.map(
-          imported,
-          (schema, index) => {
-            const resource = definitions[index];
+        const result = Arr.map(imported, (schema, index) => {
+          const resource = definitions[index];
 
-            const declarations = Arr.flatMap(
-              Match.value(relationships).pipe(
-                Match.when("entities", () => resource.relationships),
-                Match.orElse(() => []),
-              ),
-              (relationship) => {
-                const references = Arr.getSomes(
-                  Arr.map(relationship.targets, (target) =>
-                    Option.gen(function* () {
-                      const source = yield* Arr.findFirst(
-                        Record.values(resources),
-                        (entry) =>
-                          entry.providerResource === target.resource &&
-                          entry.resource !== undefined,
-                      );
-                      const resourceName = yield* Option.fromUndefinedOr(
-                        source.resource,
-                      );
-                      const [outputName] = yield* Arr.findFirst(
-                        Record.toEntries(source.outputs),
-                        ([, output]) =>
-                          output.valuePath ===
-                          Str.substring("/properties".length)(
-                            target.propertyPath,
-                          ),
-                      );
-
-                      const resourceType = Schema.Struct({
-                        provider: Schema.Literal("stripe"),
-                        service: Schema.Literal(
-                          Str.toLowerCase(Str.split(source.typeName, "::")[1]),
+          const declarations = Arr.flatMap(
+            Match.value(includeEntities).pipe(
+              Match.when(true, () => resource.relationships),
+              Match.orElse(() => []),
+            ),
+            (relationship) => {
+              const references = Arr.getSomes(
+                Arr.map(relationship.targets, (target) =>
+                  Option.gen(function* () {
+                    const source = yield* Arr.findFirst(
+                      Record.values(resources),
+                      (entry) =>
+                        entry.providerResource === target.resource &&
+                        entry.resource !== undefined,
+                    );
+                    const resourceName = yield* Option.fromUndefinedOr(
+                      source.resource,
+                    );
+                    const [outputName] = yield* Arr.findFirst(
+                      Record.toEntries(source.outputs),
+                      ([, output]) =>
+                        output.valuePath ===
+                        Str.substring("/properties".length)(
+                          target.propertyPath,
                         ),
-                        resource: Schema.Literal(resourceName),
-                      });
-                      const mapping: ResourceRequestMapping = {
-                        value: null,
-                        outputs: [{ source: [outputName], target: [] }],
-                      };
-                      const reference = referenceSchema(resourceType, mapping);
+                    );
 
-                      return reference;
-                    }),
-                  ),
-                );
+                    const resourceType = Schema.Struct({
+                      provider: Schema.Literal("stripe"),
+                      service: Schema.Literal(
+                        Str.toLowerCase(Str.split(source.typeName, "::")[1]),
+                      ),
+                      resource: Schema.Literal(resourceName),
+                    });
+                    const mapping: ResourceRequestMapping = {
+                      value: null,
+                      outputs: [{ source: [outputName], target: [] }],
+                    };
+                    const reference = referenceSchema(resourceType, mapping);
 
-                const transformed = Arr.match(references, {
-                  onEmpty: () => [],
-                  onNonEmpty: (references) => [
-                    {
-                      propertyPath: relationship.propertyPath,
-                      reference: Schema.Union(references).ast,
-                    },
-                  ],
-                });
+                    return reference;
+                  }),
+                ),
+              );
 
-                return transformed;
-              },
-            );
+              const transformed = Arr.match(references, {
+                onEmpty: () => [],
+                onNonEmpty: (references) => [
+                  {
+                    propertyPath: relationship.propertyPath,
+                    reference: Schema.Union(references).ast,
+                  },
+                ],
+              });
 
-            const result: Schema.toType<Schema.Top> = Schema.toType(
-              Schema.make(applyResourceRelationships(schema.ast, declarations)),
-            );
+              return transformed;
+            },
+          );
 
-            return result;
-          },
-        );
+          const values = Schema.toType(schema);
+          const entities = Schema.toType(
+            Schema.make(applyResourceRelationships(schema.ast, declarations)),
+          );
+
+          return { resource, values, entities, document: undefined };
+        });
 
         const selectedLocals = Arr.filter(
           localResources,
@@ -270,8 +247,8 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
         const localSchemas = yield* Effect.forEach(
           selectedLocals,
           Effect.fnUntraced(function* (entry) {
-            const configured = Match.value(relationships).pipe(
-              Match.when("entities", () =>
+            const configured = Match.value(includeEntities).pipe(
+              Match.when(true, () =>
                 Option.getOrElse(
                   Option.fromUndefinedOr(entry.catalog.references),
                   () => [],
@@ -337,49 +314,44 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
               }),
             );
 
-            const schema: Schema.toType<Schema.Top> = Schema.toType(
+            const values = Schema.toType(entry.inputSchema);
+            const entities = Schema.toType(
               Schema.make(
                 applyResourceRelationships(entry.inputSchema.ast, references),
               ),
             );
 
-            return schema;
+            return {
+              resource: entry.catalog,
+              values,
+              entities,
+              document: entry.documentSchema,
+            };
           }),
         );
 
-        const prepared: readonly [
-          Schema.toType<Schema.Top>,
-          ...Schema.toType<Schema.Top>[],
-        ] = yield* Effect.succeed([...result, ...localSchemas]).pipe(
-          Effect.filterOrFail(
-            Arr.isArrayNonEmpty,
-            () =>
+        return yield* Arr.match([...result, ...localSchemas], {
+          onEmpty: () =>
+            Effect.fail(
               new ResourceSourceInvalid({
                 typeName: catalog.source.name,
                 message:
                   "No discovered resource inputs are available for compilation",
               }),
-          ),
-        );
-
-        return prepared;
+            ),
+          onNonEmpty: Effect.succeed,
+        });
       });
 
       /**
-       * The compileResourceInputs service method returns code that validates
-       * declarations, with roots in the order of executable resources. Shared
-       * names have the StripeResourceInput prefix because these schemas accept
-       * deferred references. Schemas used to invoke the provider require
-       * resolved values and must remain separate declarations.
-       * Local document validators follow all resolved input roots in value
-       * mode. Entity mode contains only declaration input roots.
-       *
-       * The method fails with ResourceSourceInvalid for an invalid source
-       * selection or an empty set of executable inputs. Failures while Effect
-       * converts or compiles the schemas also propagate to the caller.
+       * The prepareResourceInputSchemas method returns validators in catalog
+       * order. Entity mode requires compatible resource entities at mapped
+       * relationships. Value mode validates the resolved provider inputs.
+       * Selecting resource types limits the returned roots. Relationships
+       * still resolve against the complete catalog.
        */
-      const compileResourceInputs = Effect.fn(
-        "StripeResourceInputs.compileResourceInputs",
+      const prepareResourceInputSchemas = Effect.fn(
+        "StripeResourceInputs.prepareResourceInputSchemas",
       )(function* (
         catalog: OperationCatalog,
         resources: OpenApiResourceCatalog,
@@ -387,61 +359,15 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
         resourceTypes: ReadonlyArray<string> = [],
         localResources: ReadonlyArray<JsonSchemaResourcePreparation> = [],
       ) {
-        const schemas = yield* prepareResourceInputSchemas(
+        const contracts = yield* prepareInputContracts(
           catalog,
           resources,
-          relationships,
           resourceTypes,
           localResources,
+          relationships === "entities",
         );
 
-        const selectedLocals = Arr.filter(
-          localResources,
-          (resource) =>
-            resourceTypes.length === 0 ||
-            Arr.contains(resourceTypes, resource.catalog.typeName),
-        );
-        const documentSchemas = Match.value(relationships).pipe(
-          Match.when("values", () =>
-            Arr.map(selectedLocals, (resource) => resource.documentSchema),
-          ),
-          Match.orElse(() => []),
-        );
-
-        const roots: readonly [Schema.Top, ...Schema.Top[]] = [
-          ...schemas,
-          ...documentSchemas,
-        ];
-
-        const code: SchemaRepresentation.CodeDocument =
-          yield* compilation.compileSchemas(roots, {
-            referencePolicy: ({ ast, identifier, occurrences }) =>
-              Option.fromUndefinedOr(identifier).pipe(
-                Option.orElse(() =>
-                  Match.value(ast).pipe(
-                    Match.tag("Objects", () => Option.some("Properties")),
-                    Match.tag("Arrays", () => Option.some("Items")),
-                    Match.tag("Union", () => Option.some("Alternatives")),
-                    Match.orElse(() => Option.none<string>()),
-                    Option.filter(
-                      () => relationships === "entities" && occurrences > 1,
-                    ),
-                  ),
-                ),
-                Option.map((name) =>
-                  Match.value(relationships).pipe(
-                    Match.when(
-                      "entities",
-                      () => `StripeResourceEntityInput${name}`,
-                    ),
-                    Match.orElse(() => `StripeResourceInput${name}`),
-                  ),
-                ),
-                Option.getOrUndefined,
-              ),
-          });
-
-        return code;
+        return Arr.map(contracts, (contract) => contract[relationships]);
       });
 
       /**
@@ -458,133 +384,147 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
         project: Project,
         catalog: OperationCatalog,
         resources: OpenApiResourceCatalog,
-        relationships: "entities" | "values" = "entities",
-        resourceTypes: ReadonlyArray<string> = [],
         localResources: ReadonlyArray<JsonSchemaResourcePreparation> = [],
+        resourceTypes: ReadonlyArray<string> = [],
       ) {
-        const code = yield* compileResourceInputs(
+        const contracts = yield* prepareInputContracts(
           catalog,
           resources,
-          relationships,
           resourceTypes,
           localResources,
         );
 
-        const selectedLocals = Arr.filter(
-          localResources,
-          (resource) =>
-            resourceTypes.length === 0 ||
-            Arr.contains(resourceTypes, resource.catalog.typeName),
-        );
-
-        const definitions = Arr.appendAll(
-          Arr.filter(
-            Record.values(resources),
-            (resource) =>
-              resource.operations !== undefined &&
-              (resourceTypes.length === 0 ||
-                Arr.contains(resourceTypes, resource.typeName)),
-          ),
-          Arr.map(selectedLocals, (resource) => resource.catalog),
-        );
-
-        const inputNames = Arr.map(definitions, (resource) => {
-          const [provider, , name] = Str.split(resource.typeName, "::");
-
-          const propsName =
-            resource.propsSchema ?? `${provider}${name}PropsSchema`;
-          const root: string = Match.value(relationships).pipe(
-            Match.when("entities", () =>
-              Str.replace(/Schema$/, "EntitySchema")(propsName),
-            ),
-            Match.orElse(() => propsName),
-          );
-
-          return root;
-        });
-
-        const documentNames = Match.value(relationships).pipe(
-          Match.when("values", () =>
-            Arr.flatMap(selectedLocals, (resource) =>
-              Option.toArray(
-                Option.fromUndefinedOr(resource.catalog.documentSchema),
-              ),
-            ),
-          ),
-          Match.orElse(() => []),
-        );
-        const roots = Arr.appendAll(inputNames, documentNames);
-
-        const shared = Arr.appendAll(
-          Record.keys(code.references.recursives),
-          Arr.map(code.references.nonRecursives, (reference) => reference.$ref),
-        );
-
-        const names = Arr.dedupe(Arr.appendAll(shared, roots));
-
-        const modules = yield* Effect.forEach(names, (name) =>
-          Effect.gen(function* () {
-            const module = yield* emitter.emitSchemaModule(
-              project,
-              `resourceInputs/${name}.ts`,
-              [name],
-              code,
-              roots,
+        const compiled = yield* Effect.forEach(
+          contracts,
+          Effect.fnUntraced(function* ({
+            resource,
+            values,
+            entities,
+            document,
+          }) {
+            const [provider, , name] = Str.split(resource.typeName, "::");
+            const propsName =
+              resource.propsSchema ?? `${provider}${name}PropsSchema`;
+            const entityName = Str.replace(
+              /Schema$/,
+              "EntitySchema",
+            )(propsName);
+            const inputs = [
+              { resource, inputName: propsName, propsName, entity: false },
+              { resource, inputName: entityName, propsName, entity: true },
+            ];
+            const localDocument = Option.toArray(
+              Option.all({
+                name: Option.fromUndefinedOr(resource.documentSchema),
+                schema: Option.fromUndefinedOr(document),
+              }),
             );
 
-            /**
-             * The declaration schemas need Nomoss types and validators to
-             * preserve dependencies in outputs and saved JSON. Effect's
-             * CodeDocument does not supply imports for these custom
-             * representations, so each module must include the ones it uses.
-             */
-            const identifiers = module.getDescendantsOfKind(
-              ts.SyntaxKind.Identifier,
-            );
-
-            const namedImports = Arr.filter(
+            const roots = [
+              propsName,
+              entityName,
+              ...Arr.map(localDocument, ({ name }) => name),
+            ];
+            const code = yield* compilation.compileSchemas(
               [
-                { name: "ResourceReferenceSchema", isTypeOnly: false },
-                { name: "ResourceEntity", isTypeOnly: true },
-                { name: "ResourceInputJsonSchema", isTypeOnly: false },
-                { name: "ResourceInputJson", isTypeOnly: true },
+                values,
+                entities,
+                ...Arr.map(localDocument, ({ schema }) => schema),
               ],
-              (entry) =>
-                Arr.some(
+              {
+                referencePolicy: (input) =>
+                  Option.fromUndefinedOr(resourceInputReference(input)).pipe(
+                    Option.map((reference) => `${propsName}Input${reference}`),
+                    Option.getOrUndefined,
+                  ),
+              },
+            );
+            const modulesToEmit = Arr.appendAll(
+              Arr.map(roots, (name) => ({ name, schemas: [name] })),
+              Arr.match(Record.keys(code.references), {
+                onEmpty: () => [],
+                onNonEmpty: (schemas) => [
+                  {
+                    name: Str.replace(/Schema$/, "Validators")(propsName),
+                    schemas,
+                  },
+                ],
+              }),
+            );
+
+            const modules = yield* Effect.forEach(
+              modulesToEmit,
+              Effect.fnUntraced(function* ({ name, schemas }) {
+                const module = yield* emitter.emitSchemaModule(
+                  project,
+                  `resourceInputs/${name}.ts`,
+                  schemas,
+                  code,
+                  roots,
+                );
+                const identifiers = module.getDescendantsOfKind(
+                  ts.SyntaxKind.Identifier,
+                );
+                const usesSchema = Arr.some(
                   identifiers,
-                  (identifier) => identifier.getText() === entry.name,
-                ),
+                  (identifier) =>
+                    identifier.getText() === "Schema" &&
+                    !Node.isImportSpecifier(identifier.getParent()),
+                );
+
+                const namedImports = Arr.filter(
+                  [
+                    { name: "ResourceReferenceSchema", isTypeOnly: false },
+                    { name: "ResourceEntity", isTypeOnly: true },
+                    { name: "ResourceInputJsonSchema", isTypeOnly: false },
+                    { name: "ResourceInputJson", isTypeOnly: true },
+                  ],
+                  (entry) =>
+                    Arr.some(
+                      identifiers,
+                      (identifier) => identifier.getText() === entry.name,
+                    ),
+                );
+
+                module.addImportDeclarations(
+                  Option.some({
+                    moduleSpecifier: "../../../../../core/resource/model.js",
+                    namedImports,
+                  }).pipe(
+                    Option.filter(() => namedImports.length > 0),
+                    Option.toArray,
+                  ),
+                );
+
+                yield* Effect.sync(() => {
+                  const suppression = Arr.findFirst(
+                    module.getStatementsWithComments(),
+                    (statement) =>
+                      Node.isCommentStatement(statement) &&
+                      Str.startsWith("// biome-ignore-all")(
+                        statement.getText(),
+                      ),
+                  );
+
+                  Option.map(suppression, (statement) => statement.remove());
+                  module.getImportDeclarationOrThrow("effect").remove();
+                }).pipe(Effect.when(Effect.succeed(!usesSchema)));
+
+                return module;
+              }),
             );
 
-            module.addImportDeclarations(
-              Option.some({
-                moduleSpecifier: "../../../../../core/resource/model.js",
-                namedImports,
-              }).pipe(
-                Option.filter(() => namedImports.length > 0),
-                Option.toArray,
-              ),
-            );
-
-            const generated: SourceFile = module;
-
-            return generated;
+            return { inputs, modules };
           }),
         );
+        const inputs = Arr.flatMap(compiled, ({ inputs }) => inputs);
+        const modules = Arr.flatMap(compiled, ({ modules }) => modules);
 
         yield* Effect.forEach(
-          definitions,
-          (resource) =>
+          inputs,
+          ({ resource, inputName, propsName, entity }) =>
             Effect.gen(function* () {
               const [provider, , name] = Str.split(resource.typeName, "::");
-              const propsName =
-                resource.propsSchema ?? `${provider}${name}PropsSchema`;
-              const inputName = Match.value(relationships).pipe(
-                Match.when("entities", () =>
-                  Str.replace(/Schema$/, "EntitySchema")(propsName),
-                ),
-                Match.orElse(() => propsName),
-              );
 
               const module = project.getSourceFileOrThrow(
                 `resourceInputs/${inputName}.ts`,
@@ -594,18 +534,16 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
                 moduleSpecifier: "../../../../../core/resource/model.js",
                 namedImports: [
                   "annotateResourceSchema",
-                  ...Match.value(relationships).pipe(
-                    Match.when("values", () => [
-                      "ResourceSchemaAnnotationSchema",
-                    ]),
+                  ...Match.value(entity).pipe(
+                    Match.when(false, () => ["ResourceSchemaAnnotationSchema"]),
                     Match.orElse(() => []),
                   ),
                 ],
               });
 
               module.addImportDeclarations(
-                Match.value(relationships).pipe(
-                  Match.when("entities", () => [
+                Match.value(entity).pipe(
+                  Match.when(true, () => [
                     {
                       moduleSpecifier: `./${propsName}.js`,
                       namedImports: [`${provider}${name}ResourceSchema`],
@@ -618,21 +556,27 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
               yield* annotations.annotateProps(
                 module,
                 { ...resource, propsSchema: inputName },
-                relationships === "values",
+                !entity,
               );
             }),
           { discard: true },
         );
 
-        const configured = Arr.flatMap(definitions, (resource) =>
-          Option.fromUndefinedOr(resource.declaration).pipe(
-            Option.map((declaration) => ({ resource, declaration })),
+        const configured = Arr.flatMap(inputs, (input) =>
+          Option.fromUndefinedOr(input.resource.declaration).pipe(
+            Option.map((declaration) => ({ ...input, declaration })),
             Option.toArray,
           ),
         );
         const declarations = yield* Effect.forEach(
           configured,
-          Effect.fnUntraced(function* ({ resource, declaration }) {
+          Effect.fnUntraced(function* ({
+            resource,
+            declaration,
+            inputName,
+            propsName,
+            entity,
+          }) {
             yield* Effect.fail(
               new ResourceSourceInvalid({
                 typeName: resource.typeName,
@@ -682,14 +626,7 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
                   Option.getOrUndefined,
                 ),
             });
-            const localNames = [
-              ...Record.keys(code.references.recursives),
-              ...Arr.map(
-                code.references.nonRecursives,
-                (reference) => reference.$ref,
-              ),
-              localName,
-            ];
+            const localNames = [...Record.keys(code.references), localName];
             const local = yield* emitter
               .emitSchemaModule(project, localPath, localNames, code, [
                 localName,
@@ -701,16 +638,8 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
                   ),
                 ),
               );
-            const providerSchema =
-              resource.propsSchema ?? `${provider}${name}PropsSchema`;
-            const inputSchema = Match.value(relationships).pipe(
-              Match.when("entities", () =>
-                Str.replace(/Schema$/, "EntitySchema")(providerSchema),
-              ),
-              Match.orElse(() => providerSchema),
-            );
-            const suffix = Match.value(relationships).pipe(
-              Match.when("entities", () => "Entity"),
+            const suffix = Match.value(entity).pipe(
+              Match.when(true, () => "Entity"),
               Match.orElse(() => ""),
             );
             const schemaName = `${provider}${name}DeclarationProps${suffix}Schema`;
@@ -728,11 +657,11 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
                 namedImports: [localName],
               },
               {
-                moduleSpecifier: `./${inputSchema}.js`,
-                namedImports: [inputSchema],
+                moduleSpecifier: `./${inputName}.js`,
+                namedImports: [inputName],
               },
               {
-                moduleSpecifier: `./${providerSchema}.js`,
+                moduleSpecifier: `./${propsName}.js`,
                 namedImports: [`${provider}${name}ResourceSchema`],
               },
             ]);
@@ -766,7 +695,7 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
                             ),
                             property(
                               print(literal(declaration.property)),
-                              identifier(inputSchema),
+                              identifier(inputName),
                             ),
                           ],
                           true,
@@ -803,7 +732,6 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
       return {
         applyResourceRelationships,
         prepareResourceInputSchemas,
-        compileResourceInputs,
         emitResourceInputModules,
       };
     }),

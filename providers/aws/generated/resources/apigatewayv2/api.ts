@@ -11,6 +11,18 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
+interface ResourceInputProperties {
+  readonly [x: string]: Schema.Json;
+}
+
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "The OpenAPI definition. Supported only for HTTP APIs. To import an HTTP API, you must specify a ``Body`` or ``BodyS3Location``. If you specify a ``Body`` or ``BodyS3Location``, don't specify CloudFormation resources such as ``AWS::ApiGatewayV2::Authorizer`` or ``AWS::ApiGatewayV2::Route``. API Gateway doesn't support the combination of OpenAPI and CloudFormation resources.",
+});
+
 interface BodyS3Location {
   readonly Etag?: string;
   readonly Bucket?: string;
@@ -44,12 +56,12 @@ const BodyS3Location = Schema.Struct({
 });
 
 interface Cors {
-  readonly AllowOrigins?: ReadonlyArray<string>;
+  readonly AllowOrigins?: globalThis.ReadonlyArray<string>;
   readonly AllowCredentials?: boolean;
-  readonly ExposeHeaders?: ReadonlyArray<string>;
-  readonly AllowHeaders?: ReadonlyArray<string>;
+  readonly ExposeHeaders?: globalThis.ReadonlyArray<string>;
+  readonly AllowHeaders?: globalThis.ReadonlyArray<string>;
   readonly MaxAge?: number;
-  readonly AllowMethods?: ReadonlyArray<string>;
+  readonly AllowMethods?: globalThis.ReadonlyArray<string>;
 }
 
 const Cors = Schema.Struct({
@@ -95,11 +107,25 @@ const Cors = Schema.Struct({
   identifier: "Cors",
 });
 
+interface ResourceInputProperties_1 {
+  readonly [x: string]: string;
+}
+
+const ResourceInputProperties_1 = Schema.Record(
+  Schema.String.check(
+    Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
+      expected: "a string matching the RegExp .*",
+    }),
+  ),
+  Schema.String,
+).annotate({
+  description:
+    "The collection of tags. Each tag element is associated with a given resource.",
+});
+
 export interface AWSApiProps {
   readonly RouteSelectionExpression?: string;
-  readonly Body?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly Body?: ResourceInputProperties;
   readonly BodyS3Location?: BodyS3Location;
   readonly BasePath?: string;
   readonly CredentialsArn?: string;
@@ -119,9 +145,7 @@ export interface AWSApiProps {
   readonly Name?: string;
   readonly Version?: string;
   readonly ProtocolType?: string;
-  readonly Tags?: {
-    readonly [x: string]: string;
-  };
+  readonly Tags?: ResourceInputProperties_1;
   readonly ApiKeySelectionExpression?: string;
   readonly IpAddressType?: string;
 }
@@ -146,15 +170,7 @@ export const AWSApiPropsSchema = annotateResourceSchema(
         description: `The route selection expression for the API. For HTTP APIs, the \`\`routeSelectionExpression\`\` must be \`\`\${request.method} \${request.path}\`\`. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.`,
       }),
     ),
-    Body: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.Json.annotate({ expected: "JSON value" }),
-      ).annotate({
-        description:
-          "The OpenAPI definition. Supported only for HTTP APIs. To import an HTTP API, you must specify a ``Body`` or ``BodyS3Location``. If you specify a ``Body`` or ``BodyS3Location``, don't specify CloudFormation resources such as ``AWS::ApiGatewayV2::Authorizer`` or ``AWS::ApiGatewayV2::Route``. API Gateway doesn't support the combination of OpenAPI and CloudFormation resources.",
-      }),
-    ),
+    Body: Schema.optionalKey(ResourceInputProperties),
     BodyS3Location: Schema.optionalKey(BodyS3Location),
     BasePath: Schema.optionalKey(
       Schema.String.annotate({
@@ -239,19 +255,7 @@ export const AWSApiPropsSchema = annotateResourceSchema(
           "The API protocol. Valid values are ``WEBSOCKET`` or ``HTTP``. Required unless you specify an OpenAPI definition for ``Body`` or ``S3BodyLocation``.",
       }),
     ),
-    Tags: Schema.optionalKey(
-      Schema.Record(
-        Schema.String.check(
-          Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-            expected: "a string matching the RegExp .*",
-          }),
-        ),
-        Schema.String,
-      ).annotate({
-        description:
-          "The collection of tags. Each tag element is associated with a given resource.",
-      }),
-    ),
+    Tags: Schema.optionalKey(ResourceInputProperties_1),
     ApiKeySelectionExpression: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -280,9 +284,7 @@ export const AWSApiOutputsSchema = Schema.Struct({
 
 export interface AWSApiRequest {
   readonly RouteSelectionExpression?: string;
-  readonly Body?: {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly Body?: ResourceInputProperties;
   readonly BodyS3Location?: BodyS3Location;
   readonly BasePath?: string;
   readonly CredentialsArn?: string;
@@ -296,9 +298,7 @@ export interface AWSApiRequest {
   readonly Name?: string;
   readonly Version?: string;
   readonly ProtocolType?: string;
-  readonly Tags?: {
-    readonly [x: string]: string;
-  };
+  readonly Tags?: ResourceInputProperties_1;
   readonly ApiKeySelectionExpression?: string;
   readonly IpAddressType?: string;
 }
@@ -309,15 +309,7 @@ export const AWSApiRequestSchema = Schema.Struct({
       description: `The route selection expression for the API. For HTTP APIs, the \`\`routeSelectionExpression\`\` must be \`\`\${request.method} \${request.path}\`\`. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.`,
     }),
   ),
-  Body: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ).annotate({
-      description:
-        "The OpenAPI definition. Supported only for HTTP APIs. To import an HTTP API, you must specify a ``Body`` or ``BodyS3Location``. If you specify a ``Body`` or ``BodyS3Location``, don't specify CloudFormation resources such as ``AWS::ApiGatewayV2::Authorizer`` or ``AWS::ApiGatewayV2::Route``. API Gateway doesn't support the combination of OpenAPI and CloudFormation resources.",
-    }),
-  ),
+  Body: Schema.optionalKey(ResourceInputProperties),
   BodyS3Location: Schema.optionalKey(BodyS3Location),
   BasePath: Schema.optionalKey(
     Schema.String.annotate({
@@ -382,19 +374,7 @@ export const AWSApiRequestSchema = Schema.Struct({
         "The API protocol. Valid values are ``WEBSOCKET`` or ``HTTP``. Required unless you specify an OpenAPI definition for ``Body`` or ``S3BodyLocation``.",
     }),
   ),
-  Tags: Schema.optionalKey(
-    Schema.Record(
-      Schema.String.check(
-        Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-          expected: "a string matching the RegExp .*",
-        }),
-      ),
-      Schema.String,
-    ).annotate({
-      description:
-        "The collection of tags. Each tag element is associated with a given resource.",
-    }),
-  ),
+  Tags: Schema.optionalKey(ResourceInputProperties_1),
   ApiKeySelectionExpression: Schema.optionalKey(
     Schema.String.annotate({
       description:

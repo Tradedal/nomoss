@@ -1,4 +1,6 @@
-# Nomoss
+<p align="center">
+  Rolling infra gathers <img src="media/nomoss-logo.svg" alt="Nomoss" width="120" align="middle">
+</p>
 
 ## Declarative TypeScript resources from OpenAPI
 

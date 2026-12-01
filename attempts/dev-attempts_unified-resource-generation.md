@@ -40,9 +40,7 @@ Keep deleted APIs absent. Preserve DESIGN_Q and REVIEW_Q annotations under their
 
 ### AWS resources
 
-- [ ] Implement removal through application changes. When an author removes an AWS resource from a declaration, Nomoss must delete it and save the result. AwsCloudControlResourceCommandMetadata.execute currently rejects the planned Delete action. The [AWS lifecycle tracker](dev-attempts_aws-resource-lifecycle-generator.md#tasks) owns the deletion change and a related polling change: AwsCloudControlResourceLifecycle must pass the initial mutation event to AwsCloudControlRequestTracker so a terminal result requires no extra status request. Preserve the existing deletion, polling, and interruption contracts.
-
-- [ ] AwsResourceTypeScript must generate entity inputs for AWS relationships from reviewed provider metadata. AWS application consumers still lack the source-derived entity declarations required by the shared resource contract. Deliver those declarations through the existing generator and core graph while preserving canonical Registry validation, Cloud Control identity, and ordinary output APIs.
+Generated AWS declarations already accept typed entity references, including [S3 Bucket destination inputs](../providers/aws/generated/resources/s3/bucket.ts). The [AWS generation tracker](dev-attempts_aws-smithy-resource-generation.md#encryption-and-notification-delivery) owns the remaining KMS, queue policy, and topic policy relationships. The [management repair tracker](dev-attempts_aws-resource-management-repair.md#tasks) owns native apply and removal. Cloud Control work remains on hold.
 
 ### Stripe resources
 

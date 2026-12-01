@@ -1,25 +1,31 @@
-# AWS client packages and resource layout
+# AWS SDK package
 
 ## Tracker maintenance
 
-Move a task to Completed work after its acceptance check passes. Keep decisions about package names, dependencies, and source locations here until the contributor guide explains the resulting layout.
+Keep this section at the top of the tracker. Consolidate completed tasks into delivered outcomes and combine overlapping tasks as work progresses.
 
 ## Scope statement
 
-Publish one installable package per AWS service client. Keep the generated clients and stack resource declarations together under the AWS provider, with the handwritten request and lifecycle code outside the generated directory. The [IAM management tracker](dev-attempts_aws-iam-resource-management.md) covers resource behavior.
+`@nomoss/aws@0.0.1-dev` ships TypeScript source for all nine generated clients. A plain Node.js 24 process fails to import `@nomoss/aws/sts` with `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`; the README uses `tsx` to run the example. Prepare the npm package for direct use in Node.js as part of the next AWS resource support batch.
 
 ## Direction
 
-An application that only needs to call IAM should be able to install the IAM client and its shared request dependencies. The client package must work without the stack engine or unrelated service clients. Nomoss should use those same packages to execute native AWS resource operations. The [AWS SDK layout](../refs/aws-sdk-js-v3/README.md#high-level-concepts) is the reference for one package per service. Alchemy's [workspace](../refs/alchemy/pnpm-workspace.yaml) and [AWS package](../refs/alchemy/packages/aws/package.json) show how to keep package manifests and published exports explicit.
+Use the existing Effect client, credential providers, and Signature Version 4 signer. Keep the Smithy operation contracts and the stack resource declarations in their existing roles.
 
-Give contributors one documented starting point per AWS service. An IAM example should show where to select an API operation and where to find the generated client and the TypeScript an application uses to declare an IAM group. From that same starting point, a contributor should find the mapping that tells Nomoss how to manage the group, the access key workflow, and the IAM integration cases.
+Keep one SDK with per-service imports for Nomoss and standalone Effect applications. Keep server-side ESM as the package format and use the Nomoss release version for coordinated releases.
 
 ## Completed work
 
-- [x] Organize the AWS implementation under [providers/aws](../providers/aws/README.md). Generate the client modules and stack resource declarations under `generated/` within that provider. Keep the shared request code, lifecycle mappings, and custom workflows in handwritten modules. Existing stack resource imports resolve to the relocated declarations. Direct AWS API calls use the client package imports.
-- [x] Generate all six service packages and all 27 AWS stack resource declarations. Regeneration reproduces the same TypeScript and removes the intermediate OpenAPI files. AWS integration cases still verify IAM User, Group, Role, and AccessKey and exercise the SQS client directly.
-- [x] Install the packed IAM and SQS clients in separate clean projects. IAM reads a role and SQS lists queues without installing Nomoss. The packed Nomoss application imports its AWS runtime and IAM group declaration, and the archive excludes the reference checkouts.
+- [x] The existing client runs AWS operations through shared Effect services for configuration, credentials, signing, requests, and response decoding.
+- [x] The `@nomoss/aws` package contains the generated service clients and shared runtime. Its README shows a direct STS call and explains how the SDK selects credentials and signs requests.
+- [x] Yarn packs compiled ESM and declarations under the existing import paths. The release job installs the archive in a standalone app and checks Node.js and TypeScript before staging it. The archive includes the Effect 4.1.4 peer requirement, Roman Naumenko's contributor credit, and links for documentation and issues.
+- [x] Core AWS configuration receives its profile reader through Effect. The public Node.js Layers share the profile reader and still supply filesystem services for IAM Identity Center token caching. The SDK guide identifies the imports intended for applications.
 
 ## Tasks
 
-- [ ] Configure registry access and publish through the [release workflow](../docs/operations/releasing.md). Verify that the published IAM and SQS packages install separately through npm and that Nomoss installs with the IAM package as a dependency.
+- [ ] Measure a deployment that only uses environment credentials before deciding whether to distribute Node profile support separately. Effect itself accounts for 62.4 MiB of the measured 70 MiB install. The Node platform package and its WebSocket and type dependencies account for about 4.4 MiB. Keep XML decoding for AWS Query services such as IAM and STS.
+- [ ] Verify the trusted publisher connection on the first release run. Approve the staged SDK in npm before approving the Nomoss release that depends on it.
+
+## References
+
+[SDK manifest](../providers/aws/sdk/package.json) · [SDK README](../providers/aws/sdk/README.md) · [AWS client configuration](../providers/aws/sdk/client-core/awsClientConfig.ts) · [Effect Node dependencies](../refs/effect/packages/platform/node-shared/package.json) · [AWS Query protocol](../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst) · [Distilled AWS package exports](../refs/distilled/packages/aws/package.json) · [Release procedure](../docs/operations/releasing.md)

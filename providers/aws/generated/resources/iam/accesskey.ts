@@ -10,11 +10,19 @@ import {
 } from "nomoss/core";
 import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
 
-export interface AWSAccessKeyProps {
+interface ResourceInputProperties {
   readonly Serial?: number;
   readonly Status?: string;
   readonly UserName: string;
 }
+
+const ResourceInputProperties = Schema.Struct({
+  Serial: Schema.optionalKey(Schema.Int),
+  Status: Schema.optionalKey(Schema.String),
+  UserName: Schema.String,
+});
+
+export type AWSAccessKeyProps = ResourceInputProperties;
 
 export const AWSAccessKeyResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
@@ -30,11 +38,7 @@ export const AWSAccessKeyResourceSchema = ResourceSchemaAnnotationSchema.make({
 });
 
 export const AWSAccessKeyPropsSchema = annotateResourceSchema(
-  Schema.Struct({
-    Serial: Schema.optionalKey(Schema.Int),
-    Status: Schema.optionalKey(Schema.String),
-    UserName: Schema.String,
-  }),
+  ResourceInputProperties,
   AWSAccessKeyResourceSchema,
 );
 
@@ -48,17 +52,9 @@ export const AWSAccessKeyOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String),
 });
 
-export interface AWSAccessKeyRequest {
-  readonly Serial?: number;
-  readonly Status?: string;
-  readonly UserName: string;
-}
+export type AWSAccessKeyRequest = ResourceInputProperties;
 
-export const AWSAccessKeyRequestSchema = Schema.Struct({
-  Serial: Schema.optionalKey(Schema.Int),
-  Status: Schema.optionalKey(Schema.String),
-  UserName: Schema.String,
-});
+export const AWSAccessKeyRequestSchema = ResourceInputProperties;
 
 /**
  * The AWSAccessKeyRelationshipIssues array lists inputs that can use several outputs

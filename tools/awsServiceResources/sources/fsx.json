@@ -1,0 +1,75 @@
+{
+  "serviceName": "FSx",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/fsx/service/2018-03-01/fsx-2018-03-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "c7dd4110f0f6305854a623faee00d84bf41ed74039b2b373e5057831440906b9",
+    "serviceId": "com.amazonaws.fsx#AWSSimbaAPIService_v20180301",
+    "corrections": [
+      {
+        "id": "fsx-data-repository-task-filter-value-unicode-pattern",
+        "reason": "The filter permits a literal underscore. Its spelling no longer needs an escape in ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.fsx#DataRepositoryTaskFilterValue", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "fsx-filter-value-unicode-pattern",
+        "reason": "The filter permits a literal underscore. Its spelling no longer needs an escape in ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.fsx#FilterValue", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "fsx-s3-access-point-attachments-filter-value-unicode-pattern",
+        "reason": "The filter permits a literal underscore. Its spelling no longer needs an escape in ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.fsx#S3AccessPointAttachmentsFilterValue", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "fsx-snapshot-filter-value-unicode-pattern",
+        "reason": "The filter permits a literal underscore. Its spelling no longer needs an escape in ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.fsx#SnapshotFilterValue", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "fsx-storage-virtual-machine-filter-value-unicode-pattern",
+        "reason": "The filter permits a literal underscore. Its spelling no longer needs an escape in ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.fsx#StorageVirtualMachineFilterValue", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "fsx-volume-filter-value-unicode-pattern",
+        "reason": "The filter permits a literal underscore. Its spelling no longer needs an escape in ECMAScript Unicode mode.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.fsx#VolumeFilterValue", "traits", "smithy.api#pattern"],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "fsx-verbose-flag-unicode-pattern",
+        "reason": "The source flag accepts either case for each letter in true and false. The replacement spells out those ASCII choices.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.fsx#VerboseFlag", "traits", "smithy.api#pattern"],
+        "expected": "^(?i)(true|false)$",
+        "value": "^([Tt][Rr][Uu][Ee]|[Ff][Aa][Ll][Ss][Ee])$"
+      },
+      {
+        "id": "fsx-volume-path-unicode-pattern",
+        "reason": "The path permits literal underscores and colons. ECMAScript Unicode mode rejects the backslash before either character.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.fsx#VolumePath", "traits", "smithy.api#pattern"],
+        "expected": "^[A-za-z0-9\\_\\.\\:\\-\\/]*$",
+        "value": "^[A-za-z0-9_\\.:\\-\\/]*$"
+      }
+    ]
+  }
+}

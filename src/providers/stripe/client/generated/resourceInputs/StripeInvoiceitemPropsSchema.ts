@@ -6,6 +6,16 @@ import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
 } from "../../../../../core/resource/model.js";
+import {
+  StripeInvoiceitemPropsSchemaInputResourceInputAlternatives,
+  StripeInvoiceitemPropsSchemaInputResourceInputAlternatives_1,
+  StripeInvoiceitemPropsSchemaInputResourceInputAlternatives_2,
+  StripeInvoiceitemPropsSchemaInputResourceInputItems,
+  StripeInvoiceitemPropsSchemaInputResourceInputItems_1,
+  StripeInvoiceitemPropsSchemaInputResourceInputProperties,
+  StripeInvoiceitemPropsSchemaInputResourceInputProperties_1,
+  StripeInvoiceitemPropsSchemaInputResourceInputProperties_2,
+} from "./StripeInvoiceitemPropsValidators.js";
 
 export type StripeInvoiceitemProps = {
   readonly amount?: number;
@@ -15,7 +25,7 @@ export type StripeInvoiceitemProps = {
   readonly description?: string;
   readonly discountable?: boolean;
   readonly discounts?:
-    | ReadonlyArray<
+    | globalThis.ReadonlyArray<
         {
           readonly coupon?: string;
           readonly discount?: string;
@@ -23,28 +33,18 @@ export type StripeInvoiceitemProps = {
         } & { readonly [x: string]: Schema.Json }
       >
     | "";
-  readonly expand?: ReadonlyArray<string>;
+  readonly expand?: StripeInvoiceitemPropsSchemaInputResourceInputItems;
   readonly invoice?: string;
-  readonly metadata?: { readonly [x: string]: string } | "";
-  readonly period?: { readonly end: number; readonly start: number } & {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly price_data?: {
-    readonly currency: string;
-    readonly product: string;
-    readonly tax_behavior?: "exclusive" | "inclusive" | "unspecified";
-    readonly unit_amount?: number;
-    readonly unit_amount_decimal?: string;
-  } & { readonly [x: string]: Schema.Json };
-  readonly pricing?: { readonly price?: string } & {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly metadata?: StripeInvoiceitemPropsSchemaInputResourceInputAlternatives;
+  readonly period?: StripeInvoiceitemPropsSchemaInputResourceInputProperties;
+  readonly price_data?: StripeInvoiceitemPropsSchemaInputResourceInputProperties_1;
+  readonly pricing?: StripeInvoiceitemPropsSchemaInputResourceInputProperties_2;
   readonly quantity?: number;
   readonly quantity_decimal?: string;
   readonly subscription?: string;
-  readonly tax_behavior?: "exclusive" | "inclusive" | "unspecified";
-  readonly tax_code?: string | "";
-  readonly tax_rates?: ReadonlyArray<string>;
+  readonly tax_behavior?: StripeInvoiceitemPropsSchemaInputResourceInputAlternatives_1;
+  readonly tax_code?: StripeInvoiceitemPropsSchemaInputResourceInputAlternatives_2;
+  readonly tax_rates?: StripeInvoiceitemPropsSchemaInputResourceInputItems_1;
   readonly unit_amount_decimal?: string;
 };
 
@@ -149,16 +149,7 @@ export const StripeInvoiceitemPropsSchema = annotateResourceSchema(
       }),
     ),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripeInvoiceitemPropsSchemaInputResourceInputItems,
     ),
     invoice: Schema.optionalKey(
       Schema.String.annotate({
@@ -171,86 +162,16 @@ export const StripeInvoiceitemPropsSchema = annotateResourceSchema(
       ),
     ),
     metadata: Schema.optionalKey(
-      Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
-        Schema.Literal(""),
-      ]).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeInvoiceitemPropsSchemaInputResourceInputAlternatives,
     ),
     period: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          end: Schema.Number.annotate({ format: "unix-time" }).check(
-            Schema.isInt().annotate({ expected: "an integer" }),
-          ),
-          start: Schema.Number.annotate({ format: "unix-time" }).check(
-            Schema.isInt().annotate({ expected: "an integer" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "period",
-        description:
-          "The period associated with this invoice item. When set to different values, the period will be rendered on the invoice. If you have [Stripe Revenue Recognition](https://docs.stripe.com/revenue-recognition) enabled, the period will be used to recognize and defer revenue. See the [Revenue Recognition documentation](https://docs.stripe.com/revenue-recognition/methodology/subscriptions-and-invoicing) for details.",
-      }),
+      StripeInvoiceitemPropsSchemaInputResourceInputProperties,
     ),
     price_data: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          currency: Schema.String.annotate({ format: "currency" }),
-          product: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-          tax_behavior: Schema.optionalKey(
-            Schema.Literals(["exclusive", "inclusive", "unspecified"]),
-          ),
-          unit_amount: Schema.optionalKey(Schema.Int),
-          unit_amount_decimal: Schema.optionalKey(
-            Schema.String.annotate({ format: "decimal" }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "one_time_price_data",
-        description:
-          "Data used to generate a new [Price](https://docs.stripe.com/api/prices) object inline.",
-      }),
+      StripeInvoiceitemPropsSchemaInputResourceInputProperties_1,
     ),
     pricing: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          price: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMaxCodePoints(5000).annotate({
-                expected: "a string with at most 5000 code points",
-              }),
-            ),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "pricing_param",
-        description: "The pricing information for the invoice item.",
-      }),
+      StripeInvoiceitemPropsSchemaInputResourceInputProperties_2,
     ),
     quantity: Schema.optionalKey(
       Schema.Number.annotate({
@@ -276,28 +197,13 @@ export const StripeInvoiceitemPropsSchema = annotateResourceSchema(
       ),
     ),
     tax_behavior: Schema.optionalKey(
-      Schema.Literals(["exclusive", "inclusive", "unspecified"]).annotate({
-        description:
-          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
-      }),
+      StripeInvoiceitemPropsSchemaInputResourceInputAlternatives_1,
     ),
     tax_code: Schema.optionalKey(
-      Schema.Union([Schema.String, Schema.Literal("")]).annotate({
-        description:
-          "A [tax code](https://docs.stripe.com/tax/tax-categories) ID.",
-      }),
+      StripeInvoiceitemPropsSchemaInputResourceInputAlternatives_2,
     ),
     tax_rates: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "The tax rates which apply to the invoice item. When set, the `default_tax_rates` on the invoice do not apply to this invoice item.",
-      }),
+      StripeInvoiceitemPropsSchemaInputResourceInputItems_1,
     ),
     unit_amount_decimal: Schema.optionalKey(
       Schema.String.annotate({

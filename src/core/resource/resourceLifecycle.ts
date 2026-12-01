@@ -165,22 +165,33 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
       });
 
       /**
-       * The confirm operation waits for the provider to report the expected
-       * state at the recorded identity. A read failure or an expired deadline
-       * prevents the mutation from being reported as complete.
+       * The confirm operation waits for the provider to report the requested
+       * state at the saved identity. Its predicate can use a separate operation
+       * to check configuration, so removal can still use the identity read on
+       * its own. A failed read or expired deadline leaves the change unfinished.
        *
        * @see ./resourceStabilization.ts (waitForPresence)
+       * @see Effect Effect.when and Match.boolean
        */
-      const confirm = Effect.fnUntraced(function* <E, R>(
+      const confirm = Effect.fnUntraced(function* <E = never, R = never>(
         node: ResourceNode,
-        accepts: (outputs: Outputs) => Effect.Effect<boolean, E, R>,
+        accepts: Confirmation<Outputs, E, R>,
       ) {
         const observed = yield* read(node).pipe(
           Effect.flatMap(
             Option.match({
               onNone: () => Effect.succeedNone,
               onSome: (state) =>
-                Effect.succeed(state).pipe(Effect.when(accepts(state.outputs))),
+                Effect.succeed(state).pipe(
+                  Effect.when(
+                    Match.value(accepts(state.outputs)).pipe(
+                      Match.when(Match.boolean, (ready) =>
+                        Effect.succeed(ready),
+                      ),
+                      Match.orElse((effect) => effect),
+                    ),
+                  ),
+                ),
             }),
           ),
           stabilization.waitForPresence(timeout),
@@ -317,9 +328,11 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
        * The create operation waits for the provider to report the required
        * configuration before returning outputs. A checkpoint schema
        * must be able to read the saved create result because a retry can
-       * confirm that result without creating another instance. Registrations
-       * that choose rollback use the create response to remove an instance
-       * after failed or interrupted confirmation.
+       * confirm that result without creating another instance. A checkpoint
+       * registration can identify request failures that guarantee no
+       * instance was created so the caller can correct the declaration.
+       * A rollback registration can use the create response to remove an
+       * instance after failed or interrupted confirmation.
        *
        * @see ../../../docs/application/resource-operations.md (Create a resource)
        * @see ../../../node_modules/effect/src/Effect.ts (acquireUseRelease)
@@ -329,6 +342,8 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
         R,
         ConfigureFailure = never,
         ConfigureServices = never,
+        ConfirmFailure = never,
+        ConfirmServices = never,
         RollbackFailure = never,
         RollbackServices = never,
       >(
@@ -339,19 +354,21 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
             node: ResourceNode,
             outputs: Outputs,
           ) => Effect.Effect<
-            (observed: Outputs) => boolean,
+            Confirmation<Outputs, ConfirmFailure, ConfirmServices>,
             ConfigureFailure,
             ConfigureServices
           >;
         } & (
           | {
               readonly checkpoint?: never;
+              readonly definitiveRejection?: never;
               readonly rollback?: (command: {
                 readonly node: ResourceNode;
               }) => Effect.Effect<unknown, RollbackFailure, RollbackServices>;
             }
           | {
               readonly checkpoint: Schema.Schema<Outputs>;
+              readonly definitiveRejection?: (failure: E) => boolean;
               readonly rollback?: never;
             }
         ) = {},
@@ -366,6 +383,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
             configure,
             rollback,
             checkpoint,
+            definitiveRejection = Fn.constFalse,
           } = options;
 
           const creation = yield* ResourceCommandCreation;
@@ -377,7 +395,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
             );
 
             const observed = yield* confirm(identified, (outputs) =>
-              Effect.succeed(matches(created, outputs)),
+              matches(created, outputs),
             );
 
             const confirmed = yield* Option.match(
@@ -386,11 +404,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
                 onNone: () => Effect.succeed(observed),
                 onSome: (configure) =>
                   configure(identified, observed.outputs).pipe(
-                    Effect.flatMap((accepts) =>
-                      confirm(identified, (outputs) =>
-                        Effect.succeed(accepts(outputs)),
-                      ),
-                    ),
+                    Effect.flatMap((accepts) => confirm(identified, accepts)),
                   ),
               },
             );
@@ -411,7 +425,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
                 ({
                   checkpoint,
                   creation: {
-                    value: { submitted, record },
+                    value: { submitted, record, reject },
                   },
                 }) =>
                   Option.match(submitted, {
@@ -420,6 +434,13 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
                     onNone: () =>
                       Effect.uninterruptibleMask((restore) =>
                         restore(request(node)).pipe(
+                          Effect.tapError((failure) =>
+                            reject().pipe(
+                              Effect.when(
+                                Effect.succeed(definitiveRejection(failure)),
+                              ),
+                            ),
+                          ),
                           Effect.tap((outputs) =>
                             model
                               .withOutputs(node, persisted(outputs))
@@ -482,12 +503,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
           const accepts = yield* request(node, current);
 
           const identified = yield* model.withOutputs(node, current.outputs);
-          const observed = yield* confirm(identified, (outputs) =>
-            Match.value(accepts(outputs)).pipe(
-              Match.when(Match.boolean, (ready) => Effect.succeed(ready)),
-              Match.orElse((effect) => effect),
-            ),
-          );
+          const observed = yield* confirm(identified, accepts);
 
           yield* Option.fromUndefinedOr(verify).pipe(
             Option.map((verify) => verify(identified, observed.outputs)),

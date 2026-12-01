@@ -1,0 +1,8 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sns/service/2010-03-31/sns-2010-03-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "4277558234bf8df413fe5b0945a61bc4db6ea8a72582c930b295f793a202da45",
+    "serviceId": "com.amazonaws.sns#AmazonSimpleNotificationService"
+  }
+}

@@ -1,76 +1,102 @@
 import { NodeCrypto, NodeRuntime, NodeServices } from "@effect/platform-node";
-import {
-  Array as Arr,
-  Data,
-  Effect,
-  Layer,
-  Option,
-  String as Str,
-} from "effect";
+import { Console, Effect, FileSystem, Option, Path } from "effect";
+import { Argument, Command, Flag } from "effect/cli";
 import { FetchHttpClient } from "effect/http";
+import pkg from "../package.json" with { type: "json" };
 import { NomossTracingLive } from "../src/core/runtime/tracing.js";
-import { awsClientPackages } from "./awsClientPackages.js";
-import { awsServiceResourceGenerationLayer } from "./awsServiceResources/generationLayer.js";
-import { AwsServiceOperationGeneration } from "./awsServiceResources/operationGeneration.js";
-import { AwsServiceResourceSources } from "./awsServiceResources/sourcePreparation.js";
-import {
-  TypeScriptModulePublisher,
-  typeScriptModulePublisherLayer,
-} from "./typeScriptModulePublisher.js";
+import { AwsServiceClientGeneration } from "./awsServiceResources/clientGeneration.js";
+import { awsServiceClientGenerationLayer } from "./awsServiceResources/generationLayer.js";
 
-// Source verification, Smithy conversion, and publication use the command's
-// shared platform services. Conversion files remain scoped to each rendering.
-const generationLayer = Layer.merge(
-  awsServiceResourceGenerationLayer,
-  typeScriptModulePublisherLayer,
-).pipe(
-  Layer.provide([
-    NodeServices.layer,
-    NodeCrypto.layerDigest,
-    FetchHttpClient.layer,
-  ]),
+/**
+ * The printInspection function labels each checked module with its file name
+ * so readers can distinguish the operation from the modules it imports.
+ */
+const printInspection = Effect.fn("compileAwsServiceResources.printInspection")(
+  function* (files: ReadonlyArray<string>) {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+
+    yield* Effect.forEach(
+      files,
+      (file) =>
+        fs
+          .readFileString(file)
+          .pipe(
+            Effect.flatMap((source) =>
+              Console.log(`// ${path.basename(file)}\n${source}`),
+            ),
+          ),
+      { discard: true },
+    );
+  },
 );
 
-class AwsClientPackageNotFound extends Data.TaggedError(
-  "AwsClientPackageNotFound",
-)<{ readonly serviceId: string }> {}
-
-Effect.gen(function* () {
-  const sources = yield* AwsServiceResourceSources;
-  const operations = yield* AwsServiceOperationGeneration;
-  const publisher = yield* TypeScriptModulePublisher;
-
-  // Verify pinned sources before rendering the operation contracts. The module
-  // publisher validates the rendered source before replacing the client file.
-  const prepared = yield* sources
-    .prepare(process.argv[2] ?? "tools/awsServiceResources/sources/sqs.json")
-    .pipe(Effect.withSpan("codegen.sources.prepare"));
-  yield* Effect.annotateCurrentSpan({
-    "codegen.aws.service": prepared.source.smithy.serviceId,
-  });
-  const outputPath = yield* Effect.fromOption(
-    Option.fromUndefinedOr(process.argv[3]).pipe(
-      Option.orElse(() =>
-        Arr.findFirst(
-          awsClientPackages,
-          ({ serviceId }) => serviceId === prepared.source.smithy.serviceId,
-        ).pipe(Option.map(({ directory }) => `${directory}/index.ts`)),
+/**
+ * The compileAwsServiceResources command generates the AWS client selected by its manifest.
+ * Run `yarn exec tsx tools/compileAwsServiceResources.ts <manifest>` from the project root.
+ * The package registry assigns the directory used by both single and batch runs.
+ */
+Command.make(
+  "compileAwsServiceResources",
+  {
+    manifest: Argument.File("manifest", { mustExist: true }),
+    operation: Flag.String("operation").pipe(
+      Flag.withDescription(
+        "Print the checked TypeScript files for one Smithy operation.",
+      ),
+      Flag.optional,
+    ),
+    manifestOperations: Flag.Boolean("manifest-operations").pipe(
+      Flag.withDescription(
+        "Publish the operation list declared in the manifest.",
+      ),
+      Flag.withDefault(false),
+    ),
+  },
+  ({ manifest, operation, manifestOperations }) =>
+    AwsServiceClientGeneration.use((generation) =>
+      operation.pipe(
+        Option.map((name) =>
+          generation
+            .inspect(manifest, name)
+            .pipe(Effect.flatMap(({ files }) => printInspection(files))),
+        ),
+        Option.getOrElse(() =>
+          generation.generate(manifest, { manifestOperations }).pipe(
+            Effect.tap((published) =>
+              Effect.logInfo("Generated native AWS operation contracts", {
+                published,
+              }),
+            ),
+          ),
+        ),
+        Effect.scoped,
       ),
     ),
-    () =>
-      new AwsClientPackageNotFound({
-        serviceId: prepared.source.smithy.serviceId,
-      }),
-  );
-  const serviceName = Str.split(prepared.definition.typeName, "::")[1];
-  const source = yield* operations.renderClient(prepared, serviceName);
-  const published = yield* publisher.publishModule(outputPath, source);
-
-  yield* Effect.logInfo("Generated native AWS operation contracts", {
-    published,
-  });
-}).pipe(
-  Effect.withSpan("codegen.aws.client"),
-  Effect.provide([generationLayer, NomossTracingLive]),
+).pipe(
+  Command.withSubcommands([
+    Command.make(
+      "batch",
+      {
+        manifests: Argument.File("manifest", { mustExist: true }).pipe(
+          Argument.atLeast(1),
+        ),
+      },
+      ({ manifests }) =>
+        AwsServiceClientGeneration.use((generation) =>
+          generation.generateBatch(manifests).pipe(
+            Effect.tap((published) =>
+              Effect.logInfo("Generated native AWS operation contracts", {
+                published,
+              }),
+            ),
+          ),
+        ),
+    ),
+  ]),
+  Command.run({ version: pkg.version }),
+  Effect.provide([awsServiceClientGenerationLayer, NomossTracingLive]),
+  Effect.provide([NodeCrypto.layerDigest, FetchHttpClient.layer]),
+  Effect.provide(NodeServices.layer),
   NodeRuntime.runMain,
 );

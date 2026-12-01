@@ -1,0 +1,8 @@
+{
+  "smithy": {
+    "specification": "refs/aws-api-models/models/rds/service/2014-10-31/rds-2014-10-31.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "b40e22e0ca98db62916c255c48bc09c43197f7cde6c918131c3cb044cfcdeb96",
+    "serviceId": "com.amazonaws.rds#AmazonRDSv19"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "serviceName": "ECS",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ecs/service/2014-11-13/ecs-2014-11-13.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "1ff7a488cb405d4535b2c286b697ceae969505b9b2ba5beec4f7bde97454c17a",
+    "serviceId": "com.amazonaws.ecs#AmazonEC2ContainerServiceV20141113"
+  }
+}

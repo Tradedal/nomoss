@@ -1,0 +1,19 @@
+{
+  "serviceName": "EFS",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/efs/service/2015-02-01/efs-2015-02-01.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2710da5e86957f972fabed7ebd8beeb803bedc6acc7233a04eb9af5b303fb0b4",
+    "serviceId": "com.amazonaws.efs#MagnolioAPIService_v20150201",
+    "corrections": [
+      {
+        "id": "efs-path-unicode-pattern",
+        "reason": "The lookahead checks the start of a path segment without consuming input. A single check keeps the rule against leading dots.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.efs#Path", "traits", "smithy.api#pattern"],
+        "expected": "^(\\/|(\\/(?!\\.)+[^$#<>;`|&?{}^*/\\n]+){1,4})$",
+        "value": "^(\\/|(\\/(?!\\.)[^$#<>;`|&?{}^*/\\n]+){1,4})$"
+      }
+    ]
+  }
+}

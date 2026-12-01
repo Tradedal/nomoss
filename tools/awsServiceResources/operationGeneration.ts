@@ -1,14 +1,16 @@
 import {
   Array as Arr,
   Context,
+  Data,
   Effect,
   FileSystem,
-  Option,
   Path,
-  Record,
   Schema,
 } from "effect";
-import { AwsCloudControlClientGenerator } from "../awsCloudControl/AwsCloudControlClientGenerator.js";
+import { awsClientDirectory, awsServiceClients } from "../awsClientPackages.js";
+import { AwsClientGenerator } from "../awsCloudControl/clientGenerator.js";
+import { makeGenerationWorkspace } from "../codegen/generationWorkspace.js";
+import { TypeScriptModulePublisher } from "../typeScriptModulePublisher.js";
 import type { AwsServiceResourceManifest } from "./model.js";
 
 interface AwsServiceOperationSource {
@@ -21,20 +23,16 @@ interface AwsServiceOperationSource {
   };
 }
 
-/**
- * The OperationAuthentication schema lets the client emitter distinguish an
- * operation that disables signing from one that inherits service authentication.
- *
- * @see ../../refs/smithy/docs/source-2.0/spec/authentication-traits.rst (auth trait)
- */
-const OperationAuthentication = Schema.Struct({
-  type: Schema.Literal("operation"),
-  traits: Schema.optionalKey(
-    Schema.Struct({
-      "smithy.api#auth": Schema.optionalKey(Schema.Array(Schema.String)),
-    }),
-  ),
-});
+/** An UnregisteredAwsClient error identifies a Smithy service that has no SDK publication directory in the package registry. */
+export class UnregisteredAwsClient extends Data.TaggedError(
+  "UnregisteredAwsClient",
+)<{
+  readonly serviceId: string;
+}> {
+  override get message() {
+    return `No registered AWS client directory for ${this.serviceId}`;
+  }
+}
 
 /**
  * The AwsServiceOperationGeneration service uses a verified Smithy document
@@ -47,7 +45,12 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const converter = yield* AwsCloudControlClientGenerator;
+      const converter = yield* AwsClientGenerator;
+      const publisher = yield* TypeScriptModulePublisher;
+
+      const classpath = yield* converter
+        .prepareSmithyConverter("tools/awsCloudControl")
+        .pipe(Effect.withSpan("codegen.smithy.prepare"));
 
       /**
        * The operationDocuments service method returns the selected operation
@@ -57,13 +60,11 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
       const operationDocuments = Effect.fn(
         "AwsServiceOperationGeneration.operationDocuments",
       )(function* (prepared: AwsServiceOperationSource) {
-        const directory = yield* fs.makeTempDirectoryScoped({
-          prefix: "nomoss-aws-service-",
-        });
-
-        const classpath = yield* converter
-          .prepareSmithyConverter("tools/awsCloudControl")
-          .pipe(Effect.withSpan("codegen.smithy.prepare"));
+        const directory = yield* makeGenerationWorkspace(
+          fs,
+          path,
+          "aws-operations-",
+        );
 
         const modelPath = path.join(directory, "model.json");
 
@@ -86,43 +87,112 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
         return documents;
       }, Effect.scoped);
 
-      /**
-       * The renderClient service method returns the TypeScript client for
-       * the selected operations. An operation with an empty Smithy auth list
-       * can execute without a signing identity, including during sign-in.
-       *
-       * @see ../../refs/smithy/docs/source-2.0/spec/authentication-traits.rst (auth trait)
-       */
       const renderClient = Effect.fn(
         "AwsServiceOperationGeneration.renderClient",
       )(function* (prepared: AwsServiceOperationSource, serviceName: string) {
         const documents = yield* operationDocuments(prepared);
 
-        const shapes = yield* Schema.decodeUnknownEffect(Schema.JsonObject)(
-          prepared.smithy.shapes,
-        );
-        const namespace = prepared.source.smithy.serviceId.split("#")[0];
-        const unsignedOperations = Arr.filter(
-          prepared.source.smithy.operations ?? [],
-          (operation) =>
-            Record.get(shapes, `${namespace}#${operation}`).pipe(
-              Option.flatMap(
-                Schema.decodeUnknownOption(OperationAuthentication),
-              ),
-              Option.exists(
-                (shape) => shape.traits?.["smithy.api#auth"]?.length === 0,
-              ),
-            ),
-        );
-
-        const source: string = yield* converter
-          .emitClientModule(documents, serviceName, unsignedOperations)
+        const source = yield* converter
+          .emitClientModule(documents, serviceName)
           .pipe(Effect.withSpan("codegen.typescript.emitClient"));
 
         return source;
       });
 
-      return { operationDocuments, renderClient };
+      const writeClient = Effect.fn(
+        "AwsServiceOperationGeneration.writeClient",
+      )(function* (
+        prepared: AwsServiceOperationSource,
+        serviceName: string,
+        directory: string,
+      ) {
+        const client = yield* renderClient(prepared, serviceName);
+
+        const entry = path.join(directory, client.entry.name);
+        const dependencies = Arr.map(
+          client.dependencies,
+          ({ name, source }) => ({
+            outputPath: path.join(directory, name),
+            source,
+          }),
+        );
+
+        // The publisher writes files in order. The entry file comes last so
+        // its generated imports are already in place when it is written.
+        // See Effect Array.append.
+        const modules = Arr.append(dependencies, {
+          outputPath: entry,
+          source: client.entry.source,
+        });
+
+        yield* publisher.checkModuleTypes(modules);
+
+        const files = yield* publisher.publishModules(directory, modules);
+
+        return { entry, files };
+      });
+
+      /**
+       * The publishClient service method returns the entry file for a
+       * registered AWS service. A failed type check or lint check on any
+       * generated file leaves the existing client available.
+       *
+       * @see TypeScriptModulePublisher.checkModuleTypes and publishModules.
+       */
+      const publishClient = Effect.fn(
+        "AwsServiceOperationGeneration.publishClient",
+      )(function* (prepared: AwsServiceOperationSource, serviceName: string) {
+        const { serviceId } = prepared.source.smithy;
+        const registration = yield* Effect.fromOption(
+          Arr.findFirst(
+            awsServiceClients,
+            (entry) => entry.serviceId === serviceId,
+          ),
+          () => new UnregisteredAwsClient({ serviceId }),
+        );
+
+        const directory = path.join(awsClientDirectory, registration.service);
+
+        const published = yield* writeClient(prepared, serviceName, directory);
+
+        return published.entry;
+      });
+
+      /**
+       * The inspectClient service method lets a caller load the checked
+       * module for one operation while its Effect scope is open. The scope
+       * removes the entry and its companion files on exit.
+       *
+       * @see Effect FileSystem.makeTempDirectoryScoped.
+       */
+      const inspectClient = Effect.fn(
+        "AwsServiceOperationGeneration.inspectClient",
+      )(function* (
+        { smithy, source }: AwsServiceOperationSource,
+        serviceName: string,
+        operation: string,
+      ) {
+        const directory = yield* makeGenerationWorkspace(
+          fs,
+          path,
+          "aws-client-inspection-",
+        );
+
+        const selection = {
+          smithy: {
+            serviceId: source.smithy.serviceId,
+            operations: Arr.of(operation),
+          },
+        };
+
+        return yield* writeClient(
+          { smithy, source: selection },
+          serviceName,
+          directory,
+        );
+      });
+
+      return { operationDocuments, renderClient, publishClient, inspectClient };
     }),
   },
 ) {}

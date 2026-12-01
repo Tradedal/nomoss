@@ -8,7 +8,6 @@ import {
   Option,
   Record,
   Schema,
-  SchemaRepresentation,
   String as Str,
 } from "effect";
 import {
@@ -28,8 +27,13 @@ import { ResourceSourceInvalid } from "../codegen/resourceErrors.js";
 import {
   applyResourceRelationships,
   referenceSchema,
+  resourceInputReference,
 } from "../codegen/resourceInputSchemas.js";
 import type { ResourceOutputCatalog } from "../codegen/resourceSchemas.js";
+import {
+  SchemaCompilation,
+  schemaCompilationLayer,
+} from "../codegen/schemaCompilation.js";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
 import {
   access,
@@ -59,6 +63,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
     make: Effect.gen(function* () {
       const schemas = yield* AwsResourceTypeScript;
       const entities = yield* ResourceDeclarations;
+      const compilation = yield* SchemaCompilation;
 
       /**
        * The emitRegistration service method adds a declaration function that
@@ -192,8 +197,6 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
        * including those inside arrays. Several output choices for the same
        * source type are retained in the generated relationship issues and keep
        * their ordinary provider input type until a mapping is reviewed.
-       * Nested create-only paths fail until their Registry paths can be
-       * translated into core property paths.
        * The output binding import must resolve from the module's publication
        * directory. The caller validates and publishes the returned source.
        */
@@ -208,7 +211,6 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           readonly stateSecretOutputKeys?: ReadonlyArray<string>;
         },
         outputBindingModule: string,
-        resourceOperationModule: string,
       ) {
         const registry = prepared.definition;
         const typeName = registry.typeName;
@@ -240,9 +242,11 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           outputCatalog: catalog,
         };
 
-        // Core replacement rules select property paths in the declared model.
-        // Only top-level Registry paths currently translate completely; reject
-        // deeper paths before emitting a declaration with incomplete rules.
+        // The replacement rule uses the precise field from the Registry. A
+        // change to a Pipe's starting position replaces it, while a change
+        // to a sibling setting can still use the update operation.
+        // See ../../refs/cloudformation-resource-schema/README.md (createOnlyProperties)
+        // and ../../refs/effect/packages/effect/src/JsonPointer.ts (parseUriFragment).
         const replacementProperties = yield* Effect.forEach(
           registry.createOnlyProperties,
           (path) => {
@@ -260,21 +264,25 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
               Effect.filterOrFail(
                 (segments) => {
                   const selectsProperty =
-                    segments.length === 2 && segments[0] === "properties";
+                    segments.length >= 2 && segments[0] === "properties";
                   const propertyExists = Record.has(
                     registry.properties,
                     segments[1],
                   );
 
-                  return selectsProperty && propertyExists;
+                  return (
+                    selectsProperty &&
+                    propertyExists &&
+                    !Arr.contains(segments, "*")
+                  );
                 },
                 () =>
                   new ResourceSourceInvalid({
                     typeName,
-                    message: `Create-only path ${path} must select a declared top-level property; nested paths require translation before emission`,
+                    message: `Create-only path ${path} must select a declared property without a wildcard`,
                   }),
               ),
-              Effect.map((segments) => [segments[1]]),
+              Effect.map(Arr.drop(1)),
             );
           },
         );
@@ -302,14 +310,13 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
 
         const selectedMetadata = Arr.match(replacementProperties, {
           onEmpty: () => metadata,
-          onNonEmpty: (properties) => {
-            const replacement = {
+          onNonEmpty: (properties) => ({
+            ...metadata,
+            replacement: {
               order: replacementOrder,
               properties,
-            };
-
-            return { ...metadata, replacement };
-          },
+            },
+          }),
         });
 
         const annotation: ResourceSchemaAnnotation =
@@ -411,12 +418,9 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           true,
         );
 
-        const code = SchemaRepresentation.toCodeDocument(
-          SchemaRepresentation.toRepresentations([
-            propsAst,
-            imported[1].ast,
-            imported[0].ast,
-          ]),
+        const code = yield* compilation.compileSchemas(
+          [Schema.make(propsAst), imported[1], imported[0]],
+          { referencePolicy: resourceInputReference },
         );
 
         schemas.emitSchemas(module, definition, code, name);
@@ -424,10 +428,10 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           .emitSchema(module, `${name}RequestSchema`, code.codes[2], true)
           .setIsExported(true);
 
-        // A prefix translates a resolved resource ID for an AWS operation.
-        // Check the Registry shape and the selected relationship before exposing
-        // the codec to that operation. See refs/cloudformation-resource-schema/README.md,
-        // "Resource Shape", and tools/awsServiceResources/sources/resources.json.
+        // API Gateway expects the Route target in the form integrations/<id>.
+        // The relationship resolves to an ID, and reads must return that ID
+        // for comparison. See refs/aws-api-models/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json
+        // (CreateRouteRequest.Target) and refs/effect/packages/effect/src/Schema.ts (decodeTo).
         const codecProperties = yield* Effect.forEach(
           Record.toEntries(prepared.relationshipValuePrefixes),
           Effect.fnUntraced(function* ([field, prefix]) {
@@ -458,8 +462,72 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
               Match.orElse(literal),
             );
 
-            const codec = call(identifier("relationshipValueCodec"), [
+            const target = identifier("value");
+            const startsWithPrefix = call(access(target, "startsWith"), [
               literal(prefix),
+            ]);
+            const match = identifier("Match");
+            const select = call(access(match, "value"), [startsWithPrefix]);
+            const arrow = (
+              body: ts.Expression,
+              params: ReadonlyArray<ts.ParameterDeclaration> = [],
+            ) =>
+              factory.createArrowFunction(
+                undefined,
+                undefined,
+                params,
+                undefined,
+                factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
+                body,
+              );
+            const getter = (
+              whenPrefixed: ts.Expression,
+              whenBare: ts.Expression,
+            ) =>
+              call(access(identifier("SchemaGetter"), "transform"), [
+                arrow(
+                  call(access(select, "pipe"), [
+                    call(access(match, "when"), [
+                      factory.createTrue(),
+                      arrow(whenPrefixed),
+                    ]),
+                    call(access(match, "orElse"), [arrow(whenBare)]),
+                  ]),
+                  [
+                    factory.createParameterDeclaration(
+                      undefined,
+                      undefined,
+                      target,
+                    ),
+                  ],
+                ),
+              ]);
+            const string = access(identifier("Schema"), "String");
+            const codec = call(access(string, "pipe"), [
+              call(access(identifier("Schema"), "decodeTo"), [
+                string,
+                factory.createObjectLiteralExpression(
+                  [
+                    property(
+                      "decode",
+                      getter(
+                        call(access(target, "substring"), [
+                          factory.createNumericLiteral(prefix.length),
+                        ]),
+                        target,
+                      ),
+                    ),
+                    property(
+                      "encode",
+                      getter(
+                        target,
+                        call(access(literal(prefix), "concat"), [target]),
+                      ),
+                    ),
+                  ],
+                  true,
+                ),
+              ]),
             ]);
 
             return factory.createPropertyAssignment(key, codec);
@@ -470,8 +538,8 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           onEmpty: () => undefined,
           onNonEmpty: (properties) => {
             module.addImportDeclaration({
-              moduleSpecifier: resourceOperationModule,
-              namedImports: ["relationshipValueCodec"],
+              moduleSpecifier: "effect",
+              namedImports: ["Match", "SchemaGetter"],
             });
 
             const codecs = factory.createObjectLiteralExpression(
@@ -609,4 +677,4 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
 export const awsServiceResourceDeclarationsLayer = Layer.effect(
   AwsServiceResourceDeclarations,
   AwsServiceResourceDeclarations.make,
-);
+).pipe(Layer.provide(schemaCompilationLayer));

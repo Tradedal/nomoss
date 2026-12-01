@@ -362,6 +362,7 @@ export class OperationCatalogs extends Context.Service<OperationCatalogs>()(
                 path,
                 parameters,
                 responses: Record.fromEntries(responses),
+                security: value.security,
                 extensions,
               };
 
@@ -405,19 +406,20 @@ export class OperationCatalogs extends Context.Service<OperationCatalogs>()(
               },
             };
 
-            const metadata: OperationMetadata =
-              yield* Schema.decodeUnknownEffect(OperationMetadata)(
-                Option.match(Option.fromUndefinedOr(operation.requestBody), {
-                  onNone: () => entry,
-                  onSome: (body) => ({
-                    ...entry,
-                    requestBody: {
-                      required: body.required,
-                      mediaTypes: Record.keys(body.content),
-                    },
-                  }),
+            const metadata: OperationMetadata = yield* Schema.decodeEffect(
+              OperationMetadata,
+            )(
+              Option.match(Option.fromUndefinedOr(operation.requestBody), {
+                onNone: () => entry,
+                onSome: (body) => ({
+                  ...entry,
+                  requestBody: {
+                    required: body.required,
+                    mediaTypes: Record.keys(body.content),
+                  },
                 }),
-              );
+              }),
+            );
 
             return metadata;
           }),

@@ -1,0 +1,9 @@
+{
+  "serviceName": "WAFV2",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/wafv2/service/2019-07-29/wafv2-2019-07-29.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "83b252375d78f4ba91f855bcf3fdffd3af38253c28902c4938342f5b8dabb979",
+    "serviceId": "com.amazonaws.wafv2#AWSWAF_20190729"
+  }
+}

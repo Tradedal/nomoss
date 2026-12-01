@@ -19,35 +19,30 @@ import {
 } from "projen";
 import packageManifest from "./package.json" with { type: "json" };
 import {
-  awsClientCore,
-  awsClientCoreDirectory,
-  awsClientCoreExports,
-  awsClientDirectory,
-  awsClientPackages,
-  awsCredentialClientPackages,
-  awsCredentials,
-  awsCredentialsDirectory,
+  awsClientEntryModule,
+  awsSdkDirectory,
+  awsSdkPackage,
+  awsServiceClients,
 } from "./tools/awsClientPackages.js";
 import packageExports from "./tools/package-exports.json" with { type: "json" };
 
 const currentPackageVersion: string = packageManifest.version;
-const effectVersion = "4.1.4";
-const awsClientCoreDependencies = {
-  "@effect/platform-node-shared": effectVersion,
-  "fast-xml-parser": "5.10.1",
-};
+
+const awsSdkVersion = Match.value(process.env.NOMOSS_RELEASE).pipe(
+  Match.when("1", () => currentPackageVersion),
+  Match.orElse(() => "0.0.1-dev"),
+);
+const effectVersion = "4.1.7";
+const typescriptVersion = "7.0.2";
 
 const project = new javascript.NodeProject({
   defaultReleaseBranch: "main",
   description: "Effect-native infrastructure automation for TypeScript.",
   deps: [
-    `${awsClientCore}@workspace:^`,
-    `${awsCredentials}@workspace:^`,
-    "@tradedal/aws-client-iam@workspace:^",
-    "@tradedal/aws-client-sts@workspace:^",
+    `${awsSdkPackage}@workspace:^`,
 
-    // Effect runs stack operations on Node.js. Redis satisfies the Node platform package's peer dependency.
-    "@effect/platform-node@4.1.4",
+    // Redis satisfies the peer dependency declared by @effect/platform-node.
+    `@effect/platform-node@${effectVersion}`,
     `effect@${effectVersion}`,
     "redis@^6.3.1",
 
@@ -64,27 +59,22 @@ const project = new javascript.NodeProject({
     // The AWS resource generator imports Registry metadata through the CDK service specification.
     "@aws-cdk/service-spec-importers@0.0.145",
     "@aws-cdk/service-spec-types@0.0.289",
-    "@tradedal/aws-client-sqs@workspace:^",
-    "@tradedal/aws-client-cloudcontrol@workspace:^",
 
-    // Biome checks repository code with the shared Effect lint rules.
     "@biomejs/biome@2.6.9",
     "@tradedal/linteffect@0.1.2-dev",
 
     // Effect's compiler diagnostics extend the project's TypeScript checks for Node.js.
     "@effect/tsgo@0.73.4",
     "@types/node@^24.0.0",
-    "typescript@7.0.2",
+    `typescript@${typescriptVersion}`,
 
-    // Projen generates the package manifest, project tasks, and release configuration.
     "projen@^0.98.34",
 
-    // The generators emit TypeScript syntax trees with ts-morph. The alias makes TypeScript 6 available alongside the project compiler.
+    // The generators use the TypeScript 6 AST API alongside the TypeScript 7 project compiler.
     "ts-morph@27.0.2",
     "typescript-ast@npm:typescript@6.0.2",
 
-    // Vitest runs the suites through Vite. Effect's test integration runs cases that require Effect services.
-    "@effect/vitest@4.1.4",
+    `@effect/vitest@${effectVersion}`,
     "vite@^8.0.7",
     "vitest@^5.0.5",
   ],
@@ -128,78 +118,100 @@ project.release?.publisher?.publishToNpm({
 project.package.addVersion(currentPackageVersion);
 project.package.addField("type", "module");
 project.package.addField("engines", { node: ">=24" });
-// NodePackage.addField publishes the import paths applications use, such as nomoss/core.
 project.package.addField("exports", packageExports);
-project.package.addField("workspaces", [
-  `${awsClientDirectory}/*`,
-  awsClientCoreDirectory,
-  awsCredentialsDirectory,
+project.package.addField("workspaces", [awsSdkDirectory]);
+
+const awsSdkEntries = Record.fromEntries([
+  [".", "client-core/awsClient"],
+  ["./config", "credentials/awsClientConfig"],
+  ["./credentials", "credentials/index"],
+  ["./decoder", "client-core/awsResponseDecoder"],
+  ["./event-stream", "client-core/awsEventStream"],
+  ["./json-codecs", "client-core/awsJsonCodecs"],
+  ["./model", "client-core/awsClientModel"],
+  ["./rest-xml-codecs", "client-core/awsRestXmlCodecs"],
+  ["./retry", "client-core/awsRetryPolicy"],
+  ["./signer", "client-core/awsRequestSigner"],
+  ...Arr.flatMap(
+    awsServiceClients,
+    ({ service, separateServiceDefinition }) => [
+      [
+        `./${service}`,
+        `generated/clients/${service}/${awsClientEntryModule}`,
+      ] as const,
+      [`./${service}/schemas`, `generated/clients/${service}/schemas`] as const,
+      ...Option.toArray(
+        Option.liftPredicate(
+          [
+            `./${service}/service`,
+            `generated/clients/${service}/service`,
+          ] as const,
+          () => separateServiceDefinition === true,
+        ),
+      ),
+    ],
+  ),
 ]);
 
-const awsPackageFields = {
-  version: currentPackageVersion,
-  type: "module",
-  license: "MIT",
-  engines: { node: ">=24" },
-  publishConfig: { access: "public" },
-};
-const awsPackageRepository = (directory: string) => ({
-  type: "git",
-  url: "git+https://github.com/Tradedal/nomoss.git",
-  directory,
-});
-
-new JsonFile(project, `${awsClientCoreDirectory}/package.json`, {
+new JsonFile(project, `${awsSdkDirectory}/package.json`, {
   marker: false,
   readonly: false,
   obj: {
-    name: awsClientCore,
-    description: "Shared request execution for Nomoss AWS clients.",
-    ...awsPackageFields,
-    repository: awsPackageRepository(awsClientCoreDirectory),
-    files: ["/*.ts", "/generated/*.ts"],
-    exports: Record.map(awsClientCoreExports, (module) => `./${module}.ts`),
-    dependencies: { ...awsClientCoreDependencies, effect: effectVersion },
-  },
-});
-
-new JsonFile(project, `${awsCredentialsDirectory}/package.json`, {
-  marker: false,
-  readonly: false,
-  obj: {
-    name: awsCredentials,
-    description:
-      "Credential acquisition and session renewal for Nomoss AWS clients.",
-    ...awsPackageFields,
-    repository: awsPackageRepository(awsCredentialsDirectory),
-    files: ["/*.ts"],
-    exports: "./index.ts",
-    dependencies: Record.fromEntries([
-      [awsClientCore, "workspace:^"],
-      ...Arr.map(
-        awsCredentialClientPackages,
-        ({ name }) => [name, "workspace:^"] as const,
-      ),
-      ["@effect/platform-node-shared", effectVersion],
-      ["effect", effectVersion],
-    ]),
-  },
-});
-
-Arr.forEach(awsClientPackages, ({ directory, name }) => {
-  new JsonFile(project, `${directory}/package.json`, {
-    marker: false,
-    readonly: false,
-    obj: {
-      name,
-      description: "Effect client for an AWS service, generated from Smithy.",
-      ...awsPackageFields,
-      repository: awsPackageRepository(directory),
-      files: ["index.ts"],
-      exports: "./index.ts",
-      dependencies: { [awsClientCore]: "workspace:^", effect: effectVersion },
+    name: awsSdkPackage,
+    version: awsSdkVersion,
+    description: "Effect AWS SDK generated from Smithy models.",
+    keywords: ["aws", "aws-sdk", "effect", "smithy", "typescript", "nomoss"],
+    type: "module",
+    license: "MIT",
+    engines: { node: ">=24" },
+    contributors: [{ name: "Roman Naumenko" }],
+    homepage: `https://github.com/Tradedal/nomoss/tree/main/${awsSdkDirectory}#readme`,
+    bugs: { url: "https://github.com/Tradedal/nomoss/issues" },
+    repository: {
+      type: "git",
+      url: "git+https://github.com/Tradedal/nomoss.git",
+      directory: awsSdkDirectory,
     },
-  });
+    files: ["dist"],
+    exports: Record.map(awsSdkEntries, (path) => `./${path}.ts`),
+    scripts: { prepack: "tsc --project tsconfig.build.json" },
+    dependencies: {
+      "@effect/platform-node": effectVersion,
+      "@effect/platform-node-shared": effectVersion,
+      "fast-xml-builder": "1.3.0",
+      "fast-xml-parser": "5.10.1",
+    },
+    devDependencies: { effect: effectVersion, typescript: typescriptVersion },
+    peerDependencies: { effect: effectVersion },
+    publishConfig: {
+      access: "public",
+      exports: Record.map(awsSdkEntries, (path) => ({
+        types: `./dist/${path}.d.ts`,
+        default: `./dist/${path}.js`,
+      })),
+    },
+  },
+});
+
+new JsonFile(project, `${awsSdkDirectory}/tsconfig.build.json`, {
+  obj: {
+    compilerOptions: {
+      declaration: true,
+      module: "NodeNext",
+      outDir: "dist",
+      rootDir: ".",
+      skipLibCheck: true,
+      strict: true,
+      target: "ESNext",
+      types: ["node"],
+      verbatimModuleSyntax: true,
+    },
+    include: [
+      "client-core/**/*.ts",
+      "credentials/*.ts",
+      `generated/clients/*/${awsClientEntryModule}.ts`,
+    ],
+  },
 });
 
 project.package.addField("files", [
@@ -223,7 +235,8 @@ project.package.addField("packageManager", "yarn@4.17.1");
 
 project.package.addField("scripts", {
   check:
-    "yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+    "yarn check:aws-client-generator && yarn format && yarn lint && yarn typecheck:tsgo && vitest run --pool forks --passWithNoTests --exclude 'tests/**/*.integration.test.ts'",
+  "check:aws-client-generator": "tsx tools/checkAwsClientGenerator.ts",
   format: "biome check --write",
   "format:staged": "biome check --write --staged --no-errors-on-unmatched",
   "generate:aws-resources":
@@ -245,7 +258,9 @@ project.package.addField("scripts", {
 });
 
 project.gitignore.addPatterns(".nomoss/");
+project.gitignore.addPatterns("/.vscode/");
 project.gitignore.addPatterns("refs/");
+project.gitignore.addPatterns(`/${awsSdkDirectory}/dist/`);
 project.npmignore?.addPatterns("/refs/");
 project.defaultTask?.reset("tsx .projenrc.ts");
 project.testTask.exec("yarn check");
@@ -294,6 +309,7 @@ new JsonFile(project, "tsconfig.json", {
       plugins: [
         {
           name: "@effect/language-service",
+          allowedExperimentalApis: ["effect/Codegen"],
           diagnosticSeverity: {
             unstableApiUsage: "off",
             globalDateInEffect: "error",
@@ -349,6 +365,7 @@ new JsonFile(project, "tsconfig.json", {
       "vitest.config.ts",
       "vitest.integration.config.ts",
     ],
+    exclude: [`${awsSdkDirectory}/dist`],
   },
 });
 
@@ -358,10 +375,8 @@ const lintEffectPreset = Schema.fromJsonString(
 );
 
 /**
- * The biomeConfig object gives repository checks and generated TypeScript
- * publication the same formatting and built-in lint rules. The publisher
- * stages candidates under tools/generated in a temporary workspace so the
- * tools include pattern also selects those files before publication.
+ * The biomeConfig object includes candidate TypeScript under tools/generated
+ * so the publisher can reject code that would fail the repository's checks.
  *
  * @see node_modules/@biomejs/biome/configuration_schema.json (files.includes)
  */
@@ -383,6 +398,15 @@ const biomeConfig = {
   },
   formatter: { enabled: true, indentStyle: "space", indentWidth: 2 },
   javascript: { formatter: { quoteStyle: "double" } },
+  // Biome formats its generated configuration during CI. Keep Projen's
+  // multiline JSON layout so the build leaves the file unchanged.
+  // See node_modules/@biomejs/biome/configuration_schema.json (JsonFormatterConfiguration.expand).
+  overrides: [
+    {
+      includes: ["biome.jsonc"],
+      json: { formatter: { expand: "always" } },
+    },
+  ],
   linter: {
     enabled: true,
     rules: { preset: "recommended", style: { useConst: "error" } },
@@ -454,17 +478,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: Install Yarn
-        run: corepack enable && corepack prepare yarn@4.17.1 --activate
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 24.11.1
           package-manager-cache: false
+      - name: Install release tools
+        run: |
+          corepack enable && corepack prepare yarn@4.17.1 --activate
+          npm install --global npm@11.21.3
       - name: Install dependencies
         run: yarn install --immutable
       - name: Set workspace package versions
         env:
+          NOMOSS_RELEASE: "1"
           PROJEN_DISABLE_POST: "1"
         run: yarn projen
       - name: Check
@@ -473,13 +500,31 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-release"
           yarn workspaces foreach --all --no-private pack --out "$RUNNER_TEMP/nomoss-release/%s.tgz"
-      - name: Publish
+      - name: Verify AWS SDK archive
+        run: |
+          mkdir -p "$RUNNER_TEMP/nomoss-sdk-check"
+          cd "$RUNNER_TEMP/nomoss-sdk-check"
+          npm install --no-save --no-package-lock --ignore-scripts "$RUNNER_TEMP/nomoss-release/@nomoss-aws.tgz"
+          cat > smoke.mts <<'EOF'
+          import { awsClientLayerLive } from "@nomoss/aws/credentials";
+          import { makeIAMClient } from "@nomoss/aws/iam";
+          import { makeSQSClient } from "@nomoss/aws/sqs";
+          import { Effect } from "effect";
+
+          await Effect.runPromise(Effect.gen(function* () {
+            yield* makeIAMClient;
+            yield* makeSQSClient;
+          }).pipe(Effect.provide(awsClientLayerLive)));
+          EOF
+          node smoke.mts
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --noEmit --strict --skipLibCheck --module NodeNext --target ESNext smoke.mts
+      - name: Stage npm packages
         env:
           NPM_CONFIG_PROVENANCE: "true"
         run: |
           yarn workspaces foreach --all --no-private --topological exec sh -eu -c '
             archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
-            npm publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --access public
+            npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --access public
           '
 `;
 
@@ -490,8 +535,8 @@ Effect.gen(function* () {
     .readFileString(requireFromProject.resolve("@tradedal/linteffect"))
     .pipe(Effect.flatMap(Schema.decodeEffect(lintEffectPreset)));
 
-  // Biome matches plugin includes against each file before invoking Grit.
-  // Generated schemas contain many regex constructors this rule inspects.
+  // Exclude generated schemas from the collection rule so it can focus on
+  // handwritten code that chooses between native and Effect collections.
   // See node_modules/@biomejs/biome/configuration_schema.json (PluginWithOptions).
   const plugins = Arr.map(preset.plugins, (path) =>
     Match.value(Str.endsWith("/warn-native-collections.grit")(path)).pipe(
@@ -508,6 +553,7 @@ Effect.gen(function* () {
     readonly: false,
     obj: { ...biomeConfig, plugins },
   });
+
   project.synth();
 
   yield* fs.chmod(releaseWorkflowPath, 0o644);

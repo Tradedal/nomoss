@@ -1,0 +1,9 @@
+{
+  "serviceName": "APIGateway",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/api-gateway/service/2015-07-09/api-gateway-2015-07-09.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "e049f523d0119459a800b6d749503f8f79d4b321c0226fc6c40ab8172fcca13c",
+    "serviceId": "com.amazonaws.apigateway#BackplaneControlService"
+  }
+}

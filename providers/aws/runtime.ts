@@ -1,5 +1,5 @@
-import { awsClientLayer } from "@tradedal/aws-client-core";
-import { awsClientConfigurationLayerLive } from "@tradedal/aws-credentials";
+import { awsClientLayer } from "@nomoss/aws";
+import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
 import { Layer } from "effect";
 import { Digest } from "effect/crypto";
 import { resourceModelLayer } from "../../src/core/resource/model.js";
@@ -7,25 +7,25 @@ import { resourceStabilizationLayer } from "../../src/core/resource/resourceStab
 import { resourceStackRuntimeLayer } from "../../src/core/runtime/stackRuntimeLayer.js";
 import { providerResourceCommandPolicyLayerLive } from "../../src/providers/resourceCommandPolicyLayer.js";
 import { AwsEnvironment } from "./awsEnvironment.js";
-import { awsResourceManagementRegistryLayer } from "./management/resourceManagementRegistry.js";
-import { awsResourceMappingLayer } from "./management/resourceMapping.js";
+import { awsResourcePoliciesLayer } from "./management/resourcePolicies.js";
 
-export { AwsClientConfig, AwsRegion } from "@tradedal/aws-client-core/config";
-export { awsClientConfigLayer } from "@tradedal/aws-credentials";
+export { AwsClientConfig, AwsRegion } from "@nomoss/aws/config";
+export { awsClientConfigLayer } from "@nomoss/aws/credentials";
 export {
   AwsEnvironment,
   type AwsResolvedEnvironment,
 } from "./awsEnvironment.js";
 
-export const awsServiceResourceCommandLayer =
-  awsResourceManagementRegistryLayer.pipe(
-    Layer.provide([
-      resourceModelLayer,
-      resourceStabilizationLayer,
-      awsResourceMappingLayer.pipe(Layer.provide(Digest.layerWebCrypto)),
-    ]),
-    Layer.provideMerge(awsClientLayer),
-  );
+const awsResourceServices = Layer.mergeAll(
+  AwsEnvironment.layer,
+  Digest.layerWebCrypto,
+  resourceModelLayer,
+  resourceStabilizationLayer,
+).pipe(Layer.provideMerge(awsClientLayer));
+
+export const awsServiceResourceCommandLayer = awsResourcePoliciesLayer.pipe(
+  Layer.provideMerge(awsResourceServices),
+);
 
 export const AwsProviderLive = providerResourceCommandPolicyLayerLive.pipe(
   Layer.provideMerge(awsServiceResourceCommandLayer),
@@ -36,10 +36,8 @@ export const AwsProviderLive = providerResourceCommandPolicyLayerLive.pipe(
  * stack runtime. Applications supply state storage, the secret policy, AWS
  * configuration, and HTTP transport in the same graph as their declarations.
  */
-export const awsNativeStackLayer = AwsEnvironment.layer.pipe(
-  Layer.provideMerge(
-    resourceStackRuntimeLayer.pipe(Layer.provideMerge(AwsProviderLive)),
-  ),
+export const awsNativeStackLayer = resourceStackRuntimeLayer.pipe(
+  Layer.provideMerge(AwsProviderLive),
 );
 
 /**

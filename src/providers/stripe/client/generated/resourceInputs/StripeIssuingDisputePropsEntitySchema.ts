@@ -8,53 +8,49 @@ import {
   ResourceInputJsonSchema,
 } from "../../../../../core/resource/model.js";
 import { StripeIssuingDisputeResourceSchema } from "./StripeIssuingDisputePropsSchema.js";
-import { StripeResourceEntityInputAlternatives_41 } from "./StripeResourceEntityInputAlternatives_41.js";
-import { StripeResourceEntityInputAlternatives_43 } from "./StripeResourceEntityInputAlternatives_43.js";
-import { StripeResourceEntityInputAlternatives_48 } from "./StripeResourceEntityInputAlternatives_48.js";
-import { StripeResourceEntityInputAlternatives_50 } from "./StripeResourceEntityInputAlternatives_50.js";
-import { StripeResourceEntityInputAlternatives_52 } from "./StripeResourceEntityInputAlternatives_52.js";
-import { StripeResourceEntityInputAlternatives_54 } from "./StripeResourceEntityInputAlternatives_54.js";
-import { StripeResourceEntityInputAlternatives_56 } from "./StripeResourceEntityInputAlternatives_56.js";
-import { StripeResourceEntityInputAlternatives_58 } from "./StripeResourceEntityInputAlternatives_58.js";
+import {
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_24,
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_29,
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_31,
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_36,
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_38,
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_40,
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_42,
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_44,
+  StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_46,
+  StripeIssuingDisputePropsSchemaInputResourceInputItems,
+  StripeIssuingDisputePropsSchemaInputResourceInputProperties,
+  StripeIssuingDisputePropsSchemaInputResourceInputProperties_1,
+} from "./StripeIssuingDisputePropsValidators.js";
 
 export type StripeIssuingDisputePropsEntity = {
   readonly amount?: number;
   readonly evidence?: {
-    readonly canceled?: StripeResourceEntityInputAlternatives_41;
-    readonly duplicate?: StripeResourceEntityInputAlternatives_43;
-    readonly fraudulent?: StripeResourceEntityInputAlternatives_48;
-    readonly merchandise_not_as_described?: StripeResourceEntityInputAlternatives_50;
-    readonly no_valid_authorization?: StripeResourceEntityInputAlternatives_52;
-    readonly not_received?: StripeResourceEntityInputAlternatives_54;
-    readonly other?: StripeResourceEntityInputAlternatives_56;
-    readonly reason?:
-      | "canceled"
-      | "duplicate"
-      | "fraudulent"
-      | "merchandise_not_as_described"
-      | "no_valid_authorization"
-      | "not_received"
-      | "other"
-      | "service_not_as_described";
-    readonly service_not_as_described?: StripeResourceEntityInputAlternatives_58;
+    readonly canceled?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_29;
+    readonly duplicate?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_31;
+    readonly fraudulent?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_36;
+    readonly merchandise_not_as_described?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_38;
+    readonly no_valid_authorization?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_40;
+    readonly not_received?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_42;
+    readonly other?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_44;
+    readonly reason?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_24;
+    readonly service_not_as_described?: StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_46;
   } & {
     readonly [x: string]:
       | ResourceInputJson
-      | StripeResourceEntityInputAlternatives_41
-      | StripeResourceEntityInputAlternatives_43
-      | StripeResourceEntityInputAlternatives_48
-      | StripeResourceEntityInputAlternatives_50
-      | StripeResourceEntityInputAlternatives_52
-      | StripeResourceEntityInputAlternatives_54
-      | StripeResourceEntityInputAlternatives_56
-      | StripeResourceEntityInputAlternatives_58;
+      | StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_29
+      | StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_31
+      | StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_36
+      | StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_38
+      | StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_40
+      | StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_42
+      | StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_44
+      | StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_46;
   };
-  readonly expand?: ReadonlyArray<string>;
-  readonly metadata?: { readonly [x: string]: string };
+  readonly expand?: StripeIssuingDisputePropsSchemaInputResourceInputItems;
+  readonly metadata?: StripeIssuingDisputePropsSchemaInputResourceInputProperties;
   readonly transaction?: string;
-  readonly treasury?: { readonly received_debit: string } & {
-    readonly [x: string]: Schema.Json;
-  };
+  readonly treasury?: StripeIssuingDisputePropsSchemaInputResourceInputProperties_1;
 };
 
 export const StripeIssuingDisputePropsEntitySchema = annotateResourceSchema(
@@ -69,38 +65,31 @@ export const StripeIssuingDisputePropsEntitySchema = annotateResourceSchema(
       Schema.StructWithRest(
         Schema.Struct({
           canceled: Schema.optionalKey(
-            StripeResourceEntityInputAlternatives_41,
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_29,
           ),
           duplicate: Schema.optionalKey(
-            StripeResourceEntityInputAlternatives_43,
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_31,
           ),
           fraudulent: Schema.optionalKey(
-            StripeResourceEntityInputAlternatives_48,
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_36,
           ),
           merchandise_not_as_described: Schema.optionalKey(
-            StripeResourceEntityInputAlternatives_50,
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_38,
           ),
           no_valid_authorization: Schema.optionalKey(
-            StripeResourceEntityInputAlternatives_52,
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_40,
           ),
           not_received: Schema.optionalKey(
-            StripeResourceEntityInputAlternatives_54,
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_42,
           ),
-          other: Schema.optionalKey(StripeResourceEntityInputAlternatives_56),
+          other: Schema.optionalKey(
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_44,
+          ),
           reason: Schema.optionalKey(
-            Schema.Literals([
-              "canceled",
-              "duplicate",
-              "fraudulent",
-              "merchandise_not_as_described",
-              "no_valid_authorization",
-              "not_received",
-              "other",
-              "service_not_as_described",
-            ]),
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_24,
           ),
           service_not_as_described: Schema.optionalKey(
-            StripeResourceEntityInputAlternatives_58,
+            StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_46,
           ),
         }),
         [
@@ -108,14 +97,14 @@ export const StripeIssuingDisputePropsEntitySchema = annotateResourceSchema(
             Schema.String,
             Schema.Union([
               ResourceInputJsonSchema,
-              StripeResourceEntityInputAlternatives_41,
-              StripeResourceEntityInputAlternatives_43,
-              StripeResourceEntityInputAlternatives_48,
-              StripeResourceEntityInputAlternatives_50,
-              StripeResourceEntityInputAlternatives_52,
-              StripeResourceEntityInputAlternatives_54,
-              StripeResourceEntityInputAlternatives_56,
-              StripeResourceEntityInputAlternatives_58,
+              StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_29,
+              StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_31,
+              StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_36,
+              StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_38,
+              StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_40,
+              StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_42,
+              StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_44,
+              StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_46,
             ]),
           ),
         ],
@@ -125,22 +114,10 @@ export const StripeIssuingDisputePropsEntitySchema = annotateResourceSchema(
       }),
     ),
     expand: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMaxCodePoints(5000).annotate({
-            expected: "a string with at most 5000 code points",
-          }),
-        ),
-      ).annotate({
-        description:
-          "Specifies which fields in the response should be expanded.",
-      }),
+      StripeIssuingDisputePropsSchemaInputResourceInputItems,
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
-        description:
-          "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
-      }),
+      StripeIssuingDisputePropsSchemaInputResourceInputProperties,
     ),
     transaction: Schema.optionalKey(
       Schema.String.annotate({
@@ -153,25 +130,7 @@ export const StripeIssuingDisputePropsEntitySchema = annotateResourceSchema(
       ),
     ),
     treasury: Schema.optionalKey(
-      Schema.StructWithRest(
-        Schema.Struct({
-          received_debit: Schema.String.check(
-            Schema.isMaxCodePoints(5000).annotate({
-              expected: "a string with at most 5000 code points",
-            }),
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        title: "treasury_param",
-        description:
-          "Params for disputes related to Treasury FinancialAccounts",
-      }),
+      StripeIssuingDisputePropsSchemaInputResourceInputProperties_1,
     ),
   }),
   StripeIssuingDisputeResourceSchema,

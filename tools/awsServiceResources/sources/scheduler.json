@@ -1,0 +1,9 @@
+{
+  "serviceName": "Scheduler",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/scheduler/service/2021-06-30/scheduler-2021-06-30.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "7917c15f45862b8579b6d798cd9d884a0c9251d267b50f4892bca4d5e8d42ad9",
+    "serviceId": "com.amazonaws.scheduler#AWSChronosService"
+  }
+}

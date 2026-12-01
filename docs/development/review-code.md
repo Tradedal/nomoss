@@ -2,7 +2,7 @@
 
 ## Prepare or commit the review batch
 
-Read the active task before changing code. Choose one required result that a caller can observe. For a generator change, identify the source rule, the declaration it produces, and the caller that uses that declaration. Apply the checks below as soon as that operation is complete and correct it before extending the pattern to another resource.
+Start with the active task and one result the caller can verify. The [provider generator workflow](effect-native-development.md#change-a-provider-generator) traces that result to its source before the first code edit. The checks below apply to the first operation. Fix any defects there before the change reaches another resource.
 
 Organize the batch around changes that must work together. Keep a changed interface with the callers migrated to it, because reviewing either part requires the other. Keep changed tests with the implementation they exercise.
 

@@ -18,7 +18,8 @@ export const ResourceCommandStackName = Context.Reference<
 /**
  * The ResourceCommandCreation reference lets a provider lifecycle resume a
  * submitted create during stack apply. The lifecycle can save one-time
- * outputs before confirmation so the next apply can recover them.
+ * outputs before confirmation so the next apply can recover them. A provider
+ * rejection that guarantees no creation can release the pending intent.
  *
  * @see ../../../node_modules/effect/src/Context.ts (Reference)
  */
@@ -28,6 +29,9 @@ export const ResourceCommandCreation = Context.Reference<
     readonly record: (
       node: ResourceNode,
     ) => ReturnType<ResourceStateStore["Service"]["recordResourceCreation"]>;
+    readonly reject: () => ReturnType<
+      ResourceStateStore["Service"]["rejectResourceCreation"]
+    >;
   }>
 >("nomoss/core/resource/resourceCommandPolicy/creation", {
   defaultValue: Option.none,
