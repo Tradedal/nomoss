@@ -89,6 +89,16 @@ flowchart LR
 
 With `AWS_PROFILE` set, the Layer uses that profile for credentials even when access keys are present in the environment. If `AWS_PROFILE` is unset, it looks for `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, along with `AWS_SESSION_TOKEN` when present. If either key is missing, it reads the `default` profile. The region comes from `AWS_REGION` when set and otherwise from the named or default profile.
 
-A profile with `role_arn` can name a `source_profile` or use `credential_source = Environment`. The SDK uses the source credentials to call STS, then signs application requests with the returned role credentials. Clients in the same runtime share the session and renew it when a request needs fresh credentials. Use the [identity probe](../../../examples/aws/README.md) from a Nomoss checkout to check which principal signs requests.
+A profile with `role_arn` can name a `source_profile` or set `credential_source` to `Environment`, `EcsContainer`, or `Ec2InstanceMetadata`. The SDK uses the source credentials to call STS, then signs application requests with the returned role credentials. Clients in the same runtime share the session and renew it when a request needs fresh credentials. Use the [identity probe](../../../examples/aws/README.md) from a Nomoss checkout to check which principal signs requests.
+
+### Workload credentials
+
+When the application leaves profile selection unset and supplies neither environment keys nor credentials in the default profile, the SDK looks for a web identity token file, then a container credential URL. It uses EC2 instance metadata when neither is configured. If a configured source fails, the SDK reports that failure. Set `AWS_EC2_METADATA_DISABLED=true` to prevent instance metadata requests.
+
+A web identity workload supplies `AWS_WEB_IDENTITY_TOKEN_FILE`, `AWS_ROLE_ARN`, and optionally `AWS_ROLE_SESSION_NAME`. A shared profile can instead specify `web_identity_token_file`, `role_arn`, and optionally `role_session_name`. The SDK reads the file again each time it exchanges the token for a new STS session.
+
+On ECS or EKS, the SDK uses `AWS_CONTAINER_CREDENTIALS_RELATIVE_URI` when present and otherwise uses `AWS_CONTAINER_CREDENTIALS_FULL_URI`. The agent can require an authorization token. Set `AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE` to read the current token on each request, or supply `AWS_CONTAINER_AUTHORIZATION_TOKEN` directly. A full URL can use HTTPS. HTTP is allowed on loopback and on AWS container credential addresses.
+
+On EC2, the SDK obtains an IMDSv2 token before it reads the instance role and its credentials. Set `AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE=IPv6` to use the IPv6 metadata address.
 
 In a Lambda handler, leave `AWS_PROFILE` unset to use the function's execution role. [Lambda sets the region and temporary credentials in the environment](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-runtime), so the same Layer can sign requests with the execution role credentials.
