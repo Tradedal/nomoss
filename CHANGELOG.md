@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7-dev.1](https://github.com/Tradedal/nomoss/compare/v0.0.7-dev...v0.0.7-dev.1) (2026-12-01)
+
+
+### Features
+
+* **aws:** announce S3 Express sessions and CloudFront fixes ([144599b](https://github.com/Tradedal/nomoss/commit/144599bc32abd9a86c84a8f2d606cf200b132026))
+
 ## [0.0.7-dev](https://github.com/Tradedal/nomoss/compare/v0.0.6...v0.0.7-dev) (2026-12-01)
 
 
