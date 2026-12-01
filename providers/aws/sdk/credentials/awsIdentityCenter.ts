@@ -4,7 +4,6 @@ import {
   AwsRegion,
   AwsSessionToken,
   AwsSharedProfiles,
-  awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
 import { makeSSOClient } from "@nomoss/aws/sso";
 import { makeSSOOIDCClient } from "@nomoss/aws/sso-oidc";
@@ -267,22 +266,7 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
   static readonly layer = Layer.effect(
     AwsIdentityCenter,
     AwsIdentityCenter.make,
-  ).pipe(
-    Layer.provide(
-      awsCredentialExchangeClientLayer.pipe(
-        Layer.provide(
-          awsCredentialProviderLayer(() =>
-            Effect.fail(
-              new AwsClientConfigurationError({
-                message:
-                  "IAM Identity Center credential exchanges require unsigned AWS operations.",
-              }),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
+  ).pipe(Layer.provide(awsCredentialExchangeClientLayer));
 }
 
 import { AwsAccountId, AwsRegionName } from "@nomoss/aws/model";
