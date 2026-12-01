@@ -10,26 +10,17 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-Restore native Effect schema emission and group generated Stripe contracts for application consumers. The [unified resource generation tracker](dev-attempts_unified-resource-generation.md) owns catalog-wide resource management.
+Reduce generated Stripe schema duplication while preserving the public declarations, request validation, and modeled provider errors. The [unified resource generation tracker](dev-attempts_unified-resource-generation.md) owns catalog and lifecycle changes.
 
 ## Direction
 
-Preserve native CodeDocument.Type and CodeDocument.runtime. When a grouped model's initializer would read an uninitialized schema during import, generation may defer that initializer through Schema.suspend. It must keep the compiled expression intact and retain concrete catalog Struct fields. Declaration input modules must retain their initialization policy. Custom schema suffixes, copied payload types, recursive type rewrites, and substitute provider errors remain excluded.
-
-The production command publishes the full supported API. Focused selections exercise selected operations during development.
+Use Effect's `CodeDocument.Type` and `CodeDocument.runtime` as generated. Share a binding when constraints and annotations agree. The declaration schema accepts references where the catalog allows them; the request schema validates resolved provider values. Use `Schema.suspend` only where an initializer depends on a model that has yet to initialize. Keep the full supported API in the production command.
 
 ## Completed work
 
-- [x] The command and fixture share one Layer graph. The production command generates the full supported API, while focused callers may select operations before discovery and compilation. The loader verifies pinned source and applies declared corrections.
-
-- [x] Effect's CodeDocument supplies public types and runtime validators, including recursive types, native descriptions, and provider error schemas. Shared models use manifest-selected families. Grouped initializers defer only when they depend on uninitialized models. Catalog roots retain Struct fields and declaration inputs retain their own initialization policy.
-
-- [x] Clients publish operation descriptors and native input, success, and error contracts together. Catalogs retain source order, distinct provider resource names, and issues on unresolved resources. Generated clients accept declaration properties, validate resolved creation inputs before invocation, and use saved identifiers for reads. Artifact coverage includes ordinary and recursive models.
-
-- [x] Customer deletion verifies the saved identity, Product uses deactivation, and Price replacement retires the prior price and releases its lookup key before creation. Webhook rotation retained a specialized policy in this phase. These resources and billing exports shared the stack graph. The [generated resource management tracker](dev-attempts_generated-resource-management.md) records the subsequent lifecycle changes.
-
-- [x] Application integration cases exercise single and multiple offers and exported configuration through production declarations. Their fixture owns unique names, output paths, and scoped cleanup. Failed teardown preserves local state, and the export case requires a signing secret before checking that reconciliation retains it. [Generation architecture](../docs/application/generation-architecture.md)
+- [x] The generator compiles each resource's declaration and request schemas together. Both use the same generated validators while keeping separate public input schemas. Commit `01ffcd6` reduced the batch by 50,193 lines, including the new validator files. [PaymentIntent inputs](../src/providers/stripe/client/generated/resourceInputs/StripePaymentIntentPropsSchema.ts) · [Generator tests](../tests/stripe/stripeClientGenerator.test.ts)
+- [x] The published clients retain named operation input, success, and error contracts. Grouped models preserve recursive validation, and application workflow tests use the production declarations and shared Layer. [Generation architecture](../docs/application/generation-architecture.md)
 
 ## Tasks
 
-No separate work is assigned here. Continue through the [unified resource generation tracker](dev-attempts_unified-resource-generation.md).
+- [ ] Measure repeated scalar validators in the [Account models](../src/providers/stripe/client/generated/models/accounts.ts), starting with `Schema.isMaxCodePoints(5000)`. Share the compiled validator only where the constraints and annotations agree. Verify that the affected fields reject the same invalid values and report the line and byte change across all emitted files.
