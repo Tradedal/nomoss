@@ -123,6 +123,61 @@ const reportStack = Effect.fnUntraced(function* (scenario: string) {
 });
 
 it.live(
+  "A reports stack publishes the AWS metadata journal ARN without its encryption settings",
+  () =>
+    Effect.gen(function* () {
+      const { stackName, stacks, empty, declare } =
+        yield* reportStack("metadata");
+      const state = yield* ResourceStateStore;
+      const model = yield* ResourceModel;
+      const s3 = yield* makeS3Client;
+      const baseline = yield* declare({});
+      const {
+        outputs: { BucketName: Bucket },
+      } = yield* stacks.apply(baseline);
+
+      yield* Effect.addFinalizer(() =>
+        s3.deleteBucketMetadataConfiguration({ Bucket }).pipe(
+          Effect.catchIf(missing, () => Effect.void),
+          Effect.orDie,
+        ),
+      );
+      const configured = yield* declare({
+        MetadataConfiguration: {
+          JournalTableConfiguration: {
+            RecordExpiration: { Expiration: "DISABLED" },
+            EncryptionConfiguration: { SseAlgorithm: "AES256" },
+          },
+        },
+      });
+      yield* stacks.apply(configured);
+
+      const owned = state.ownedResources(
+        yield* state.readSavedStates(stackName),
+      );
+      const [bucket] = owned;
+      assert.isDefined(bucket);
+      const saved = yield* model.decodeOutputs(bucket, AWSBucketOutputsSchema);
+      const journal = saved.MetadataConfiguration?.JournalTableConfiguration;
+      assert.isDefined(journal);
+      assert.isString(journal.TableArn);
+      assert.isNotEmpty(journal.TableName);
+      assert.notNestedProperty(
+        bucket.outputs,
+        "MetadataConfiguration.JournalTableConfiguration.EncryptionConfiguration",
+      );
+
+      yield* stacks.apply(baseline);
+      yield* stacks.destroy(empty);
+    }).pipe(
+      Effect.scoped,
+      Effect.withSpan("S3BucketIntegration.publishMetadata"),
+      Effect.provide(integrationLayer),
+    ),
+  180_000,
+);
+
+it.live(
   "A reports stack retains owner control, enables versioning, withdraws browser access, and deletes the bucket",
   () =>
     Effect.gen(function* () {

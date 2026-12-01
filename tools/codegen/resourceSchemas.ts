@@ -118,6 +118,9 @@ export const ResourceInputReference = Schema.Struct({
  * lifecycle decisions selected during generation.
  */
 export const ResourceOutputCatalog = Schema.Struct({
+  projectNestedProperties: Schema.optionalKey(
+    Schema.NonEmptyArray(Schema.NonEmptyString),
+  ),
   source: ResourceSource,
   typeName: ResourceDefinition.fields.typeName,
   resource: Schema.optionalKey(Schema.NonEmptyString),

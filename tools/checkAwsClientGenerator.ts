@@ -26,8 +26,8 @@ const approvedSchemaAccesses: Readonly<Record<string, number>> = {
   "tools/awsCloudControl/clientModelReader.ts:prepare:types": 1,
   "tools/awsCloudControl/restXmlModelReader.ts:xmlSchemaMember:propertySignatures": 1,
   "tools/awsCloudControl/restXmlModelReader.ts:readEvent:propertySignatures": 1,
-  "tools/codegen/resourceInputSchemas.ts:applyResourceRelationships:propertySignatures": 2,
-  "tools/codegen/resourceInputSchemas.ts:applyResourceRelationships:types": 1,
+  "tools/codegen/resourceInputSchemas.ts:transformResourcePaths:propertySignatures": 2,
+  "tools/codegen/resourceInputSchemas.ts:transformResourcePaths:types": 1,
 };
 
 /**

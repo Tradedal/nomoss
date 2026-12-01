@@ -65,6 +65,9 @@ export const AwsResourceDeclarationsManifest = Schema.Struct({
           Schema.String.check(Schema.isPattern(operationModulePathPattern)),
         ),
         stateSecretOutputKeys: Schema.optionalKey(Schema.Array(memberName)),
+        projectNestedProperties: Schema.optionalKey(
+          Schema.NonEmptyArray(memberName),
+        ),
         corrections: Schema.optionalKey(Schema.Array(SourceCorrection)),
         relationshipValuePrefixes: Schema.optionalKey(
           Schema.Record(Schema.String, Schema.NonEmptyString),

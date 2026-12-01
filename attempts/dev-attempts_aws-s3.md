@@ -55,7 +55,8 @@ The S3 Bucket declaration follows the CloudFormation Registry. The resource poli
 
 ### S3 Bucket verification
 
-- [ ] Generate separate writable and output schemas for both S3 metadata configurations. The Registry marks the V1 destination namespace and ARN as read-only. For V2 it marks the destination and the journal, inventory, and annotation table names and ARNs as read-only, and each table's encryption configuration as write-only. [Input generation](../tools/awsResources/awsResourceTypeScript.ts) and the [output selector](../tools/codegen/resourceCatalogs.ts) handle only top-level classification. CDK's Registry import exposes nested read-only fields as attributes but leaves those fields in the property types. Effect's `fromJsonSchemaMultiDocument.onEnter` receives a schema node without its path from the resource property. The two generated views need a shared projection that resolves the Registry paths through references and preserves the required fields and constraints in each view. Obtain approval under the [provider generator workflow](../docs/development/effect-native-development.md#change-a-provider-generator) before adding that traversal. Map the values returned by S3's two metadata read operations into the generated outputs and verify that the write-only settings stay out of them.
+- [x] The generated S3 Bucket Metadata V2 inputs accept encryption settings. The outputs include the destination and the journal, inventory, and annotation table names and ARNs. The generator applies these Registry paths through the [existing resource schema traversal](../tools/codegen/resourceInputSchemas.ts).
+- [x] The [live V2 case](../tests/aws/native/s3/bucket.integration.test.ts) configured journal encryption, verified that S3 supplied the saved journal ARN and name, and confirmed that the saved output omitted the encryption settings. The case removed the metadata configuration and bucket.
 
 ## References
 

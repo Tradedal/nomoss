@@ -14,6 +14,7 @@ import {
   Schema,
   SchemaAST,
   String as Str,
+  Struct,
   Tuple,
 } from "effect";
 import { type SourceFile, ts, VariableDeclarationKind } from "ts-morph";
@@ -29,6 +30,7 @@ import type {
   OpenApiResourceGraph,
 } from "./resourceDiscoverySchemas.js";
 import { ResourceSourceInvalid } from "./resourceErrors.js";
+import { registryPropertyPaths } from "./resourceInputSchemas.js";
 import {
   type EffectResourcePreparation,
   type JsonSchemaResourcePreparation,
@@ -77,10 +79,31 @@ export class ResourceCatalogs extends Context.Service<ResourceCatalogs>()(
           source: ResourceSource,
           definition: ResourceDefinition,
           outputPaths: ReadonlyArray<string> = definition.readOnlyProperties,
+          projectNestedProperties?: Arr.NonEmptyReadonlyArray<string>,
         ) {
-          const outputs = yield* Effect.forEach(
-            selectOutputNames(outputPaths),
-            (name) => readDefinitionOutput(definition, name),
+          const paths = registryPropertyPaths(outputPaths);
+          const names = Option.match(
+            Option.fromUndefinedOr(projectNestedProperties),
+            {
+              onNone: () => selectOutputNames(outputPaths),
+              onSome: (properties) =>
+                Arr.dedupe(
+                  Arr.getSomes(
+                    Arr.map(paths, ([name, nested]) =>
+                      Option.fromUndefinedOr(name).pipe(
+                        Option.filter(
+                          (name) =>
+                            nested === undefined ||
+                            Arr.contains(properties, name),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            },
+          );
+          const outputs = yield* Effect.forEach(names, (name) =>
+            readDefinitionOutput(definition, name),
           );
 
           const catalog: ResourceOutputCatalog = {
@@ -92,7 +115,11 @@ export class ResourceCatalogs extends Context.Service<ResourceCatalogs>()(
             outputs: Record.fromEntries(outputs),
           };
 
-          return catalog;
+          return Option.match(Option.fromUndefinedOr(projectNestedProperties), {
+            onNone: () => catalog,
+            onSome: (properties) =>
+              Struct.assign(catalog, { projectNestedProperties: properties }),
+          });
         },
       );
 

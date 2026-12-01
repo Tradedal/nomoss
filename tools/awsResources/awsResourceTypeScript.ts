@@ -10,6 +10,7 @@ import {
   Schema,
   SchemaRepresentation,
   String as Str,
+  Struct,
 } from "effect";
 import {
   Project,
@@ -18,6 +19,10 @@ import {
   ts,
   VariableDeclarationKind,
 } from "ts-morph";
+import {
+  projectResourceProperties,
+  registryPropertyPaths,
+} from "../codegen/resourceInputSchemas.js";
 import type { CompiledSchemas } from "../codegen/schemaCompilation.js";
 import type { CloudFormationResourceDefinition } from "./awsResourceDefinition.js";
 
@@ -87,6 +92,20 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
       const importSchemas = (definition: CloudFormationResourceDefinition) => {
         const { registry } = definition;
         const outputs = Record.keys(definition.outputCatalog.outputs);
+        const nestedProperties = Option.fromUndefinedOr(
+          definition.outputCatalog.projectNestedProperties,
+        );
+        const nestedReadOnly = Option.match(nestedProperties, {
+          onNone: () => [],
+          onSome: (properties) =>
+            Arr.filter(
+              registryPropertyPaths(registry.readOnlyProperties),
+              ([name, nested]) =>
+                name !== undefined &&
+                nested !== undefined &&
+                Arr.contains(properties, name),
+            ),
+        });
         const props = Arr.filter(
           Record.keys(registry.properties),
           (name) =>
@@ -143,16 +162,66 @@ export class AwsResourceTypeScript extends Context.Service<AwsResourceTypeScript
           },
           {
             patterns: "apply",
-            onEnter: ({ default: _default, ...schema }) => schema,
+            onEnter: Struct.omit(["default"]),
           },
         );
 
         const outputAst = Match.value(outputs.length).pipe(
           Match.when(0, () => Schema.Struct({}).ast),
-          Match.orElse(() => imported[1].ast),
+          Match.orElse(() =>
+            Option.match(nestedProperties, {
+              onSome: () => {
+                const selected = Arr.appendAll(
+                  Arr.filter(
+                    registryPropertyPaths(
+                      Arr.appendAll(
+                        registry.readOnlyProperties,
+                        registry.primaryIdentifier,
+                      ),
+                    ),
+                    (path) => path.length === 1,
+                  ),
+                  nestedReadOnly,
+                );
+                const projected = projectResourceProperties(
+                  imported[1].ast,
+                  selected,
+                  "select",
+                );
+                const excluded = Arr.filter(
+                  registryPropertyPaths(registry.writeOnlyProperties),
+                  (path) =>
+                    Arr.some(selected, (output) =>
+                      Arr.every(
+                        Arr.zip(path, output),
+                        ([field, selectedField]) =>
+                          field === selectedField ||
+                          field === "*" ||
+                          selectedField === "*",
+                      ),
+                    ),
+                );
+
+                // A selected parent retains descendants. Only write-only
+                // paths that reach that selection can change its schema.
+                return Match.value(Arr.isReadonlyArrayNonEmpty(excluded)).pipe(
+                  Match.when(true, () =>
+                    projectResourceProperties(projected, excluded, "omit"),
+                  ),
+                  Match.orElse(() => projected),
+                );
+              },
+              onNone: () => imported[1].ast,
+            }),
+          ),
         );
 
-        return [imported[0], Schema.make(outputAst)] as const;
+        return [
+          Schema.make(
+            projectResourceProperties(imported[0].ast, nestedReadOnly, "omit"),
+          ),
+          Schema.make(outputAst),
+        ] as const;
       };
 
       /**
