@@ -10,7 +10,7 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-AWS declarations and SDK clients are available for more types than the stack can manage. The [AWS policy registration](../providers/aws/management/resourcePolicies.ts) currently lists only IAM Role. Complete the Role lifecycle, then restore the management needed by the HTTP workload. The [S3 tracker](dev-attempts_aws-s3.md#s3-bucket-verification) owns S3 Bucket.
+AWS declarations and SDK clients are available for more types than the stack can manage. The [AWS policy registration](../providers/aws/management/resourcePolicies.ts) lists IAM Role and EC2 VPC. Complete the Role lifecycle, then restore the management needed by the HTTP workload. The [S3 tracker](dev-attempts_aws-s3.md#s3-bucket-verification) owns S3 Bucket.
 
 ## Direction
 
@@ -19,6 +19,7 @@ The CloudFormation Registry defines the writable inputs and read-only outputs. E
 ## Completed work
 
 - [x] The current [IAM Role policy](../providers/aws/management/iam/role.ts) updates trust and reconciles inline policies, managed policy attachments, and tags. The [live Role case](../tests/aws/native/iam/role.integration.test.ts) verifies a trust update and confirmed removal using the saved role identity.
+- [x] The [EC2 VPC policy](../providers/aws/management/ec2/vpc.ts) uses the shared lifecycle to save the VPC ID and confirm availability and removal. The [live VPC case](../tests/aws/native/ec2/vpc.integration.test.ts) verified the requested CIDR and removal from AWS and saved state.
 
 ## Tasks
 

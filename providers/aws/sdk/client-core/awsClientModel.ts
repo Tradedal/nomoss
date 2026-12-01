@@ -80,6 +80,7 @@ export const AwsServiceDefinition = Schema.Struct({
     "awsJson1_1",
     "restJson1",
     "awsQuery",
+    "ec2Query",
     "restXml",
   ]),
   restXml: Schema.optionalKey(Schema.JsonObject),
@@ -213,14 +214,18 @@ export const AwsXmlBindings = Schema.Record(
  * Smithy can place a list's entries directly under one member and give a
  * different member a wrapper. An `eventPayload` member occupies the whole
  * event body, so its target determines whether to read XML, text, or bytes.
+ * EC2's form key override applies only to requests, so the generator can
+ * still use the XML name when the same member appears in a reply.
  *
  * @see Smithy XML bindings, "List serialization" and "Map serialization".
  * @see Smithy IDL, Streaming (eventPayload trait).
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (ec2QueryName trait)
  */
 export const AwsXmlMembers = Schema.Record(
   Schema.String,
   Schema.Struct({
     name: Schema.optionalKey(Schema.NonEmptyString),
+    ec2QueryName: Schema.optionalKey(Schema.NonEmptyString),
     attribute: Schema.optionalKey(Schema.Boolean),
     namespace: Schema.optionalKey(
       Schema.Struct({

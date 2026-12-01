@@ -51,6 +51,8 @@
     "./sts/schemas": "./generated/clients/sts/schemas.ts",
     "./acm": "./generated/clients/acm/client.ts",
     "./acm/schemas": "./generated/clients/acm/schemas.ts",
+    "./ec2": "./generated/clients/ec2/client.ts",
+    "./ec2/schemas": "./generated/clients/ec2/schemas.ts",
     "./cognito-identity": "./generated/clients/cognito-identity/client.ts",
     "./cognito-identity/schemas": "./generated/clients/cognito-identity/schemas.ts",
     "./ecs": "./generated/clients/ecs/client.ts",
@@ -238,6 +240,14 @@
       "./acm/schemas": {
         "types": "./dist/generated/clients/acm/schemas.d.ts",
         "default": "./dist/generated/clients/acm/schemas.js"
+      },
+      "./ec2": {
+        "types": "./dist/generated/clients/ec2/client.d.ts",
+        "default": "./dist/generated/clients/ec2/client.js"
+      },
+      "./ec2/schemas": {
+        "types": "./dist/generated/clients/ec2/schemas.d.ts",
+        "default": "./dist/generated/clients/ec2/schemas.js"
       },
       "./cognito-identity": {
         "types": "./dist/generated/clients/cognito-identity/client.d.ts",

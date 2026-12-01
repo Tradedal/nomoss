@@ -24,6 +24,7 @@
 
 ## AWS generation and execution
 
+- [ ] Compare the generator changes with the existing converter and compiler hooks before reviewing the emitted files. Trace any new enumeration of schema members or variants, recursion, or repeated binding back to the missing value and the approved exception. Reject a change that adds a second walk when an existing hook can supply the value. [Provider generator workflow](effect-native-development.md#change-a-provider-generator)
 - [ ] Compare the Smithy model with the generated contract callers import. Check request bindings, payload schemas, and execution metadata. Follow the public export to the AWS client and verify input validation and serialization. Check that the signer receives the final request before transport and that the client decodes the response or returns the typed failure. Verify the dependencies, prepared request reuse on retry, and interruption of HTTP work and waits against the contract. [AWS resource specification](../application/aws-resource-lifecycle-management.md)
 - [ ] Follow a native AWS mutation through confirmation. Check that the lifecycle reads and validates the resource before it saves outputs or releases dependent work. [AWS resource specification](../application/aws-resource-lifecycle-management.md)
 

@@ -16,11 +16,12 @@ import {
   SchemaRepresentation,
   Struct,
 } from "effect";
+import type { ts } from "ts-morph";
 import type { OpenApiSpecification } from "../codegen/catalogSchemas.js";
 import { OperationCatalogs } from "../codegen/operationCatalogs.js";
 import { SchemaCompilation } from "../codegen/schemaCompilation.js";
 import { jsonExpression } from "../codegen/typeScriptJson.js";
-import { print } from "../codegen/typeScriptNodes.js";
+import { access, call, identifier, print } from "../codegen/typeScriptNodes.js";
 import {
   AwsOpenApiDocument,
   type AwsOpenApiInvocation,
@@ -65,6 +66,7 @@ const decodeSmithyStringEnum = Schema.decodeUnknownOption(SmithyStringEnum, {
 
 const streamingBody = { upload: "AwsUploadBody", download: "AwsDownloadBody" };
 type XmlMembers = typeof AwsXmlMembers.Type;
+type DeclarationInput = SchemaRepresentation.Generation.DeclarationInput;
 
 /**
  * The AwsClientModelReader service accepts a modeled shape name from multiple
@@ -106,9 +108,7 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               checks: [],
               typeParameters: [value],
               annotations: {
-                toCode: ({
-                  typeParameters: [child],
-                }: SchemaRepresentation.Generation.DeclarationInput) => ({
+                toCode: ({ typeParameters: [child] }: DeclarationInput) => ({
                   runtime: `optionalRestJsonMember(${child.runtime})`,
                   Type: child.Type,
                   importDeclarations: [
@@ -248,46 +248,103 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
         );
       };
 
-      // Effect's declaration callback receives the existing compiled schema.
-      // Only the member traits absent from that schema enter the XML codec.
+      // The wireDeclaration helper receives the existing compiled schema
+      // from Effect. The emitted codec can add wire rules while keeping
+      // the public type that Effect derived from the modeled shape.
       // See node_modules/effect/src/SchemaRepresentation.ts (Generation.Declaration)
-      // and refs/smithy/docs/source-2.0/spec/protocol-traits.rst (XML bindings).
-      const xmlCodec = (
+      const wireDeclaration = (
         schema: SchemaRepresentation.Representation,
-        codec: string,
-        parameters: ReadonlyArray<Schema.Json>,
+        expression: (schema: ts.Expression) => ts.Expression,
+        importDeclarations: ReadonlyArray<string> = [],
       ): SchemaRepresentation.Declaration => ({
         _tag: "Declaration",
         checks: [],
         typeParameters: [schema],
         annotations: {
-          toCode: ({
-            typeParameters: [child],
-          }: SchemaRepresentation.Generation.DeclarationInput) => ({
-            runtime: `${codec}(${Arr.prepend(
-              Arr.map(parameters, (parameter) =>
-                print(jsonExpression(parameter)),
-              ),
-              child.runtime,
-            ).join(", ")})`,
+          toCode: ({ typeParameters: [child] }: DeclarationInput) => ({
+            runtime: print(expression(identifier(child.runtime))),
             Type: child.Type,
-            importDeclarations: [
-              `import { ${codec} } from "@nomoss/aws/rest-xml-codecs"`,
-            ],
+            importDeclarations,
           }),
         },
       });
 
-      const xmlStructure = (
+      /**
+       * The xmlCodec helper can expose only the codec when the caller reads
+       * the entire EC2 document. Effect retains its encoded and decoded
+       * types without publishing the struct methods in the declaration.
+       *
+       * @see ../../refs/effect/packages/effect/src/Schema.ts (revealCodec)
+       * @see ../../refs/smithy/docs/source-2.0/spec/protocol-traits.rst (XML bindings)
+       */
+      const xmlCodec = (
+        schema: SchemaRepresentation.Representation,
+        codec: string,
+        parameters: ReadonlyArray<Schema.Json>,
+        exposeCodec = false,
+      ) =>
+        wireDeclaration(
+          schema,
+          (child) => {
+            const expression = call(identifier(codec), [
+              child,
+              ...Arr.map(parameters, jsonExpression),
+            ]);
+
+            return Match.value(exposeCodec).pipe(
+              Match.when(true, () =>
+                call(access("Schema", "revealCodec"), [expression]),
+              ),
+              Match.orElse(() => expression),
+            );
+          },
+          [`import { ${codec} } from "@nomoss/aws/rest-xml-codecs"`],
+        );
+
+      const projectStructure = (
         schema: SchemaRepresentation.Representation,
         members: XmlMembers,
         project: boolean,
-        query: boolean,
+        protocol: "restXml" | "awsQuery" | "ec2Query",
+        form: boolean,
       ): SchemaRepresentation.Representation =>
-        Match.value(schema).pipe(
+        Match.value({ schema, form }).pipe(
           Match.when(
-            { _tag: "Objects", indexSignatures: Arr.isReadonlyArrayEmpty },
-            (object) => {
+            { form: true, schema: { _tag: "Objects" } },
+            ({ schema }) => {
+              // Smithy's memberMetadata hook resolves EC2 form key overrides.
+              // Effect's encodeKeys applies them to the existing struct.
+              // Arrays stay intact for the form serializer.
+              // See refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)
+              // and refs/effect/packages/effect/src/Schema.ts (encodeKeys).
+              const names = Record.filterMap(members, ({ ec2QueryName }) =>
+                Result.fromNullishOr(ec2QueryName, () => undefined),
+              );
+
+              return Match.value(Record.isEmptyRecord(names)).pipe(
+                Match.when(true, () => schema),
+                Match.orElse(() =>
+                  wireDeclaration(schema, (child) =>
+                    call(access(child, "pipe"), [
+                      call(access("Schema", "encodeKeys"), [
+                        jsonExpression(names),
+                      ]),
+                    ]),
+                  ),
+                ),
+              );
+            },
+          ),
+          Match.when(
+            {
+              form: false,
+              schema: {
+                _tag: "Objects",
+                indexSignatures: Arr.isReadonlyArrayEmpty,
+              },
+            },
+            ({ schema: object }) => {
+              const query = protocol === "awsQuery";
               const names = Record.filter(
                 Record.map(members, ({ name, attribute }, field) => {
                   const element = name ?? field;
@@ -380,13 +437,14 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
                     struct,
                     "awsXmlStruct",
                     Option.toArray(Option.liftPredicate(names, () => renamed)),
+                    protocol === "ec2Query",
                   ),
                 ),
                 Match.orElse(() => struct),
               );
             },
           ),
-          Match.orElse(() => schema),
+          Match.orElse(({ schema }) => schema),
         );
 
       /**
@@ -530,88 +588,163 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
               Arr.isReadonlyArrayNonEmpty(ast.indexSignatures),
           );
 
-          // Effect's toRepresentations gives the emitter one reference table
-          // across all operations. A recursive component can refer to a
-          // declaration in that table without expanding its own shape.
-          // See ../../refs/effect/packages/effect/src/SchemaRepresentation.ts
-          // (toRepresentations).
           const document = yield* Effect.try(() => {
-            const representations = SchemaRepresentation.toRepresentations(
-              Arr.map(imported, ({ ast }) => ast),
-            );
-
             /**
              * The prepare helper adds optional member handling to REST JSON
              * schemas and uses byte codecs for raw blobs in other protocols.
              * In S3 SelectObjectContent, a Records event carries bytes even
              * though OpenAPI describes that payload as text.
+             * EC2 replies use their modeled XML list wrappers, such as
+             * subnetSet with item children. Both EC2 schema documents use
+             * this projection. The form applies the modeled key overrides
+             * and leaves its arrays for the request serializer.
              *
              * @see ../../refs/smithy/docs/source-2.0/spec/streaming.rst (eventPayload trait)
+             * @see ../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Lists and XML shape serialization)
              */
             const prepare = (
               schema: SchemaRepresentation.Representation,
               name: string,
+              form = false,
             ) => {
               const traits = memberTraits(name) ?? {};
 
               return Match.value(protocol).pipe(
                 Match.when("restJson1", () => restJsonRepresentation(schema)),
-                Match.when(Match.is("restXml", "awsQuery"), (protocol) =>
-                  Arr.findFirst(
-                    Record.toEntries(traits),
-                    ([key, { httpBlob, eventPayload }]) =>
-                      Option.fromUndefinedOr(httpBlob).pipe(
-                        Option.map((blob) => Struct.assign(blob, { key })),
-                        Option.orElse(() =>
-                          Match.value(eventPayload).pipe(
-                            Match.when({ type: "blob" }, () =>
-                              Option.some({ key }),
-                            ),
-                            Match.orElse(() => Option.none()),
-                          ),
-                        ),
-                      ),
-                  ).pipe(
-                    Option.map((payload) => binarySchema(schema, payload)),
-                    Option.getOrElse(() => schema),
-                    (shape) =>
-                      Match.value(shape).pipe(
-                        Match.tag("Union", (union) =>
-                          Struct.assign(union, {
-                            types: Arr.map(union.types, (variant) =>
-                              xmlStructure(
-                                variant,
-                                traits,
-                                false,
-                                protocol === "awsQuery",
+                Match.when(
+                  Match.is("restXml", "awsQuery", "ec2Query"),
+                  (protocol) =>
+                    Option.liftPredicate(traits, () => !form).pipe(
+                      Option.flatMap((members) =>
+                        Arr.findFirst(
+                          Record.toEntries(members),
+                          ([key, { httpBlob, eventPayload }]) =>
+                            Option.fromUndefinedOr(httpBlob).pipe(
+                              Option.map((blob) =>
+                                Struct.assign(blob, { key }),
+                              ),
+                              Option.orElse(() =>
+                                Match.value(eventPayload).pipe(
+                                  Match.when({ type: "blob" }, () =>
+                                    Option.some({ key }),
+                                  ),
+                                  Match.orElse(() => Option.none()),
+                                ),
                               ),
                             ),
-                          }),
-                        ),
-                        Match.orElse(() =>
-                          xmlStructure(
-                            shape,
-                            traits,
-                            HashSet.has(xmlProjections, name),
-                            protocol === "awsQuery",
-                          ),
                         ),
                       ),
-                  ),
+                      Option.map((payload) => binarySchema(schema, payload)),
+                      Option.getOrElse(() => schema),
+                      (shape) =>
+                        Match.value(shape).pipe(
+                          Match.tag("Union", (union) =>
+                            Struct.assign(union, {
+                              types: Arr.map(union.types, (variant) =>
+                                projectStructure(
+                                  variant,
+                                  traits,
+                                  false,
+                                  protocol,
+                                  form,
+                                ),
+                              ),
+                            }),
+                          ),
+                          Match.orElse(() =>
+                            projectStructure(
+                              shape,
+                              traits,
+                              HashSet.has(xmlProjections, name),
+                              protocol,
+                              form,
+                            ),
+                          ),
+                        ),
+                    ),
                 ),
                 Match.orElse(() => schema),
               );
             };
 
-            return {
-              roots: Record.map(
-                Record.fromEntries(
-                  Arr.zip(names, representations.representations),
-                ),
-                prepare,
-              ),
-              references: Record.map(representations.references, prepare),
-            };
+            /**
+             * The projectSchemas helper applies the same wire rules to the
+             * selected OpenAPI components and every named schema they reference.
+             * An EC2 request therefore uses form keys inside a nested filter as
+             * well as on the operation input. An empty selection yields an empty
+             * document for operations that declare no result or errors.
+             *
+             * WARNING: Let Effect resolve references and extend the projection
+             * that already reads the shape. Stop before adding a handwritten
+             * walk. Show the missing value and obtain approval under
+             * ../../docs/development/effect-native-development.md (Change a provider generator).
+             *
+             * @see ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (toRepresentations)
+             * @see ../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution and Response serialization)
+             */
+            const projectSchemas = (
+              roots: ReadonlyArray<string>,
+              project: typeof prepare,
+            ) =>
+              Arr.match(roots, {
+                onEmpty: () => ({
+                  roots: Record.empty<
+                    string,
+                    SchemaRepresentation.Representation
+                  >(),
+                  references: Record.empty<
+                    string,
+                    SchemaRepresentation.Representation
+                  >(),
+                }),
+                onNonEmpty: (roots) => {
+                  const { representations, references } =
+                    SchemaRepresentation.toRepresentations(
+                      Arr.map(roots, (root) => importedRoots[root]),
+                    );
+
+                  return {
+                    roots: Record.map(
+                      Record.fromEntries(Arr.zip(roots, representations)),
+                      project,
+                    ),
+                    references: Record.map(references, project),
+                  };
+                },
+              });
+
+            // The EC2 Query schema document gives a shape independent form
+            // and XML definitions when both sides use it. A form override
+            // therefore cannot change the element read from a reply. See
+            // refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst
+            // (ec2QueryName trait and Response serialization).
+            return Match.value(protocol).pipe(
+              Match.when("ec2Query", () => {
+                const inputs = Arr.dedupe(
+                  Arr.map(operations, ({ input }) => input),
+                );
+                const outputs = Arr.dedupe(
+                  Arr.flatMap(operations, ({ output, errors }) =>
+                    Arr.appendAll(
+                      Option.toArray(Option.fromNullOr(output)),
+                      Arr.map(errors, ({ name }) => name),
+                    ),
+                  ),
+                );
+                const query = projectSchemas(inputs, (shape, name) =>
+                  prepare(shape, name, true),
+                );
+
+                return {
+                  primary: projectSchemas(outputs, prepare),
+                  query: Option.some(query),
+                };
+              }),
+              Match.orElse(() => ({
+                primary: projectSchemas(names, prepare),
+                query: Option.none(),
+              })),
+            );
           });
 
           return { schemas: { document, structsWithRest }, importedRoots };

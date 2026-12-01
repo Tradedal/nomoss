@@ -10,7 +10,9 @@ import {
   ResourceCommandPolicyResolver,
   resourceCommandPolicy,
 } from "../../../src/providers/resourceCommandPolicyLayer.js";
+import { AWSVPCResourceSchema } from "../generated/resources/ec2/vpc.js";
 import { AWSRoleResourceSchema } from "../generated/resources/iam/role.js";
+import { makeVpcManagement } from "./ec2/vpc.js";
 import { makeIamRoleManagement } from "./iam/role.js";
 
 const register = <
@@ -34,7 +36,10 @@ const register = <
     make.pipe(Effect.map(({ execute }) => resourceCommandPolicy(execute))),
   );
 
-const definitions = [register(AWSRoleResourceSchema, makeIamRoleManagement)];
+const definitions = [
+  register(AWSRoleResourceSchema, makeIamRoleManagement),
+  register(AWSVPCResourceSchema, makeVpcManagement),
+];
 
 /**
  * The awsResourcePoliciesLayer Layer uses the type on a saved node to find

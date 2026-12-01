@@ -108,7 +108,7 @@ Validate input with canonical schemas, implement domain behavior in composable s
 
 Keep each Effect operation in one continuous pipeline or expression. Let TypeScript infer Effect and Layer channels from the service composition, and resolve dependency errors in that graph. Run services and their reactive consumers through the same Layer graph and runtime.
 
-The [provider generator workflow](docs/development/effect-native-development.md#change-a-provider-generator) starts with the provider rule and the public API that supplies the value. Establish that path before the first code edit. A new traversal or a second copy of a binding needs evidence of a specific gap in that path.
+The [provider generator workflow](docs/development/effect-native-development.md#change-a-provider-generator) requires a trace from the provider rule through the public API to the generated declaration before the first edit. Extend the existing hook that already reads the modeled value. Stop before adding a handwritten traversal or storing a second copy of a binding. Show the missing value, the public APIs and existing hooks checked, and the generated behavior that needs it. Obtain explicit approval before implementing that exception.
 
 Follow the [resource management development guide](docs/development/effect-native-development.md#develop-resource-management) before you add or change a resource lifecycle. If a design requires a new provider-wide command entry or a separate implementation of shared lifecycle behavior, fix the design before you extend it.
 

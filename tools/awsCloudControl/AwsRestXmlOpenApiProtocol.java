@@ -8,6 +8,8 @@ import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.HttpChecksumTrait;
 import software.amazon.smithy.aws.traits.customizations.S3UnwrappedXmlOutputTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
+import software.amazon.smithy.aws.traits.protocols.Ec2QueryNameTrait;
+import software.amazon.smithy.aws.traits.protocols.Ec2QueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
 import software.amazon.smithy.jsonschema.JsonSchemaMapper;
 import software.amazon.smithy.jsonschema.JsonSchemaMapperContext;
@@ -46,6 +48,7 @@ import software.amazon.smithy.openapi.model.ParameterObject;
 import software.amazon.smithy.openapi.model.Ref;
 import software.amazon.smithy.openapi.model.RequestBodyObject;
 import software.amazon.smithy.openapi.model.ResponseObject;
+import software.amazon.smithy.utils.StringUtils;
 
 /**
  * The AwsRestXmlOpenApiProtocol class lets the SDK generator distinguish an
@@ -546,26 +549,36 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
    * structure or union. Two members that reference the same shape can
    * therefore have different element names in the generated codecs.
    *
+   * WARNING: Add member traits in memberMetadata while Smithy supplies the
+   * member to this mapper. Stop before adding a separate model pass. Show
+   * what the existing hook cannot supply and obtain approval under
+   * docs/development/effect-native-development.md (Change a provider generator).
+   *
    * @see JsonSchemaMapper#updateSchema
    */
   static final class XmlMetadata implements JsonSchemaMapper {
     /**
-     * The updateSchema method keeps XML traits on the containers that use
-     * them. Query requests and XML responses can read the same modeled names
-     * when Smithy inlines a container into a larger schema.
+     * The updateSchema method keeps member traits on the owning structure
+     * or union, including containers Smithy inlines into other schemas.
+     * For EC2 Query, the generator can use a form key override while
+     * keeping the XML name for reading replies.
+     *
+     * @see JsonSchemaMapper#updateSchema
+     * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)"
      */
     @Override
     public Schema.Builder updateSchema(JsonSchemaMapperContext context, Schema.Builder builder) {
       var model = context.getModel();
       var service = model.expectShape(context.getConfig().getService());
       var shape = context.getShape();
-      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID))
+      var ec2Query = service.hasTrait(Ec2QueryTrait.ID);
+      if (!(service.hasTrait(RestXmlTrait.ID) || service.hasTrait(AwsQueryTrait.ID) || ec2Query)
           || !isXmlContainer(shape)) {
         return builder;
       }
 
       var metadata = shape.members().stream()
-          .map(member -> Map.entry(member.getMemberName(), memberMetadata(model, member)))
+          .map(member -> Map.entry(member.getMemberName(), memberMetadata(model, member, ec2Query)))
           .filter(entry -> !entry.getValue().getMembers().isEmpty())
           .collect(ObjectNode.collectStringKeys(Map.Entry::getKey, Map.Entry::getValue));
 
@@ -576,13 +589,18 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
     }
 
     /**
-     * The memberMetadata method uses Smithy's member trait lookup for a
-     * name or timestamp format. That lookup checks the member before its
-     * target, so the format can differ across uses of one shape.
+     * The memberMetadata method lets members that share a target shape
+     * keep distinct XML names and timestamp formats. For EC2 requests,
+     * a member's ec2QueryName takes precedence over a capitalized xmlName.
+     * Without either trait, the capitalized Smithy member name is the
+     * form key. The mapper supplies an override only when the resulting
+     * key differs from the modeled member name.
      *
      * @see MemberShape#getMemberTrait
+     * @see StringUtils#capitalize
+     * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)"
      */
-    private static ObjectNode memberMetadata(Model model, MemberShape member) {
+    private static ObjectNode memberMetadata(Model model, MemberShape member, boolean ec2Query) {
       var target = model.expectShape(member.getTarget());
       var itemName = target.asListShape()
           .map(list -> Node.from(collectionName(list.getMember())))
@@ -592,6 +610,10 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
       var attribute = member.getTrait(XmlAttributeTrait.class).map(trait -> Node.from(true));
       var flattened = member.getTrait(XmlFlattenedTrait.class).map(trait -> Node.from(true));
       var timestamp = member.getMemberTrait(model, TimestampFormatTrait.class);
+      var queryName = Optional.of(member).filter(ignored -> ec2Query)
+          .flatMap(field -> field.getTrait(Ec2QueryNameTrait.class).map(Ec2QueryNameTrait::getValue)
+              .or(() -> Optional.of(StringUtils.capitalize(xmlName(field).orElseGet(field::getMemberName))))
+              .filter(name -> !name.equals(field.getMemberName())));
 
       var eventPayload = member.getTrait(EventPayloadTrait.class).map(trait ->
           Node.objectNodeBuilder()
@@ -617,6 +639,7 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
 
       return Node.objectNodeBuilder()
           .withOptionalMember("name", member.getMemberTrait(model, XmlNameTrait.class))
+          .withOptionalMember("ec2QueryName", queryName.map(Node::from))
           .withOptionalMember("attribute", attribute)
           .withOptionalMember("namespace", member.getMemberTrait(model, XmlNamespaceTrait.class))
           .withOptionalMember("flattened", flattened)

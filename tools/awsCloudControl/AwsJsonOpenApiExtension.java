@@ -18,6 +18,7 @@ import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryCompatibleTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryErrorTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
+import software.amazon.smithy.aws.traits.protocols.Ec2QueryTrait;
 import software.amazon.smithy.aws.traits.protocols.RestJson1Trait;
 import software.amazon.smithy.aws.traits.protocols.RestXmlTrait;
 import software.amazon.smithy.jsonschema.JsonSchemaConfig;
@@ -390,13 +391,21 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     return context.createRef(input);
   }
 
-  /** {@inheritDoc} */
+  /**
+   * The getProtocols method registers AWS Query and EC2 Query separately
+   * because Smithy selects a provider by the exact trait on the service.
+   * A provider registered for AWS Query alone cannot convert the EC2 model.
+   *
+   * @see OpenApiProtocol#getProtocolType
+   * @see "refs/smithy/docs/source-2.0/guides/model-translations/converting-to-openapi.rst (protocol)"
+   */
   @Override
   public List<OpenApiProtocol<? extends Trait>> getProtocols() {
     return List.of(
         new AwsJsonProtocol<>(AwsJson1_0Trait.class, "application/x-amz-json-1.0"),
         new AwsJsonProtocol<>(AwsJson1_1Trait.class, "application/x-amz-json-1.1"),
-        new AwsQueryOpenApiProtocol(),
+        new AwsQueryOpenApiProtocol<>(AwsQueryTrait.class, true),
+        new AwsQueryOpenApiProtocol<>(Ec2QueryTrait.class, false),
         new AwsRestXmlOpenApiProtocol());
   }
 
@@ -702,11 +711,15 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
     }
 
     /**
-     * The xmlNamespace method keeps the service namespace for protocols
-     * that read XML. Missing namespace metadata fails AWS Query projection.
+     * The xmlNamespace method records the modeled namespace for REST XML
+     * and both Query protocols. AWS Query projection fails if its service
+     * supplies no namespace. The EC2 Query trait requires a namespace on
+     * the service model itself.
+     *
+     * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (ec2Query trait and Response serialization)"
      */
     private static Optional<Node> xmlNamespace(ServiceShape service, Trait protocol) {
-      if (!(protocol instanceof RestXmlTrait || protocol instanceof AwsQueryTrait)) {
+      if (!(protocol instanceof RestXmlTrait || protocol instanceof AwsQueryTrait || protocol instanceof Ec2QueryTrait)) {
         return Optional.empty();
       }
 

@@ -8,7 +8,7 @@ The SDK runs on Effect and uses Effect's `@effect/platform-node-shared` package 
 
 ## SDK feature support
 
-The SDK exports 50 AWS service clients. The [service inventory](../../../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage for each service and the results of live AWS calls.
+The SDK exports 51 AWS service clients. The [service inventory](../../../docs/application/aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage for each service and the results of live AWS calls.
 
 | Area | Feature | Status | What works | What is missing and why |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,8 @@ The SDK exports 50 AWS service clients. The [service inventory](../../../docs/ap
 | Protocols and transport | REST JSON 1 | Partial | The SDK validates modeled requests and decodes responses and errors. EventBridge Scheduler exports all 12 operations. | The SDK has no AppSync client because `GetIntrospectionSchema` returns a blob as the HTTP body and the generator requires a JSON response. |
 | Protocols and transport | AWS Query | Supported | CloudFormation, ELBv2, IAM, RDS, SNS, and STS send signed form requests and decode XML responses. RDS exports all 168 operations. A signed local `DescribeDBRecommendations` test decoded both pages. | The [credential service manifest](../../../tools/awsServiceResources/sources/credentials.json) selects three STS operations: `AssumeRole`, `AssumeRoleWithWebIdentity`, and `GetCallerIdentity`. The other eight STS operations are absent. |
 | Protocols and transport | REST XML | Partial | S3, S3 Control, and Route 53 use REST XML. S3 Control's `ListJobs` decoded a live AWS response. | A live Route 53 `ListHostedZones` response failed to decode because the generated decoder requires `Marker` and the response omitted it. |
-| Protocols and transport | EC2 Query and Smithy RPC v2 CBOR | Unavailable | AWS Query is available for services that use the protocol described above. | The Smithy OpenAPI converter has no provider for EC2 Query, so the SDK exports no EC2 client. The shared Nomoss client also has no Smithy RPC v2 CBOR serializer or decoder. |
+| Protocols and transport | EC2 Query | Partial | `@nomoss/aws/ec2` exports VPC lifecycle operations and paginated subnet reads. The VPC lifecycle and subnet reads ran against AWS in `us-east-1`. | The [EC2 manifest](../../../tools/awsServiceResources/sources/ec2.json) lists the available operations. |
+| Protocols and transport | Smithy RPC v2 CBOR | Unavailable | | The SDK has no serializer or decoder for this protocol. |
 | Protocols and transport | S3 Select event stream | Supported | `SelectObjectContent` returns an Effect stream of AWS events. Stopping consumption closes the response. | The SDK reads one response and keeps no position from which to resume after a read failure. |
 | Protocols and transport | Outbound event streams and HTTP/2 | Unavailable | The live SDK layer supplies a Node.js HTTP transport. The shared event reader decodes incoming frames. | The SDK has no outbound event stream encoder and does not configure an HTTP/2 transport for its operations. |
 | Transfers and integrity | S3 object uploads and downloads | Partial | `PutObject` accepts bytes or an Effect stream. `GetObject` returns response headers and a byte stream. Closing the Effect scope releases the response. | A download can retry while opening the response. A read failure after the caller receives the stream ends the download because a fresh request could repeat bytes already read. |

@@ -264,11 +264,19 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         operation: AwsClientModel["operations"][number],
         { protocol }: AwsClientModel["service"],
         schemaNames: Readonly<Record<string, string>>,
+        queryInputs: Readonly<Record<string, string>>,
         withRest: boolean,
         errors: ts.Expression,
       ) => {
         const { output, rest } = operation;
-        const input = access("Schemas", schemaNames[operation.input]);
+        // The operationPlan helper uses the EC2 form input when present.
+        // An XML definition of the same shape can have different names for
+        // its members. See refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst
+        // (ec2QueryName trait).
+        const input = access(
+          "Schemas",
+          queryInputs[operation.input] ?? schemaNames[operation.input],
+        );
 
         const name = Str.uncapitalize(operation.name);
         const contract = `${name}Operation`;
@@ -307,7 +315,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
             return { expression, imports };
           }),
-          Match.when({ protocol: "awsQuery" }, () => ({
+          Match.when({ protocol: Match.is("awsQuery", "ec2Query") }, () => ({
             expression: outputSchema,
             imports: [],
           })),
@@ -336,7 +344,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         );
 
         const requestFields = Match.value(protocol).pipe(
-          Match.when("awsQuery", () => Option.none()),
+          Match.when(Match.is("awsQuery", "ec2Query"), () => Option.none()),
           Match.orElse(() =>
             Option.fromUndefinedOr(rest).pipe(
               Option.map((request) =>
@@ -418,7 +426,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
         return {
           declaration,
-          requiresClient: protocol === "awsQuery",
+          requiresClient: protocol === "awsQuery" || protocol === "ec2Query",
           usesPrefixHeaders,
           imports,
           method,
@@ -430,6 +438,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         { service, operations, errors }: AwsClientModel,
         schemas: {
           readonly names: Readonly<Record<string, string>>;
+          readonly queryInputs: Readonly<Record<string, string>>;
           readonly structsWithRest: Readonly<Record<string, boolean>>;
         },
       ) => {
@@ -478,6 +487,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             operation,
             service,
             schemas.names,
+            schemas.queryInputs,
             schemas.structsWithRest[operation.input],
             factory.createArrayLiteralExpression(
               Arr.map(operation.errors, ({ name }) => access(catalog, name)),
@@ -537,16 +547,31 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             call(access("aws", binder), [identifier(serviceIdentifier)]),
           ),
         );
+
+        // The generated client binds Query operations to the version that
+        // AWS expects in the form. EC2 supplies its protocol explicitly so
+        // the shared codec reads the result directly under the XML root.
+        // See refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst
+        // (Identification for claiming and Response serialization).
         const query = Option.liftPredicate(
           serviceIdentifier,
-          () => protocol === "awsQuery",
+          () => protocol === "awsQuery" || protocol === "ec2Query",
         ).pipe(
           Option.map((service) =>
             constant(
               "queryOperation",
-              call(access(access("aws", "queryCodec"), "operation"), [
-                access(service, "version"),
-              ]),
+              call(
+                access(access("aws", "queryCodec"), "operation"),
+                Arr.appendAll(
+                  [access(service, "version")],
+                  Option.toArray(
+                    Option.liftPredicate(
+                      literal("ec2Query"),
+                      () => protocol === "ec2Query",
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
           Option.toArray,
@@ -608,9 +633,16 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
       };
 
       /**
-       * The defineClientModule method keeps a shared schema in one module even
-       * when an operation uses it for both request and response validation.
-       * The client binds each operation to that declaration by its Effect name.
+       * The defineClientModule method lets the generated client import all
+       * operation schemas from one module. For EC2 Query, the request uses
+       * the binding for the form projection so its field names can differ
+       * from those in the XML response.
+       *
+       * WARNING: Use the bindings returned by Module.addSchemas. A new
+       * binding fact belongs in the existing model reader. Stop before
+       * adding another shape walk or reconstructing bindings from emitted
+       * source. See ../../docs/development/effect-native-development.md
+       * (Change a provider generator).
        *
        * @see Effect Codegen (Module.addSchemas)
        */
@@ -634,15 +666,32 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
 
         const { document, structsWithRest } = schemas;
         const bindings = yield* Effect.try(() =>
-          module.addSchemas(document.roots, {
-            references: document.references,
+          module.addSchemas(document.primary.roots, {
+            references: document.primary.references,
+          }),
+        );
+
+        // The EC2 input bindings use the names returned by Effect's
+        // Module.addSchemas. If a component also has an XML response
+        // definition, the input and response can receive different names in
+        // the emitted module. See node_modules/effect/src/Codegen.ts (addSchemas).
+        const queryInputs = yield* Effect.try(() =>
+          Option.match(document.query, {
+            onNone: () => Record.empty<string, string>(),
+            onSome: ({ roots, references }) =>
+              Record.fromEntries(
+                Array.from(
+                  module.addSchemas(roots, { references }),
+                  ([root, { name }]) => [root, name] as const,
+                ),
+              ),
           }),
         );
 
         // Effect may rename a root to avoid a collision. Each reference
         // in an operation must use the name from Module.addSchemas.
         const roots = yield* Effect.forEach(
-          Record.keys(document.roots),
+          Record.keys(document.primary.roots),
           (root) =>
             Option.fromUndefinedOr(bindings.get(root)).pipe(
               Effect.fromOption(
@@ -658,6 +707,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         const plan = yield* Effect.try(() =>
           operationPlans(serviceName, model, {
             names: Record.fromEntries(roots),
+            queryInputs,
             structsWithRest,
           }),
         );

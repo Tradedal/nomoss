@@ -1,6 +1,5 @@
 import java.util.Optional;
 import java.util.Set;
-import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
 import software.amazon.smithy.jsonschema.Schema;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.OperationIndex;
@@ -9,6 +8,7 @@ import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ShapeType;
 import software.amazon.smithy.model.shapes.StructureShape;
+import software.amazon.smithy.model.traits.Trait;
 import software.amazon.smithy.model.traits.UnitTypeTrait;
 import software.amazon.smithy.model.traits.XmlNameTrait;
 import software.amazon.smithy.openapi.fromsmithy.Context;
@@ -19,14 +19,31 @@ import software.amazon.smithy.openapi.model.RequestBodyObject;
 import software.amazon.smithy.openapi.model.ResponseObject;
 
 /**
- * The AwsQueryOpenApiProtocol class keeps the Smithy member names in the input
- * schema that the generator uses for the public method. For a member with
- * {@code xmlName}, callers use the modeled name and the method sends the name
- * specified by the trait.
+ * The AwsQueryOpenApiProtocol class keeps Smithy member names in the schema
+ * callers use. A generated client can then apply the service's form rules
+ * and send different keys for the same modeled input.
  *
- * @see "AWS Query protocol, Query key resolution"
+ * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Query key resolution)"
+ * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)"
  */
-public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTrait> {
+public final class AwsQueryOpenApiProtocol<P extends Trait> implements OpenApiProtocol<P> {
+  private final Class<P> protocolType;
+  private final boolean describeSimpleForm;
+
+  /**
+   * The AwsQueryOpenApiProtocol constructor accepts the exact trait that
+   * Smithy will match. Enable describeSimpleForm only when the modeled
+   * scalar names can describe the actual request fields. EC2 Query can
+   * rename even a scalar field, so its registration disables this option.
+   *
+   * @see OpenApiProtocol#getProtocolType
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)"
+   */
+  public AwsQueryOpenApiProtocol(Class<P> protocolType, boolean describeSimpleForm) {
+    this.protocolType = protocolType;
+    this.describeSimpleForm = describeSimpleForm;
+  }
+
   /**
    * The FORM_PROPERTY_TYPES set covers values the converter can describe
    * with their original scalar schema. Other Query values can require a
@@ -42,18 +59,37 @@ public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTr
       ShapeType.LONG,
       ShapeType.INT_ENUM);
 
+  /**
+   * The getProtocolType method supplies the trait class Smithy compares
+   * against the service protocol. A match requires the exact trait class.
+   *
+   * @see OpenApiProtocol#getProtocolType
+   */
   @Override
-  public Class<AwsQueryTrait> getProtocolType() {
-    return AwsQueryTrait.class;
+  public Class<P> getProtocolType() {
+    return protocolType;
   }
 
+  /**
+   * The getOperationMethod method gives the converter a POST binding even
+   * when the Query operation has no HTTP trait. The form body identifies
+   * the operation by its Action value.
+   *
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-query-serialization.rst.template (Request serialization)"
+   */
   @Override
-  public String getOperationMethod(Context<AwsQueryTrait> context, OperationShape operation) {
+  public String getOperationMethod(Context<P> context, OperationShape operation) {
     return "POST";
   }
 
+  /**
+   * The getOperationUri method supplies the shared service root. A client
+   * sends each action to that path even when the operation has no URI trait.
+   *
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-query-serialization.rst.template (Request serialization)"
+   */
   @Override
-  public String getOperationUri(Context<AwsQueryTrait> context, OperationShape operation) {
+  public String getOperationUri(Context<P> context, OperationShape operation) {
     return "/";
   }
 
@@ -64,11 +100,12 @@ public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTr
    * no value.
    *
    * @see OpenApiProtocol#createOperation
-   * @see "AWS Query protocol, Response serialization"
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst (Response serialization)"
+   * @see "refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Response serialization)"
    */
   @Override
   public Optional<Operation> createOperation(
-      Context<AwsQueryTrait> context, OperationShape operation) {
+      Context<P> context, OperationShape operation) {
     Model model = context.getModel();
     StructureShape input = model.expectShape(operation.getInputShape(), StructureShape.class);
     var output = operation.getOutputShape();
@@ -78,7 +115,7 @@ public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTr
             .map(error -> context.createRef(error).toNode())
             .collect(ArrayNode.collect());
 
-    var success = ResponseObject.builder().description("Successful AWS Query response");
+    var success = ResponseObject.builder().description("Successful Query response");
 
     Optional.of(output)
         .filter(id -> !id.equals(UnitTypeTrait.UNIT))
@@ -94,7 +131,9 @@ public final class AwsQueryOpenApiProtocol implements OpenApiProtocol<AwsQueryTr
             .putExtension("x-aws-input", inputSchema.toNode())
             .putExtension("x-aws-errors", errors);
 
-    formBody(model, input, inputSchema).ifPresent(projected::requestBody);
+    if (describeSimpleForm) {
+      formBody(model, input, inputSchema).ifPresent(projected::requestBody);
+    }
 
     return Optional.of(Operation.create(
         getOperationMethod(context, operation), getOperationUri(context, operation), projected));

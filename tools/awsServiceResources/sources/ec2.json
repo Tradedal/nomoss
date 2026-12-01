@@ -3,6 +3,19 @@
     "specification": "refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "2a61258f48c9769ccd24ad8d0a439593334fbafcf2a82d49677d72a04747f85e",
-    "serviceId": "com.amazonaws.ec2#AmazonEC2"
+    "serviceId": "com.amazonaws.ec2#AmazonEC2",
+    "operations": [
+      "CreateTags",
+      "CreateVpc",
+      "DeleteTags",
+      "DeleteVpc",
+      "DescribeNetworkAcls",
+      "DescribeSecurityGroups",
+      "DescribeSubnets",
+      "DescribeVpcAttribute",
+      "DescribeVpcs",
+      "ModifyVpcAttribute",
+      "ModifyVpcTenancy"
+    ]
   }
 }

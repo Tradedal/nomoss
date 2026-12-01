@@ -162,12 +162,17 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
             }),
           ).pipe(Effect.when(Effect.succeed(requestMediaTypes.length > 1)));
 
+          // The Query request contract uses the modeled input that the
+          // converter preserves in x-aws-input. OpenAPI form properties
+          // cannot express EC2's numbered keys for nested filters. See
+          // refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst
+          // (Lists).
           const contract = Match.value(document["x-aws-service"]).pipe(
             Match.when({ protocol: "restXml" }, () => ({
               _tag: "RestXml",
               ...declaration.extensions,
             })),
-            Match.when({ protocol: "awsQuery" }, () => ({
+            Match.when({ protocol: Match.is("awsQuery", "ec2Query") }, () => ({
               _tag: "Query",
               ...declaration.extensions,
             })),

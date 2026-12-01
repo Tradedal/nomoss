@@ -45,6 +45,21 @@ const RestXmlError = Schema.Struct({
  */
 const WrappedRestXmlError = Schema.Struct({ ErrorResponse: RestXmlError });
 
+/**
+ * The Ec2QueryError schema keeps the outer RequestID with the rejection.
+ * An error such as InvalidVpcID.NotFound can identify a missing VPC even
+ * when the operation's Smithy model declares no error for that code.
+ *
+ * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Operation error serialization)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (ArrayEnsure)
+ */
+const Ec2QueryError = Schema.Struct({
+  Response: Schema.Struct({
+    Errors: Schema.Struct({ Error: Schema.ArrayEnsure(Schema.JsonObject) }),
+    RequestID: Schema.optionalKey(Schema.String),
+  }),
+});
+
 const readJsonError = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.JsonObject),
 );
@@ -53,6 +68,9 @@ const readRestXmlError = Schema.decodeUnknownOption(
 );
 const readWrappedRestXmlError = Schema.decodeUnknownOption(
   AwsXmlDocument.pipe(Schema.decodeTo(WrappedRestXmlError)),
+);
+const readEc2QueryError = Schema.decodeUnknownOption(
+  AwsXmlDocument.pipe(Schema.decodeTo(Ec2QueryError)),
 );
 
 /**
@@ -114,9 +132,14 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
       };
 
       /**
-       * The decodeErrorDocument method selects the decoder from the service
-       * protocol. Empty or malformed documents leave the response status
-       * and headers available for classification.
+       * The decodeErrorDocument helper gives error classification the AWS
+       * fields and any request ID carried by the XML envelope. For EC2,
+       * the first Error supplies the rejection and the outer RequestID
+       * identifies the call. If the body cannot be decoded, classification
+       * can still use the HTTP status and headers.
+       *
+       * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Operation error serialization)
+       * @see ../../../../refs/distilled/packages/aws/src/protocols/ec2-query.ts (deserializeError)
        */
       const decodeErrorDocument = (
         service: AwsServiceDefinition,
@@ -125,6 +148,15 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
         Match.value(service.protocol).pipe(
           Match.when(Match.is("restXml", "awsQuery"), () =>
             decodeRestXmlErrorDocument(service, text),
+          ),
+          Match.when("ec2Query", () =>
+            Option.match(readEc2QueryError(text), {
+              onNone: () => ({ fields: {} }),
+              onSome: ({ Response: { Errors, RequestID: requestId } }) => ({
+                fields: Option.getOrElse(Arr.head(Errors.Error), () => ({})),
+                requestId,
+              }),
+            }),
           ),
           Match.orElse(() => ({
             fields: Option.getOrElse(readJsonError(text), () => ({})),
@@ -201,10 +233,14 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
             Option.map(([code]) => code),
           );
 
-          // REST XML uses the document's Code element when it identifies a
-          // modeled error. See AWS REST XML, "Error response serialization".
+          // The AWS error code lets callers distinguish failures with the
+          // same HTTP status, such as InvalidVpcID.NotFound. For EC2 it comes
+          // from the Code element. See refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst
+          // (Operation error serialization).
           const code = Match.value(service.protocol).pipe(
-            Match.when(Match.is("restXml", "awsQuery"), () => field("Code")),
+            Match.when(Match.is("restXml", "awsQuery", "ec2Query"), () =>
+              field("Code"),
+            ),
             Match.orElse(() =>
               Option.firstSomeOf([
                 header("x-amzn-errortype"),
