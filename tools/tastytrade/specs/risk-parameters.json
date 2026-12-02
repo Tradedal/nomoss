@@ -1,0 +1,928 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Risk Parameters",
+    "version": "3.72.1",
+    "description": "tastytrade Risk Parameters API.",
+    "contact": {
+      "name": "tastytrade API support",
+      "email": "api.support@tastytrade.com",
+      "url": "https://developer.tastytrade.com"
+    }
+  },
+  "tags": [
+    {
+      "name": "accounts"
+    }
+  ],
+  "paths": {
+    "/accounts/{account_number}/expected-price-ranges/equity/{underlying_symbol}/effective": {
+      "get": {
+        "description": "Get effective expected price range for account and equity underlying",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "5WX01234"
+          },
+          {
+            "in": "path",
+            "name": "underlying_symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get effective expected price range for account and equity underlying",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ExpectedPriceRange"
+                    },
+                    "context": {
+                      "type": "string",
+                      "example": "/accounts/{account_number}/expected-price-ranges/equity/{underlying_symbol}/effective"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "context"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "accounts"
+        ],
+        "operationId": "getAccountsAccountNumberExpectedPriceRangesEquityUnderlyingSymbolEffective",
+        "x-tt-class": "read",
+        "x-money-moving": false,
+        "x-idempotent": true,
+        "x-rate-limit-bucket": "read"
+      }
+    },
+    "/accounts/{account_number}/expected-price-ranges/future/{underlying_symbol}/effective": {
+      "get": {
+        "description": "Get effective expected price range for account and future underlying",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "5WX01234"
+          },
+          {
+            "in": "path",
+            "name": "underlying_symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get effective expected price range for account and future underlying",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ExpectedPriceRange"
+                    },
+                    "context": {
+                      "type": "string",
+                      "example": "/accounts/{account_number}/expected-price-ranges/future/{underlying_symbol}/effective"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "context"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "accounts"
+        ],
+        "operationId": "getAccountsAccountNumberExpectedPriceRangesFutureUnderlyingSymbolEffective",
+        "x-tt-class": "read",
+        "x-money-moving": false,
+        "x-idempotent": true,
+        "x-rate-limit-bucket": "read"
+      }
+    },
+    "/accounts/{account_number}/margin-requirements/{underlying_symbol}/effective": {
+      "get": {
+        "description": "Returns the margin requirements in effect for a single underlying symbol on the given account.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "5WX01234"
+          },
+          {
+            "in": "path",
+            "name": "underlying_symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The effective margin requirement rates for the underlying on this account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MarginRequirement"
+                    },
+                    "context": {
+                      "type": "string",
+                      "example": "/accounts/{account_number}/margin-requirements/{underlying_symbol}/effective"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "context"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token. Tokens last 15 minutes and must be sent on every request. Note: a missing or malformed `User-Agent` header also produces a 401, but it is returned as an HTML error page from the proxy layer rather than this JSON error body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "unauthorized",
+                      "message": "No valid access token was provided; access tokens expire after 15 minutes."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but the token's scope or the account authority does not permit reading this account's margin requirements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "not_permitted",
+                      "message": "User not permitted access"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No account exists for the supplied `account_number`, or no effective margin requirement exists for the given `underlying_symbol`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Back off exponentially and reduce the request rate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "accounts"
+        ],
+        "operationId": "getAccountsAccountNumberMarginRequirementsUnderlyingSymbolEffective",
+        "x-tt-class": "read",
+        "x-money-moving": false,
+        "x-idempotent": true,
+        "x-rate-limit-bucket": "read",
+        "summary": "Get Effective Margin Requirements"
+      }
+    },
+    "/accounts/{account_number}/position-limit": {
+      "get": {
+        "description": "Returns the position and order size limits configured for an account, broken out by instrument type (equities, equity options, futures, and future options). Use this to validate order and position sizing before submitting orders.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "account_number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "5WX01234"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The account's position and order size limits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PositionLimit"
+                    },
+                    "context": {
+                      "type": "string",
+                      "example": "/accounts/{account_number}/position-limit"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "context"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or expired access token. Tokens last 15 minutes and must be sent on every request. Note: a missing or malformed `User-Agent` header also produces a 401, but it is returned as an HTML error page from the proxy layer rather than this JSON error body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "unauthorized",
+                      "message": "No valid access token was provided; access tokens expire after 15 minutes."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but the token's scope or the account authority does not permit reading this account's position limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "not_permitted",
+                      "message": "User not permitted access"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No account exists for the supplied `account_number`, or it is not visible under the authenticated customer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Back off exponentially and reduce the request rate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "accounts"
+        ],
+        "operationId": "getAccountsAccountNumberPositionLimit",
+        "x-tt-class": "read",
+        "x-money-moving": false,
+        "x-idempotent": true,
+        "x-rate-limit-bucket": "read",
+        "summary": "Get Account Position Limit"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.cert.tastyworks.com",
+      "description": "Sandbox"
+    },
+    {
+      "url": "https://api.tastyworks.com",
+      "description": "Production"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "PositionLimit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Unique identifier for this position-limit record.",
+            "type": "integer",
+            "format": "int32",
+            "example": 12345
+          },
+          "account-number": {
+            "description": "The account these limits apply to.",
+            "type": "string",
+            "example": "5WX01234"
+          },
+          "equity-option-order-size": {
+            "description": "Maximum number of contracts allowed on a single equity option order.",
+            "type": "integer",
+            "format": "int32",
+            "example": 2500
+          },
+          "equity-order-size": {
+            "description": "Maximum number of shares allowed on a single equity order.",
+            "type": "integer",
+            "format": "int32",
+            "example": 10000
+          },
+          "event-contract-daily-notional-limit": {
+            "description": "",
+            "type": "integer",
+            "format": "int32"
+          },
+          "event-contract-daily-notional-warning-threshold": {
+            "description": "",
+            "type": "integer",
+            "format": "int32"
+          },
+          "event-contract-notional-order-limit": {
+            "description": "",
+            "type": "integer",
+            "format": "int32"
+          },
+          "future-option-order-size": {
+            "description": "Maximum number of contracts allowed on a single future option order.",
+            "type": "integer",
+            "format": "int32",
+            "example": 100
+          },
+          "future-order-size": {
+            "description": "Maximum number of contracts allowed on a single futures order.",
+            "type": "integer",
+            "format": "int32",
+            "example": 100
+          },
+          "underlying-opening-order-limit": {
+            "description": "Maximum opening order size permitted per underlying.",
+            "type": "integer",
+            "format": "int32",
+            "example": 5000
+          },
+          "equity-option-position-size": {
+            "description": "Maximum aggregate equity option position size, in contracts.",
+            "type": "integer",
+            "format": "int32",
+            "example": 10000
+          },
+          "equity-position-size": {
+            "description": "Maximum aggregate equity position size, in shares.",
+            "type": "integer",
+            "format": "int32",
+            "example": 50000
+          },
+          "event-contract-total-notional-position-value": {
+            "description": "",
+            "type": "integer",
+            "format": "int32"
+          },
+          "future-option-position-size": {
+            "description": "Maximum aggregate future option position size, in contracts.",
+            "type": "integer",
+            "format": "int32",
+            "example": 500
+          },
+          "future-position-size": {
+            "description": "Maximum aggregate futures position size, in contracts.",
+            "type": "integer",
+            "format": "int32",
+            "example": 500
+          }
+        },
+        "description": "The maximum order and position sizes permitted for an account, broken out by instrument type."
+      },
+      "ExpectedPriceRange": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "",
+            "type": "integer",
+            "format": "int32"
+          },
+          "account-number": {
+            "description": "",
+            "type": "string"
+          },
+          "clearing-identifier": {
+            "description": "",
+            "type": "string"
+          },
+          "down-percent": {
+            "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "down-percent-override": {
+            "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "enabled": {
+            "description": "",
+            "type": "boolean"
+          },
+          "hard-to-borrow-multiplier": {
+            "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "is-deleted": {
+            "description": "",
+            "type": "boolean"
+          },
+          "underlying-instrument-type": {
+            "description": "",
+            "type": "string"
+          },
+          "underlying-symbol": {
+            "description": "",
+            "type": "string"
+          },
+          "up-percent": {
+            "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "up-percent-override": {
+            "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          }
+        },
+        "description": "ExpectedPriceRange model"
+      },
+      "MarginRequirement": {
+        "type": "object",
+        "properties": {
+          "long-equity-initial": {
+            "description": "Initial margin rate charged on long equity positions in this underlying, as a decimal rate of market value (the Reg T standard is `0.50`; higher-risk symbols carry higher rates). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "long-equity-maintenance": {
+            "description": "Maintenance margin rate charged on long equity positions in this underlying (standard `0.25`). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "naked-option-floor": {
+            "description": "Absolute per-contract dollar floor for naked (uncovered) option requirements; for puts the floor is capped at the cash-secured requirement. The naked requirement charged is the greatest of the standard, minimum, and floor calculations. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "naked-option-minimum": {
+            "description": "Rate used in the alternative minimum naked (uncovered) option calculation: rate × underlying price for calls, or rate × strike price for puts, plus the option premium, per contract. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "naked-option-standard": {
+            "description": "Rate used in the standard naked (uncovered) option calculation: rate × underlying price, minus the out-of-the-money amount, plus the option premium, per contract. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "short-equity-initial": {
+            "description": "Initial margin rate charged on short equity positions in this underlying (standard `0.50`). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "short-equity-maintenance": {
+            "description": "Maintenance margin rate charged on short equity positions in this underlying (standard `0.30`). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "underlying-symbol": {
+            "description": "The underlying symbol these requirements apply to.",
+            "type": "string",
+            "example": "AAPL"
+          },
+          "clearing-identifier": {
+            "description": "Clearing-firm identifier associated with the underlying, when present.",
+            "type": "string"
+          },
+          "is-deleted": {
+            "description": "Whether this margin requirement record has been soft-deleted and is no longer active.",
+            "type": "boolean",
+            "example": false
+          }
+        },
+        "description": "The effective margin requirement rates for a single underlying symbol."
+      },
+      "MarginRequirementsGlobalConfiguration": {
+        "description": "Publicly accessible, read-only global margin configuration values.",
+        "properties": {
+          "risk-free-rate": {
+            "description": "The risk-free interest rate."
+          }
+        }
+      },
+      "Row": {
+        "description": "A single raw row from an exchange-published SPAN risk file. SPAN is the risk-array methodology used to compute futures and future-option margin.",
+        "properties": {
+          "file-date": {
+            "description": "The date of the SPAN file this row was sourced from.",
+            "example": "2026-06-08"
+          },
+          "row-index": {
+            "description": "Zero-based position of this row within the SPAN file.",
+            "example": 0
+          },
+          "exchange": {
+            "description": "The exchange that published the SPAN file (`CME` or `CFE`).",
+            "example": "CME"
+          },
+          "row-data": {
+            "description": "The raw, unparsed content of the SPAN file row.",
+            "example": "0CME 20260608"
+          }
+        }
+      }
+    }
+  },
+  "x-tastytrade-service": {
+    "serviceName": "margin-rates-api",
+    "group": "risk-parameters",
+    "title": "Risk Parameters"
+  }
+}

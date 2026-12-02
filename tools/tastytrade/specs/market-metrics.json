@@ -1,0 +1,1433 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Market Metrics",
+    "version": "1.9.1",
+    "description": "tastytrade Market Metrics API.",
+    "contact": {
+      "name": "tastytrade API support",
+      "email": "api.support@tastytrade.com",
+      "url": "https://developer.tastytrade.com"
+    }
+  },
+  "paths": {
+    "/market-metrics": {
+      "get": {
+        "description": "Returns volatility and liquidity metrics for one or more underlyings in a single read-only request. Pass a comma-separated `symbols` query list (e.g. `?symbols=AAPL,FB,BRK%2FB`); each underlying is returned as a `MarketMetricInfo` object including IV index, IV rank/percentile, liquidity ratings, and per-expiration option implied volatilities. This is a snapshot endpoint.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "symbols",
+            "description": "Comma separated list of symbols i.e. ?symbols=AAPL,FB,BRK%2FB",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "AAPL,FB,BRK/B"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An array of volatility and liquidity metrics, one entry per requested symbol.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/MarketMetricInfo"
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ]
+                    },
+                    "context": {
+                      "type": "string",
+                      "example": "/market-metrics"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "description": "Paging metadata, present on paginated list responses.",
+                      "properties": {
+                        "per-page": {
+                          "type": "integer"
+                        },
+                        "page-offset": {
+                          "type": "integer"
+                        },
+                        "item-offset": {
+                          "type": "integer"
+                        },
+                        "total-items": {
+                          "type": "integer"
+                        },
+                        "total-pages": {
+                          "type": "integer"
+                        },
+                        "current-item-count": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "context"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid `Authorization` bearer token (tokens expire after 15 minutes), or a missing/malformed `User-Agent` header. Send `Authorization: Bearer <token>` and a `User-Agent` like `my-app/1.0`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "unauthorized",
+                      "message": "No valid access token was provided; access tokens expire after 15 minutes."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not authorized to access this resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "not_permitted",
+                      "message": "User not permitted access"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable content — the request was invalid for this endpoint; the reason is returned in `error.message`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "preflight_check_failure",
+                      "message": "One or more preflight checks failed",
+                      "errors": [
+                        {
+                          "code": "preflight_check_failure",
+                          "message": "A specific validation failed for this order."
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rate exceeded reasonable thresholds. Back off exponentially and retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getMarketMetricsIndex",
+        "tags": [
+          "market-metrics"
+        ],
+        "x-tt-class": "read",
+        "x-money-moving": false,
+        "x-idempotent": true,
+        "x-rate-limit-bucket": "read",
+        "summary": "Get Market Metrics By Symbols"
+      }
+    },
+    "/market-metrics/historic-corporate-events/dividends/{symbol}": {
+      "get": {
+        "description": "Returns the historical dividend schedule for a single underlying identified by the `symbol` path parameter. Each entry reports the date the dividend occurred and the per-share amount, useful for reconciling payouts or estimating yield.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "symbol",
+            "description": "Symbol to get dividends data for",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "AAPL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An array of historical dividend records for the requested symbol.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/DividendInfo"
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ]
+                    },
+                    "context": {
+                      "type": "string",
+                      "example": "/market-metrics/historic-corporate-events/dividends/{symbol}"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "description": "Paging metadata, present on paginated list responses.",
+                      "properties": {
+                        "per-page": {
+                          "type": "integer"
+                        },
+                        "page-offset": {
+                          "type": "integer"
+                        },
+                        "item-offset": {
+                          "type": "integer"
+                        },
+                        "total-items": {
+                          "type": "integer"
+                        },
+                        "total-pages": {
+                          "type": "integer"
+                        },
+                        "current-item-count": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "context"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid `Authorization` bearer token (tokens expire after 15 minutes), or a missing/malformed `User-Agent` header. Send `Authorization: Bearer <token>` and a `User-Agent` like `my-app/1.0`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "unauthorized",
+                      "message": "No valid access token was provided; access tokens expire after 15 minutes."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not authorized to access this resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "not_permitted",
+                      "message": "User not permitted access"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rate exceeded reasonable thresholds. Back off exponentially and retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getMarketMetricsDividendsSymbol",
+        "tags": [
+          "market-metrics"
+        ],
+        "x-tt-class": "read",
+        "x-money-moving": false,
+        "x-idempotent": true,
+        "x-rate-limit-bucket": "read",
+        "summary": "Get Historical Dividends"
+      }
+    },
+    "/market-metrics/historic-corporate-events/earnings-reports/{symbol}": {
+      "get": {
+        "description": "Returns historical earnings announcements for a single underlying identified by the `symbol` path parameter. Use the required `start-date` query parameter to bound the window from that date until now, and the optional `end-date` to cap the upper bound. Each entry reports the announcement date and reported earnings per share.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "symbol",
+            "description": "Symbol to get earnings data for",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "AAPL"
+          },
+          {
+            "in": "query",
+            "name": "start-date",
+            "description": "Limits earnings data from start-date until now",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2024-01-15"
+          },
+          {
+            "in": "query",
+            "name": "end-date",
+            "description": "Limits earnings data from start-date until end-date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2024-01-15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An array of historical earnings records for the requested symbol within the requested date window.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EarningsInfo"
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ]
+                    },
+                    "context": {
+                      "type": "string",
+                      "example": "/market-metrics/historic-corporate-events/earnings-reports/{symbol}"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "description": "Paging metadata, present on paginated list responses.",
+                      "properties": {
+                        "per-page": {
+                          "type": "integer"
+                        },
+                        "page-offset": {
+                          "type": "integer"
+                        },
+                        "item-offset": {
+                          "type": "integer"
+                        },
+                        "total-items": {
+                          "type": "integer"
+                        },
+                        "total-pages": {
+                          "type": "integer"
+                        },
+                        "current-item-count": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "context"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid `Authorization` bearer token (tokens expire after 15 minutes), or a missing/malformed `User-Agent` header. Send `Authorization: Bearer <token>` and a `User-Agent` like `my-app/1.0`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "unauthorized",
+                      "message": "No valid access token was provided; access tokens expire after 15 minutes."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not authorized to access this resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "not_permitted",
+                      "message": "User not permitted access"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable content — the request was invalid for this endpoint. Dates must be ISO-8601 (`YYYY-MM-DD`); the reason is returned in `error.message`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "preflight_check_failure",
+                      "message": "One or more preflight checks failed",
+                      "errors": [
+                        {
+                          "code": "preflight_check_failure",
+                          "message": "A specific validation failed for this order."
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rate exceeded reasonable thresholds. Back off exponentially and retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getMarketMetricsEarningsSymbol",
+        "tags": [
+          "market-metrics"
+        ],
+        "x-tt-class": "read",
+        "x-money-moving": false,
+        "x-idempotent": true,
+        "x-rate-limit-bucket": "read",
+        "summary": "Get Historical Earnings Reports"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.cert.tastyworks.com",
+      "description": "Sandbox"
+    },
+    {
+      "url": "https://api.tastyworks.com",
+      "description": "Production"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "DividendInfo": {
+        "type": "object",
+        "properties": {
+          "occurred-date": {
+            "description": "The date the dividend occurred, in ISO-8601 (`YYYY-MM-DD`) format.",
+            "type": "string",
+            "format": "date",
+            "example": "2025-02-10"
+          },
+          "amount": {
+            "description": "The dividend amount paid per share. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal",
+            "example": "0.25"
+          }
+        },
+        "description": "A single historical dividend record for an underlying — the date the dividend occurred and the per-share amount. Returned as an array by `GET /market-metrics/historic-corporate-events/dividends/{symbol}`."
+      },
+      "EarningsInfo": {
+        "type": "object",
+        "properties": {
+          "occurred-date": {
+            "description": "The date of the earnings announcement, in ISO-8601 (`YYYY-MM-DD`) format.",
+            "type": "string",
+            "format": "date",
+            "example": "2025-01-30"
+          },
+          "eps": {
+            "description": "The reported earnings per share for the announcement. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal",
+            "example": "2.40"
+          }
+        },
+        "description": "A single historical earnings record for an underlying — the announcement date and reported earnings per share. Returned as an array by `GET /market-metrics/historic-corporate-events/earnings-reports/{symbol}`."
+      },
+      "MarketMetricInfo": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "description": "The underlying symbol these metrics describe, in tastytrade symbology.",
+            "type": "string",
+            "example": "AAPL"
+          },
+          "implied-volatility-index": {
+            "description": "The implied-volatility index of the underlying, as a decimal (0.3125 is 31.25%). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal",
+            "example": "0.3125"
+          },
+          "implied-volatility-index-5-day-change": {
+            "description": "The 5-day change of the underlying's implied-volatility index, as a signed decimal difference (negative when the index fell). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal",
+            "example": "-0.0182"
+          },
+          "implied-volatility-percentile": {
+            "description": "The implied-volatility percentile of the underlying, as a decimal. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal",
+            "example": "0.5210"
+          },
+          "liquidity-rank": {
+            "description": "The underlying's average `liquidity-value` divided by the `liquidity-value` of SPY, as a decimal. It is a ratio to that basis symbol and is not capped at 1. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal",
+            "example": "0.8123"
+          },
+          "liquidity-rating": {
+            "description": "The liquidity rating of the underlying, an integer from 1 to 4 where a higher number means more liquid. It is derived from `liquidity-rank`: below 0.0001 is 1, below 0.005 is 2, below 0.05 is 3, and anything higher is 4.",
+            "type": "integer",
+            "format": "int32",
+            "example": 4
+          },
+          "option-expiration-implied-volatilities": {
+            "description": "Per-expiration implied-volatility data for the underlying's option chain, one entry per expiration date.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "expiration-date": {
+                  "description": "Option expiration date, in ISO-8601 (`YYYY-MM-DD`) format.",
+                  "type": "string",
+                  "format": "date",
+                  "example": "2025-02-14"
+                },
+                "settlement-type": {
+                  "description": "`AM` or `PM` settlement.",
+                  "type": "string",
+                  "example": "PM"
+                },
+                "option-chain-type": {
+                  "description": "Option chain type: `Standard`, or a non-standard chain code such as `1` to `9`.",
+                  "type": "string",
+                  "example": "Standard"
+                },
+                "implied-volatility": {
+                  "description": "Implied volatility of the option expiration, as a decimal. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+                  "type": "string",
+                  "format": "decimal",
+                  "example": "0.3011"
+                },
+                "option-root-symbol": {
+                  "type": "string",
+                  "description": "Futures option series root (e.g. `EX3`), which tells apart futures series that share an expiration date and settlement type. Omitted for equities.",
+                  "example": "EX3"
+                }
+              }
+            }
+          },
+          "implied-volatility-index-15-day": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The 15-day implied-volatility index of the underlying, as a decimal. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "0.2980"
+          },
+          "implied-volatility-index-rank": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The implied-volatility rank of the underlying, as a decimal. When `implied-volatility-index-rank-source` is `tos` this equals `tos-implied-volatility-index-rank`; otherwise it is the rank tastytrade calculated (also returned as `tw-implied-volatility-index-rank`). Replaces the older `implied-volatility-rank` name, which the service never returns. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "0.4567"
+          },
+          "tos-implied-volatility-index-rank": {
+            "type": "string",
+            "format": "decimal",
+            "description": "An externally supplied implied-volatility rank, as a decimal. It is the value `implied-volatility-index-rank` carries when `implied-volatility-index-rank-source` is `tos`. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "0.4567"
+          },
+          "tw-implied-volatility-index-rank": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The implied-volatility rank calculated by tastytrade, as a decimal. Unlike `implied-volatility-index-rank`, it is not replaced by the `tos-` value. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "0.4021"
+          },
+          "tos-implied-volatility-index-rank-updated-at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When `tos-implied-volatility-index-rank` was last updated, in ISO-8601 format.",
+            "example": "2025-02-10T15:36:32.792Z"
+          },
+          "implied-volatility-index-rank-source": {
+            "type": "string",
+            "description": "Where `implied-volatility-index-rank` came from. The value `tos` means it was taken from `tos-implied-volatility-index-rank`.",
+            "example": "tos"
+          },
+          "implied-volatility-updated-at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the implied-volatility figures were last updated, in ISO-8601 format.",
+            "example": "2025-02-10T14:48:43.831Z"
+          },
+          "liquidity-value": {
+            "type": "string",
+            "format": "decimal",
+            "description": "A measure of the underlying's liquidity. Replaces the older `liquidity` name, which the service never returns. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "12345.67"
+          },
+          "created-at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the metrics record was created, in ISO-8601 format.",
+            "example": "2025-01-20T18:02:42.831Z"
+          },
+          "updated-at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the metrics record was last updated, in ISO-8601 format.",
+            "example": "2025-02-10T15:36:32.971Z"
+          },
+          "liquidity-running-state": {
+            "type": "object",
+            "description": "Running total of the underlying's `liquidity-value` readings since `started-at`. `sum` divided by `count` is the average that `liquidity-rank` uses; the service resets the state to zero when it recomputes the rank and rating.",
+            "properties": {
+              "sum": {
+                "type": "string",
+                "format": "decimal",
+                "description": "Sum of the `liquidity-value` readings recorded since `started-at`. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+                "example": "234567.73"
+              },
+              "count": {
+                "type": "integer",
+                "description": "Number of readings in `sum`. Always present, `0` when none have been recorded.",
+                "example": 19
+              },
+              "started-at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the current accumulation started, in ISO-8601 format.",
+                "example": "2025-02-03T10:00:17.388Z"
+              },
+              "updated-at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When a reading was last added, in ISO-8601 format.",
+                "example": "2025-02-10T14:48:43.831Z"
+              }
+            }
+          },
+          "beta": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The underlying's beta. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "1.2544"
+          },
+          "beta-updated-at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When `beta` was last updated, in ISO-8601 format.",
+            "example": "2025-02-04T17:00:47.320Z"
+          },
+          "corr-spy-3month": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The underlying's 3-month correlation to SPY. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "0.55"
+          },
+          "dividend-rate-per-share": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The dividend rate per share. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "0.25"
+          },
+          "annual-dividend-per-share": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The annual dividend per share. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "1.00"
+          },
+          "dividend-yield": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The dividend yield, as a decimal (0.0045 is 0.45%). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "0.0045"
+          },
+          "dividend-ex-date": {
+            "type": "string",
+            "format": "date",
+            "description": "The dividend ex-date, in ISO-8601 (`YYYY-MM-DD`) format.",
+            "example": "2025-02-10"
+          },
+          "dividend-next-date": {
+            "type": "string",
+            "format": "date",
+            "description": "The next dividend date, in ISO-8601 (`YYYY-MM-DD`) format.",
+            "example": "2025-05-12"
+          },
+          "dividend-pay-date": {
+            "type": "string",
+            "format": "date",
+            "description": "The dividend pay date, in ISO-8601 (`YYYY-MM-DD`) format.",
+            "example": "2025-02-13"
+          },
+          "dividend-updated-at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the dividend fields were last updated, in ISO-8601 format.",
+            "example": "2025-02-10T09:00:00.000Z"
+          },
+          "earnings": {
+            "type": "object",
+            "description": "The underlying's next or most recent earnings report.",
+            "properties": {
+              "visible": {
+                "type": "boolean",
+                "description": "Whether the earnings data is visible. Always present inside `earnings`.",
+                "example": true
+              },
+              "expected-report-date": {
+                "type": "string",
+                "format": "date",
+                "description": "The expected earnings report date, in ISO-8601 (`YYYY-MM-DD`) format.",
+                "example": "2025-04-24"
+              },
+              "estimated": {
+                "type": "boolean",
+                "description": "Whether the report date is an estimate. Always present inside `earnings`.",
+                "example": false
+              },
+              "time-of-day": {
+                "type": "string",
+                "description": "When in the trading day the report is released: `BTO` (before the open), `DMT` (during market time) or `AMC` (after market close).",
+                "example": "AMC"
+              },
+              "late-flag": {
+                "type": "integer",
+                "description": "Late-report indicator, as an integer. Always present inside `earnings`.",
+                "example": 0
+              },
+              "quarter-end-date": {
+                "type": "string",
+                "format": "date",
+                "description": "The end date of the reported quarter, in ISO-8601 (`YYYY-MM-DD`) format.",
+                "example": "2025-03-29"
+              },
+              "actual-eps": {
+                "type": "string",
+                "format": "decimal",
+                "description": "The reported earnings per share. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+                "example": "1.64"
+              },
+              "consensus-estimate": {
+                "type": "string",
+                "format": "decimal",
+                "description": "The consensus earnings-per-share estimate. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+                "example": "1.60"
+              },
+              "updated-at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the earnings data was last updated, in ISO-8601 format.",
+                "example": "2025-01-30T13:00:16.249Z"
+              }
+            }
+          },
+          "listed-market": {
+            "type": "string",
+            "description": "A market code for where the underlying is listed.",
+            "example": "XNAS"
+          },
+          "lendability": {
+            "type": "string",
+            "description": "The borrow status of the underlying: `Easy To Borrow`, `Locate Required` or `Preborrow`.",
+            "example": "Easy To Borrow"
+          },
+          "borrow-rate": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The borrow rate, as a percentage (0.25 is 0.25%). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "0.25"
+          },
+          "market-cap": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The underlying's market capitalization, as an integer in whole units (for example `2000000000000` for two trillion). Always present: `0` means no market capitalization has been recorded for the underlying.",
+            "example": 3400000000000
+          },
+          "implied-volatility-30-day": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The 30-day implied volatility, as a percentage (31.40 is 31.40%). Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "31.40"
+          },
+          "historical-volatility-30-day": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The 30-day historical volatility, as a percentage. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "24.17"
+          },
+          "historical-volatility-60-day": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The 60-day historical volatility, as a percentage. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "26.82"
+          },
+          "historical-volatility-90-day": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The 90-day historical volatility, as a percentage. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "27.08"
+          },
+          "iv-hv-30-day-difference": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The 30-day implied volatility minus the 30-day historical volatility, as a percentage-point difference. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "7.23"
+          },
+          "price-earnings-ratio": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The price-to-earnings ratio. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "34.20"
+          },
+          "earnings-per-share": {
+            "type": "string",
+            "format": "decimal",
+            "description": "The underlying's earnings per share. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "example": "6.43"
+          },
+          "sector": {
+            "type": "string",
+            "description": "The underlying's sector classification.",
+            "example": "Technology"
+          },
+          "industry": {
+            "type": "string",
+            "description": "The underlying's industry classification.",
+            "example": "Consumer Electronics"
+          }
+        },
+        "description": "Volatility and liquidity metrics for a single underlying, including the underlying's implied-volatility index and rank/percentile, liquidity measures, per-expiration option implied volatilities, and beta, dividend, earnings and fundamentals data. Returned by `GET /market-metrics`. Decimal values are JSON strings. Fields described as a decimal carry a percentage divided by 100 (`0.3125` is 31.25%) and are not limited to the 0-1 range; fields described as a percentage carry the percent number itself (`6.14` is 6.14%). A field the service has no value for is normally omitted rather than sent as `null`, but a few are always written even with no data: `market-cap` (`0` when none is recorded), `liquidity-running-state.count`, and `earnings.visible`, `earnings.estimated` and `earnings.late-flag`."
+      }
+    }
+  },
+  "x-tastytrade-service": {
+    "serviceName": "market-metrics-server",
+    "group": "market-metrics",
+    "title": "Market Metrics"
+  },
+  "tags": [
+    {
+      "name": "market-metrics"
+    }
+  ]
+}

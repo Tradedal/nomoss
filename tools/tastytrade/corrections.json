@@ -1,0 +1,1163 @@
+{
+  "balances-and-positions.json": [
+    {
+      "id": "position-quantity",
+      "reason": "Live position reads return quantity as a JSON number.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "CurrentPosition",
+        "properties",
+        "quantity"
+      ],
+      "expected": {
+        "description": "The quantity held. Some stocks can be traded in fractional quantities. A quantity of 0 indicates a closed position. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+        "type": "string",
+        "format": "decimal",
+        "example": "100"
+      },
+      "value": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "position-multiplier",
+      "reason": "Live position reads return the notional multiplier as text.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "CurrentPosition",
+        "properties",
+        "multiplier"
+      ],
+      "expected": {
+        "description": "The notional multiplier delivered if the position is exercised or assigned. Equity options usually have a multiplier of 100, meaning the contract delivers 100 shares.",
+        "type": "integer",
+        "format": "int32",
+        "example": 1
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "position-restricted-quantity",
+      "reason": "Live position reads return the restricted quantity as a JSON number.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "CurrentPosition",
+        "properties",
+        "restricted-quantity"
+      ],
+      "expected": {
+        "description": "The quantity that cannot be traded or modified, for example due to an expected assignment. Decimal value serialized as a JSON string (e.g. \"150.25\").",
+        "type": "string",
+        "format": "decimal",
+        "example": "0.0"
+      },
+      "value": {
+        "type": "number"
+      }
+    }
+  ],
+  "margin-requirements.json": [
+    {
+      "id": "margin-dry-run-reply",
+      "reason": "The observed margin dry run returns an envelope with decimal text for its buying power and margin values.",
+      "op": "replace",
+      "path": [
+        "paths",
+        "/margin/accounts/{account_number}/dry-run",
+        "post",
+        "responses",
+        "200",
+        "content",
+        "application/json"
+      ],
+      "expected": {},
+      "value": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "data"
+          ],
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "orders": {
+                  "type": "array",
+                  "items": {}
+                },
+                "reserved-order-ids": {
+                  "type": "array",
+                  "items": {}
+                },
+                "last-results": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "base-results": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "change-in-margin-requirement": {
+                  "type": "string"
+                },
+                "change-in-margin-requirement-effect": {
+                  "type": "string"
+                },
+                "change-in-sma": {
+                  "type": "string"
+                },
+                "change-in-sma-effect": {
+                  "type": "string"
+                },
+                "change-in-buying-power": {
+                  "type": "string"
+                },
+                "change-in-buying-power-effect": {
+                  "type": "string"
+                },
+                "change-in-base-buying-power": {
+                  "type": "string"
+                },
+                "change-in-base-buying-power-effect": {
+                  "type": "string"
+                },
+                "change-in-rolled-buying-power": {
+                  "type": "string"
+                },
+                "change-in-rolled-buying-power-effect": {
+                  "type": "string"
+                },
+                "current-buying-power": {
+                  "type": "string"
+                },
+                "current-buying-power-effect": {
+                  "type": "string"
+                },
+                "current-maintenance-buying-power": {
+                  "type": "string"
+                },
+                "current-maintenance-buying-power-effect": {
+                  "type": "string"
+                },
+                "current-sma-buying-power": {
+                  "type": "string"
+                },
+                "current-sma-buying-power-effect": {
+                  "type": "string"
+                },
+                "current-individual-account-buying-power": {
+                  "type": "string"
+                },
+                "current-individual-account-buying-power-effect": {
+                  "type": "string"
+                },
+                "new-buying-power": {
+                  "type": "string"
+                },
+                "new-buying-power-effect": {
+                  "type": "string"
+                },
+                "new-individual-account-buying-power": {
+                  "type": "string"
+                },
+                "new-individual-account-buying-power-effect": {
+                  "type": "string"
+                },
+                "isolated-order-margin-requirement": {
+                  "type": "string"
+                },
+                "isolated-order-margin-requirement-effect": {
+                  "type": "string"
+                },
+                "isolated-order-buying-power-effect": {
+                  "type": "string"
+                },
+                "isolated-order-buying-power-effect-effect": {
+                  "type": "string"
+                },
+                "change-in-long-derivative-value": {
+                  "type": "string"
+                },
+                "change-in-short-derivative-value": {
+                  "type": "string"
+                },
+                "is-spread": {
+                  "type": "boolean"
+                },
+                "sufficient": {
+                  "type": "boolean"
+                },
+                "is-autoliq-request": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "margin-requirements-reply",
+      "reason": "The public reference specifies a JSON report without a field schema. Retain the report as a JSON object.",
+      "op": "replace",
+      "path": [
+        "paths",
+        "/margin/accounts/{account_number}/requirements",
+        "get",
+        "responses",
+        "200",
+        "content",
+        "application/json"
+      ],
+      "expected": {},
+      "value": {
+        "schema": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "market-metrics.json": [
+    {
+      "id": "metrics-context-optional",
+      "reason": "The broker may omit context from market metrics replies.",
+      "op": "replace",
+      "path": [
+        "paths",
+        "/market-metrics",
+        "get",
+        "responses",
+        "200",
+        "content",
+        "application/json",
+        "schema",
+        "required"
+      ],
+      "expected": [
+        "data",
+        "context"
+      ],
+      "value": [
+        "data"
+      ]
+    }
+  ],
+  "net-liquidating-value-history.json": [
+    {
+      "id": "net-liquidating-value-json-media",
+      "reason": "The public reference documents a JSON success body. Declare its media type so Effect can decode the published schema.",
+      "op": "replace",
+      "path": [
+        "paths",
+        "/accounts/{accountNumber}/net-liq/history",
+        "get",
+        "responses",
+        "200",
+        "content"
+      ],
+      "expected": {
+        "*/*": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/NetLiqOhlc"
+              },
+              "context": {
+                "type": "string",
+                "example": "/accounts/{accountNumber}/net-liq/history"
+              }
+            },
+            "required": [
+              "data",
+              "context"
+            ]
+          }
+        }
+      },
+      "value": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/NetLiqOhlc"
+              },
+              "context": {
+                "type": "string",
+                "example": "/accounts/{accountNumber}/net-liq/history"
+              }
+            },
+            "required": [
+              "data",
+              "context"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "orders.json": [
+    {
+      "id": "order-id",
+      "reason": "Order replies identify the order with a JSON number.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "Order",
+        "properties",
+        "id"
+      ],
+      "expected": {
+        "description": "The unique identifier of the order. Use it to fetch, replace, or cancel the order.",
+        "type": "string",
+        "example": "771043"
+      },
+      "value": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "order-leg-count",
+      "reason": "Order replies report the leg count as a JSON number.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "Order",
+        "properties",
+        "leg-count"
+      ],
+      "expected": {
+        "description": "",
+        "type": "string"
+      },
+      "value": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "order-legs",
+      "reason": "Order replies include numeric leg and fill quantities and decimal text for fill prices.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "Order",
+        "properties",
+        "legs"
+      ],
+      "expected": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "description": "",
+              "type": "string"
+            },
+            "instrument-type": {
+              "description": "",
+              "type": "string"
+            },
+            "quantity": {
+              "description": "",
+              "type": "string"
+            },
+            "remaining-quantity": {
+              "description": "",
+              "type": "string"
+            },
+            "symbol": {
+              "description": "",
+              "type": "string"
+            },
+            "fills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "destination-venue": {
+                    "description": "",
+                    "type": "string"
+                  },
+                  "ext-exec-id": {
+                    "description": "",
+                    "type": "string"
+                  },
+                  "ext-group-fill-id": {
+                    "description": "",
+                    "type": "string"
+                  },
+                  "fill-id": {
+                    "description": "",
+                    "type": "string"
+                  },
+                  "fill-price": {
+                    "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+                    "type": "string",
+                    "format": "decimal"
+                  },
+                  "filled-at": {
+                    "description": "",
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "quantity": {
+                    "description": "",
+                    "type": "string"
+                  }
+                },
+                "description": ""
+              }
+            }
+          },
+          "description": ""
+        }
+      },
+      "value": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "instrument-type": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "remaining-quantity": {
+              "type": "number"
+            },
+            "symbol": {
+              "type": "string"
+            },
+            "fills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "destination-venue": {
+                    "type": "string"
+                  },
+                  "ext-exec-id": {
+                    "type": "string"
+                  },
+                  "ext-group-fill-id": {
+                    "type": "string"
+                  },
+                  "fill-id": {
+                    "type": "string"
+                  },
+                  "fill-price": {
+                    "type": "string"
+                  },
+                  "filled-at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "quantity": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "order-replaces-id",
+      "reason": "Order replies identify a replaced order with a JSON number.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "Order",
+        "properties",
+        "replaces-order-id"
+      ],
+      "expected": {
+        "description": "The id of the order that this order replaces, for cancel-replace orders.",
+        "type": "string",
+        "example": "771043"
+      },
+      "value": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "order-replacing-id",
+      "reason": "Order replies identify a replacement order with a JSON number.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "Order",
+        "properties",
+        "replacing-order-id"
+      ],
+      "expected": {
+        "description": "The id of the order that is replacing this order, for orders being cancel-replaced.",
+        "type": "string",
+        "example": "771044"
+      },
+      "value": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "order-size",
+      "reason": "Order replies report size as a JSON number.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "Order",
+        "properties",
+        "size"
+      ],
+      "expected": {
+        "description": "The total quantity of the order across its legs, as a string.",
+        "type": "string",
+        "example": "1"
+      },
+      "value": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "order-update-time",
+      "reason": "Order replies report the update time as a JSON number.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "Order",
+        "properties",
+        "updated-at"
+      ],
+      "expected": {
+        "description": "",
+        "type": "string"
+      },
+      "value": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "placed-order",
+      "reason": "Placement and dry-run replies share the corrected Order contract.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "PlacedOrderResponse",
+        "properties",
+        "order"
+      ],
+      "expected": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "",
+            "type": "string"
+          },
+          "account-number": {
+            "description": "",
+            "type": "string"
+          },
+          "cancel-user-id": {
+            "description": "",
+            "type": "string"
+          },
+          "cancel-username": {
+            "description": "",
+            "type": "string"
+          },
+          "cancellable": {
+            "description": "",
+            "type": "boolean"
+          },
+          "cancelled-at": {
+            "description": "",
+            "type": "string",
+            "format": "date-time"
+          },
+          "cancelled-size": {
+            "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "complex-order-id": {
+            "description": "",
+            "type": "string"
+          },
+          "complex-order-tag": {
+            "description": "",
+            "type": "string"
+          },
+          "contingent-status": {
+            "description": "",
+            "type": "string"
+          },
+          "editable": {
+            "description": "",
+            "type": "boolean"
+          },
+          "edited": {
+            "description": "",
+            "type": "boolean"
+          },
+          "external-identifier": {
+            "description": "",
+            "type": "string"
+          },
+          "global-request-id": {
+            "description": "",
+            "type": "string"
+          },
+          "gtc-date": {
+            "description": "",
+            "type": "string",
+            "format": "date"
+          },
+          "in-flight-at": {
+            "description": "",
+            "type": "string",
+            "format": "date-time"
+          },
+          "leg-count": {
+            "description": "",
+            "type": "string"
+          },
+          "live-at": {
+            "description": "",
+            "type": "string",
+            "format": "date-time"
+          },
+          "order-type": {
+            "description": "",
+            "type": "string"
+          },
+          "preflight-id": {
+            "description": "",
+            "type": "string"
+          },
+          "price": {
+            "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "price-effect": {
+            "description": "",
+            "type": "string"
+          },
+          "received-at": {
+            "description": "",
+            "type": "string",
+            "format": "date-time"
+          },
+          "reject-reason": {
+            "description": "",
+            "type": "string"
+          },
+          "replaces-order-id": {
+            "description": "",
+            "type": "string"
+          },
+          "replacing-order-id": {
+            "description": "",
+            "type": "string"
+          },
+          "size": {
+            "description": "",
+            "type": "string"
+          },
+          "source": {
+            "description": "",
+            "type": "string"
+          },
+          "status": {
+            "description": "",
+            "type": "string"
+          },
+          "stop-trigger": {
+            "description": "",
+            "type": "string"
+          },
+          "terminal-at": {
+            "description": "",
+            "type": "string",
+            "format": "date-time"
+          },
+          "time-in-force": {
+            "description": "",
+            "type": "string"
+          },
+          "underlying-instrument-type": {
+            "description": "",
+            "type": "string"
+          },
+          "underlying-symbol": {
+            "description": "",
+            "type": "string"
+          },
+          "updated-at": {
+            "description": "",
+            "type": "string"
+          },
+          "user-id": {
+            "description": "",
+            "type": "string"
+          },
+          "username": {
+            "description": "",
+            "type": "string"
+          },
+          "value": {
+            "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+            "type": "string",
+            "format": "decimal"
+          },
+          "value-effect": {
+            "description": "",
+            "type": "string"
+          },
+          "legs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "description": "",
+                  "type": "string"
+                },
+                "instrument-type": {
+                  "description": "",
+                  "type": "string"
+                },
+                "quantity": {
+                  "description": "",
+                  "type": "string"
+                },
+                "remaining-quantity": {
+                  "description": "",
+                  "type": "string"
+                },
+                "symbol": {
+                  "description": "",
+                  "type": "string"
+                },
+                "fills": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "destination-venue": {
+                        "description": "",
+                        "type": "string"
+                      },
+                      "ext-exec-id": {
+                        "description": "",
+                        "type": "string"
+                      },
+                      "ext-group-fill-id": {
+                        "description": "",
+                        "type": "string"
+                      },
+                      "fill-id": {
+                        "description": "",
+                        "type": "string"
+                      },
+                      "fill-price": {
+                        "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+                        "type": "string",
+                        "format": "decimal"
+                      },
+                      "filled-at": {
+                        "description": "",
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "quantity": {
+                        "description": "",
+                        "type": "string"
+                      }
+                    },
+                    "description": ""
+                  }
+                }
+              },
+              "description": ""
+            }
+          },
+          "order-rule": {
+            "type": "object",
+            "properties": {
+              "cancel-at": {
+                "description": "",
+                "type": "string",
+                "format": "date-time"
+              },
+              "cancelled-at": {
+                "description": "",
+                "type": "string",
+                "format": "date-time"
+              },
+              "route-after": {
+                "description": "",
+                "type": "string",
+                "format": "date-time"
+              },
+              "routed-at": {
+                "description": "",
+                "type": "string",
+                "format": "date-time"
+              },
+              "order-conditions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "description": "",
+                      "type": "string"
+                    },
+                    "action": {
+                      "description": "",
+                      "type": "string"
+                    },
+                    "comparator": {
+                      "description": "",
+                      "type": "string"
+                    },
+                    "indicator": {
+                      "description": "",
+                      "type": "string"
+                    },
+                    "instrument-type": {
+                      "description": "",
+                      "type": "string"
+                    },
+                    "is-threshold-based-on-notional": {
+                      "description": "",
+                      "type": "boolean"
+                    },
+                    "symbol": {
+                      "description": "",
+                      "type": "string"
+                    },
+                    "threshold": {
+                      "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+                      "type": "string",
+                      "format": "decimal"
+                    },
+                    "triggered-at": {
+                      "description": "",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "triggered-value": {
+                      "description": "Decimal value serialized as a JSON string (e.g. \"150.25\").",
+                      "type": "string",
+                      "format": "decimal"
+                    },
+                    "price-components": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "instrument-type": {
+                            "description": "",
+                            "type": "string"
+                          },
+                          "quantity": {
+                            "description": "",
+                            "type": "string"
+                          },
+                          "quantity-direction": {
+                            "description": "",
+                            "type": "string"
+                          },
+                          "symbol": {
+                            "description": "",
+                            "type": "string"
+                          }
+                        },
+                        "description": ""
+                      }
+                    }
+                  },
+                  "description": ""
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "description": ""
+      },
+      "value": {
+        "$ref": "#/components/schemas/Order"
+      }
+    },
+    {
+      "id": "placed-order-costs",
+      "reason": "Placement and dry-run replies report costs in an object with decimal text and its effect.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "PlacedOrderResponse",
+        "properties",
+        "order-costs"
+      ],
+      "expected": {
+        "description": "",
+        "type": "string"
+      },
+      "value": {
+        "type": "object",
+        "properties": {
+          "estimated-trade-cost": {
+            "type": "string"
+          },
+          "estimated-trade-cost-effect": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "watchlists.json": [
+    {
+      "id": "watchlist-entries",
+      "reason": "Watchlist replies return an array of entries with a symbol and optional instrument type.",
+      "op": "replace",
+      "path": [
+        "components",
+        "schemas",
+        "Watchlist",
+        "properties",
+        "watchlist-entries"
+      ],
+      "expected": {
+        "description": "The instruments being watched. Each entry has a `symbol` and an optional `instrument-type`.",
+        "type": "object"
+      },
+      "value": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "symbol"
+          ],
+          "properties": {
+            "symbol": {
+              "type": "string"
+            },
+            "instrument-type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "public-watchlist-reply",
+      "reason": "Public watchlists return data.items and may omit context.",
+      "op": "replace",
+      "path": [
+        "paths",
+        "/public-watchlists",
+        "get",
+        "responses",
+        "200",
+        "content",
+        "application/json",
+        "schema"
+      ],
+      "expected": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            },
+            "required": [
+              "items"
+            ]
+          },
+          "context": {
+            "type": "string",
+            "example": "/public-watchlists"
+          },
+          "pagination": {
+            "type": "object",
+            "description": "Paging metadata, present on paginated list responses.",
+            "properties": {
+              "per-page": {
+                "type": "integer"
+              },
+              "page-offset": {
+                "type": "integer"
+              },
+              "item-offset": {
+                "type": "integer"
+              },
+              "total-items": {
+                "type": "integer"
+              },
+              "total-pages": {
+                "type": "integer"
+              },
+              "current-item-count": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "context"
+        ]
+      },
+      "value": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "context": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "watchlist-reply",
+      "reason": "Watchlist lists return data.items and may omit context.",
+      "op": "replace",
+      "path": [
+        "paths",
+        "/watchlists",
+        "get",
+        "responses",
+        "200",
+        "content",
+        "application/json",
+        "schema"
+      ],
+      "expected": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            },
+            "required": [
+              "items"
+            ]
+          },
+          "context": {
+            "type": "string",
+            "example": "/watchlists"
+          },
+          "pagination": {
+            "type": "object",
+            "description": "Paging metadata, present on paginated list responses.",
+            "properties": {
+              "per-page": {
+                "type": "integer"
+              },
+              "page-offset": {
+                "type": "integer"
+              },
+              "item-offset": {
+                "type": "integer"
+              },
+              "total-items": {
+                "type": "integer"
+              },
+              "total-pages": {
+                "type": "integer"
+              },
+              "current-item-count": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "context"
+        ]
+      },
+      "value": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "context": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
