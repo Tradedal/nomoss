@@ -560,7 +560,7 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
      * records supply the entity relationships they saved before dependency IDs
      * were recorded.
      *
-     * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Graph.ts (Graph.directed, Graph.addNode, Graph.addEdge, Graph.isAcyclic and Graph.topo)
+     * @see ../../../refs/effect/packages/effect/src/Graph.ts (Graph.directed, Graph.addNode, Graph.addEdge, Graph.isAcyclic and Graph.topo)
      */
     const orderOwnedResources = Effect.fn(
       "ResourcePlanner.orderOwnedResources",

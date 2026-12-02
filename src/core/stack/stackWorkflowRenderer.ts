@@ -335,9 +335,9 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
        * elapsed time includes execution and the final progress writes. Planning
        * and the summary's own output occur outside that measurement.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/cli/TerminalCapabilities.ts (canAnimate)
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Stream.ts (Stream.runForEach and Stream.merge)
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (Effect.forkScoped and Effect.addFinalizer)
+       * @see ../../../refs/effect/packages/effect/src/cli/TerminalCapabilities.ts (canAnimate)
+       * @see ../../../refs/effect/packages/effect/src/Stream.ts (Stream.runForEach and Stream.merge)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.forkScoped and Effect.addFinalizer)
        * @see ../../../node_modules/effect/src/Stream.ts (tap)
        * @see ../../../node_modules/effect/src/Effect.ts (scoped and timed)
        */

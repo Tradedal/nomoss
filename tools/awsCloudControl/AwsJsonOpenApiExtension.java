@@ -747,7 +747,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
    * its element. S3 uses one to indicate that EventBridge delivery is enabled.
    * Closing the schema lets the XML codec recognize that element as a structure.
    *
-   * @see ../../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (structure serialization)
+   * @see ../../refs/smithy/docs/source-2.0/aws/protocols/aws-xml-serialization.rst.template (structure serialization)
    * @see JsonSchemaMapper#updateSchema
    */
   private static final class AwsEmptyStructure implements JsonSchemaMapper {

@@ -534,7 +534,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
        * resources. The plan retains unfinished creation records so a retry can
        * resume them.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (Effect.filterOrFail)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.filterOrFail)
        */
       const renderCreate = Effect.fn("ResourceStackOperations.renderCreate")(
         <Output>(prepared: ResourceApplicationPreparation<Output>) =>
@@ -557,7 +557,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
        * applied resources. Detailed output shows the saved and desired
        * properties from the same plan that execution validates and applies.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (Effect.filterOrFail)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.filterOrFail)
        */
       const renderUpdate = Effect.fn("ResourceStackOperations.renderUpdate")(
         <Output>(

@@ -47,7 +47,7 @@ export const stripeStackLayer = stripeResourcesLayer.pipe(
  * and fetch. The resource Layer uses the same graph builder as the stack
  * runtime. Effect memoizes the shared Layer for both consumers in one scope.
  *
- * @see ../../../../command-options-fund/refs/effect-website/apps/web/src/content/docs/v4/requirements-management/layer-memoization.mdx
+ * @see ../../../refs/effect/packages/effect/src/Layer.ts (MemoMap)
  */
 export const providers = (
   options: {

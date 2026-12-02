@@ -429,7 +429,7 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
    * An optional checksum still covers the payload when a caller selects an
    * algorithm. A required checksum without an algorithm member uses Content-MD5.
    *
-   * @see ../../../refs/smithy/docs/source-2.0/aws/aws-core.rst (HTTP request checksums)
+   * @see ../../refs/smithy/docs/source-2.0/aws/aws-core.rst (HTTP request checksums)
    * @see HttpChecksumTrait#getRequestAlgorithmMember
    * @see HttpBindingIndex#getRequestBindings
    */

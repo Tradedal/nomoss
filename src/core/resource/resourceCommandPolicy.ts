@@ -42,7 +42,7 @@ export const ResourceCommandCreation = Context.Reference<
  * for the current command. It returns false when no display is subscribed,
  * so a standalone client can send the message to its normal logger.
  *
- * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Context.ts (Context.Reference)
+ * @see ../../../refs/effect/packages/effect/src/Context.ts (Context.Reference)
  */
 export const ResourceCommandProgress = Context.Reference(
   "nomoss/core/resource/resourceCommandPolicy/progress",
