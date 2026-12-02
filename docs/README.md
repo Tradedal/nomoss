@@ -16,6 +16,8 @@ Use [worktree handoffs](development/worktree-handoffs.md) to hand over a committ
 
 Follow the [resource management development guide](development/effect-native-development.md#develop-resource-management) to define a lifecycle and decide which parts come from provider specifications. The [native AWS generator procedure](../tools/awsServiceResources/README.md) explains how to produce the declarations and client operations. Follow the [code documentation contract](development/code-documentation.md) for source comments and the [specification guide](development/spec-writing.md) for requirements. Review documentation with the [remediation checklist](development/review-docs.md) and [writing guidance](development/unslop.md).
 
+Use the [package README template](development/package-readme-template.md) for npm packages and provider imports.
+
 Use the [test contract](development/testing.md) to select behavior coverage and the [graph test approach](development/resource-graph-testing-approach.md) when testing resource dependencies. Run checks according to the [lint workflow](development/linting.md). Complete changes under the [review contract](development/review-remediation-spec.md) and write commits under the [commit message specification](development/commit-message-spec.md).
 
 ## Operational procedures

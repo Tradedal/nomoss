@@ -1,6 +1,6 @@
 # Examples
 
-Each `application.ts` shows the stack's resources, provider, and state store. Run `yarn nomoss --help` from the repository root to see the stack names accepted by the shared CLI. [CLI entry point](cli.ts)
+Each stack's `application.ts` shows its resources, provider, and state store. Run `yarn nomoss --help` from the repository root to list the example commands.
 
 | Example | What it shows | How to try it |
 | --- | --- | --- |
@@ -9,3 +9,5 @@ Each `application.ts` shows the stack's resources, provider, and state store. Ru
 | [Stripe billing](stripe-billing/application.ts) | Offer monthly and annual prices for one membership and let subscribers switch plans in the billing portal. Nomoss creates the product and prices before it configures the portal with their Stripe IDs. | Set `STRIPE_API_KEY` to a Stripe sandbox key, then run `yarn nomoss stripe-billing diff`. |
 
 For Stripe billing, replace `diff` with `create` to deploy the stack, `update` to apply later edits, or `delete` to remove its managed resources. Each example stores state under `.nomoss/state`.
+
+The [Tastytrade example](tastytrade/README.md) uses the SDK to list the accounts available to your OAuth session.
