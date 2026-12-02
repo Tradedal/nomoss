@@ -149,6 +149,7 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
         "QUERY_PARAMS",
         "HEADER",
         "DOCUMENT",
+        "PAYLOAD",
       ]),
       name: Schema.NonEmptyString,
     }),

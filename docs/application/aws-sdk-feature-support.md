@@ -1,10 +1,10 @@
 # AWS SDK feature support
 
-The SDK exports 58 AWS service clients. The [service inventory](aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage and the results of live AWS calls.
+The SDK exports 59 AWS service clients. The [service inventory](aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage and the results of live AWS calls.
 
 | Area | Feature | Status | What works | What is missing and why |
 | --- | --- | --- | --- | --- |
-| Credentials and signing | AWS credentials | Partial | `awsClientLayerLive` supports environment keys, shared profiles, IAM Identity Center, web identity token files, container task credentials, and EC2 instance roles through IMDSv2. A shared role profile can use container or instance credentials as its source. See [workload credentials](../../providers/aws/sdk/README.md#workload-credentials). | `credential_process` and `aws login` profiles require a separate credential provider. |
+| Credentials and signing | AWS credentials | Partial | `awsClientLayerLive` supports environment keys, shared role profiles, IAM Identity Center, `aws login`, and `credential_process`. It also supports [workload credentials](../../providers/aws/sdk/README.md#workload-credentials) from web identity token files, container tasks, and EC2 instance roles through IMDSv2. | Role profiles with `mfa_serial` require a separate credential provider. |
 | Credentials and signing | AWS request signing | Partial | The SDK signs requests with `AWS4-HMAC-SHA256` using the local clock. Each retry uses the credentials available for that attempt. | Requests that require SigV4a need asymmetric signing, which the SDK lacks. The SDK also has no clock skew correction based on the server's time. |
 | Credentials and signing | S3 presigned URLs | Unavailable | The S3 client signs and sends requests using the application's credentials. | The SDK has no helper that puts an expiring signature in a URL for someone else to upload or download an object. |
 | Credentials and signing | S3 Express sessions | Supported | The S3 client obtains and renews credentials for each directory bucket when the operation requires session signing. The configured AWS identity needs permission to call `s3express:CreateSession` on the bucket. | |

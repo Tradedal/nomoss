@@ -5,6 +5,7 @@ export const awsClientDirectory = `${awsSdkDirectory}/generated/clients`;
 export const awsClientEntryModule = "client";
 
 export const awsCredentialClients = [
+  { service: "signin", serviceId: "com.amazonaws.signin#Signin" },
   { service: "sso", serviceId: "com.amazonaws.sso#SWBPortalService" },
   { service: "sso-oidc", serviceId: "com.amazonaws.ssooidc#AWSSSOOIDCService" },
   {

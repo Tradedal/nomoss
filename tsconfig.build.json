@@ -34,6 +34,12 @@
       "@nomoss/aws/signer": [
         "./providers/aws/sdk/dist/client-core/awsRequestSigner.d.ts"
       ],
+      "@nomoss/aws/signin": [
+        "./providers/aws/sdk/dist/generated/clients/signin/client.d.ts"
+      ],
+      "@nomoss/aws/signin/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/signin/schemas.d.ts"
+      ],
       "@nomoss/aws/sso": [
         "./providers/aws/sdk/dist/generated/clients/sso/client.d.ts"
       ],
