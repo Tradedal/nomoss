@@ -1,6 +1,68 @@
-# AWS provider
+# nomoss/providers/aws
 
-[generated/resources](generated/resources/) contains the TypeScript that applications use to declare AWS resources in a Nomoss stack. Nomoss calls AWS through the [`@nomoss/aws` SDK](sdk/README.md), which also runs in standalone Effect applications.
+<p align="center"><strong>Rolling infra gathers</strong> <img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.7/media/nomoss-logo.png" alt="Nomoss" width="168" align="middle"></p>
+
+**Status:** Experimental
+
+`nomoss/providers/aws` connects a Nomoss stack to [AWS](https://docs.aws.amazon.com/). Applications use the [generated resource declarations](generated/resources/) to describe what to deploy. Nomoss calls AWS through the [`@nomoss/aws` SDK](sdk/README.md), which also runs in standalone Effect applications.
+
+## Support
+
+Nomoss can deploy, update, and remove supported resources such as VPCs, subnets, IAM roles, S3 buckets, and Lambda functions. Some AWS types have a generated declaration but no management policy. Use the [resource coverage guide](../../docs/application/aws-resource-coverage.md) to check which types have a lifecycle and which operations have run against AWS.
+
+## Install
+
+Use Node.js 24 or later. The provider is part of `nomoss`.
+
+```sh
+npm install nomoss@dev @nomoss/aws@dev effect@4.1.7
+```
+
+## Configure
+
+Set `AWS_PROFILE` to a shared profile and `AWS_REGION` to your target region. If the profile uses IAM Identity Center, first run `aws sso login --profile my-profile` with your profile name. See the [SDK credential guide](sdk/README.md#how-the-sdk-chooses-credentials-and-a-region) for other credential sources.
+
+## Examples
+
+Both examples report the account and partition of the AWS principal and the region selected by your configuration. They make an STS request and leave AWS resources unchanged.
+
+### Use with Effect
+
+`AwsEnvironment` needs the same AWS settings and client that the stack uses. Effect checks that the program has those services before it runs. Save this as `aws-environment.mts` and use `yield* readEnvironment` inside an Effect program.
+
+```ts
+import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
+import { Effect, Layer } from "effect";
+import { AwsEnvironment, AwsProviderLive } from "nomoss/providers/aws";
+
+const providerLayer = AwsProviderLive.pipe(
+  Layer.provide(awsClientConfigurationLayerLive),
+);
+
+export const readEnvironment = Effect.gen(function* () {
+  const aws = yield* AwsEnvironment;
+  const { account, partition, region } = yield* aws.resolve();
+  return { account, partition, region };
+}).pipe(Effect.provide(providerLayer));
+```
+
+### Use from TypeScript
+
+Save this as `run-aws-environment.mts` beside `aws-environment.mts` and run `node run-aws-environment.mts`. The program prints the account, partition, and region or reports the failure.
+
+```ts
+import { Effect } from "effect";
+import { readEnvironment } from "./aws-environment.mts";
+
+try {
+  console.log(await Effect.runPromise(readEnvironment));
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
+}
+```
+
+## Additional features
 
 [sdk/client-core](sdk/client-core/) contains the code that signs and sends requests and decodes responses for the generated clients. [sdk/credentials](sdk/credentials/) resolves AWS profiles and obtains sessions through the generated STS, SSO, and SSO OIDC clients. Client core receives credentials through the `AwsCredentialProvider` service.
 
@@ -14,8 +76,8 @@ When a stack needs its AWS account, partition, or region, yield `AwsEnvironment`
 
 ## Change IAM support
 
-To add an IAM API operation, select it in the [IAM Smithy manifest](../../tools/awsServiceResources/sources/iam.json) and regenerate the [IAM client](sdk/generated/clients/iam/client.ts) using the [generation guide](../../tools/awsServiceResources/README.md#select-the-aws-operations).
+To add an IAM API operation, select it in the [IAM Smithy manifest](../../tools/awsServiceResources/sources/iam.json) and regenerate the [IAM client](sdk/generated/clients/iam/client.ts) using the [generation guide](../../tools/awsServiceResources/README.md#generate-aws-service-clients).
 
-To change what a stack accepts for an IAM group, start with the [CloudFormation Registry inputs](../../tools/awsServiceResources/sources/resources.json) and the [generated group declaration](generated/resources/iam/group.ts). To change what the stack sends to IAM, edit the [group lifecycle mapping](management/mappings/iam/group.ts). A [group membership mapping](management/mappings/iam/userToGroupAddition.ts) selects the native list, add, and remove operations. The shared lifecycle removes the declared memberships while leaving the group intact.
+The [CloudFormation Registry manifest](../../tools/awsServiceResources/sources/resources.json) selects IAM resource declarations. It includes [groups](generated/resources/iam/group.ts) and [group memberships](generated/resources/iam/usertogroupaddition.ts), which currently have declarations only.
 
-Keep provider requirements that cannot be expressed by a mapping in [IAM management operations](management/operations/iam/). For example, an [IAM managed policy](management/operations/iam/managedPolicy.ts) must publish a new default version before its document changes. It uses the same [association operations](management/resourceAssociations.ts) as group membership to add and remove selected attachments. Run `yarn generate:aws-management` after you add or rename a definition. The [IAM integration cases](../../tests/aws/native/iam/resourceLifecycleCases.ts) verify these behaviors against AWS.
+The [role policy](management/iam/role.ts) manages role trust, inline policies, policy attachments, and tags. The [role integration case](../../tests/aws/native/iam/role.integration.test.ts) verifies that updates retain the role's identity and that teardown removes the role from AWS and saved state. Run `yarn generate:aws-management` after you add or rename a management definition.
