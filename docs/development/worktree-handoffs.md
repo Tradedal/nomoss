@@ -15,6 +15,6 @@ For example: "Private subnet routing passed the local checks. I'll merge it into
 ## Integrate and validate
 
 1. Check that the primary checkout is on the target branch. Inspect staged and unstaged changes and resolve unrelated changes with their owner before merging.
-2. Verify that the source branch still points to the reviewed commit and check its diff and commits against the target. Merge each handoff in its own merge commit. Use a conventional subject when Release Please needs to record the change.
+2. Verify that the source branch still points to the reviewed commit and check its diff and commits against the target. Merge each handoff in its own merge commit. Follow the [commit message specification](commit-message-spec.md) when Release Please will use the subject in the release notes.
 3. Rerun the relevant checks on the merge commit, including checks for shared code changed by other handoffs. Record the merge commit and results in the tracker. Keep the handoff open if a check fails and record what needs fixing.
 4. Push only at the user's explicit request. Follow the [release procedure](../operations/releasing.md#dev-releases) for a requested preview.

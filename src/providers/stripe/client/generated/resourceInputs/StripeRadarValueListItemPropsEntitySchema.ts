@@ -1,4 +1,4 @@
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { StripeRadarValueListItemResourceSchema } from "./StripeRadarValueListItemPropsSchema.js";
 import { StripeRadarValueListItemPropsSchemaInputResourceInputProperties } from "./StripeRadarValueListItemPropsValidators.js";
 

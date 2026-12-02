@@ -2,10 +2,10 @@ import { awsClientLayer } from "@nomoss/aws";
 import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
 import { Layer } from "effect";
 import { Digest } from "effect/crypto";
-import { resourceModelLayer } from "../../src/core/resource/model.js";
-import { resourceStabilizationLayer } from "../../src/core/resource/resourceStabilization.js";
-import { resourceStackRuntimeLayer } from "../../src/core/runtime/stackRuntimeLayer.js";
-import { providerResourceCommandPolicyLayerLive } from "../../src/providers/resourceCommandPolicyLayer.js";
+import { resourceModelLayer } from "nomoss/core/resource/model";
+import { resourceStabilizationLayer } from "nomoss/core/resource/resourceStabilization";
+import { resourceStackRuntimeLayer } from "nomoss/core/runtime/stackRuntimeLayer";
+import { providerResourceCommandPolicyLayerLive } from "nomoss/providers/commands";
 import { AwsEnvironment } from "./awsEnvironment.js";
 import { awsResourcePoliciesLayer } from "./management/resourcePolicies.js";
 

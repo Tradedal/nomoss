@@ -1,12 +1,12 @@
-import { Effect, Layer, Option } from "effect";
-import { FetchHttpClient } from "effect/http";
-import { localState } from "nomoss/core";
 import {
   AwsProviderLive,
   AwsRegion,
   awsClientConfigLayer,
-} from "nomoss/providers/aws";
-import { AWSQueue } from "nomoss/providers/aws/sqs/queue";
+} from "@nomoss/aws/provider";
+import { AWSQueue } from "@nomoss/aws/resources/sqs/queue";
+import { Effect, Layer, Option } from "effect";
+import { FetchHttpClient } from "effect/http";
+import { localState } from "nomoss/core";
 
 const awsRegion = Layer.succeed(
   AwsRegion,

@@ -1,9 +1,9 @@
 import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
 import { AwsArnFromString } from "@nomoss/aws/model";
+import { AwsProviderLive } from "@nomoss/aws/provider";
+import { AWSRole } from "@nomoss/aws/resources/iam/role";
 import { Config, Console, Effect, Layer, Schema } from "effect";
 import { localState } from "nomoss/core";
-import { AwsProviderLive } from "nomoss/providers/aws";
-import { AWSRole } from "nomoss/providers/aws/iam/role";
 
 /**
  * The trustedRoleArn schema requires the IAM role ARN, including its path,

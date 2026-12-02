@@ -59,24 +59,55 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/nomoss-release"
           yarn workspaces foreach --all --no-private pack --out "$RUNNER_TEMP/nomoss-release/%s.tgz"
-      - name: Verify AWS SDK archive
+      - name: Verify standalone SDK archives
         run: |
-          mkdir -p "$RUNNER_TEMP/nomoss-sdk-check"
-          cd "$RUNNER_TEMP/nomoss-sdk-check"
-          npm install --no-save --no-package-lock --ignore-scripts "$RUNNER_TEMP/nomoss-release/@nomoss-aws.tgz"
+          mkdir -p "$RUNNER_TEMP/nomoss-sdk-check/providers"
+          cd "$RUNNER_TEMP/nomoss-sdk-check/providers"
+          npm install --no-save --no-package-lock --ignore-scripts \
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws.tgz" \
+            "$RUNNER_TEMP/nomoss-release/@nomoss-stripe.tgz" \
+            "$RUNNER_TEMP/nomoss-release/@nomoss-tastytrade.tgz"
+          test ! -d node_modules/nomoss
           cat > smoke.mts <<'EOF'
           import { awsClientLayerLive } from "@nomoss/aws/credentials";
           import { makeIAMClient } from "@nomoss/aws/iam";
           import { makeSQSClient } from "@nomoss/aws/sqs";
+          import { stripeClientLayer } from "@nomoss/stripe/client";
+          import { makeProductsClient } from "@nomoss/stripe/client/products";
+          import { TastytradeClient } from "@nomoss/tastytrade";
           import { Effect } from "effect";
 
+          if (!stripeClientLayer || !makeProductsClient || !TastytradeClient.layer) {
+            throw new Error("Missing standalone provider exports");
+          }
           await Effect.runPromise(Effect.gen(function* () {
             yield* makeIAMClient;
             yield* makeSQSClient;
           }).pipe(Effect.provide(awsClientLayerLive)));
           EOF
           node smoke.mts
-          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --noEmit --strict --skipLibCheck --module NodeNext --target ESNext smoke.mts
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --ignoreConfig --noEmit --strict --skipLibCheck --module NodeNext --target ESNext smoke.mts
+      - name: Verify stack provider archives
+        run: |
+          mkdir -p "$RUNNER_TEMP/nomoss-sdk-check/stack"
+          cd "$RUNNER_TEMP/nomoss-sdk-check/stack"
+          npm install --no-save --no-package-lock --ignore-scripts \
+            "$RUNNER_TEMP/nomoss-release/nomoss.tgz" \
+            "$RUNNER_TEMP/nomoss-release/@nomoss-aws.tgz" \
+            "$RUNNER_TEMP/nomoss-release/@nomoss-stripe.tgz" \
+            @types/node@24
+          cat > smoke.mts <<'EOF'
+          import { AwsProviderLive } from "@nomoss/aws/provider";
+          import { AWSQueue } from "@nomoss/aws/resources/sqs/queue";
+          import { StripeResources, providers } from "@nomoss/stripe";
+          import { ResourceStackOperations } from "nomoss/core";
+
+          if (!AwsProviderLive || !AWSQueue || !StripeResources || !providers() || !ResourceStackOperations) {
+            throw new Error("Missing stack provider exports");
+          }
+          EOF
+          node smoke.mts
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --ignoreConfig --noEmit --strict --skipLibCheck --module NodeNext --target ESNext --types node smoke.mts
       - name: Stage npm packages
         if: github.ref_name == 'main'
         env:
@@ -97,8 +128,10 @@ jobs:
               *) echo "Expected a dev version for $npm_package_name: $npm_package_version"; exit 1 ;;
             esac
 
-            latest_version=$(npm view "$npm_package_name@latest" version)
-            "$GITHUB_WORKSPACE/node_modules/.bin/semver" "$npm_package_version" --range ">$latest_version" --include-prerelease
+            latest_version=$(npm view "$npm_package_name" dist-tags.latest)
+            if test -n "$latest_version"; then
+              "$GITHUB_WORKSPACE/node_modules/.bin/semver" "$npm_package_version" --range ">$latest_version" --include-prerelease
+            fi
             if npm view "$npm_package_name@$npm_package_version" version >/dev/null 2>&1; then
               echo "$npm_package_name@$npm_package_version is already published"
               exit 0

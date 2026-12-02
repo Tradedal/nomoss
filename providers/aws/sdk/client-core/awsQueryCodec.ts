@@ -30,7 +30,7 @@ type QueryProtocol = "awsQuery" | "ec2Query";
  * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Query key resolution)
  */
 export class AwsQueryCodec extends Context.Service<AwsQueryCodec>()(
-  "@nomoss/aws/client-core/awsQueryCodec",
+  "@nomoss/aws/sdk/client-core/awsQueryCodec",
   {
     make: Effect.sync(() => {
       const fieldSegment = (name: string) =>

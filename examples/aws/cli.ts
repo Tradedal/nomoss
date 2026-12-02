@@ -2,6 +2,7 @@ import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { awsClientLayer } from "@nomoss/aws";
 import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
+import { AwsEnvironment } from "@nomoss/aws/provider";
 import { Console, Effect, Layer } from "effect";
 import { Command } from "effect/cli";
 import {
@@ -10,7 +11,6 @@ import {
   stackCommandRuntimeLayer,
   withStackCommands,
 } from "nomoss/cli";
-import { AwsEnvironment } from "nomoss/providers/aws";
 import { roleVerificationStack } from "./roleVerificationStack.js";
 
 const environment = AwsEnvironment.layer.pipe(

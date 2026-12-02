@@ -1,7 +1,7 @@
 import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
-} from "../../../../../core/resource/model.js";
+} from "nomoss/core/resource/model";
 import { StripeRecipientVerificationPropsSchemaInputResourceInputProperties } from "./StripeRecipientVerificationPropsValidators.js";
 
 // This schema module comes from the selected resource contracts. Do not edit.

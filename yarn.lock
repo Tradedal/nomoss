@@ -813,15 +813,45 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nomoss/aws@workspace:^, @nomoss/aws@workspace:providers/aws/sdk":
+"@nomoss/aws@workspace:*, @nomoss/aws@workspace:providers/aws":
   version: 0.0.0-use.local
-  resolution: "@nomoss/aws@workspace:providers/aws/sdk"
+  resolution: "@nomoss/aws@workspace:providers/aws"
   dependencies:
     "@effect/platform-node": "npm:4.1.7"
     "@effect/platform-node-shared": "npm:4.1.7"
     effect: "npm:4.1.7"
     fast-xml-builder: "npm:1.3.0"
     fast-xml-parser: "npm:5.10.1"
+    typescript: "npm:7.0.2"
+  peerDependencies:
+    effect: 4.1.7
+    nomoss: "workspace:*"
+  peerDependenciesMeta:
+    nomoss:
+      optional: true
+  languageName: unknown
+  linkType: soft
+
+"@nomoss/stripe@workspace:*, @nomoss/stripe@workspace:src/providers/stripe":
+  version: 0.0.0-use.local
+  resolution: "@nomoss/stripe@workspace:src/providers/stripe"
+  dependencies:
+    effect: "npm:4.1.7"
+    typescript: "npm:7.0.2"
+  peerDependencies:
+    effect: 4.1.7
+    nomoss: "workspace:*"
+  peerDependenciesMeta:
+    nomoss:
+      optional: true
+  languageName: unknown
+  linkType: soft
+
+"@nomoss/tastytrade@workspace:*, @nomoss/tastytrade@workspace:src/providers/tastytrade":
+  version: 0.0.0-use.local
+  resolution: "@nomoss/tastytrade@workspace:src/providers/tastytrade"
+  dependencies:
+    effect: "npm:4.1.7"
     typescript: "npm:7.0.2"
   peerDependencies:
     effect: 4.1.7
@@ -3315,7 +3345,9 @@ __metadata:
     "@effect/platform-node": "npm:4.1.7"
     "@effect/tsgo": "npm:0.73.4"
     "@effect/vitest": "npm:4.1.7"
-    "@nomoss/aws": "workspace:^"
+    "@nomoss/aws": "workspace:*"
+    "@nomoss/stripe": "workspace:*"
+    "@nomoss/tastytrade": "workspace:*"
     "@tradedal/linteffect": "npm:0.1.2-dev"
     "@types/node": "npm:^24.0.0"
     commit-and-tag-version: "npm:^12"

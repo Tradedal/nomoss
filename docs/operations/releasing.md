@@ -2,14 +2,18 @@
 
 The `release` workflow accumulates conventional commits on `main` into a release PR. Use a `fix:` subject for a patch release and `feat:` for a minor release. A `feat!:` subject or a `BREAKING CHANGE:` footer produces a major release.
 
-After a release PR merges, the workflow sets `@nomoss/aws` to the Nomoss release version, checks the project, and packs both packages. Yarn compiles the SDK in its [`prepack` hook](https://yarnpkg.com/advanced/lifecycle-scripts#prepack-and-postpack) and writes its version range into the Nomoss archive. The workflow installs the SDK archive in a standalone app and checks that Node can load the clients and TypeScript can resolve their declarations before submitting both archives for npm review.
+After a release PR merges, the workflow gives `nomoss`, `@nomoss/aws`, `@nomoss/stripe`, and `@nomoss/tastytrade` the same version. Yarn compiles each package in its [`prepack` hook](https://yarnpkg.com/advanced/lifecycle-scripts#prepack-and-postpack). The workflow installs the archives in separate projects to check that the SDKs work on their own and that AWS and Stripe work with the stack engine.
 
-In the npm settings for `@nomoss/aws` and `nomoss`, grant `Tradedal/nomoss` permission to run `npm stage publish` from `release.yml`. The workflow authenticates to npm through GitHub Actions OpenID Connect.
+In the npm settings for each package, grant `Tradedal/nomoss` permission to run `npm stage publish` from `release.yml`. The workflow authenticates to npm through GitHub Actions OpenID Connect.
 
-Approve `@nomoss/aws` first in npm's **Staged Packages** tab. Once that SDK version is available, approve `nomoss` so users can install it with its SDK dependency.
+Approve the staged packages in npm's **Staged Packages** tab. Publish `nomoss` before AWS and Stripe so stack users can install the matching version required by the providers.
 
 ## Dev releases
 
 Integrate and validate feature branches on local `dev` using [Worktree handoffs](../development/worktree-handoffs.md). When the user explicitly requests a dev release, push `dev`. Release Please opens a prerelease PR against that branch. Before merging it, check that the proposed version ends in `-dev` or `-dev.N` and is newer than npm's current `latest`.
 
-The same `release.yml` workflow builds both packages and publishes them under npm's `dev` tag. Grant that workflow `npm publish` permission in the trusted publisher settings for both packages. Install a preview with `npm install nomoss@dev` or `npm install @nomoss/aws@dev`.
+The same `release.yml` workflow builds and publishes all four packages under npm's `dev` tag. Grant that workflow `npm publish` permission in each package's trusted publisher settings. Install a preview with `npm install nomoss@dev`, or add a provider such as `npm install @nomoss/aws@dev`.
+
+## First release of a package
+
+npm requires the package to exist before a maintainer can [configure a trusted publisher](https://docs.npmjs.com/cli/commands/npm-trust/). A maintainer can [stage the first public preview](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/) from a verified archive with `npm stage publish <archive> --access public --tag dev`. Configure `release.yml` as the trusted publisher after npm creates the package. Later previews use the workflow.

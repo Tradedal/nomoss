@@ -6,7 +6,7 @@ import {
   annotateResourceSchema,
   type ResourceEntity,
   ResourceReferenceSchema,
-} from "../../../../../core/resource/model.js";
+} from "nomoss/core/resource/model";
 import { StripeBillingConfigurationExportResourceSchema } from "./StripeBillingConfigurationExportPropsSchema.js";
 import { StripeBillingConfigurationExportPropsSchemaInputResourceInputAlternatives } from "./StripeBillingConfigurationExportPropsValidators.js";
 

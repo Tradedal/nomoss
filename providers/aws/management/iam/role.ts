@@ -23,14 +23,14 @@ import {
   ResourceModel,
   type ResourceNode,
   resourceGeneration,
-} from "../../../../src/core/resource/model.js";
-import { ResourceCommandStackName } from "../../../../src/core/resource/resourceCommandPolicy.js";
+} from "nomoss/core/resource/model";
+import { ResourceCommandStackName } from "nomoss/core/resource/resourceCommandPolicy";
 import {
   prepareResourceEntries,
   reconcileNamedResourceEntries,
   reconcileResourceEntries,
-} from "../../../../src/core/resource/resourceEntries.js";
-import { ResourceLifecycle } from "../../../../src/core/resource/resourceLifecycle.js";
+} from "nomoss/core/resource/resourceEntries";
+import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import {
   AWSRoleOutputsSchema,

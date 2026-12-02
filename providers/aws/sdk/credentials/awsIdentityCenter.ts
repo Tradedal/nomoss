@@ -110,7 +110,7 @@ export const IdentityCenterProfile = Schema.Struct({
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-sso/src/resolveSSOCredentials.ts (resolveSSOCredentials)
  */
 export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
-  "@nomoss/aws/credentials/awsIdentityCenter",
+  "@nomoss/aws/sdk/credentials/awsIdentityCenter",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

@@ -1,5 +1,5 @@
 import { Layer } from "effect";
-import { jsonFileResourcePolicyRegistration } from "../../../file/resourcePolicy.js";
+import { jsonFileResourcePolicyRegistration } from "nomoss/providers/file";
 import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
 import {
   GetV2CoreAccountsIdOperation,

@@ -71,7 +71,7 @@ export class StripeResourceDeclarationCompiler extends Context.Service<StripeRes
               module,
               resource,
               "stripe",
-              "../../../../../core/resource/resourceOutputBinding.js",
+              "nomoss/core/resource/resourceOutputBinding",
             );
 
             const artifact: TypeScriptModuleSource = {

@@ -5,7 +5,7 @@ import type {
   TagSpecification,
 } from "@nomoss/aws/ec2/schemas";
 import { Array as Arr, Effect, type Option, Record, Schema } from "effect";
-import { prepareResourceEntries } from "../../../../src/core/resource/resourceEntries.js";
+import { prepareResourceEntries } from "nomoss/core/resource/resourceEntries";
 
 type Ec2Client = Effect.Success<typeof makeEC2Client>;
 type Tag = { readonly Key: string; readonly Value: string };

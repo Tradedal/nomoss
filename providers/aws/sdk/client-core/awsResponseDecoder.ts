@@ -100,7 +100,7 @@ const restJsonErrorCode = (identifier: string) => {
  * the HTTP status and headers remain usable even if the document is invalid.
  */
 export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
-  "@nomoss/aws/client-core/awsResponseDecoder",
+  "@nomoss/aws/sdk/client-core/awsResponseDecoder",
   {
     make: Effect.sync(() => {
       /**

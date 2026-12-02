@@ -17,7 +17,7 @@ import {
 import {
   prepareResourceEntries,
   reconcileResourceEntries,
-} from "../../../../src/core/resource/resourceEntries.js";
+} from "nomoss/core/resource/resourceEntries";
 import type { AWSBucketRequest } from "../../generated/resources/s3/bucket.js";
 
 export class InvalidBucketConfiguration extends Data.TaggedError(

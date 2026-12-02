@@ -5,7 +5,7 @@ import { Schema } from "effect";
 import {
   type ResourceEntity,
   ResourceReferenceSchema,
-} from "../../../../../core/resource/model.js";
+} from "nomoss/core/resource/model";
 
 export type StripeChargePropsSchemaInputResourceInputAlternatives =
   | ({

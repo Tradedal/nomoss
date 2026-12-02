@@ -1,9 +1,6 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceEntity,
-  type ResourceKey,
-} from "../../../../../core/resource/model.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetReportingReportRunsReportRunInput,
@@ -57,7 +54,7 @@ export function bindStripeReportingReportRunReadInput(
  * supplies credentials and transport through its StripeClient service.
  */
 export class StripeReportingReportRunResourceClient extends Context.Service<StripeReportingReportRunResourceClient>()(
-  "nomoss/providers/stripe/client/generated/resourceBindings/ReportingReportRun/StripeReportingReportRunResourceClient",
+  "@nomoss/stripe/client/generated/resourceBindings/ReportingReportRun/StripeReportingReportRunResourceClient",
   {
     make: Effect.gen(function* () {
       const client = yield* StripeClient;

@@ -6,7 +6,7 @@ import {
   annotateResourceSchema,
   type ResourceEntity,
   ResourceReferenceSchema,
-} from "../../../../../core/resource/model.js";
+} from "nomoss/core/resource/model";
 import { StripeTopupResourceSchema } from "./StripeTopupPropsSchema.js";
 import {
   StripeTopupPropsSchemaInputResourceInputAlternatives,

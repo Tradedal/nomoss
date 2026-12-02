@@ -2,14 +2,14 @@ import { Effect, Layer, Record, Tuple } from "effect";
 import type {
   ResourceCommand,
   ResourceCommandResult,
-} from "../../../src/core/resource/lifecycle.js";
-import type { ResourceSchemaAnnotation } from "../../../src/core/resource/model.js";
-import type { ResourceCommandFailure } from "../../../src/core/resource/resourceCommandPolicy.js";
+} from "nomoss/core/resource/lifecycle";
+import type { ResourceSchemaAnnotation } from "nomoss/core/resource/model";
+import type { ResourceCommandFailure } from "nomoss/core/resource/resourceCommandPolicy";
 import {
   providerCommandPolicyTag,
   ResourceCommandPolicyResolver,
   resourceCommandPolicy,
-} from "../../../src/providers/resourceCommandPolicyLayer.js";
+} from "nomoss/providers/commands";
 import { AWSInternetGatewayResourceSchema } from "../generated/resources/ec2/internetgateway.js";
 import { AWSRouteResourceSchema } from "../generated/resources/ec2/route.js";
 import { AWSRouteTableResourceSchema } from "../generated/resources/ec2/routetable.js";

@@ -1,9 +1,6 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceEntity,
-  type ResourceKey,
-} from "../../../../../core/resource/model.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { GetQuotesQuoteInput, GetQuotesQuoteOutput } from "../quotes.js";
 import {
@@ -57,7 +54,7 @@ export function bindStripeQuoteReadInput(
  * supplies credentials and transport through its StripeClient service.
  */
 export class StripeQuoteResourceClient extends Context.Service<StripeQuoteResourceClient>()(
-  "nomoss/providers/stripe/client/generated/resourceBindings/Quote/StripeQuoteResourceClient",
+  "@nomoss/stripe/client/generated/resourceBindings/Quote/StripeQuoteResourceClient",
   {
     make: Effect.gen(function* () {
       const client = yield* StripeClient;

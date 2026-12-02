@@ -1,13 +1,13 @@
 import { assert, layer } from "@effect/vitest";
-import { Effect, Schema } from "effect";
 import {
   AWSBucketOutputsSchema as BucketOutputsSchema,
   AWSBucketPropsSchema as BucketPropsSchema,
-} from "nomoss/providers/aws/s3/bucket";
+} from "@nomoss/aws/resources/s3/bucket";
 import {
   AWSQueueOutputsSchema as QueueOutputsSchema,
   AWSQueuePropsSchema as QueuePropsSchema,
-} from "nomoss/providers/aws/sqs/queue";
+} from "@nomoss/aws/resources/sqs/queue";
+import { Effect, Schema } from "effect";
 import { ResourceModel, ResourceOutput } from "../src/core/resource/model.js";
 import {
   ResourceOutputResolver,
