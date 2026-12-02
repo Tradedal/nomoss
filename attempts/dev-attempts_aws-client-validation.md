@@ -25,6 +25,7 @@ Use the application Effect Layer and the [AWS test fixtures](../docs/development
 - [x] Signed local checks through the regenerated S3 Control and Route 53 clients verified XML decoding for `ListJobs` and `ListHostedZones`, including an empty Route 53 `Marker`. The Route 53 check used a fixture; it does not establish live coverage.
 - [x] The signed Route 53 client decoded live `ListHostedZones` and `ListHostedZonesByName` responses. The [source correction](../tools/awsServiceResources/sources/route-53.json) accepts a first page with no echoed `Marker` and keeps the constraints on the value when AWS supplies it.
 - [x] The [live Route 53 SDK test](../tests/aws/route53.integration.test.ts) creates and lists an isolated `.test` hosted zone, then creates, updates, and removes a TXT record. It checks the returned value and TTL after the update and verifies that AWS returns `NoSuchHostedZone` after cleanup.
+- [x] The [hosted zone response correction](../tools/awsServiceResources/sources/route-53.json) uses the modeled resource path for `HostedZone.Id`. A live response returned a 33-character ID that included `/hostedzone/`. The bare ID still has a 32-character limit in requests.
 
 ## Tasks
 
@@ -32,6 +33,7 @@ Use the application Effect Layer and the [AWS test fixtures](../docs/development
 - [ ] Exercise the published S3 XML and header contracts after bucket routing works. Verify `RequestCharged` on `AbortMultipartUpload` with HTTP 204, the `GetBucketTagging` array, escaped XML on `PutBucketTagging`, policy text on `PutBucketPolicy`, and the single `x-id=PutObject` query value in the signed upload. [Tagging response design](../docs/application/designs/getBucketTaggingResponseDecoding.ts)
 - [ ] Verify IAM Identity Center session renewal before AWS signing credentials exist. Refresh the cached access token with the generated `CreateToken` operation, then call `GetRoleCredentials` with that token. Verify that the returned role credentials can sign a subsequent AWS call. [Smithy security mapping](../tools/awsCloudControl/openApi.ts)
 - [ ] Recheck the live response failures in the inventory. Start with ACM `KeyAlgorithm`, then check Route 53 Resolver, WAFv2, and Identity Store. Capture the field AWS returned and verify that the corrected decoder still rejects invalid values.
+- [ ] Verify Route 53 routing generation against the pinned rules before replacing the [published routing table](../providers/aws/sdk/generated/clients/route-53/service.ts). The regenerated European Sovereign Cloud routes omit the fixed signing region `eusc-de-east-1` specified by the model.
 
 ## References
 

@@ -1442,8 +1442,8 @@ export const HostedZone = Schema.Struct({
       expected: "a string with at least 0 code points",
     }),
   ).check(
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
+    Schema.isMaxCodePoints(255).annotate({
+      expected: "a string with at most 255 code points",
     }),
   ),
   Name: Schema.String.check(

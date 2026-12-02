@@ -7,6 +7,20 @@
     "serviceId": "com.amazonaws.route53#AWSDnsV20130401",
     "corrections": [
       {
+        "id": "route53-hosted-zone-id-response-path",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.route53#HostedZone",
+          "members",
+          "Id",
+          "target"
+        ],
+        "expected": "com.amazonaws.route53#ResourceId",
+        "value": "com.amazonaws.route53#ResourcePath",
+        "reason": "CreateHostedZone and ListHostedZonesByName return an ID with the /hostedzone/ prefix. A live response returned 33 characters, which exceeds the 32-character limit on bare ResourceId values."
+      },
+      {
         "id": "route53-list-hosted-zones-optional-response-marker",
         "op": "remove",
         "path": [
