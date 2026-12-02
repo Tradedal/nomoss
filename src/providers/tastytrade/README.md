@@ -8,7 +8,7 @@
 
 ## Support
 
-The SDK can list accounts and read balances and positions. It also provides HTTP operations for instruments, market data, orders, transactions, and backtesting. It can retrieve a quote token. Use a separate client to open a [market data or account WebSocket connection](https://developer.tastytrade.com/docs/concepts/streaming/).
+The SDK can list accounts and read balances and positions. The instruments API includes option chains for equities and futures. The SDK also calls the HTTP APIs for market data, orders, transactions, and backtesting. It can retrieve a quote token. Use a separate client to open a [market data or account WebSocket connection](https://developer.tastytrade.com/docs/concepts/streaming/).
 
 ## Install
 

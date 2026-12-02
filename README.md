@@ -8,7 +8,7 @@
 
 ## Support
 
-The [AWS provider](providers/aws/README.md) can deploy and manage VPC networks, IAM roles, S3 buckets, and Lambda functions. Some generated declarations can appear in a plan before Nomoss supports their full lifecycle. Check the [AWS coverage guide](docs/application/aws-resource-coverage.md) before you deploy. The [Stripe provider](src/providers/stripe/README.md) manages products, prices, and billing portals. The [Tastytrade SDK](src/providers/tastytrade/README.md) calls the brokerage API directly.
+The [AWS provider](providers/aws/README.md) can deploy and manage VPC networks, IAM roles, S3 buckets, and Lambda functions. Check the [AWS coverage guide](docs/application/aws-resource-coverage.md) before you deploy a generated declaration. The [Stripe provider](src/providers/stripe/README.md) manages products, prices, and billing portals. The [Tastytrade SDK](src/providers/tastytrade/README.md) calls the brokerage API for accounts, positions, option chains, and orders.
 
 ## Install
 
@@ -83,7 +83,7 @@ From a Nomoss checkout, run `yarn nomoss --help` to list the examples. Pass the 
 yarn nomoss queue diff
 ```
 
-For stacks that support deployment, use `create` to deploy, `update` to apply changes, `reconcile` to refresh saved state, and `delete` to remove managed resources. The [example guide](examples/README.md) lists the commands each example supports. The [CLI guide](docs/application/cli-workflow.md) explains plan review, progress, and saved state.
+The [example guide](examples/README.md) lists the commands each stack supports. The [CLI guide](docs/application/cli-workflow.md) shows how to review and apply changes and inspect saved state.
 
 ## How it works
 

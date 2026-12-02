@@ -6,7 +6,7 @@ In the queue example, place `queue` before the operation. The example calls SQS 
 
 ## Diff, create, and update
 
-Before deployment, `diff` compares the application's declared resources with its saved state and lists what Nomoss plans to create, update, or delete. To check what currently exists at the provider, use `reconcile` to refresh that state.
+Run `diff` to compare declared resources with saved state. The plan shows each resource's type, logical ID, and proposed action. If the stack has no resources, the CLI reports that it is empty. Add `--detailed` to see property changes as YAML. Nomoss redacts protected values and labels references that resolve after apply. Use `reconcile` to refresh saved state from the provider before reviewing a new plan.
 
 Run `create` to deploy a stack that has no applied resources in saved state. Nomoss saves each resource under the stack name. If some resources were applied before an earlier run stopped, run `update` to continue.
 
@@ -61,8 +61,6 @@ Each action waits for its prerequisites to succeed and for their output values t
 
 A planned dependency update counts as unchanged if its resolved inputs match saved state and Nomoss skips the provider call. A plan with no actions reports all retained resources as unchanged.
 
-After a successful create, update, or delete, the CLI reports elapsed time and actual resource totals. Each replacement counts once. A teardown retry counts only the removals it completed. The timer starts when the displayed plan begins execution and stops after Nomoss saves the results, evaluates application outputs, and writes the final progress events. Plan preparation, source builds, and the summary itself fall outside that interval.
-
 ## Reconcile and delete
 
 Run `reconcile` to refresh applied resources that still have a declaration. The command distinguishes objects the provider found from those it confirmed absent. It retains state for removed declarations so the next plan can delete their objects. New resources become eligible after apply. An empty stack directs the operator to `create`.
@@ -102,9 +100,9 @@ Stack "native-queue"
 
 Failure diagnostics identify the stack operation and affected resource and preserve the provider's typed error. An interrupt stops local provider work.
 
-## Inspect a stack
+After a successful create, update, or delete, the CLI reports elapsed time and actual resource totals. Each replacement counts once. A teardown retry counts only the removals it completed. The timer starts when the displayed plan begins execution and stops after Nomoss saves the results, evaluates application outputs, and writes the final progress events. Plan preparation, source builds, and the summary itself fall outside that interval.
 
-`diff` shows the type, logical ID, and planned status of each resource it compared. A stack with no resources has its own message. Add `--detailed` to see saved and desired property changes as YAML. Nomoss redacts protected values and labels references whose values become available after apply.
+## Inspect a stack
 
 `state list` lists saved resources and their lifecycle status. `state read <logical-id>` shows the provider identifier, properties, and outputs for that resource, with protected values redacted. A lookup for an unknown logical ID exits with an error and points to `state list`. Both commands read the configured store directly.
 

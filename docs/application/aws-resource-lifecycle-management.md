@@ -1,26 +1,20 @@
 # AWS resource lifecycle management
 
-The AWS resource contract gives applications typed Effect services to declare resources, review a plan, and apply it. AWS definitions govern the properties an application can declare and the requests the internal client can execute.
+An AWS stack uses CloudFormation Registry definitions to validate declarations and Smithy models to call native service APIs. A resource has a deployable lifecycle once the runtime registers a policy for its type. See the [AWS coverage guide](aws-resource-coverage.md) before deploying a generated declaration.
 
 ## Declare AWS resources
 
-AWS resource generators use CloudFormation Registry definitions and relationship metadata to produce input and output schemas. A resource declaration registers its schema and returns a typed entity that the application can pass to compatible resource properties. Its inputs describe what the application controls. Its outputs describe what AWS supplies.
+Registry annotations identify each resource and distinguish read-only, write-only, and create-only properties. The planner uses those classifications to select an action. The state service retains values that future reads may omit.
 
-Generated schemas preserve required properties and nested definitions. Registry annotations identify each resource and distinguish read-only, write-only, and create-only properties. The planner uses those classifications to select an action, and the state service retains values that future reads may omit.
-
-In the relationship contract, the application passes a resource entity. Its schema restricts the source type and identifies which applied values the AWS request needs. Core checks the registered source, waits for it to apply, and validates the resolved request before mutation. AWS declarations still need entity inputs wherever generation lacks this metadata. [resource graph contract](resource-graph.md)
-
-A relationship identifies a dependency and the values a request needs. The resource policy decides which provider actions the dependency requires. The same core contract covers relationships across providers, nested properties, and requests that need several outputs. Applications can also read an AWS output directly.
+Pass a resource entity when the AWS declaration has a relationship for that property. The [resource graph contract](resource-graph.md) explains which source types are accepted and when Nomoss resolves their outputs. The resource policy determines what it must ask AWS to do.
 
 ## Generate AWS operations
 
-The official AWS Smithy models define requests and responses for native service APIs and Cloud Control. Nomoss uses Smithy's OpenAPI converter and protocol extensions to produce OpenAPI 3.1 documents. Effect normalizes the component schemas to JSON Schema Draft 2020-12 and compiles them through SchemaRepresentation. [Official AWS Smithy definitions](https://github.com/aws/api-models-aws) · [Official OpenAPI converter](https://smithy.io/2.0/guides/model-translations/converting-to-openapi.html)
-
-The generated client needs the model's execution traits as well as its payload schemas. OpenAPI extensions carry those traits into TypeScript so a request reaches the correct region with the correct signature and follows AWS rules for idempotency, pagination, and retries.
+The [AWS client generation guide](generation-architecture.md#api-clients) explains how Nomoss compiles the [official AWS Smithy models](https://github.com/aws/api-models-aws). The [Smithy OpenAPI converter](https://smithy.io/2.0/guides/model-translations/converting-to-openapi.html) carries protocol traits as well as schemas. Generated clients use these traits to select a service address, sign the request, and follow rules for idempotency, pagination, and retries.
 
 Cloud Control uses AWS JSON RPC 1.0. All operations share POST / and application/x-amz-json-1.0. X-Amz-Target identifies the operation. Since OpenAPI identifies operations by method and path, Smithy's converter creates a document with component schemas for each operation. The AWS JSON extension describes its request and response.
 
-The generator checks the Smithy converter dependencies against their pinned checksums. It removes the intermediate OpenAPI documents when compilation finishes. The resulting clients and their package manifests live under [providers/aws/generated/clients](../../providers/aws/generated/clients/).
+The generator verifies the converter's pinned dependencies and removes intermediate OpenAPI documents after compilation. Generated clients live under [`providers/aws/sdk/generated/clients`](../../providers/aws/sdk/generated/clients/).
 
 The generator constructs and transforms the complete TypeScript module through ts-morph and TypeScript AST operations. That rule also covers documentation and exports.
 
@@ -34,7 +28,7 @@ The client validates input against the generated schema before sending a request
 
 Clients use SigV4 for operations that require it. Each retry signs with the credentials available for that attempt and sends the same payload and idempotency token. The retry policy honors AWS retry hints within the configured attempt limit. Interruption stops local requests and retry waits.
 
-For an IAM Identity Center profile, run `aws sso login --profile <profile>` and set `AWS_PROFILE` to that profile. Nomoss obtains credentials for the configured account and role. If the cached access token expires, Nomoss can renew it when the profile uses a named session and the cache has a valid refresh token. Sign in again if the provider cannot renew the token. [IAM Identity Center provider](../../providers/aws/credentials/awsIdentityCenter.ts)
+The [SDK setup guide](../../providers/aws/sdk/README.md#configure) shows how to sign in with IAM Identity Center. The [credential provider](../../providers/aws/sdk/credentials/awsIdentityCenter.ts) can renew an expired access token when the profile uses a named session and the cache has a valid refresh token. Sign in again if the provider cannot renew it.
 
 The AWS runtime uses generated Nomoss clients and Effect services for request execution. AWS SDK and JavaScript Smithy packages are outside the runtime dependency graph. The [runtime dependency tracker](../../attempts/dev-attempts_aws-runtime-dependencies.md#tasks) records the remaining coverage for credential sources, service addresses, and AWS Query.
 
