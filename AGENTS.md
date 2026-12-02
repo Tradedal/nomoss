@@ -152,6 +152,10 @@ Stage only the requested files. Push only at the user's explicit request.
 
 Name branches for their work. Inspect status before and after you change history. Move branches at agreed points to integrate or recover work. Name the source and target before you merge a release. Keep validation fixes on their assigned branch until you integrate it.
 
+Follow [Worktree handoffs](docs/development/worktree-handoffs.md) for agent work. Unless the user names another integration branch, hand off a committed feature branch for integration and validation on local `dev` in the primary checkout.
+
+Use the [progress guidance](docs/development/worktree-handoffs.md#report-progress) when reporting agent work. Say what works and who owns the next step. Record Git details in the tracker.
+
 ### Recovery and revert safety
 
 Preserve staged and unstaged work. Restore or revert only exact files whose replacement the user has approved; do not use broad targets or `--staged`. Preserve the index.
@@ -160,7 +164,7 @@ Create or use a `git worktree` only on explicit user request or approval. When o
 
 Do not treat an approved worktree as a separate repository: the branch ref remains the durable integration unit, commits belong to that branch, and final integration still uses a branch merge rather than file copying between directories.
 
-Run integration merges from the checkout already on the receiving branch. Implement features in an approved feature worktree only when the user has requested or approved that worktree. Integrate branches into `main` from the primary checkout on `main` unless the task explicitly names a different receiving branch.
+Run integration merges from the primary checkout with the receiving branch checked out. Implement features in an approved feature worktree only when the user has requested or approved that worktree.
 
 ## Development annotations
 

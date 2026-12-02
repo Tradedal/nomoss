@@ -10,6 +10,8 @@ State the result each task must deliver and the behavior that establishes comple
 
 Before marking a task complete, compare the requested result and initial behavior with what the affected workflow now delivers. Confirm that it preserves the required existing behavior.
 
+When handing off work from an agent worktree, record the branch, reviewed commit, target branch, and validation results beside the affected task. Follow [Worktree handoffs](../docs/development/worktree-handoffs.md) to record the integration result.
+
 ## Scope statement
 
 Start with the current state and describe the requested change. Record the permitted scope and any behavior the change must preserve. Ask a focused question when ambiguity would change the delivery.
