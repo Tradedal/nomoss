@@ -16,6 +16,11 @@
       "type": "build"
     },
     {
+      "name": "@effect/openapi-generator",
+      "version": "4.1.7",
+      "type": "build"
+    },
+    {
       "name": "@effect/tsgo",
       "version": "0.73.4",
       "type": "build"

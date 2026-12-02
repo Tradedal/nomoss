@@ -1,0 +1,121 @@
+[
+  {
+    "name": "TastytradeAccountStatusApi",
+    "module": "accountStatus",
+    "specification": "account-status.json",
+    "revision": "7.8.5",
+    "sha256": "b5873b1318fc0af80fa6e3dcbc05cb0ee51e6a2fb526fbc02ac4a45570fca5ce"
+  },
+  {
+    "name": "TastytradeAccountsApi",
+    "module": "accounts",
+    "specification": "accounts-and-customers.json",
+    "revision": "10.74.7",
+    "sha256": "56a19159daf170950e63c50b4227c376a31f0fb634e6da1fda933769d6f781b7"
+  },
+  {
+    "name": "TastytradeBacktestingApi",
+    "module": "backtesting",
+    "specification": "backtesting.json",
+    "revision": "1.0.0",
+    "sha256": "482676159080f9823721ac7273a0f466d454e7d4fb57323a9f891f9b76982c1d"
+  },
+  {
+    "name": "TastytradeBalancesAndPositionsApi",
+    "module": "balancesAndPositions",
+    "specification": "balances-and-positions.json",
+    "revision": "4.38.2",
+    "sha256": "0fa49e96241c49e7e280b9c9536b72f31316b2c7eb1e6d96c5fefb65a20c945b"
+  },
+  {
+    "name": "TastytradeInstrumentsApi",
+    "module": "instruments",
+    "specification": "instruments.json",
+    "revision": "0.0.1",
+    "sha256": "a4367fb9dd060cbd18c0fcf5c7adac8f0f9ff65489e58508ebebfdabc5350538"
+  },
+  {
+    "name": "TastytradeMarginConfigurationApi",
+    "module": "marginConfiguration",
+    "specification": "margin-configuration.json",
+    "revision": "1.0.0",
+    "sha256": "8e3345fcb69edda4d70d52ac4b73ba77aeef1ec0e68ca8092293d8246d8ed48a"
+  },
+  {
+    "name": "TastytradeMarginRequirementsApi",
+    "module": "marginRequirements",
+    "specification": "margin-requirements.json",
+    "revision": "11.24.0",
+    "sha256": "ada237bd3e263bb73536c86f0baf8902f6af051b92dcb1d7b713a4b079396c63"
+  },
+  {
+    "name": "TastytradeMarketDataApi",
+    "module": "marketData",
+    "specification": "market-data.json",
+    "revision": "v0",
+    "sha256": "cdff4ad12ca5cfd0f1059b54ce9a47b463b53d3e60c23796b8484a8f1e15fc40"
+  },
+  {
+    "name": "TastytradeMarketMetricsApi",
+    "module": "marketMetrics",
+    "specification": "market-metrics.json",
+    "revision": "1.9.1",
+    "sha256": "20d26a5f07b069a9d37c0bb1178aec0a26f291fab94427043f8b77aff5cad7a6"
+  },
+  {
+    "name": "TastytradeMarketSessionsApi",
+    "module": "marketSessions",
+    "specification": "market-sessions.json",
+    "revision": "2.3.0",
+    "sha256": "aa70f11f83430d1ada8f4b5a7ca8aa03ad5576920961bf381a3cf8b064c5319b"
+  },
+  {
+    "name": "TastytradeNetLiquidatingValueHistoryApi",
+    "module": "netLiquidatingValueHistory",
+    "specification": "net-liquidating-value-history.json",
+    "revision": "v0",
+    "sha256": "b220816e64fbc3bf6388092bd93def9ebb7a46802f8a51e88def35cf4308ed59"
+  },
+  {
+    "name": "TastytradeOrdersApi",
+    "module": "orders",
+    "specification": "orders.json",
+    "revision": "0.0.1",
+    "sha256": "17655b092825642e0d60bb38cc484ba2ee7d514d6ca63b8c1607d1b928c0cfb5"
+  },
+  {
+    "name": "TastytradeQuoteAlertsApi",
+    "module": "quoteAlerts",
+    "specification": "quote-alerts.json",
+    "revision": "1.24.0",
+    "sha256": "cd4ba9004d024e46584309a8b7fde8cdf05ac9fa2ad1f6e9c69f27943b4d2489"
+  },
+  {
+    "name": "TastytradeRiskParametersApi",
+    "module": "riskParameters",
+    "specification": "risk-parameters.json",
+    "revision": "3.72.1",
+    "sha256": "c54a3fd51e697d6bb319c32c990e4da8600ecdace749d5a2a6adf30411026cc1"
+  },
+  {
+    "name": "TastytradeSymbolSearchApi",
+    "module": "symbolSearch",
+    "specification": "symbol-search.json",
+    "revision": "1.0.0",
+    "sha256": "9ae5413056445967b20ad76abc6efc6d0a06976813bbe68b40b6aeef0ef61799"
+  },
+  {
+    "name": "TastytradeTransactionsApi",
+    "module": "transactions",
+    "specification": "transactions.json",
+    "revision": "11.9.0",
+    "sha256": "b07ba882ea1737dc474d7073e213abd1cadff9d3318c2d375bda81cca2d41d81"
+  },
+  {
+    "name": "TastytradeWatchlistsApi",
+    "module": "watchlists",
+    "specification": "watchlists.json",
+    "revision": "2.2.0",
+    "sha256": "23a68f518f91bab66a4cb440b696ac8af6c500db9b427cfb4b5138e0adc854c4"
+  }
+]

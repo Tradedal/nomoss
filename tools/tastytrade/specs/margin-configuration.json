@@ -1,0 +1,176 @@
+{
+  "info": {
+    "version": "1.0.0",
+    "title": "Margin Configuration",
+    "description": "Returns the global margin configuration, including the risk-free rate."
+  },
+  "paths": {
+    "/margin-requirements-public-configuration": {
+      "get": {
+        "description": "Returns the publicly accessible, read-only global margin configuration, such as the risk-free rate. This endpoint requires no account context.",
+        "responses": {
+          "200": {
+            "description": "The global, read-only margin configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MarginRequirementsGlobalConfiguration"
+                    },
+                    "context": {
+                      "type": "string",
+                      "example": "/margin-requirements-public-configuration"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "context"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid access token. Note: a missing or malformed `User-Agent` header also produces a 401, but it is returned as an HTML error page from the proxy layer rather than this JSON error body. tastytrade requires the `User-Agent` format `<product>/<version>` on every request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "example": {
+                    "error": {
+                      "code": "unauthorized",
+                      "message": "No valid access token was provided; access tokens expire after 15 minutes."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Back off exponentially and reduce the request rate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Standard tastytrade error envelope. Branch on error.code, not the message text.",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Machine-readable error code (see the Error reference)."
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable explanation."
+                        },
+                        "errors": {
+                          "type": "array",
+                          "description": "Present for multi-error / validation failures; one entry per problem.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "domain": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "margin-requirements-public-configuration"
+        ],
+        "operationId": "getMarginRequirementsPublicConfiguration",
+        "x-tt-class": "read",
+        "x-money-moving": false,
+        "x-idempotent": true,
+        "x-rate-limit-bucket": "read",
+        "summary": "Get Public Margin Configuration"
+      }
+    }
+  },
+  "openapi": "3.1.1",
+  "components": {
+    "schemas": {
+      "MarginRequirementsGlobalConfiguration": {
+        "type": "object",
+        "required": [
+          "risk-free-rate"
+        ],
+        "properties": {
+          "risk-free-rate": {
+            "type": "string",
+            "format": "decimal"
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "url": "https://developer.tastytrade.com/reference/risk-parameters/getMarginRequirementsPublicConfiguration/"
+  }
+}

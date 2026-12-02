@@ -1,8 +1,10 @@
+import { NodeHttpClient } from "@effect/platform-node";
 import { Layer } from "effect";
 import { Command } from "effect/cli";
 import { stackCommandRuntimeLayer, withStackCommands } from "nomoss/cli";
 import { queueStack } from "./queue/application.js";
 import { billingStack } from "./stripe-billing/application.js";
+import { tastytradeCommands } from "./tastytrade/commands.js";
 
 const queue = Command.make("queue").pipe(
   Command.withDescription("Manage an Amazon SQS queue"),
@@ -27,6 +29,10 @@ const billing = Command.make("stripe-billing").pipe(
 );
 
 export const exampleCommands = Command.make("nomoss").pipe(
-  Command.withDescription("Manage the Nomoss example stacks"),
-  Command.withSubcommands([queue, billing]),
+  Command.withDescription("Run the Nomoss examples"),
+  Command.withSubcommands([
+    queue,
+    billing,
+    tastytradeCommands.pipe(Command.provide(NodeHttpClient.layerUndici)),
+  ]),
 );

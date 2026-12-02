@@ -73,6 +73,7 @@ const project = new javascript.NodeProject({
     "typescript-ast@npm:typescript@6.0.2",
 
     `@effect/vitest@${effectVersion}`,
+    `@effect/openapi-generator@${effectVersion}`,
     "vite@^8.0.7",
     "vitest@^5.0.5",
   ],
@@ -303,6 +304,8 @@ project.package.addField("scripts", {
   "generate:aws-management": "tsx tools/compileAwsManagementRegistry.ts",
   "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
   "generate:stripe-client": "tsx tools/compileStripeClient.ts",
+  "generate:tastytrade-client":
+    "node --import tsx tools/compileTastytradeClient.ts",
   lint: "biome lint --reporter=summary",
   "lint:fix": "biome check --write",
   nomoss: "tsx examples/cli.ts",
@@ -318,6 +321,7 @@ project.package.addField("scripts", {
 });
 
 project.gitignore.addPatterns(".nomoss/");
+project.gitignore.addPatterns("/.env");
 project.gitignore.addPatterns("/.vscode/");
 project.gitignore.addPatterns("refs/");
 project.gitignore.addPatterns(`/${awsSdkDirectory}/dist/`);

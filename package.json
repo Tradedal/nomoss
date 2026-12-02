@@ -14,6 +14,7 @@
     "generate:aws-management": "tsx tools/compileAwsManagementRegistry.ts",
     "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
     "generate:stripe-client": "tsx tools/compileStripeClient.ts",
+    "generate:tastytrade-client": "node --import tsx tools/compileTastytradeClient.ts",
     "lint": "biome lint --reporter=summary",
     "lint:fix": "biome check --write",
     "nomoss": "tsx examples/cli.ts",
@@ -28,6 +29,7 @@
     "@aws-cdk/service-spec-importers": "0.0.145",
     "@aws-cdk/service-spec-types": "0.0.289",
     "@biomejs/biome": "2.6.9",
+    "@effect/openapi-generator": "4.1.7",
     "@effect/tsgo": "0.73.4",
     "@effect/vitest": "4.1.7",
     "@tradedal/linteffect": "0.1.2-dev",
@@ -105,6 +107,14 @@
         "types": "./src/providers/stripe/index.ts",
         "default": "./dist/package/src/providers/stripe/index.js"
       },
+      "./providers/tastytrade": {
+        "types": "./src/providers/tastytrade/index.ts",
+        "default": "./dist/package/src/providers/tastytrade/index.js"
+      },
+      "./providers/tastytrade/*": {
+        "types": "./src/providers/tastytrade/generated/*.ts",
+        "default": "./dist/package/src/providers/tastytrade/generated/*.js"
+      },
       "./package.json": "./package.json"
     }
   },
@@ -125,6 +135,8 @@
     "./providers/aws/resourceCommands": null,
     "./providers/aws/*": "./providers/aws/generated/resources/*.ts",
     "./providers/stripe": "./src/providers/stripe/index.ts",
+    "./providers/tastytrade": "./src/providers/tastytrade/index.ts",
+    "./providers/tastytrade/*": "./src/providers/tastytrade/generated/*.ts",
     "./package.json": "./package.json"
   },
   "workspaces": [
