@@ -43,6 +43,8 @@
     "./rest-xml-codecs": "./client-core/awsRestXmlCodecs.ts",
     "./retry": "./client-core/awsRetryPolicy.ts",
     "./signer": "./client-core/awsRequestSigner.ts",
+    "./signin": "./generated/clients/signin/client.ts",
+    "./signin/schemas": "./generated/clients/signin/schemas.ts",
     "./sso": "./generated/clients/sso/client.ts",
     "./sso/schemas": "./generated/clients/sso/schemas.ts",
     "./sso-oidc": "./generated/clients/sso-oidc/client.ts",
@@ -222,6 +224,14 @@
       "./signer": {
         "types": "./dist/client-core/awsRequestSigner.d.ts",
         "default": "./dist/client-core/awsRequestSigner.js"
+      },
+      "./signin": {
+        "types": "./dist/generated/clients/signin/client.d.ts",
+        "default": "./dist/generated/clients/signin/client.js"
+      },
+      "./signin/schemas": {
+        "types": "./dist/generated/clients/signin/schemas.d.ts",
+        "default": "./dist/generated/clients/signin/schemas.js"
       },
       "./sso": {
         "types": "./dist/generated/clients/sso/client.d.ts",

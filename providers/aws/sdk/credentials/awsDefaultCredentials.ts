@@ -1,3 +1,4 @@
+import { NodeChildProcessSpawner } from "@effect/platform-node-shared";
 import {
   AwsClientConfigurationError,
   AwsCredentialProvider,
@@ -14,6 +15,7 @@ import {
   Clock,
   Config,
   Effect,
+  Equal,
   Exit,
   Layer,
   Match,
@@ -34,6 +36,8 @@ import {
   AwsIdentityCenter,
   IdentityCenterProfile,
 } from "./awsIdentityCenter.js";
+import { AwsLoginCredentials } from "./awsLoginCredentials.js";
+import { makeAwsProcessCredentials } from "./awsProcessCredentials.js";
 import { awsSharedProfilesLayer } from "./awsSharedProfilesLayer.js";
 import { AwsWorkloadCredentials } from "./awsWorkloadCredentials.js";
 
@@ -44,6 +48,16 @@ import { AwsWorkloadCredentials } from "./awsWorkloadCredentials.js";
 const staticCredentials = AwsCredentials.mapFields(Struct.omit(["expiration"]));
 
 const setting = (name: string) => Config.option(Config.NonEmptyString(name));
+
+const canDiscoverWorkload = Predicate.Struct({
+  implicit: Equal.equals(true),
+  accessKeyId: Predicate.isUndefined,
+  secretAccessKey: Predicate.isUndefined,
+  processCommand: Predicate.isUndefined,
+  loginSession: Predicate.isUndefined,
+  source: Predicate.isUndefined,
+  sourceProfile: Predicate.isUndefined,
+});
 
 /**
  * The profileRoleRequest schema checks the STS parameters from a shared
@@ -83,6 +97,8 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     const identityCenter = yield* AwsIdentityCenter;
     const assumeRole = yield* makeAwsAssumeRole;
     const workload = yield* AwsWorkloadCredentials;
+    const login = yield* AwsLoginCredentials;
+    const resolveProcessCredentials = yield* makeAwsProcessCredentials;
 
     /**
      * The resolveCredentialSource operation uses the source named by a role
@@ -243,6 +259,15 @@ export const awsDefaultCredentialsLayer = Layer.effect(
         return yield* Match.value({
           staticSource,
           identityCenterSource,
+          implicit,
+          accessKeyId: profile.aws_access_key_id,
+          secretAccessKey: profile.aws_secret_access_key,
+          processCommand: Option.getOrUndefined(
+            Record.get(profile, "credential_process"),
+          ),
+          loginSession: Option.getOrUndefined(
+            Record.get(profile, "login_session"),
+          ),
           cyclic: visited.includes(name),
           roleArn: Option.getOrUndefined(Record.get(profile, "role_arn")),
           tokenFile: Option.getOrUndefined(
@@ -251,20 +276,13 @@ export const awsDefaultCredentialsLayer = Layer.effect(
           source: Option.getOrUndefined(
             Record.get(profile, "credential_source"),
           ),
+          sourceProfile: profile.source_profile,
           chainedSource:
             visited.length > 0 && profile.source_profile === undefined,
           conflictingWebSource:
             profile.web_identity_token_file !== undefined &&
             (profile.source_profile !== undefined ||
               profile.credential_source !== undefined),
-          canDiscoverWorkload:
-            implicit &&
-            profile.aws_access_key_id === undefined &&
-            profile.aws_secret_access_key === undefined &&
-            profile.credential_process === undefined &&
-            profile.login_session === undefined &&
-            profile.credential_source === undefined &&
-            profile.source_profile === undefined,
         }).pipe(
           Match.when({ staticSource: { _tag: "Some" } }, ({ staticSource }) =>
             Effect.succeed(staticSource.value),
@@ -419,6 +437,9 @@ export const awsDefaultCredentialsLayer = Layer.effect(
             ({ source }) =>
               resolveCredentialSource(name, source, environmentCredentials),
           ),
+          Match.when({ processCommand: Match.defined }, ({ processCommand }) =>
+            resolveProcessCredentials(name, processCommand),
+          ),
           Match.when({ identityCenterSource: true }, () =>
             resolveIdentityCenter(shared).pipe(
               Effect.mapError(
@@ -429,7 +450,10 @@ export const awsDefaultCredentialsLayer = Layer.effect(
               ),
             ),
           ),
-          Match.when({ canDiscoverWorkload: true }, () =>
+          Match.when({ loginSession: Match.defined }, ({ loginSession }) =>
+            login.resolveCredentials(name, loginSession, profileRegion),
+          ),
+          Match.when(canDiscoverWorkload, () =>
             discoverWorkload(
               Option.orElse(configuredRegion, () =>
                 Record.get(profile, "region"),
@@ -547,8 +571,10 @@ export const awsDefaultCredentialsLayer = Layer.effect(
   }),
 ).pipe(
   Layer.provide(AwsIdentityCenter.layer),
+  Layer.provide(AwsLoginCredentials.layer),
   Layer.provide(AwsWorkloadCredentials.layer),
   Layer.provide(awsCredentialExchangeClientLayer),
+  Layer.provide(NodeChildProcessSpawner.layer),
   Layer.provide(awsSharedProfilesLayer),
   Layer.provide(Digest.layerWebCrypto),
 );

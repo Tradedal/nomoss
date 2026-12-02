@@ -91,6 +91,12 @@ With `AWS_PROFILE` set, the Layer uses that profile for credentials even when ac
 
 A profile with `role_arn` can name a `source_profile` or set `credential_source` to `Environment`, `EcsContainer`, or `Ec2InstanceMetadata`. The SDK uses the source credentials to call STS, then signs application requests with the returned role credentials. Clients in the same runtime share the session and renew it when a request needs fresh credentials. Use the [identity probe](../../../examples/aws/README.md) from a Nomoss checkout to check which principal signs requests.
 
+### Local sign-in and credential helpers
+
+A profile created by `aws login` sets `login_session`. The SDK reads the CLI session from `~/.aws/login/cache`, or from the directory set by `AWS_LOGIN_CACHE_DIRECTORY`. It contacts AWS Sign-In when credentials are close to expiration and saves the new refresh token. If the session is unavailable, the error names the profile that needs a new sign-in.
+
+A profile can set `credential_process` to a trusted command that emits [Version 1 credential JSON](../../../refs/aws-sdk-js-v3/packages/credential-providers/README.md). The SDK runs that command in a shell and uses its output to sign requests. If the output includes an expiration, the SDK runs the helper again when it needs fresh credentials.
+
 ### Workload credentials
 
 When the application leaves profile selection unset and supplies neither environment keys nor credentials in the default profile, the SDK looks for a web identity token file, then a container credential URL. It uses EC2 instance metadata when neither is configured. If a configured source fails, the SDK reports that failure. Set `AWS_EC2_METADATA_DISABLED=true` to prevent instance metadata requests.

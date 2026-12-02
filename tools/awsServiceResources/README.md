@@ -68,4 +68,6 @@ When adding management, follow the [resource management development guide](../..
 
 ## Generate credential exchange operations
 
-Run `yarn generate:aws-credential-clients` from the repository root after changing the [pinned credential models](sources/credentials.json). The command writes the STS, SSO, and SSO OIDC clients in [sdk/generated/clients](../../providers/aws/sdk/generated/clients/) and the [partition lookup used to resolve AWS addresses](../../providers/aws/sdk/client-core/generated/partitions.ts). The [SDK credentials code](../../providers/aws/sdk/credentials/) calls the generated operations to obtain or renew credentials.
+Run `yarn generate:aws-credential-clients` from the repository root after changing the [pinned credential models](sources/credentials.json). The command writes the AWS Sign-In, STS, SSO, and SSO OIDC clients in [sdk/generated/clients](../../providers/aws/sdk/generated/clients/) and the [partition lookup used to resolve AWS addresses](../../providers/aws/sdk/client-core/generated/partitions.ts). The [SDK credentials code](../../providers/aws/sdk/credentials/) calls the generated operations to obtain or renew credentials.
+
+The Sign-In model comes from the AWS SDK for JavaScript repository. Place `codegen/sdk-codegen/aws-models/signin.json` from the revision in the credential manifest under `refs/aws-sdk-js-v3/`. Generation checks its SHA-256 before reading the model.

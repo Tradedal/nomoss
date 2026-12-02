@@ -4,9 +4,11 @@ import {
   Context,
   Data,
   Effect,
+  Equal,
   Iterable,
   Match,
   Option,
+  Predicate,
   pipe,
   Record,
   Result,
@@ -381,7 +383,13 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
         );
         const jsonRequest = Option.map(
           Option.fromUndefinedOr(rest),
-          (request) => requests.restJsonFields(input, request, withRest),
+          (request) =>
+            requests.restJsonFields(
+              input,
+              request,
+              withRest,
+              operation.requestMediaType,
+            ),
         );
 
         const requestFields = Match.value(protocol).pipe(
@@ -461,6 +469,16 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
           Match.orElse(() => Option.none()),
         );
 
+        const bindsPayload = Predicate.Struct({ payload: Equal.equals(true) });
+        const needsRequestHttpApiSchema = Arr.some(
+          [
+            Option.isSome(rpcPayload),
+            Option.exists(jsonRequest, bindsPayload),
+            Option.exists(xmlRequest, bindsPayload),
+          ],
+          Equal.equals(true),
+        );
+
         const imports = Arr.flatten([
           response.imports,
           Option.match(jsonRequest, {
@@ -476,9 +494,7 @@ export class AwsClientModuleDefinition extends Context.Service<AwsClientModuleDe
             ),
             Option.liftPredicate(
               httpApiSchemaImport,
-              () =>
-                Option.isSome(rpcPayload) ||
-                Option.exists(xmlRequest, ({ payload }) => payload),
+              () => needsRequestHttpApiSchema,
             ),
           ]),
         ]);

@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import software.amazon.smithy.aws.traits.auth.SigV4Trait;
@@ -1092,8 +1093,8 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
      * The addRestJsonMetadata method lets the emitter validate the caller's
      * input as one object even though OpenAPI describes the body and parameters
      * separately. Smithy permits one {@code httpPayload} member per input. A
-     * buffered blob with that trait takes the entire body, so the emitter
-     * receives it only in the binary request metadata.
+     * structured payload takes the entire JSON body. A buffered blob
+     * supplies the bytes directly and uses the binary request metadata.
      *
      * @see HttpBindingIndex#getRequestBindings
      * @see "refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpPayload)"
@@ -1104,9 +1105,13 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
       var index = HttpBindingIndex.of(model);
       var converter = context.getJsonSchemaConverter();
 
+      Predicate<HttpBinding> isPayload = binding -> binding.getLocation() == HttpBinding.Location.PAYLOAD;
+      Predicate<HttpBinding> isStructured = binding ->
+          model.expectShape(binding.getMember().getTarget()).isStructureShape();
+      var isNonStructuredPayload = isPayload.and(isStructured.negate());
+
       var bindings = index.getRequestBindings(shape).values().stream()
-          .collect(Collectors.partitioningBy(
-              binding -> binding.getLocation() == HttpBinding.Location.PAYLOAD));
+          .collect(Collectors.partitioningBy(isNonStructuredPayload));
 
       var fields = bindings.get(false).stream()
           .collect(ObjectNode.collectStringKeys(
@@ -1218,7 +1223,7 @@ public final class AwsJsonOpenApiExtension implements Smithy2OpenApiExtension {
      */
     private static ObjectNode restJsonBinding(OperationShape shape, HttpBinding binding) {
       return switch (binding.getLocation()) {
-        case LABEL, QUERY, QUERY_PARAMS, HEADER, DOCUMENT -> Node.objectNode()
+        case LABEL, QUERY, QUERY_PARAMS, HEADER, DOCUMENT, PAYLOAD -> Node.objectNode()
             .withMember("location", binding.getLocation().toString())
             .withMember("name", binding.getLocationName());
         default -> throw new IllegalArgumentException(
