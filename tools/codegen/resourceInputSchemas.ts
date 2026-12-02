@@ -1,8 +1,10 @@
 import {
   Array as Arr,
+  JsonPointer,
   Match,
   Number as Num,
   Option,
+  Result,
   Schema,
   SchemaAST,
   SchemaGetter,
@@ -54,41 +56,46 @@ export const resourceInputReference: SchemaRepresentation.ReferencePolicy = ({
   );
 
 /**
- * The applyResourceRelationships function includes changed fields' entity
- * codecs in dictionary values because TypeScript applies index signatures
- * to named fields too. Optional properties keep their metadata on those
- * fields; the dictionary's union accepts values without making its keys
- * required or changing the provider's checks on other properties.
+ * A resource field path selects the same value through a union or a deferred
+ * schema, since neither adds a field. Projections preserve the retained fields'
+ * optionality. Relationship rules also admit the new entity codecs in a
+ * dictionary's index signature because it applies to its named fields.
  *
  * Each propertyPath names properties and uses '*' to select
  * array elements. An empty path selects the current node. A union or
  * deferred schema adds no property, so the same path applies inside it.
- * If a path does not match, the value schema stays unchanged. JSON
- * dictionaries can still accept references inside their values. With
+ * JSON dictionaries can still accept references inside their values. With
  * acceptValues enabled, relationship fields also accept their original
  * provider values under the original constraints.
  */
-export const applyResourceRelationships = (
+const transformResourcePaths = (
   ast: SchemaAST.AST,
   relationships: ReadonlyArray<{
     readonly propertyPath: ReadonlyArray<string>;
-    readonly reference: SchemaAST.AST;
+    readonly reference?: SchemaAST.AST;
   }>,
   acceptValues = false,
+  mode: "relationships" | "select" | "omit" = "relationships",
 ): SchemaAST.AST => {
   // An exhausted relationship path selects this value. Keep its original
   // constraints as an alternative only when the caller permits provider values
   // alongside entities; otherwise the declaration requires a resource entity.
-  const references = Arr.map(
+  const references = Arr.filterMap(
     Arr.filter(
       relationships,
       (relationship) => relationship.propertyPath.length === 0,
     ),
-    (relationship) => relationship.reference,
+    ({ reference }) => Result.fromNullishOr(reference, () => undefined),
   );
 
-  const result: SchemaAST.AST = Match.value(relationships.length).pipe(
-    Match.when(0, () => ast),
+  const result: SchemaAST.AST = Match.value({
+    count: relationships.length,
+    mode,
+    selected: Arr.some(relationships, ({ propertyPath }) =>
+      Arr.isReadonlyArrayEmpty(propertyPath),
+    ),
+  }).pipe(
+    Match.whenOr({ count: 0 }, { mode: "select", selected: true }, () => ast),
     Match.orElse(() =>
       Arr.match(references, {
         onNonEmpty: (references) =>
@@ -111,7 +118,7 @@ export const applyResourceRelationships = (
                * entering its value. The replacement property retains metadata
                * carried by that value's AST, including optionality and encoding.
                */
-              const fields = Arr.map(node.propertySignatures, (field) => {
+              const fields = Arr.filterMap(node.propertySignatures, (field) => {
                 const nested = Arr.map(
                   Arr.filter(
                     relationships,
@@ -123,16 +130,32 @@ export const applyResourceRelationships = (
                     reference: relationship.reference,
                   }),
                 );
-                const value = applyResourceRelationships(
-                  field.type,
-                  nested,
-                  acceptValues,
+                return Match.value({
+                  mode,
+                  matched: Arr.isReadonlyArrayNonEmpty(nested),
+                  leaf: Arr.some(nested, ({ propertyPath }) =>
+                    Arr.isReadonlyArrayEmpty(propertyPath),
+                  ),
+                }).pipe(
+                  Match.whenOr(
+                    { mode: "select", matched: false },
+                    { mode: "omit", leaf: true },
+                    () => Result.fail(undefined),
+                  ),
+                  Match.orElse(() =>
+                    Result.succeed(
+                      new SchemaAST.PropertySignature(
+                        field.name,
+                        transformResourcePaths(
+                          field.type,
+                          nested,
+                          acceptValues,
+                          mode,
+                        ),
+                      ),
+                    ),
+                  ),
                 );
-
-                const property: SchemaAST.PropertySignature =
-                  new SchemaAST.PropertySignature(field.name, value);
-
-                return property;
               });
 
               // TypeScript index signatures also constrain named properties.
@@ -141,72 +164,78 @@ export const applyResourceRelationships = (
               const relatedFields = Arr.filter(
                 fields,
                 (field, index) =>
+                  mode === "relationships" &&
                   field.type !== node.propertySignatures[index].type,
               );
 
-              const dictionaries = Arr.map(
-                node.indexSignatures,
-                (signature) => {
-                  // Saved JSON dictionaries can contain unresolved resource
-                  // references. Use core's JSON input codec for those values so
-                  // saving a declaration preserves its dependencies.
-                  const value = Match.value(signature.type).pipe(
-                    Match.when(
-                      {
-                        _tag: "Declaration",
-                        annotations: {
-                          representation: { id: "effect/schema/Json" },
-                        },
-                      },
-                      () => {
-                        const json = Schema.declare<ResourceInputJson>(
-                          Schema.is(ResourceInputJsonSchema),
-                          {
-                            // @effect-diagnostics-next-line experimentalApiUsage:off
-                            toCode: () => {
-                              const code = {
-                                runtime: print(
-                                  identifier("ResourceInputJsonSchema"),
-                                ),
-                                Type: print(
-                                  factory.createTypeReferenceNode(
-                                    "ResourceInputJson",
-                                  ),
-                                ),
-                              };
-
-                              return code;
-                            },
-                            toCodec: () =>
-                              Schema.link<ResourceInputJson>()(
-                                ResourceInputJsonSchema,
-                                {
-                                  decode: SchemaGetter.passthrough(),
-                                  encode: SchemaGetter.passthrough(),
-                                },
-                              ),
+              const dictionaries = Match.value(mode).pipe(
+                Match.when("select", () => []),
+                Match.when("omit", () => node.indexSignatures),
+                Match.orElse(() =>
+                  Arr.map(node.indexSignatures, (signature) => {
+                    // Saved JSON dictionaries can contain unresolved resource
+                    // references. Use core's JSON input codec for those values so
+                    // saving a declaration preserves its dependencies.
+                    const value = Match.value(signature.type).pipe(
+                      Match.when(
+                        {
+                          _tag: "Declaration",
+                          annotations: {
+                            representation: { id: "effect/schema/Json" },
                           },
-                        );
+                        },
+                        () => {
+                          const json = Schema.declare<ResourceInputJson>(
+                            Schema.is(ResourceInputJsonSchema),
+                            {
+                              // @effect-diagnostics-next-line experimentalApiUsage:off
+                              toCode: () => {
+                                const code = {
+                                  runtime: print(
+                                    identifier("ResourceInputJsonSchema"),
+                                  ),
+                                  Type: print(
+                                    factory.createTypeReferenceNode(
+                                      "ResourceInputJson",
+                                    ),
+                                  ),
+                                };
 
-                        const dictionaryValue: SchemaAST.AST = json.ast;
+                                return code;
+                              },
+                              toCodec: () =>
+                                Schema.link<ResourceInputJson>()(
+                                  ResourceInputJsonSchema,
+                                  {
+                                    decode: SchemaGetter.passthrough(),
+                                    encode: SchemaGetter.passthrough(),
+                                  },
+                                ),
+                            },
+                          );
 
-                        return dictionaryValue;
-                      },
-                    ),
-                    Match.orElse((ast) => ast),
-                  );
+                          const dictionaryValue: SchemaAST.AST = json.ast;
 
-                  const dictionary: SchemaAST.IndexSignature =
-                    new SchemaAST.IndexSignature(
-                      signature.parameter,
-                      new SchemaAST.Union([
-                        value,
-                        ...Arr.map(relatedFields, (field) => field.type),
-                      ]),
+                          return dictionaryValue;
+                        },
+                      ),
+                      Match.orElse((ast) => ast),
                     );
 
-                  return dictionary;
-                },
+                    const dictionary: SchemaAST.IndexSignature =
+                      new SchemaAST.IndexSignature(
+                        signature.parameter,
+                        new SchemaAST.Union(
+                          Arr.prepend(
+                            Arr.map(relatedFields, (field) => field.type),
+                            value,
+                          ),
+                        ),
+                      );
+
+                    return dictionary;
+                  }),
+                ),
               );
 
               const result: SchemaAST.AST = new SchemaAST.Objects(
@@ -239,10 +268,10 @@ export const applyResourceRelationships = (
                 }),
               );
               const elements = Arr.map(node.elements, (element) =>
-                applyResourceRelationships(element, nested, acceptValues),
+                transformResourcePaths(element, nested, acceptValues, mode),
               );
               const rest = Arr.map(node.rest, (element) =>
-                applyResourceRelationships(element, nested, acceptValues),
+                transformResourcePaths(element, nested, acceptValues, mode),
               );
 
               const result: SchemaAST.AST = new SchemaAST.Arrays(
@@ -267,10 +296,11 @@ export const applyResourceRelationships = (
             Match.tag("Union", (node) => {
               const result: SchemaAST.AST = new SchemaAST.Union(
                 Arr.map(node.types, (member) =>
-                  applyResourceRelationships(
+                  transformResourcePaths(
                     member,
                     relationships,
                     acceptValues,
+                    mode,
                   ),
                 ),
                 node.options,
@@ -289,10 +319,11 @@ export const applyResourceRelationships = (
             Match.tag("Suspend", (node) => {
               const result: SchemaAST.AST = new SchemaAST.Suspend(
                 () =>
-                  applyResourceRelationships(
+                  transformResourcePaths(
                     node.thunk(),
                     relationships,
                     acceptValues,
+                    mode,
                   ),
                 node.annotations,
                 undefined,
@@ -310,6 +341,49 @@ export const applyResourceRelationships = (
 
   return result;
 };
+
+export const applyResourceRelationships = (
+  ast: SchemaAST.AST,
+  relationships: ReadonlyArray<{
+    readonly propertyPath: ReadonlyArray<string>;
+    readonly reference: SchemaAST.AST;
+  }>,
+  acceptValues = false,
+) => transformResourcePaths(ast, relationships, acceptValues);
+
+/**
+ * The Registry classifies fields by JSON Pointer from its properties object.
+ * Unescaping tokens preserves field names that contain a slash or tilde.
+ * @see ../../refs/cloudformation-resource-schema/README.md (Resource semantics)
+ * @see ../../refs/effect/packages/effect/src/JsonPointer.ts (parseUriFragment)
+ */
+export const registryPropertyPaths = (paths: ReadonlyArray<string>) =>
+  Arr.getSomes(
+    Arr.map(paths, (path) =>
+      Option.fromUndefinedOr(JsonPointer.parseUriFragment(`#${path}`)).pipe(
+        Option.filter((tokens) => tokens[0] === "properties"),
+        Option.map((tokens) => Arr.drop(tokens, 1)),
+      ),
+    ),
+  );
+
+/**
+ * Read-only paths select saved outputs, while write-only paths remove values
+ * the provider never returns. A selected parent retains the modeled schema
+ * for its entire value.
+ * @see ../../refs/cloudformation-resource-schema/README.md (readOnlyProperties and writeOnlyProperties)
+ */
+export const projectResourceProperties = (
+  ast: SchemaAST.AST,
+  paths: ReadonlyArray<ReadonlyArray<string>>,
+  mode: "select" | "omit",
+) =>
+  transformResourcePaths(
+    ast,
+    Arr.map(paths, (propertyPath) => ({ propertyPath })),
+    false,
+    mode,
+  );
 
 /**
  * The referenceSchema helper gives generated declaration fields the

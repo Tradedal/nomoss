@@ -4,6 +4,24 @@
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "73e4f75747396176053a0fcc910261cf670c7e133c1cebcfffefa703fad3ce68",
     "serviceId": "com.amazonaws.s3#AmazonS3",
+    "corrections": [
+      {
+        "id": "s3-put-bucket-metrics-success-status",
+        "reason": "A signed PutBucketMetricsConfiguration call on a general purpose bucket returned HTTP 204 with no body.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3#PutBucketMetricsConfiguration", "traits", "smithy.api#http", "code"],
+        "expected": 200,
+        "value": 204
+      },
+      {
+        "id": "s3-put-bucket-tagging-success-status",
+        "reason": "A signed PutBucketTagging call on a general purpose bucket applied the tags and returned HTTP 204 with no body.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3#PutBucketTagging", "traits", "smithy.api#http", "code"],
+        "expected": 200,
+        "value": 204
+      }
+    ],
     "operations": [
       "AbortMultipartUpload",
       "CreateBucket",

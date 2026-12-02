@@ -96,6 +96,7 @@ export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
     requestChecksum: Schema.optionalKey(
       Schema.Struct({
         algorithmHeader: Schema.optionalKey(Schema.NonEmptyString),
+        whenSpecified: Schema.optionalKey(Schema.Literal(true)),
       }),
     ),
   }),
@@ -148,6 +149,7 @@ export const AwsRestRequest = Schema.TaggedStruct("Rest", {
         "QUERY_PARAMS",
         "HEADER",
         "DOCUMENT",
+        "PAYLOAD",
       ]),
       name: Schema.NonEmptyString,
     }),

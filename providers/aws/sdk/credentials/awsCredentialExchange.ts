@@ -16,12 +16,14 @@ import { Effect, Layer, Option, Schema } from "effect";
 const regionLabel = /^[a-z][a-z0-9-]{0,61}[a-z0-9]$/;
 
 /**
- * The exchangeRegion schema rejects values that could change the host
+ * The awsCredentialExchangeRegion schema rejects values that could change the host
  * selected by the AWS service's regional rules.
  *
  * @see ../../../../refs/smithy/docs/source-2.0/additional-specs/rules-engine/specification.rst (Endpoint rule)
  */
-const exchangeRegion = AwsRegionName.check(Schema.isPattern(regionLabel));
+export const awsCredentialExchangeRegion = AwsRegionName.check(
+  Schema.isPattern(regionLabel),
+);
 
 /**
  * The awsCredentialExchangeClientLayer Layer lets STS and IAM Identity
@@ -39,9 +41,7 @@ export const awsCredentialExchangeClientLayer = Layer.fresh(
   Layer.provide(
     Layer.effect(
       AwsClientConfig,
-      Effect.gen(function* () {
-        const { resolveCredentials } = yield* AwsCredentialProvider;
-
+      Effect.sync(() => {
         /**
          * The resolveConfiguration service method selects the region for
          * this exchange. A missing or invalid region fails before the
@@ -52,9 +52,9 @@ export const awsCredentialExchangeClientLayer = Layer.fresh(
         )(
           function* () {
             const region = yield* AwsRegion;
-            const Region = yield* Schema.decodeUnknownEffect(exchangeRegion)(
-              Option.getOrUndefined(region),
-            );
+            const Region = yield* Schema.decodeUnknownEffect(
+              awsCredentialExchangeRegion,
+            )(Option.getOrUndefined(region));
 
             const configuration: AwsClientConfiguration = {
               Region,
@@ -72,6 +72,32 @@ export const awsCredentialExchangeClientLayer = Layer.fresh(
                 message:
                   "A valid AWS region is required for credential exchange.",
               }),
+          ),
+        );
+
+        /**
+         * The resolveCredentials service method requires a source provider
+         * from the calling STS operation. IAM Identity Center operations
+         * carry their own authorization and skip AWS request signing.
+         *
+         * @see ../../../../refs/effect/packages/effect/src/Effect.ts (serviceOption)
+         */
+        const resolveCredentials = Effect.fn(
+          "AwsCredentialExchange.resolveCredentials",
+        )(() =>
+          Effect.serviceOption(AwsCredentialProvider).pipe(
+            Effect.flatMap(
+              Option.match({
+                onSome: (source) => source.resolveCredentials(),
+                onNone: () =>
+                  Effect.fail(
+                    new AwsClientConfigurationError({
+                      message:
+                        "Signed AWS credential exchanges require source credentials.",
+                    }),
+                  ),
+              }),
+            ),
           ),
         );
 

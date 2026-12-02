@@ -4,6 +4,7 @@
 import { AwsDownloadBody, AwsUploadBody } from "@nomoss/aws/model";
 
 import {
+  awsXmlEmptyStructure,
   awsXmlList,
   awsXmlMap,
   awsXmlNamespace,
@@ -1007,12 +1008,11 @@ export const InventoryFormat = Schema.Literals([
   "Parquet",
 ]).annotate({ identifier: "InventoryFormat" });
 
-export type SSES3 = { readonly [x: string]: Schema.Json };
+export type SSES3 = { readonly [x: string]: never };
 
-export const SSES3 = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ identifier: "SSES3" });
+export const SSES3 = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never).annotate({ identifier: "SSES3" }),
+);
 
 export type SSEKMS = { readonly KeyId: string };
 
@@ -1345,12 +1345,13 @@ export const TargetGrant = awsXmlStruct(
   }).annotate({ identifier: "TargetGrant" }),
 );
 
-export type SimplePrefix = { readonly [x: string]: Schema.Json };
+export type SimplePrefix = { readonly [x: string]: never };
 
-export const SimplePrefix = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ identifier: "SimplePrefix" });
+export const SimplePrefix = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never).annotate({
+    identifier: "SimplePrefix",
+  }),
+);
 
 export type PartitionDateSource = "EventTime" | "DeliveryTime";
 
@@ -1755,12 +1756,13 @@ export const LambdaFunctionConfiguration = awsXmlStruct(
   },
 );
 
-export type EventBridgeConfiguration = { readonly [x: string]: Schema.Json };
+export type EventBridgeConfiguration = { readonly [x: string]: never };
 
-export const EventBridgeConfiguration = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ identifier: "EventBridgeConfiguration" });
+export const EventBridgeConfiguration = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never).annotate({
+    identifier: "EventBridgeConfiguration",
+  }),
+);
 
 export type OwnershipControlsRule = {
   readonly ObjectOwnership: ObjectOwnership;
@@ -2866,12 +2868,13 @@ export const JSONInput = awsXmlStruct(
   }),
 );
 
-export type ParquetInput = { readonly [x: string]: Schema.Json };
+export type ParquetInput = { readonly [x: string]: never };
 
-export const ParquetInput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ identifier: "ParquetInput" });
+export const ParquetInput = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never).annotate({
+    identifier: "ParquetInput",
+  }),
+);
 
 export type InputSerialization = {
   readonly CSV?: CSVInput;
@@ -3101,19 +3104,21 @@ export const ProgressEvent = awsXmlStruct(
   }),
 );
 
-export type ContinuationEvent = { readonly [x: string]: Schema.Json };
+export type ContinuationEvent = { readonly [x: string]: never };
 
-export const ContinuationEvent = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ identifier: "ContinuationEvent" });
+export const ContinuationEvent = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never).annotate({
+    identifier: "ContinuationEvent",
+  }),
+);
 
-export type EndEvent = { readonly [x: string]: Schema.Json };
+export type EndEvent = { readonly [x: string]: never };
 
-export const EndEvent = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({ identifier: "EndEvent" });
+export const EndEvent = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never).annotate({
+    identifier: "EndEvent",
+  }),
+);
 
 export type SelectObjectContentEventStream =
   | { readonly Records: RecordsEvent }
@@ -6953,11 +6958,10 @@ export const RenameObjectRequest = Schema.Struct({
   ClientToken: Schema.optionalKey(Schema.String),
 });
 
-export type RenameObjectOutput = { readonly [x: string]: Schema.Json };
+export type RenameObjectOutput = { readonly [x: string]: never };
 
-export const RenameObjectOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const RenameObjectOutput = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type IdempotencyParameterMismatch = {

@@ -4,7 +4,6 @@ import {
   AwsRegion,
   AwsSessionToken,
   AwsSharedProfiles,
-  awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
 import { makeSSOClient } from "@nomoss/aws/sso";
 import { makeSSOOIDCClient } from "@nomoss/aws/sso-oidc";
@@ -18,6 +17,7 @@ import {
   Option,
   Path,
   Schema,
+  Semaphore,
 } from "effect";
 import { Digest } from "effect/crypto";
 import { FetchHttpClient } from "effect/http";
@@ -120,6 +120,8 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
       const oidc = yield* makeSSOOIDCClient;
       const profiles = yield* AwsSharedProfiles;
 
+      const signInCache = yield* Semaphore.make(1);
+
       /**
        * The refreshAccessToken operation saves a rotated token before the
        * caller uses it. The previous cache file remains available until
@@ -164,6 +166,10 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
        * The readAccessToken operation uses the sign-in already on disk
        * when it is current. Only a named CLI session can renew an expired
        * token. A legacy profile requires another interactive sign-in.
+       * Callers sharing this service read and renew the cache under one
+       * permit. A waiting caller sees the access token written by the first.
+       *
+       * @see ../../../../refs/effect/packages/effect/src/Semaphore.ts (withPermit)
        */
       const readAccessToken = Effect.fnUntraced(function* (
         cachePath: string,
@@ -224,10 +230,11 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
             "cache",
             `${hash}.json`,
           );
+
           const accessToken = yield* readAccessToken(
             cachePath,
             profile.session,
-          );
+          ).pipe(signInCache.withPermit);
 
           const response = yield* sso.getRoleCredentials({
             accountId: profile.accountId,
@@ -267,22 +274,7 @@ export class AwsIdentityCenter extends Context.Service<AwsIdentityCenter>()(
   static readonly layer = Layer.effect(
     AwsIdentityCenter,
     AwsIdentityCenter.make,
-  ).pipe(
-    Layer.provide(
-      awsCredentialExchangeClientLayer.pipe(
-        Layer.provide(
-          awsCredentialProviderLayer(() =>
-            Effect.fail(
-              new AwsClientConfigurationError({
-                message:
-                  "IAM Identity Center credential exchanges require unsigned AWS operations.",
-              }),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
+  ).pipe(Layer.provide(awsCredentialExchangeClientLayer));
 }
 
 import { AwsAccountId, AwsRegionName } from "@nomoss/aws/model";

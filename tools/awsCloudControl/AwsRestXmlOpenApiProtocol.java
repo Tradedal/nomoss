@@ -426,21 +426,18 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
   }
 
   /**
-   * The requestChecksum mapper supplies the HTTP header used to select a
-   * required AWS checksum. With no algorithm member the checksum is Content-MD5.
+   * An optional checksum still covers the payload when a caller selects an
+   * algorithm. A required checksum without an algorithm member uses Content-MD5.
    *
+   * @see ../../refs/smithy/docs/source-2.0/aws/aws-core.rst (HTTP request checksums)
    * @see HttpChecksumTrait#getRequestAlgorithmMember
-   * @see HttpChecksumRequiredTrait
+   * @see HttpBindingIndex#getRequestBindings
    */
   private static Optional<ObjectNode> requestChecksum(
       OperationShape operation, Collection<HttpBinding> bindings) {
     var trait = operation.getTrait(HttpChecksumTrait.class);
     var required = trait.map(HttpChecksumTrait::isRequestChecksumRequired)
         .orElseGet(() -> operation.hasTrait(HttpChecksumRequiredTrait.class));
-    if (!required) {
-      return Optional.empty();
-    }
-
     var algorithm = trait.flatMap(HttpChecksumTrait::getRequestAlgorithmMember)
         .map(member -> bindings.stream()
             .filter(binding -> binding.getLocation() == HttpBinding.Location.HEADER
@@ -449,7 +446,17 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
             .orElseThrow()
             .getLocationName());
 
-    return Optional.of(Node.objectNodeBuilder().withOptionalMember("algorithmHeader", algorithm.map(Node::from)).build());
+    if (!required && algorithm.isEmpty()) {
+      return Optional.empty();
+    }
+
+    var checksum = ObjectNode.objectNodeBuilder()
+        .withOptionalMember("algorithmHeader", algorithm.map(Node::from));
+    if (!required) {
+      checksum.withMember("whenSpecified", true);
+    }
+
+    return Optional.of(checksum.build());
   }
 
   /**

@@ -4236,6 +4236,10 @@ const putBucketAbacOperation = {
   name: "PutBucketAbac",
   method: "PUT",
   path: "/:Bucket",
+  requestChecksum: {
+    algorithmHeader: "x-amz-sdk-checksum-algorithm",
+    whenSpecified: true,
+  },
   requestFields: {
     params: Schemas.PutBucketAbacRequest.mapFields(Fx.Struct.pick(["Bucket"])),
     headers: Schemas.PutBucketAbacRequest.mapFields(
@@ -4280,6 +4284,10 @@ const putBucketAccelerateConfigurationOperation = {
   name: "PutBucketAccelerateConfiguration",
   method: "PUT",
   path: "/:Bucket",
+  requestChecksum: {
+    algorithmHeader: "x-amz-sdk-checksum-algorithm",
+    whenSpecified: true,
+  },
   requestFields: {
     params: Schemas.PutBucketAccelerateConfigurationRequest.mapFields(
       Fx.Struct.pick(["Bucket"]),
@@ -4798,10 +4806,10 @@ const putBucketMetricsConfigurationOperation = {
       metrics: "",
     },
     successBody: "empty",
-    status: 200,
+    status: 204,
   },
   input: Schemas.PutBucketMetricsConfigurationRequest,
-  output: HttpApiSchema.Empty(200),
+  output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
 
@@ -5097,10 +5105,10 @@ const putBucketTaggingOperation = {
       tagging: "",
     },
     successBody: "empty",
-    status: 200,
+    status: 204,
   },
   input: Schemas.PutBucketTaggingRequest,
-  output: HttpApiSchema.Empty(200),
+  output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
 
@@ -5213,6 +5221,10 @@ const putObjectOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
+  requestChecksum: {
+    algorithmHeader: "x-amz-sdk-checksum-algorithm",
+    whenSpecified: true,
+  },
   requestFields: {
     params: Schemas.PutObjectRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
@@ -5472,6 +5484,10 @@ const putObjectAnnotationOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
+  requestChecksum: {
+    algorithmHeader: "x-amz-sdk-checksum-algorithm",
+    whenSpecified: true,
+  },
   requestFields: {
     params: Schemas.PutObjectAnnotationRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
@@ -6088,6 +6104,10 @@ const restoreObjectOperation = {
   greedyLabelIndex: 1,
   method: "POST",
   path: "/:Bucket/:Key",
+  requestChecksum: {
+    algorithmHeader: "x-amz-sdk-checksum-algorithm",
+    whenSpecified: true,
+  },
   requestFields: {
     params: Schemas.RestoreObjectRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),
@@ -6473,6 +6493,10 @@ const uploadPartOperation = {
   greedyLabelIndex: 1,
   method: "PUT",
   path: "/:Bucket/:Key",
+  requestChecksum: {
+    algorithmHeader: "x-amz-sdk-checksum-algorithm",
+    whenSpecified: true,
+  },
   requestFields: {
     params: Schemas.UploadPartRequest.mapFields(
       Fx.Struct.pick(["Bucket", "Key"]),

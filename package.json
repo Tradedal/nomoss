@@ -14,9 +14,11 @@
     "generate:aws-management": "tsx tools/compileAwsManagementRegistry.ts",
     "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
     "generate:stripe-client": "tsx tools/compileStripeClient.ts",
+    "generate:tastytrade-client": "node --import tsx tools/compileTastytradeClient.ts",
     "lint": "biome lint --reporter=summary",
     "lint:fix": "biome check --write",
     "nomoss": "tsx examples/cli.ts",
+    "prepack": "yarn workspace @nomoss/aws exec tsc --project tsconfig.build.json && tsc --project tsconfig.build.json",
     "tsgo:patch": "effect-tsgo patch --typescript",
     "typecheck:tsgo": "yarn format:staged && yarn tsgo:patch && effect-tsgo tsc --build .",
     "test:integration": "vitest run --config vitest.integration.config.ts --pool forks",
@@ -27,28 +29,32 @@
     "@aws-cdk/service-spec-importers": "0.0.145",
     "@aws-cdk/service-spec-types": "0.0.289",
     "@biomejs/biome": "2.6.9",
+    "@effect/openapi-generator": "4.1.7",
     "@effect/tsgo": "0.73.4",
     "@effect/vitest": "4.1.7",
     "@tradedal/linteffect": "0.1.2-dev",
     "@types/node": "^24.0.0",
     "commit-and-tag-version": "^12",
     "constructs": "^10.0.0",
+    "effect": "4.1.7",
+    "esbuild": "^0.27.0",
     "projen": "^0.98.34",
+    "redis": "^6.3.1",
     "semver": "^7.7.3",
     "ts-morph": "27.0.2",
+    "tsx": "^4.20.6",
     "typescript": "7.0.2",
     "typescript-ast": "npm:typescript@6.0.2",
     "vite": "^8.0.7",
     "vitest": "^5.0.5"
   },
+  "peerDependencies": {
+    "effect": "4.1.7"
+  },
   "dependencies": {
     "@effect/platform-node": "4.1.7",
     "@nomoss/aws": "workspace:^",
-    "effect": "4.1.7",
-    "esbuild": "^0.27.0",
     "fflate": "^0.8.3",
-    "redis": "^6.3.1",
-    "tsx": "^4.20.6",
     "yaml": "^2.6.0"
   },
   "engines": {
@@ -56,7 +62,61 @@
   },
   "license": "MIT",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./src/index.ts",
+        "default": "./dist/package/src/index.js"
+      },
+      "./core": {
+        "types": "./src/core/index.ts",
+        "default": "./dist/package/src/core/index.js"
+      },
+      "./cli": {
+        "types": "./src/cli.ts",
+        "default": "./dist/package/src/cli.js"
+      },
+      "./providers": {
+        "types": "./src/providers/index.ts",
+        "default": "./dist/package/src/providers/index.js"
+      },
+      "./providers/commands": {
+        "types": "./src/providers/resourceCommandPolicyLayer.ts",
+        "default": "./dist/package/src/providers/resourceCommandPolicyLayer.js"
+      },
+      "./providers/runtime": {
+        "types": "./src/providers/providerRuntimeLayer.ts",
+        "default": "./dist/package/src/providers/providerRuntimeLayer.js"
+      },
+      "./providers/aws": {
+        "types": "./providers/aws/runtime.ts",
+        "default": "./dist/package/providers/aws/runtime.js"
+      },
+      "./providers/aws/management/configuration": {
+        "types": "./providers/aws/management/resourceConfiguration.ts",
+        "default": "./dist/package/providers/aws/management/resourceConfiguration.js"
+      },
+      "./providers/aws/*.commands": null,
+      "./providers/aws/*/commands": null,
+      "./providers/aws/resourceCommands": null,
+      "./providers/aws/*": {
+        "types": "./providers/aws/generated/resources/*.ts",
+        "default": "./dist/package/providers/aws/generated/resources/*.js"
+      },
+      "./providers/stripe": {
+        "types": "./src/providers/stripe/index.ts",
+        "default": "./dist/package/src/providers/stripe/index.js"
+      },
+      "./providers/tastytrade": {
+        "types": "./src/providers/tastytrade/index.ts",
+        "default": "./dist/package/src/providers/tastytrade/index.js"
+      },
+      "./providers/tastytrade/*": {
+        "types": "./src/providers/tastytrade/generated/*.ts",
+        "default": "./dist/package/src/providers/tastytrade/generated/*.js"
+      },
+      "./package.json": "./package.json"
+    }
   },
   "version": "0.0.7",
   "packageManager": "yarn@4.17.1",
@@ -74,7 +134,10 @@
     "./providers/aws/*/commands": null,
     "./providers/aws/resourceCommands": null,
     "./providers/aws/*": "./providers/aws/generated/resources/*.ts",
-    "./providers/stripe": "./src/providers/stripe/index.ts"
+    "./providers/stripe": "./src/providers/stripe/index.ts",
+    "./providers/tastytrade": "./src/providers/tastytrade/index.ts",
+    "./providers/tastytrade/*": "./src/providers/tastytrade/generated/*.ts",
+    "./package.json": "./package.json"
   },
   "workspaces": [
     "providers/aws/sdk"
@@ -92,7 +155,10 @@
     "/providers/aws/runtime.ts",
     "/providers/aws/management/**/*.ts",
     "/providers/aws/generated/managementRegistry.ts",
-    "/providers/aws/generated/resources/**/*.ts"
+    "/providers/aws/generated/resources/**/*.ts",
+    "/dist/package/src/**",
+    "/dist/package/examples/**",
+    "/dist/package/providers/aws/**"
   ],
   "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \"npx projen\"."
 }

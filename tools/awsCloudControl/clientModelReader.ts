@@ -362,111 +362,126 @@ export class AwsClientModelReader extends Context.Service<AwsClientModelReader>(
             },
           ),
           Match.when(
-            {
-              form: false,
-              schema: {
-                _tag: "Objects",
-                indexSignatures: Arr.isReadonlyArrayEmpty,
-              },
-            },
+            { form: false, schema: { _tag: "Objects" } },
             ({ schema: object }) => {
-              const query = protocol === "awsQuery";
-              const names = Record.filter(
-                Record.map(members, ({ name, attribute }, field) => {
-                  const element = name ?? field;
+              const fields = object.propertySignatures;
+              const indices = object.indexSignatures;
 
-                  return Match.value(attribute).pipe(
-                    Match.when(true, () => `@_${element}`),
-                    Match.orElse(() => element),
+              // Effect imports a closed empty object with a Never index. Keep
+              // that type while decoding the empty element as an object.
+              // See ../../refs/effect/packages/effect/src/SchemaRepresentation.ts (fromJsonSchemaMultiDocument).
+              return Match.value({
+                indexed: Arr.isReadonlyArrayNonEmpty(indices),
+                emptyStructure:
+                  protocol === "restXml" &&
+                  Arr.isReadonlyArrayEmpty(fields) &&
+                  Arr.every(indices, ({ type }) => type._tag === "Never"),
+              }).pipe(
+                Match.when({ indexed: true, emptyStructure: true }, () =>
+                  xmlCodec(object, "awsXmlEmptyStructure", []),
+                ),
+                Match.when({ indexed: true }, () => object),
+                Match.orElse(() => {
+                  const query = protocol === "awsQuery";
+                  const names = Record.filter(
+                    Record.map(members, ({ name, attribute }, field) => {
+                      const element = name ?? field;
+
+                      return Match.value(attribute).pipe(
+                        Match.when(true, () => `@_${element}`),
+                        Match.orElse(() => element),
+                      );
+                    }),
+                    (wire, field) => wire !== field,
                   );
-                }),
-                (wire, field) => wire !== field,
-              );
-              const propertySignatures = Arr.map(
-                object.propertySignatures,
-                (field) => {
-                  const member = members[String(field.name)];
+                  const propertySignatures = Arr.map(fields, (field) => {
+                    const member = members[String(field.name)];
 
-                  const type = Match.value(member).pipe(
-                    Match.when({ item: Match.string }, ({ item, flattened }) =>
-                      xmlCodec(
-                        field.type,
-                        "awsXmlList",
-                        Match.value(query).pipe(
-                          Match.when(true, () => [
-                            Option.getOrNull(
-                              Option.liftPredicate(
-                                item,
-                                () => flattened !== true,
-                              ),
-                            ),
-                            true,
-                          ]),
-                          Match.orElse(() =>
-                            Option.toArray(
-                              Option.liftPredicate(
-                                item,
-                                () => flattened !== true,
+                    const type = Match.value(member).pipe(
+                      Match.when(
+                        { item: Match.string },
+                        ({ item, flattened }) =>
+                          xmlCodec(
+                            field.type,
+                            "awsXmlList",
+                            Match.value(query).pipe(
+                              Match.when(true, () => [
+                                Option.getOrNull(
+                                  Option.liftPredicate(
+                                    item,
+                                    () => flattened !== true,
+                                  ),
+                                ),
+                                true,
+                              ]),
+                              Match.orElse(() =>
+                                Option.toArray(
+                                  Option.liftPredicate(
+                                    item,
+                                    () => flattened !== true,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
+                      ),
+                      Match.when({ map: Match.defined }, ({ map, flattened }) =>
+                        xmlCodec(field.type, "awsXmlMap", [
+                          map.key,
+                          map.value,
+                          flattened === true,
+                          ...Option.toArray(
+                            Option.liftPredicate(true, () => query),
+                          ),
+                        ]),
+                      ),
+                      Match.orElse(() => field.type),
+                    );
+
+                    const namespaced = Option.fromUndefinedOr(
+                      member?.namespace,
+                    ).pipe(
+                      Option.filter(() => !query),
+                      Option.map(({ uri, prefix }) =>
+                        xmlCodec(type, "awsXmlNamespace", [
+                          Struct.assign(
+                            { uri },
+                            Option.match(Option.fromUndefinedOr(prefix), {
+                              onNone: () => ({}),
+                              onSome: (prefix) => ({ prefix }),
+                            }),
+                          ),
+                        ]),
+                      ),
+                      Option.getOrElse(() => type),
+                    );
+
+                    return Struct.assign(field, { type: namespaced });
+                  });
+
+                  const struct = Struct.assign(object, { propertySignatures });
+                  const renamed = !Record.isEmptyRecord(names);
+                  const acceptsEmptyElement = Arr.every(
+                    propertySignatures,
+                    ({ isOptional }) => isOptional,
+                  );
+
+                  return Match.value(
+                    project || renamed || acceptsEmptyElement,
+                  ).pipe(
+                    Match.when(true, () =>
+                      xmlCodec(
+                        struct,
+                        "awsXmlStruct",
+                        Option.toArray(
+                          Option.liftPredicate(names, () => renamed),
                         ),
+                        protocol === "ec2Query",
                       ),
                     ),
-                    Match.when({ map: Match.defined }, ({ map, flattened }) =>
-                      xmlCodec(field.type, "awsXmlMap", [
-                        map.key,
-                        map.value,
-                        flattened === true,
-                        ...Option.toArray(
-                          Option.liftPredicate(true, () => query),
-                        ),
-                      ]),
-                    ),
-                    Match.orElse(() => field.type),
+                    Match.orElse(() => struct),
                   );
-
-                  const namespaced = Option.fromUndefinedOr(
-                    member?.namespace,
-                  ).pipe(
-                    Option.filter(() => !query),
-                    Option.map(({ uri, prefix }) =>
-                      xmlCodec(type, "awsXmlNamespace", [
-                        Struct.assign(
-                          { uri },
-                          Option.match(Option.fromUndefinedOr(prefix), {
-                            onNone: () => ({}),
-                            onSome: (prefix) => ({ prefix }),
-                          }),
-                        ),
-                      ]),
-                    ),
-                    Option.getOrElse(() => type),
-                  );
-
-                  return Struct.assign(field, { type: namespaced });
-                },
-              );
-
-              const struct = Struct.assign(object, { propertySignatures });
-              const renamed = !Record.isEmptyRecord(names);
-              const acceptsEmptyElement = Arr.every(
-                propertySignatures,
-                ({ isOptional }) => isOptional,
-              );
-
-              return Match.value(
-                project || renamed || acceptsEmptyElement,
-              ).pipe(
-                Match.when(true, () =>
-                  xmlCodec(
-                    struct,
-                    "awsXmlStruct",
-                    Option.toArray(Option.liftPredicate(names, () => renamed)),
-                    protocol === "ec2Query",
-                  ),
-                ),
-                Match.orElse(() => struct),
+                }),
               );
             },
           ),

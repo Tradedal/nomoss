@@ -39,7 +39,7 @@ interface ProgressClosed {
  * Effect's PubSub gives the renderer its own subscription and lets embedded
  * applications execute without collecting terminal events.
  *
- * @see ../../../../command-options-fund/refs/effect/packages/effect/src/PubSub.ts (PubSub.unbounded and PubSub.subscribe)
+ * @see ../../../refs/effect/packages/effect/src/PubSub.ts (PubSub.unbounded and PubSub.subscribe)
  */
 export class ResourceStackProgress extends Context.Service<ResourceStackProgress>()(
   "nomoss/core/stack/resourceStackProgress",
@@ -127,7 +127,7 @@ export class ResourceStackProgress extends Context.Service<ResourceStackProgress
        * message ends that stream after previously published events are consumed.
        * The caller's scope owns the subscription and releases it on shutdown.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Stream.ts (Stream.fromSubscription and Stream.takeWhile)
+       * @see ../../../refs/effect/packages/effect/src/Stream.ts (Stream.fromSubscription and Stream.takeWhile)
        */
       const subscribe = Effect.fn("ResourceStackProgress.subscribe")(function* (
         stackName: string,

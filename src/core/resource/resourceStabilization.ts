@@ -12,7 +12,7 @@ import {
  * The ResourceStabilization service lets resource policies wait for provider
  * changes to become visible. The runtime sets the interval between attempts.
  *
- * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Context.ts (Service)
+ * @see ../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class ResourceStabilization extends Context.Service<ResourceStabilization>()(
   "nomoss/core/resource/resourceStabilization",
@@ -25,7 +25,7 @@ export class ResourceStabilization extends Context.Service<ResourceStabilization
          * The waitFor function returns the first observation that satisfies
          * the condition. A provider failure or an expired deadline fails the wait.
          *
-         * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (repeat and timeout)
+         * @see ../../../refs/effect/packages/effect/src/Effect.ts (repeat and timeout)
          */
         const waitFor = <A>(
           accepts: (state: A) => boolean,
@@ -43,7 +43,7 @@ export class ResourceStabilization extends Context.Service<ResourceStabilization
          * The waitForPresence service method returns the first present
          * observation. Callers can filter each read for the desired state.
          *
-         * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (repeat and fromOption)
+         * @see ../../../refs/effect/packages/effect/src/Effect.ts (repeat and fromOption)
          */
         const waitForPresence = <A>(timeout: Duration.Input) =>
           flow(
@@ -58,7 +58,7 @@ export class ResourceStabilization extends Context.Service<ResourceStabilization
          * read confirms the resource is gone. A failed read or an expired
          * deadline leaves deletion unconfirmed.
          *
-         * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (repeat)
+         * @see ../../../refs/effect/packages/effect/src/Effect.ts (repeat)
          */
         const waitForAbsence = (timeout: Duration.Input) =>
           flow(
@@ -72,7 +72,7 @@ export class ResourceStabilization extends Context.Service<ResourceStabilization
          * out. The repeat count excludes the initial read. A provider error
          * ends the wait.
          *
-         * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Schedule.ts (upTo)
+         * @see ../../../refs/effect/packages/effect/src/Schedule.ts (upTo)
          */
         const observeWithinAttempts = <A>(
           accepts: (state: A) => boolean,
@@ -91,8 +91,8 @@ export class ResourceStabilization extends Context.Service<ResourceStabilization
          * become usable. The caller selects transient failures with Effect.retry.
          * The schedule checks elapsed time before it schedules another attempt.
          *
-         * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (retry)
-         * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Schedule.ts (upTo)
+         * @see ../../../refs/effect/packages/effect/src/Effect.ts (retry)
+         * @see ../../../refs/effect/packages/effect/src/Schedule.ts (upTo)
          */
         const retrySchedule = (duration: Duration.Input) =>
           schedule.pipe(Schedule.upTo({ duration }));
@@ -112,7 +112,7 @@ export class ResourceStabilization extends Context.Service<ResourceStabilization
  * The resourceStabilizationLayer Layer sets a one-second interval for
  * repeated reads and retries. Tests can advance these waits with TestClock.
  *
- * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Layer.ts (effect)
+ * @see ../../../refs/effect/packages/effect/src/Layer.ts (effect)
  */
 export const resourceStabilizationLayer = Layer.effect(
   ResourceStabilization,

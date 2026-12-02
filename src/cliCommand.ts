@@ -105,7 +105,7 @@ const deleteStack = Command.make("delete", {}, renderDelete).pipe(
  * Applications that install it with Command.withSubcommands supply the stack
  * operations and prepared declaration used by its handlers.
  *
- * @see ../../command-options-fund/refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands)
+ * @see ../refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands)
  */
 export const stackLifecycleCommands = [
   diff,
@@ -160,7 +160,7 @@ export const stackStateCommand = () =>
  * after create succeeds. Command.withHandler gives create access to the
  * typed outputs of that application's declaration.
  *
- * @see ../../command-options-fund/refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands, Command.provideEffect and Command.withHandler)
+ * @see ../refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands, Command.provideEffect and Command.withHandler)
  */
 export const withStackCommands = <Output, Error, Requirements>(stack: {
   readonly name: string;
@@ -216,7 +216,7 @@ export const nomossCliCommand = Command.make("nomoss").pipe(
  * The stackCommandRuntimeLayer supplies the shared graph and stack operations
  * to the command tree. The application provides its provider and state services.
  *
- * @see ../../command-options-fund/refs/effect-website/apps/web/src/content/docs/v4/requirements-management/layers.mdx
+ * @see ../refs/effect/packages/effect/src/Layer.ts (Layer.provide)
  */
 export const stackCommandRuntimeLayer = resourceStackOperationsLayer.pipe(
   Layer.provideMerge(resourceStackRuntimeLayer),

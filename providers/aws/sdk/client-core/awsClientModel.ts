@@ -178,7 +178,10 @@ export interface AwsHttpOperation {
   readonly path: `/${string}`;
   readonly headers?: Readonly<Record<string, string>>;
   readonly requestFields?: AwsHttpRequestFields;
-  readonly requestChecksum?: { readonly algorithmHeader?: string };
+  readonly requestChecksum?: {
+    readonly algorithmHeader?: string;
+    readonly whenSpecified?: true;
+  };
 
   readonly idempotencyTokens?: ReadonlyArray<string>;
   readonly pagination?: Readonly<Record<string, Schema.Json>>;

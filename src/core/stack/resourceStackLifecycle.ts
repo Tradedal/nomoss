@@ -600,7 +600,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
        * successor has saved progress, execution completes the reviewed remaining
        * operations and returns that applied instance.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (Effect.onExit and Effect.uninterruptibleMask)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.onExit and Effect.uninterruptibleMask)
        */
       const executePlannedAction = Effect.fn(
         "ResourceStackLifecycle.executePlannedAction",
@@ -1104,8 +1104,8 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
        * dependency batches. Independent actions in the current batch can
        * finish and save their results so rollback can identify new resources.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Effect.ts (Effect.validate and Effect.scoped)
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Config.ts (Config.schema and Config.withDefault)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.validate and Effect.scoped)
+       * @see ../../../refs/effect/packages/effect/src/Config.ts (Config.schema and Config.withDefault)
        */
       const applyPlan = Effect.fn("ResourceStackLifecycle.applyPlan")(
         function* (planned: ResourceApplyPlan) {

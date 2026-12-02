@@ -1,0 +1,436 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "noEmitOnError": true,
+    "outDir": "dist/package",
+    "paths": {
+      "@nomoss/aws": [
+        "./providers/aws/sdk/dist/client-core/awsClient.d.ts"
+      ],
+      "@nomoss/aws/config": [
+        "./providers/aws/sdk/dist/credentials/awsClientConfig.d.ts"
+      ],
+      "@nomoss/aws/credentials": [
+        "./providers/aws/sdk/dist/credentials/index.d.ts"
+      ],
+      "@nomoss/aws/decoder": [
+        "./providers/aws/sdk/dist/client-core/awsResponseDecoder.d.ts"
+      ],
+      "@nomoss/aws/event-stream": [
+        "./providers/aws/sdk/dist/client-core/awsEventStream.d.ts"
+      ],
+      "@nomoss/aws/json-codecs": [
+        "./providers/aws/sdk/dist/client-core/awsJsonCodecs.d.ts"
+      ],
+      "@nomoss/aws/model": [
+        "./providers/aws/sdk/dist/client-core/awsClientModel.d.ts"
+      ],
+      "@nomoss/aws/rest-xml-codecs": [
+        "./providers/aws/sdk/dist/client-core/awsRestXmlCodecs.d.ts"
+      ],
+      "@nomoss/aws/retry": [
+        "./providers/aws/sdk/dist/client-core/awsRetryPolicy.d.ts"
+      ],
+      "@nomoss/aws/signer": [
+        "./providers/aws/sdk/dist/client-core/awsRequestSigner.d.ts"
+      ],
+      "@nomoss/aws/signin": [
+        "./providers/aws/sdk/dist/generated/clients/signin/client.d.ts"
+      ],
+      "@nomoss/aws/signin/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/signin/schemas.d.ts"
+      ],
+      "@nomoss/aws/sso": [
+        "./providers/aws/sdk/dist/generated/clients/sso/client.d.ts"
+      ],
+      "@nomoss/aws/sso/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/sso/schemas.d.ts"
+      ],
+      "@nomoss/aws/sso-oidc": [
+        "./providers/aws/sdk/dist/generated/clients/sso-oidc/client.d.ts"
+      ],
+      "@nomoss/aws/sso-oidc/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/sso-oidc/schemas.d.ts"
+      ],
+      "@nomoss/aws/sts": [
+        "./providers/aws/sdk/dist/generated/clients/sts/client.d.ts"
+      ],
+      "@nomoss/aws/sts/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/sts/schemas.d.ts"
+      ],
+      "@nomoss/aws/acm": [
+        "./providers/aws/sdk/dist/generated/clients/acm/client.d.ts"
+      ],
+      "@nomoss/aws/acm/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/acm/schemas.d.ts"
+      ],
+      "@nomoss/aws/cloudfront": [
+        "./providers/aws/sdk/dist/generated/clients/cloudfront/client.d.ts"
+      ],
+      "@nomoss/aws/cloudfront/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/cloudfront/schemas.d.ts"
+      ],
+      "@nomoss/aws/cloudfront/service": [
+        "./providers/aws/sdk/dist/generated/clients/cloudfront/service.d.ts"
+      ],
+      "@nomoss/aws/ec2": [
+        "./providers/aws/sdk/dist/generated/clients/ec2/client.d.ts"
+      ],
+      "@nomoss/aws/ec2/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/ec2/schemas.d.ts"
+      ],
+      "@nomoss/aws/auto-scaling": [
+        "./providers/aws/sdk/dist/generated/clients/auto-scaling/client.d.ts"
+      ],
+      "@nomoss/aws/auto-scaling/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/auto-scaling/schemas.d.ts"
+      ],
+      "@nomoss/aws/cognito-identity": [
+        "./providers/aws/sdk/dist/generated/clients/cognito-identity/client.d.ts"
+      ],
+      "@nomoss/aws/cognito-identity/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/cognito-identity/schemas.d.ts"
+      ],
+      "@nomoss/aws/ecs": [
+        "./providers/aws/sdk/dist/generated/clients/ecs/client.d.ts"
+      ],
+      "@nomoss/aws/ecs/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/ecs/schemas.d.ts"
+      ],
+      "@nomoss/aws/kms": [
+        "./providers/aws/sdk/dist/generated/clients/kms/client.d.ts"
+      ],
+      "@nomoss/aws/kms/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/kms/schemas.d.ts"
+      ],
+      "@nomoss/aws/scheduler": [
+        "./providers/aws/sdk/dist/generated/clients/scheduler/client.d.ts"
+      ],
+      "@nomoss/aws/scheduler/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/scheduler/schemas.d.ts"
+      ],
+      "@nomoss/aws/cloudwatch": [
+        "./providers/aws/sdk/dist/generated/clients/cloudwatch/client.d.ts"
+      ],
+      "@nomoss/aws/cloudwatch/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/cloudwatch/schemas.d.ts"
+      ],
+      "@nomoss/aws/kinesis": [
+        "./providers/aws/sdk/dist/generated/clients/kinesis/client.d.ts"
+      ],
+      "@nomoss/aws/kinesis/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/kinesis/schemas.d.ts"
+      ],
+      "@nomoss/aws/dynamodb": [
+        "./providers/aws/sdk/dist/generated/clients/dynamodb/client.d.ts"
+      ],
+      "@nomoss/aws/dynamodb/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/dynamodb/schemas.d.ts"
+      ],
+      "@nomoss/aws/rds": [
+        "./providers/aws/sdk/dist/generated/clients/rds/client.d.ts"
+      ],
+      "@nomoss/aws/rds/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/rds/schemas.d.ts"
+      ],
+      "@nomoss/aws/s3": [
+        "./providers/aws/sdk/dist/generated/clients/s3/client.d.ts"
+      ],
+      "@nomoss/aws/s3/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/s3/schemas.d.ts"
+      ],
+      "@nomoss/aws/s3/service": [
+        "./providers/aws/sdk/dist/generated/clients/s3/service.d.ts"
+      ],
+      "@nomoss/aws/s3-control": [
+        "./providers/aws/sdk/dist/generated/clients/s3-control/client.d.ts"
+      ],
+      "@nomoss/aws/s3-control/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/s3-control/schemas.d.ts"
+      ],
+      "@nomoss/aws/s3-control/service": [
+        "./providers/aws/sdk/dist/generated/clients/s3-control/service.d.ts"
+      ],
+      "@nomoss/aws/s3tables": [
+        "./providers/aws/sdk/dist/generated/clients/s3tables/client.d.ts"
+      ],
+      "@nomoss/aws/s3tables/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/s3tables/schemas.d.ts"
+      ],
+      "@nomoss/aws/iam": [
+        "./providers/aws/sdk/dist/generated/clients/iam/client.d.ts"
+      ],
+      "@nomoss/aws/iam/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/iam/schemas.d.ts"
+      ],
+      "@nomoss/aws/sqs": [
+        "./providers/aws/sdk/dist/generated/clients/sqs/client.d.ts"
+      ],
+      "@nomoss/aws/sqs/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/sqs/schemas.d.ts"
+      ],
+      "@nomoss/aws/sns": [
+        "./providers/aws/sdk/dist/generated/clients/sns/client.d.ts"
+      ],
+      "@nomoss/aws/sns/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/sns/schemas.d.ts"
+      ],
+      "@nomoss/aws/lambda": [
+        "./providers/aws/sdk/dist/generated/clients/lambda/client.d.ts"
+      ],
+      "@nomoss/aws/lambda/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/lambda/schemas.d.ts"
+      ],
+      "@nomoss/aws/apigateway": [
+        "./providers/aws/sdk/dist/generated/clients/apigateway/client.d.ts"
+      ],
+      "@nomoss/aws/apigateway/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/apigateway/schemas.d.ts"
+      ],
+      "@nomoss/aws/apigatewayv2": [
+        "./providers/aws/sdk/dist/generated/clients/apigatewayv2/client.d.ts"
+      ],
+      "@nomoss/aws/apigatewayv2/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/apigatewayv2/schemas.d.ts"
+      ],
+      "@nomoss/aws/appsync": [
+        "./providers/aws/sdk/dist/generated/clients/appsync/client.d.ts"
+      ],
+      "@nomoss/aws/appsync/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/appsync/schemas.d.ts"
+      ],
+      "@nomoss/aws/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/schemas/client.d.ts"
+      ],
+      "@nomoss/aws/schemas/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/schemas/schemas.d.ts"
+      ],
+      "@nomoss/aws/cloudcontrol": [
+        "./providers/aws/sdk/dist/generated/clients/cloudcontrol/client.d.ts"
+      ],
+      "@nomoss/aws/cloudcontrol/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/cloudcontrol/schemas.d.ts"
+      ],
+      "@nomoss/aws/sfn": [
+        "./providers/aws/sdk/dist/generated/clients/sfn/client.d.ts"
+      ],
+      "@nomoss/aws/sfn/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/sfn/schemas.d.ts"
+      ],
+      "@nomoss/aws/ssm": [
+        "./providers/aws/sdk/dist/generated/clients/ssm/client.d.ts"
+      ],
+      "@nomoss/aws/ssm/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/ssm/schemas.d.ts"
+      ],
+      "@nomoss/aws/elastic-load-balancing-v2": [
+        "./providers/aws/sdk/dist/generated/clients/elastic-load-balancing-v2/client.d.ts"
+      ],
+      "@nomoss/aws/elastic-load-balancing-v2/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/elastic-load-balancing-v2/schemas.d.ts"
+      ],
+      "@nomoss/aws/pipes": [
+        "./providers/aws/sdk/dist/generated/clients/pipes/client.d.ts"
+      ],
+      "@nomoss/aws/pipes/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/pipes/schemas.d.ts"
+      ],
+      "@nomoss/aws/direct-connect": [
+        "./providers/aws/sdk/dist/generated/clients/direct-connect/client.d.ts"
+      ],
+      "@nomoss/aws/direct-connect/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/direct-connect/schemas.d.ts"
+      ],
+      "@nomoss/aws/shield": [
+        "./providers/aws/sdk/dist/generated/clients/shield/client.d.ts"
+      ],
+      "@nomoss/aws/shield/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/shield/schemas.d.ts"
+      ],
+      "@nomoss/aws/efs": [
+        "./providers/aws/sdk/dist/generated/clients/efs/client.d.ts"
+      ],
+      "@nomoss/aws/efs/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/efs/schemas.d.ts"
+      ],
+      "@nomoss/aws/fsx": [
+        "./providers/aws/sdk/dist/generated/clients/fsx/client.d.ts"
+      ],
+      "@nomoss/aws/fsx/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/fsx/schemas.d.ts"
+      ],
+      "@nomoss/aws/datasync": [
+        "./providers/aws/sdk/dist/generated/clients/datasync/client.d.ts"
+      ],
+      "@nomoss/aws/datasync/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/datasync/schemas.d.ts"
+      ],
+      "@nomoss/aws/storage-gateway": [
+        "./providers/aws/sdk/dist/generated/clients/storage-gateway/client.d.ts"
+      ],
+      "@nomoss/aws/storage-gateway/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/storage-gateway/schemas.d.ts"
+      ],
+      "@nomoss/aws/account": [
+        "./providers/aws/sdk/dist/generated/clients/account/client.d.ts"
+      ],
+      "@nomoss/aws/account/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/account/schemas.d.ts"
+      ],
+      "@nomoss/aws/identitystore": [
+        "./providers/aws/sdk/dist/generated/clients/identitystore/client.d.ts"
+      ],
+      "@nomoss/aws/identitystore/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/identitystore/schemas.d.ts"
+      ],
+      "@nomoss/aws/route53resolver": [
+        "./providers/aws/sdk/dist/generated/clients/route53resolver/client.d.ts"
+      ],
+      "@nomoss/aws/route53resolver/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/route53resolver/schemas.d.ts"
+      ],
+      "@nomoss/aws/wafv2": [
+        "./providers/aws/sdk/dist/generated/clients/wafv2/client.d.ts"
+      ],
+      "@nomoss/aws/wafv2/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/wafv2/schemas.d.ts"
+      ],
+      "@nomoss/aws/eks": [
+        "./providers/aws/sdk/dist/generated/clients/eks/client.d.ts"
+      ],
+      "@nomoss/aws/eks/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/eks/schemas.d.ts"
+      ],
+      "@nomoss/aws/cloudformation": [
+        "./providers/aws/sdk/dist/generated/clients/cloudformation/client.d.ts"
+      ],
+      "@nomoss/aws/cloudformation/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/cloudformation/schemas.d.ts"
+      ],
+      "@nomoss/aws/codebuild": [
+        "./providers/aws/sdk/dist/generated/clients/codebuild/client.d.ts"
+      ],
+      "@nomoss/aws/codebuild/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/codebuild/schemas.d.ts"
+      ],
+      "@nomoss/aws/codedeploy": [
+        "./providers/aws/sdk/dist/generated/clients/codedeploy/client.d.ts"
+      ],
+      "@nomoss/aws/codedeploy/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/codedeploy/schemas.d.ts"
+      ],
+      "@nomoss/aws/codepipeline": [
+        "./providers/aws/sdk/dist/generated/clients/codepipeline/client.d.ts"
+      ],
+      "@nomoss/aws/codepipeline/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/codepipeline/schemas.d.ts"
+      ],
+      "@nomoss/aws/route-53": [
+        "./providers/aws/sdk/dist/generated/clients/route-53/client.d.ts"
+      ],
+      "@nomoss/aws/route-53/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/route-53/schemas.d.ts"
+      ],
+      "@nomoss/aws/route-53/service": [
+        "./providers/aws/sdk/dist/generated/clients/route-53/service.d.ts"
+      ],
+      "@nomoss/aws/route-53-domains": [
+        "./providers/aws/sdk/dist/generated/clients/route-53-domains/client.d.ts"
+      ],
+      "@nomoss/aws/route-53-domains/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/route-53-domains/schemas.d.ts"
+      ],
+      "@nomoss/aws/ram": [
+        "./providers/aws/sdk/dist/generated/clients/ram/client.d.ts"
+      ],
+      "@nomoss/aws/ram/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/ram/schemas.d.ts"
+      ],
+      "@nomoss/aws/cloudtrail": [
+        "./providers/aws/sdk/dist/generated/clients/cloudtrail/client.d.ts"
+      ],
+      "@nomoss/aws/cloudtrail/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/cloudtrail/schemas.d.ts"
+      ],
+      "@nomoss/aws/organizations": [
+        "./providers/aws/sdk/dist/generated/clients/organizations/client.d.ts"
+      ],
+      "@nomoss/aws/organizations/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/organizations/schemas.d.ts"
+      ],
+      "@nomoss/aws/config-service": [
+        "./providers/aws/sdk/dist/generated/clients/config-service/client.d.ts"
+      ],
+      "@nomoss/aws/config-service/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/config-service/schemas.d.ts"
+      ],
+      "@nomoss/aws/backup": [
+        "./providers/aws/sdk/dist/generated/clients/backup/client.d.ts"
+      ],
+      "@nomoss/aws/backup/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/backup/schemas.d.ts"
+      ],
+      "@nomoss/aws/sso-admin": [
+        "./providers/aws/sdk/dist/generated/clients/sso-admin/client.d.ts"
+      ],
+      "@nomoss/aws/sso-admin/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/sso-admin/schemas.d.ts"
+      ],
+      "@nomoss/aws/application-auto-scaling": [
+        "./providers/aws/sdk/dist/generated/clients/application-auto-scaling/client.d.ts"
+      ],
+      "@nomoss/aws/application-auto-scaling/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/application-auto-scaling/schemas.d.ts"
+      ],
+      "@nomoss/aws/cloudwatch-logs": [
+        "./providers/aws/sdk/dist/generated/clients/cloudwatch-logs/client.d.ts"
+      ],
+      "@nomoss/aws/cloudwatch-logs/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/cloudwatch-logs/schemas.d.ts"
+      ],
+      "@nomoss/aws/cognito-identity-provider": [
+        "./providers/aws/sdk/dist/generated/clients/cognito-identity-provider/client.d.ts"
+      ],
+      "@nomoss/aws/cognito-identity-provider/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/cognito-identity-provider/schemas.d.ts"
+      ],
+      "@nomoss/aws/ecr": [
+        "./providers/aws/sdk/dist/generated/clients/ecr/client.d.ts"
+      ],
+      "@nomoss/aws/ecr/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/ecr/schemas.d.ts"
+      ],
+      "@nomoss/aws/eventbridge": [
+        "./providers/aws/sdk/dist/generated/clients/eventbridge/client.d.ts"
+      ],
+      "@nomoss/aws/eventbridge/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/eventbridge/schemas.d.ts"
+      ],
+      "@nomoss/aws/secrets-manager": [
+        "./providers/aws/sdk/dist/generated/clients/secrets-manager/client.d.ts"
+      ],
+      "@nomoss/aws/secrets-manager/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/secrets-manager/schemas.d.ts"
+      ]
+    },
+    "rootDir": ".",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ESNext",
+    "types": [
+      "node"
+    ],
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    "examples/**/*.ts",
+    "src/**/*.ts",
+    "providers/aws/awsEnvironment.ts",
+    "providers/aws/runtime.ts",
+    "providers/aws/management/**/*.ts",
+    "providers/aws/generated/managementRegistry.ts",
+    "providers/aws/generated/resources/**/*.ts"
+  ],
+  "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \"npx projen\"."
+}

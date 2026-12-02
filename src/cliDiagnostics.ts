@@ -21,7 +21,7 @@ import { ResourceStackOperationRejected } from "./core/stack/resourceStackOperat
  * interruption produce no failure message. The runtime owns the exit code
  * and signal handling.
  *
- * @see ../../command-options-fund/refs/effect/packages/effect/src/Cause.ts (Cause.annotate and Cause.reasonAnnotations)
+ * @see ../refs/effect/packages/effect/src/Cause.ts (Cause.annotate and Cause.reasonAnnotations)
  */
 export const renderCliFailure = Effect.fn("NomossCli.renderFailure")(function* (
   cause: Cause.Cause<unknown>,

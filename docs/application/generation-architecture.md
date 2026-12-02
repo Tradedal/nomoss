@@ -4,8 +4,6 @@
 
 Nomoss compiles provider definitions into typed resource declarations and clients. Application code passes related entities directly to provider.Resource(props). The relationship schema determines which entities are valid and which of their saved outputs supply the provider request.
 
-A declaration returns its entity before the remote object exists. Core records the dependency and resolves the reference in the shared runtime. The contract applies across providers and inside nested objects and arrays, so a reference still identifies its source after replacement or recovery.
-
 CloudFormation Registry defines which AWS properties an application controls and which identify a resource instance. For Stripe, discovery pairs a creation operation with a read that accepts the returned id. Source configuration supplies the application namespace and webhook exceptions. Both declaration validation and the selected request follow the provider's constraints. [source configuration](../../tools/stripe/openapi-source.json)
 
 ## AWS resource declarations and operation clients
@@ -29,8 +27,6 @@ Each resolved relationship names its allowed resource types and maps their appli
 ### AWS generation
 
 <!-- The diagrams embed the theme colors so Markdown can render them independently of the website stylesheet. -->
-
-AWS declarations obtain their properties from Registry schemas and their relationships from imported metadata. Operation clients use Smithy models. Both generators compile validation through Effect and preserve their metadata when they generate TypeScript.
 
 #### Resource declarations
 
@@ -136,8 +132,6 @@ flowchart TB
 
 ### Resource identity and lifecycle support
 
-Registry defines AWS resource identity and property classifications. Smithy supplies operation contracts for native policies. A declaration can execute only when the runtime supplies a policy for its type.
-
 Local declarations compile the selected fields directly from their canonical Effect schemas to preserve application validation. A local file resource saves its output path as its identity for later reads.
 
 ## Discovery through the schema graph
@@ -200,7 +194,7 @@ A declaration can contain local lifecycle properties alongside its provider requ
 
 ## Provider directory organization
 
-AWS publishes one client package per service from [providers/aws/generated/clients](../../providers/aws/generated/clients/). Nomoss uses those packages to make AWS calls during stack operations. The [AWS provider guide](../../providers/aws/README.md) shows where to change a service's client, resource declarations, or lifecycle. See the [resource management development guide](../development/effect-native-development.md#develop-resource-management) for the requirements for definitions and type-based resolution.
+The [`@nomoss/aws` workspace](../../providers/aws/sdk/) publishes service clients as subpath imports. Nomoss uses these clients to call AWS during stack operations. The [AWS provider guide](../../providers/aws/README.md) shows where to change a client, declaration, or resource policy. The [resource management development guide](../development/effect-native-development.md#develop-resource-management) explains how the runtime selects a policy by resource type.
 
 A change to the provider directory layout preserves public imports, saved command identities, and output names. Generator imports and native schema registrations use the new locations, as do examples and fixtures. Regeneration and application execution thus use the same contracts.
 
@@ -248,8 +242,6 @@ flowchart LR
 
 ## Declare resources, execute commands, and save state
 
-Provider resource functions validate declarations and register canonical schemas internally. A declaration returns a typed entity with a stable identity before any provider mutation. Relationship properties accept compatible entities. Ordinary properties keep their provider constraints, and applications can read applied outputs directly.
-
 A create or update uses one application Layer graph from declaration through output evaluation. The stack operations service owns the reviewed plan. The lifecycle service resolves dependencies and persists completed actions. If saved state changes after review, execution requires a new plan before it can change any provider resource. [stack operations service](../../src/core/stack/resourceStackOperations.ts) · [lifecycle service](../../src/core/stack/resourceStackLifecycle.ts)
 
 ```mermaid
@@ -296,15 +288,13 @@ flowchart TB
   linkStyle default stroke:#757575,stroke-width:2.5px
 ```
 
-Core prepares each declared asset when it constructs the plan. The Assets service builds or packages the source, records its SHA-256 digest in the resource properties, and retains the bytes for apply in the same runtime. A later edit requires a new plan to deploy the changed source. State inspection and deletion require no local build. [Assets service](../../src/core/asset.ts)
+The [Assets service](../../src/core/asset.ts) retains the bytes and SHA-256 digest in the runtime that owns the plan. The [CLI workflow](cli-workflow.md#diff-create-and-update) explains when commands prepare assets and when to prepare a new plan.
 
 The dispatcher selects the resource policy from its registered metadata. AWS policies call generated service clients. Stripe policies call generated clients or native local resource operations. Each policy translates the declaration and determines when the provider operation has completed. [provider dispatcher](../../src/providers/resourceCommandPolicyLayer.ts)
 
-The live renderer counts actual outcomes. If a dependent request resolves to its saved inputs, the resource counts as unchanged. After the application evaluates its outputs, the renderer writes the final events and totals. The timer starts after the plan and builds are complete and stops after the last progress write. [live renderer](../../src/core/stack/stackWorkflowRenderer.ts) · [CLI workflow](cli-workflow.md)
+The [live renderer](../../src/core/stack/stackWorkflowRenderer.ts) uses completed outcomes to report [progress and resource totals](cli-workflow.md#live-progress-and-failure-reporting).
 
-Core checks each entity's registered source and allowed type. It saves a serializable reference and request mapping, with the source properties in their own record. The reference identifies the source after a reload, replacement, or failed apply. [resource graph contract](resource-graph.md)
-
-Apply waits for each source and resolves the dependent request from validated applied state. The mapping can require several outputs or a structured value. The dependent mutation proceeds only when the source exists, has a compatible type, and supplies values that satisfy the complete operation schema.
+The [resource graph contract](resource-graph.md) defines how references survive recovery and replacement. Before a dependent operation runs, the runtime resolves its inputs from validated applied state. A mapping can supply several outputs or a structured value. The provider receives the request only after the complete operation schema accepts it.
 
 Resource clients, lifecycle services, and output reads share the application's provider configuration and schema registry. A policy interprets a response as an observation. ResourceModel validates its outputs and identity before persistence. An identity mismatch fails the read and preserves the previous record.
 
@@ -315,8 +305,6 @@ When Stripe omits a webhook signing secret, Nomoss retains the saved value only 
 The published catalog has one entry per resource type. Source references identify its creation operation, relationships, outputs, and other operation bindings. Request schemas and their shared components have one authoritative definition in the corrected provider document. [resource catalog](../../src/providers/stripe/client/generated/resourceCatalog.ts)
 
 ## Current limits and acceptance
-
-Generated Stripe declarations register canonical schemas internally and accept typed resource entities at resolved relationship paths. Core checks the source type, obtains its current applied values, and validates the completed request before mutation.
 
 Discovery leaves a relationship unresolved if its target is unknown. Native AWS declarations accept entities where imported metadata identifies an unambiguous relationship. For Stripe, generated updates currently share the read identity mapping. A Customer hint defines how to recognize a deleted object, and the local file resource still needs a handwritten policy. During replacement, the reviewed plan orders ordinary lifecycle operations under generated rules. If a command fails, ResourceCommandExecutionFailed retains the underlying provider or validation error. [resource lifecycle requirements](resource-operations.md) · [unified tracker](../../attempts/dev-attempts_unified-resource-generation.md)
 

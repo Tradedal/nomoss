@@ -1,4 +1,4 @@
-import { NodeServices } from "@effect/platform-node";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
 import { Layer } from "effect";
 import { awsServiceResourceCommandLayer } from "../../providers/aws/runtime.js";

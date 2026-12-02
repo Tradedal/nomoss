@@ -233,7 +233,12 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
             );
 
             return catalogs
-              .buildCatalog(catalogSource, definition, outputPaths)
+              .buildCatalog(
+                catalogSource,
+                definition,
+                outputPaths,
+                selected.projectNestedProperties,
+              )
               .pipe(
                 Effect.map((outputCatalog) => ({
                   definition,

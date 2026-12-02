@@ -106,7 +106,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
        * retains its predecessor for consumers that still need to move.
        * Unconfirmed creations have no outputs available for resolution.
        *
-       * @see ../../../../docs/application/resource-operations.md (Replace a resource)
+       * @see ../../../docs/application/resource-operations.md (Replace a resource)
        * @see ../../../refs/effect/packages/effect/src/Order.ts (flip)
        */
       const dependencyResources = (states: ReadonlyArray<ResourceState>) =>
@@ -155,7 +155,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
        * active write finishes. It leaves secret values and working records
        * untouched.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Semaphore.ts (withPermits)
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
        */
       const readSavedStates = Effect.fn("ResourceStateStore.readSavedStates")(
         readStateDocument,
@@ -180,7 +180,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
        * publishes the snapshot for output reads. The same permit guards writes
        * so a slow restore cannot publish older records after a newer write.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Semaphore.ts (withPermits)
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
        */
       const loadResourceStates = Effect.fn(
         "ResourceStateStore.loadResourceStates",
@@ -263,7 +263,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
        * and updates output reads before it releases the state-store permit.
        * Secret storage must succeed before the state document is written.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Semaphore.ts (withPermits)
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
        */
       const saveResourceStates = Effect.fn(
         "ResourceStateStore.saveResourceStates",

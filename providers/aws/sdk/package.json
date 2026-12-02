@@ -43,6 +43,8 @@
     "./rest-xml-codecs": "./client-core/awsRestXmlCodecs.ts",
     "./retry": "./client-core/awsRetryPolicy.ts",
     "./signer": "./client-core/awsRequestSigner.ts",
+    "./signin": "./generated/clients/signin/client.ts",
+    "./signin/schemas": "./generated/clients/signin/schemas.ts",
     "./sso": "./generated/clients/sso/client.ts",
     "./sso/schemas": "./generated/clients/sso/schemas.ts",
     "./sso-oidc": "./generated/clients/sso-oidc/client.ts",
@@ -80,6 +82,8 @@
     "./s3-control": "./generated/clients/s3-control/client.ts",
     "./s3-control/schemas": "./generated/clients/s3-control/schemas.ts",
     "./s3-control/service": "./generated/clients/s3-control/service.ts",
+    "./s3tables": "./generated/clients/s3tables/client.ts",
+    "./s3tables/schemas": "./generated/clients/s3tables/schemas.ts",
     "./iam": "./generated/clients/iam/client.ts",
     "./iam/schemas": "./generated/clients/iam/schemas.ts",
     "./sqs": "./generated/clients/sqs/client.ts",
@@ -139,6 +143,10 @@
     "./route-53": "./generated/clients/route-53/client.ts",
     "./route-53/schemas": "./generated/clients/route-53/schemas.ts",
     "./route-53/service": "./generated/clients/route-53/service.ts",
+    "./route-53-domains": "./generated/clients/route-53-domains/client.ts",
+    "./route-53-domains/schemas": "./generated/clients/route-53-domains/schemas.ts",
+    "./ram": "./generated/clients/ram/client.ts",
+    "./ram/schemas": "./generated/clients/ram/schemas.ts",
     "./cloudtrail": "./generated/clients/cloudtrail/client.ts",
     "./cloudtrail/schemas": "./generated/clients/cloudtrail/schemas.ts",
     "./organizations": "./generated/clients/organizations/client.ts",
@@ -220,6 +228,14 @@
       "./signer": {
         "types": "./dist/client-core/awsRequestSigner.d.ts",
         "default": "./dist/client-core/awsRequestSigner.js"
+      },
+      "./signin": {
+        "types": "./dist/generated/clients/signin/client.d.ts",
+        "default": "./dist/generated/clients/signin/client.js"
+      },
+      "./signin/schemas": {
+        "types": "./dist/generated/clients/signin/schemas.d.ts",
+        "default": "./dist/generated/clients/signin/schemas.js"
       },
       "./sso": {
         "types": "./dist/generated/clients/sso/client.d.ts",
@@ -368,6 +384,14 @@
       "./s3-control/service": {
         "types": "./dist/generated/clients/s3-control/service.d.ts",
         "default": "./dist/generated/clients/s3-control/service.js"
+      },
+      "./s3tables": {
+        "types": "./dist/generated/clients/s3tables/client.d.ts",
+        "default": "./dist/generated/clients/s3tables/client.js"
+      },
+      "./s3tables/schemas": {
+        "types": "./dist/generated/clients/s3tables/schemas.d.ts",
+        "default": "./dist/generated/clients/s3tables/schemas.js"
       },
       "./iam": {
         "types": "./dist/generated/clients/iam/client.d.ts",
@@ -604,6 +628,22 @@
       "./route-53/service": {
         "types": "./dist/generated/clients/route-53/service.d.ts",
         "default": "./dist/generated/clients/route-53/service.js"
+      },
+      "./route-53-domains": {
+        "types": "./dist/generated/clients/route-53-domains/client.d.ts",
+        "default": "./dist/generated/clients/route-53-domains/client.js"
+      },
+      "./route-53-domains/schemas": {
+        "types": "./dist/generated/clients/route-53-domains/schemas.d.ts",
+        "default": "./dist/generated/clients/route-53-domains/schemas.js"
+      },
+      "./ram": {
+        "types": "./dist/generated/clients/ram/client.d.ts",
+        "default": "./dist/generated/clients/ram/client.js"
+      },
+      "./ram/schemas": {
+        "types": "./dist/generated/clients/ram/schemas.d.ts",
+        "default": "./dist/generated/clients/ram/schemas.js"
       },
       "./cloudtrail": {
         "types": "./dist/generated/clients/cloudtrail/client.d.ts",

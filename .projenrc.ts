@@ -41,19 +41,13 @@ const project = new javascript.NodeProject({
   deps: [
     `${awsSdkPackage}@workspace:^`,
 
-    // Redis satisfies the peer dependency declared by @effect/platform-node.
     `@effect/platform-node@${effectVersion}`,
-    `effect@${effectVersion}`,
-    "redis@^6.3.1",
 
-    // The asset service builds TypeScript handlers with esbuild and packages deployment ZIPs with fflate.
-    "esbuild@^0.27.0",
     "fflate@^0.8.3",
 
-    // tsx runs the TypeScript CLI and project scripts. The CLI uses YAML for detailed property diffs.
-    "tsx@^4.20.6",
     "yaml@^2.6.0",
   ],
+  peerDeps: [`effect@${effectVersion}`],
   copyrightOwner: "Tradedal",
   devDeps: [
     // The AWS resource generator imports Registry metadata through the CDK service specification.
@@ -68,14 +62,18 @@ const project = new javascript.NodeProject({
     "@types/node@^24.0.0",
     `typescript@${typescriptVersion}`,
 
+    "esbuild@^0.27.0",
     "projen@^0.98.34",
+    "redis@^6.3.1",
     "semver@^7.7.3",
 
     // The generators use the TypeScript 6 AST API alongside the TypeScript 7 project compiler.
     "ts-morph@27.0.2",
+    "tsx@^4.20.6",
     "typescript-ast@npm:typescript@6.0.2",
 
     `@effect/vitest@${effectVersion}`,
+    `@effect/openapi-generator@${effectVersion}`,
     "vite@^8.0.7",
     "vitest@^5.0.5",
   ],
@@ -119,7 +117,12 @@ project.release?.publisher?.publishToNpm({
 project.package.addVersion(currentPackageVersion);
 project.package.addField("type", "module");
 project.package.addField("engines", { node: ">=24" });
-project.package.addField("exports", packageExports);
+const nomossPackageExports = Record.set(
+  packageExports,
+  "./package.json",
+  "./package.json",
+);
+project.package.addField("exports", nomossPackageExports);
 project.package.addField("workspaces", [awsSdkDirectory]);
 
 const awsSdkEntries = Record.fromEntries([
@@ -215,6 +218,44 @@ new JsonFile(project, `${awsSdkDirectory}/tsconfig.build.json`, {
   },
 });
 
+const nomossBuildDirectory = "dist/package";
+
+new JsonFile(project, "tsconfig.build.json", {
+  obj: {
+    compilerOptions: {
+      module: "NodeNext",
+      noEmitOnError: true,
+      outDir: nomossBuildDirectory,
+      paths: Record.fromEntries(
+        Arr.map(
+          Record.toEntries(awsSdkEntries),
+          ([entry, path]) =>
+            [
+              `${awsSdkPackage}${entry.substring(1)}`,
+              [`./${awsSdkDirectory}/dist/${path}.d.ts`],
+            ] as const,
+        ),
+      ),
+      rootDir: ".",
+      resolveJsonModule: true,
+      skipLibCheck: true,
+      strict: true,
+      target: "ESNext",
+      types: ["node"],
+      verbatimModuleSyntax: true,
+    },
+    include: [
+      "examples/**/*.ts",
+      "src/**/*.ts",
+      "providers/aws/awsEnvironment.ts",
+      "providers/aws/runtime.ts",
+      "providers/aws/management/**/*.ts",
+      "providers/aws/generated/managementRegistry.ts",
+      "providers/aws/generated/resources/**/*.ts",
+    ],
+  },
+});
+
 project.package.addField("files", [
   "/README.md",
   "/ROADMAP.md",
@@ -229,9 +270,27 @@ project.package.addField("files", [
   "/providers/aws/management/**/*.ts",
   "/providers/aws/generated/managementRegistry.ts",
   "/providers/aws/generated/resources/**/*.ts",
+  `/${nomossBuildDirectory}/src/**`,
+  `/${nomossBuildDirectory}/examples/**`,
+  `/${nomossBuildDirectory}/providers/aws/**`,
 ]);
 
-project.package.addField("publishConfig", { access: "public" });
+project.package.addField("publishConfig", {
+  access: "public",
+  exports: Record.map(nomossPackageExports, (source) =>
+    Match.value(source).pipe(
+      Match.when("./package.json", () => "./package.json"),
+      Match.when(Match.string, (source) => {
+        const path = source.substring(2, source.length - ".ts".length);
+        return {
+          types: source,
+          default: `./${nomossBuildDirectory}/${path}.js`,
+        };
+      }),
+      Match.orElse(() => null),
+    ),
+  ),
+});
 project.package.addField("packageManager", "yarn@4.17.1");
 
 project.package.addField("scripts", {
@@ -245,9 +304,12 @@ project.package.addField("scripts", {
   "generate:aws-management": "tsx tools/compileAwsManagementRegistry.ts",
   "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
   "generate:stripe-client": "tsx tools/compileStripeClient.ts",
+  "generate:tastytrade-client":
+    "node --import tsx tools/compileTastytradeClient.ts",
   lint: "biome lint --reporter=summary",
   "lint:fix": "biome check --write",
   nomoss: "tsx examples/cli.ts",
+  prepack: `yarn workspace ${awsSdkPackage} exec tsc --project tsconfig.build.json && tsc --project tsconfig.build.json`,
   "tsgo:patch": "effect-tsgo patch --typescript",
   "typecheck:tsgo":
     "yarn format:staged && yarn tsgo:patch && effect-tsgo tsc --build .",
@@ -259,9 +321,11 @@ project.package.addField("scripts", {
 });
 
 project.gitignore.addPatterns(".nomoss/");
+project.gitignore.addPatterns("/.env");
 project.gitignore.addPatterns("/.vscode/");
 project.gitignore.addPatterns("refs/");
 project.gitignore.addPatterns(`/${awsSdkDirectory}/dist/`);
+project.gitignore.addPatterns(`/${nomossBuildDirectory}/`);
 project.npmignore?.addPatterns("/refs/");
 project.defaultTask?.reset("tsx .projenrc.ts");
 project.testTask.exec("yarn check");
@@ -567,7 +631,7 @@ jobs:
             fi
 
             archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
-            npm publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public
+            npm publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public --loglevel=verbose
           '
 `;
 

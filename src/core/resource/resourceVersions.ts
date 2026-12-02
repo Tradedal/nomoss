@@ -36,7 +36,7 @@ class ResourceVersionCapacityUnavailable extends Data.TaggedError(
  * The ResourceVersions service selects which versions a provider may remove before
  * publication or during teardown. Protected versions always count toward capacity.
  *
- * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Context.ts (Service)
+ * @see ../../../refs/effect/packages/effect/src/Context.ts (Service)
  */
 export class ResourceVersions extends Context.Service<ResourceVersions>()(
   "nomoss/core/resource/resourceVersions",
@@ -47,8 +47,8 @@ export class ResourceVersions extends Context.Service<ResourceVersions>()(
        * that must give way to a new publication. Teardown selects every eligible
        * version. The caller supplies the complete inventory before deleting any version.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Array.ts (filter, sort, and take)
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/DateTime.ts (Order)
+       * @see ../../../refs/effect/packages/effect/src/Array.ts (filter, sort, and take)
+       * @see ../../../refs/effect/packages/effect/src/DateTime.ts (Order)
        */
       const selectForRetirement = Effect.fn(
         "ResourceVersions.selectForRetirement",
@@ -94,7 +94,7 @@ export class ResourceVersions extends Context.Service<ResourceVersions>()(
  * The resourceVersionsLayer Layer provides version management to the
  * resource command runtime.
  *
- * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Layer.ts (effect)
+ * @see ../../../refs/effect/packages/effect/src/Layer.ts (effect)
  */
 export const resourceVersionsLayer = Layer.effect(
   ResourceVersions,

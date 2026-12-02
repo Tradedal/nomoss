@@ -1,7 +1,11 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 
-import { awsXmlList, awsXmlStruct } from "@nomoss/aws/rest-xml-codecs";
+import {
+  awsXmlEmptyStructure,
+  awsXmlList,
+  awsXmlStruct,
+} from "@nomoss/aws/rest-xml-codecs";
 import { Schema } from "effect";
 
 export type ChangeStatus = "PENDING" | "INSYNC";
@@ -1438,8 +1442,8 @@ export const HostedZone = Schema.Struct({
       expected: "a string with at least 0 code points",
     }),
   ).check(
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
+    Schema.isMaxCodePoints(255).annotate({
+      expected: "a string with at most 255 code points",
     }),
   ),
   Name: Schema.String.check(
@@ -2642,13 +2646,10 @@ export const ChangeTagsForResourceRequest = awsXmlStruct(
   }),
 );
 
-export type ChangeTagsForResourceResponse = {
-  readonly [x: string]: Schema.Json;
-};
+export type ChangeTagsForResourceResponse = { readonly [x: string]: never };
 
-export const ChangeTagsForResourceResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const ChangeTagsForResourceResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type ThrottlingException = { readonly message?: string };
@@ -3459,13 +3460,10 @@ export const DeleteCidrCollectionRequest = Schema.Struct({
   ),
 });
 
-export type DeleteCidrCollectionResponse = {
-  readonly [x: string]: Schema.Json;
-};
+export type DeleteCidrCollectionResponse = { readonly [x: string]: never };
 
-export const DeleteCidrCollectionResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const DeleteCidrCollectionResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type CidrCollectionInUseException = { readonly Message?: string };
@@ -3488,11 +3486,10 @@ export const DeleteHealthCheckRequest = Schema.Struct({
   ),
 });
 
-export type DeleteHealthCheckResponse = { readonly [x: string]: Schema.Json };
+export type DeleteHealthCheckResponse = { readonly [x: string]: never };
 
-export const DeleteHealthCheckResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const DeleteHealthCheckResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type HealthCheckInUse = { readonly message?: string };
@@ -3573,13 +3570,10 @@ export const DeleteQueryLoggingConfigRequest = Schema.Struct({
   ),
 });
 
-export type DeleteQueryLoggingConfigResponse = {
-  readonly [x: string]: Schema.Json;
-};
+export type DeleteQueryLoggingConfigResponse = { readonly [x: string]: never };
 
-export const DeleteQueryLoggingConfigResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const DeleteQueryLoggingConfigResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type NoSuchQueryLoggingConfig = { readonly message?: string };
@@ -3603,12 +3597,11 @@ export const DeleteReusableDelegationSetRequest = Schema.Struct({
 });
 
 export type DeleteReusableDelegationSetResponse = {
-  readonly [x: string]: Schema.Json;
+  readonly [x: string]: never;
 };
 
-export const DeleteReusableDelegationSetResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const DeleteReusableDelegationSetResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type DelegationSetInUse = { readonly message?: string };
@@ -3643,11 +3636,10 @@ export const DeleteTrafficPolicyRequest = Schema.Struct({
   ),
 });
 
-export type DeleteTrafficPolicyResponse = { readonly [x: string]: Schema.Json };
+export type DeleteTrafficPolicyResponse = { readonly [x: string]: never };
 
-export const DeleteTrafficPolicyResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const DeleteTrafficPolicyResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type TrafficPolicyInUse = { readonly message?: string };
@@ -3671,12 +3663,11 @@ export const DeleteTrafficPolicyInstanceRequest = Schema.Struct({
 });
 
 export type DeleteTrafficPolicyInstanceResponse = {
-  readonly [x: string]: Schema.Json;
+  readonly [x: string]: never;
 };
 
-export const DeleteTrafficPolicyInstanceResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const DeleteTrafficPolicyInstanceResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type NoSuchTrafficPolicyInstance = { readonly message?: string };
@@ -3706,12 +3697,11 @@ export const DeleteVPCAssociationAuthorizationRequest = awsXmlStruct(
 );
 
 export type DeleteVPCAssociationAuthorizationResponse = {
-  readonly [x: string]: Schema.Json;
+  readonly [x: string]: never;
 };
 
-export const DeleteVPCAssociationAuthorizationResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const DeleteVPCAssociationAuthorizationResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type VPCAssociationAuthorizationNotFound = { readonly message?: string };
@@ -3872,9 +3862,8 @@ export const NoSuchChange = awsXmlStruct(
 
 export type GetCheckerIpRangesRequest = { readonly [x: string]: never };
 
-export const GetCheckerIpRangesRequest = Schema.Record(
-  Schema.String,
-  Schema.Never,
+export const GetCheckerIpRangesRequest = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type GetCheckerIpRangesResponse = {
@@ -3995,9 +3984,8 @@ export const IncompatibleVersion = awsXmlStruct(
 
 export type GetHealthCheckCountRequest = { readonly [x: string]: never };
 
-export const GetHealthCheckCountRequest = Schema.Record(
-  Schema.String,
-  Schema.Never,
+export const GetHealthCheckCountRequest = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type GetHealthCheckCountResponse = { readonly HealthCheckCount: number };
@@ -4095,9 +4083,8 @@ export const GetHostedZoneResponse = Schema.Struct({
 
 export type GetHostedZoneCountRequest = { readonly [x: string]: never };
 
-export const GetHostedZoneCountRequest = Schema.Record(
-  Schema.String,
-  Schema.Never,
+export const GetHostedZoneCountRequest = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type GetHostedZoneCountResponse = { readonly HostedZoneCount: number };
@@ -4284,9 +4271,8 @@ export type GetTrafficPolicyInstanceCountRequest = {
   readonly [x: string]: never;
 };
 
-export const GetTrafficPolicyInstanceCountRequest = Schema.Record(
-  Schema.String,
-  Schema.Never,
+export const GetTrafficPolicyInstanceCountRequest = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type GetTrafficPolicyInstanceCountResponse = {
@@ -4672,7 +4658,7 @@ export const ListHostedZonesRequest = awsXmlStruct(
 
 export type ListHostedZonesResponse = {
   readonly HostedZones: globalThis.ReadonlyArray<HostedZone>;
-  readonly Marker: string;
+  readonly Marker?: string;
   readonly IsTruncated: boolean;
   readonly NextMarker?: string;
   readonly MaxItems: number;
@@ -4680,14 +4666,16 @@ export type ListHostedZonesResponse = {
 
 export const ListHostedZonesResponse = Schema.Struct({
   HostedZones: awsXmlList(Schema.Array(HostedZone), "HostedZone"),
-  Marker: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+  Marker: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(64).annotate({
+        expected: "a string with at most 64 code points",
+      }),
+    ),
   ),
   IsTruncated: Schema.Boolean.annotate({ default: false }),
   NextMarker: Schema.optionalKey(
@@ -5027,7 +5015,7 @@ export const ListReusableDelegationSetsRequest = awsXmlStruct(
 
 export type ListReusableDelegationSetsResponse = {
   readonly DelegationSets: globalThis.ReadonlyArray<DelegationSet>;
-  readonly Marker: string;
+  readonly Marker?: string;
   readonly IsTruncated: boolean;
   readonly NextMarker?: string;
   readonly MaxItems: number;
@@ -5035,14 +5023,16 @@ export type ListReusableDelegationSetsResponse = {
 
 export const ListReusableDelegationSetsResponse = Schema.Struct({
   DelegationSets: awsXmlList(Schema.Array(DelegationSet), "DelegationSet"),
-  Marker: Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+  Marker: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isMinCodePoints(0).annotate({
+        expected: "a string with at least 0 code points",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(64).annotate({
+        expected: "a string with at most 64 code points",
+      }),
+    ),
   ),
   IsTruncated: Schema.Boolean.annotate({ default: false }),
   NextMarker: Schema.optionalKey(
@@ -5927,13 +5917,10 @@ export const UpdateHostedZoneFeaturesRequest = awsXmlStruct(
   }),
 );
 
-export type UpdateHostedZoneFeaturesResponse = {
-  readonly [x: string]: Schema.Json;
-};
+export type UpdateHostedZoneFeaturesResponse = { readonly [x: string]: never };
 
-export const UpdateHostedZoneFeaturesResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const UpdateHostedZoneFeaturesResponse = awsXmlEmptyStructure(
+  Schema.Record(Schema.String, Schema.Never),
 );
 
 export type UpdateTrafficPolicyCommentRequest = {

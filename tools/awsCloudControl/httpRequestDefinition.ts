@@ -2,9 +2,12 @@ import {
   Array as Arr,
   Context,
   Effect,
+  Equal,
   Iterable,
   Match,
   Option,
+  Predicate,
+  pipe,
   Record,
   Tuple,
 } from "effect";
@@ -220,7 +223,7 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
         source: ts.Expression,
         target: ts.Expression,
         encode: ts.Expression,
-        format: "asText" | "asUint8Array",
+        format: "asJson" | "asText" | "asUint8Array",
         contentType: string,
       ) => {
         const encoder = call(access(getter, "transform"), [
@@ -511,10 +514,10 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
       const blobRequest = jsonCodec("awsHttpBlobRequest");
 
       /**
-       * The restJsonFields method lets the emitter send a blob as the entire
-       * request body while keeping the modeled constraints on headers and
-       * query parameters. A named query parameter takes precedence over a map
-       * entry with the same HTTP name.
+       * The restJsonFields method preserves header and query constraints when
+       * Smithy assigns the entire body to a single member. A blob supplies
+       * bytes directly. A structure is encoded as JSON under the modeled media
+       * type, with no wrapper named after the member.
        *
        * @see ../../refs/effect/packages/effect/src/Schema.ts (Struct.mapFields)
        * @see ../../refs/smithy/docs/source-2.0/spec/http-bindings.rst (httpQueryParams)
@@ -528,11 +531,23 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           requestBlob,
         }: NonNullable<AwsOpenApiInvocation["rest"]>,
         withRest: boolean,
+        requestMediaType: string | undefined,
       ) => {
+        const payload = pipe(
+          Record.toEntries(bindings),
+          Arr.findFirst(([, binding]) => binding.location === "PAYLOAD"),
+          Option.map(([member]) => member),
+        );
+
+        const usesDocumentBody = Predicate.Struct({
+          body: Equal.equals(true),
+          requestBlob: Predicate.isUndefined,
+          payload: Option.isNone,
+        });
         const { fields, queryMap } = requestFieldSchemas(
           input,
           bindings,
-          body && requestBlob === undefined,
+          usesDocumentBody({ body, requestBlob, payload }),
           withRest,
         );
 
@@ -554,16 +569,48 @@ export class AwsHttpRequestDefinition extends Context.Service<AwsHttpRequestDefi
           ),
         ]);
 
-        return {
-          expression: requestFieldsExpression(
-            Arr.reduce(codecs, fields, (fields, { field, expression }) =>
-              Record.set(fields, field, expression),
+        const structuredPayload = Option.map(payload, (member) => {
+          const contentType = Option.fromUndefinedOr(requestMediaType).pipe(
+            Option.getOrThrowWith(
+              () =>
+                new Error(
+                  "A REST JSON payload requires a modeled request media type",
+                ),
             ),
-          ),
+          );
+          const payloadSchema = access(
+            access(inputStruct(input, withRest), "fields"),
+            member,
+          );
+
+          return encodeOnly(
+            input,
+            payloadSchema,
+            access("value", member),
+            "asJson",
+            contentType,
+          );
+        });
+
+        const encodedFields = Arr.reduce(
+          codecs,
+          fields,
+          (fields, { field, expression }) =>
+            Record.set(fields, field, expression),
+        );
+
+        const requestFields = Option.match(structuredPayload, {
+          onNone: () => encodedFields,
+          onSome: (schema) => Record.set(encodedFields, "payload", schema),
+        });
+
+        return {
+          expression: requestFieldsExpression(requestFields),
           imports: Arr.map(
             codecs,
             ({ importDeclaration }) => importDeclaration,
           ),
+          payload: Option.isSome(structuredPayload),
         };
       };
 

@@ -27,5 +27,6 @@
 /providers/aws/sdk/tsconfig.build.json linguist-generated
 /release-please-config.dev.json linguist-generated
 /release-please-config.json linguist-generated
+/tsconfig.build.json linguist-generated
 /tsconfig.json linguist-generated
 /yarn.lock linguist-generated

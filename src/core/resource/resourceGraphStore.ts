@@ -197,7 +197,7 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
        * one copy of each dependency. Earlier snapshots keep their original
        * dependencies.
        *
-       * @see ../../../../command-options-fund/refs/effect/packages/effect/src/Graph.ts (mutate and isAcyclic)
+       * @see ../../../refs/effect/packages/effect/src/Graph.ts (mutate and isAcyclic)
        */
       const addDependency = Effect.fn("ResourceGraphStore.addDependency")(
         function* (

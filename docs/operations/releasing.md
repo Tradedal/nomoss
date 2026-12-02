@@ -10,6 +10,6 @@ Approve `@nomoss/aws` first in npm's **Staged Packages** tab. Once that SDK vers
 
 ## Dev releases
 
-Merge the work you want to preview into `dev`. Release Please opens a prerelease PR against that branch. Before merging it, check that the proposed version ends in `-dev` or `-dev.N` and is newer than npm's current `latest`.
+Integrate and validate feature branches on local `dev` using [Worktree handoffs](../development/worktree-handoffs.md). When the user explicitly requests a dev release, push `dev`. Release Please opens a prerelease PR against that branch. Before merging it, check that the proposed version ends in `-dev` or `-dev.N` and is newer than npm's current `latest`.
 
 The same `release.yml` workflow builds both packages and publishes them under npm's `dev` tag. Grant that workflow `npm publish` permission in the trusted publisher settings for both packages. Install a preview with `npm install nomoss@dev` or `npm install @nomoss/aws@dev`.

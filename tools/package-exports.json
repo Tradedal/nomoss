@@ -11,5 +11,7 @@
   "./providers/aws/*/commands": null,
   "./providers/aws/resourceCommands": null,
   "./providers/aws/*": "./providers/aws/generated/resources/*.ts",
-  "./providers/stripe": "./src/providers/stripe/index.ts"
+  "./providers/stripe": "./src/providers/stripe/index.ts",
+  "./providers/tastytrade": "./src/providers/tastytrade/index.ts",
+  "./providers/tastytrade/*": "./src/providers/tastytrade/generated/*.ts"
 }

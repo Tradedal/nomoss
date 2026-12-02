@@ -5,6 +5,7 @@ export const awsClientDirectory = `${awsSdkDirectory}/generated/clients`;
 export const awsClientEntryModule = "client";
 
 export const awsCredentialClients = [
+  { service: "signin", serviceId: "com.amazonaws.signin#Signin" },
   { service: "sso", serviceId: "com.amazonaws.sso#SWBPortalService" },
   { service: "sso-oidc", serviceId: "com.amazonaws.ssooidc#AWSSSOOIDCService" },
   {
@@ -71,6 +72,7 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
     serviceId: "com.amazonaws.s3control#AWSS3ControlServiceV20180820",
     separateServiceDefinition: true,
   },
+  { service: "s3tables", serviceId: "com.amazonaws.s3tables#S3TableBuckets" },
   {
     service: "iam",
     serviceId: "com.amazonaws.iam#AWSIdentityManagementV20100508",
@@ -170,6 +172,11 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
     serviceId: "com.amazonaws.route53#AWSDnsV20130401",
     separateServiceDefinition: true,
   },
+  {
+    service: "route-53-domains",
+    serviceId: "com.amazonaws.route53domains#Route53Domains_v20140515",
+  },
+  { service: "ram", serviceId: "com.amazonaws.ram#AmazonResourceSharing" },
   {
     service: "cloudtrail",
     serviceId: "com.amazonaws.cloudtrail#CloudTrail_20131101",
