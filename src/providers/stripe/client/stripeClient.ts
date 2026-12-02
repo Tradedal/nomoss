@@ -23,7 +23,7 @@ import {
  * application's configured HTTP transport.
  */
 export class StripeClient extends Context.Service<StripeClient>()(
-  "nomoss/providers/stripe/client/stripeClient",
+  "@nomoss/stripe/client/stripeClient",
   {
     make: Effect.gen(function* () {
       const config = yield* StripeClientConfig;

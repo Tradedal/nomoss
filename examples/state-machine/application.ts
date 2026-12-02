@@ -1,9 +1,9 @@
+import { AwsProviderLive, awsClientConfigLayer } from "@nomoss/aws/provider";
+import { AWSRole } from "@nomoss/aws/resources/iam/role";
+import { AWSStateMachine } from "@nomoss/aws/resources/stepfunctions/statemachine";
 import { Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { localState } from "nomoss/core";
-import { AwsProviderLive, awsClientConfigLayer } from "nomoss/providers/aws";
-import { AWSRole } from "nomoss/providers/aws/iam/role";
-import { AWSStateMachine } from "nomoss/providers/aws/stepfunctions/statemachine";
 
 /**
  * The stateMachineStack definition declares a workflow and the IAM role it

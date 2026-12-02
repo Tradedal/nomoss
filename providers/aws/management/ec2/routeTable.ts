@@ -4,12 +4,9 @@ import {
   type RouteTable,
 } from "@nomoss/aws/ec2/schemas";
 import { Array as Arr, Effect, Option, Schema, Struct } from "effect";
-import {
-  ResourceModel,
-  type ResourceNode,
-} from "../../../../src/core/resource/model.js";
-import { reconcileResourceEntries } from "../../../../src/core/resource/resourceEntries.js";
-import { ResourceLifecycle } from "../../../../src/core/resource/resourceLifecycle.js";
+import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
+import { reconcileResourceEntries } from "nomoss/core/resource/resourceEntries";
+import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
 import {
   AWSRouteTableOutputsSchema,
   AWSRouteTableRequestSchema,

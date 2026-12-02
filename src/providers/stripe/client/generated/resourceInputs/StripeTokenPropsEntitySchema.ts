@@ -1,4 +1,4 @@
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { StripeTokenResourceSchema } from "./StripeTokenPropsSchema.js";
 import { StripeTokenPropsSchemaInputResourceInputProperties } from "./StripeTokenPropsValidators.js";
 

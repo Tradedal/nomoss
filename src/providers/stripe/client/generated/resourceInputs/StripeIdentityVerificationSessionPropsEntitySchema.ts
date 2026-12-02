@@ -1,4 +1,4 @@
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { StripeIdentityVerificationSessionResourceSchema } from "./StripeIdentityVerificationSessionPropsSchema.js";
 import { StripeIdentityVerificationSessionPropsSchemaInputResourceInputProperties } from "./StripeIdentityVerificationSessionPropsValidators.js";
 

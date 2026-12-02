@@ -4,7 +4,7 @@ The [declaration manifest](../../tools/awsServiceResources/sources/resources.jso
 
 ## Core AWS declarations
 
-The [generated resource modules](../../providers/aws/generated/resources/) provide 168 declarations across 28 AWS services. Import a declaration from `nomoss/providers/aws/<service>/<resource>`, for example `nomoss/providers/aws/dynamodb/table`. The manifest gives the exact selection and pinned Registry source for each type.
+The [generated resource modules](../../providers/aws/generated/resources/) provide 168 declarations across 28 AWS services. Import a declaration from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/dynamodb/table`. The manifest gives the exact selection and pinned Registry source for each type.
 
 | Application need | Services with declarations |
 | --- | --- |

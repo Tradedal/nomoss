@@ -24,7 +24,7 @@ export interface AwsRetryContext {
  * retaining control of attempt limits and cancellation.
  */
 export class AwsRetryPolicy extends Context.Service<AwsRetryPolicy>()(
-  "@nomoss/aws/client-core/awsRetryPolicy",
+  "@nomoss/aws/sdk/client-core/awsRetryPolicy",
   {
     make: Effect.sync(() => {
       /**

@@ -1,5 +1,5 @@
 import { Context, Layer } from "effect";
-import { resourceGraphBuilderLayer } from "../../../core/resource/resourceGraphBuilder.js";
+import { resourceGraphBuilderLayer } from "nomoss/core/resource/resourceGraphBuilder";
 import { makeStripeResourceDeclarations } from "../client/generated/resourceDeclarations.js";
 import type { StripeBillingPortalConfigurationPropsEntity } from "../client/generated/resourceInputs/StripeBillingPortalConfigurationPropsEntitySchema.js";
 import type { StripeCustomerPropsEntity } from "../client/generated/resourceInputs/StripeCustomerPropsEntitySchema.js";
@@ -24,7 +24,7 @@ export interface StripeBillingPortalConfigurationInput {
  * graph; provider requests run when the stack applies the declarations.
  */
 export class StripeResources extends Context.Service<StripeResources>()(
-  "nomoss/providers/stripe/management/resources/StripeResources",
+  "@nomoss/stripe/management/resources/StripeResources",
   {
     make: makeStripeResourceDeclarations,
   },

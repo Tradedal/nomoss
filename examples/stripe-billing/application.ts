@@ -1,6 +1,6 @@
+import { providers, StripeResources } from "@nomoss/stripe";
 import { Effect } from "effect";
 import { localState } from "nomoss/core";
-import { providers, StripeResources } from "nomoss/providers/stripe";
 
 export const billingStack = {
   name: "stripe-billing",

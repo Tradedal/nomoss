@@ -1,10 +1,10 @@
-# nomoss/providers/aws
+# @nomoss/aws
 
 <p align="center"><strong>Rolling infra gathers</strong> <img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.7/media/nomoss-logo.png" alt="Nomoss" width="168" align="middle"></p>
 
 **Status:** Experimental
 
-`nomoss/providers/aws` connects a Nomoss stack to [AWS](https://docs.aws.amazon.com/). Applications use the [generated resource declarations](generated/resources/) to describe what to deploy. Nomoss calls AWS through the [`@nomoss/aws` SDK](sdk/README.md), which also runs in standalone Effect applications.
+`@nomoss/aws` contains the [AWS](https://docs.aws.amazon.com/) SDK and the Nomoss stack provider. Use imports such as `@nomoss/aws/sts` to call the API directly. Import `@nomoss/aws/provider` and declarations from `@nomoss/aws/resources/<service>/<resource>` when you deploy a stack. The [SDK guide](sdk/README.md) shows how to use AWS clients without the stack engine.
 
 ## Support
 
@@ -12,7 +12,7 @@ Nomoss can deploy, update, and remove supported resources such as VPCs, subnets,
 
 ## Install
 
-Use Node.js 24 or later. The provider is part of `nomoss`.
+Use Node.js 24 or later. Install both packages for a stack, or install `@nomoss/aws` and Effect for direct API calls.
 
 ```sh
 npm install nomoss@dev @nomoss/aws@dev effect@4.1.7
@@ -33,7 +33,7 @@ Both examples report the account and partition of the AWS principal and the regi
 ```ts
 import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
 import { Effect, Layer } from "effect";
-import { AwsEnvironment, AwsProviderLive } from "nomoss/providers/aws";
+import { AwsEnvironment, AwsProviderLive } from "@nomoss/aws/provider";
 
 const providerLayer = AwsProviderLive.pipe(
   Layer.provide(awsClientConfigurationLayerLive),
@@ -72,7 +72,7 @@ To call AWS as an IAM role, pass the role ARN and session name in the request to
 
 Pass the role provider to `awsClientConfigLayerFromProvider` from `@nomoss/aws/config`, and provide that configuration and HTTP transport to `awsClientLayer`. The STS region selects where AWS issues the session. The application configures the region where it calls AWS with that session.
 
-When a stack needs its AWS account, partition, or region, yield `AwsEnvironment` from `nomoss/providers/aws` and call `resolve()`. The service uses STS for the account and partition and the client configuration for the region. It returns branded values that callers can pass to `formatArn`. Pass an empty region for a global IAM ARN. Use the `AwsArn` schema to validate an ARN received as text and `AwsArnFromString` to read its components. Both schemas are available from `@nomoss/aws/model`.
+When a stack needs its AWS account, partition, or region, yield `AwsEnvironment` from `@nomoss/aws/provider` and call `resolve()`. The service uses STS for the account and partition and the client configuration for the region. It returns branded values that callers can pass to `formatArn`. Pass an empty region for a global IAM ARN. Use the `AwsArn` schema to validate an ARN received as text and `AwsArnFromString` to read its components. Both schemas are available from `@nomoss/aws/model`.
 
 ## Change IAM support
 
@@ -81,3 +81,7 @@ To add an IAM API operation, select it in the [IAM Smithy manifest](../../tools/
 The [CloudFormation Registry manifest](../../tools/awsServiceResources/sources/resources.json) selects IAM resource declarations. It includes [groups](generated/resources/iam/group.ts) and [group memberships](generated/resources/iam/usertogroupaddition.ts), which currently have declarations only.
 
 The [role policy](management/iam/role.ts) manages role trust, inline policies, policy attachments, and tags. The [role integration case](../../tests/aws/native/iam/role.integration.test.ts) verifies that updates retain the role's identity and that teardown removes the role from AWS and saved state. Run `yarn generate:aws-management` after you add or rename a management definition.
+
+## License
+
+[MIT](LICENSE)

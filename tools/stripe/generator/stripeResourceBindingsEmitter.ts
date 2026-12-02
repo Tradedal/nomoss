@@ -112,7 +112,7 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
         module.addImportDeclarations(effectDeclarations);
 
         module.addImportDeclaration({
-          moduleSpecifier: "../../../../../core/resource/model.js",
+          moduleSpecifier: "nomoss/core/resource/model",
           namedImports: [
             "ResourceEntity",
             { name: "ResourceKey", isTypeOnly: true },
@@ -274,7 +274,7 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
                   Str.replace(/Schema$/, "")(entityInputName),
                 ),
                 "stripe",
-                "../../../../../core/resource/resourceOutputBinding.js",
+                "nomoss/core/resource/resourceOutputBinding",
               );
             }),
           ),
@@ -310,7 +310,7 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
                 resource,
                 factory.createTypeReferenceNode(entityType),
                 "stripe",
-                "../../../../../core/resource/resourceOutputBinding.js",
+                "nomoss/core/resource/resourceOutputBinding",
               );
             }),
           ),
@@ -414,7 +414,7 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
 
         module.addImportDeclarations(
           Option.some({
-            moduleSpecifier: "../../../file/resourcePolicy.js",
+            moduleSpecifier: "nomoss/providers/file",
             namedImports: ["jsonFileResourcePolicyRegistration"],
           }).pipe(
             Option.filter(() => files.length > 0),
@@ -795,13 +795,12 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
         module.addImportDeclarations([
           { moduleSpecifier: "effect", namedImports: ["Effect", "Schema"] },
           {
-            moduleSpecifier: "../../../../core/resource/model.js",
+            moduleSpecifier: "nomoss/core/resource/model",
             isTypeOnly: true,
             namedImports: ["ResourceKey"],
           },
           {
-            moduleSpecifier:
-              "../../../../core/resource/resourceGraphBuilder.js",
+            moduleSpecifier: "nomoss/core/resource/resourceGraphBuilder",
             namedImports: ["ResourceGraphBuilder"],
           },
         ]);

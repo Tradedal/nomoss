@@ -185,7 +185,7 @@ const signInTransport = Layer.effect(
  * rotated refresh token before reading the CLI cache again.
  */
 export class AwsLoginCredentials extends Context.Service<AwsLoginCredentials>()(
-  "@nomoss/aws/credentials/awsLoginCredentials",
+  "@nomoss/aws/sdk/credentials/awsLoginCredentials",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

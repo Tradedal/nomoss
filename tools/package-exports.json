@@ -1,17 +1,18 @@
 {
   ".": "./src/index.ts",
   "./core": "./src/core/index.ts",
+  "./core/resource/lifecycle": "./src/core/resource/lifecycle.ts",
+  "./core/resource/model": "./src/core/resource/model.ts",
+  "./core/resource/resourceCommandPolicy": "./src/core/resource/resourceCommandPolicy.ts",
+  "./core/resource/resourceEntries": "./src/core/resource/resourceEntries.ts",
+  "./core/resource/resourceGraphBuilder": "./src/core/resource/resourceGraphBuilder.ts",
+  "./core/resource/resourceLifecycle": "./src/core/resource/resourceLifecycle.ts",
+  "./core/resource/resourceOutputBinding": "./src/core/resource/resourceOutputBinding.ts",
+  "./core/resource/resourceRequest": "./src/core/resource/resourceRequest.ts",
+  "./core/resource/resourceStabilization": "./src/core/resource/resourceStabilization.ts",
+  "./core/runtime/stackRuntimeLayer": "./src/core/runtime/stackRuntimeLayer.ts",
   "./cli": "./src/cli.ts",
   "./providers": "./src/providers/index.ts",
   "./providers/commands": "./src/providers/resourceCommandPolicyLayer.ts",
-  "./providers/runtime": "./src/providers/providerRuntimeLayer.ts",
-  "./providers/aws": "./providers/aws/runtime.ts",
-  "./providers/aws/management/configuration": "./providers/aws/management/resourceConfiguration.ts",
-  "./providers/aws/*.commands": null,
-  "./providers/aws/*/commands": null,
-  "./providers/aws/resourceCommands": null,
-  "./providers/aws/*": "./providers/aws/generated/resources/*.ts",
-  "./providers/stripe": "./src/providers/stripe/index.ts",
-  "./providers/tastytrade": "./src/providers/tastytrade/index.ts",
-  "./providers/tastytrade/*": "./src/providers/tastytrade/generated/*.ts"
+  "./providers/file": "./src/providers/file/resourcePolicy.ts"
 }

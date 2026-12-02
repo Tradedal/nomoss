@@ -447,7 +447,7 @@ export class StripeResourceClientEmitter extends Context.Service<StripeResourceC
 
         const registration = call(service, [
           literal(
-            `nomoss/providers/stripe/client/generated/resourceBindings/${name}/${serviceName}`,
+            `@nomoss/stripe/client/generated/resourceBindings/${name}/${serviceName}`,
           ),
           factory.createObjectLiteralExpression(
             [property("make", acquire)],

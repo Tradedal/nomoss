@@ -1,4 +1,4 @@
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { StripeBillingMeterResourceSchema } from "./StripeBillingMeterPropsSchema.js";
 import { StripeBillingMeterPropsSchemaInputResourceInputProperties } from "./StripeBillingMeterPropsValidators.js";
 

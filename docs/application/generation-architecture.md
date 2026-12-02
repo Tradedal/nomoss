@@ -194,7 +194,7 @@ A declaration can contain local lifecycle properties alongside its provider requ
 
 ## Provider directory organization
 
-The [`@nomoss/aws` workspace](../../providers/aws/sdk/) publishes service clients as subpath imports. Nomoss uses these clients to call AWS during stack operations. The [AWS provider guide](../../providers/aws/README.md) shows where to change a client, declaration, or resource policy. The [resource management development guide](../development/effect-native-development.md#develop-resource-management) explains how the runtime selects a policy by resource type.
+AWS, Stripe, and Tastytrade each publish a package under `@nomoss`. AWS and Stripe use `nomoss` when they manage stack resources. Their API clients and the Tastytrade SDK work without the stack engine. The [AWS provider guide](../../providers/aws/README.md) shows where to change a client, declaration, or policy. The [resource management development guide](../development/effect-native-development.md#develop-resource-management) explains how the runtime selects a policy by resource type.
 
 A change to the provider directory layout preserves public imports, saved command identities, and output names. Generator imports and native schema registrations use the new locations, as do examples and fixtures. Regeneration and application execution thus use the same contracts.
 

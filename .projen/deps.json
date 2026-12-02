@@ -31,6 +31,21 @@
       "type": "build"
     },
     {
+      "name": "@nomoss/aws",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
+      "name": "@nomoss/stripe",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
+      "name": "@nomoss/tastytrade",
+      "version": "workspace:*",
+      "type": "build"
+    },
+    {
       "name": "@tradedal/linteffect",
       "version": "0.1.2-dev",
       "type": "build"
@@ -107,11 +122,6 @@
     {
       "name": "@effect/platform-node",
       "version": "4.1.7",
-      "type": "runtime"
-    },
-    {
-      "name": "@nomoss/aws",
-      "version": "workspace:^",
       "type": "runtime"
     },
     {

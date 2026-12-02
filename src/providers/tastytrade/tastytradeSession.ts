@@ -61,7 +61,7 @@ export class TastytradeClientConfig extends Context.Service<
     readonly clientSecret: typeof Secret.Type;
     readonly refreshToken: typeof Secret.Type;
   }
->()("nomoss/providers/tastytrade/tastytradeSession/TastytradeClientConfig") {}
+>()("@nomoss/tastytrade/tastytradeSession/TastytradeClientConfig") {}
 
 const credentialConfig = Config.all({
   environment: Config.schema(Environment, "TASTYTRADE_ENVIRONMENT"),
@@ -108,7 +108,7 @@ export class TastytradeAuthenticationError extends Data.TaggedError(
  * @see ../../../refs/effect/packages/effect/src/http-api/HttpApiClient.ts (makeWith)
  */
 export class TastytradeSession extends Context.Service<TastytradeSession>()(
-  "nomoss/providers/tastytrade/tastytradeSession",
+  "@nomoss/tastytrade/tastytradeSession",
   {
     make: Effect.gen(function* () {
       const config = yield* TastytradeClientConfig;

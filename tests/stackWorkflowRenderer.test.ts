@@ -1,10 +1,10 @@
 import { assert, layer } from "@effect/vitest";
-import { Array as Arr, Effect } from "effect";
-import { TestConsole } from "effect/testing";
 import {
   AWSQueueOutputsSchema as QueueOutputsSchema,
   AWSQueuePropsSchema as QueuePropsSchema,
-} from "nomoss/providers/aws/sqs/queue";
+} from "@nomoss/aws/resources/sqs/queue";
+import { Array as Arr, Effect } from "effect";
+import { TestConsole } from "effect/testing";
 import { PlanAction, ResourceModel } from "../src/core/resource/model.js";
 import {
   StackWorkflowRenderer,

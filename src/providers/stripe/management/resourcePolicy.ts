@@ -16,22 +16,22 @@ import {
   ResourceCommandResult,
   ResourceCommandUnsupported,
   ResourceObservation,
-} from "../../../core/resource/lifecycle.js";
+} from "nomoss/core/resource/lifecycle";
 import {
   ResourceModel,
   type ResourceNode,
   type ResourceSchemaAnnotation,
   readResourceSchemaAnnotation,
   resourceModelLayer,
-} from "../../../core/resource/model.js";
+} from "nomoss/core/resource/model";
 import {
   ResourceRequest,
   resourceRequestLayer,
-} from "../../../core/resource/resourceRequest.js";
+} from "nomoss/core/resource/resourceRequest";
 import {
   providerCommandPolicyTag,
   registerResourceCommands,
-} from "../../resourceCommandPolicyLayer.js";
+} from "nomoss/providers/commands";
 import { StripeClient } from "../client/stripeClient.js";
 import type { StripePayload } from "../client/stripeClientModel.js";
 import type {
@@ -46,7 +46,7 @@ import type {
  * identity. Configurations select operations and fixed removal values.
  */
 export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>()(
-  "nomoss/providers/stripe/management/resourcePolicy/StripeResourcePolicy",
+  "@nomoss/stripe/management/resourcePolicy/StripeResourcePolicy",
   {
     make: Effect.gen(function* () {
       const client = yield* StripeClient;

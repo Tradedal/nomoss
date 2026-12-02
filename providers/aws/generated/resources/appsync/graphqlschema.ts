@@ -9,7 +9,7 @@ import {
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
-import { ResourceOutputBinding } from "../../../../../src/core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export interface AWSGraphQLSchemaProps {
   readonly Definition?: string;

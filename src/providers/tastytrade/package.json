@@ -1,0 +1,49 @@
+{
+  "name": "@nomoss/tastytrade",
+  "version": "0.0.1-dev",
+  "description": "Effect SDK for the Tastytrade brokerage API.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tradedal/nomoss.git",
+    "directory": "src/providers/tastytrade"
+  },
+  "files": [
+    "dist",
+    "*.ts",
+    "client/**",
+    "generated/**",
+    "management/**"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./*": "./generated/*.ts"
+  },
+  "scripts": {
+    "prepack": "tsc --project tsconfig.build.json"
+  },
+  "devDependencies": {
+    "effect": "4.1.7",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "4.1.7"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./index.ts",
+        "default": "./dist/index.js"
+      },
+      "./*": {
+        "types": "./generated/*.ts",
+        "default": "./dist/generated/*.js"
+      }
+    }
+  }
+}

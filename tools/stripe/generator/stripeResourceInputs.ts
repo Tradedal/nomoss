@@ -488,7 +488,7 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
 
                 module.addImportDeclarations(
                   Option.some({
-                    moduleSpecifier: "../../../../../core/resource/model.js",
+                    moduleSpecifier: "nomoss/core/resource/model",
                     namedImports,
                   }).pipe(
                     Option.filter(() => namedImports.length > 0),
@@ -531,7 +531,7 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
               );
 
               module.addImportDeclaration({
-                moduleSpecifier: "../../../../../core/resource/model.js",
+                moduleSpecifier: "nomoss/core/resource/model",
                 namedImports: [
                   "annotateResourceSchema",
                   ...Match.value(entity).pipe(
@@ -649,7 +649,7 @@ export class StripeResourceInputs extends Context.Service<StripeResourceInputs>(
             module.addImportDeclarations([
               { moduleSpecifier: "effect", namedImports: ["Schema"] },
               {
-                moduleSpecifier: "../../../../../core/resource/model.js",
+                moduleSpecifier: "nomoss/core/resource/model",
                 namedImports: ["annotateResourceSchema"],
               },
               {

@@ -18,7 +18,7 @@
     "lint": "biome lint --reporter=summary",
     "lint:fix": "biome check --write",
     "nomoss": "tsx examples/cli.ts",
-    "prepack": "yarn workspace @nomoss/aws exec tsc --project tsconfig.build.json && tsc --project tsconfig.build.json",
+    "prepack": "tsc --project tsconfig.build.json",
     "tsgo:patch": "effect-tsgo patch --typescript",
     "typecheck:tsgo": "yarn format:staged && yarn tsgo:patch && effect-tsgo tsc --build .",
     "test:integration": "vitest run --config vitest.integration.config.ts --pool forks",
@@ -32,6 +32,9 @@
     "@effect/openapi-generator": "4.1.7",
     "@effect/tsgo": "0.73.4",
     "@effect/vitest": "4.1.7",
+    "@nomoss/aws": "workspace:*",
+    "@nomoss/stripe": "workspace:*",
+    "@nomoss/tastytrade": "workspace:*",
     "@tradedal/linteffect": "0.1.2-dev",
     "@types/node": "^24.0.0",
     "commit-and-tag-version": "^12",
@@ -53,7 +56,6 @@
   },
   "dependencies": {
     "@effect/platform-node": "4.1.7",
-    "@nomoss/aws": "workspace:^",
     "fflate": "^0.8.3",
     "yaml": "^2.6.0"
   },
@@ -72,6 +74,46 @@
         "types": "./src/core/index.ts",
         "default": "./dist/package/src/core/index.js"
       },
+      "./core/resource/lifecycle": {
+        "types": "./src/core/resource/lifecycle.ts",
+        "default": "./dist/package/src/core/resource/lifecycle.js"
+      },
+      "./core/resource/model": {
+        "types": "./src/core/resource/model.ts",
+        "default": "./dist/package/src/core/resource/model.js"
+      },
+      "./core/resource/resourceCommandPolicy": {
+        "types": "./src/core/resource/resourceCommandPolicy.ts",
+        "default": "./dist/package/src/core/resource/resourceCommandPolicy.js"
+      },
+      "./core/resource/resourceEntries": {
+        "types": "./src/core/resource/resourceEntries.ts",
+        "default": "./dist/package/src/core/resource/resourceEntries.js"
+      },
+      "./core/resource/resourceGraphBuilder": {
+        "types": "./src/core/resource/resourceGraphBuilder.ts",
+        "default": "./dist/package/src/core/resource/resourceGraphBuilder.js"
+      },
+      "./core/resource/resourceLifecycle": {
+        "types": "./src/core/resource/resourceLifecycle.ts",
+        "default": "./dist/package/src/core/resource/resourceLifecycle.js"
+      },
+      "./core/resource/resourceOutputBinding": {
+        "types": "./src/core/resource/resourceOutputBinding.ts",
+        "default": "./dist/package/src/core/resource/resourceOutputBinding.js"
+      },
+      "./core/resource/resourceRequest": {
+        "types": "./src/core/resource/resourceRequest.ts",
+        "default": "./dist/package/src/core/resource/resourceRequest.js"
+      },
+      "./core/resource/resourceStabilization": {
+        "types": "./src/core/resource/resourceStabilization.ts",
+        "default": "./dist/package/src/core/resource/resourceStabilization.js"
+      },
+      "./core/runtime/stackRuntimeLayer": {
+        "types": "./src/core/runtime/stackRuntimeLayer.ts",
+        "default": "./dist/package/src/core/runtime/stackRuntimeLayer.js"
+      },
       "./cli": {
         "types": "./src/cli.ts",
         "default": "./dist/package/src/cli.js"
@@ -84,36 +126,9 @@
         "types": "./src/providers/resourceCommandPolicyLayer.ts",
         "default": "./dist/package/src/providers/resourceCommandPolicyLayer.js"
       },
-      "./providers/runtime": {
-        "types": "./src/providers/providerRuntimeLayer.ts",
-        "default": "./dist/package/src/providers/providerRuntimeLayer.js"
-      },
-      "./providers/aws": {
-        "types": "./providers/aws/runtime.ts",
-        "default": "./dist/package/providers/aws/runtime.js"
-      },
-      "./providers/aws/management/configuration": {
-        "types": "./providers/aws/management/resourceConfiguration.ts",
-        "default": "./dist/package/providers/aws/management/resourceConfiguration.js"
-      },
-      "./providers/aws/*.commands": null,
-      "./providers/aws/*/commands": null,
-      "./providers/aws/resourceCommands": null,
-      "./providers/aws/*": {
-        "types": "./providers/aws/generated/resources/*.ts",
-        "default": "./dist/package/providers/aws/generated/resources/*.js"
-      },
-      "./providers/stripe": {
-        "types": "./src/providers/stripe/index.ts",
-        "default": "./dist/package/src/providers/stripe/index.js"
-      },
-      "./providers/tastytrade": {
-        "types": "./src/providers/tastytrade/index.ts",
-        "default": "./dist/package/src/providers/tastytrade/index.js"
-      },
-      "./providers/tastytrade/*": {
-        "types": "./src/providers/tastytrade/generated/*.ts",
-        "default": "./dist/package/src/providers/tastytrade/generated/*.js"
+      "./providers/file": {
+        "types": "./src/providers/file/resourcePolicy.ts",
+        "default": "./dist/package/src/providers/file/resourcePolicy.js"
       },
       "./package.json": "./package.json"
     }
@@ -124,23 +139,26 @@
   "exports": {
     ".": "./src/index.ts",
     "./core": "./src/core/index.ts",
+    "./core/resource/lifecycle": "./src/core/resource/lifecycle.ts",
+    "./core/resource/model": "./src/core/resource/model.ts",
+    "./core/resource/resourceCommandPolicy": "./src/core/resource/resourceCommandPolicy.ts",
+    "./core/resource/resourceEntries": "./src/core/resource/resourceEntries.ts",
+    "./core/resource/resourceGraphBuilder": "./src/core/resource/resourceGraphBuilder.ts",
+    "./core/resource/resourceLifecycle": "./src/core/resource/resourceLifecycle.ts",
+    "./core/resource/resourceOutputBinding": "./src/core/resource/resourceOutputBinding.ts",
+    "./core/resource/resourceRequest": "./src/core/resource/resourceRequest.ts",
+    "./core/resource/resourceStabilization": "./src/core/resource/resourceStabilization.ts",
+    "./core/runtime/stackRuntimeLayer": "./src/core/runtime/stackRuntimeLayer.ts",
     "./cli": "./src/cli.ts",
     "./providers": "./src/providers/index.ts",
     "./providers/commands": "./src/providers/resourceCommandPolicyLayer.ts",
-    "./providers/runtime": "./src/providers/providerRuntimeLayer.ts",
-    "./providers/aws": "./providers/aws/runtime.ts",
-    "./providers/aws/management/configuration": "./providers/aws/management/resourceConfiguration.ts",
-    "./providers/aws/*.commands": null,
-    "./providers/aws/*/commands": null,
-    "./providers/aws/resourceCommands": null,
-    "./providers/aws/*": "./providers/aws/generated/resources/*.ts",
-    "./providers/stripe": "./src/providers/stripe/index.ts",
-    "./providers/tastytrade": "./src/providers/tastytrade/index.ts",
-    "./providers/tastytrade/*": "./src/providers/tastytrade/generated/*.ts",
+    "./providers/file": "./src/providers/file/resourcePolicy.ts",
     "./package.json": "./package.json"
   },
   "workspaces": [
-    "providers/aws/sdk"
+    "providers/aws",
+    "src/providers/stripe",
+    "src/providers/tastytrade"
   ],
   "files": [
     "/README.md",
@@ -149,16 +167,14 @@
     "/docs/**",
     "/examples/**",
     "/media/**",
-    "/src/**",
-    "/providers/aws/README.md",
-    "/providers/aws/awsEnvironment.ts",
-    "/providers/aws/runtime.ts",
-    "/providers/aws/management/**/*.ts",
-    "/providers/aws/generated/managementRegistry.ts",
-    "/providers/aws/generated/resources/**/*.ts",
-    "/dist/package/src/**",
-    "/dist/package/examples/**",
-    "/dist/package/providers/aws/**"
+    "/src/*.ts",
+    "/src/core/**",
+    "/src/providers/*.ts",
+    "/src/providers/file/**",
+    "/dist/package/src/*.js",
+    "/dist/package/src/core/**",
+    "/dist/package/src/providers/*.js",
+    "/dist/package/src/providers/file/**"
   ],
   "//": "~~ Generated by projen. To modify, edit .projenrc.js and run \"npx projen\"."
 }

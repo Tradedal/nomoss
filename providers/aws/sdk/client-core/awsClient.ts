@@ -394,7 +394,7 @@ const selectArnRoute = Effect.fnUntraced(function* (
  * gets the decoded error with the metadata needed to decide whether to retry.
  */
 export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
-  "@nomoss/aws/client-core/awsClient/AwsHttpTransport",
+  "@nomoss/aws/sdk/client-core/awsClient/AwsHttpTransport",
   {
     make: Effect.gen(function* () {
       const config = yield* AwsClientConfig;
@@ -1015,7 +1015,7 @@ export class AwsHttpTransport extends Context.Service<AwsHttpTransport>()(
  * pages using the same HTTP transport and retry policy.
  */
 export class AwsClient extends Context.Service<AwsClient>()(
-  "@nomoss/aws/client-core/awsClient",
+  "@nomoss/aws/sdk/client-core/awsClient",
   {
     make: Effect.gen(function* () {
       const transport = yield* AwsHttpTransport;

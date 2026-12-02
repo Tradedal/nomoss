@@ -1,9 +1,9 @@
-import { Console, Effect, Layer, Schema } from "effect";
-import { Command } from "effect/cli";
 import {
   TastytradeClient,
   tastytradeClientConfigFromEnv,
-} from "nomoss/providers/tastytrade";
+} from "@nomoss/tastytrade";
+import { Console, Effect, Layer, Schema } from "effect";
+import { Command } from "effect/cli";
 
 const Account = Schema.Struct({
   account: Schema.Struct({ "account-number": Schema.NonEmptyString }),

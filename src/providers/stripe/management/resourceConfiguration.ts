@@ -1,5 +1,5 @@
 import type { Schema } from "effect";
-import type { ResourceRequestConfiguration } from "../../../core/resource/resourceRequest.js";
+import type { ResourceRequestConfiguration } from "nomoss/core/resource/resourceRequest";
 import type {
   StripeOperation,
   StripePayload,

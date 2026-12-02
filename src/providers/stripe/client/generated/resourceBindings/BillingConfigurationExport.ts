@@ -1,9 +1,6 @@
 import { Schema } from "effect";
-import {
-  ResourceEntity,
-  type ResourceKey,
-} from "../../../../../core/resource/model.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeBillingConfigurationExportPropsEntity } from "../resourceInputs/StripeBillingConfigurationExportPropsEntitySchema.js";
 import {
   type StripeBillingConfigurationExportOutputs,

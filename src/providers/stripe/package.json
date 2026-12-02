@@ -1,0 +1,62 @@
+{
+  "name": "@nomoss/stripe",
+  "version": "0.0.1-dev",
+  "description": "Stripe API clients and Nomoss resource management.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tradedal/nomoss.git",
+    "directory": "src/providers/stripe"
+  },
+  "files": [
+    "dist",
+    "*.ts",
+    "client/**",
+    "generated/**",
+    "management/**"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./client": "./http.ts",
+    "./client/*": "./client/generated/*.ts",
+    "./client/resource*": null
+  },
+  "scripts": {
+    "prepack": "tsc --project tsconfig.build.json"
+  },
+  "devDependencies": {
+    "effect": "4.1.7",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "4.1.7",
+    "nomoss": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "nomoss": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./index.ts",
+        "default": "./dist/index.js"
+      },
+      "./client": {
+        "types": "./http.ts",
+        "default": "./dist/http.js"
+      },
+      "./client/*": {
+        "types": "./client/generated/*.ts",
+        "default": "./dist/client/generated/*.js"
+      },
+      "./client/resource*": null
+    }
+  }
+}
