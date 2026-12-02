@@ -1,5 +1,5 @@
 import { Schema } from "effect";
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { StripeWebhookEndpointLocalPropsSchema } from "./StripeWebhookEndpointLocalPropsSchema.js";
 import { StripeWebhookEndpointRequestPropsEntitySchema } from "./StripeWebhookEndpointRequestPropsEntitySchema.js";
 import { StripeWebhookEndpointResourceSchema } from "./StripeWebhookEndpointRequestPropsSchema.js";

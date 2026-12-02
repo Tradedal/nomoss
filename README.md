@@ -8,15 +8,17 @@
 
 ## Support
 
-The [AWS provider](providers/aws/README.md) can deploy and manage VPC networks, IAM roles, S3 buckets, and Lambda functions. Check the [AWS coverage guide](docs/application/aws-resource-coverage.md) before you deploy a generated declaration. The [Stripe provider](src/providers/stripe/README.md) manages products, prices, and billing portals. The [Tastytrade SDK](src/providers/tastytrade/README.md) calls the brokerage API for accounts, positions, option chains, and orders.
+Install the provider packages your application uses. [`@nomoss/aws`](https://github.com/Tradedal/nomoss/blob/dev/providers/aws/README.md) provides the AWS SDK and manages resources such as VPC networks, IAM roles, S3 buckets, and Lambda functions. Check the [AWS coverage guide](docs/application/aws-resource-coverage.md) before you deploy a generated declaration. [`@nomoss/stripe`](https://github.com/Tradedal/nomoss/blob/dev/src/providers/stripe/README.md) manages products, prices, and billing portals. [`@nomoss/tastytrade`](https://github.com/Tradedal/nomoss/blob/dev/src/providers/tastytrade/README.md) calls the brokerage API for accounts, positions, option chains, and orders.
 
 ## Install
 
-Use Node.js 24 or later.
+Use Node.js 24 or later. The example below uses the Stripe provider. If your project runs the TypeScript compiler, include the Node.js types.
 
 ```sh
-npm install nomoss@dev effect@4.1.7 @effect/platform-node@4.1.7
+npm install nomoss@dev @nomoss/stripe@dev effect@4.1.7 @effect/platform-node@4.1.7
 ```
+
+If you used the earlier provider imports, follow the [package migration guide](docs/application/provider-packages.md).
 
 ## Configure
 
@@ -35,7 +37,7 @@ import { NodeServices } from "@effect/platform-node";
 import { Effect, Layer } from "effect";
 import { stackCommandRuntimeLayer } from "nomoss/cli";
 import { localState, ResourceStackOperations } from "nomoss/core";
-import { providers, StripeResources } from "nomoss/providers/stripe";
+import { providers, StripeResources } from "@nomoss/stripe";
 
 const resources = Effect.gen(function* () {
   const stripe = yield* StripeResources;

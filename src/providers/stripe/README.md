@@ -1,10 +1,10 @@
-# nomoss/providers/stripe
+# @nomoss/stripe
 
 <p align="center"><strong>Rolling infra gathers</strong> <img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.7/media/nomoss-logo.png" alt="Nomoss" width="168" align="middle"></p>
 
 **Status:** Experimental
 
-`nomoss/providers/stripe` lets a Nomoss stack manage resources through the [Stripe API](https://docs.stripe.com/api). It also exports clients for direct API calls from TypeScript.
+`@nomoss/stripe` lets a Nomoss stack manage resources through the [Stripe API](https://docs.stripe.com/api). Use `@nomoss/stripe/client` and the service imports under `@nomoss/stripe/client/` for direct API calls.
 
 ## Support
 
@@ -12,10 +12,10 @@ Nomoss can create and update products, prices, and billing portal configurations
 
 ## Install
 
-Use Node.js 24 or later.
+Use Node.js 24 or later. Add the matching `nomoss` preview if you use this package in a stack.
 
 ```sh
-npm install nomoss@dev effect@4.1.7
+npm install @nomoss/stripe@dev effect@4.1.7
 ```
 
 ## Configure
@@ -33,11 +33,8 @@ Both examples read the first page of sandbox products. They return the product n
 ```ts
 import { Console, Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
-import {
-  makeProductsClient,
-  stripeClientConfigLayer,
-  stripeClientLayer,
-} from "nomoss/providers/stripe";
+import { stripeClientConfigLayer, stripeClientLayer } from "@nomoss/stripe/client";
+import { makeProductsClient } from "@nomoss/stripe/client/products";
 
 const clientLayer = stripeClientLayer.pipe(
   Layer.provide([stripeClientConfigLayer, FetchHttpClient.layer]),
@@ -84,3 +81,7 @@ Use `create` to deploy the stack to the sandbox or `delete` to deactivate its ma
 ## Documentation
 
 The [CLI guide](../../../docs/application/cli-workflow.md) explains how to review a plan and where Nomoss stores stack state.
+
+## License
+
+[MIT](LICENSE)

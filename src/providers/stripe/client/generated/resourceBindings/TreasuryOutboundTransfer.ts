@@ -1,9 +1,6 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceEntity,
-  type ResourceKey,
-} from "../../../../../core/resource/model.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type { StripeTreasuryOutboundTransferPropsEntity } from "../resourceInputs/StripeTreasuryOutboundTransferPropsEntitySchema.js";
 import type { StripeTreasuryOutboundTransferProps } from "../resourceInputs/StripeTreasuryOutboundTransferPropsSchema.js";
@@ -57,7 +54,7 @@ export function bindStripeTreasuryOutboundTransferReadInput(
  * supplies credentials and transport through its StripeClient service.
  */
 export class StripeTreasuryOutboundTransferResourceClient extends Context.Service<StripeTreasuryOutboundTransferResourceClient>()(
-  "nomoss/providers/stripe/client/generated/resourceBindings/TreasuryOutboundTransfer/StripeTreasuryOutboundTransferResourceClient",
+  "@nomoss/stripe/client/generated/resourceBindings/TreasuryOutboundTransfer/StripeTreasuryOutboundTransferResourceClient",
   {
     make: Effect.gen(function* () {
       const client = yield* StripeClient;

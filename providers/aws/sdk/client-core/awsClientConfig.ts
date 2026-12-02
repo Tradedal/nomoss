@@ -104,7 +104,7 @@ export class AwsCredentialProvider extends Context.Service<
       AwsClientConfigurationError
     >;
   }
->()("@nomoss/aws/client-core/awsClientConfig/AwsCredentialProvider") {}
+>()("@nomoss/aws/sdk/client-core/awsClientConfig/AwsCredentialProvider") {}
 
 /**
  * Provide the awsCredentialProviderLayer Layer when the application owns
@@ -123,7 +123,7 @@ export const awsCredentialProviderLayer = (
  * signing credentials does not change where the request goes.
  */
 export class AwsClientConfig extends Context.Service<AwsClientConfig>()(
-  "@nomoss/aws/client-core/awsClientConfig",
+  "@nomoss/aws/sdk/client-core/awsClientConfig",
   {
     make: Effect.gen(function* () {
       const configuredRegion = yield* AwsRegion;

@@ -1,0 +1,767 @@
+{
+  "name": "@nomoss/aws",
+  "version": "0.0.1-dev",
+  "description": "Effect AWS SDK generated from Smithy models.",
+  "keywords": [
+    "aws",
+    "aws-sdk",
+    "effect",
+    "smithy",
+    "typescript",
+    "nomoss"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "contributors": [
+    {
+      "name": "Roman Naumenko"
+    }
+  ],
+  "homepage": "https://github.com/Tradedal/nomoss/tree/main/providers/aws#readme",
+  "bugs": {
+    "url": "https://github.com/Tradedal/nomoss/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tradedal/nomoss.git",
+    "directory": "providers/aws"
+  },
+  "files": [
+    "dist",
+    "sdk/README.md",
+    "*.ts",
+    "management/**",
+    "generated/**"
+  ],
+  "exports": {
+    ".": "./sdk/client-core/awsClient.ts",
+    "./config": "./sdk/credentials/awsClientConfig.ts",
+    "./credentials": "./sdk/credentials/index.ts",
+    "./decoder": "./sdk/client-core/awsResponseDecoder.ts",
+    "./event-stream": "./sdk/client-core/awsEventStream.ts",
+    "./json-codecs": "./sdk/client-core/awsJsonCodecs.ts",
+    "./model": "./sdk/client-core/awsClientModel.ts",
+    "./rest-xml-codecs": "./sdk/client-core/awsRestXmlCodecs.ts",
+    "./retry": "./sdk/client-core/awsRetryPolicy.ts",
+    "./signer": "./sdk/client-core/awsRequestSigner.ts",
+    "./signin": "./sdk/generated/clients/signin/client.ts",
+    "./signin/schemas": "./sdk/generated/clients/signin/schemas.ts",
+    "./sso": "./sdk/generated/clients/sso/client.ts",
+    "./sso/schemas": "./sdk/generated/clients/sso/schemas.ts",
+    "./sso-oidc": "./sdk/generated/clients/sso-oidc/client.ts",
+    "./sso-oidc/schemas": "./sdk/generated/clients/sso-oidc/schemas.ts",
+    "./sts": "./sdk/generated/clients/sts/client.ts",
+    "./sts/schemas": "./sdk/generated/clients/sts/schemas.ts",
+    "./acm": "./sdk/generated/clients/acm/client.ts",
+    "./acm/schemas": "./sdk/generated/clients/acm/schemas.ts",
+    "./cloudfront": "./sdk/generated/clients/cloudfront/client.ts",
+    "./cloudfront/schemas": "./sdk/generated/clients/cloudfront/schemas.ts",
+    "./cloudfront/service": "./sdk/generated/clients/cloudfront/service.ts",
+    "./ec2": "./sdk/generated/clients/ec2/client.ts",
+    "./ec2/schemas": "./sdk/generated/clients/ec2/schemas.ts",
+    "./auto-scaling": "./sdk/generated/clients/auto-scaling/client.ts",
+    "./auto-scaling/schemas": "./sdk/generated/clients/auto-scaling/schemas.ts",
+    "./cognito-identity": "./sdk/generated/clients/cognito-identity/client.ts",
+    "./cognito-identity/schemas": "./sdk/generated/clients/cognito-identity/schemas.ts",
+    "./ecs": "./sdk/generated/clients/ecs/client.ts",
+    "./ecs/schemas": "./sdk/generated/clients/ecs/schemas.ts",
+    "./kms": "./sdk/generated/clients/kms/client.ts",
+    "./kms/schemas": "./sdk/generated/clients/kms/schemas.ts",
+    "./scheduler": "./sdk/generated/clients/scheduler/client.ts",
+    "./scheduler/schemas": "./sdk/generated/clients/scheduler/schemas.ts",
+    "./cloudwatch": "./sdk/generated/clients/cloudwatch/client.ts",
+    "./cloudwatch/schemas": "./sdk/generated/clients/cloudwatch/schemas.ts",
+    "./kinesis": "./sdk/generated/clients/kinesis/client.ts",
+    "./kinesis/schemas": "./sdk/generated/clients/kinesis/schemas.ts",
+    "./dynamodb": "./sdk/generated/clients/dynamodb/client.ts",
+    "./dynamodb/schemas": "./sdk/generated/clients/dynamodb/schemas.ts",
+    "./rds": "./sdk/generated/clients/rds/client.ts",
+    "./rds/schemas": "./sdk/generated/clients/rds/schemas.ts",
+    "./s3": "./sdk/generated/clients/s3/client.ts",
+    "./s3/schemas": "./sdk/generated/clients/s3/schemas.ts",
+    "./s3/service": "./sdk/generated/clients/s3/service.ts",
+    "./s3-control": "./sdk/generated/clients/s3-control/client.ts",
+    "./s3-control/schemas": "./sdk/generated/clients/s3-control/schemas.ts",
+    "./s3-control/service": "./sdk/generated/clients/s3-control/service.ts",
+    "./s3tables": "./sdk/generated/clients/s3tables/client.ts",
+    "./s3tables/schemas": "./sdk/generated/clients/s3tables/schemas.ts",
+    "./iam": "./sdk/generated/clients/iam/client.ts",
+    "./iam/schemas": "./sdk/generated/clients/iam/schemas.ts",
+    "./sqs": "./sdk/generated/clients/sqs/client.ts",
+    "./sqs/schemas": "./sdk/generated/clients/sqs/schemas.ts",
+    "./sns": "./sdk/generated/clients/sns/client.ts",
+    "./sns/schemas": "./sdk/generated/clients/sns/schemas.ts",
+    "./lambda": "./sdk/generated/clients/lambda/client.ts",
+    "./lambda/schemas": "./sdk/generated/clients/lambda/schemas.ts",
+    "./apigateway": "./sdk/generated/clients/apigateway/client.ts",
+    "./apigateway/schemas": "./sdk/generated/clients/apigateway/schemas.ts",
+    "./apigatewayv2": "./sdk/generated/clients/apigatewayv2/client.ts",
+    "./apigatewayv2/schemas": "./sdk/generated/clients/apigatewayv2/schemas.ts",
+    "./appsync": "./sdk/generated/clients/appsync/client.ts",
+    "./appsync/schemas": "./sdk/generated/clients/appsync/schemas.ts",
+    "./schemas": "./sdk/generated/clients/schemas/client.ts",
+    "./schemas/schemas": "./sdk/generated/clients/schemas/schemas.ts",
+    "./cloudcontrol": "./sdk/generated/clients/cloudcontrol/client.ts",
+    "./cloudcontrol/schemas": "./sdk/generated/clients/cloudcontrol/schemas.ts",
+    "./sfn": "./sdk/generated/clients/sfn/client.ts",
+    "./sfn/schemas": "./sdk/generated/clients/sfn/schemas.ts",
+    "./ssm": "./sdk/generated/clients/ssm/client.ts",
+    "./ssm/schemas": "./sdk/generated/clients/ssm/schemas.ts",
+    "./elastic-load-balancing-v2": "./sdk/generated/clients/elastic-load-balancing-v2/client.ts",
+    "./elastic-load-balancing-v2/schemas": "./sdk/generated/clients/elastic-load-balancing-v2/schemas.ts",
+    "./pipes": "./sdk/generated/clients/pipes/client.ts",
+    "./pipes/schemas": "./sdk/generated/clients/pipes/schemas.ts",
+    "./direct-connect": "./sdk/generated/clients/direct-connect/client.ts",
+    "./direct-connect/schemas": "./sdk/generated/clients/direct-connect/schemas.ts",
+    "./shield": "./sdk/generated/clients/shield/client.ts",
+    "./shield/schemas": "./sdk/generated/clients/shield/schemas.ts",
+    "./efs": "./sdk/generated/clients/efs/client.ts",
+    "./efs/schemas": "./sdk/generated/clients/efs/schemas.ts",
+    "./fsx": "./sdk/generated/clients/fsx/client.ts",
+    "./fsx/schemas": "./sdk/generated/clients/fsx/schemas.ts",
+    "./datasync": "./sdk/generated/clients/datasync/client.ts",
+    "./datasync/schemas": "./sdk/generated/clients/datasync/schemas.ts",
+    "./storage-gateway": "./sdk/generated/clients/storage-gateway/client.ts",
+    "./storage-gateway/schemas": "./sdk/generated/clients/storage-gateway/schemas.ts",
+    "./account": "./sdk/generated/clients/account/client.ts",
+    "./account/schemas": "./sdk/generated/clients/account/schemas.ts",
+    "./identitystore": "./sdk/generated/clients/identitystore/client.ts",
+    "./identitystore/schemas": "./sdk/generated/clients/identitystore/schemas.ts",
+    "./route53resolver": "./sdk/generated/clients/route53resolver/client.ts",
+    "./route53resolver/schemas": "./sdk/generated/clients/route53resolver/schemas.ts",
+    "./wafv2": "./sdk/generated/clients/wafv2/client.ts",
+    "./wafv2/schemas": "./sdk/generated/clients/wafv2/schemas.ts",
+    "./eks": "./sdk/generated/clients/eks/client.ts",
+    "./eks/schemas": "./sdk/generated/clients/eks/schemas.ts",
+    "./cloudformation": "./sdk/generated/clients/cloudformation/client.ts",
+    "./cloudformation/schemas": "./sdk/generated/clients/cloudformation/schemas.ts",
+    "./codebuild": "./sdk/generated/clients/codebuild/client.ts",
+    "./codebuild/schemas": "./sdk/generated/clients/codebuild/schemas.ts",
+    "./codedeploy": "./sdk/generated/clients/codedeploy/client.ts",
+    "./codedeploy/schemas": "./sdk/generated/clients/codedeploy/schemas.ts",
+    "./codepipeline": "./sdk/generated/clients/codepipeline/client.ts",
+    "./codepipeline/schemas": "./sdk/generated/clients/codepipeline/schemas.ts",
+    "./route-53": "./sdk/generated/clients/route-53/client.ts",
+    "./route-53/schemas": "./sdk/generated/clients/route-53/schemas.ts",
+    "./route-53/service": "./sdk/generated/clients/route-53/service.ts",
+    "./route-53-domains": "./sdk/generated/clients/route-53-domains/client.ts",
+    "./route-53-domains/schemas": "./sdk/generated/clients/route-53-domains/schemas.ts",
+    "./ram": "./sdk/generated/clients/ram/client.ts",
+    "./ram/schemas": "./sdk/generated/clients/ram/schemas.ts",
+    "./cloudtrail": "./sdk/generated/clients/cloudtrail/client.ts",
+    "./cloudtrail/schemas": "./sdk/generated/clients/cloudtrail/schemas.ts",
+    "./organizations": "./sdk/generated/clients/organizations/client.ts",
+    "./organizations/schemas": "./sdk/generated/clients/organizations/schemas.ts",
+    "./config-service": "./sdk/generated/clients/config-service/client.ts",
+    "./config-service/schemas": "./sdk/generated/clients/config-service/schemas.ts",
+    "./backup": "./sdk/generated/clients/backup/client.ts",
+    "./backup/schemas": "./sdk/generated/clients/backup/schemas.ts",
+    "./sso-admin": "./sdk/generated/clients/sso-admin/client.ts",
+    "./sso-admin/schemas": "./sdk/generated/clients/sso-admin/schemas.ts",
+    "./application-auto-scaling": "./sdk/generated/clients/application-auto-scaling/client.ts",
+    "./application-auto-scaling/schemas": "./sdk/generated/clients/application-auto-scaling/schemas.ts",
+    "./cloudwatch-logs": "./sdk/generated/clients/cloudwatch-logs/client.ts",
+    "./cloudwatch-logs/schemas": "./sdk/generated/clients/cloudwatch-logs/schemas.ts",
+    "./cognito-identity-provider": "./sdk/generated/clients/cognito-identity-provider/client.ts",
+    "./cognito-identity-provider/schemas": "./sdk/generated/clients/cognito-identity-provider/schemas.ts",
+    "./ecr": "./sdk/generated/clients/ecr/client.ts",
+    "./ecr/schemas": "./sdk/generated/clients/ecr/schemas.ts",
+    "./eventbridge": "./sdk/generated/clients/eventbridge/client.ts",
+    "./eventbridge/schemas": "./sdk/generated/clients/eventbridge/schemas.ts",
+    "./secrets-manager": "./sdk/generated/clients/secrets-manager/client.ts",
+    "./secrets-manager/schemas": "./sdk/generated/clients/secrets-manager/schemas.ts",
+    "./provider": "./runtime.ts",
+    "./provider/configuration": "./management/resourceConfiguration.ts",
+    "./resources/*.commands": null,
+    "./resources/*/commands": null,
+    "./resources/*": "./generated/resources/*.ts"
+  },
+  "scripts": {
+    "prepack": "tsc --project tsconfig.build.json && tsc --project tsconfig.sdk-types.json"
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.1.7",
+    "@effect/platform-node-shared": "4.1.7",
+    "fast-xml-builder": "1.3.0",
+    "fast-xml-parser": "5.10.1"
+  },
+  "devDependencies": {
+    "effect": "4.1.7",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "4.1.7",
+    "nomoss": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "nomoss": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/sdk/client-core/awsClient.d.ts",
+        "default": "./dist/sdk/client-core/awsClient.js"
+      },
+      "./config": {
+        "types": "./dist/sdk/credentials/awsClientConfig.d.ts",
+        "default": "./dist/sdk/credentials/awsClientConfig.js"
+      },
+      "./credentials": {
+        "types": "./dist/sdk/credentials/index.d.ts",
+        "default": "./dist/sdk/credentials/index.js"
+      },
+      "./decoder": {
+        "types": "./dist/sdk/client-core/awsResponseDecoder.d.ts",
+        "default": "./dist/sdk/client-core/awsResponseDecoder.js"
+      },
+      "./event-stream": {
+        "types": "./dist/sdk/client-core/awsEventStream.d.ts",
+        "default": "./dist/sdk/client-core/awsEventStream.js"
+      },
+      "./json-codecs": {
+        "types": "./dist/sdk/client-core/awsJsonCodecs.d.ts",
+        "default": "./dist/sdk/client-core/awsJsonCodecs.js"
+      },
+      "./model": {
+        "types": "./dist/sdk/client-core/awsClientModel.d.ts",
+        "default": "./dist/sdk/client-core/awsClientModel.js"
+      },
+      "./rest-xml-codecs": {
+        "types": "./dist/sdk/client-core/awsRestXmlCodecs.d.ts",
+        "default": "./dist/sdk/client-core/awsRestXmlCodecs.js"
+      },
+      "./retry": {
+        "types": "./dist/sdk/client-core/awsRetryPolicy.d.ts",
+        "default": "./dist/sdk/client-core/awsRetryPolicy.js"
+      },
+      "./signer": {
+        "types": "./dist/sdk/client-core/awsRequestSigner.d.ts",
+        "default": "./dist/sdk/client-core/awsRequestSigner.js"
+      },
+      "./signin": {
+        "types": "./dist/sdk/generated/clients/signin/client.d.ts",
+        "default": "./dist/sdk/generated/clients/signin/client.js"
+      },
+      "./signin/schemas": {
+        "types": "./dist/sdk/generated/clients/signin/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/signin/schemas.js"
+      },
+      "./sso": {
+        "types": "./dist/sdk/generated/clients/sso/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sso/client.js"
+      },
+      "./sso/schemas": {
+        "types": "./dist/sdk/generated/clients/sso/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sso/schemas.js"
+      },
+      "./sso-oidc": {
+        "types": "./dist/sdk/generated/clients/sso-oidc/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sso-oidc/client.js"
+      },
+      "./sso-oidc/schemas": {
+        "types": "./dist/sdk/generated/clients/sso-oidc/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sso-oidc/schemas.js"
+      },
+      "./sts": {
+        "types": "./dist/sdk/generated/clients/sts/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sts/client.js"
+      },
+      "./sts/schemas": {
+        "types": "./dist/sdk/generated/clients/sts/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sts/schemas.js"
+      },
+      "./acm": {
+        "types": "./dist/sdk/generated/clients/acm/client.d.ts",
+        "default": "./dist/sdk/generated/clients/acm/client.js"
+      },
+      "./acm/schemas": {
+        "types": "./dist/sdk/generated/clients/acm/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/acm/schemas.js"
+      },
+      "./cloudfront": {
+        "types": "./dist/sdk/generated/clients/cloudfront/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudfront/client.js"
+      },
+      "./cloudfront/schemas": {
+        "types": "./dist/sdk/generated/clients/cloudfront/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudfront/schemas.js"
+      },
+      "./cloudfront/service": {
+        "types": "./dist/sdk/generated/clients/cloudfront/service.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudfront/service.js"
+      },
+      "./ec2": {
+        "types": "./dist/sdk/generated/clients/ec2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ec2/client.js"
+      },
+      "./ec2/schemas": {
+        "types": "./dist/sdk/generated/clients/ec2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ec2/schemas.js"
+      },
+      "./auto-scaling": {
+        "types": "./dist/sdk/generated/clients/auto-scaling/client.d.ts",
+        "default": "./dist/sdk/generated/clients/auto-scaling/client.js"
+      },
+      "./auto-scaling/schemas": {
+        "types": "./dist/sdk/generated/clients/auto-scaling/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/auto-scaling/schemas.js"
+      },
+      "./cognito-identity": {
+        "types": "./dist/sdk/generated/clients/cognito-identity/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cognito-identity/client.js"
+      },
+      "./cognito-identity/schemas": {
+        "types": "./dist/sdk/generated/clients/cognito-identity/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cognito-identity/schemas.js"
+      },
+      "./ecs": {
+        "types": "./dist/sdk/generated/clients/ecs/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ecs/client.js"
+      },
+      "./ecs/schemas": {
+        "types": "./dist/sdk/generated/clients/ecs/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ecs/schemas.js"
+      },
+      "./kms": {
+        "types": "./dist/sdk/generated/clients/kms/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kms/client.js"
+      },
+      "./kms/schemas": {
+        "types": "./dist/sdk/generated/clients/kms/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kms/schemas.js"
+      },
+      "./scheduler": {
+        "types": "./dist/sdk/generated/clients/scheduler/client.d.ts",
+        "default": "./dist/sdk/generated/clients/scheduler/client.js"
+      },
+      "./scheduler/schemas": {
+        "types": "./dist/sdk/generated/clients/scheduler/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/scheduler/schemas.js"
+      },
+      "./cloudwatch": {
+        "types": "./dist/sdk/generated/clients/cloudwatch/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudwatch/client.js"
+      },
+      "./cloudwatch/schemas": {
+        "types": "./dist/sdk/generated/clients/cloudwatch/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudwatch/schemas.js"
+      },
+      "./kinesis": {
+        "types": "./dist/sdk/generated/clients/kinesis/client.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis/client.js"
+      },
+      "./kinesis/schemas": {
+        "types": "./dist/sdk/generated/clients/kinesis/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/kinesis/schemas.js"
+      },
+      "./dynamodb": {
+        "types": "./dist/sdk/generated/clients/dynamodb/client.d.ts",
+        "default": "./dist/sdk/generated/clients/dynamodb/client.js"
+      },
+      "./dynamodb/schemas": {
+        "types": "./dist/sdk/generated/clients/dynamodb/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/dynamodb/schemas.js"
+      },
+      "./rds": {
+        "types": "./dist/sdk/generated/clients/rds/client.d.ts",
+        "default": "./dist/sdk/generated/clients/rds/client.js"
+      },
+      "./rds/schemas": {
+        "types": "./dist/sdk/generated/clients/rds/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/rds/schemas.js"
+      },
+      "./s3": {
+        "types": "./dist/sdk/generated/clients/s3/client.d.ts",
+        "default": "./dist/sdk/generated/clients/s3/client.js"
+      },
+      "./s3/schemas": {
+        "types": "./dist/sdk/generated/clients/s3/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/s3/schemas.js"
+      },
+      "./s3/service": {
+        "types": "./dist/sdk/generated/clients/s3/service.d.ts",
+        "default": "./dist/sdk/generated/clients/s3/service.js"
+      },
+      "./s3-control": {
+        "types": "./dist/sdk/generated/clients/s3-control/client.d.ts",
+        "default": "./dist/sdk/generated/clients/s3-control/client.js"
+      },
+      "./s3-control/schemas": {
+        "types": "./dist/sdk/generated/clients/s3-control/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/s3-control/schemas.js"
+      },
+      "./s3-control/service": {
+        "types": "./dist/sdk/generated/clients/s3-control/service.d.ts",
+        "default": "./dist/sdk/generated/clients/s3-control/service.js"
+      },
+      "./s3tables": {
+        "types": "./dist/sdk/generated/clients/s3tables/client.d.ts",
+        "default": "./dist/sdk/generated/clients/s3tables/client.js"
+      },
+      "./s3tables/schemas": {
+        "types": "./dist/sdk/generated/clients/s3tables/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/s3tables/schemas.js"
+      },
+      "./iam": {
+        "types": "./dist/sdk/generated/clients/iam/client.d.ts",
+        "default": "./dist/sdk/generated/clients/iam/client.js"
+      },
+      "./iam/schemas": {
+        "types": "./dist/sdk/generated/clients/iam/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/iam/schemas.js"
+      },
+      "./sqs": {
+        "types": "./dist/sdk/generated/clients/sqs/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sqs/client.js"
+      },
+      "./sqs/schemas": {
+        "types": "./dist/sdk/generated/clients/sqs/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sqs/schemas.js"
+      },
+      "./sns": {
+        "types": "./dist/sdk/generated/clients/sns/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sns/client.js"
+      },
+      "./sns/schemas": {
+        "types": "./dist/sdk/generated/clients/sns/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sns/schemas.js"
+      },
+      "./lambda": {
+        "types": "./dist/sdk/generated/clients/lambda/client.d.ts",
+        "default": "./dist/sdk/generated/clients/lambda/client.js"
+      },
+      "./lambda/schemas": {
+        "types": "./dist/sdk/generated/clients/lambda/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/lambda/schemas.js"
+      },
+      "./apigateway": {
+        "types": "./dist/sdk/generated/clients/apigateway/client.d.ts",
+        "default": "./dist/sdk/generated/clients/apigateway/client.js"
+      },
+      "./apigateway/schemas": {
+        "types": "./dist/sdk/generated/clients/apigateway/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/apigateway/schemas.js"
+      },
+      "./apigatewayv2": {
+        "types": "./dist/sdk/generated/clients/apigatewayv2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/apigatewayv2/client.js"
+      },
+      "./apigatewayv2/schemas": {
+        "types": "./dist/sdk/generated/clients/apigatewayv2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/apigatewayv2/schemas.js"
+      },
+      "./appsync": {
+        "types": "./dist/sdk/generated/clients/appsync/client.d.ts",
+        "default": "./dist/sdk/generated/clients/appsync/client.js"
+      },
+      "./appsync/schemas": {
+        "types": "./dist/sdk/generated/clients/appsync/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/appsync/schemas.js"
+      },
+      "./schemas": {
+        "types": "./dist/sdk/generated/clients/schemas/client.d.ts",
+        "default": "./dist/sdk/generated/clients/schemas/client.js"
+      },
+      "./schemas/schemas": {
+        "types": "./dist/sdk/generated/clients/schemas/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/schemas/schemas.js"
+      },
+      "./cloudcontrol": {
+        "types": "./dist/sdk/generated/clients/cloudcontrol/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudcontrol/client.js"
+      },
+      "./cloudcontrol/schemas": {
+        "types": "./dist/sdk/generated/clients/cloudcontrol/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudcontrol/schemas.js"
+      },
+      "./sfn": {
+        "types": "./dist/sdk/generated/clients/sfn/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sfn/client.js"
+      },
+      "./sfn/schemas": {
+        "types": "./dist/sdk/generated/clients/sfn/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sfn/schemas.js"
+      },
+      "./ssm": {
+        "types": "./dist/sdk/generated/clients/ssm/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ssm/client.js"
+      },
+      "./ssm/schemas": {
+        "types": "./dist/sdk/generated/clients/ssm/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ssm/schemas.js"
+      },
+      "./elastic-load-balancing-v2": {
+        "types": "./dist/sdk/generated/clients/elastic-load-balancing-v2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/elastic-load-balancing-v2/client.js"
+      },
+      "./elastic-load-balancing-v2/schemas": {
+        "types": "./dist/sdk/generated/clients/elastic-load-balancing-v2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/elastic-load-balancing-v2/schemas.js"
+      },
+      "./pipes": {
+        "types": "./dist/sdk/generated/clients/pipes/client.d.ts",
+        "default": "./dist/sdk/generated/clients/pipes/client.js"
+      },
+      "./pipes/schemas": {
+        "types": "./dist/sdk/generated/clients/pipes/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/pipes/schemas.js"
+      },
+      "./direct-connect": {
+        "types": "./dist/sdk/generated/clients/direct-connect/client.d.ts",
+        "default": "./dist/sdk/generated/clients/direct-connect/client.js"
+      },
+      "./direct-connect/schemas": {
+        "types": "./dist/sdk/generated/clients/direct-connect/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/direct-connect/schemas.js"
+      },
+      "./shield": {
+        "types": "./dist/sdk/generated/clients/shield/client.d.ts",
+        "default": "./dist/sdk/generated/clients/shield/client.js"
+      },
+      "./shield/schemas": {
+        "types": "./dist/sdk/generated/clients/shield/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/shield/schemas.js"
+      },
+      "./efs": {
+        "types": "./dist/sdk/generated/clients/efs/client.d.ts",
+        "default": "./dist/sdk/generated/clients/efs/client.js"
+      },
+      "./efs/schemas": {
+        "types": "./dist/sdk/generated/clients/efs/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/efs/schemas.js"
+      },
+      "./fsx": {
+        "types": "./dist/sdk/generated/clients/fsx/client.d.ts",
+        "default": "./dist/sdk/generated/clients/fsx/client.js"
+      },
+      "./fsx/schemas": {
+        "types": "./dist/sdk/generated/clients/fsx/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/fsx/schemas.js"
+      },
+      "./datasync": {
+        "types": "./dist/sdk/generated/clients/datasync/client.d.ts",
+        "default": "./dist/sdk/generated/clients/datasync/client.js"
+      },
+      "./datasync/schemas": {
+        "types": "./dist/sdk/generated/clients/datasync/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/datasync/schemas.js"
+      },
+      "./storage-gateway": {
+        "types": "./dist/sdk/generated/clients/storage-gateway/client.d.ts",
+        "default": "./dist/sdk/generated/clients/storage-gateway/client.js"
+      },
+      "./storage-gateway/schemas": {
+        "types": "./dist/sdk/generated/clients/storage-gateway/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/storage-gateway/schemas.js"
+      },
+      "./account": {
+        "types": "./dist/sdk/generated/clients/account/client.d.ts",
+        "default": "./dist/sdk/generated/clients/account/client.js"
+      },
+      "./account/schemas": {
+        "types": "./dist/sdk/generated/clients/account/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/account/schemas.js"
+      },
+      "./identitystore": {
+        "types": "./dist/sdk/generated/clients/identitystore/client.d.ts",
+        "default": "./dist/sdk/generated/clients/identitystore/client.js"
+      },
+      "./identitystore/schemas": {
+        "types": "./dist/sdk/generated/clients/identitystore/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/identitystore/schemas.js"
+      },
+      "./route53resolver": {
+        "types": "./dist/sdk/generated/clients/route53resolver/client.d.ts",
+        "default": "./dist/sdk/generated/clients/route53resolver/client.js"
+      },
+      "./route53resolver/schemas": {
+        "types": "./dist/sdk/generated/clients/route53resolver/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/route53resolver/schemas.js"
+      },
+      "./wafv2": {
+        "types": "./dist/sdk/generated/clients/wafv2/client.d.ts",
+        "default": "./dist/sdk/generated/clients/wafv2/client.js"
+      },
+      "./wafv2/schemas": {
+        "types": "./dist/sdk/generated/clients/wafv2/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/wafv2/schemas.js"
+      },
+      "./eks": {
+        "types": "./dist/sdk/generated/clients/eks/client.d.ts",
+        "default": "./dist/sdk/generated/clients/eks/client.js"
+      },
+      "./eks/schemas": {
+        "types": "./dist/sdk/generated/clients/eks/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/eks/schemas.js"
+      },
+      "./cloudformation": {
+        "types": "./dist/sdk/generated/clients/cloudformation/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudformation/client.js"
+      },
+      "./cloudformation/schemas": {
+        "types": "./dist/sdk/generated/clients/cloudformation/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudformation/schemas.js"
+      },
+      "./codebuild": {
+        "types": "./dist/sdk/generated/clients/codebuild/client.d.ts",
+        "default": "./dist/sdk/generated/clients/codebuild/client.js"
+      },
+      "./codebuild/schemas": {
+        "types": "./dist/sdk/generated/clients/codebuild/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/codebuild/schemas.js"
+      },
+      "./codedeploy": {
+        "types": "./dist/sdk/generated/clients/codedeploy/client.d.ts",
+        "default": "./dist/sdk/generated/clients/codedeploy/client.js"
+      },
+      "./codedeploy/schemas": {
+        "types": "./dist/sdk/generated/clients/codedeploy/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/codedeploy/schemas.js"
+      },
+      "./codepipeline": {
+        "types": "./dist/sdk/generated/clients/codepipeline/client.d.ts",
+        "default": "./dist/sdk/generated/clients/codepipeline/client.js"
+      },
+      "./codepipeline/schemas": {
+        "types": "./dist/sdk/generated/clients/codepipeline/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/codepipeline/schemas.js"
+      },
+      "./route-53": {
+        "types": "./dist/sdk/generated/clients/route-53/client.d.ts",
+        "default": "./dist/sdk/generated/clients/route-53/client.js"
+      },
+      "./route-53/schemas": {
+        "types": "./dist/sdk/generated/clients/route-53/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/route-53/schemas.js"
+      },
+      "./route-53/service": {
+        "types": "./dist/sdk/generated/clients/route-53/service.d.ts",
+        "default": "./dist/sdk/generated/clients/route-53/service.js"
+      },
+      "./route-53-domains": {
+        "types": "./dist/sdk/generated/clients/route-53-domains/client.d.ts",
+        "default": "./dist/sdk/generated/clients/route-53-domains/client.js"
+      },
+      "./route-53-domains/schemas": {
+        "types": "./dist/sdk/generated/clients/route-53-domains/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/route-53-domains/schemas.js"
+      },
+      "./ram": {
+        "types": "./dist/sdk/generated/clients/ram/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ram/client.js"
+      },
+      "./ram/schemas": {
+        "types": "./dist/sdk/generated/clients/ram/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ram/schemas.js"
+      },
+      "./cloudtrail": {
+        "types": "./dist/sdk/generated/clients/cloudtrail/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudtrail/client.js"
+      },
+      "./cloudtrail/schemas": {
+        "types": "./dist/sdk/generated/clients/cloudtrail/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudtrail/schemas.js"
+      },
+      "./organizations": {
+        "types": "./dist/sdk/generated/clients/organizations/client.d.ts",
+        "default": "./dist/sdk/generated/clients/organizations/client.js"
+      },
+      "./organizations/schemas": {
+        "types": "./dist/sdk/generated/clients/organizations/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/organizations/schemas.js"
+      },
+      "./config-service": {
+        "types": "./dist/sdk/generated/clients/config-service/client.d.ts",
+        "default": "./dist/sdk/generated/clients/config-service/client.js"
+      },
+      "./config-service/schemas": {
+        "types": "./dist/sdk/generated/clients/config-service/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/config-service/schemas.js"
+      },
+      "./backup": {
+        "types": "./dist/sdk/generated/clients/backup/client.d.ts",
+        "default": "./dist/sdk/generated/clients/backup/client.js"
+      },
+      "./backup/schemas": {
+        "types": "./dist/sdk/generated/clients/backup/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/backup/schemas.js"
+      },
+      "./sso-admin": {
+        "types": "./dist/sdk/generated/clients/sso-admin/client.d.ts",
+        "default": "./dist/sdk/generated/clients/sso-admin/client.js"
+      },
+      "./sso-admin/schemas": {
+        "types": "./dist/sdk/generated/clients/sso-admin/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/sso-admin/schemas.js"
+      },
+      "./application-auto-scaling": {
+        "types": "./dist/sdk/generated/clients/application-auto-scaling/client.d.ts",
+        "default": "./dist/sdk/generated/clients/application-auto-scaling/client.js"
+      },
+      "./application-auto-scaling/schemas": {
+        "types": "./dist/sdk/generated/clients/application-auto-scaling/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/application-auto-scaling/schemas.js"
+      },
+      "./cloudwatch-logs": {
+        "types": "./dist/sdk/generated/clients/cloudwatch-logs/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudwatch-logs/client.js"
+      },
+      "./cloudwatch-logs/schemas": {
+        "types": "./dist/sdk/generated/clients/cloudwatch-logs/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cloudwatch-logs/schemas.js"
+      },
+      "./cognito-identity-provider": {
+        "types": "./dist/sdk/generated/clients/cognito-identity-provider/client.d.ts",
+        "default": "./dist/sdk/generated/clients/cognito-identity-provider/client.js"
+      },
+      "./cognito-identity-provider/schemas": {
+        "types": "./dist/sdk/generated/clients/cognito-identity-provider/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/cognito-identity-provider/schemas.js"
+      },
+      "./ecr": {
+        "types": "./dist/sdk/generated/clients/ecr/client.d.ts",
+        "default": "./dist/sdk/generated/clients/ecr/client.js"
+      },
+      "./ecr/schemas": {
+        "types": "./dist/sdk/generated/clients/ecr/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/ecr/schemas.js"
+      },
+      "./eventbridge": {
+        "types": "./dist/sdk/generated/clients/eventbridge/client.d.ts",
+        "default": "./dist/sdk/generated/clients/eventbridge/client.js"
+      },
+      "./eventbridge/schemas": {
+        "types": "./dist/sdk/generated/clients/eventbridge/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/eventbridge/schemas.js"
+      },
+      "./secrets-manager": {
+        "types": "./dist/sdk/generated/clients/secrets-manager/client.d.ts",
+        "default": "./dist/sdk/generated/clients/secrets-manager/client.js"
+      },
+      "./secrets-manager/schemas": {
+        "types": "./dist/sdk/generated/clients/secrets-manager/schemas.d.ts",
+        "default": "./dist/sdk/generated/clients/secrets-manager/schemas.js"
+      },
+      "./provider": {
+        "types": "./runtime.ts",
+        "default": "./dist/runtime.js"
+      },
+      "./provider/configuration": {
+        "types": "./management/resourceConfiguration.ts",
+        "default": "./dist/management/resourceConfiguration.js"
+      },
+      "./resources/*.commands": null,
+      "./resources/*/commands": null,
+      "./resources/*": {
+        "types": "./generated/resources/*.ts",
+        "default": "./dist/generated/resources/*.js"
+      }
+    }
+  }
+}

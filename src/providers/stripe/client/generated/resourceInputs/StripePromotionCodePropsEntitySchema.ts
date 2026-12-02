@@ -8,7 +8,7 @@ import {
   type ResourceInputJson,
   ResourceInputJsonSchema,
   ResourceReferenceSchema,
-} from "../../../../../core/resource/model.js";
+} from "nomoss/core/resource/model";
 import { StripePromotionCodeResourceSchema } from "./StripePromotionCodePropsSchema.js";
 import {
   StripePromotionCodePropsSchemaInputResourceInputAlternatives,

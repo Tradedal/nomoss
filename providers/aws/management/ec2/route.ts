@@ -12,11 +12,8 @@ import {
   Struct,
 } from "effect";
 import { IpInterface, IpNetwork } from "effect/net";
-import {
-  ResourceModel,
-  type ResourceNode,
-} from "../../../../src/core/resource/model.js";
-import { ResourceLifecycle } from "../../../../src/core/resource/resourceLifecycle.js";
+import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
+import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
 import {
   AWSRouteOutputsSchema,
   type AWSRouteRequest,

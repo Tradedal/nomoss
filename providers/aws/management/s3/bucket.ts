@@ -19,9 +19,9 @@ import {
   ResourceModel,
   type ResourceNode,
   resourceGeneration,
-} from "../../../../src/core/resource/model.js";
-import { ResourceCommandStackName } from "../../../../src/core/resource/resourceCommandPolicy.js";
-import { ResourceLifecycle } from "../../../../src/core/resource/resourceLifecycle.js";
+} from "nomoss/core/resource/model";
+import { ResourceCommandStackName } from "nomoss/core/resource/resourceCommandPolicy";
+import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import {
   AWSBucketOutputsSchema,

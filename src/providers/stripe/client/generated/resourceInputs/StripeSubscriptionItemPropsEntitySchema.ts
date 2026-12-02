@@ -6,7 +6,7 @@ import {
   annotateResourceSchema,
   type ResourceInputJson,
   ResourceInputJsonSchema,
-} from "../../../../../core/resource/model.js";
+} from "nomoss/core/resource/model";
 import { StripeSubscriptionItemResourceSchema } from "./StripeSubscriptionItemPropsSchema.js";
 import {
   StripeSubscriptionItemPropsSchemaInputResourceInputAlternatives,

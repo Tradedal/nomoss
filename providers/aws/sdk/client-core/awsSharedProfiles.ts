@@ -125,7 +125,7 @@ const readSection = (
  * saved by AWS CLI or other programs.
  */
 export class AwsSharedProfiles extends Context.Service<AwsSharedProfiles>()(
-  "@nomoss/aws/client-core/awsSharedProfiles",
+  "@nomoss/aws/sdk/client-core/awsSharedProfiles",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

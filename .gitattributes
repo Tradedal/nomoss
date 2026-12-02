@@ -23,10 +23,15 @@
 /biome.jsonc linguist-generated linguist-language=JSON-with-Comments
 /LICENSE linguist-generated
 /package.json linguist-generated
-/providers/aws/sdk/package.json linguist-generated
-/providers/aws/sdk/tsconfig.build.json linguist-generated
+/providers/aws/package.json linguist-generated
+/providers/aws/tsconfig.build.json linguist-generated
+/providers/aws/tsconfig.sdk-types.json linguist-generated
 /release-please-config.dev.json linguist-generated
 /release-please-config.json linguist-generated
+/src/providers/stripe/package.json linguist-generated
+/src/providers/stripe/tsconfig.build.json linguist-generated
+/src/providers/tastytrade/package.json linguist-generated
+/src/providers/tastytrade/tsconfig.build.json linguist-generated
 /tsconfig.build.json linguist-generated
 /tsconfig.json linguist-generated
 /yarn.lock linguist-generated

@@ -46,7 +46,7 @@ const arnResource = AwsArnComponents.mapFields((fields) => ({
  * @see ../../refs/aws-cdk/packages/aws-cdk-lib/core/lib/stack.ts (account, region, partition, and formatArn)
  */
 export class AwsEnvironment extends Context.Service<AwsEnvironment>()(
-  "nomoss/providers/aws/awsEnvironment",
+  "@nomoss/aws/awsEnvironment",
   {
     make: Effect.gen(function* () {
       const config = yield* AwsClientConfig;

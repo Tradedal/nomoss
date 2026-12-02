@@ -27,14 +27,14 @@ import {
   ResourceModel,
   type ResourceNode,
   resourceGeneration,
-} from "../../../../src/core/resource/model.js";
-import { ResourceCommandStackName } from "../../../../src/core/resource/resourceCommandPolicy.js";
+} from "nomoss/core/resource/model";
+import { ResourceCommandStackName } from "nomoss/core/resource/resourceCommandPolicy";
 import {
   prepareResourceEntries,
   reconcileResourceEntries,
-} from "../../../../src/core/resource/resourceEntries.js";
-import { ResourceLifecycle } from "../../../../src/core/resource/resourceLifecycle.js";
-import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
+} from "nomoss/core/resource/resourceEntries";
+import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
+import { ResourceStabilization } from "nomoss/core/resource/resourceStabilization";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import {
   AWSFunctionOutputsSchema,

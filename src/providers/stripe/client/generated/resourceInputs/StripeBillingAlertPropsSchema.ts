@@ -5,7 +5,7 @@ import { Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceSchemaAnnotationSchema,
-} from "../../../../../core/resource/model.js";
+} from "nomoss/core/resource/model";
 import { StripeBillingAlertPropsSchemaInputResourceInputItems } from "./StripeBillingAlertPropsValidators.js";
 
 export type StripeBillingAlertProps = {

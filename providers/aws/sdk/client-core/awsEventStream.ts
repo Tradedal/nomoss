@@ -145,7 +145,7 @@ type ByteRead = {
  * application needs a final event before it reports completion.
  */
 export class AwsEventStream extends Context.Service<AwsEventStream>()(
-  "@nomoss/aws/client-core/awsEventStream",
+  "@nomoss/aws/sdk/client-core/awsEventStream",
   {
     make: Effect.gen(function* () {
       const errors = yield* AwsResponseDecoder;

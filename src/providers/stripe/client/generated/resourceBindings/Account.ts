@@ -1,9 +1,6 @@
 import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceEntity,
-  type ResourceKey,
-} from "../../../../../core/resource/model.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "../../stripeClient.js";
 import type {
   GetV2CoreAccountsIdInput,
@@ -60,7 +57,7 @@ export function bindStripeAccountReadInput(
  * supplies credentials and transport through its StripeClient service.
  */
 export class StripeAccountResourceClient extends Context.Service<StripeAccountResourceClient>()(
-  "nomoss/providers/stripe/client/generated/resourceBindings/Account/StripeAccountResourceClient",
+  "@nomoss/stripe/client/generated/resourceBindings/Account/StripeAccountResourceClient",
   {
     make: Effect.gen(function* () {
       const client = yield* StripeClient;

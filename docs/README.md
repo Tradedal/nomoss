@@ -2,6 +2,8 @@
 
 ## Application
 
+See [Provider packages](application/provider-packages.md) for install choices and import changes.
+
 Start with the [engine design](application/engine-design.md) for Nomoss requirements and the [CLI specification](application/cli-workflow.md) for stack commands. The [resource graph](application/resource-graph.md) explains how declarations record dependencies. The [lifecycle requirements](application/resource-lifecycle-tracker.md) and [command protocol](application/resource-command-policy-stage.md) describe how Nomoss executes changes and saves the result. The [output API](application/resource-outputs.md) defines how applications obtain resource values across runs.
 
 For provider generation, read the [generation architecture](application/generation-architecture.md) and [resource mapping specification](application/resource-mapping.md). The [resource lifecycle requirements](application/resource-operations.md) describe generated operations and the behavior that still needs handwritten policies. The [AWS execution contract](application/aws-resource-lifecycle-management.md) specifies how AWS resource operations run. The [trace contract](application/tracing.md) defines the telemetry used to inspect execution.

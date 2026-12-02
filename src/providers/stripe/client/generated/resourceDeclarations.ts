@@ -1,6 +1,6 @@
 import { Effect, Predicate, Record, Schema } from "effect";
-import type { ResourceKey } from "../../../../core/resource/model.js";
-import { ResourceGraphBuilder } from "../../../../core/resource/resourceGraphBuilder.js";
+import type { ResourceKey } from "nomoss/core/resource/model";
+import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import {
   createStripeAccountDeclaration,
   type StripeAccountResource,

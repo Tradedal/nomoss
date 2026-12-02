@@ -102,7 +102,7 @@ export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.St
 export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingDeclarationPropsEntity } from "../resourceInputs/ExampleThingDeclarationPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -110,7 +110,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -146,7 +146,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -395,8 +395,8 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
 export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema, Record, Predicate } from "effect";
-import type { ResourceKey } from "../../../../core/resource/model.js";
-import { ResourceGraphBuilder } from "../../../../core/resource/resourceGraphBuilder.js";
+import type { ResourceKey } from "nomoss/core/resource/model";
+import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingDeclarationPropsSchema } from "./resourceInputs/ExampleThingDeclarationPropsSchema.js";
 import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingDeclarationPropsEntitySchema, type ExampleThingDeclarationPropsEntity } from "./resourceInputs/ExampleThingDeclarationPropsEntitySchema.js";
@@ -448,7 +448,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
     });
 ",
   "/resourceInputs/ExampleThingDeclarationPropsEntitySchema.ts": "import { Schema } from "effect";
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingLocalPropsSchema } from "./ExampleThingLocalPropsSchema.js";
 import { ExampleThingPropsEntitySchema } from "./ExampleThingPropsEntitySchema.js";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
@@ -466,7 +466,7 @@ export const ExampleThingDeclarationPropsEntitySchema = annotateResourceSchema((
 export type ExampleThingDeclarationPropsEntity = (typeof ExampleThingDeclarationPropsEntitySchema)["Type"];
 ",
   "/resourceInputs/ExampleThingDeclarationPropsSchema.ts": "import { Schema } from "effect";
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingLocalPropsSchema } from "./ExampleThingLocalPropsSchema.js";
 import { ExampleThingPropsSchema } from "./ExampleThingPropsSchema.js";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
@@ -494,7 +494,7 @@ export type ExampleThingLocalProps = { readonly "rotationKey"?: ExampleThingLoca
 export const ExampleThingLocalInputRotationKey = Schema.String.annotate({ "identifier": "ExampleThingLocalInputRotationKey" });
 export const ExampleThingLocalPropsSchema = Schema.Struct({ "rotationKey": Schema.optionalKey(ExampleThingLocalInputRotationKey) });
 ",
-  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
@@ -503,7 +503,7 @@ export type ExampleThingPropsEntity = ExampleThingPropsSchemaInputResourceInputP
 
 export const ExampleThingPropsEntitySchema = annotateResourceSchema(ExampleThingPropsSchemaInputResourceInputProperties, ExampleThingResourceSchema);
 ",
-  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
 // This schema module comes from the selected resource contracts. Do not edit.
@@ -742,10 +742,10 @@ export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.St
 export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
 ",
   "/resourceBindings/CatalogExport.ts": "import { Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleCatalogExportPropsEntity } from "../resourceInputs/ExampleCatalogExportPropsEntitySchema.js";
 import { ExampleCatalogExportOutputsSchema, type ExampleCatalogExportOutputs } from "../resourceOutputs.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 export const ExampleCatalogExportResourceTypeSchema = (Schema.Struct)({ provider: (Schema.Literal)("stripe"), service: (Schema.Literal)("core"), resource: (Schema.Literal)("catalog-export") });
 
@@ -790,7 +790,7 @@ export function createExampleCatalogExportDeclaration<Props>(key: ResourceKey, p
 }
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -798,7 +798,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -834,7 +834,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -1094,7 +1094,7 @@ import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourc
 import { ExampleCatalogExportPropsSchema } from "./resourceInputs/ExampleCatalogExportPropsSchema.js";
 import { ExampleCatalogExportDocumentSchema } from "./resourceInputs/ExampleCatalogExportDocumentSchema.js";
 import { ExampleCatalogExportOutputsSchema } from "./resourceOutputs.js";
-import { jsonFileResourcePolicyRegistration } from "../../../file/resourcePolicy.js";
+import { jsonFileResourcePolicyRegistration } from "nomoss/providers/file";
 import { CreateThingOperation } from "./things.js";
 import { ReadThingOperation } from "./things.js";
 import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
@@ -1130,8 +1130,8 @@ const stripeCatalogExportResourceCommandMetadataLayer = jsonFileResourcePolicyRe
 export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer, stripeCatalogExportResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "../../../../core/resource/model.js";
-import { ResourceGraphBuilder } from "../../../../core/resource/resourceGraphBuilder.js";
+import type { ResourceKey } from "nomoss/core/resource/model";
+import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
@@ -1225,8 +1225,8 @@ export const ExampleCatalogExportDocumentSchema = Schema.Struct({ "thingId": Sch
 
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
 import { Schema } from "effect";
-import { ResourceReferenceSchema, type ResourceEntity } from "../../../../../core/resource/model.js";
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { ResourceReferenceSchema, type ResourceEntity } from "nomoss/core/resource/model";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleCatalogExportResourceSchema } from "./ExampleCatalogExportPropsSchema.js";
 
 export type ExampleCatalogExportPropsEntity = { readonly "outputPath": string, readonly "thingId": ResourceEntity<{ readonly "provider": "stripe", readonly "service": "core", readonly "resource": "thing" }>, readonly "label": string };
@@ -1247,7 +1247,7 @@ export const ExampleCatalogExportPropsEntitySchema = annotateResourceSchema(Sche
 
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
 import { Schema } from "effect";
-import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 
 export type ExampleCatalogExportProps = { readonly "outputPath": string, readonly "thingId": string, readonly "label": string };
 
@@ -1272,7 +1272,7 @@ export const ExampleCatalogExportResourceSchema = (ResourceSchemaAnnotationSchem
     });
 export const ExampleCatalogExportPropsSchema = annotateResourceSchema(Schema.Struct({ "outputPath": Schema.String.check(Schema.isMinLength(1).annotate({ "expected": "a value with a length of at least 1" })), "thingId": Schema.String, "label": Schema.String }), ExampleCatalogExportResourceSchema);
 ",
-  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
@@ -1281,7 +1281,7 @@ export type ExampleThingPropsEntity = ExampleThingPropsSchemaInputResourceInputP
 
 export const ExampleThingPropsEntitySchema = annotateResourceSchema(ExampleThingPropsSchemaInputResourceInputProperties, ExampleThingResourceSchema);
 ",
-  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
 // This schema module comes from the selected resource contracts. Do not edit.
@@ -1552,7 +1552,7 @@ export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.St
 export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -1560,7 +1560,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -1596,7 +1596,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -1832,8 +1832,8 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
 export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "../../../../core/resource/model.js";
-import { ResourceGraphBuilder } from "../../../../core/resource/resourceGraphBuilder.js";
+import type { ResourceKey } from "nomoss/core/resource/model";
+import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
@@ -1881,7 +1881,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         };
     });
 ",
-  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
@@ -1890,7 +1890,7 @@ export type ExampleThingPropsEntity = ExampleThingPropsSchemaInputResourceInputP
 
 export const ExampleThingPropsEntitySchema = annotateResourceSchema(ExampleThingPropsSchemaInputResourceInputProperties, ExampleThingResourceSchema);
 ",
-  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
 // This schema module comes from the selected resource contracts. Do not edit.
@@ -2829,7 +2829,7 @@ export const makeOwnersThingsClient = (Effect.gen)(function* () {
     });
 ",
   "/resourceBindings/Dependent.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleDependentProps } from "../resourceInputs/ExampleDependentPropsSchema.js";
 import type { ExampleDependentPropsEntity } from "../resourceInputs/ExampleDependentPropsEntitySchema.js";
 import { ExampleDependentOutputsSchema, type ExampleDependentOutputs } from "../resourceOutputs.js";
@@ -2837,7 +2837,7 @@ import { CreateDependentInput, type CreateDependentOutput } from "../dependents.
 import type { ReadDependentInput, ReadDependentOutput } from "../dependents.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateDependentOperation, ReadDependentOperation } from "../dependents.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleDependentOutputs function selects values to save
@@ -2873,7 +2873,7 @@ export function bindExampleDependentReadInput(outputs: ExampleDependentOutputs):
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleDependentResourceClient extends (Context.Service)<ExampleDependentResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Dependent/ExampleDependentResourceClient", {
+export class ExampleDependentResourceClient extends (Context.Service)<ExampleDependentResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Dependent/ExampleDependentResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -2953,7 +2953,7 @@ export function createExampleDependentDeclaration<Props>(key: ResourceKey, props
 }
 ",
   "/resourceBindings/OtherThing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleOtherThingProps } from "../resourceInputs/ExampleOtherThingPropsSchema.js";
 import type { ExampleOtherThingPropsEntity } from "../resourceInputs/ExampleOtherThingPropsEntitySchema.js";
 import { ExampleOtherThingOutputsSchema, type ExampleOtherThingOutputs } from "../resourceOutputs.js";
@@ -2961,7 +2961,7 @@ import { CreateThingInput, type CreateThingOutput } from "../ownersThings.js";
 import type { ReadThingInput, ReadThingOutput } from "../ownersThings.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../ownersThings.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleOtherThingOutputs function selects values to save
@@ -3000,7 +3000,7 @@ export function bindExampleOtherThingReadInput(outputs: ExampleOtherThingOutputs
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleOtherThingResourceClient extends (Context.Service)<ExampleOtherThingResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/OtherThing/ExampleOtherThingResourceClient", {
+export class ExampleOtherThingResourceClient extends (Context.Service)<ExampleOtherThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/OtherThing/ExampleOtherThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -3089,7 +3089,7 @@ export function createExampleOtherThingDeclaration<Props>(key: ResourceKey, prop
 }
 ",
   "/resourceBindings/Owner.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleOwnerProps } from "../resourceInputs/ExampleOwnerPropsSchema.js";
 import type { ExampleOwnerPropsEntity } from "../resourceInputs/ExampleOwnerPropsEntitySchema.js";
 import { ExampleOwnerOutputsSchema, type ExampleOwnerOutputs } from "../resourceOutputs.js";
@@ -3097,7 +3097,7 @@ import { CreateOwnerInput, type CreateOwnerOutput } from "../owners.js";
 import type { ReadOwnerInput, ReadOwnerOutput } from "../owners.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateOwnerOperation, ReadOwnerOperation } from "../owners.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleOwnerOutputs function selects values to save
@@ -3133,7 +3133,7 @@ export function bindExampleOwnerReadInput(outputs: ExampleOwnerOutputs): ReadOwn
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleOwnerResourceClient extends (Context.Service)<ExampleOwnerResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Owner/ExampleOwnerResourceClient", {
+export class ExampleOwnerResourceClient extends (Context.Service)<ExampleOwnerResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Owner/ExampleOwnerResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -3213,7 +3213,7 @@ export function createExampleOwnerDeclaration<Props>(key: ResourceKey, props: Pr
 }
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -3221,7 +3221,7 @@ import { CreateThingInput, type CreateThingOutput } from "../ownersThings.js";
 import type { ReadThingInput, ReadThingOutput } from "../ownersThings.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../ownersThings.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -3260,7 +3260,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -3807,8 +3807,8 @@ const stripeDependentResourceCommandMetadataLayer = stripeResourcePolicyRegistra
 export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeOwnerResourceCommandMetadataLayer, stripeThingResourceCommandMetadataLayer, stripeOtherThingResourceCommandMetadataLayer, stripeDependentResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "../../../../core/resource/model.js";
-import { ResourceGraphBuilder } from "../../../../core/resource/resourceGraphBuilder.js";
+import type { ResourceKey } from "nomoss/core/resource/model";
+import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleOwnerPropsSchema } from "./resourceInputs/ExampleOwnerPropsSchema.js";
 import { createExampleOwnerDeclaration, type ExampleOwnerResource } from "./resourceBindings/Owner.js";
 import { ExampleOwnerPropsEntitySchema, type ExampleOwnerPropsEntity } from "./resourceInputs/ExampleOwnerPropsEntitySchema.js";
@@ -3959,8 +3959,8 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
 
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
 import { Schema } from "effect";
-import { ResourceReferenceSchema, type ResourceEntity } from "../../../../../core/resource/model.js";
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { ResourceReferenceSchema, type ResourceEntity } from "nomoss/core/resource/model";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleDependentResourceSchema } from "./ExampleDependentPropsSchema.js";
 
 export type ExampleDependentPropsEntity = { readonly "destination": ResourceEntity<{ readonly "provider": "stripe", readonly "service": "core", readonly "resource": "thing" }> };
@@ -3981,7 +3981,7 @@ export const ExampleDependentPropsEntitySchema = annotateResourceSchema(Schema.S
 
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
 import { Schema } from "effect";
-import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 
 export type ExampleDependentProps = { readonly "destination": string };
 
@@ -4002,8 +4002,8 @@ export const ExampleDependentPropsSchema = annotateResourceSchema(Schema.Struct(
 
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
 import { Schema } from "effect";
-import { ResourceReferenceSchema, type ResourceEntity } from "../../../../../core/resource/model.js";
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { ResourceReferenceSchema, type ResourceEntity } from "nomoss/core/resource/model";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleOtherThingResourceSchema } from "./ExampleOtherThingPropsSchema.js";
 import { ExampleOtherThingPropsSchemaInputResourceInputProperties, ExampleOtherThingPropsSchemaInputResourceInputItems } from "./ExampleOtherThingPropsValidators.js";
 
@@ -4025,7 +4025,7 @@ export const ExampleOtherThingPropsEntitySchema = annotateResourceSchema(Schema.
 
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
 import { Schema } from "effect";
-import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleOtherThingPropsSchemaInputResourceInputProperties, ExampleOtherThingPropsSchemaInputResourceInputItems } from "./ExampleOtherThingPropsValidators.js";
 
 export type ExampleOtherThingProps = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: ExampleOtherThingPropsSchemaInputResourceInputProperties, readonly "members"?: ExampleOtherThingPropsSchemaInputResourceInputItems, readonly "parent_id": string };
@@ -4055,7 +4055,7 @@ export type ExampleOtherThingPropsSchemaInputResourceInputItems = globalThis.Rea
 export const ExampleOtherThingPropsSchemaInputResourceInputProperties = Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]);
 export const ExampleOtherThingPropsSchemaInputResourceInputItems = Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]));
 ",
-  "/resourceInputs/ExampleOwnerPropsEntitySchema.ts": "import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleOwnerPropsEntitySchema.ts": "import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleOwnerResourceSchema } from "./ExampleOwnerPropsSchema.js";
 import { ExampleOwnerPropsSchemaInputResourceInputProperties } from "./ExampleOwnerPropsValidators.js";
 
@@ -4064,7 +4064,7 @@ export type ExampleOwnerPropsEntity = ExampleOwnerPropsSchemaInputResourceInputP
 
 export const ExampleOwnerPropsEntitySchema = annotateResourceSchema(ExampleOwnerPropsSchemaInputResourceInputProperties, ExampleOwnerResourceSchema);
 ",
-  "/resourceInputs/ExampleOwnerPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleOwnerPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleOwnerPropsSchemaInputResourceInputProperties } from "./ExampleOwnerPropsValidators.js";
 
 // This schema module comes from the selected resource contracts. Do not edit.
@@ -4096,8 +4096,8 @@ export const ExampleOwnerPropsSchemaInputResourceInputProperties = Schema.Struct
 
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
 import { Schema } from "effect";
-import { ResourceReferenceSchema, type ResourceEntity } from "../../../../../core/resource/model.js";
-import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+import { ResourceReferenceSchema, type ResourceEntity } from "nomoss/core/resource/model";
+import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
 import { ExampleThingPropsSchemaInputResourceInputProperties, ExampleThingPropsSchemaInputResourceInputItems } from "./ExampleThingPropsValidators.js";
 
@@ -4119,7 +4119,7 @@ export const ExampleThingPropsEntitySchema = annotateResourceSchema(Schema.Struc
 
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's compiled regular expressions.
 import { Schema } from "effect";
-import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleThingPropsSchemaInputResourceInputProperties, ExampleThingPropsSchemaInputResourceInputItems } from "./ExampleThingPropsValidators.js";
 
 export type ExampleThingProps = { readonly "name": string, readonly "owner"?: string, readonly "mode"?: "fixed", readonly "unmatched"?: string, readonly "settings"?: ExampleThingPropsSchemaInputResourceInputProperties, readonly "members"?: ExampleThingPropsSchemaInputResourceInputItems, readonly "parent_id": string };
@@ -4272,7 +4272,7 @@ export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.St
 export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -4280,7 +4280,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -4316,7 +4316,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -4552,8 +4552,8 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
 export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "../../../../core/resource/model.js";
-import { ResourceGraphBuilder } from "../../../../core/resource/resourceGraphBuilder.js";
+import type { ResourceKey } from "nomoss/core/resource/model";
+import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
@@ -4601,7 +4601,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         };
     });
 ",
-  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
@@ -4610,7 +4610,7 @@ export type ExampleThingPropsEntity = ExampleThingPropsSchemaInputResourceInputP
 
 export const ExampleThingPropsEntitySchema = annotateResourceSchema(ExampleThingPropsSchemaInputResourceInputProperties, ExampleThingResourceSchema);
 ",
-  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
 // This schema module comes from the selected resource contracts. Do not edit.
@@ -4845,7 +4845,7 @@ export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.St
 export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -4853,7 +4853,7 @@ import { CreateThingInput, type CreateThingOutput } from "../things.js";
 import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -4889,7 +4889,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -5125,8 +5125,8 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
 export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "../../../../core/resource/model.js";
-import { ResourceGraphBuilder } from "../../../../core/resource/resourceGraphBuilder.js";
+import type { ResourceKey } from "nomoss/core/resource/model";
+import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
@@ -5174,7 +5174,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         };
     });
 ",
-  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
@@ -5183,7 +5183,7 @@ export type ExampleThingPropsEntity = ExampleThingPropsSchemaInputResourceInputP
 
 export const ExampleThingPropsEntitySchema = annotateResourceSchema(ExampleThingPropsSchemaInputResourceInputProperties, ExampleThingResourceSchema);
 ",
-  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
 // This schema module comes from the selected resource contracts. Do not edit.
@@ -5458,7 +5458,7 @@ export const Stripeowner = Schema.StructWithRest(Schema.Struct({ "id": Schema.St
 export const Stripething = (Schema.suspend)((): Schema.Codec<Stripething> => Schema.StructWithRest(Schema.Struct({ "id": Schema.String.check(Schema.isMaxCodePoints(12).annotate({ "expected": "a string with at most 12 code points" })), "secret": Schema.optionalKey(Schema.String), "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "mode": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])), "settings": Schema.optionalKey(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))])), "members": Schema.optionalKey(Schema.Array(Schema.StructWithRest(Schema.Struct({ "owner": Schema.optionalKey(Schema.Union([Schema.String, Stripeowner])) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]))) }), [Schema.Record(Schema.String, Schema.Json.annotate({ "expected": "JSON value" }))]).annotate({ "identifier": "Stripething" }));
 ",
   "/resourceBindings/Thing.ts": "import { Context, Effect, Layer, Schema } from "effect";
-import { ResourceEntity, type ResourceKey } from "../../../../../core/resource/model.js";
+import { ResourceEntity, type ResourceKey } from "nomoss/core/resource/model";
 import type { ExampleThingProps } from "../resourceInputs/ExampleThingPropsSchema.js";
 import type { ExampleThingPropsEntity } from "../resourceInputs/ExampleThingPropsEntitySchema.js";
 import { ExampleThingOutputsSchema, type ExampleThingOutputs } from "../resourceOutputs.js";
@@ -5467,7 +5467,7 @@ import type { ReadThingInput, ReadThingOutput } from "../things.js";
 import { UpdateThingInput, type UpdateThingOutput } from "../things.js";
 import { StripeClient } from "../../stripeClient.js";
 import { CreateThingOperation, ReadThingOperation, UpdateThingOperation } from "../things.js";
-import { ResourceOutputBinding } from "../../../../../core/resource/resourceOutputBinding.js";
+import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 /**
  * The projectExampleThingOutputs function selects values to save
@@ -5503,7 +5503,7 @@ export function bindExampleThingReadInput(outputs: ExampleThingOutputs): ReadThi
  * Its reads identify the provider object through saved outputs. The application
  * supplies credentials and transport through its StripeClient service.
  */
-export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("nomoss/providers/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
+export class ExampleThingResourceClient extends (Context.Service)<ExampleThingResourceClient>()("@nomoss/stripe/client/generated/resourceBindings/Thing/ExampleThingResourceClient", {
         make: (Effect.gen)(function* () {
             const client = yield* StripeClient;
 
@@ -5755,8 +5755,8 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
 export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
-import type { ResourceKey } from "../../../../core/resource/model.js";
-import { ResourceGraphBuilder } from "../../../../core/resource/resourceGraphBuilder.js";
+import type { ResourceKey } from "nomoss/core/resource/model";
+import { ResourceGraphBuilder } from "nomoss/core/resource/resourceGraphBuilder";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { createExampleThingDeclaration, type ExampleThingResource } from "./resourceBindings/Thing.js";
 import { ExampleThingPropsEntitySchema, type ExampleThingPropsEntity } from "./resourceInputs/ExampleThingPropsEntitySchema.js";
@@ -5804,7 +5804,7 @@ export const makeStripeResourceDeclarations = (Effect.gen)(function* () {
         };
     });
 ",
-  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsEntitySchema.ts": "import { annotateResourceSchema } from "nomoss/core/resource/model";
 import { ExampleThingResourceSchema } from "./ExampleThingPropsSchema.js";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
@@ -5813,7 +5813,7 @@ export type ExampleThingPropsEntity = ExampleThingPropsSchemaInputResourceInputP
 
 export const ExampleThingPropsEntitySchema = annotateResourceSchema(ExampleThingPropsSchemaInputResourceInputProperties, ExampleThingResourceSchema);
 ",
-  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "../../../../../core/resource/model.js";
+  "/resourceInputs/ExampleThingPropsSchema.ts": "import { annotateResourceSchema, ResourceSchemaAnnotationSchema } from "nomoss/core/resource/model";
 import { ExampleThingPropsSchemaInputResourceInputProperties } from "./ExampleThingPropsValidators.js";
 
 // This schema module comes from the selected resource contracts. Do not edit.

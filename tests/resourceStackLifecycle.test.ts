@@ -1,5 +1,6 @@
 import { NodeFileSystem, NodePath } from "@effect/platform-node";
 import { assert, it } from "@effect/vitest";
+import { AWSQueue } from "@nomoss/aws/resources/sqs/queue";
 import {
   Array as Arr,
   ConfigProvider,
@@ -16,7 +17,6 @@ import {
 import { TerminalCapabilities } from "effect/cli";
 import { KeyValueStore } from "effect/persistence";
 import { TestClock, TestConsole } from "effect/testing";
-import { AWSQueue } from "nomoss/providers/aws/sqs/queue";
 import {
   type ResourceCommand,
   ResourceCommandResult,

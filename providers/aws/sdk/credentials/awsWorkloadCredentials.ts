@@ -102,7 +102,7 @@ const containerRelativePath = Schema.NonEmptyString.check(
  * Every new exchange reads the current token file or metadata response.
  */
 export class AwsWorkloadCredentials extends Context.Service<AwsWorkloadCredentials>()(
-  "@nomoss/aws/credentials/awsWorkloadCredentials",
+  "@nomoss/aws/sdk/credentials/awsWorkloadCredentials",
   {
     make: Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
