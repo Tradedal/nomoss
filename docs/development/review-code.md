@@ -64,6 +64,8 @@ Clamping means statements from different logical steps are stacked together with
 
 ## Evidence and completion
 
+- [ ] Use [What each test proves](testing.md#what-each-test-proves) to classify evidence by the public operation and the result asserted. In the review, identify the automated cases that ran and record one-off provider checks separately.
+
 - [ ] For each resource management case, identify the requirement, the action taken through the public stack API, and the observation that would distinguish correct behavior from a regression. Apply the [resource test structure](testing.md#structure-resource-management-tests) before accepting the case. Move declaration details out of the workflow and remove assertions that only confirm fixture inputs. A new case must cover a specific outcome the existing cases leave open.
 
 - [ ] Follow each behavior test through the production operation. Use the shared fixture and real consumer so the test exercises that operation. Keep the provider responses the fixture needs. Verify the results the consumer receives after a write or a retry when the requirement covers those outcomes.

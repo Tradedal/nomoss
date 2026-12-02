@@ -143,6 +143,10 @@
     "./route-53": "./generated/clients/route-53/client.ts",
     "./route-53/schemas": "./generated/clients/route-53/schemas.ts",
     "./route-53/service": "./generated/clients/route-53/service.ts",
+    "./route-53-domains": "./generated/clients/route-53-domains/client.ts",
+    "./route-53-domains/schemas": "./generated/clients/route-53-domains/schemas.ts",
+    "./ram": "./generated/clients/ram/client.ts",
+    "./ram/schemas": "./generated/clients/ram/schemas.ts",
     "./cloudtrail": "./generated/clients/cloudtrail/client.ts",
     "./cloudtrail/schemas": "./generated/clients/cloudtrail/schemas.ts",
     "./organizations": "./generated/clients/organizations/client.ts",
@@ -624,6 +628,22 @@
       "./route-53/service": {
         "types": "./dist/generated/clients/route-53/service.d.ts",
         "default": "./dist/generated/clients/route-53/service.js"
+      },
+      "./route-53-domains": {
+        "types": "./dist/generated/clients/route-53-domains/client.d.ts",
+        "default": "./dist/generated/clients/route-53-domains/client.js"
+      },
+      "./route-53-domains/schemas": {
+        "types": "./dist/generated/clients/route-53-domains/schemas.d.ts",
+        "default": "./dist/generated/clients/route-53-domains/schemas.js"
+      },
+      "./ram": {
+        "types": "./dist/generated/clients/ram/client.d.ts",
+        "default": "./dist/generated/clients/ram/client.js"
+      },
+      "./ram/schemas": {
+        "types": "./dist/generated/clients/ram/schemas.d.ts",
+        "default": "./dist/generated/clients/ram/schemas.js"
       },
       "./cloudtrail": {
         "types": "./dist/generated/clients/cloudtrail/client.d.ts",

@@ -4,6 +4,36 @@
     "specification": "refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json",
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "ecd97d60ded217f7e7e7b5eb7835027b7b426204bfae30c1340f4f55062afcf6",
-    "serviceId": "com.amazonaws.route53#AWSDnsV20130401"
+    "serviceId": "com.amazonaws.route53#AWSDnsV20130401",
+    "corrections": [
+      {
+        "id": "route53-list-hosted-zones-optional-response-marker",
+        "op": "remove",
+        "path": [
+          "shapes",
+          "com.amazonaws.route53#ListHostedZonesResponse",
+          "members",
+          "Marker",
+          "traits",
+          "smithy.api#required"
+        ],
+        "expected": {},
+        "reason": "The live first page can omit the echoed Marker. NextMarker is the token for continuing the listing."
+      },
+      {
+        "id": "route53-list-reusable-delegation-sets-optional-response-marker",
+        "op": "remove",
+        "path": [
+          "shapes",
+          "com.amazonaws.route53#ListReusableDelegationSetsResponse",
+          "members",
+          "Marker",
+          "traits",
+          "smithy.api#required"
+        ],
+        "expected": {},
+        "reason": "The live first page of reusable delegation sets can omit the echoed Marker."
+      }
+    ]
   }
 }

@@ -1,6 +1,6 @@
 # AWS SDK feature support
 
-The SDK exports 59 AWS service clients. The [service inventory](aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage and the results of live AWS calls.
+The SDK exports 61 AWS service clients. The [service inventory](aws-resource-coverage.md#foundational-sdk-inventory) records operation coverage and the results of live AWS calls.
 
 | Area | Feature | Status | What works | What is missing and why |
 | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ The SDK exports 59 AWS service clients. The [service inventory](aws-resource-cov
 | Protocols and transport | AWS JSON 1.1 | Partial | CloudTrail exports all 60 modeled operations, including `DescribeTrails`. | A live Identity Store `ListGroups` response failed to decode because the first group's first `ExternalIds` entry lacked the required `Id`. |
 | Protocols and transport | REST JSON 1 | Partial | The SDK encodes modeled query maps and returns raw HTTP payloads as bytes when the model binds a blob to the body. API Gateway exports return the requested document, and AppSync returns SDL and nested data source field types through their respective operations. | The generator rejects a streaming request body or a whole-body string request because it has no REST JSON encoder for those bindings. |
 | Protocols and transport | AWS Query | Supported | CloudFormation, ELBv2, IAM, RDS, SNS, and STS send signed form requests and decode XML responses. RDS exports all 168 operations. A signed local `DescribeDBRecommendations` test decoded both pages. | The [credential service manifest](../../tools/awsServiceResources/sources/credentials.json) selects three STS operations: `AssumeRole`, `AssumeRoleWithWebIdentity`, and `GetCallerIdentity`. The other eight STS operations are absent. |
-| Protocols and transport | REST XML | Partial | S3, S3 Control, and Route 53 use REST XML. S3 Control's `ListJobs` decoded a live AWS response. | A live Route 53 `ListHostedZones` response failed to decode because the generated decoder requires `Marker` and the response omitted it. |
+| Protocols and transport | REST XML | Partial | S3, S3 Control, and Route 53 use REST XML. S3 Control's `ListJobs` decoded a live response. The [Route 53 SDK test](../../tests/aws/route53.integration.test.ts) exercised hosted zone and TXT record operations live. | Live checks for reusable delegation set writes and parent zone delegation are pending. |
 | Protocols and transport | EC2 Query | Partial | `@nomoss/aws/ec2` exports VPC lifecycle operations and paginated subnet reads. The VPC lifecycle and subnet reads ran against AWS in `us-east-1`. | The [EC2 manifest](../../tools/awsServiceResources/sources/ec2.json) lists the available operations. |
 | Protocols and transport | Smithy RPC v2 CBOR | Unavailable | | The SDK has no serializer or decoder for this protocol. |
 | Protocols and transport | S3 Select event stream | Supported | `SelectObjectContent` returns an Effect stream of AWS events. Stopping consumption closes the response. | The SDK reads one response and keeps no position from which to resume after a read failure. |

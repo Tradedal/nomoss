@@ -23,13 +23,15 @@ Use the application Effect Layer and the [AWS test fixtures](../docs/development
 - [x] Earlier live S3 checks verified bucket versioning and removal, exact upload and download bytes, object key escaping, and cleanup. [Bucket trace](http://localhost:16686/trace/181ba7b8c337e52daa73b2e21f5176ec) · [Object trace](http://localhost:16686/trace/93f7408d95ddc22ac0899b8d262c58e6). Repeat the bucket checks after the route repair; the earlier results predate the current route failure.
 - [x] The [S3 metadata test](../tests/aws/awsClient.test.ts) distinguishes ordinary headers from the `x-amz-meta-*` map. The [event stream tests](../tests/aws/awsEventStream.test.ts) verify that reading one record releases the response and that AWS can return a stream error after delivering records.
 - [x] Signed local checks through the regenerated S3 Control and Route 53 clients verified XML decoding for `ListJobs` and `ListHostedZones`, including an empty Route 53 `Marker`. The Route 53 check used a fixture; it does not establish live coverage.
+- [x] The signed Route 53 client decoded live `ListHostedZones` and `ListHostedZonesByName` responses. The [source correction](../tools/awsServiceResources/sources/route-53.json) accepts a first page with no echoed `Marker` and keeps the constraints on the value when AWS supplies it.
+- [x] The [live Route 53 SDK test](../tests/aws/route53.integration.test.ts) creates and lists an isolated `.test` hosted zone, then creates, updates, and removes a TXT record. It checks the returned value and TTL after the update and verifies that AWS returns `NoSuchHostedZone` after cleanup.
 
 ## Tasks
 
 - [ ] Verify signed `DescribeDBRecommendations` against live RDS. Check the recommendations in the first response and follow `Marker` when AWS returns it. Record the response and live trace in the inventory.
 - [ ] Exercise the published S3 XML and header contracts after bucket routing works. Verify `RequestCharged` on `AbortMultipartUpload` with HTTP 204, the `GetBucketTagging` array, escaped XML on `PutBucketTagging`, policy text on `PutBucketPolicy`, and the single `x-id=PutObject` query value in the signed upload. [Tagging response design](../docs/application/designs/getBucketTaggingResponseDecoding.ts)
 - [ ] Verify IAM Identity Center session renewal before AWS signing credentials exist. Refresh the cached access token with the generated `CreateToken` operation, then call `GetRoleCredentials` with that token. Verify that the returned role credentials can sign a subsequent AWS call. [Smithy security mapping](../tools/awsCloudControl/openApi.ts)
-- [ ] Recheck the live response failures in the inventory. Start with Route 53 `Marker` and ACM `KeyAlgorithm`, then check Route 53 Resolver, WAFv2, and Identity Store. Capture the field AWS returned and verify that the corrected decoder still rejects invalid values.
+- [ ] Recheck the live response failures in the inventory. Start with ACM `KeyAlgorithm`, then check Route 53 Resolver, WAFv2, and Identity Store. Capture the field AWS returned and verify that the corrected decoder still rejects invalid values.
 
 ## References
 

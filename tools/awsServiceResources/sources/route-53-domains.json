@@ -1,0 +1,14 @@
+{
+  "serviceName": "Route53Domains",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "2f689be08b89f1753431ff804eab875f7931e5af684e3cc0f192e0d1e4ba6abb",
+    "serviceId": "com.amazonaws.route53domains#Route53Domains_v20140515",
+    "operations": [
+      "GetDomainDetail",
+      "GetOperationDetail",
+      "UpdateDomainNameservers"
+    ]
+  }
+}

@@ -10,7 +10,7 @@ A service test belongs in a file named after the service with the suffix .test.t
 
 The required result determines which operation a test exercises. A pure domain rule can be checked with input values and its result or failure. Provider translation needs a response passed through the production provider service, followed by an assertion about the observation or failure it returns. Reconciliation needs controlled provider observations and a check of saved state. An apply workflow needs the production service call so assertions can follow provider actions in dependency order, read saved lifecycle transitions, and verify resource cleanup.
 
-Live provider workflows establish that generated clients and resource execution work together against the service. Keep a small number of these workflows and run the relevant one after generation or execution changes. Repeat more focused checks when the change or a failure leaves a specific correctness question unresolved.
+Keep a small number of live tests for behavior that depends on the provider. Run the relevant test after changing generation or execution. Use a focused test when a failure leaves a specific question open.
 
 A regression test must fail for a realistic defect in the production operation and pass when that operation delivers the required result. Assertions that observe that result must remain valid after an internal refactor. Library documentation provides evidence for library guarantees, so new tests are needed when the unresolved question concerns Nomoss behavior.
 
@@ -18,7 +18,33 @@ Assertions about a private representation or a sequence of implementation steps 
 
 When a complete generated artifact establishes the required result, capture it through the production generator in a snapshot test. The output must be deterministic so a changed snapshot identifies a change to the code its consumers receive. Review that generated contract and its behavior before you accept new expectations.
 
-For a failed stack, resource, or provider operation, CLI tests must check the diagnostics the operator receives and how the process exits. They must also check how it exits after interruption. To test progress reports, run the executable workflow, observe elapsed time and terminal output, and verify that the display stops when its scope ends.
+## What each test proves
+
+Name the operation under test and the result a caller can observe. The operation determines what the test covers. A fixture can reproduce a known provider response, while a live run shows how the operation behaves with the provider in that environment.
+
+### SDK tests
+
+Call the public SDK method that an application imports. Check the result or error the caller receives. Check the request when the requirement depends on the parameters sent to the provider or the identity that signs it. The [SQS SDK integration test](../../tests/awsServiceResources.integration.test.ts#L475) covers queue creation, a visibility change, and removal through calls to the generated client.
+
+### CLI tests
+
+Run the public command with the arguments an operator uses. Check how the command interprets the arguments and what it reports on success or failure. To verify exit codes or interruption, launch the executable and observe the process. For live progress, compare the displayed timing with elapsed time and verify that updates stop when the command ends. The [CLI contract](../application/cli-workflow.md) specifies what the operator should see.
+
+### Resource management tests
+
+Declare a resource and run the lifecycle operation through the public stack API. Read the provider to confirm the change and inspect saved state to verify what Nomoss records about the resource. For an update that preserves identity, read the resource using its original ID. For teardown, verify that the owned resource and its saved record are gone. Include independently owned resources in the assertions when the scenario requires them to survive. The [S3 resource test](../../tests/aws/native/s3/bucket.integration.test.ts#L180) applies a bucket declaration and updates it before destroying the stack.
+
+### Nomoss runtime tests
+
+Use the stack or state API to exercise behavior Nomoss owns across providers, such as dependency order, state persistence, or recovery after interruption. Give the runtime controlled provider results and check the resulting plan, saved state, or next operation. The [planner tests](../../tests/resourcePlanner.test.ts) and [stack lifecycle tests](../../tests/resourceStackLifecycle.test.ts) cover these contracts.
+
+### Generator tests
+
+Run the production generator on a known source and verify the public declaration, schema, or operation contract it emits. Record that result as generation coverage. Use an SDK test when the requirement includes executing the generated operation.
+
+## Report test and verification results
+
+For an automated test, give the suite or case, the command, and the result. Say whether it used fixtures or a live provider, and identify any new or changed case. Report an ad hoc SDK call as a manual check and name the operation and observed result. Keep that check separate from the automated test count. When existing tests pass, report the behavior those cases already cover.
 
 ## Structure resource management tests
 
@@ -94,7 +120,13 @@ To validate the generated clients before using them in a stack, set `NOMOSS_AWS_
 yarn exec vitest run --config vitest.integration.config.ts tests/awsServiceResources.integration.test.ts -t 'Generated AWS client validation'
 ```
 
-Omit the name filter to include the SQS case, which creates a queue, changes its visibility timeout and deletes it. Use the [tracing procedure](../operations/observability-sop.md) to inspect the identity and role checks in Jaeger.
+Omit the name filter to include the SQS SDK case. Use the [tracing procedure](../operations/observability-sop.md) to inspect the identity and role checks in Jaeger.
+
+To run the Route 53 SDK test, set `NOMOSS_AWS_INTEGRATION_PROFILE` and `NOMOSS_AWS_INTEGRATION_ACCOUNT` for the test account. The test checks the account in STS before creating an undelegated `.test` hosted zone. It changes one TXT record and removes the zone when the test scope ends.
+
+```sh
+yarn exec vitest run --config vitest.integration.config.ts tests/aws/route53.integration.test.ts
+```
 
 The HTTP API case deploys a Lambda package from S3. Set `NOMOSS_AWS_INTEGRATION_ARTIFACT_BUCKET` to an integration bucket in the selected region. From the project root, publish the fixture before the first run and whenever its handler changes. The bucket and package belong to the test environment and survive stack teardown.
 

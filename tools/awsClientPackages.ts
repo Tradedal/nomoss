@@ -173,6 +173,11 @@ export const awsServiceClients: ReadonlyArray<AwsServiceClient> = [
     separateServiceDefinition: true,
   },
   {
+    service: "route-53-domains",
+    serviceId: "com.amazonaws.route53domains#Route53Domains_v20140515",
+  },
+  { service: "ram", serviceId: "com.amazonaws.ram#AmazonResourceSharing" },
+  {
     service: "cloudtrail",
     serviceId: "com.amazonaws.cloudtrail#CloudTrail_20131101",
   },

@@ -334,6 +334,18 @@
       "@nomoss/aws/route-53/service": [
         "./providers/aws/sdk/dist/generated/clients/route-53/service.d.ts"
       ],
+      "@nomoss/aws/route-53-domains": [
+        "./providers/aws/sdk/dist/generated/clients/route-53-domains/client.d.ts"
+      ],
+      "@nomoss/aws/route-53-domains/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/route-53-domains/schemas.d.ts"
+      ],
+      "@nomoss/aws/ram": [
+        "./providers/aws/sdk/dist/generated/clients/ram/client.d.ts"
+      ],
+      "@nomoss/aws/ram/schemas": [
+        "./providers/aws/sdk/dist/generated/clients/ram/schemas.d.ts"
+      ],
       "@nomoss/aws/cloudtrail": [
         "./providers/aws/sdk/dist/generated/clients/cloudtrail/client.d.ts"
       ],
