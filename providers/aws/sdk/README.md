@@ -4,7 +4,7 @@
 
 **Status:** Experimental
 
-`@nomoss/aws` is a TypeScript SDK for [AWS](https://docs.aws.amazon.com/). Its 59 clients use AWS Smithy models to validate requests and decode responses. Nomoss uses the same clients when it applies changes to an AWS stack.
+`@nomoss/aws` is a TypeScript SDK for [AWS](https://docs.aws.amazon.com/). Its clients use AWS Smithy models to validate requests and decode responses. Nomoss uses the same clients when it applies changes to an AWS stack.
 
 ## Support
 

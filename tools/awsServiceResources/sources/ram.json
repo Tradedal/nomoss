@@ -1,0 +1,24 @@
+{
+  "serviceName": "RAM",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/ram/service/2018-01-04/ram-2018-01-04.json",
+    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "sha256": "be98318d3b503edc28d3eae8b40f75b782d0a6cb86a7e8fb7b64d35d7a10e9ea",
+    "serviceId": "com.amazonaws.ram#AmazonResourceSharing",
+    "operations": [
+      "AssociateResourceShare",
+      "AssociateResourceSharePermission",
+      "CreateResourceShare",
+      "DeleteResourceShare",
+      "DisassociateResourceShare",
+      "DisassociateResourceSharePermission",
+      "EnableSharingWithAwsOrganization",
+      "GetResourceShareAssociations",
+      "GetResourceShares",
+      "ListResourceSharePermissions",
+      "TagResource",
+      "UntagResource",
+      "UpdateResourceShare"
+    ]
+  }
+}
