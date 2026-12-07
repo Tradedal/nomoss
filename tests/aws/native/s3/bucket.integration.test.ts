@@ -1,7 +1,9 @@
 import { NodeServices } from "@effect/platform-node";
-import { assert, it } from "@effect/vitest";
+import { assert, describe, it } from "@effect/vitest";
 import { makeS3Client } from "@nomoss/aws/s3";
+import type { HeadBucketRequest } from "@nomoss/aws/s3/schemas";
 import { makeS3ControlClient } from "@nomoss/aws/s3-control";
+import type { ListTagsForResourceRequest } from "@nomoss/aws/s3-control/schemas";
 import {
   Context,
   Data,
@@ -28,6 +30,7 @@ import {
 } from "../../../../providers/aws/runtime.js";
 import { ResourceModel } from "../../../../src/core/resource/model.js";
 import { NomossTracingLive } from "../../../../src/core/runtime/tracing.js";
+import { ResourceOperationInProgress } from "../../../../src/core/stack/resourceStackLifecycle.js";
 import {
   ResourceStackOperations,
   resourceStackOperationsLayer,
@@ -82,9 +85,60 @@ const missing = Schema.is(
   Schema.TaggedStruct("AwsServiceError", { statusCode: Schema.Literal(404) }),
 );
 
+const controlBucketNotVisible = Schema.is(
+  Schema.TaggedStruct("AwsServiceError", {
+    code: Schema.Literal("NoSuchResource"),
+    statusCode: Schema.Literal(404),
+  }),
+);
+
+/**
+ * The readBucketControlTags function allows a confirmed bucket's tags to
+ * become visible to S3 Control after an ABAC change. Other read failures
+ * still fail the live workflow.
+ *
+ * @see ../../../../refs/aws-api-models/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json (ListTagsForResource)
+ */
+const readBucketControlTags = Effect.fn(
+  "S3BucketIntegration.readBucketControlTags",
+)(function* (target: ListTagsForResourceRequest) {
+  const control = yield* makeS3ControlClient;
+
+  return yield* control.listTagsForResource(target).pipe(
+    Effect.retry({
+      schedule: Schedule.spaced("1 second"),
+      times: 10,
+      while: controlBucketNotVisible,
+    }),
+  );
+});
+
 class BucketStillPresent extends Data.TaggedError("BucketStillPresent")<{
   readonly bucket: string;
 }> {}
+
+/**
+ * The waitForBucketDeletion function confirms provider cleanup after the
+ * stack reports that it removed a bucket. A stale successful read gives
+ * S3 time to expose the deletion; a denied read still fails the case.
+ */
+const waitForBucketDeletion = Effect.fn(
+  "S3BucketIntegration.waitForBucketDeletion",
+)(function* (target: HeadBucketRequest) {
+  const s3 = yield* makeS3Client;
+
+  yield* s3.headBucket(target).pipe(
+    Effect.flatMap(() =>
+      Effect.fail(new BucketStillPresent({ bucket: target.Bucket })),
+    ),
+    Effect.catchIf(missing, () => Effect.void),
+    Effect.retry({
+      schedule: Schedule.spaced("1 second"),
+      times: 10,
+      while: (failure) => failure instanceof BucketStillPresent,
+    }),
+  );
+});
 
 const reportStack = Effect.fnUntraced(function* (scenario: string) {
   const stacks = yield* ResourceStackOperations;
@@ -105,12 +159,17 @@ const reportStack = Effect.fnUntraced(function* (scenario: string) {
       ),
   );
 
-  const declare = (props: AWSBucketProps) =>
-    stacks.Stack(
+  const declare = (props: AWSBucketProps) => {
+    const bucketProps = Match.value(props.BucketNamespace).pipe(
+      Match.when("account-regional", () => props),
+      Match.orElse(() => ({ ...props, BucketName: stackName })),
+    );
+
+    return stacks.Stack(
       stackName,
       AWSBucket({
         logicalId: "ReportStorage",
-        props: { ...props, BucketName: stackName },
+        props: bucketProps,
       }).pipe(
         Effect.map((bucket) => () => ({
           BucketName: bucket.BucketName,
@@ -118,808 +177,1035 @@ const reportStack = Effect.fnUntraced(function* (scenario: string) {
         })),
       ),
     );
+  };
 
   return { stackName, stacks, empty, declare };
 });
 
-it.live(
-  "A reports stack publishes the AWS metadata journal ARN without its encryption settings",
-  () =>
-    Effect.gen(function* () {
-      const { stackName, stacks, empty, declare } =
-        yield* reportStack("metadata");
-      const state = yield* ResourceStateStore;
-      const model = yield* ResourceModel;
-      const s3 = yield* makeS3Client;
-      const baseline = yield* declare({});
-      const {
-        outputs: { BucketName: Bucket },
-      } = yield* stacks.apply(baseline);
+const ownedBucketNames = Effect.fnUntraced(function* (stackName: string) {
+  const state = yield* ResourceStateStore;
+  const model = yield* ResourceModel;
 
-      yield* Effect.addFinalizer(() =>
-        s3.deleteBucketMetadataConfiguration({ Bucket }).pipe(
-          Effect.catchIf(missing, () => Effect.void),
+  const saved = yield* state.readSavedStates(stackName);
+  const buckets = yield* Effect.forEach(state.ownedResources(saved), (node) =>
+    model.decodeOutputs(node, AWSBucketOutputsSchema),
+  );
+
+  return buckets.map(({ BucketName }) => BucketName);
+});
+
+/**
+ * The replicationRole fixture gives S3 a role bound to the source reports
+ * and destination archive used by the replication workflow.
+ */
+const replicationRole = Effect.fn("S3BucketIntegration.replicationRole")(
+  function* (sourceArn: string, archiveArn: string) {
+    const stacks = yield* ResourceStackOperations;
+    const random = yield* SecureRandom.SecureRandom;
+    const roleName = `nomoss-replication-role-${yield* random.uuidV4()}`;
+    const emptyRole = yield* stacks.Stack(
+      roleName,
+      Effect.succeed(() => undefined),
+    );
+
+    yield* Effect.addFinalizer((exit) =>
+      stacks
+        .destroy(emptyRole)
+        .pipe(
+          Effect.when(Effect.succeed(Exit.isFailure(exit))),
           Effect.orDie,
+          Effect.asVoid,
         ),
-      );
-      const configured = yield* declare({
-        MetadataConfiguration: {
-          JournalTableConfiguration: {
-            RecordExpiration: { Expiration: "DISABLED" },
-            EncryptionConfiguration: { SseAlgorithm: "AES256" },
+    );
+
+    const roleDeclaration = yield* stacks.Stack(
+      roleName,
+      AWSRole({
+        logicalId: "ReportReplicationRole",
+        props: {
+          RoleName: roleName,
+          AssumeRolePolicyDocument: {
+            Version: "2012-10-17",
+            Statement: [
+              {
+                Effect: "Allow",
+                Principal: { Service: "s3.amazonaws.com" },
+                Action: "sts:AssumeRole",
+              },
+            ],
           },
+          Policies: [
+            {
+              PolicyName: "ReplicateReports",
+              PolicyDocument: {
+                Version: "2012-10-17",
+                Statement: [
+                  {
+                    Effect: "Allow",
+                    Action: ["s3:GetReplicationConfiguration", "s3:ListBucket"],
+                    Resource: sourceArn,
+                  },
+                  {
+                    Effect: "Allow",
+                    Action: [
+                      "s3:GetObjectVersionForReplication",
+                      "s3:GetObjectVersionAcl",
+                      "s3:GetObjectVersionTagging",
+                    ],
+                    Resource: `${sourceArn}/reports/*`,
+                  },
+                  {
+                    Effect: "Allow",
+                    Action: [
+                      "s3:ReplicateObject",
+                      "s3:ReplicateDelete",
+                      "s3:ReplicateTags",
+                    ],
+                    Resource: `${archiveArn}/reports/*`,
+                  },
+                ],
+              },
+            },
+          ],
         },
-      });
-      yield* stacks.apply(configured);
+      }).pipe(Effect.map((role) => () => ({ Arn: role.Arn }))),
+    );
+    const {
+      outputs: { Arn: Role },
+    } = yield* stacks.apply(roleDeclaration);
 
-      const owned = state.ownedResources(
-        yield* state.readSavedStates(stackName),
-      );
-      const [bucket] = owned;
-      assert.isDefined(bucket);
-      const saved = yield* model.decodeOutputs(bucket, AWSBucketOutputsSchema);
-      const journal = saved.MetadataConfiguration?.JournalTableConfiguration;
-      assert.isDefined(journal);
-      assert.isString(journal.TableArn);
-      assert.isNotEmpty(journal.TableName);
-      assert.notNestedProperty(
-        bucket.outputs,
-        "MetadataConfiguration.JournalTableConfiguration.EncryptionConfiguration",
-      );
-
-      yield* stacks.apply(baseline);
-      yield* stacks.destroy(empty);
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.publishMetadata"),
-      Effect.provide(integrationLayer),
-    ),
-  180_000,
+    return { Role, emptyRole };
+  },
 );
 
-it.live(
-  "A reports stack retains owner control, enables versioning, withdraws browser access, and deletes the bucket",
-  () =>
-    Effect.gen(function* () {
-      const stacks = yield* ResourceStackOperations;
-      const state = yield* ResourceStateStore;
-      const s3 = yield* makeS3Client;
-      const random = yield* SecureRandom.SecureRandom;
-      const stackName = `nomoss-bucket-${yield* random.uuidV4()}`;
-      const empty = yield* stacks.Stack(
-        stackName,
-        Effect.succeed(() => undefined),
-      );
+describe("Stack apply for bucket settings", () => {
+  it.live(
+    "saves journal identifiers without encryption settings after metadata is enabled",
+    () =>
+      Effect.gen(function* () {
+        const { stackName, stacks, empty, declare } =
+          yield* reportStack("metadata");
+        const state = yield* ResourceStateStore;
+        const model = yield* ResourceModel;
+        const s3 = yield* makeS3Client;
 
-      yield* Effect.addFinalizer((exit) =>
-        stacks
-          .destroy(empty)
-          .pipe(
-            Effect.when(Effect.succeed(Exit.isFailure(exit))),
+        const baseline = yield* declare({});
+        const configured = yield* declare({
+          MetadataConfiguration: {
+            JournalTableConfiguration: {
+              RecordExpiration: { Expiration: "DISABLED" },
+              EncryptionConfiguration: { SseAlgorithm: "AES256" },
+            },
+          },
+        });
+
+        const created = yield* stacks.apply(baseline);
+
+        const target = { Bucket: created.outputs.BucketName };
+
+        yield* Effect.addFinalizer(() =>
+          s3.deleteBucketMetadataConfiguration(target).pipe(
+            Effect.catchIf(missing, () => Effect.void),
             Effect.orDie,
-            Effect.asVoid,
-          ),
-      );
-
-      const declare = (props: AWSBucketProps) =>
-        stacks.Stack(
-          stackName,
-          AWSBucket({
-            logicalId: "ReportStorage",
-            props: { ...props, BucketName: stackName },
-          }).pipe(
-            Effect.map((bucket) => () => ({
-              BucketName: bucket.BucketName,
-              Arn: bucket.Arn,
-            })),
           ),
         );
-      const initial = yield* declare({});
-      const created = yield* stacks.apply(initial);
-      const target = { Bucket: created.outputs.BucketName };
 
-      assert.strictEqual(target.Bucket, stackName);
-      yield* s3.headBucket(target);
+        yield* stacks.apply(configured);
 
-      const acl = yield* s3.getBucketAcl(target);
-      assert.isString(acl.Owner?.ID);
-      assert.isTrue(
-        acl.Grants?.some(
+        const saved = yield* state.readSavedStates(stackName);
+        const [bucket] = state.ownedResources(saved);
+
+        assert.isDefined(bucket);
+
+        const outputs = yield* model.decodeOutputs(
+          bucket,
+          AWSBucketOutputsSchema,
+        );
+        const journal =
+          outputs.MetadataConfiguration?.JournalTableConfiguration;
+
+        assert.isDefined(journal);
+        assert.isString(journal.TableArn);
+        assert.isNotEmpty(journal.TableName);
+        assert.notNestedProperty(
+          bucket.outputs,
+          "MetadataConfiguration.JournalTableConfiguration.EncryptionConfiguration",
+        );
+
+        yield* stacks.apply(baseline);
+        yield* stacks.destroy(empty);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.publishMetadata"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "withdraws CORS while preserving the bucket and its versioning",
+    () =>
+      Effect.gen(function* () {
+        const { stackName, stacks, empty, declare } =
+          yield* reportStack("bucket");
+        const state = yield* ResourceStateStore;
+        const s3 = yield* makeS3Client;
+
+        const initial = yield* declare({});
+
+        const created = yield* stacks.apply(initial);
+
+        const target = { Bucket: created.outputs.BucketName };
+        const acl = yield* s3.getBucketAcl(target);
+        const owner = acl.Owner?.ID;
+        const fullControl = acl.Grants?.some(
           ({ Grantee, Permission }) =>
             Permission === "FULL_CONTROL" &&
             Grantee?.Type === "CanonicalUser" &&
-            Grantee.ID === acl.Owner?.ID,
-        ),
-      );
-
-      const updated = yield* declare({
-        VersioningConfiguration: { Status: "Enabled" },
-        CorsConfiguration: {
-          CorsRules: [
-            {
-              AllowedMethods: ["GET"],
-              AllowedOrigins: ["https://reports.example.com"],
-            },
-          ],
-        },
-      });
-      const applied = yield* stacks.apply(updated);
-      const cors = yield* s3.getBucketCors(target);
-
-      assert.deepStrictEqual(applied.outputs, created.outputs);
-      assert.strictEqual(
-        (yield* s3.getBucketVersioning(target)).Status,
-        "Enabled",
-      );
-      assert.deepStrictEqual(
-        cors.CORSRules?.map(({ AllowedOrigins }) => AllowedOrigins),
-        [["https://reports.example.com"]],
-      );
-
-      const withoutCors = yield* declare({
-        VersioningConfiguration: { Status: "Enabled" },
-      });
-      yield* stacks.apply(withoutCors);
-
-      assert.isTrue(missing(yield* s3.getBucketCors(target).pipe(Effect.flip)));
-      assert.strictEqual(
-        (yield* s3.getBucketVersioning(target)).Status,
-        "Enabled",
-      );
-      assert.isEmpty((yield* stacks.reconcile(withoutCors)).missing);
-
-      yield* stacks.destroy(empty);
-
-      yield* s3.headBucket(target).pipe(
-        Effect.flatMap(() =>
-          Effect.fail(new BucketStillPresent({ bucket: target.Bucket })),
-        ),
-        Effect.catchIf(missing, () => Effect.void),
-        Effect.retry({
-          schedule: Schedule.spaced("5 seconds"),
-          times: 6,
-          while: (failure) => failure instanceof BucketStillPresent,
-        }),
-      );
-      assert.isEmpty(
-        state.ownedResources(yield* state.readSavedStates(stackName)),
-      );
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.updateAndDestroy"),
-      Effect.provide(integrationLayer),
-    ),
-  180_000,
-);
-
-it.live(
-  "A regional reports bucket retains ownership when a denied read blocks teardown or a report blocks replacement",
-  () =>
-    Effect.gen(function* () {
-      const stacks = yield* ResourceStackOperations;
-      const state = yield* ResourceStateStore;
-      const model = yield* ResourceModel;
-      const s3 = yield* makeS3Client;
-      const environment = yield* AwsEnvironment;
-      const { account, region } = yield* environment.resolve();
-      const random = yield* SecureRandom.SecureRandom;
-      const stackName = `nomoss-bucket-replace-${yield* random.uuidV4()}`;
-      const empty = yield* stacks.Stack(
-        stackName,
-        Effect.succeed(() => undefined),
-      );
-
-      yield* Effect.addFinalizer((exit) =>
-        stacks
-          .destroy(empty)
-          .pipe(
-            Effect.when(Effect.succeed(Exit.isFailure(exit))),
-            Effect.orDie,
-            Effect.asVoid,
-          ),
-      );
-
-      const declare = (BucketNamePrefix: string) =>
-        stacks.Stack(
-          stackName,
-          AWSBucket({
-            logicalId: "ReportStorage",
-            props: { BucketNamePrefix, BucketNamespace: "account-regional" },
-          }).pipe(
-            Effect.map((bucket) => () => ({ BucketName: bucket.BucketName })),
-          ),
+            Grantee.ID === owner,
         );
-      const ownedBucketNames = () =>
-        state.readSavedStates(stackName).pipe(
-          Effect.flatMap((saved) =>
-            Effect.forEach(state.ownedResources(saved), (node) =>
-              model.decodeOutputs(node, AWSBucketOutputsSchema),
-            ),
-          ),
-          Effect.map((owned) => owned.map(({ BucketName }) => BucketName)),
-        );
-      const original = yield* declare("nomoss-reports-");
-      const {
-        outputs: { BucketName },
-      } = yield* stacks.apply(original);
-      const suffix = `-${account}-${region}-an`;
-      const target = { Bucket: BucketName, Key: "inventory.csv" };
-      const report = "sku,count\nSKU-001,3\n";
 
-      assert.isTrue(BucketName.endsWith(suffix));
-      assert.deepStrictEqual(yield* ownedBucketNames(), [BucketName]);
+        assert.strictEqual(target.Bucket, stackName);
+        assert.isString(owner);
+        assert.isTrue(fullControl);
 
-      const denied = yield* stacks
-        .destroy(empty)
-        .pipe(Effect.provideService(DenyBucketRead, true), Effect.flip);
-
-      assert.nestedPropertyVal(denied, "cause.statusCode", 403);
-      assert.deepStrictEqual(yield* ownedBucketNames(), [BucketName]);
-      yield* s3.headBucket({ Bucket: BucketName });
-
-      yield* Effect.acquireRelease(
-        s3.putObject({ ...target, Body: new TextEncoder().encode(report) }),
-        () =>
-          s3.deleteObject(target).pipe(
-            Effect.catchIf(missing, () => Effect.void),
-            Effect.orDie,
-          ),
-      );
-      const replacement = yield* declare("nomoss-warehouse-");
-      const rejected = yield* stacks.apply(replacement).pipe(Effect.flip);
-
-      assert.nestedPropertyVal(rejected, "cause.code", "BucketNotEmpty");
-      assert.include(yield* ownedBucketNames(), BucketName);
-      const { Body } = yield* s3.getObject(target);
-      assert.strictEqual(
-        (yield* Body.pipe(Stream.decodeText(), Stream.runCollect)).join(""),
-        report,
-      );
-
-      yield* s3.deleteObject(target);
-      const {
-        outputs: { BucketName: successor },
-      } = yield* stacks.apply(replacement);
-
-      assert.notStrictEqual(successor, BucketName);
-      assert.isTrue(successor.endsWith(suffix));
-      assert.deepStrictEqual(yield* ownedBucketNames(), [successor]);
-      assert.isTrue(
-        missing(yield* s3.headBucket({ Bucket: BucketName }).pipe(Effect.flip)),
-      );
-
-      yield* stacks.destroy(empty);
-
-      assert.isEmpty(yield* ownedBucketNames());
-      assert.isTrue(
-        missing(yield* s3.headBucket({ Bucket: successor }).pipe(Effect.flip)),
-      );
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.replaceRegionalBucket"),
-      Effect.provide(bucketIntegrationLayer(configurableReadLayer)),
-    ),
-  180_000,
-);
-
-it.live(
-  "A reports stack retains an external cost tag when it enables ABAC and later withdraws its own tag",
-  () =>
-    Effect.gen(function* () {
-      const { stacks, empty, declare } = yield* reportStack("bucket-abac");
-      const s3 = yield* makeS3Client;
-      const control = yield* makeS3ControlClient;
-      const environment = yield* AwsEnvironment;
-      const { account: AccountId } = yield* environment.resolve();
-      const initialTag = { Key: "Reports", Value: "daily" };
-      const initial = yield* declare({ Tags: [initialTag] });
-      const {
-        outputs: { BucketName: Bucket, Arn: ResourceArn },
-      } = yield* stacks.apply(initial);
-      const target = { Bucket };
-
-      assert.deepStrictEqual((yield* s3.getBucketTagging(target)).TagSet, [
-        initialTag,
-      ]);
-
-      const costTag = { Key: "CostCenter", Value: "finance" };
-      yield* s3.putBucketTagging({
-        ...target,
-        Tagging: { TagSet: [initialTag, costTag] },
-      });
-      const revisedTag = { Key: "Reports", Value: "weekly" };
-      const withAbac = yield* declare({
-        AbacStatus: "Enabled",
-        Tags: [revisedTag],
-      });
-
-      yield* stacks.apply(withAbac);
-
-      assert.strictEqual(
-        (yield* s3.getBucketAbac(target)).AbacStatus?.Status,
-        "Enabled",
-      );
-      const { Tags } = yield* control.listTagsForResource({
-        AccountId,
-        ResourceArn,
-      });
-      assert.isDefined(Tags);
-      assert.sameDeepMembers(Array.from(Tags), [revisedTag, costTag]);
-
-      const withoutAbac = yield* declare({});
-      yield* stacks.apply(withoutAbac);
-
-      assert.strictEqual(
-        (yield* s3.getBucketAbac(target)).AbacStatus?.Status,
-        "Disabled",
-      );
-      assert.deepStrictEqual((yield* s3.getBucketTagging(target)).TagSet, [
-        costTag,
-      ]);
-
-      yield* stacks.destroy(empty);
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.reconcileTags"),
-      Effect.provide(integrationLayer),
-    ),
-  180_000,
-);
-
-it.live(
-  "A reports bucket stops routing logs and notifications, removes its metric, and preserves a separately configured metric",
-  () =>
-    Effect.gen(function* () {
-      const logs = yield* reportStack("logs");
-      const reports = yield* reportStack("reports-settings");
-      const s3 = yield* makeS3Client;
-
-      const logDeclaration = yield* logs.declare({
-        AccessControl: "LogDeliveryWrite",
-        OwnershipControls: {
-          Rules: [{ ObjectOwnership: "BucketOwnerPreferred" }],
-        },
-      });
-
-      const {
-        outputs: { BucketName: DestinationBucketName },
-      } = yield* logs.stacks.apply(logDeclaration);
-
-      const logTarget = { Bucket: DestinationBucketName };
-      const acl = yield* s3.getBucketAcl(logTarget);
-      const logDelivery = "http://acs.amazonaws.com/groups/s3/LogDelivery";
-
-      assert.strictEqual(
-        (yield* s3.getBucketOwnershipControls(logTarget)).OwnershipControls
-          ?.Rules[0]?.ObjectOwnership,
-        "BucketOwnerPreferred",
-      );
-      assert.isDefined(acl.Grants);
-      assert.sameMembers(
-        acl.Grants.filter(({ Grantee }) => Grantee?.URI === logDelivery).map(
-          ({ Permission }) => Permission,
-        ),
-        ["WRITE", "READ_ACP"],
-      );
-
-      const LoggingConfiguration = {
-        DestinationBucketName,
-        LogFilePrefix: "reports/",
-      };
-      const logged = yield* reports.declare({ LoggingConfiguration });
-      const {
-        outputs: { BucketName: Bucket },
-      } = yield* reports.stacks.apply(logged);
-      const target = { Bucket };
-
-      assert.strictEqual(
-        (yield* s3.getBucketLogging(target)).LoggingEnabled?.TargetBucket,
-        DestinationBucketName,
-      );
-
-      const NotificationConfiguration = {
-        EventBridgeConfiguration: { EventBridgeEnabled: true },
-      };
-      const notified = yield* reports.declare({
-        LoggingConfiguration,
-        NotificationConfiguration,
-      });
-      yield* reports.stacks.apply(notified);
-
-      assert.isDefined(
-        (yield* s3.getBucketNotificationConfiguration(target))
-          .EventBridgeConfiguration,
-      );
-
-      const measured = yield* reports.declare({
-        LoggingConfiguration,
-        NotificationConfiguration,
-        MetricsConfigurations: [{ Id: "reports", Prefix: "reports/" }],
-      });
-      yield* reports.stacks.apply(measured);
-
-      assert.strictEqual(
-        (yield* s3.getBucketMetricsConfiguration({ ...target, Id: "reports" }))
-          .MetricsConfiguration?.Id,
-        "reports",
-      );
-
-      yield* s3.putBucketMetricsConfiguration({
-        ...target,
-        Id: "archive",
-        MetricsConfiguration: { Id: "archive", Filter: { Prefix: "archive/" } },
-      });
-      const withoutDelivery = yield* reports.declare({});
-      yield* reports.stacks.apply(withoutDelivery);
-
-      assert.isUndefined((yield* s3.getBucketLogging(target)).LoggingEnabled);
-      assert.isUndefined(
-        (yield* s3.getBucketNotificationConfiguration(target))
-          .EventBridgeConfiguration,
-      );
-      assert.isTrue(
-        missing(
-          yield* s3
-            .getBucketMetricsConfiguration({ ...target, Id: "reports" })
-            .pipe(Effect.flip),
-        ),
-      );
-      assert.strictEqual(
-        (yield* s3.getBucketMetricsConfiguration({ ...target, Id: "archive" }))
-          .MetricsConfiguration?.Id,
-        "archive",
-      );
-
-      const enforced = yield* logs.declare({
-        OwnershipControls: {
-          Rules: [{ ObjectOwnership: "BucketOwnerEnforced" }],
-        },
-      });
-      yield* logs.stacks.apply(enforced);
-
-      assert.strictEqual(
-        (yield* s3.getBucketOwnershipControls(logTarget)).OwnershipControls
-          ?.Rules[0]?.ObjectOwnership,
-        "BucketOwnerEnforced",
-      );
-      const { Grants } = yield* s3.getBucketAcl(logTarget);
-      assert.isDefined(Grants);
-      assert.isFalse(
-        Grants.some(({ Grantee }) => Grantee?.URI === logDelivery),
-      );
-
-      yield* reports.stacks.destroy(reports.empty);
-      yield* logs.stacks.destroy(logs.empty);
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.withdrawDelivery"),
-      Effect.provide(integrationLayer),
-    ),
-  180_000,
-);
-
-it.live(
-  "A new report uses default S3 encryption after the stack clears its KMS configuration",
-  () =>
-    Effect.gen(function* () {
-      const { stacks, declare, empty } =
-        yield* reportStack("encrypted-reports");
-      const s3 = yield* makeS3Client;
-      const encrypted = yield* declare({
-        BucketEncryption: {
-          ServerSideEncryptionConfiguration: [
-            { ServerSideEncryptionByDefault: { SSEAlgorithm: "aws:kms" } },
-          ],
-        },
-      });
-      const {
-        outputs: { BucketName: Bucket },
-      } = yield* stacks.apply(encrypted);
-      const target = { Bucket, Key: "inventory.csv" };
-
-      const configured = yield* s3.getBucketEncryption({ Bucket });
-      assert.strictEqual(
-        configured.ServerSideEncryptionConfiguration?.Rules[0]
-          ?.ApplyServerSideEncryptionByDefault?.SSEAlgorithm,
-        "aws:kms",
-      );
-
-      yield* stacks.apply(yield* declare({}));
-      const report = new TextEncoder().encode("sku,count\nSKU-001,3\n");
-      yield* Effect.acquireRelease(
-        s3.putObject({ ...target, Body: report }),
-        () =>
-          s3.deleteObject(target).pipe(
-            Effect.catchIf(missing, () => Effect.void),
-            Effect.orDie,
-          ),
-      );
-
-      assert.strictEqual(
-        (yield* s3.headObject(target)).ServerSideEncryption,
-        "AES256",
-      );
-
-      yield* s3.deleteObject(target);
-      yield* stacks.destroy(empty);
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.resetEncryption"),
-      Effect.provide(integrationLayer),
-    ),
-  180_000,
-);
-
-it.live(
-  "A locked reports bucket stays versioned when an update requests suspension",
-  () =>
-    Effect.gen(function* () {
-      const { stacks, declare, empty } = yield* reportStack("locked-reports");
-      const s3 = yield* makeS3Client;
-      const locked = yield* declare({ ObjectLockEnabled: true });
-      const {
-        outputs: { BucketName: Bucket },
-      } = yield* stacks.apply(locked);
-      const target = { Bucket };
-
-      const suspension = yield* declare({
-        ObjectLockEnabled: true,
-        VersioningConfiguration: { Status: "Suspended" },
-      });
-      const rejected = yield* stacks.apply(suspension).pipe(Effect.flip);
-
-      assert.nestedPropertyVal(
-        rejected,
-        "cause._tag",
-        "InvalidBucketConfiguration",
-      );
-      assert.strictEqual(
-        (yield* s3.getObjectLockConfiguration(target)).ObjectLockConfiguration
-          ?.ObjectLockEnabled,
-        "Enabled",
-      );
-      assert.strictEqual(
-        (yield* s3.getBucketVersioning(target)).Status,
-        "Enabled",
-      );
-
-      yield* stacks.destroy(empty);
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.preserveObjectLock"),
-      Effect.provide(integrationLayer),
-    ),
-  180_000,
-);
-
-it.live(
-  "A reports bucket keeps its identity after rejected replication updates and can retry when both buckets are versioned",
-  () =>
-    Effect.gen(function* () {
-      const stacks = yield* ResourceStackOperations;
-      const state = yield* ResourceStateStore;
-      const model = yield* ResourceModel;
-      const s3 = yield* makeS3Client;
-      const random = yield* SecureRandom.SecureRandom;
-      const roleName = `nomoss-replication-role-${yield* random.uuidV4()}`;
-      const emptyRole = yield* stacks.Stack(
-        roleName,
-        Effect.succeed(() => undefined),
-      );
-
-      yield* Effect.addFinalizer((exit) =>
-        stacks
-          .destroy(emptyRole)
-          .pipe(
-            Effect.when(Effect.succeed(Exit.isFailure(exit))),
-            Effect.orDie,
-            Effect.asVoid,
-          ),
-      );
-
-      const archive = yield* reportStack("archive-replica");
-      const reports = yield* reportStack("report-replication");
-      const {
-        outputs: { Arn: archiveArn },
-      } = yield* stacks.apply(yield* archive.declare({}));
-      const {
-        outputs: { BucketName: Bucket, Arn: sourceArn },
-      } = yield* stacks.apply(yield* reports.declare({}));
-      const target = { Bucket };
-      const roleDeclaration = yield* stacks.Stack(
-        roleName,
-        AWSRole({
-          logicalId: "ReportReplicationRole",
-          props: {
-            RoleName: roleName,
-            AssumeRolePolicyDocument: {
-              Version: "2012-10-17",
-              Statement: [
-                {
-                  Effect: "Allow",
-                  Principal: { Service: "s3.amazonaws.com" },
-                  Action: "sts:AssumeRole",
-                },
-              ],
-            },
-            Policies: [
+        const VersioningConfiguration = { Status: "Enabled" } as const;
+        const withCors = yield* declare({
+          VersioningConfiguration,
+          CorsConfiguration: {
+            CorsRules: [
               {
-                PolicyName: "ReplicateReports",
-                PolicyDocument: {
-                  Version: "2012-10-17",
-                  Statement: [
-                    {
-                      Effect: "Allow",
-                      Action: [
-                        "s3:GetReplicationConfiguration",
-                        "s3:ListBucket",
-                      ],
-                      Resource: sourceArn,
-                    },
-                    {
-                      Effect: "Allow",
-                      Action: [
-                        "s3:GetObjectVersionForReplication",
-                        "s3:GetObjectVersionAcl",
-                        "s3:GetObjectVersionTagging",
-                      ],
-                      Resource: `${sourceArn}/reports/*`,
-                    },
-                    {
-                      Effect: "Allow",
-                      Action: [
-                        "s3:ReplicateObject",
-                        "s3:ReplicateDelete",
-                        "s3:ReplicateTags",
-                      ],
-                      Resource: `${archiveArn}/reports/*`,
-                    },
-                  ],
-                },
+                AllowedMethods: ["GET"],
+                AllowedOrigins: ["https://reports.example.com"],
               },
             ],
           },
-        }).pipe(Effect.map((role) => () => ({ Arn: role.Arn }))),
-      );
-      const {
-        outputs: { Arn: Role },
-      } = yield* stacks.apply(roleDeclaration);
+        });
 
-      const VersioningConfiguration = { Status: "Enabled" } as const;
-      const ReplicationConfiguration = {
-        Role,
-        Rules: [
-          {
-            Id: "reports",
-            Destination: { Bucket: archiveArn },
-            Status: "Enabled",
-            Prefix: "reports/",
+        const applied = yield* stacks.apply(withCors);
+
+        const versioningAfterApply = yield* s3.getBucketVersioning(target);
+        const corsAfterApply = yield* s3.getBucketCors(target);
+
+        assert.deepStrictEqual(applied.outputs, created.outputs);
+        assert.strictEqual(versioningAfterApply.Status, "Enabled");
+        assert.deepStrictEqual(
+          corsAfterApply.CORSRules?.map(({ AllowedOrigins }) => AllowedOrigins),
+          [["https://reports.example.com"]],
+        );
+
+        const withoutCors = yield* declare({ VersioningConfiguration });
+
+        yield* stacks.apply(withoutCors);
+
+        const corsAfterWithdrawal = yield* s3
+          .getBucketCors(target)
+          .pipe(Effect.flip);
+        const versioningAfterWithdrawal = yield* s3.getBucketVersioning(target);
+        const reconciliation = yield* stacks.reconcile(withoutCors);
+
+        assert.isTrue(missing(corsAfterWithdrawal));
+        assert.strictEqual(versioningAfterWithdrawal.Status, "Enabled");
+        assert.isEmpty(reconciliation.missing);
+
+        yield* stacks.destroy(empty);
+
+        yield* waitForBucketDeletion(target);
+        const savedAfterDestroy = yield* state.readSavedStates(stackName);
+
+        assert.isEmpty(state.ownedResources(savedAfterDestroy));
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.updateAndDestroy"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "clears withdrawn delivery settings while preserving an external metric",
+    () =>
+      Effect.gen(function* () {
+        const logs = yield* reportStack("logs");
+        const reports = yield* reportStack("reports-settings");
+        const s3 = yield* makeS3Client;
+        const logDelivery = "http://acs.amazonaws.com/groups/s3/LogDelivery";
+
+        const logDeclaration = yield* logs.declare({
+          AccessControl: "LogDeliveryWrite",
+          OwnershipControls: {
+            Rules: [{ ObjectOwnership: "BucketOwnerPreferred" }],
           },
-        ],
-      } satisfies AWSBucketProps["ReplicationConfiguration"];
-      const unversioned = yield* reports.declare({ ReplicationConfiguration });
-      const missingSourceVersioning = yield* stacks
-        .apply(unversioned)
-        .pipe(Effect.flip);
+        });
 
-      assert.nestedPropertyVal(
-        missingSourceVersioning,
-        "cause.code",
-        "InvalidRequest",
-      );
+        const logBucket = yield* logs.stacks.apply(logDeclaration);
 
-      const replicated = yield* reports.declare({
-        ReplicationConfiguration,
-        VersioningConfiguration,
-      });
-      const missingArchiveVersioning = yield* stacks
-        .apply(replicated)
-        .pipe(Effect.flip);
+        const logTarget = { Bucket: logBucket.outputs.BucketName };
+        const logAcl = yield* s3.getBucketAcl(logTarget);
+        const logOwnership = yield* s3.getBucketOwnershipControls(logTarget);
+        const logGrants = logAcl.Grants?.filter(
+          ({ Grantee }) => Grantee?.URI === logDelivery,
+        );
 
-      assert.nestedPropertyVal(
-        missingArchiveVersioning,
-        "cause.code",
-        "InvalidRequest",
-      );
-      const owned = state.ownedResources(
-        yield* state.readSavedStates(reports.stackName),
-      );
-      const savedOutputs = yield* Effect.forEach(owned, (node) =>
-        model.decodeOutputs(node, AWSBucketOutputsSchema),
-      );
-      assert.deepStrictEqual(
-        savedOutputs.map(({ BucketName }) => BucketName),
-        [Bucket],
-      );
+        assert.strictEqual(
+          logOwnership.OwnershipControls?.Rules[0]?.ObjectOwnership,
+          "BucketOwnerPreferred",
+        );
+        assert.sameMembers(
+          logGrants?.map(({ Permission }) => Permission) ?? [],
+          ["WRITE", "READ_ACP"],
+        );
 
-      const versionedArchive = yield* archive.declare({
-        VersioningConfiguration,
-      });
-      yield* stacks.apply(versionedArchive);
-      const applied = yield* stacks.apply(replicated);
-      const current = yield* s3.getBucketReplication(target).pipe(
-        Effect.retry({
-          schedule: Schedule.spaced("1 second"),
-          times: 10,
-          while: missing,
-        }),
-      );
+        const reportsMetricId = "reports";
+        const withDelivery = yield* reports.declare({
+          LoggingConfiguration: {
+            DestinationBucketName: logTarget.Bucket,
+            LogFilePrefix: "reports/",
+          },
+          NotificationConfiguration: {
+            EventBridgeConfiguration: { EventBridgeEnabled: true },
+          },
+          MetricsConfigurations: [{ Id: reportsMetricId, Prefix: "reports/" }],
+        });
 
-      assert.strictEqual(applied.outputs.BucketName, Bucket);
-      assert.strictEqual(current.ReplicationConfiguration?.Role, Role);
-      assert.strictEqual(
-        current.ReplicationConfiguration?.Rules[0]?.Destination.Bucket,
-        archiveArn,
-      );
+        const reportBucket = yield* reports.stacks.apply(withDelivery);
 
-      yield* stacks.destroy(reports.empty);
-      yield* stacks.destroy(archive.empty);
-      yield* stacks.destroy(emptyRole);
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.enableReplication"),
-      Effect.provide(integrationLayer),
-    ),
-  180_000,
-);
+        const target = { Bucket: reportBucket.outputs.BucketName };
+        const reportsMetric = { ...target, Id: reportsMetricId };
+        const initialSettings = yield* Effect.all({
+          delivery: s3.getBucketLogging(target),
+          notifications: s3.getBucketNotificationConfiguration(target),
+          metric: s3.getBucketMetricsConfiguration(reportsMetric),
+        });
 
-it.live(
-  "A reports bucket rejects ORC and Parquet analytics exports before adding a configuration",
-  () =>
-    Effect.gen(function* () {
-      const { stacks, declare, empty } = yield* reportStack("report-analytics");
-      const s3 = yield* makeS3Client;
-      const base = yield* declare({});
-      const {
-        outputs: { BucketName: Bucket, Arn: BucketArn },
-      } = yield* stacks.apply(base);
-      const Id = "report-storage";
+        assert.strictEqual(
+          initialSettings.delivery.LoggingEnabled?.TargetBucket,
+          logTarget.Bucket,
+        );
+        assert.isDefined(
+          initialSettings.notifications.EventBridgeConfiguration,
+        );
+        assert.strictEqual(
+          initialSettings.metric.MetricsConfiguration?.Id,
+          reportsMetricId,
+        );
 
-      yield* Effect.forEach(["ORC", "Parquet"] as const, (Format) =>
-        Effect.gen(function* () {
-          const exportAnalytics = yield* declare({
-            AnalyticsConfigurations: [
-              {
-                Id,
-                Prefix: "reports/",
-                StorageClassAnalysis: {
-                  DataExport: {
-                    OutputSchemaVersion: "V_1",
-                    Destination: { BucketArn, Format },
+        const archiveMetric = { ...target, Id: "archive" };
+
+        yield* s3.putBucketMetricsConfiguration({
+          ...archiveMetric,
+          MetricsConfiguration: {
+            Id: archiveMetric.Id,
+            Filter: { Prefix: "archive/" },
+          },
+        });
+
+        const withoutDelivery = yield* reports.declare({});
+
+        yield* reports.stacks.apply(withoutDelivery);
+
+        const deliveryAfterWithdrawal = yield* s3.getBucketLogging(target);
+        const notificationsAfterWithdrawal =
+          yield* s3.getBucketNotificationConfiguration(target);
+        const removedMetric = yield* s3
+          .getBucketMetricsConfiguration(reportsMetric)
+          .pipe(Effect.flip);
+        const retainedMetric =
+          yield* s3.getBucketMetricsConfiguration(archiveMetric);
+
+        assert.isUndefined(deliveryAfterWithdrawal.LoggingEnabled);
+        assert.isUndefined(
+          notificationsAfterWithdrawal.EventBridgeConfiguration,
+        );
+        assert.isTrue(missing(removedMetric));
+        assert.strictEqual(
+          retainedMetric.MetricsConfiguration?.Id,
+          archiveMetric.Id,
+        );
+
+        const enforced = yield* logs.declare({
+          OwnershipControls: {
+            Rules: [{ ObjectOwnership: "BucketOwnerEnforced" }],
+          },
+        });
+
+        yield* logs.stacks.apply(enforced);
+
+        const ownershipAfterWithdrawal =
+          yield* s3.getBucketOwnershipControls(logTarget);
+        const aclAfterWithdrawal = yield* s3.getBucketAcl(logTarget);
+        const logGrantRemains = aclAfterWithdrawal.Grants?.some(
+          ({ Grantee }) => Grantee?.URI === logDelivery,
+        );
+
+        assert.strictEqual(
+          ownershipAfterWithdrawal.OwnershipControls?.Rules[0]?.ObjectOwnership,
+          "BucketOwnerEnforced",
+        );
+        assert.isFalse(logGrantRemains);
+
+        yield* reports.stacks.destroy(reports.empty);
+        yield* logs.stacks.destroy(logs.empty);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.withdrawDelivery"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "restores default encryption for new reports after KMS is withdrawn",
+    () =>
+      Effect.gen(function* () {
+        const { stacks, declare, empty } =
+          yield* reportStack("encrypted-reports");
+        const s3 = yield* makeS3Client;
+
+        const encrypted = yield* declare({
+          BucketEncryption: {
+            ServerSideEncryptionConfiguration: [
+              { ServerSideEncryptionByDefault: { SSEAlgorithm: "aws:kms" } },
+            ],
+          },
+        });
+
+        const created = yield* stacks.apply(encrypted);
+
+        const bucket = { Bucket: created.outputs.BucketName };
+        const configured = yield* s3.getBucketEncryption(bucket);
+        const defaultRule =
+          configured.ServerSideEncryptionConfiguration?.Rules[0];
+
+        assert.strictEqual(
+          defaultRule?.ApplyServerSideEncryptionByDefault?.SSEAlgorithm,
+          "aws:kms",
+        );
+
+        const withoutKms = yield* declare({});
+
+        yield* stacks.apply(withoutKms);
+
+        const target = { ...bucket, Key: "inventory.csv" };
+        const report = new TextEncoder().encode("sku,count\nSKU-001,3\n");
+
+        yield* Effect.acquireRelease(
+          s3.putObject({ ...target, Body: report }),
+          () =>
+            s3.deleteObject(target).pipe(
+              Effect.catchIf(missing, () => Effect.void),
+              Effect.orDie,
+            ),
+        );
+
+        const uploaded = yield* s3.headObject(target);
+
+        assert.strictEqual(uploaded.ServerSideEncryption, "AES256");
+
+        yield* s3.deleteObject(target);
+        yield* stacks.destroy(empty);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.resetEncryption"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "keeps Object Lock and versioning after a request to suspend versioning",
+    () =>
+      Effect.gen(function* () {
+        const { stacks, declare, empty } = yield* reportStack("locked-reports");
+        const s3 = yield* makeS3Client;
+
+        const locked = yield* declare({ ObjectLockEnabled: true });
+
+        const created = yield* stacks.apply(locked);
+
+        const target = { Bucket: created.outputs.BucketName };
+        const suspension = yield* declare({
+          ObjectLockEnabled: true,
+          VersioningConfiguration: { Status: "Suspended" },
+        });
+
+        const rejected = yield* stacks.apply(suspension).pipe(Effect.flip);
+
+        const lockAfterRejection = yield* s3.getObjectLockConfiguration(target);
+        const versioningAfterRejection = yield* s3.getBucketVersioning(target);
+
+        assert.nestedPropertyVal(
+          rejected,
+          "cause.cause._tag",
+          "InvalidBucketConfiguration",
+        );
+        assert.strictEqual(
+          lockAfterRejection.ObjectLockConfiguration?.ObjectLockEnabled,
+          "Enabled",
+        );
+        assert.strictEqual(versioningAfterRejection.Status, "Enabled");
+
+        yield* stacks.destroy(empty);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.preserveObjectLock"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "accepts a corrected declaration after rejecting ORC and Parquet analytics exports",
+    () =>
+      Effect.gen(function* () {
+        const { stacks, declare, empty } =
+          yield* reportStack("report-analytics");
+        const s3 = yield* makeS3Client;
+
+        const base = yield* declare({});
+
+        const created = yield* stacks.apply(base);
+
+        const { BucketName: Bucket, Arn: BucketArn } = created.outputs;
+        const target = { Bucket, Id: "report-storage" };
+
+        yield* Effect.forEach(["ORC", "Parquet"] as const, (Format) =>
+          Effect.gen(function* () {
+            const exportAnalytics = yield* declare({
+              AnalyticsConfigurations: [
+                {
+                  Id: target.Id,
+                  Prefix: "reports/",
+                  StorageClassAnalysis: {
+                    DataExport: {
+                      OutputSchemaVersion: "V_1",
+                      Destination: { BucketArn, Format },
+                    },
                   },
                 },
-              },
-            ],
-          });
-          const rejected = yield* stacks
-            .apply(exportAnalytics)
-            .pipe(Effect.flip);
+              ],
+            });
 
-          assert.nestedPropertyVal(
-            rejected,
-            "cause._tag",
-            "InvalidBucketConfiguration",
-          );
-          assert.nestedPropertyVal(
-            rejected,
-            "cause.message",
-            "S3 storage class analysis can export only CSV. Use S3 Inventory for ORC or Parquet.",
-          );
-        }),
-      );
+            const rejected = yield* stacks
+              .apply(exportAnalytics)
+              .pipe(Effect.flip);
 
-      const analytics = yield* s3
-        .getBucketAnalyticsConfiguration({ Bucket, Id })
-        .pipe(Effect.flip);
+            assert.nestedPropertyVal(
+              rejected,
+              "cause._tag",
+              "ResourceUpdateRejected",
+            );
+            assert.nestedPropertyVal(
+              rejected,
+              "cause.cause._tag",
+              "InvalidBucketConfiguration",
+            );
+            assert.nestedPropertyVal(
+              rejected,
+              "cause.cause.message",
+              "S3 storage class analysis can export only CSV. Use S3 Inventory for ORC or Parquet.",
+            );
+          }),
+        );
 
-      assert.isTrue(missing(analytics));
-      yield* s3.headBucket({ Bucket });
+        const rejectedConfiguration = yield* s3
+          .getBucketAnalyticsConfiguration(target)
+          .pipe(Effect.flip);
 
-      yield* stacks.destroy(empty);
-    }).pipe(
-      Effect.scoped,
-      Effect.withSpan("S3BucketIntegration.rejectAnalyticsFormat"),
-      Effect.provide(integrationLayer),
-    ),
-  180_000,
-);
+        assert.isTrue(missing(rejectedConfiguration));
+
+        const corrected = yield* declare({
+          AnalyticsConfigurations: [
+            { Id: target.Id, Prefix: "reports/", StorageClassAnalysis: {} },
+          ],
+        });
+
+        const applied = yield* stacks.apply(corrected);
+
+        const { AnalyticsConfiguration } =
+          yield* s3.getBucketAnalyticsConfiguration(target);
+
+        assert.strictEqual(applied.outputs.BucketName, Bucket);
+        assert.deepStrictEqual(AnalyticsConfiguration?.Filter, {
+          Prefix: "reports/",
+        });
+        assert.isUndefined(
+          AnalyticsConfiguration?.StorageClassAnalysis.DataExport,
+        );
+
+        yield* stacks.destroy(empty);
+
+        yield* waitForBucketDeletion({ Bucket });
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.rejectAnalyticsFormat"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+});
+
+describe("Stack recovery for S3 changes", () => {
+  it.live(
+    "retains account-regional ownership when destroy cannot read the bucket",
+    () =>
+      Effect.gen(function* () {
+        const { stackName, stacks, empty, declare } =
+          yield* reportStack("regional-removal");
+        const environment = yield* AwsEnvironment;
+        const s3 = yield* makeS3Client;
+
+        const { account, region } = yield* environment.resolve();
+        const declaration = yield* declare({
+          BucketNamePrefix: "nomoss-reports-",
+          BucketNamespace: "account-regional",
+        });
+
+        const created = yield* stacks.apply(declaration);
+
+        const target = {
+          Bucket: created.outputs.BucketName,
+          ExpectedBucketOwner: account,
+        };
+        const initialOwnership = yield* ownedBucketNames(stackName);
+
+        assert.isTrue(target.Bucket.endsWith(`-${account}-${region}-an`));
+        assert.deepStrictEqual(initialOwnership, [target.Bucket]);
+
+        const denied = yield* stacks
+          .destroy(empty)
+          .pipe(Effect.provideService(DenyBucketRead, true), Effect.flip);
+
+        const ownershipAfterDenial = yield* ownedBucketNames(stackName);
+        yield* s3.headBucket(target).pipe(
+          Effect.retry({
+            schedule: Schedule.spaced("1 second"),
+            times: 10,
+            while: missing,
+          }),
+        );
+
+        assert.nestedPropertyVal(denied, "cause.statusCode", 403);
+        assert.deepStrictEqual(ownershipAfterDenial, [target.Bucket]);
+
+        const blockedApply = yield* stacks.apply(declaration).pipe(Effect.flip);
+
+        assert.instanceOf(blockedApply, ResourceOperationInProgress);
+
+        yield* stacks.destroy(empty);
+
+        yield* waitForBucketDeletion(target);
+        const remaining = yield* ownedBucketNames(stackName);
+
+        assert.isEmpty(remaining);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.retryDeniedRemoval"),
+        Effect.provide(bucketIntegrationLayer(configurableReadLayer)),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "resumes account-regional replacement after the blocking report is removed",
+    () =>
+      Effect.gen(function* () {
+        const { stackName, stacks, empty, declare } = yield* reportStack(
+          "regional-replacement",
+        );
+        const environment = yield* AwsEnvironment;
+        const s3 = yield* makeS3Client;
+
+        const { account, region } = yield* environment.resolve();
+        const original = yield* declare({
+          BucketNamePrefix: "nomoss-inventory-",
+          BucketNamespace: "account-regional",
+        });
+
+        const created = yield* stacks.apply(original);
+
+        const source = {
+          Bucket: created.outputs.BucketName,
+          ExpectedBucketOwner: account,
+        };
+        const reportTarget = { ...source, Key: "inventory.csv" };
+        const report = "sku,count\nSKU-001,3\n";
+
+        yield* Effect.acquireRelease(
+          s3.putObject({
+            ...reportTarget,
+            Body: new TextEncoder().encode(report),
+          }),
+          () =>
+            s3.deleteObject(reportTarget).pipe(
+              Effect.catchIf(missing, () => Effect.void),
+              Effect.orDie,
+            ),
+        );
+
+        const replacement = yield* declare({
+          BucketNamePrefix: "nomoss-warehouse-",
+          BucketNamespace: "account-regional",
+        });
+
+        const rejected = yield* stacks.apply(replacement).pipe(Effect.flip);
+
+        const ownershipAfterRejection = yield* ownedBucketNames(stackName);
+        const { Body } = yield* s3.getObject(reportTarget);
+        const retainedReport = yield* Body.pipe(
+          Stream.decodeText(),
+          Stream.runCollect,
+        );
+
+        assert.nestedPropertyVal(rejected, "cause.code", "BucketNotEmpty");
+        assert.include(ownershipAfterRejection, source.Bucket);
+        assert.strictEqual(retainedReport.join(""), report);
+
+        yield* s3.deleteObject(reportTarget);
+
+        const replaced = yield* stacks.apply(replacement);
+
+        const successor = {
+          Bucket: replaced.outputs.BucketName,
+          ExpectedBucketOwner: account,
+        };
+        const ownershipAfterReplacement = yield* ownedBucketNames(stackName);
+
+        assert.notStrictEqual(successor.Bucket, source.Bucket);
+        assert.isTrue(successor.Bucket.endsWith(`-${account}-${region}-an`));
+        assert.deepStrictEqual(ownershipAfterReplacement, [successor.Bucket]);
+
+        yield* waitForBucketDeletion(source);
+
+        yield* stacks.destroy(empty);
+
+        yield* waitForBucketDeletion(successor);
+        const remaining = yield* ownedBucketNames(stackName);
+
+        assert.isEmpty(remaining);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.replaceRegionalBucket"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "completes replication on the same bucket after both buckets are versioned",
+    () =>
+      Effect.gen(function* () {
+        const stacks = yield* ResourceStackOperations;
+        const s3 = yield* makeS3Client;
+        const archive = yield* reportStack("archive-replica");
+        const reports = yield* reportStack("report-replication");
+
+        const archiveDeclaration = yield* archive.declare({});
+        const reportsDeclaration = yield* reports.declare({});
+
+        const archiveBucket = yield* stacks.apply(archiveDeclaration);
+        const sourceBucket = yield* stacks.apply(reportsDeclaration);
+
+        const { Arn: archiveArn } = archiveBucket.outputs;
+        const { BucketName: Bucket, Arn: sourceArn } = sourceBucket.outputs;
+        const target = { Bucket };
+        const { Role, emptyRole } = yield* replicationRole(
+          sourceArn,
+          archiveArn,
+        );
+        const VersioningConfiguration = { Status: "Enabled" } as const;
+        const ReplicationConfiguration = {
+          Role,
+          Rules: [
+            {
+              Id: "reports",
+              Destination: { Bucket: archiveArn },
+              Status: "Enabled",
+              Prefix: "reports/",
+            },
+          ],
+        } satisfies AWSBucketProps["ReplicationConfiguration"];
+
+        const unversioned = yield* reports.declare({
+          ReplicationConfiguration,
+        });
+
+        const missingSourceVersioning = yield* stacks
+          .apply(unversioned)
+          .pipe(Effect.flip);
+
+        const sourceBeforeVersioning = yield* s3.getBucketVersioning(target);
+
+        assert.nestedPropertyVal(
+          missingSourceVersioning,
+          "cause._tag",
+          "ResourceUpdateRejected",
+        );
+        assert.nestedPropertyVal(
+          missingSourceVersioning,
+          "cause.cause.code",
+          "InvalidRequest",
+        );
+        assert.isUndefined(sourceBeforeVersioning.Status);
+
+        const replicated = yield* reports.declare({
+          ReplicationConfiguration,
+          VersioningConfiguration,
+        });
+
+        const missingArchiveVersioning = yield* stacks
+          .apply(replicated)
+          .pipe(Effect.flip);
+
+        const sourceAfterRejection = yield* s3.getBucketVersioning(target);
+        const ownedAfterRejection = yield* ownedBucketNames(reports.stackName);
+
+        assert.nestedPropertyVal(
+          missingArchiveVersioning,
+          "cause.code",
+          "InvalidRequest",
+        );
+        assert.strictEqual(sourceAfterRejection.Status, "Enabled");
+        assert.deepStrictEqual(ownedAfterRejection, [Bucket]);
+
+        const changedRequest = yield* stacks
+          .apply(unversioned)
+          .pipe(Effect.flip);
+
+        assert.instanceOf(changedRequest, ResourceOperationInProgress);
+
+        const versionedArchive = yield* archive.declare({
+          VersioningConfiguration,
+        });
+
+        yield* stacks.apply(versionedArchive);
+
+        const applied = yield* stacks.apply(replicated);
+
+        const current = yield* s3.getBucketReplication(target).pipe(
+          Effect.retry({
+            schedule: Schedule.spaced("1 second"),
+            times: 10,
+            while: missing,
+          }),
+        );
+        const replication = current.ReplicationConfiguration;
+
+        assert.strictEqual(applied.outputs.BucketName, Bucket);
+        assert.strictEqual(replication?.Role, Role);
+        assert.strictEqual(
+          replication?.Rules[0]?.Destination.Bucket,
+          archiveArn,
+        );
+
+        yield* stacks.destroy(reports.empty);
+        yield* stacks.destroy(archive.empty);
+        yield* stacks.destroy(emptyRole);
+
+        yield* waitForBucketDeletion(target);
+        yield* waitForBucketDeletion({
+          Bucket: archiveBucket.outputs.BucketName,
+        });
+
+        const remainingReports = yield* ownedBucketNames(reports.stackName);
+        const remainingArchive = yield* ownedBucketNames(archive.stackName);
+
+        assert.isEmpty(remainingReports);
+        assert.isEmpty(remainingArchive);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.enableReplication"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+});
+
+describe("Stack apply for bucket tags", () => {
+  it.live(
+    "preserves an external cost tag when ABAC is enabled and later withdrawn",
+    () =>
+      Effect.gen(function* () {
+        const { stacks, empty, declare } = yield* reportStack("bucket-abac");
+        const s3 = yield* makeS3Client;
+        const environment = yield* AwsEnvironment;
+
+        const { account: AccountId } = yield* environment.resolve();
+        const daily = { Key: "Reports", Value: "daily" };
+        const initial = yield* declare({ Tags: [daily] });
+
+        const created = yield* stacks.apply(initial);
+
+        const { BucketName: Bucket, Arn: ResourceArn } = created.outputs;
+        const target = { Bucket };
+        const initialTagging = yield* s3.getBucketTagging(target);
+
+        assert.deepStrictEqual(initialTagging.TagSet, [daily]);
+
+        const costTag = { Key: "CostCenter", Value: "finance" };
+
+        yield* s3.putBucketTagging({
+          ...target,
+          Tagging: { TagSet: [daily, costTag] },
+        });
+
+        const weekly = { Key: "Reports", Value: "weekly" };
+        const withAbac = yield* declare({
+          AbacStatus: "Enabled",
+          Tags: [weekly],
+        });
+
+        yield* stacks.apply(withAbac);
+
+        const enabledAbac = yield* s3.getBucketAbac(target);
+        const enabledTagging = yield* readBucketControlTags({
+          AccountId,
+          ResourceArn,
+        });
+        const enabledTags = [...(enabledTagging.Tags ?? [])];
+
+        assert.strictEqual(enabledAbac.AbacStatus?.Status, "Enabled");
+        assert.sameDeepMembers(enabledTags, [weekly, costTag]);
+
+        const withoutAbac = yield* declare({});
+
+        yield* stacks.apply(withoutAbac);
+
+        const disabledAbac = yield* s3.getBucketAbac(target);
+        const remainingTagging = yield* s3.getBucketTagging(target);
+
+        assert.strictEqual(disabledAbac.AbacStatus?.Status, "Disabled");
+        assert.deepStrictEqual(remainingTagging.TagSet, [costTag]);
+
+        yield* stacks.destroy(empty);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.reconcileTags"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "keeps ABAC disabled when a tag is invalid for S3 Control",
+    () =>
+      Effect.gen(function* () {
+        const { stacks, declare, empty } = yield* reportStack("invalid-abac");
+        const s3 = yield* makeS3Client;
+
+        const daily = { Key: "Reports", Value: "daily" };
+        const base = yield* declare({ Tags: [daily] });
+
+        const created = yield* stacks.apply(base);
+
+        const target = { Bucket: created.outputs.BucketName };
+        const invalidEnable = yield* declare({
+          AbacStatus: "Enabled",
+          Tags: [{ Key: "Reports", Value: "daily!" }],
+        });
+
+        const rejected = yield* stacks.apply(invalidEnable).pipe(Effect.flip);
+
+        const abacAfterRejection = yield* s3.getBucketAbac(target);
+        const taggingAfterRejection = yield* s3.getBucketTagging(target);
+
+        assert.nestedPropertyVal(
+          rejected,
+          "cause._tag",
+          "ResourceUpdateRejected",
+        );
+        assert.strictEqual(abacAfterRejection.AbacStatus?.Status, "Disabled");
+        assert.deepStrictEqual(taggingAfterRejection.TagSet, [daily]);
+
+        yield* stacks.destroy(empty);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.rejectAbacEnablement"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+
+  it.live(
+    "accepts a corrected tag after rejecting an update to an ABAC-enabled bucket",
+    () =>
+      Effect.gen(function* () {
+        const { stacks, declare, empty } =
+          yield* reportStack("bucket-tag-retry");
+        const s3 = yield* makeS3Client;
+        const environment = yield* AwsEnvironment;
+
+        const { account: AccountId } = yield* environment.resolve();
+        const daily = { Key: "Reports", Value: "daily" };
+        const base = yield* declare({ Tags: [daily] });
+
+        const created = yield* stacks.apply(base);
+
+        const { BucketName: Bucket, Arn: ResourceArn } = created.outputs;
+        const target = { Bucket };
+
+        yield* s3.putBucketAbac({
+          ...target,
+          AbacStatus: { Status: "Enabled" },
+          ChecksumAlgorithm: "SHA256",
+        });
+
+        yield* s3.getBucketAbac(target).pipe(
+          Effect.repeat({
+            until: ({ AbacStatus }) => AbacStatus?.Status === "Enabled",
+            schedule: Schedule.spaced("1 second"),
+          }),
+          Effect.timeout("20 seconds"),
+        );
+
+        const VersioningConfiguration = { Status: "Enabled" } as const;
+        const invalidUpdate = yield* declare({
+          Tags: [{ Key: "Reports", Value: "daily!" }],
+          VersioningConfiguration,
+        });
+
+        const rejected = yield* stacks.apply(invalidUpdate).pipe(Effect.flip);
+
+        const versioningAfterRejection = yield* s3.getBucketVersioning(target);
+        const taggingAfterRejection = yield* readBucketControlTags({
+          AccountId,
+          ResourceArn,
+        });
+
+        assert.nestedPropertyVal(
+          rejected,
+          "cause._tag",
+          "ResourceUpdateRejected",
+        );
+        assert.isUndefined(versioningAfterRejection.Status);
+        assert.deepStrictEqual(taggingAfterRejection.Tags, [daily]);
+
+        const weekly = { Key: "Reports", Value: "weekly" };
+        const corrected = yield* declare({
+          Tags: [weekly],
+          VersioningConfiguration,
+        });
+
+        const applied = yield* stacks.apply(corrected);
+
+        const versioningAfterApply = yield* s3.getBucketVersioning(target);
+        const taggingAfterApply = yield* readBucketControlTags({
+          AccountId,
+          ResourceArn,
+        });
+
+        assert.strictEqual(applied.outputs.BucketName, Bucket);
+        assert.strictEqual(versioningAfterApply.Status, "Enabled");
+        assert.deepStrictEqual(taggingAfterApply.Tags, [weekly]);
+
+        yield* stacks.destroy(empty);
+
+        yield* waitForBucketDeletion(target);
+      }).pipe(
+        Effect.scoped,
+        Effect.withSpan("S3BucketIntegration.retryInvalidAbacTags"),
+        Effect.provide(integrationLayer),
+      ),
+    180_000,
+  );
+});

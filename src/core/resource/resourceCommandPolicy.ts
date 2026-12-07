@@ -56,7 +56,7 @@ export const ResourceCommandCreation = Context.Reference<
  */
 export const ResourceCommandProgress = Context.Reference(
   "nomoss/core/resource/resourceCommandPolicy/progress",
-  { defaultValue: () => (_message: string) => Effect.succeed<boolean>(false) },
+  { defaultValue: () => (_message: string) => Effect.succeed(false) },
 );
 
 /**

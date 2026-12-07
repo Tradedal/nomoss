@@ -45,18 +45,21 @@ export class S3BucketSettings extends Context.Service<S3BucketSettings>()(
       ) {
         const { Bucket, ExpectedBucketOwner } = target;
 
-        const setting = <K extends keyof AWSBucketRequest, A>(
+        const setting = <
+          K extends keyof AWSBucketRequest,
+          Request extends Schema.Constraint,
+        >(
           key: K,
-          prepare: (
-            value: NonNullable<AWSBucketRequest[K]>,
-          ) => Effect.Effect<A, Schema.SchemaError>,
+          schema: Request,
+          request: (value: NonNullable<AWSBucketRequest[K]>) => unknown,
         ) => {
           const changed = !Equal.equals(desired[key], previous[key]);
           const value = Option.fromUndefinedOr(desired[key]);
+          const decode = Schema.decodeUnknownEffect(Schema.toType(schema));
 
           return value.pipe(
             Option.filter(() => changed),
-            Option.map(prepare),
+            Option.map((value) => decode(request(value))),
             Effect.transposeOption,
             Effect.map((request) => ({
               request,
@@ -65,48 +68,46 @@ export class S3BucketSettings extends Context.Service<S3BucketSettings>()(
           );
         };
 
-        return yield* Effect.all({
+        const settings = yield* Effect.all({
           AccelerateConfiguration: setting(
             "AccelerateConfiguration",
-            ({ AccelerationStatus: Status }) =>
-              Schema.decodeUnknownEffect(
-                Schema.toType(S3.PutBucketAccelerateConfigurationRequest),
-              )({
-                Bucket,
-                ExpectedBucketOwner,
-                AccelerateConfiguration: { Status },
-              }),
+            S3.PutBucketAccelerateConfigurationRequest,
+            ({ AccelerationStatus: Status }) => ({
+              Bucket,
+              ExpectedBucketOwner,
+              AccelerateConfiguration: { Status },
+            }),
           ),
 
           BucketEncryption: setting(
             "BucketEncryption",
-            ({ ServerSideEncryptionConfiguration }) =>
-              Schema.decodeUnknownEffect(
-                Schema.toType(S3.PutBucketEncryptionRequest),
-              )({
-                Bucket,
-                ExpectedBucketOwner,
-                ChecksumAlgorithm: checksumAlgorithm,
-                ServerSideEncryptionConfiguration: {
-                  Rules: ServerSideEncryptionConfiguration.map(
-                    ({
+            S3.PutBucketEncryptionRequest,
+            ({ ServerSideEncryptionConfiguration }) => ({
+              Bucket,
+              ExpectedBucketOwner,
+              ChecksumAlgorithm: checksumAlgorithm,
+              ServerSideEncryptionConfiguration: {
+                Rules: ServerSideEncryptionConfiguration.map(
+                  ({
+                    BucketKeyEnabled,
+                    ServerSideEncryptionByDefault,
+                    BlockedEncryptionTypes,
+                  }) =>
+                    defined({
                       BucketKeyEnabled,
-                      ServerSideEncryptionByDefault,
+                      ApplyServerSideEncryptionByDefault:
+                        ServerSideEncryptionByDefault,
                       BlockedEncryptionTypes,
-                    }) =>
-                      defined({
-                        BucketKeyEnabled,
-                        ApplyServerSideEncryptionByDefault:
-                          ServerSideEncryptionByDefault,
-                        BlockedEncryptionTypes,
-                      }),
-                  ),
-                },
-              }),
+                    }),
+                ),
+              },
+            }),
           ),
 
-          CorsConfiguration: setting("CorsConfiguration", ({ CorsRules }) =>
-            Schema.decodeUnknownEffect(Schema.toType(S3.PutBucketCorsRequest))({
+          CorsConfiguration: setting(
+            "CorsConfiguration",
+            S3.PutBucketCorsRequest,
+            ({ CorsRules }) => ({
               Bucket,
               ExpectedBucketOwner,
               ChecksumAlgorithm: checksumAlgorithm,
@@ -135,257 +136,253 @@ export class S3BucketSettings extends Context.Service<S3BucketSettings>()(
 
           LoggingConfiguration: setting(
             "LoggingConfiguration",
-            ({ DestinationBucketName, LogFilePrefix, TargetObjectKeyFormat }) =>
-              Schema.decodeUnknownEffect(
-                Schema.toType(S3.PutBucketLoggingRequest),
-              )({
-                Bucket,
-                ExpectedBucketOwner,
-                ChecksumAlgorithm: checksumAlgorithm,
-                BucketLoggingStatus: {
-                  LoggingEnabled: defined({
-                    TargetBucket: DestinationBucketName ?? target.Bucket,
-                    TargetPrefix: LogFilePrefix ?? "",
-                    TargetObjectKeyFormat,
-                  }),
-                },
-              }),
+            S3.PutBucketLoggingRequest,
+            ({
+              DestinationBucketName,
+              LogFilePrefix,
+              TargetObjectKeyFormat,
+            }) => ({
+              Bucket,
+              ExpectedBucketOwner,
+              ChecksumAlgorithm: checksumAlgorithm,
+              BucketLoggingStatus: {
+                LoggingEnabled: defined({
+                  TargetBucket: DestinationBucketName ?? target.Bucket,
+                  TargetPrefix: LogFilePrefix ?? "",
+                  TargetObjectKeyFormat,
+                }),
+              },
+            }),
           ),
 
           NotificationConfiguration: setting(
             "NotificationConfiguration",
+            S3.PutBucketNotificationConfigurationRequest,
             ({
               EventBridgeConfiguration,
               LambdaConfigurations,
               QueueConfigurations,
               TopicConfigurations,
-            }) =>
-              Schema.decodeUnknownEffect(
-                Schema.toType(S3.PutBucketNotificationConfigurationRequest),
-              )({
-                Bucket,
-                ExpectedBucketOwner,
-                NotificationConfiguration: defined({
-                  EventBridgeConfiguration: Option.liftPredicate(
-                    EventBridgeConfiguration?.EventBridgeEnabled,
-                    (enabled) => enabled === true,
-                  ).pipe(
-                    Option.map(() => ({})),
-                    Option.getOrUndefined,
-                  ),
-                  LambdaFunctionConfigurations: LambdaConfigurations?.map(
-                    ({ Function: LambdaFunctionArn, Event, Filter }) =>
-                      defined({
-                        LambdaFunctionArn,
-                        Events: [Event],
-                        Filter: notification(Filter),
-                      }),
-                  ),
-                  QueueConfigurations: QueueConfigurations?.map(
-                    ({ Queue: QueueArn, Event, Filter }) =>
-                      defined({
-                        QueueArn,
-                        Events: [Event],
-                        Filter: notification(Filter),
-                      }),
-                  ),
-                  TopicConfigurations: TopicConfigurations?.map(
-                    ({ Topic: TopicArn, Event, Filter }) =>
-                      defined({
-                        TopicArn,
-                        Events: [Event],
-                        Filter: notification(Filter),
-                      }),
-                  ),
-                }),
+            }) => ({
+              Bucket,
+              ExpectedBucketOwner,
+              NotificationConfiguration: defined({
+                EventBridgeConfiguration: Option.liftPredicate(
+                  EventBridgeConfiguration?.EventBridgeEnabled,
+                  (enabled) => enabled === true,
+                ).pipe(
+                  Option.map(() => ({})),
+                  Option.getOrUndefined,
+                ),
+                LambdaFunctionConfigurations: LambdaConfigurations?.map(
+                  ({ Function: LambdaFunctionArn, Event, Filter }) =>
+                    defined({
+                      LambdaFunctionArn,
+                      Events: [Event],
+                      Filter: notification(Filter),
+                    }),
+                ),
+                QueueConfigurations: QueueConfigurations?.map(
+                  ({ Queue: QueueArn, Event, Filter }) =>
+                    defined({
+                      QueueArn,
+                      Events: [Event],
+                      Filter: notification(Filter),
+                    }),
+                ),
+                TopicConfigurations: TopicConfigurations?.map(
+                  ({ Topic: TopicArn, Event, Filter }) =>
+                    defined({
+                      TopicArn,
+                      Events: [Event],
+                      Filter: notification(Filter),
+                    }),
+                ),
               }),
+            }),
           ),
 
           ReplicationConfiguration: setting(
             "ReplicationConfiguration",
-            ({ Role, Rules }) =>
-              Schema.decodeUnknownEffect(
-                Schema.toType(S3.PutBucketReplicationRequest),
-              )({
-                Bucket,
-                ExpectedBucketOwner,
-                ChecksumAlgorithm: checksumAlgorithm,
-                ReplicationConfiguration: {
-                  Role,
-                  Rules: Rules.map((rule) =>
-                    defined({
-                      DeleteMarkerReplication: rule.DeleteMarkerReplication,
-                      Destination: rule.Destination,
-                      ID: rule.Id,
-                      Prefix: rule.Prefix,
-                      Priority: rule.Priority,
-                      SourceSelectionCriteria: rule.SourceSelectionCriteria,
-                      Status: rule.Status,
-                      Filter:
-                        rule.Filter &&
-                        defined({
-                          Prefix: rule.Filter.Prefix,
-                          Tag: rule.Filter.TagFilter,
-                          And:
-                            rule.Filter.And &&
-                            defined({
-                              Prefix: rule.Filter.And.Prefix,
-                              Tags: rule.Filter.And.TagFilters,
-                            }),
-                        }),
-                    }),
-                  ),
-                },
-              }),
+            S3.PutBucketReplicationRequest,
+            ({ Role, Rules }) => ({
+              Bucket,
+              ExpectedBucketOwner,
+              ChecksumAlgorithm: checksumAlgorithm,
+              ReplicationConfiguration: {
+                Role,
+                Rules: Rules.map((rule) =>
+                  defined({
+                    DeleteMarkerReplication: rule.DeleteMarkerReplication,
+                    Destination: rule.Destination,
+                    ID: rule.Id,
+                    Prefix: rule.Prefix,
+                    Priority: rule.Priority,
+                    SourceSelectionCriteria: rule.SourceSelectionCriteria,
+                    Status: rule.Status,
+                    Filter:
+                      rule.Filter &&
+                      defined({
+                        Prefix: rule.Filter.Prefix,
+                        Tag: rule.Filter.TagFilter,
+                        And:
+                          rule.Filter.And &&
+                          defined({
+                            Prefix: rule.Filter.And.Prefix,
+                            Tags: rule.Filter.And.TagFilters,
+                          }),
+                      }),
+                  }),
+                ),
+              },
+            }),
           ),
 
           WebsiteConfiguration: setting(
             "WebsiteConfiguration",
+            S3.PutBucketWebsiteRequest,
             ({
               ErrorDocument,
               IndexDocument,
               RedirectAllRequestsTo,
               RoutingRules,
-            }) =>
-              Schema.decodeUnknownEffect(
-                Schema.toType(S3.PutBucketWebsiteRequest),
-              )({
-                Bucket,
-                ExpectedBucketOwner,
-                ChecksumAlgorithm: checksumAlgorithm,
-                WebsiteConfiguration: defined({
-                  ErrorDocument: Option.fromUndefinedOr(ErrorDocument).pipe(
-                    Option.map((Key) => ({ Key })),
-                    Option.getOrUndefined,
-                  ),
-                  IndexDocument: Option.fromUndefinedOr(IndexDocument).pipe(
-                    Option.map((Suffix) => ({ Suffix })),
-                    Option.getOrUndefined,
-                  ),
-                  RedirectAllRequestsTo,
-                  RoutingRules: RoutingRules?.map(
-                    ({
-                      RedirectRule: Redirect,
-                      RoutingRuleCondition: Condition,
-                    }) => defined({ Redirect, Condition }),
-                  ),
-                }),
+            }) => ({
+              Bucket,
+              ExpectedBucketOwner,
+              ChecksumAlgorithm: checksumAlgorithm,
+              WebsiteConfiguration: defined({
+                ErrorDocument: Option.fromUndefinedOr(ErrorDocument).pipe(
+                  Option.map((Key) => ({ Key })),
+                  Option.getOrUndefined,
+                ),
+                IndexDocument: Option.fromUndefinedOr(IndexDocument).pipe(
+                  Option.map((Suffix) => ({ Suffix })),
+                  Option.getOrUndefined,
+                ),
+                RedirectAllRequestsTo,
+                RoutingRules: RoutingRules?.map(
+                  ({
+                    RedirectRule: Redirect,
+                    RoutingRuleCondition: Condition,
+                  }) => defined({ Redirect, Condition }),
+                ),
               }),
+            }),
           ),
         });
+
+        /**
+         * The prepared operation uses the native reset for each managed
+         * setting. S3 logging, for example, clears through an empty logging status;
+         * CORS clears through DeleteBucketCors.
+         *
+         * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (PutBucketLogging and DeleteBucketCors)
+         * @see ../../../../refs/effect/packages/effect/src/Effect.ts (when)
+         */
+        const apply = Effect.fn("S3BucketSettings.apply")(function* () {
+          yield* Option.match(settings.AccelerateConfiguration.request, {
+            onSome: s3.putBucketAccelerateConfiguration,
+            onNone: () =>
+              s3
+                .putBucketAccelerateConfiguration({
+                  Bucket,
+                  ExpectedBucketOwner,
+                  AccelerateConfiguration: { Status: "Suspended" },
+                })
+                .pipe(
+                  Effect.when(
+                    Effect.succeed(settings.AccelerateConfiguration.clear),
+                  ),
+                ),
+          });
+
+          yield* Option.match(settings.BucketEncryption.request, {
+            onSome: s3.putBucketEncryption,
+            onNone: () =>
+              s3
+                .deleteBucketEncryption(target)
+                .pipe(
+                  Effect.when(Effect.succeed(settings.BucketEncryption.clear)),
+                ),
+          });
+
+          yield* Option.match(settings.CorsConfiguration.request, {
+            onSome: s3.putBucketCors,
+            onNone: () =>
+              s3
+                .deleteBucketCors(target)
+                .pipe(
+                  Effect.when(Effect.succeed(settings.CorsConfiguration.clear)),
+                ),
+          });
+
+          yield* Option.match(settings.LoggingConfiguration.request, {
+            onSome: s3.putBucketLogging,
+            onNone: () =>
+              s3
+                .putBucketLogging({
+                  Bucket,
+                  ExpectedBucketOwner,
+                  ChecksumAlgorithm: checksumAlgorithm,
+                  BucketLoggingStatus: {},
+                })
+                .pipe(
+                  Effect.when(
+                    Effect.succeed(settings.LoggingConfiguration.clear),
+                  ),
+                ),
+          });
+
+          yield* Option.match(settings.NotificationConfiguration.request, {
+            onSome: s3.putBucketNotificationConfiguration,
+            onNone: () =>
+              s3
+                .putBucketNotificationConfiguration({
+                  Bucket,
+                  ExpectedBucketOwner,
+                  NotificationConfiguration: {},
+                })
+                .pipe(
+                  Effect.when(
+                    Effect.succeed(settings.NotificationConfiguration.clear),
+                  ),
+                ),
+          });
+
+          yield* Option.match(settings.WebsiteConfiguration.request, {
+            onSome: s3.putBucketWebsite,
+            onNone: () =>
+              s3
+                .deleteBucketWebsite(target)
+                .pipe(
+                  Effect.when(
+                    Effect.succeed(settings.WebsiteConfiguration.clear),
+                  ),
+                ),
+          });
+        });
+
+        // AWS requires versioning before PUT and removal of replication
+        // before suspending versioning. The caller schedules these requests
+        // on the corresponding side of the versioning update.
+        // See refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json
+        // (PutBucketReplication and DeleteBucketReplication).
+        const putReplication = settings.ReplicationConfiguration.request.pipe(
+          Option.map(s3.putBucketReplication),
+          Effect.transposeOption,
+        );
+        const clearReplication = s3
+          .deleteBucketReplication(target)
+          .pipe(
+            Effect.when(
+              Effect.succeed(settings.ReplicationConfiguration.clear),
+            ),
+          );
+
+        return { apply: apply(), putReplication, clearReplication };
       });
 
-      type BucketSettings = Effect.Success<ReturnType<typeof prepare>>;
-
-      /**
-       * The apply service method uses the native reset for each managed
-       * setting. S3 logging, for example, clears through an empty logging status;
-       * CORS clears through DeleteBucketCors.
-       *
-       * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (PutBucketLogging and DeleteBucketCors)
-       * @see ../../../../refs/effect/packages/effect/src/Effect.ts (when)
-       */
-      const apply = Effect.fn("S3BucketSettings.apply")(function* (
-        target: BucketTarget,
-        settings: BucketSettings,
-      ) {
-        const { Bucket, ExpectedBucketOwner } = target;
-
-        yield* Option.match(settings.AccelerateConfiguration.request, {
-          onSome: s3.putBucketAccelerateConfiguration,
-          onNone: () =>
-            s3
-              .putBucketAccelerateConfiguration({
-                Bucket,
-                ExpectedBucketOwner,
-                AccelerateConfiguration: { Status: "Suspended" },
-              })
-              .pipe(
-                Effect.when(
-                  Effect.succeed(settings.AccelerateConfiguration.clear),
-                ),
-              ),
-        });
-
-        yield* Option.match(settings.BucketEncryption.request, {
-          onSome: s3.putBucketEncryption,
-          onNone: () =>
-            s3
-              .deleteBucketEncryption(target)
-              .pipe(
-                Effect.when(Effect.succeed(settings.BucketEncryption.clear)),
-              ),
-        });
-
-        yield* Option.match(settings.CorsConfiguration.request, {
-          onSome: s3.putBucketCors,
-          onNone: () =>
-            s3
-              .deleteBucketCors(target)
-              .pipe(
-                Effect.when(Effect.succeed(settings.CorsConfiguration.clear)),
-              ),
-        });
-
-        yield* Option.match(settings.LoggingConfiguration.request, {
-          onSome: s3.putBucketLogging,
-          onNone: () =>
-            s3
-              .putBucketLogging({
-                Bucket,
-                ExpectedBucketOwner,
-                ChecksumAlgorithm: checksumAlgorithm,
-                BucketLoggingStatus: {},
-              })
-              .pipe(
-                Effect.when(
-                  Effect.succeed(settings.LoggingConfiguration.clear),
-                ),
-              ),
-        });
-
-        yield* Option.match(settings.NotificationConfiguration.request, {
-          onSome: s3.putBucketNotificationConfiguration,
-          onNone: () =>
-            s3
-              .putBucketNotificationConfiguration({
-                Bucket,
-                ExpectedBucketOwner,
-                NotificationConfiguration: {},
-              })
-              .pipe(
-                Effect.when(
-                  Effect.succeed(settings.NotificationConfiguration.clear),
-                ),
-              ),
-        });
-
-        yield* Option.match(settings.ReplicationConfiguration.request, {
-          onSome: s3.putBucketReplication,
-          onNone: () =>
-            s3
-              .deleteBucketReplication(target)
-              .pipe(
-                Effect.when(
-                  Effect.succeed(settings.ReplicationConfiguration.clear),
-                ),
-              ),
-        });
-
-        yield* Option.match(settings.WebsiteConfiguration.request, {
-          onSome: s3.putBucketWebsite,
-          onNone: () =>
-            s3
-              .deleteBucketWebsite(target)
-              .pipe(
-                Effect.when(
-                  Effect.succeed(settings.WebsiteConfiguration.clear),
-                ),
-              ),
-        });
-      });
-
-      return { prepare, apply };
+      return { prepare };
     }),
   },
 ) {}

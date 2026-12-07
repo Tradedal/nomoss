@@ -79,7 +79,7 @@ When AWS preserves a setting omitted from an update, supply the reset value in t
 
 ### Resolve management by resource type
 
-The provider Layer supplies services shared across resource types. Import management definitions statically and index them by resource type. Initialize a definition when a stack command needs it, using the existing application scope. The stack must still manage a saved resource after its declaration disappears. If a definition is missing, report the unsupported command before the runtime sends a request for that resource.
+The provider Layer supplies services shared across resource types. The AWS provider uses a registry keyed by the type in each resource declaration. A command uses the saved type to select an entry after the declaration disappears. That entry imports its policy and schemas through literal module paths, and Effect initializes the policy in the application scope. If a definition is missing, report the unsupported command before sending an AWS request.
 
 A new resource must leave provider runtime composition unchanged. A provider-wide `Layer.mergeAll` of resource command Layers builds every registration at startup. A generated list has the same cost, even if the generator writes one list per service. Keep that pattern out of provider composition. See the [Effect Layer implementation](../../refs/effect/packages/effect/src/Layer.ts) for how `mergeAll` builds its inputs.
 

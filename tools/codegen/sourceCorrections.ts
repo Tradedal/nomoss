@@ -16,6 +16,7 @@ import { SourceCorrection } from "./correctionSchemas.js";
 const decodeArray = Schema.decodeUnknownEffect(Schema.Array(Schema.Json));
 const decodeObject = Schema.decodeUnknownEffect(Schema.JsonObject);
 
+// CLEANUP_Q [manual-effect-channels] Compose the selected document decoder and property lookup so Effect.fromOption retains the inferred failures.
 const readProperty = <A>(
   document: Effect.Effect<A, Schema.SchemaError>,
   get: (document: A) => Option.Option<Schema.Json>,

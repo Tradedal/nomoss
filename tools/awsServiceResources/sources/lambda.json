@@ -9,6 +9,7 @@
       "GetFunctionConfiguration",
       "UpdateFunctionConfiguration",
       "UpdateFunctionCode",
+      "PublishVersion",
       "DeleteFunction",
       "Invoke",
       "TagResource",

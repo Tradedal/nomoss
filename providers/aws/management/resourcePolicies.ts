@@ -1,106 +1,111 @@
-import { Effect, Layer, Record, Tuple } from "effect";
-import type {
-  ResourceCommand,
-  ResourceCommandResult,
-} from "nomoss/core/resource/lifecycle";
-import type { ResourceSchemaAnnotation } from "nomoss/core/resource/model";
-import type { ResourceCommandFailure } from "nomoss/core/resource/resourceCommandPolicy";
+import {
+  Context,
+  Data,
+  Duration,
+  Effect,
+  Layer,
+  LayerMap,
+  Option,
+  Record,
+} from "effect";
+import {
+  ResourceModel,
+  type ResourceSchemaAnnotation,
+} from "nomoss/core/resource/model";
+import { ResourceCommandPolicy } from "nomoss/core/resource/resourceCommandPolicy";
 import {
   providerCommandPolicyTag,
   ResourceCommandPolicyResolver,
   resourceCommandPolicy,
 } from "nomoss/providers/commands";
-import { AWSInternetGatewayResourceSchema } from "../generated/resources/ec2/internetgateway.js";
-import { AWSRouteResourceSchema } from "../generated/resources/ec2/route.js";
-import { AWSRouteTableResourceSchema } from "../generated/resources/ec2/routetable.js";
-import { AWSSubnetResourceSchema } from "../generated/resources/ec2/subnet.js";
-import { AWSSubnetRouteTableAssociationResourceSchema } from "../generated/resources/ec2/subnetroutetableassociation.js";
-import { AWSVPCResourceSchema } from "../generated/resources/ec2/vpc.js";
-import { AWSVPCGatewayAttachmentResourceSchema } from "../generated/resources/ec2/vpcgatewayattachment.js";
-import { AWSRoleResourceSchema } from "../generated/resources/iam/role.js";
-import { AWSFunctionResourceSchema } from "../generated/resources/lambda/function.js";
-import { AWSBucketResourceSchema } from "../generated/resources/s3/bucket.js";
-import { makeInternetGatewayManagement } from "./ec2/internetGateway.js";
-import { makeRouteManagement } from "./ec2/route.js";
-import { makeRouteTableManagement } from "./ec2/routeTable.js";
-import { makeSubnetManagement } from "./ec2/subnet.js";
-import { makeSubnetRouteTableAssociationManagement } from "./ec2/subnetRouteTableAssociation.js";
-import { makeVpcManagement } from "./ec2/vpc.js";
-import { makeVpcGatewayAttachmentManagement } from "./ec2/vpcGatewayAttachment.js";
-import { makeIamRoleManagement } from "./iam/role.js";
-import { makeLambdaFunctionManagement } from "./lambda/function.js";
-import { makeS3BucketManagement } from "./s3/bucket.js";
-import { s3BucketConfigurationLayer } from "./s3/bucketConfiguration.js";
+import { awsManagementCatalog } from "../generated/managementRegistry.js";
 
-const register = <
-  InitFailure extends ResourceCommandFailure,
-  Failure extends ResourceCommandFailure,
-  Services,
->(
-  schema: ResourceSchemaAnnotation,
-  make: Effect.Effect<
-    {
-      readonly execute: (
-        command: ResourceCommand,
-      ) => Effect.Effect<ResourceCommandResult, Failure>;
-    },
-    InitFailure,
-    Services
-  >,
-) =>
-  Tuple.make(
-    providerCommandPolicyTag(schema).key,
-    make.pipe(Effect.map(({ execute }) => resourceCommandPolicy(execute))),
-  );
+type AwsManagementEntry =
+  (typeof awsManagementCatalog)[keyof typeof awsManagementCatalog];
 
-const definitions = [
-  register(AWSRoleResourceSchema, makeIamRoleManagement),
-  register(AWSFunctionResourceSchema, makeLambdaFunctionManagement),
-  register(
-    AWSBucketResourceSchema,
-    makeS3BucketManagement.pipe(Effect.provide(s3BucketConfigurationLayer)),
-  ),
-  register(AWSVPCResourceSchema, makeVpcManagement),
-  register(AWSSubnetResourceSchema, makeSubnetManagement),
-  register(AWSInternetGatewayResourceSchema, makeInternetGatewayManagement),
-  register(
-    AWSVPCGatewayAttachmentResourceSchema,
-    makeVpcGatewayAttachmentManagement,
-  ),
-  register(AWSRouteResourceSchema, makeRouteManagement),
-  register(AWSRouteTableResourceSchema, makeRouteTableManagement),
-  register(
-    AWSSubnetRouteTableAssociationResourceSchema,
-    makeSubnetRouteTableAssociationManagement,
-  ),
-];
+class AwsPolicyModuleLoadFailed extends Data.TaggedError(
+  "AwsPolicyModuleLoadFailed",
+)<{
+  readonly resourceType: AwsManagementEntry["resourceType"];
+  readonly cause: unknown;
+}> {
+  override get message() {
+    const { service, resource } = this.resourceType;
+
+    return `Cannot load the AWS command policy for ${service}:${resource}: ${String(this.cause)}`;
+  }
+}
 
 /**
- * The awsResourcePoliciesLayer Layer uses the type on a saved node to find
- * its policy after the declaration is gone. The first command for that type
- * initializes its policy with the application's existing services.
+ * The awsResourcePolicyResolverLayer function lets a stack manage a saved
+ * resource after its declaration disappears. The first command for a type
+ * imports and initializes its policy for the application scope. A missing
+ * entry or a failed import stops the command before it contacts AWS.
  *
  * @see ../../../docs/development/effect-native-development.md (Resolve management by resource type)
- * @see ../../../refs/effect/packages/effect/src/Effect.ts (cached and provideContext)
+ * @see ../../../refs/effect/packages/effect/src/LayerMap.ts (make and contextEffect)
+ * @see ../../../refs/effect/packages/effect/src/Layer.ts (unwrap)
  */
-export const awsResourcePoliciesLayer = Layer.effect(
-  ResourceCommandPolicyResolver,
-  Effect.gen(function* () {
-    const context =
-      yield* Effect.context<Effect.Services<(typeof definitions)[number][1]>>();
-    const policies = yield* Effect.forEach(definitions, ([type, make]) =>
-      make.pipe(
-        Effect.provideContext(context),
-        Effect.cached,
-        Effect.map((policy) => Tuple.make(type, policy)),
-      ),
-    ).pipe(Effect.map(Record.fromEntries));
+const awsResourcePolicyResolverLayer = (
+  catalog: Readonly<Record<string, AwsManagementEntry>>,
+) =>
+  Layer.effect(
+    ResourceCommandPolicyResolver,
+    Effect.gen(function* () {
+      const policies = yield* LayerMap.make(
+        ({ resourceType, load }: AwsManagementEntry) =>
+          Layer.unwrap(
+            Effect.tryPromise({
+              try: (): Promise<Awaited<ReturnType<typeof load>>> => load(),
+              catch: (cause) =>
+                new AwsPolicyModuleLoadFailed({ resourceType, cause }),
+            }).pipe(
+              Effect.withSpan("AwsResourcePolicies.load", {
+                attributes: {
+                  "nomoss.resource.provider": resourceType.provider,
+                  "nomoss.resource.service": resourceType.service,
+                  "nomoss.resource.type": resourceType.resource,
+                },
+              }),
+              Effect.map(({ schema, outputsSchema, policy }) =>
+                Layer.effect(
+                  ResourceCommandPolicy,
+                  Effect.gen(function* () {
+                    const { execute } = yield* policy;
+                    const model = yield* ResourceModel;
 
-    const resolve = (schema: ResourceSchemaAnnotation) =>
-      Record.get(policies, providerCommandPolicyTag(schema).key).pipe(
-        Effect.transposeOption,
+                    yield* model.registerOutputsSchema(schema, outputsSchema);
+
+                    return resourceCommandPolicy(execute);
+                  }),
+                ).pipe(Layer.provide([policy.layer])),
+              ),
+            ),
+          ),
+        { idleTimeToLive: Duration.infinity },
       );
 
-    return { resolve };
-  }),
-);
+      const resolve = (schema: ResourceSchemaAnnotation) =>
+        Record.get(catalog, providerCommandPolicyTag(schema).key).pipe(
+          Option.map((entry) =>
+            policies
+              .contextEffect(entry)
+              .pipe(
+                Effect.scoped,
+                Effect.map(Context.get(ResourceCommandPolicy)),
+              ),
+          ),
+          Effect.transposeOption,
+        );
+
+      return { resolve };
+    }),
+  );
+
+/**
+ * The AWS provider can make a policy available to every stack because the
+ * generated catalog pairs the policy with the resource declaration its own
+ * module imports. Adding a resource policy requires no change to the runtime.
+ */
+export const awsResourcePoliciesLayer =
+  awsResourcePolicyResolverLayer(awsManagementCatalog);

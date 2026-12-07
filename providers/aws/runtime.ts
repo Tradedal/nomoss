@@ -1,13 +1,9 @@
-import { awsClientLayer } from "@nomoss/aws";
 import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
 import { Layer } from "effect";
-import { Digest } from "effect/crypto";
-import { resourceModelLayer } from "nomoss/core/resource/model";
-import { resourceStabilizationLayer } from "nomoss/core/resource/resourceStabilization";
 import { resourceStackRuntimeLayer } from "nomoss/core/runtime/stackRuntimeLayer";
 import { providerResourceCommandPolicyLayerLive } from "nomoss/providers/commands";
-import { AwsEnvironment } from "./awsEnvironment.js";
 import { awsResourcePoliciesLayer } from "./management/resourcePolicies.js";
+import { awsResourceLifecycleLayer } from "./stack.js";
 
 export { AwsClientConfig, AwsRegion } from "@nomoss/aws/config";
 export { awsClientConfigLayer } from "@nomoss/aws/credentials";
@@ -16,15 +12,8 @@ export {
   type AwsResolvedEnvironment,
 } from "./awsEnvironment.js";
 
-const awsResourceServices = Layer.mergeAll(
-  AwsEnvironment.layer,
-  Digest.layerWebCrypto,
-  resourceModelLayer,
-  resourceStabilizationLayer,
-).pipe(Layer.provideMerge(awsClientLayer));
-
 export const awsServiceResourceCommandLayer = awsResourcePoliciesLayer.pipe(
-  Layer.provideMerge(awsResourceServices),
+  Layer.provideMerge(awsResourceLifecycleLayer),
 );
 
 export const AwsProviderLive = providerResourceCommandPolicyLayerLive.pipe(

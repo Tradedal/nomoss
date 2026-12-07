@@ -105,7 +105,14 @@
     "./node_modules/@tradedal/linteffect/rules/no-string-sentinel-return.grit",
     "./node_modules/@tradedal/linteffect/rules/no-string-sentinel-const.grit",
     "./node_modules/@tradedal/linteffect/rules/no-manual-effect-channels.grit",
-    "./node_modules/@tradedal/linteffect/rules/prevent-dynamic-imports.grit",
+    {
+      "path": "./node_modules/@tradedal/linteffect/rules/prevent-dynamic-imports.grit",
+      "includes": [
+        "**",
+        "!providers/aws/generated/managementRegistry.ts",
+        "!tools/generated/managementRegistry.ts"
+      ]
+    },
     "./node_modules/@tradedal/linteffect/rules/no-empty-vanilla-extract-style.grit",
     "./node_modules/@tradedal/linteffect/rules/no-vanilla-extract-export-alias.grit"
   ]

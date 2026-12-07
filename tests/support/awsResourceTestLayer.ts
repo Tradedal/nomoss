@@ -1,0 +1,144 @@
+import { NodeServices } from "@effect/platform-node";
+import {
+  AwsCredentials,
+  AwsRegion,
+  awsClientConfigLayerFromProvider,
+  awsCredentialProviderLayer,
+} from "@nomoss/aws/config";
+import { AwsRegionName } from "@nomoss/aws/model";
+import { Context, Effect, Layer, Match, Option, Schema } from "effect";
+import { Digest, SecureRandom } from "effect/crypto";
+import { HttpClient, HttpClientResponse } from "effect/http";
+import { KeyValueStore } from "effect/persistence";
+import { awsNativeStackLayer } from "../../providers/aws/runtime.js";
+import { resourceStackOperationsLayer } from "../../src/core/stack/resourceStackOperations.js";
+import { StateSecretServiceDefaultLayer } from "../../src/core/state/stateSecretService.js";
+import { makeAwsEc2ResponseFixture } from "./awsEc2ResponseFixture.js";
+import { makeAwsLambdaResponseFixture } from "./awsLambdaResponseFixture.js";
+
+const region = AwsRegionName.make("us-east-1");
+const ec2Origin = `https://ec2.${region}.amazonaws.com`;
+const lambdaOrigin = `https://lambda.${region}.amazonaws.com`;
+
+/**
+ * Fixture requests use the generated client's method and resource identity.
+ * Requests outside the configured scenarios fail the test before the stack
+ * can interpret them as provider rejections.
+ *
+ * @see ../../refs/effect/packages/effect/src/http/HttpClient.ts (make)
+ * @see ../../refs/aws-api-models/models/lambda/service/2015-03-31/lambda-2015-03-31.json (GetFunctionConfiguration and ResourceNotFoundException)
+ */
+export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
+  "nomoss/tests/support/awsResourceTestLayer/AwsResponseFixture",
+  {
+    make: Effect.gen(function* () {
+      const ec2 = yield* makeAwsEc2ResponseFixture;
+      const lambda = yield* makeAwsLambdaResponseFixture(region);
+
+      const sendEc2Query = Effect.fnUntraced(function* (
+        body: Uint8Array,
+        requestLine: string,
+      ) {
+        const form = new URLSearchParams(new TextDecoder().decode(body));
+
+        const response = yield* ec2.request(form);
+
+        return yield* Option.match(Option.fromUndefinedOr(response), {
+          onSome: Effect.succeed,
+          onNone: () =>
+            Effect.die(
+              new Error(
+                `Unexpected AWS fixture request: ${requestLine} (${form.toString()})`,
+              ),
+            ),
+        });
+      });
+
+      const http = HttpClient.make((request, url) => {
+        const requestLine = `${request.method} ${url.href}`;
+
+        const ec2Query =
+          url.origin === ec2Origin &&
+          url.pathname === "/" &&
+          !url.search &&
+          request.method === "POST";
+
+        return Match.value({
+          ec2Query,
+          origin: url.origin,
+          body: request.body,
+        }).pipe(
+          Match.when(
+            { ec2Query: true, body: { _tag: "Uint8Array" } },
+            ({ body }) => sendEc2Query(body.body, requestLine),
+          ),
+          Match.when({ origin: lambdaOrigin }, () =>
+            lambda.respond(request, url),
+          ),
+          Match.orElse(() =>
+            Effect.die(
+              new Error(`Unexpected AWS fixture request: ${requestLine}`),
+            ),
+          ),
+          Effect.map((response) =>
+            HttpClientResponse.fromWeb(request, response),
+          ),
+        );
+      });
+
+      return {
+        http,
+        setLambdaConfiguration: lambda.setConfiguration,
+        rejectNextLambdaTagWrite: lambda.rejectNextTagWrite,
+        rejectSubnetCidr: ec2.rejectSubnetCidr,
+      };
+    }),
+  },
+) {}
+
+const awsResourceTestDependencies = Layer.mergeAll(
+  Layer.effect(HttpClient.HttpClient)(
+    Effect.map(AwsResponseFixture, ({ http }) => http),
+  ).pipe(
+    Layer.provideMerge(
+      Layer.effect(AwsResponseFixture, AwsResponseFixture.make),
+    ),
+    Layer.provide(Digest.layerWebCrypto),
+  ),
+  awsClientConfigLayerFromProvider.pipe(
+    Layer.provide([
+      awsCredentialProviderLayer(() =>
+        Effect.succeed(
+          Schema.decodeSync(AwsCredentials)({
+            accessKeyId: "AKIDFIXTURE",
+            secretAccessKey: "fixture-only",
+          }),
+        ),
+      ),
+      Layer.succeed(AwsRegion, Option.some(region)),
+    ]),
+  ),
+  KeyValueStore.layerMemory,
+  StateSecretServiceDefaultLayer,
+  NodeServices.layer,
+  SecureRandom.layerWebCrypto,
+);
+
+/**
+ * The awsResourceTestLayer Layer lets a test use the production AWS policy
+ * resolver with fixture responses and fresh stack state.
+ *
+ * @see ../../refs/effect/packages/effect/src/Layer.ts (provideMerge)
+ */
+export const awsResourceTestLayer = resourceStackOperationsLayer.pipe(
+  Layer.provideMerge(awsNativeStackLayer),
+  Layer.provideMerge(awsResourceTestDependencies),
+);
+
+/**
+ * The awsLambdaResourceTestLayer Layer lets a test seed Function responses
+ * and verify what the stack retains through the production Lambda policy.
+ *
+ * @see ../../refs/effect/packages/effect/src/Layer.ts (provideMerge)
+ */
+export const awsLambdaResourceTestLayer = awsResourceTestLayer;

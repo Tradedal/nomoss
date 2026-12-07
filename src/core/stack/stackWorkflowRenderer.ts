@@ -341,6 +341,7 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
        * @see ../../../node_modules/effect/src/Stream.ts (tap)
        * @see ../../../node_modules/effect/src/Effect.ts (scoped and timed)
        */
+      // CLEANUP_Q [manual-effect-channels] Compose the scoped writer with the command's inferred Effect before timing the run.
       const watchProgress = Effect.fn("StackWorkflowRenderer.watchProgress")(
         function* <A extends ResourceApplyResult | ResourceDestroyResult, E, R>(
           stackName: string,

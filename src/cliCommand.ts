@@ -46,22 +46,18 @@ const dependencies = Command.make("dependencies", {}, renderDependencies).pipe(
   Command.withDescription("Show which resources depend on each other"),
 );
 
-const renderCreate = <Output, E, R>(
-  preparation: Effect.Effect<ResourceApplicationPreparation<Output>, E, R>,
+const renderCreate = Effect.fn("NomossCli.create")(function* <Output>(
+  prepared: ResourceApplicationPreparation<Output>,
   renderOutputs?: (outputs: Output) => Effect.Effect<void>,
-) =>
-  Effect.fn("NomossCli.create")(function* () {
-    const operations = yield* ResourceStackOperations;
-    const prepared = yield* preparation;
-    const { outputs } = yield* operations.renderCreate(prepared);
+) {
+  const operations = yield* ResourceStackOperations;
+  const { outputs } = yield* operations.renderCreate(prepared);
 
-    yield* renderOutputs?.(outputs) ?? Effect.void;
-  });
+  yield* renderOutputs?.(outputs) ?? Effect.void;
+});
 
-const create = Command.make(
-  "create",
-  {},
-  renderCreate(ResourceStackDefinition),
+const create = Command.make("create", {}, () =>
+  ResourceStackDefinition.use((prepared) => renderCreate(prepared)),
 ).pipe(Command.withDescription("Deploy a stack with no applied resources"));
 
 const renderUpdate = Effect.fn("NomossCli.update")(function* ({
@@ -190,9 +186,12 @@ export const withStackCommands = <Output, Error, Requirements>(stack: {
   return Command.withSubcommands([
     Command.provideEffect(diff, ResourceStackDefinition, prepare),
     Command.provideEffect(dependencies, ResourceStackDefinition, prepare),
-    Command.withHandler(
-      create,
-      renderCreate(prepare, stack.renderCreateOutputs),
+    Command.withHandler(create, () =>
+      prepare.pipe(
+        Effect.flatMap((prepared) =>
+          renderCreate(prepared, stack.renderCreateOutputs),
+        ),
+      ),
     ),
     Command.provideEffect(update, ResourceStackDefinition, prepare),
     Command.provideEffect(reconcile, ResourceStackDefinition, prepare),

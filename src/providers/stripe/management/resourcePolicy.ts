@@ -11,6 +11,7 @@ import {
   Record,
   Schema,
   String as Str,
+  Stream,
   Struct,
   Tuple,
 } from "effect";
@@ -114,6 +115,7 @@ export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>(
     make: Effect.gen(function* () {
       const client = yield* StripeClient;
       const model = yield* ResourceModel;
+      const resourceLifecycle = yield* ResourceLifecycle;
       const requests = yield* ResourceRequest;
       const random = yield* SecureRandom.SecureRandom;
 
@@ -500,7 +502,7 @@ export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>(
         const readOperation = definition.operations.read;
         const parameters = stripeConfirmationReadParameters(readOperation.name);
 
-        const lifecycle = yield* ResourceLifecycle.make(
+        const lifecycle = resourceLifecycle.forResource(
           {
             identity: definition.outputsSchema,
             lookup: (_, node) =>
@@ -520,15 +522,23 @@ export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>(
           "30 seconds",
         );
 
-        const create = lifecycle.create(
-          (node) =>
+        const create = Effect.fn("StripeResourcePolicy.create")(function* ({
+          node,
+        }: {
+          readonly node: ResourceNode;
+        }) {
+          const { observed } = yield* lifecycle.create(
+            node,
             submitCreate(definition, node).pipe(
               Effect.flatMap(
                 Schema.decodeUnknownEffect(stripeLifecycleCheckpoint),
               ),
             ),
-          { checkpoint: stripeLifecycleCheckpoint },
-        );
+            { checkpoint: stripeLifecycleCheckpoint },
+          );
+
+          return lifecycle.created(observed);
+        });
 
         const update = Effect.fnUntraced(function* (action: ResourceUpdate) {
           const { node, current } = action;
@@ -603,16 +613,20 @@ export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>(
           );
           yield* model.withObservedOutputs(current, outputs);
 
-          return yield* lifecycle.confirmUpdate(
+          const observations = yield* lifecycle.observeUpdate(
             node,
             current.outputs,
-            (state) => {
-              const observed = state[stripeObservationField] ?? {};
+          );
+
+          return yield* observations.pipe(
+            Stream.filter(({ outputs }) => {
+              const observed = outputs[stripeObservationField] ?? {};
               return (
                 confirmsProperties(observed) &&
                 stripeMetadataMatches(requested.metadata, observed.metadata)
               );
-            },
+            }),
+            lifecycle.confirmUpdate,
           );
         });
 
@@ -633,7 +647,7 @@ export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>(
                   definition.removalValues,
                   definition.identify(identity),
                 ),
-              ),
+              ).pipe(Effect.asVoid),
             (state) =>
               stripeRetirementConfirmed(
                 operation.name,
@@ -678,6 +692,9 @@ const stripeResourcePolicyLayer = Layer.effect(
   Layer.provide([
     resourceModelLayer,
     resourceRequestLayer,
+    ResourceLifecycle.layer.pipe(
+      Layer.provide([resourceModelLayer, resourceStabilizationLayer]),
+    ),
     SecureRandom.layerWebCrypto,
   ]),
 );
@@ -741,10 +758,4 @@ export const stripeResourcePoliciesLayer = (
 
       return Context.mergeAll(...registrations);
     }),
-  ).pipe(
-    Layer.provide([
-      stripeResourcePolicyLayer,
-      resourceStabilizationLayer,
-      resourceModelLayer,
-    ]),
-  );
+  ).pipe(Layer.provide(stripeResourcePolicyLayer));

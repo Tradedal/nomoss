@@ -114,7 +114,7 @@ Follow the [resource management development guide](docs/development/effect-nativ
 
 ## Effect primitives
 
-Use static imports in source and generated code.
+Use static imports in source and generated code. The generated AWS management registry may use dynamic imports with literal module paths for policies and their schemas so a stack imports only the definitions its commands need.
 
 Locate and use the full set of Effect constructs applicable to the service being implemented. Read the relevant Effect source in `node_modules/effect/src`. Use the Effect patterns established in this repository. Treat code that reimplements an Effect capability as a foundation defect and replace it with the corresponding Effect construct.
 
