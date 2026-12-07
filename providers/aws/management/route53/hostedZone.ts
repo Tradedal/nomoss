@@ -1,8 +1,9 @@
-import { AwsServiceError } from "@nomoss/aws/model";
+import { AwsAccountId, AwsServiceError } from "@nomoss/aws/model";
 import { makeRoute53Client } from "@nomoss/aws/route-53";
 import { CreateHostedZoneRequest } from "@nomoss/aws/route-53/schemas";
 import {
   Array as Arr,
+  Clock,
   Context,
   Data,
   Effect,
@@ -16,6 +17,7 @@ import {
   Struct,
 } from "effect";
 import { Digest } from "effect/crypto";
+import type { ResourceCommand } from "nomoss/core/resource/lifecycle";
 import {
   ResourceIdentityMismatch,
   ResourceModel,
@@ -23,6 +25,7 @@ import {
   resourceGeneration,
 } from "nomoss/core/resource/model";
 import {
+  ResourceCommandCreation,
   ResourceCommandStackName,
   ResourceUpdateRejected,
 } from "nomoss/core/resource/resourceCommandPolicy";
@@ -31,6 +34,7 @@ import {
   type ResourceUpdate,
 } from "nomoss/core/resource/resourceLifecycle";
 import { ResourceStabilization } from "nomoss/core/resource/resourceStabilization";
+import { AwsEnvironment } from "../../awsEnvironment.js";
 import { AWSHostedZoneRequestSchema } from "../../generated/resources/route53/hostedzone.js";
 import { AwsResourceTags } from "../resourceTags.js";
 import {
@@ -58,7 +62,16 @@ const observation = identity.pipe(
 const missingZone = AwsServiceError.hasCode("NoSuchHostedZone");
 const throttled = AwsServiceError.hasCode("Throttling");
 const bareZone = bareRoute53Id("/hostedzone/");
+const bareDelegationSet = bareRoute53Id("/delegationset/");
 const zoneTags = AWSHostedZoneRequestSchema.fields.HostedZoneTags.schema;
+const adoptionIdentity = Schema.Struct({
+  account: AwsAccountId,
+  hostedZoneId: Schema.NonEmptyString,
+  delegationSetId: Schema.optionalKey(Schema.NonEmptyString),
+});
+const ownerKeys = Schema.is(
+  Schema.Literals(["nomoss:stack", "nomoss:logical-id"]),
+);
 const zoneSeed = Schema.fromJsonString(
   Schema.Tuple([Schema.String, Schema.String, Schema.Int, Schema.String]),
 );
@@ -82,6 +95,7 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
       const model = yield* ResourceModel;
       const resourceLifecycle = yield* ResourceLifecycle;
       const stabilization = yield* ResourceStabilization;
+      const environment = yield* AwsEnvironment;
       const { waitForSync } = yield* Route53Changes;
       const digest = yield* Digest.Digest;
       const tags = (yield* AwsResourceTags).forResource({
@@ -90,9 +104,10 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
         key: ({ Key }) => Key,
       });
 
-      const lookup = Effect.fn("HostedZone.lookup")(function* ({
-        Id,
-      }: typeof identity.Type) {
+      const lookup = Effect.fn("HostedZone.lookup")(function* (
+        { Id }: typeof identity.Type,
+        node: ResourceNode,
+      ) {
         const observed = yield* route53.getHostedZone({ Id }).pipe(
           Effect.asSome,
           Effect.catchIf(missingZone, () => Effect.succeedNone),
@@ -100,7 +115,7 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
 
         return yield* Option.match(observed, {
           onNone: () => Effect.succeedNone,
-          onSome: ({ HostedZone, DelegationSet }) => {
+          onSome: Effect.fnUntraced(function* ({ HostedZone, DelegationSet }) {
             const description = Record.filter(
               {
                 Id: bareZone(HostedZone.Id),
@@ -111,10 +126,22 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
               Predicate.isNotUndefined,
             );
 
-            return Schema.decodeUnknownEffect(observation)(description).pipe(
-              Effect.asSome,
-            );
-          },
+            yield* Effect.gen(function* () {
+              const expected = yield* ownershipTags(node);
+              const actual = yield* readTags(Id);
+              yield* Effect.fail(
+                new InvalidHostedZoneConfiguration({
+                  message: `Hosted zone ${Id} no longer carries this stack's adoption claim.`,
+                }),
+              ).pipe(
+                Effect.when(Effect.succeed(!hasOwnership(expected, actual))),
+              );
+            }).pipe(Effect.when(Effect.succeed(node.adoption !== undefined)));
+
+            return yield* Schema.decodeUnknownEffect(observation)(
+              description,
+            ).pipe(Effect.asSome);
+          }),
         });
       });
 
@@ -165,6 +192,16 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
           Name,
         );
         const ownedTags = yield* tags.prepare(HostedZoneTags);
+        yield* Effect.fail(
+          new InvalidHostedZoneConfiguration({
+            message:
+              "The stack manages Nomoss ownership tags. Remove them from HostedZoneTags.",
+          }),
+        ).pipe(
+          Effect.when(
+            Effect.succeed(Arr.some(Record.keys(ownedTags), ownerKeys)),
+          ),
+        );
 
         return {
           name: absoluteDnsName(name),
@@ -197,6 +234,147 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
               Effect.map(({ Tags }) => Tags ?? []),
             ),
       );
+
+      const ownershipTags = Effect.fn("HostedZone.ownershipTags")(function* (
+        node: ResourceNode,
+      ) {
+        const stack = yield* ResourceCommandStackName.pipe(
+          Effect.flatMap(Effect.fromOption),
+        );
+        return [
+          { Key: "nomoss:stack", Value: stack },
+          { Key: "nomoss:logical-id", Value: node.key.logicalId },
+        ];
+      });
+
+      const hasOwnership = (
+        expected: ReadonlyArray<{
+          readonly Key: string;
+          readonly Value: string;
+        }>,
+        actual: ReadonlyArray<{
+          readonly Key?: string;
+          readonly Value?: string;
+        }>,
+      ) =>
+        Arr.every(expected, ({ Key, Value }) =>
+          Arr.some(actual, (tag) => tag.Key === Key && tag.Value === Value),
+        );
+
+      /**
+       * A public zone keeps its current delegation when a stack adopts it.
+       * Route 53 adds the ownership tags without rewriting records or
+       * unrelated tags. The stack saves its request before claiming the zone.
+       * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (GetHostedZone and ChangeTagsForResource)
+       */
+      const adopt = Effect.fn("HostedZone.adopt")(function* ({
+        node,
+        identity: selected,
+      }: Extract<ResourceCommand, { _tag: "Adopt" }>) {
+        const expected =
+          yield* Schema.decodeUnknownEffect(adoptionIdentity)(selected);
+        const { account } = yield* environment.resolve();
+        const desired = yield* prepare(node);
+        const Id = yield* Schema.decodeEffect(hostedZoneId)(
+          bareZone(expected.hostedZoneId),
+        );
+        const refuse = Effect.fnUntraced(function* (message: string) {
+          return yield* new InvalidHostedZoneConfiguration({ message });
+        });
+
+        yield* refuse(
+          "The active AWS account does not match the hosted zone adoption request.",
+        ).pipe(Effect.when(Effect.succeed(account !== expected.account)));
+
+        const claim = yield* ownershipTags(node);
+        const submit = Effect.fnUntraced(function* () {
+          const { HostedZone, DelegationSet } = yield* route53.getHostedZone({
+            Id,
+          });
+          yield* refuse(
+            `Hosted zone ${Id} does not match the declared public zone.`,
+          ).pipe(
+            Effect.when(
+              Effect.succeed(
+                bareZone(HostedZone.Id) !== Id ||
+                  HostedZone.Config?.PrivateZone === true ||
+                  absoluteDnsName(HostedZone.Name) !== desired.name ||
+                  (expected.delegationSetId !== undefined &&
+                    bareDelegationSet(DelegationSet?.Id ?? "") !==
+                      bareDelegationSet(expected.delegationSetId)),
+              ),
+            ),
+          );
+          const outputs = yield* Schema.decodeUnknownEffect(observation)({
+            Id,
+            NameServers: DelegationSet?.NameServers,
+          });
+          const currentTags = yield* readTags(Id);
+          const hasClaim = hasOwnership(claim, currentTags);
+          yield* refuse(
+            `Hosted zone ${Id} already carries another Nomoss ownership claim.`,
+          ).pipe(
+            Effect.when(
+              Effect.succeed(
+                !hasClaim && Arr.some(currentTags, ({ Key }) => ownerKeys(Key)),
+              ),
+            ),
+          );
+          yield* refuse(
+            `Hosted zone ${Id} does not match the declared comment or tags.`,
+          ).pipe(
+            Effect.when(
+              Effect.succeed(
+                (desired.comment !== undefined &&
+                  desired.comment !== (HostedZone.Config?.Comment ?? "")) ||
+                  !hasOwnership(Record.values(desired.ownedTags), currentTags),
+              ),
+            ),
+          );
+
+          const { canSubmit, recordAttempt } =
+            yield* ResourceCommandCreation.pipe(
+              Effect.flatMap((submission) =>
+                Effect.fromOption(
+                  submission,
+                  () =>
+                    new InvalidHostedZoneConfiguration({
+                      message:
+                        "Adopt a hosted zone through a stack so Nomoss can record the claim.",
+                    }),
+                ),
+              ),
+            );
+          yield* Clock.currentTimeMillis.pipe(
+            Effect.flatMap((startedAt) =>
+              recordAttempt({ token: Id, fingerprint: account, startedAt }),
+            ),
+            Effect.when(Effect.succeed(canSubmit)),
+          );
+          yield* route53
+            .changeTagsForResource({
+              ResourceType: "hostedzone",
+              ResourceId: Id,
+              AddTags: claim,
+            })
+            .pipe(Effect.when(Effect.succeed(!hasClaim)));
+          yield* readTags(Id).pipe(
+            Effect.map((observed) =>
+              Option.liftPredicate(observed, (tags) =>
+                hasOwnership(claim, tags),
+              ),
+            ),
+            stabilization.waitForPresence("2 minutes"),
+          );
+
+          return outputs;
+        });
+
+        const { observed } = yield* lifecycle.create(node, submit(), {
+          checkpoint: observation,
+        });
+        return lifecycle.created(observed);
+      });
 
       const configureTags = Effect.fn("HostedZone.configureTags")(function* (
         Id: typeof hostedZoneId.Type,
@@ -374,7 +552,7 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
         const observed = yield* lifecycle.readForUpdate(current);
         const confirms = yield* configure(observed, desired, previous);
         const observations = yield* lifecycle.observeUpdate(
-          node,
+          { ...node, ...Struct.pick(current, ["adoption"]) },
           current.outputs,
         );
 
@@ -409,7 +587,17 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
         }),
       );
 
-      return { create, read, update, destroy, execute };
+      return {
+        create,
+        read,
+        update,
+        destroy,
+        execute: (command: ResourceCommand) =>
+          Match.value(command).pipe(
+            Match.tag("Adopt", adopt),
+            Match.orElse(execute),
+          ),
+      };
     }),
   },
 ) {

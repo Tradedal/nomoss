@@ -211,9 +211,9 @@ export class JsonFileResourcePolicy extends Context.Service<JsonFileResourcePoli
 
       /**
        * The execute service method lets command dispatch observe a managed file,
-       * apply a reviewed change, or tear it down. Direct Diff, Create, Update,
-       * and Delete commands fail with ResourceCommandUnsupported because file
-       * mutations require an Apply decision.
+       * apply a reviewed change, or tear it down. File writes require an Apply
+       * decision. A file definition supplies no rule to claim an existing file
+       * through adoption.
        */
       const execute = Effect.fn("JsonFileResourcePolicy.execute")(function* (
         definition: JsonFileResourceDefinition,
@@ -223,7 +223,7 @@ export class JsonFileResourcePolicy extends Context.Service<JsonFileResourcePoli
           Match.tag("Read", ({ node }) => read(definition, node)),
           Match.tag("Apply", ({ decision }) => apply(definition, decision)),
           Match.tag("Destroy", ({ node }) => destroy(definition, node)),
-          Match.tag("Diff", "Create", "Update", "Delete", () =>
+          Match.tag("Diff", "Create", "Adopt", "Update", "Delete", () =>
             Effect.fail(new ResourceCommandUnsupported({ command })),
           ),
           Match.exhaustive,

@@ -116,6 +116,10 @@ export type ResourceCommand = Data.TaggedEnum<{
   Create: {
     readonly node: ResourceNode;
   };
+  Adopt: {
+    readonly node: ResourceNode;
+    readonly identity: Schema.JsonObject;
+  };
   Update: {
     readonly node: ResourceNode;
   };

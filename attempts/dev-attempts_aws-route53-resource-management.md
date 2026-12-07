@@ -24,14 +24,16 @@ A Route 53 policy addresses changes by saved ID and waits for AWS to confirm pro
 - [x] A [record set](../providers/aws/generated/resources/route53/recordset.ts) can take a hosted zone entity for `HostedZoneId`. A literal ID still works for an existing zone; name lookup requires one matching public zone. A parent delegation can use child name servers from a prior apply.
 - [x] The [generated client](../tools/awsServiceResources/sources/route-53.json) accepts the delegation set path AWS returns and validates bare IDs for requests.
 - [x] The [publisher discovery test](../tests/aws/native/ssm/parameter.integration.test.ts) uses an advanced SSM parameter to advertise the publisher's IAM role. Apply changes the role ARN readers see at the original parameter ARN and keeps a tag added outside the stack. Teardown removes the parameter and clears its saved ownership. The test passed in the isolated account. Commit `65c6c94b` on `feat/route53-dns` contains the policy and test.
+- [x] A stack can [adopt an existing public hosted zone](../docs/application/resource-operations.md#adopt-a-public-hosted-zone) by account and zone ID. The live rehearsal preserved the hosted zone ID, reusable delegation set, name servers, records, and external tags. The next plan was empty, and a second stack could not claim the same zone.
 
 ## Tasks
 
-### Adopt an existing zone and delegation set
+### Hand off a retained hosted zone
 
-Rehearse adopting an existing zone in an isolated account. The next plan should propose no changes, and the existing records and name servers should stay in place.
+An existing zone may belong to another deployment. That deployment must release the zone without deleting it before Nomoss claims ownership. A delegation set shared by several zones needs a separate decision about ownership.
 
-- [ ] Manage the reusable delegation set and adopt an existing zone by AWS account and ID. Rehearse with disposable resources. Preserve IDs, name servers, DNS records, and unrelated tags. Require explicit takeover when another stack has claimed an object. A completed rehearsal has saved ownership and an empty plan.
+- [ ] Rehearse releasing a retained hosted zone from its prior deployment and adopting it in Nomoss. Keep the shared delegation set and the other hosted zones in place.
+- [ ] Give reusable delegation sets their own lifecycle for stacks that need to manage the set itself. Require AWS to confirm that no hosted zone still uses a set before it can be removed.
 
 ### Preserve publisher access across accounts
 

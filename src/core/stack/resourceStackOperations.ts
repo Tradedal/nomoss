@@ -12,6 +12,7 @@ import {
   Match,
   Option,
   Ref,
+  type Schema,
   Semaphore,
 } from "effect";
 import type { ResourceKey } from "../resource/model.js";
@@ -135,6 +136,15 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
         reason: string,
       ) =>
         graph.addDependency(source, target, { kind: "prerequisite", reason });
+
+      /**
+       * Call requireAdoption after declaring a resource inside Stack. On the
+       * first apply, the provider must confirm the supplied identity before
+       * the stack can save ownership. A failed claim does not create a resource.
+       * @see ../resource/resourceGraphStore.ts (requireAdoption)
+       */
+      const requireAdoption = (key: ResourceKey, identity: Schema.JsonObject) =>
+        graph.requireAdoption(key, identity);
 
       const records = yield* Ref.make<
         Option.Option<
@@ -635,6 +645,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
       return {
         Stack,
         requireBefore,
+        requireAdoption,
         planPrepared,
         applyPrepared,
         planDestroyPrepared,

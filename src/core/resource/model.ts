@@ -411,6 +411,7 @@ export const ResourceNodeSchema = Schema.Struct({
   schema: ResourceSchemaAnnotationSchema,
   props: Schema.Json,
   outputs: Schema.Json,
+  adoption: Schema.optionalKey(Schema.JsonObject),
   cloudControlIdentifier: Schema.optionalKey(Schema.NonEmptyString),
   relationships: Schema.optionalKey(Schema.Array(ResourceRelationshipSchema)),
   dependencyLogicalIds: Schema.optionalKey(Schema.Array(Schema.NonEmptyString)),

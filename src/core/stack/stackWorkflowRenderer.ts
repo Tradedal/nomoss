@@ -66,6 +66,11 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
         return identifier;
       };
 
+      const adoptionLabel = (node: ResourceNode) =>
+        Option.fromUndefinedOr(node.adoption).pipe(
+          Option.map(() => "adopt existing resource"),
+        );
+
       /**
        * The renderPlan service method includes replacement operation order so
        * an operator can review changes that will replace provider identities.
@@ -97,7 +102,12 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
               const line: string = Match.value(action).pipe(
                 Match.tagsExhaustive({
                   Create: ({ node }) =>
-                    `\u001b[32m[+] ${model.resourceLabel(node)}\u001b[0m`,
+                    Option.match(adoptionLabel(node), {
+                      onNone: () =>
+                        `\u001b[32m[+] ${model.resourceLabel(node)}\u001b[0m`,
+                      onSome: (label) =>
+                        `\u001b[32m[+] ${model.resourceLabel(node)} ${label}\u001b[0m`,
+                    }),
                   Update: ({ node }) =>
                     `\u001b[33m[~] ${model.resourceLabel(node)}\u001b[0m`,
                   Replace: ({ node, operations, conditional }) => {
@@ -175,6 +185,11 @@ export class StackWorkflowRenderer extends Context.Service<StackWorkflowRenderer
               status: HashMap.get(changes, node.key.logicalId).pipe(
                 Option.map((action) =>
                   Match.value(action).pipe(
+                    Match.tag("Create", ({ node }) =>
+                      adoptionLabel(node).pipe(
+                        Option.getOrElse(() => "create"),
+                      ),
+                    ),
                     Match.tag(
                       "Replace",
                       ({ operations }) =>
