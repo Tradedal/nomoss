@@ -57,6 +57,9 @@ jspm_packages/
 /.env
 /.vscode/
 refs/
+!/providers/aws/generated/resources/logs/
+/providers/aws/generated/resources/logs/*
+!/providers/aws/generated/resources/logs/loggroup.ts
 /providers/aws/sdk/dist/
 /providers/aws/dist/
 /src/providers/stripe/dist/

@@ -287,6 +287,7 @@ providerBuild(awsDirectory, [
   "awsEnvironment.ts",
   "runtime.ts",
   "stack.ts",
+  "eventBridgeLambda.ts",
   "management/**/*.ts",
   "generated/managementRegistry.ts",
   "generated/resources/**/*.ts",
@@ -458,6 +459,11 @@ project.gitignore.addPatterns(".nomoss/");
 project.gitignore.addPatterns("/.env");
 project.gitignore.addPatterns("/.vscode/");
 project.gitignore.addPatterns("refs/");
+project.gitignore.addPatterns(
+  "!/providers/aws/generated/resources/logs/",
+  "/providers/aws/generated/resources/logs/*",
+  "!/providers/aws/generated/resources/logs/loggroup.ts",
+);
 project.gitignore.addPatterns(`/${awsSdkDirectory}/dist/`);
 project.gitignore.addPatterns(
   ...Arr.map(providerDirectories, (directory) => `/${directory}/dist/`),

@@ -23,6 +23,7 @@
     "awsEnvironment.ts",
     "runtime.ts",
     "stack.ts",
+    "eventBridgeLambda.ts",
     "management/**/*.ts",
     "generated/managementRegistry.ts",
     "generated/resources/**/*.ts"

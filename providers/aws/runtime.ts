@@ -34,6 +34,10 @@ export {
   AwsEnvironment,
   type AwsResolvedEnvironment,
 } from "./awsEnvironment.js";
+export {
+  type EventBridgeLambdaTarget,
+  eventBridgeRuleWithLambdaTargets,
+} from "./eventBridgeLambda.js";
 
 export const awsServiceResourceCommandLayer = awsResourcePoliciesLayer.pipe(
   Layer.provideMerge(awsResourceLifecycleLayer),

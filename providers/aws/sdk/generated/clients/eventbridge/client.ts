@@ -3,348 +3,271 @@ import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
 import * as Fx from "effect";
 import { HttpApiSchema } from "effect/http-api";
-import {
-  AccessDeniedException,
-  ActivateEventSourceRequest,
-  CancelReplayRequest,
-  CancelReplayResponse,
-  ConcurrentModificationException,
-  CreateApiDestinationRequest,
-  CreateApiDestinationResponse,
-  CreateArchiveRequest,
-  CreateArchiveResponse,
-  CreateConnectionRequest,
-  CreateConnectionResponse,
-  CreateEndpointRequest,
-  CreateEndpointResponse,
-  CreateEventBusRequest,
-  CreateEventBusResponse,
-  CreatePartnerEventSourceRequest,
-  CreatePartnerEventSourceResponse,
-  DeactivateEventSourceRequest,
-  DeauthorizeConnectionRequest,
-  DeauthorizeConnectionResponse,
-  DeleteApiDestinationRequest,
-  DeleteArchiveRequest,
-  DeleteConnectionRequest,
-  DeleteConnectionResponse,
-  DeleteEndpointRequest,
-  DeleteEventBusRequest,
-  DeletePartnerEventSourceRequest,
-  DeleteRuleRequest,
-  DescribeApiDestinationRequest,
-  DescribeApiDestinationResponse,
-  DescribeArchiveRequest,
-  DescribeArchiveResponse,
-  DescribeConnectionRequest,
-  DescribeConnectionResponse,
-  DescribeEndpointRequest,
-  DescribeEndpointResponse,
-  DescribeEventBusRequest,
-  DescribeEventBusResponse,
-  DescribeEventSourceRequest,
-  DescribeEventSourceResponse,
-  DescribePartnerEventSourceRequest,
-  DescribePartnerEventSourceResponse,
-  DescribeReplayRequest,
-  DescribeReplayResponse,
-  DescribeRuleRequest,
-  DescribeRuleResponse,
-  DisableRuleRequest,
-  EnableRuleRequest,
-  IllegalStatusException,
-  InternalException,
-  InvalidEventPatternException,
-  InvalidStateException,
-  LimitExceededException,
-  ListApiDestinationsRequest,
-  ListApiDestinationsResponse,
-  ListArchivesRequest,
-  ListArchivesResponse,
-  ListConnectionsRequest,
-  ListConnectionsResponse,
-  ListEndpointsRequest,
-  ListEndpointsResponse,
-  ListEventBusesRequest,
-  ListEventBusesResponse,
-  ListEventSourcesRequest,
-  ListEventSourcesResponse,
-  ListPartnerEventSourceAccountsRequest,
-  ListPartnerEventSourceAccountsResponse,
-  ListPartnerEventSourcesRequest,
-  ListPartnerEventSourcesResponse,
-  ListReplaysRequest,
-  ListReplaysResponse,
-  ListRuleNamesByTargetRequest,
-  ListRuleNamesByTargetResponse,
-  ListRulesRequest,
-  ListRulesResponse,
-  ListTagsForResourceRequest,
-  ListTagsForResourceResponse,
-  ListTargetsByRuleRequest,
-  ListTargetsByRuleResponse,
-  ManagedRuleException,
-  OperationDisabledException,
-  PolicyLengthExceededException,
-  PutEventsRequest,
-  PutEventsResponse,
-  PutPartnerEventsRequest,
-  PutPartnerEventsResponse,
-  PutPermissionRequest,
-  PutRuleRequest,
-  PutRuleResponse,
-  PutTargetsRequest,
-  PutTargetsResponse,
-  RemovePermissionRequest,
-  RemoveTargetsRequest,
-  RemoveTargetsResponse,
-  ResourceAlreadyExistsException,
-  ResourceNotFoundException,
-  StartReplayRequest,
-  StartReplayResponse,
-  TagResourceRequest,
-  TestEventPatternRequest,
-  TestEventPatternResponse,
-  ThrottlingException,
-  UntagResourceRequest,
-  UpdateApiDestinationRequest,
-  UpdateApiDestinationResponse,
-  UpdateArchiveRequest,
-  UpdateArchiveResponse,
-  UpdateConnectionRequest,
-  UpdateConnectionResponse,
-  UpdateEndpointRequest,
-  UpdateEndpointResponse,
-  UpdateEventBusRequest,
-  UpdateEventBusResponse,
-} from "./schemas.js";
+import * as Schemas from "./schemas.js";
 
 export const eventBridgeService: AwsServiceDefinition = {
   service: "com.amazonaws.eventbridge#AWSEvents",
   version: "2015-10-07",
   protocol: "awsJson1_1",
   signingName: "events",
-  routes: {
-    standard: [
-      {
-        locations: ["aws", "aws-us-gov"],
-        url: "https://events.{region}.amazonaws.com",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://events.{region}.amazonaws.com.cn",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://events.{region}.c2s.ic.gov",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://events.{region}.sc2s.sgov.gov",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://events.{region}.csp.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://events.{region}.amazonaws.eu",
-      },
-    ],
-    fips: [
-      {
-        locations: ["aws", "aws-us-gov-global"],
-        url: "https://events-fips.{region}.amazonaws.com",
-      },
-      {
-        locations: ["us-gov-west-1", "us-gov-east-1"],
-        url: "https://events.{region}.amazonaws.com",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://events-fips.{region}.amazonaws.com.cn",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://events-fips.{region}.c2s.ic.gov",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://events-fips.{region}.sc2s.sgov.gov",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://events-fips.{region}.csp.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://events-fips.{region}.amazonaws.eu",
-      },
-    ],
-    dualStack: [
-      {
-        locations: ["aws", "aws-us-gov"],
-        url: "https://events.{region}.api.aws",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://events.{region}.api.amazonwebservices.com.cn",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://events.{region}.api.aws.ic.gov",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://events.{region}.api.aws.scloud",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://events.{region}.api.aws.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://events.{region}.api.amazonwebservices.eu",
-      },
-    ],
-    fipsDualStack: [
-      {
-        locations: ["aws"],
-        url: "https://events-fips.{region}.api.aws",
-      },
-      {
-        locations: ["aws-us-gov"],
-        url: "https://events.{region}.api.aws",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://events-fips.{region}.api.amazonwebservices.com.cn",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://events-fips.{region}.api.aws.ic.gov",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://events-fips.{region}.api.aws.scloud",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://events-fips.{region}.api.aws.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://events-fips.{region}.api.amazonwebservices.eu",
-      },
-    ],
-    custom: [
-      {
-        locations: [
-          "aws",
-          "aws-us-gov",
-          "aws-cn",
-          "aws-iso",
-          "aws-iso-b",
-          "aws-iso-f",
-          "aws-eusc",
+  routes: [
+    {
+      operations: [
+        "ActivateEventSource",
+        "CancelReplay",
+        "CreateApiDestination",
+        "CreateArchive",
+        "CreateConnection",
+        "CreateEndpoint",
+        "CreateEventBus",
+        "CreatePartnerEventSource",
+        "DeactivateEventSource",
+        "DeauthorizeConnection",
+        "DeleteApiDestination",
+        "DeleteArchive",
+        "DeleteConnection",
+        "DeleteEndpoint",
+        "DeleteEventBus",
+        "DeletePartnerEventSource",
+        "DeleteRule",
+        "DescribeApiDestination",
+        "DescribeArchive",
+        "DescribeConnection",
+        "DescribeEndpoint",
+        "DescribeEventBus",
+        "DescribeEventSource",
+        "DescribePartnerEventSource",
+        "DescribeReplay",
+        "DescribeRule",
+        "DisableRule",
+        "EnableRule",
+        "ListApiDestinations",
+        "ListArchives",
+        "ListConnections",
+        "ListEndpoints",
+        "ListEventBuses",
+        "ListEventSources",
+        "ListPartnerEventSourceAccounts",
+        "ListPartnerEventSources",
+        "ListReplays",
+        "ListRuleNamesByTarget",
+        "ListRules",
+        "ListTagsForResource",
+        "ListTargetsByRule",
+        "PutPartnerEvents",
+        "PutPermission",
+        "PutRule",
+        "PutTargets",
+        "RemovePermission",
+        "RemoveTargets",
+        "StartReplay",
+        "TagResource",
+        "TestEventPattern",
+        "UntagResource",
+        "UpdateApiDestination",
+        "UpdateArchive",
+        "UpdateConnection",
+        "UpdateEndpoint",
+        "UpdateEventBus",
+        "PutEvents",
+      ],
+      routes: {
+        standard: [
+          {
+            locations: ["aws", "aws-us-gov"],
+            url: "https://events.{region}.amazonaws.com",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://events.{region}.amazonaws.com.cn",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://events.{region}.c2s.ic.gov",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://events.{region}.sc2s.sgov.gov",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://events.{region}.csp.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://events.{region}.amazonaws.eu",
+          },
         ],
-        url: "{url}",
+        fips: [
+          {
+            locations: ["aws", "aws-us-gov-global"],
+            url: "https://events-fips.{region}.amazonaws.com",
+          },
+          {
+            locations: ["aws-us-gov"],
+            url: "https://events.{region}.amazonaws.com",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://events-fips.{region}.amazonaws.com.cn",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://events-fips.{region}.c2s.ic.gov",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://events-fips.{region}.sc2s.sgov.gov",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://events-fips.{region}.csp.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://events-fips.{region}.amazonaws.eu",
+          },
+        ],
+        dualStack: [
+          {
+            locations: ["aws", "aws-us-gov"],
+            url: "https://events.{region}.api.aws",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://events.{region}.api.amazonwebservices.com.cn",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://events.{region}.api.aws.ic.gov",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://events.{region}.api.aws.scloud",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://events.{region}.api.aws.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://events.{region}.api.amazonwebservices.eu",
+          },
+        ],
+        fipsDualStack: [
+          {
+            locations: ["aws"],
+            url: "https://events-fips.{region}.api.aws",
+          },
+          {
+            locations: ["aws-us-gov"],
+            url: "https://events.{region}.api.aws",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://events-fips.{region}.api.amazonwebservices.com.cn",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://events-fips.{region}.api.aws.ic.gov",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://events-fips.{region}.api.aws.scloud",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://events-fips.{region}.api.aws.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://events-fips.{region}.api.amazonwebservices.eu",
+          },
+        ],
+        custom: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
       },
-    ],
-  },
+    },
+  ],
 };
 
 const eventBridgeErrors = {
   ConcurrentModificationException: {
     name: "ConcurrentModificationException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ConcurrentModificationException,
+    schema: Schemas.ConcurrentModificationException,
   },
   InvalidStateException: {
     name: "InvalidStateException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidStateException,
+    schema: Schemas.InvalidStateException,
   },
   OperationDisabledException: {
     name: "OperationDisabledException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: OperationDisabledException,
+    schema: Schemas.OperationDisabledException,
   },
   ResourceNotFoundException: {
     name: "ResourceNotFoundException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ResourceNotFoundException,
+    schema: Schemas.ResourceNotFoundException,
   },
   InternalException: {
     name: "InternalException",
-    fault: "server",
-    httpStatus: 500,
     retryable: null,
-    schema: InternalException,
+    schema: Schemas.InternalException,
   },
   IllegalStatusException: {
     name: "IllegalStatusException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: IllegalStatusException,
+    schema: Schemas.IllegalStatusException,
   },
   LimitExceededException: {
     name: "LimitExceededException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: LimitExceededException,
+    schema: Schemas.LimitExceededException,
   },
   ResourceAlreadyExistsException: {
     name: "ResourceAlreadyExistsException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ResourceAlreadyExistsException,
+    schema: Schemas.ResourceAlreadyExistsException,
   },
   InvalidEventPatternException: {
     name: "InvalidEventPatternException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: InvalidEventPatternException,
+    schema: Schemas.InvalidEventPatternException,
   },
   AccessDeniedException: {
     name: "AccessDeniedException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: AccessDeniedException,
+    schema: Schemas.AccessDeniedException,
   },
   ThrottlingException: {
     name: "ThrottlingException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ThrottlingException,
+    schema: Schemas.ThrottlingException,
   },
   ManagedRuleException: {
     name: "ManagedRuleException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: ManagedRuleException,
+    schema: Schemas.ManagedRuleException,
   },
   PolicyLengthExceededException: {
     name: "PolicyLengthExceededException",
-    fault: "client",
-    httpStatus: 400,
     retryable: null,
-    schema: PolicyLengthExceededException,
+    schema: Schemas.PolicyLengthExceededException,
   },
 };
 
@@ -356,16 +279,14 @@ const activateEventSourceOperation = {
     "x-amz-target": "AWSEvents.ActivateEventSource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ActivateEventSourceRequest.pipe(
+    payload: Schemas.ActivateEventSourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ActivateEventSourceRequest,
+  input: Schemas.ActivateEventSourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -384,17 +305,15 @@ const cancelReplayOperation = {
     "x-amz-target": "AWSEvents.CancelReplay",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CancelReplayRequest.pipe(
+    payload: Schemas.CancelReplayRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CancelReplayRequest,
-  output: CancelReplayResponse,
+  input: Schemas.CancelReplayRequest,
+  output: Schemas.CancelReplayResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.IllegalStatusException,
@@ -411,17 +330,15 @@ const createApiDestinationOperation = {
     "x-amz-target": "AWSEvents.CreateApiDestination",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateApiDestinationRequest.pipe(
+    payload: Schemas.CreateApiDestinationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateApiDestinationRequest,
-  output: CreateApiDestinationResponse,
+  input: Schemas.CreateApiDestinationRequest,
+  output: Schemas.CreateApiDestinationResponse,
   errors: [
     eventBridgeErrors.LimitExceededException,
     eventBridgeErrors.ResourceAlreadyExistsException,
@@ -438,17 +355,15 @@ const createArchiveOperation = {
     "x-amz-target": "AWSEvents.CreateArchive",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateArchiveRequest.pipe(
+    payload: Schemas.CreateArchiveRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateArchiveRequest,
-  output: CreateArchiveResponse,
+  input: Schemas.CreateArchiveRequest,
+  output: Schemas.CreateArchiveResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.InvalidEventPatternException,
@@ -467,17 +382,15 @@ const createConnectionOperation = {
     "x-amz-target": "AWSEvents.CreateConnection",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateConnectionRequest.pipe(
+    payload: Schemas.CreateConnectionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateConnectionRequest,
-  output: CreateConnectionResponse,
+  input: Schemas.CreateConnectionRequest,
+  output: Schemas.CreateConnectionResponse,
   errors: [
     eventBridgeErrors.AccessDeniedException,
     eventBridgeErrors.LimitExceededException,
@@ -496,17 +409,15 @@ const createEndpointOperation = {
     "x-amz-target": "AWSEvents.CreateEndpoint",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateEndpointRequest.pipe(
+    payload: Schemas.CreateEndpointRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateEndpointRequest,
-  output: CreateEndpointResponse,
+  input: Schemas.CreateEndpointRequest,
+  output: Schemas.CreateEndpointResponse,
   errors: [
     eventBridgeErrors.LimitExceededException,
     eventBridgeErrors.ResourceAlreadyExistsException,
@@ -522,17 +433,15 @@ const createEventBusOperation = {
     "x-amz-target": "AWSEvents.CreateEventBus",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreateEventBusRequest.pipe(
+    payload: Schemas.CreateEventBusRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreateEventBusRequest,
-  output: CreateEventBusResponse,
+  input: Schemas.CreateEventBusRequest,
+  output: Schemas.CreateEventBusResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.InvalidStateException,
@@ -552,17 +461,15 @@ const createPartnerEventSourceOperation = {
     "x-amz-target": "AWSEvents.CreatePartnerEventSource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: CreatePartnerEventSourceRequest.pipe(
+    payload: Schemas.CreatePartnerEventSourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: CreatePartnerEventSourceRequest,
-  output: CreatePartnerEventSourceResponse,
+  input: Schemas.CreatePartnerEventSourceRequest,
+  output: Schemas.CreatePartnerEventSourceResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.LimitExceededException,
@@ -580,16 +487,14 @@ const deactivateEventSourceOperation = {
     "x-amz-target": "AWSEvents.DeactivateEventSource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeactivateEventSourceRequest.pipe(
+    payload: Schemas.DeactivateEventSourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeactivateEventSourceRequest,
+  input: Schemas.DeactivateEventSourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -608,17 +513,15 @@ const deauthorizeConnectionOperation = {
     "x-amz-target": "AWSEvents.DeauthorizeConnection",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeauthorizeConnectionRequest.pipe(
+    payload: Schemas.DeauthorizeConnectionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeauthorizeConnectionRequest,
-  output: DeauthorizeConnectionResponse,
+  input: Schemas.DeauthorizeConnectionRequest,
+  output: Schemas.DeauthorizeConnectionResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.ResourceNotFoundException,
@@ -634,16 +537,14 @@ const deleteApiDestinationOperation = {
     "x-amz-target": "AWSEvents.DeleteApiDestination",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteApiDestinationRequest.pipe(
+    payload: Schemas.DeleteApiDestinationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteApiDestinationRequest,
+  input: Schemas.DeleteApiDestinationRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -660,16 +561,14 @@ const deleteArchiveOperation = {
     "x-amz-target": "AWSEvents.DeleteArchive",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteArchiveRequest.pipe(
+    payload: Schemas.DeleteArchiveRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteArchiveRequest,
+  input: Schemas.DeleteArchiveRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -686,17 +585,15 @@ const deleteConnectionOperation = {
     "x-amz-target": "AWSEvents.DeleteConnection",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteConnectionRequest.pipe(
+    payload: Schemas.DeleteConnectionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteConnectionRequest,
-  output: DeleteConnectionResponse,
+  input: Schemas.DeleteConnectionRequest,
+  output: Schemas.DeleteConnectionResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.ResourceNotFoundException,
@@ -712,16 +609,14 @@ const deleteEndpointOperation = {
     "x-amz-target": "AWSEvents.DeleteEndpoint",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteEndpointRequest.pipe(
+    payload: Schemas.DeleteEndpointRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteEndpointRequest,
+  input: Schemas.DeleteEndpointRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -738,16 +633,14 @@ const deleteEventBusOperation = {
     "x-amz-target": "AWSEvents.DeleteEventBus",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteEventBusRequest.pipe(
+    payload: Schemas.DeleteEventBusRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteEventBusRequest,
+  input: Schemas.DeleteEventBusRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -763,16 +656,14 @@ const deletePartnerEventSourceOperation = {
     "x-amz-target": "AWSEvents.DeletePartnerEventSource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeletePartnerEventSourceRequest.pipe(
+    payload: Schemas.DeletePartnerEventSourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeletePartnerEventSourceRequest,
+  input: Schemas.DeletePartnerEventSourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -789,16 +680,14 @@ const deleteRuleOperation = {
     "x-amz-target": "AWSEvents.DeleteRule",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DeleteRuleRequest.pipe(
+    payload: Schemas.DeleteRuleRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DeleteRuleRequest,
+  input: Schemas.DeleteRuleRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -816,17 +705,15 @@ const describeApiDestinationOperation = {
     "x-amz-target": "AWSEvents.DescribeApiDestination",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeApiDestinationRequest.pipe(
+    payload: Schemas.DescribeApiDestinationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeApiDestinationRequest,
-  output: DescribeApiDestinationResponse,
+  input: Schemas.DescribeApiDestinationRequest,
+  output: Schemas.DescribeApiDestinationResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -841,17 +728,15 @@ const describeArchiveOperation = {
     "x-amz-target": "AWSEvents.DescribeArchive",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeArchiveRequest.pipe(
+    payload: Schemas.DescribeArchiveRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeArchiveRequest,
-  output: DescribeArchiveResponse,
+  input: Schemas.DescribeArchiveRequest,
+  output: Schemas.DescribeArchiveResponse,
   errors: [
     eventBridgeErrors.ResourceAlreadyExistsException,
     eventBridgeErrors.ResourceNotFoundException,
@@ -867,17 +752,15 @@ const describeConnectionOperation = {
     "x-amz-target": "AWSEvents.DescribeConnection",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeConnectionRequest.pipe(
+    payload: Schemas.DescribeConnectionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeConnectionRequest,
-  output: DescribeConnectionResponse,
+  input: Schemas.DescribeConnectionRequest,
+  output: Schemas.DescribeConnectionResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -892,17 +775,15 @@ const describeEndpointOperation = {
     "x-amz-target": "AWSEvents.DescribeEndpoint",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeEndpointRequest.pipe(
+    payload: Schemas.DescribeEndpointRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeEndpointRequest,
-  output: DescribeEndpointResponse,
+  input: Schemas.DescribeEndpointRequest,
+  output: Schemas.DescribeEndpointResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -917,17 +798,15 @@ const describeEventBusOperation = {
     "x-amz-target": "AWSEvents.DescribeEventBus",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeEventBusRequest.pipe(
+    payload: Schemas.DescribeEventBusRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeEventBusRequest,
-  output: DescribeEventBusResponse,
+  input: Schemas.DescribeEventBusRequest,
+  output: Schemas.DescribeEventBusResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -942,17 +821,15 @@ const describeEventSourceOperation = {
     "x-amz-target": "AWSEvents.DescribeEventSource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeEventSourceRequest.pipe(
+    payload: Schemas.DescribeEventSourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeEventSourceRequest,
-  output: DescribeEventSourceResponse,
+  input: Schemas.DescribeEventSourceRequest,
+  output: Schemas.DescribeEventSourceResponse,
   errors: [
     eventBridgeErrors.OperationDisabledException,
     eventBridgeErrors.ResourceNotFoundException,
@@ -968,17 +845,15 @@ const describePartnerEventSourceOperation = {
     "x-amz-target": "AWSEvents.DescribePartnerEventSource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribePartnerEventSourceRequest.pipe(
+    payload: Schemas.DescribePartnerEventSourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribePartnerEventSourceRequest,
-  output: DescribePartnerEventSourceResponse,
+  input: Schemas.DescribePartnerEventSourceRequest,
+  output: Schemas.DescribePartnerEventSourceResponse,
   errors: [
     eventBridgeErrors.OperationDisabledException,
     eventBridgeErrors.ResourceNotFoundException,
@@ -994,17 +869,15 @@ const describeReplayOperation = {
     "x-amz-target": "AWSEvents.DescribeReplay",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeReplayRequest.pipe(
+    payload: Schemas.DescribeReplayRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeReplayRequest,
-  output: DescribeReplayResponse,
+  input: Schemas.DescribeReplayRequest,
+  output: Schemas.DescribeReplayResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -1019,17 +892,15 @@ const describeRuleOperation = {
     "x-amz-target": "AWSEvents.DescribeRule",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DescribeRuleRequest.pipe(
+    payload: Schemas.DescribeRuleRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DescribeRuleRequest,
-  output: DescribeRuleResponse,
+  input: Schemas.DescribeRuleRequest,
+  output: Schemas.DescribeRuleResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -1044,16 +915,14 @@ const disableRuleOperation = {
     "x-amz-target": "AWSEvents.DisableRule",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: DisableRuleRequest.pipe(
+    payload: Schemas.DisableRuleRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: DisableRuleRequest,
+  input: Schemas.DisableRuleRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -1071,16 +940,14 @@ const enableRuleOperation = {
     "x-amz-target": "AWSEvents.EnableRule",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: EnableRuleRequest.pipe(
+    payload: Schemas.EnableRuleRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: EnableRuleRequest,
+  input: Schemas.EnableRuleRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -1098,17 +965,15 @@ const listApiDestinationsOperation = {
     "x-amz-target": "AWSEvents.ListApiDestinations",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListApiDestinationsRequest.pipe(
+    payload: Schemas.ListApiDestinationsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListApiDestinationsRequest,
-  output: ListApiDestinationsResponse,
+  input: Schemas.ListApiDestinationsRequest,
+  output: Schemas.ListApiDestinationsResponse,
   errors: [eventBridgeErrors.InternalException],
 } as const;
 
@@ -1120,17 +985,15 @@ const listArchivesOperation = {
     "x-amz-target": "AWSEvents.ListArchives",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListArchivesRequest.pipe(
+    payload: Schemas.ListArchivesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListArchivesRequest,
-  output: ListArchivesResponse,
+  input: Schemas.ListArchivesRequest,
+  output: Schemas.ListArchivesResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -1145,17 +1008,15 @@ const listConnectionsOperation = {
     "x-amz-target": "AWSEvents.ListConnections",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListConnectionsRequest.pipe(
+    payload: Schemas.ListConnectionsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListConnectionsRequest,
-  output: ListConnectionsResponse,
+  input: Schemas.ListConnectionsRequest,
+  output: Schemas.ListConnectionsResponse,
   errors: [eventBridgeErrors.InternalException],
 } as const;
 
@@ -1167,17 +1028,15 @@ const listEndpointsOperation = {
     "x-amz-target": "AWSEvents.ListEndpoints",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListEndpointsRequest.pipe(
+    payload: Schemas.ListEndpointsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListEndpointsRequest,
-  output: ListEndpointsResponse,
+  input: Schemas.ListEndpointsRequest,
+  output: Schemas.ListEndpointsResponse,
   errors: [eventBridgeErrors.InternalException],
 } as const;
 
@@ -1189,17 +1048,15 @@ const listEventBusesOperation = {
     "x-amz-target": "AWSEvents.ListEventBuses",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListEventBusesRequest.pipe(
+    payload: Schemas.ListEventBusesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListEventBusesRequest,
-  output: ListEventBusesResponse,
+  input: Schemas.ListEventBusesRequest,
+  output: Schemas.ListEventBusesResponse,
   errors: [eventBridgeErrors.InternalException],
 } as const;
 
@@ -1211,17 +1068,15 @@ const listEventSourcesOperation = {
     "x-amz-target": "AWSEvents.ListEventSources",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListEventSourcesRequest.pipe(
+    payload: Schemas.ListEventSourcesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListEventSourcesRequest,
-  output: ListEventSourcesResponse,
+  input: Schemas.ListEventSourcesRequest,
+  output: Schemas.ListEventSourcesResponse,
   errors: [
     eventBridgeErrors.OperationDisabledException,
     eventBridgeErrors.InternalException,
@@ -1236,17 +1091,15 @@ const listPartnerEventSourceAccountsOperation = {
     "x-amz-target": "AWSEvents.ListPartnerEventSourceAccounts",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListPartnerEventSourceAccountsRequest.pipe(
+    payload: Schemas.ListPartnerEventSourceAccountsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListPartnerEventSourceAccountsRequest,
-  output: ListPartnerEventSourceAccountsResponse,
+  input: Schemas.ListPartnerEventSourceAccountsRequest,
+  output: Schemas.ListPartnerEventSourceAccountsResponse,
   errors: [
     eventBridgeErrors.OperationDisabledException,
     eventBridgeErrors.ResourceNotFoundException,
@@ -1262,17 +1115,15 @@ const listPartnerEventSourcesOperation = {
     "x-amz-target": "AWSEvents.ListPartnerEventSources",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListPartnerEventSourcesRequest.pipe(
+    payload: Schemas.ListPartnerEventSourcesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListPartnerEventSourcesRequest,
-  output: ListPartnerEventSourcesResponse,
+  input: Schemas.ListPartnerEventSourcesRequest,
+  output: Schemas.ListPartnerEventSourcesResponse,
   errors: [
     eventBridgeErrors.OperationDisabledException,
     eventBridgeErrors.InternalException,
@@ -1287,17 +1138,15 @@ const listReplaysOperation = {
     "x-amz-target": "AWSEvents.ListReplays",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListReplaysRequest.pipe(
+    payload: Schemas.ListReplaysRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListReplaysRequest,
-  output: ListReplaysResponse,
+  input: Schemas.ListReplaysRequest,
+  output: Schemas.ListReplaysResponse,
   errors: [eventBridgeErrors.InternalException],
 } as const;
 
@@ -1309,17 +1158,15 @@ const listRuleNamesByTargetOperation = {
     "x-amz-target": "AWSEvents.ListRuleNamesByTarget",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListRuleNamesByTargetRequest.pipe(
+    payload: Schemas.ListRuleNamesByTargetRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListRuleNamesByTargetRequest,
-  output: ListRuleNamesByTargetResponse,
+  input: Schemas.ListRuleNamesByTargetRequest,
+  output: Schemas.ListRuleNamesByTargetResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -1334,17 +1181,15 @@ const listRulesOperation = {
     "x-amz-target": "AWSEvents.ListRules",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListRulesRequest.pipe(
+    payload: Schemas.ListRulesRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListRulesRequest,
-  output: ListRulesResponse,
+  input: Schemas.ListRulesRequest,
+  output: Schemas.ListRulesResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -1359,17 +1204,15 @@ const listTagsForResourceOperation = {
     "x-amz-target": "AWSEvents.ListTagsForResource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListTagsForResourceRequest.pipe(
+    payload: Schemas.ListTagsForResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListTagsForResourceRequest,
-  output: ListTagsForResourceResponse,
+  input: Schemas.ListTagsForResourceRequest,
+  output: Schemas.ListTagsForResourceResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -1384,17 +1227,15 @@ const listTargetsByRuleOperation = {
     "x-amz-target": "AWSEvents.ListTargetsByRule",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: ListTargetsByRuleRequest.pipe(
+    payload: Schemas.ListTargetsByRuleRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: ListTargetsByRuleRequest,
-  output: ListTargetsByRuleResponse,
+  input: Schemas.ListTargetsByRuleRequest,
+  output: Schemas.ListTargetsByRuleResponse,
   errors: [
     eventBridgeErrors.ResourceNotFoundException,
     eventBridgeErrors.InternalException,
@@ -1409,17 +1250,15 @@ const putEventsOperation = {
     "x-amz-target": "AWSEvents.PutEvents",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutEventsRequest.pipe(
+    payload: Schemas.PutEventsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutEventsRequest,
-  output: PutEventsResponse,
+  input: Schemas.PutEventsRequest,
+  output: Schemas.PutEventsResponse,
   errors: [eventBridgeErrors.InternalException],
 } as const;
 
@@ -1431,17 +1270,15 @@ const putPartnerEventsOperation = {
     "x-amz-target": "AWSEvents.PutPartnerEvents",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutPartnerEventsRequest.pipe(
+    payload: Schemas.PutPartnerEventsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutPartnerEventsRequest,
-  output: PutPartnerEventsResponse,
+  input: Schemas.PutPartnerEventsRequest,
+  output: Schemas.PutPartnerEventsResponse,
   errors: [
     eventBridgeErrors.OperationDisabledException,
     eventBridgeErrors.InternalException,
@@ -1456,16 +1293,14 @@ const putPermissionOperation = {
     "x-amz-target": "AWSEvents.PutPermission",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutPermissionRequest.pipe(
+    payload: Schemas.PutPermissionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutPermissionRequest,
+  input: Schemas.PutPermissionRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -1484,17 +1319,15 @@ const putRuleOperation = {
     "x-amz-target": "AWSEvents.PutRule",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutRuleRequest.pipe(
+    payload: Schemas.PutRuleRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutRuleRequest,
-  output: PutRuleResponse,
+  input: Schemas.PutRuleRequest,
+  output: Schemas.PutRuleResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.InvalidEventPatternException,
@@ -1513,17 +1346,15 @@ const putTargetsOperation = {
     "x-amz-target": "AWSEvents.PutTargets",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: PutTargetsRequest.pipe(
+    payload: Schemas.PutTargetsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: PutTargetsRequest,
-  output: PutTargetsResponse,
+  input: Schemas.PutTargetsRequest,
+  output: Schemas.PutTargetsResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.LimitExceededException,
@@ -1541,16 +1372,14 @@ const removePermissionOperation = {
     "x-amz-target": "AWSEvents.RemovePermission",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: RemovePermissionRequest.pipe(
+    payload: Schemas.RemovePermissionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RemovePermissionRequest,
+  input: Schemas.RemovePermissionRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -1568,17 +1397,15 @@ const removeTargetsOperation = {
     "x-amz-target": "AWSEvents.RemoveTargets",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: RemoveTargetsRequest.pipe(
+    payload: Schemas.RemoveTargetsRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: RemoveTargetsRequest,
-  output: RemoveTargetsResponse,
+  input: Schemas.RemoveTargetsRequest,
+  output: Schemas.RemoveTargetsResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.ManagedRuleException,
@@ -1595,17 +1422,15 @@ const startReplayOperation = {
     "x-amz-target": "AWSEvents.StartReplay",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: StartReplayRequest.pipe(
+    payload: Schemas.StartReplayRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: StartReplayRequest,
-  output: StartReplayResponse,
+  input: Schemas.StartReplayRequest,
+  output: Schemas.StartReplayResponse,
   errors: [
     eventBridgeErrors.InvalidEventPatternException,
     eventBridgeErrors.LimitExceededException,
@@ -1623,16 +1448,14 @@ const tagResourceOperation = {
     "x-amz-target": "AWSEvents.TagResource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: TagResourceRequest.pipe(
+    payload: Schemas.TagResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: TagResourceRequest,
+  input: Schemas.TagResourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -1650,17 +1473,15 @@ const testEventPatternOperation = {
     "x-amz-target": "AWSEvents.TestEventPattern",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: TestEventPatternRequest.pipe(
+    payload: Schemas.TestEventPatternRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: TestEventPatternRequest,
-  output: TestEventPatternResponse,
+  input: Schemas.TestEventPatternRequest,
+  output: Schemas.TestEventPatternResponse,
   errors: [
     eventBridgeErrors.InvalidEventPatternException,
     eventBridgeErrors.InternalException,
@@ -1675,16 +1496,14 @@ const untagResourceOperation = {
     "x-amz-target": "AWSEvents.UntagResource",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UntagResourceRequest.pipe(
+    payload: Schemas.UntagResourceRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UntagResourceRequest,
+  input: Schemas.UntagResourceRequest,
   output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
@@ -1702,17 +1521,15 @@ const updateApiDestinationOperation = {
     "x-amz-target": "AWSEvents.UpdateApiDestination",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateApiDestinationRequest.pipe(
+    payload: Schemas.UpdateApiDestinationRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateApiDestinationRequest,
-  output: UpdateApiDestinationResponse,
+  input: Schemas.UpdateApiDestinationRequest,
+  output: Schemas.UpdateApiDestinationResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.LimitExceededException,
@@ -1729,17 +1546,15 @@ const updateArchiveOperation = {
     "x-amz-target": "AWSEvents.UpdateArchive",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateArchiveRequest.pipe(
+    payload: Schemas.UpdateArchiveRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateArchiveRequest,
-  output: UpdateArchiveResponse,
+  input: Schemas.UpdateArchiveRequest,
+  output: Schemas.UpdateArchiveResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.InvalidEventPatternException,
@@ -1757,17 +1572,15 @@ const updateConnectionOperation = {
     "x-amz-target": "AWSEvents.UpdateConnection",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateConnectionRequest.pipe(
+    payload: Schemas.UpdateConnectionRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateConnectionRequest,
-  output: UpdateConnectionResponse,
+  input: Schemas.UpdateConnectionRequest,
+  output: Schemas.UpdateConnectionResponse,
   errors: [
     eventBridgeErrors.AccessDeniedException,
     eventBridgeErrors.ConcurrentModificationException,
@@ -1786,17 +1599,15 @@ const updateEndpointOperation = {
     "x-amz-target": "AWSEvents.UpdateEndpoint",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateEndpointRequest.pipe(
+    payload: Schemas.UpdateEndpointRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateEndpointRequest,
-  output: UpdateEndpointResponse,
+  input: Schemas.UpdateEndpointRequest,
+  output: Schemas.UpdateEndpointResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.ResourceNotFoundException,
@@ -1812,17 +1623,15 @@ const updateEventBusOperation = {
     "x-amz-target": "AWSEvents.UpdateEventBus",
     "content-type": "application/x-amz-json-1.1",
   },
-  idempotencyTokens: [],
-  pagination: {},
   requestFields: {
-    payload: UpdateEventBusRequest.pipe(
+    payload: Schemas.UpdateEventBusRequest.pipe(
       HttpApiSchema.asJson({
         contentType: "application/x-amz-json-1.1",
       }),
     ),
   },
-  input: UpdateEventBusRequest,
-  output: UpdateEventBusResponse,
+  input: Schemas.UpdateEventBusRequest,
+  output: Schemas.UpdateEventBusResponse,
   errors: [
     eventBridgeErrors.ConcurrentModificationException,
     eventBridgeErrors.OperationDisabledException,
