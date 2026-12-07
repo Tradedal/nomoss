@@ -9,6 +9,7 @@ import {
   Record,
   Schema,
   String as Str,
+  Struct,
 } from "effect";
 import {
   type SourceFile,
@@ -209,6 +210,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
         > & {
           readonly relationshipValuePrefixes: Readonly<Record<string, string>>;
           readonly stateSecretOutputKeys?: ReadonlyArray<string>;
+          readonly stableOutputsOnUpdate?: ResourceSchemaAnnotation["stableOutputsOnUpdate"];
         },
         outputBindingModule: string,
       ) {
@@ -308,15 +310,24 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           primaryIdentifier: registry.primaryIdentifier,
         };
 
+        const outputMetadata = Option.match(
+          Option.fromUndefinedOr(prepared.stableOutputsOnUpdate),
+          {
+            onNone: () => metadata,
+            onSome: (stableOutputsOnUpdate) =>
+              Struct.assign(metadata, { stableOutputsOnUpdate }),
+          },
+        );
+
         const selectedMetadata = Arr.match(replacementProperties, {
-          onEmpty: () => metadata,
-          onNonEmpty: (properties) => ({
-            ...metadata,
-            replacement: {
-              order: replacementOrder,
-              properties,
-            },
-          }),
+          onEmpty: () => outputMetadata,
+          onNonEmpty: (properties) =>
+            Struct.assign(outputMetadata, {
+              replacement: {
+                order: replacementOrder,
+                properties,
+              },
+            }),
         });
 
         const annotation: ResourceSchemaAnnotation =

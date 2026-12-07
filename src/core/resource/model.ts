@@ -331,6 +331,13 @@ export const ResourceSchemaAnnotationSchema = Schema.Struct({
   operation: Schema.Literals(["create", "read", "update", "delete"]),
   stateSecretOutputKeys: Schema.Array(Schema.NonEmptyString),
   replacement: Schema.optionalKey(ResourceReplacementSchema),
+  /**
+   * List an output only if every in-place update preserves its saved value.
+   * A dependent that reads only these outputs can keep its current request.
+   */
+  stableOutputsOnUpdate: Schema.optionalKey(
+    Schema.NonEmptyArray(Schema.NonEmptyString),
+  ),
   primaryIdentifier: Schema.optionalKey(
     Schema.Array(
       Schema.String.check(Schema.isPattern(/^\/properties\/(?:[^/~]|~[01])+$/)),

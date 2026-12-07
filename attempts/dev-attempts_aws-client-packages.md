@@ -28,4 +28,4 @@ Keep one SDK with per-service imports for Nomoss and standalone Effect applicati
 
 ## References
 
-[SDK manifest](../providers/aws/sdk/package.json) · [SDK README](../providers/aws/sdk/README.md) · [AWS client configuration](../providers/aws/sdk/client-core/awsClientConfig.ts) · [Effect Node dependencies](../refs/effect/packages/platform/node-shared/package.json) · [AWS Query protocol](../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst) · [Distilled AWS package exports](../refs/distilled/packages/aws/package.json) · [Release procedure](../docs/operations/releasing.md)
+[SDK manifest](../providers/aws/sdk/package.json) · [SDK README](../providers/aws/sdk/README.md) · [AWS client configuration](../providers/aws/sdk/client-core/awsClientConfig.ts) · [Effect Node dependencies](../refs/effect/packages/platform/node-shared/package.json) · [AWS Query protocol](../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst) · [Release procedure](../docs/operations/releasing.md)

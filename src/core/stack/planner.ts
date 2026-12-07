@@ -16,6 +16,7 @@ import {
   Order,
   Predicate,
   Record,
+  Schema,
   String as Str,
   Struct,
 } from "effect";
@@ -240,6 +241,42 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
       Str.startsWith(`${left}/`)(right) ||
       Str.startsWith(`${right}/`)(left);
 
+    const hasSavedOutputs = Schema.is(Schema.JsonObject);
+
+    /**
+     * The returned path identifies the dependent input that the planner must
+     * reconsider after the source action. During an in-place update, the
+     * dependent can reuse a saved top-level output when the provider guarantees
+     * its value stays the same. A new or replacement instance must supply its
+     * own outputs.
+     */
+    const refreshedDependency = (action: PlanAction, edge: DependencyEdge) => {
+      const outputIsStable = (key: string) =>
+        action._tag === "Update" &&
+        Arr.contains(action.node.schema.stableOutputsOnUpdate ?? [], key) &&
+        hasSavedOutputs(action.current.outputs) &&
+        Record.has<string, Schema.Json>(action.current.outputs, key);
+
+      return Match.value(edge).pipe(
+        Match.discriminatorsExhaustive("kind")({
+          prerequisite: () => Option.none(),
+          property: ({ property, sourceProperty }) =>
+            Option.liftPredicate(
+              pointer(property),
+              () => !outputIsStable(sourceProperty),
+            ),
+          relationship: ({ property, reference }) => {
+            const needsRefresh = Arr.some(
+              reference.mapping.outputs,
+              ({ source }) => source.length !== 1 || !outputIsStable(source[0]),
+            );
+
+            return Option.liftPredicate(pointer(property), () => needsRefresh);
+          },
+        }),
+      );
+    };
+
     /**
      * The currentResourcesByKey helper requires one last-applied instance per
      * logical resource. Matching by declaration identity lets a changed request
@@ -371,12 +408,10 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
             Graph.incomingEdges(desired, index),
             (edge) =>
               Graph.getEdge(desired, edge).pipe(
-                Option.filter(({ source }) => HashMap.has(selected, source)),
-                Option.flatMap(({ data }) =>
-                  Match.value(data).pipe(
-                    Match.when({ kind: "prerequisite" }, () => Option.none()),
-                    Match.orElse(({ property }) =>
-                      Option.some(pointer(property)),
+                Option.flatMap(({ source, data }) =>
+                  HashMap.get(selected, source).pipe(
+                    Option.flatMap(({ action }) =>
+                      refreshedDependency(action, data),
                     ),
                   ),
                 ),

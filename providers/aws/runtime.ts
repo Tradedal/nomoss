@@ -34,6 +34,10 @@ export {
   AwsEnvironment,
   type AwsResolvedEnvironment,
 } from "./awsEnvironment.js";
+export {
+  type EventBridgeLambdaTarget,
+  eventBridgeRuleWithLambdaTargets,
+} from "./eventBridgeLambda.js";
 
 export const awsServiceResourceCommandLayer = awsResourcePoliciesLayer.pipe(
   Layer.provideMerge(awsResourceLifecycleLayer),
@@ -94,6 +98,16 @@ const targetStackRuntime = (
       );
     }),
   );
+
+/**
+ * Use this for an application command that changes AWS state outside the
+ * stack lifecycle. The command waits for the deploy role and bootstrap
+ * version check before it can call a provider service.
+ *
+ * @see ../../refs/effect/packages/effect/src/cli/Command.ts (provide)
+ */
+export const awsDeploymentTargetLayer = (target: typeof AwsTarget.Encoded) =>
+  targetStackRuntime(target, "deploy");
 
 /**
  * The withAwsStackCommands function uses the bootstrapped lookup role for

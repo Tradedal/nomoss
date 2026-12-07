@@ -139,7 +139,6 @@ export class AwsResponseDecoder extends Context.Service<AwsResponseDecoder>()(
        * can still use the HTTP status and headers.
        *
        * @see ../../../../refs/smithy/docs/source-2.0/aws/protocols/aws-ec2-query-protocol.rst (Operation error serialization)
-       * @see ../../../../refs/distilled/packages/aws/src/protocols/ec2-query.ts (deserializeError)
        */
       const decodeErrorDocument = (
         service: AwsServiceDefinition,

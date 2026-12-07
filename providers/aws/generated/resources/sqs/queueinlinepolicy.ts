@@ -6,29 +6,33 @@ import {
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 interface ResourceInputProperties {
-  readonly PolicyDocument: {
-    readonly [x: string]: Schema.Json;
-  };
-  readonly Queue: string;
+  readonly [x: string]: Schema.Json;
 }
 
-const ResourceInputProperties = Schema.Struct({
-  PolicyDocument: Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ).annotate({
-    description:
-      "A policy document that contains permissions to add to the specified SQS queue",
-  }),
-  Queue: Schema.String.annotate({ description: "The URL of the SQS queue." }),
+const ResourceInputProperties = Schema.Record(
+  Schema.String,
+  Schema.Json.annotate({ expected: "JSON value" }),
+).annotate({
+  description:
+    "A policy document that contains permissions to add to the specified SQS queue",
 });
 
-export type AWSQueueInlinePolicyProps = ResourceInputProperties;
+export interface AWSQueueInlinePolicyProps {
+  readonly PolicyDocument: ResourceInputProperties;
+  readonly Queue:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "sqs";
+        readonly resource: "queue";
+      }>
+    | string;
+}
 
 export const AWSQueueInlinePolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
@@ -45,7 +49,30 @@ export const AWSQueueInlinePolicyResourceSchema =
   });
 
 export const AWSQueueInlinePolicyPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    PolicyDocument: ResourceInputProperties,
+    Queue: Schema.Union([
+      Schema.Union([
+        ResourceReferenceSchema(
+          Schema.Struct({
+            provider: Schema.Literal("aws"),
+            service: Schema.Literal("sqs"),
+            resource: Schema.Literal("queue"),
+          }),
+          {
+            value: null,
+            outputs: [
+              {
+                source: ["QueueUrl"],
+                target: [],
+              },
+            ],
+          },
+        ).annotate({ expected: "ResourceEntity" }),
+      ]),
+      Schema.String.annotate({ description: "The URL of the SQS queue." }),
+    ]),
+  }),
   AWSQueueInlinePolicyResourceSchema,
 );
 
@@ -57,9 +84,15 @@ export const AWSQueueInlinePolicyOutputsSchema = Schema.Struct({
   Queue: Schema.String.annotate({ description: "The URL of the SQS queue." }),
 });
 
-export type AWSQueueInlinePolicyRequest = ResourceInputProperties;
+export interface AWSQueueInlinePolicyRequest {
+  readonly PolicyDocument: ResourceInputProperties;
+  readonly Queue: string;
+}
 
-export const AWSQueueInlinePolicyRequestSchema = ResourceInputProperties;
+export const AWSQueueInlinePolicyRequestSchema = Schema.Struct({
+  PolicyDocument: ResourceInputProperties,
+  Queue: Schema.String.annotate({ description: "The URL of the SQS queue." }),
+});
 
 /**
  * The AWSQueueInlinePolicyRelationshipIssues array lists inputs that can use several outputs

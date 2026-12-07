@@ -323,6 +323,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sqs-queue.json",
+      "management": {
+        "module": "sqs/queue",
+        "export": "SqsQueuePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "2e484214f7c5fdc7f97ae2e5bce027293b2ea55776a3c133ee0326cbde8cedf6"
     },
@@ -372,6 +376,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-permission.json",
+      "management": {
+        "module": "lambda/permission",
+        "export": "LambdaPermissionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0187005a8c18a9968d2f6f32cff25d56b7195814295b3a3203da4f0d9db51733"
     },
@@ -518,6 +526,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-eventinvokeconfig.json",
+      "management": {
+        "module": "lambda/eventInvokeConfig",
+        "export": "LambdaEventInvokeConfigPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "b685863d6e2eff4eea0303f341119b2b06be02f55c5370d1b25074754667dc3e"
     },
@@ -553,11 +565,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-bucketpolicy.json",
+      "management": {
+        "module": "s3/bucketPolicyDocument",
+        "export": "S3BucketPolicyDocument"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d08297940ff85be93a54c50ea61df0832c481b1d1d3b7e0dad520cef973d68d9"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-sqs-queueinlinepolicy.json",
+      "management": {
+        "module": "sqs/queueInlinePolicy",
+        "export": "SqsQueueInlinePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "44dd300abb1f47fa87b56bd408f7156d951592f15aa81ebbddaf7bea202cc33a"
     },
@@ -698,6 +718,21 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-rule.json",
+      "stableOutputsOnUpdate": ["Arn"],
+      "management": {
+        "module": "events/rule",
+        "export": "EventBridgeRulePolicy"
+      },
+      "corrections": [
+        {
+          "id": "eventbridge-rule-bus-is-part-of-identity",
+          "reason": "PutRule identifies a rule by its name and event bus. Changing the bus creates a different rule ARN, so the stack must replace the rule and update its dependent permissions.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/Name"],
+          "value": ["/properties/Name", "/properties/EventBusName"]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7f4dd98f7a0da54fa79553d98afa6f971612504c3f9064e5d6ce3163c24017e9"
     },
@@ -1043,6 +1078,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-logs-loggroup.json",
+      "management": {
+        "module": "cloudwatchLogs/logGroup",
+        "export": "CloudWatchLogGroupPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "a86156f6226d740725f827fc78151029c369cad79a375f7cb10126a9fc4ca40e",
       "corrections": [
@@ -1094,6 +1133,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudwatch-alarm.json",
+      "management": {
+        "module": "cloudwatch/alarm",
+        "export": "CloudWatchAlarmPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "51ded20218e80d44b41e03133b674d34adffd62268600870d82558fe293d13db"
     },
@@ -1500,6 +1543,16 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::SQS::QueueInlinePolicy": {
+      "relationships": {
+        "Queue": [
+          {
+            "cloudformationType": "AWS::SQS::Queue",
+            "propertyPath": "/properties/QueueUrl"
+          }
+        ]
+      }
+    },
     "AWS::Route53::RecordSet": {
       "relationships": {
         "HostedZoneId": [

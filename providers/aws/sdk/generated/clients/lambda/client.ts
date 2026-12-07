@@ -563,6 +563,32 @@ const deleteFunctionConcurrencyOperation = {
   ],
 } as const;
 
+const deleteFunctionEventInvokeConfigOperation = {
+  name: "DeleteFunctionEventInvokeConfig",
+  method: "DELETE",
+  path: "/2019-09-25/functions/:FunctionName/event-invoke-config",
+  rest: {
+    status: 204,
+  },
+  requestFields: {
+    params: Schemas.DeleteFunctionEventInvokeConfigRequest.mapFields(
+      Fx.Struct.pick(["FunctionName"]),
+    ),
+    query: Schemas.DeleteFunctionEventInvokeConfigRequest.mapFields(
+      Fx.Struct.pick(["Qualifier"]),
+    ),
+  },
+  input: Schemas.DeleteFunctionEventInvokeConfigRequest,
+  output: HttpApiSchema.Empty(204),
+  errors: [
+    lambdaErrors.InvalidParameterValueException,
+    lambdaErrors.ResourceConflictException,
+    lambdaErrors.ResourceNotFoundException,
+    lambdaErrors.ServiceException,
+    lambdaErrors.TooManyRequestsException,
+  ],
+} as const;
+
 const getFunctionCodeSigningConfigOperation = {
   name: "GetFunctionCodeSigningConfig",
   method: "GET",
@@ -625,6 +651,31 @@ const getFunctionConfigurationOperation = {
   },
   input: Schemas.GetFunctionConfigurationRequest,
   output: Schemas.GetFunctionConfigurationResponseContent,
+  errors: [
+    lambdaErrors.InvalidParameterValueException,
+    lambdaErrors.ResourceNotFoundException,
+    lambdaErrors.ServiceException,
+    lambdaErrors.TooManyRequestsException,
+  ],
+} as const;
+
+const getFunctionEventInvokeConfigOperation = {
+  name: "GetFunctionEventInvokeConfig",
+  method: "GET",
+  path: "/2019-09-25/functions/:FunctionName/event-invoke-config",
+  rest: {
+    status: 200,
+  },
+  requestFields: {
+    params: Schemas.GetFunctionEventInvokeConfigRequest.mapFields(
+      Fx.Struct.pick(["FunctionName"]),
+    ),
+    query: Schemas.GetFunctionEventInvokeConfigRequest.mapFields(
+      Fx.Struct.pick(["Qualifier"]),
+    ),
+  },
+  input: Schemas.GetFunctionEventInvokeConfigRequest,
+  output: Schemas.GetFunctionEventInvokeConfigResponseContent,
   errors: [
     lambdaErrors.InvalidParameterValueException,
     lambdaErrors.ResourceNotFoundException,
@@ -956,6 +1007,39 @@ const putFunctionConcurrencyOperation = {
   ],
 } as const;
 
+const putFunctionEventInvokeConfigOperation = {
+  name: "PutFunctionEventInvokeConfig",
+  method: "PUT",
+  path: "/2019-09-25/functions/:FunctionName/event-invoke-config",
+  rest: {
+    status: 200,
+  },
+  requestFields: {
+    params: Schemas.PutFunctionEventInvokeConfigRequest.mapFields(
+      Fx.Struct.pick(["FunctionName"]),
+    ),
+    query: Schemas.PutFunctionEventInvokeConfigRequest.mapFields(
+      Fx.Struct.pick(["Qualifier"]),
+    ),
+    payload: Schemas.PutFunctionEventInvokeConfigRequest.mapFields(
+      Fx.Struct.pick([
+        "MaximumRetryAttempts",
+        "DestinationConfig",
+        "MaximumEventAgeInSeconds",
+      ]),
+    ),
+  },
+  input: Schemas.PutFunctionEventInvokeConfigRequest,
+  output: Schemas.PutFunctionEventInvokeConfigResponseContent,
+  errors: [
+    lambdaErrors.InvalidParameterValueException,
+    lambdaErrors.ResourceConflictException,
+    lambdaErrors.ResourceNotFoundException,
+    lambdaErrors.ServiceException,
+    lambdaErrors.TooManyRequestsException,
+  ],
+} as const;
+
 const putFunctionRecursionConfigOperation = {
   name: "PutFunctionRecursionConfig",
   method: "PUT",
@@ -1232,6 +1316,10 @@ export const makeLambdaClient = Fx.Effect.map(AwsClient, (aws) => {
     deleteFunctionConcurrency: bindOperation(
       deleteFunctionConcurrencyOperation,
     ),
+    /** Deletes the configuration for asynchronous invocation for a function, version, or alias. Success means AWS accepted the request. */
+    deleteFunctionEventInvokeConfig: bindOperation(
+      deleteFunctionEventInvokeConfigOperation,
+    ),
     /** Returns the code signing configuration for the specified function. */
     getFunctionCodeSigningConfig: bindOperation(
       getFunctionCodeSigningConfigOperation,
@@ -1240,6 +1328,10 @@ export const makeLambdaClient = Fx.Effect.map(AwsClient, (aws) => {
     getFunctionConcurrency: bindOperation(getFunctionConcurrencyOperation),
     /** Returns the version-specific settings of a Lambda Event Function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. */
     getFunctionConfiguration: bindOperation(getFunctionConfigurationOperation),
+    /** Retrieves the configuration for asynchronous invocation for a function, version, or alias. */
+    getFunctionEventInvokeConfig: bindOperation(
+      getFunctionEventInvokeConfigOperation,
+    ),
     /** Returns your function's recursive loop detection configuration. */
     getFunctionRecursionConfig: bindOperation(
       getFunctionRecursionConfigOperation,
@@ -1264,6 +1356,10 @@ export const makeLambdaClient = Fx.Effect.map(AwsClient, (aws) => {
     ),
     /** Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level. */
     putFunctionConcurrency: bindOperation(putFunctionConcurrencyOperation),
+    /** Configures options for asynchronous invocation on a function, version, or alias. If a configuration already exists for a function, version, or alias, this operation overwrites it. If you exclude any settings, they are removed. To set one option without affecting existing settings for other options, use UpdateFunctionEventInvokeConfig. */
+    putFunctionEventInvokeConfig: bindOperation(
+      putFunctionEventInvokeConfigOperation,
+    ),
     /** Sets the recursive loop detection configuration for a Lambda Event Function. */
     putFunctionRecursionConfig: bindOperation(
       putFunctionRecursionConfigOperation,

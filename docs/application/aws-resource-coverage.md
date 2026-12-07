@@ -4,7 +4,7 @@ The [declaration manifest](../../tools/awsServiceResources/sources/resources.jso
 
 ## Core AWS declarations
 
-The [generated resource modules](../../providers/aws/generated/resources/) provide 168 declarations across 28 AWS services. Import a declaration from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/dynamodb/table`. The manifest gives the exact selection and pinned Registry source for each type.
+Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/dynamodb/table`. The manifest lists the supported declarations and the pinned Registry source for each type.
 
 | Application need | Services with declarations |
 | --- | --- |
@@ -22,6 +22,14 @@ The [generated declarations](../../providers/aws/generated/resources/apigatewayv
 
 The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
 
+Use [eventBridgeRuleWithLambdaTargets](../../providers/aws/eventBridgeLambda.ts) to send events from a declared rule to functions in the same stack. Nomoss grants EventBridge invocation permission for that rule's ARN. The [live test](../../tests/aws/native/lambda/eventBridge.integration.test.ts) changed the payload sent to a report writer and removed the connection while keeping the function available.
+
+A stack can manage [Lambda invocation settings](../../providers/aws/management/lambda/eventInvokeConfig.ts) and the [SQS queue](../../providers/aws/management/sqs/queue.ts) used for delivery of invocation records. The [live stack test](../../tests/aws/native/lambda/eventInvokeConfig.integration.test.ts) changed which outcomes were reported, then removed reporting while leaving the function and queue available.
+
+## Storage policies and monitoring
+
+Declare an [S3 bucket policy](../../providers/aws/management/s3/bucketPolicyDocument.ts) or an [SQS queue inline policy](../../providers/aws/management/sqs/queueInlinePolicy.ts) to manage the complete policy document for one resource. A stack can refer directly to the bucket or queue declaration. Declare a [CloudWatch Logs log group](../../providers/aws/management/cloudwatchLogs/logGroup.ts) to set retention for application logs and a [CloudWatch metric alarm](../../providers/aws/management/cloudwatch/alarm.ts) to monitor a metric such as Lambda errors.
+
 ## AWS Resource Access Manager
 
 The [resource share policy](../../providers/aws/management/ram/resourceShare.ts) manages associations and permissions for a share identified by its ARN. Nomoss confirms resources and principals through `GetResourceShareAssociations` and reads source associations through `ListSourceAssociations`. A live AWS check verified that principals in different organizational units could read an advanced Systems Manager parameter through a share. That check covered resource and principal associations.
@@ -34,7 +42,7 @@ Systems Manager includes all nine pinned `AWS::SSM` declarations. Applications c
 
 EventBridge includes all 14 pinned declarations across Events, EventSchemas, Scheduler, and Pipes. The catalog includes global routing and schema discovery as well as event buses, rules, schedules, and pipes. A schema or registry policy can refer directly to its schema registry.
 
-These three groups have generated declarations. Their native management registrations are still pending.
+The [native EventBridge rule policy](../../providers/aws/management/events/rule.ts) manages a rule's schedule or event pattern and its targets. The [native Systems Manager parameter policy](../../providers/aws/management/ssm/parameter.ts) manages parameter values and configuration.
 
 ## IAM
 

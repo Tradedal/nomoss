@@ -75,6 +75,9 @@ export const AwsResourceDeclarationsManifest = Schema.Struct({
           }),
         ),
         stateSecretOutputKeys: Schema.optionalKey(Schema.Array(memberName)),
+        stableOutputsOnUpdate: Schema.optionalKey(
+          Schema.NonEmptyArray(memberName),
+        ),
         projectNestedProperties: Schema.optionalKey(
           Schema.NonEmptyArray(memberName),
         ),
