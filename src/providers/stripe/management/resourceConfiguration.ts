@@ -39,6 +39,7 @@ export interface StripeResourceConfiguration<
   readonly outputsSchema: Schema.Schema<Outputs>;
   readonly identify: (outputs: Outputs) => StripePayload;
   readonly projectOutputs: (state: State, previous?: Outputs) => StripePayload;
+  readonly observedProperties: ReadonlyArray<string>;
   readonly inputOutputs?: Readonly<Record<string, string>>;
   readonly responseSchema?: Schema.Schema<StripePayload>;
   readonly request?: ResourceRequestConfiguration;

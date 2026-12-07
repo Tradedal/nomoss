@@ -1,6 +1,9 @@
 import { Layer } from "effect";
 import { jsonFileResourcePolicyRegistration } from "nomoss/providers/file";
-import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
+import {
+  stripeResourcePoliciesLayer,
+  stripeResourcePolicyDefinition,
+} from "../../management/resourcePolicy.js";
 import {
   GetV2CoreAccountsIdOperation,
   PostV2CoreAccountsIdOperation,
@@ -580,6 +583,7 @@ import {
   bindStripeWebhookEndpointReadInput,
   projectStripeWebhookEndpointOutputs,
 } from "./resourceBindings/WebhookEndpoint.js";
+import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { StripeAccountPropsSchema } from "./resourceInputs/StripeAccountPropsSchema.js";
 import { StripeAccountTokenPropsSchema } from "./resourceInputs/StripeAccountTokenPropsSchema.js";
 import { StripeApplePayDomainPropsSchema } from "./resourceInputs/StripeApplePayDomainPropsSchema.js";
@@ -879,27 +883,31 @@ import {
   PostWebhookEndpointsWebhookEndpointOperation,
 } from "./webhookEndpoints.js";
 
-const stripeV1AccountResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeV1AccountPropsSchema,
-    outputsSchema: StripeV1AccountOutputsSchema,
-    identify: bindStripeV1AccountReadInput,
-    projectOutputs: projectStripeV1AccountOutputs,
-    operations: {
-      create: PostAccountsOperation,
-      read: GetAccountsAccountOperation,
-      update: PostAccountsAccountOperation,
-      remove: DeleteAccountsAccountOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeBankAccountResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+const stripeV1AccountResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeV1AccountPropsSchema,
+  outputsSchema: StripeV1AccountOutputsSchema,
+  identify: bindStripeV1AccountReadInput,
+  projectOutputs: projectStripeV1AccountOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::V1Account"].observedProperties,
+  operations: {
+    create: PostAccountsOperation,
+    read: GetAccountsAccountOperation,
+    update: PostAccountsAccountOperation,
+    remove: DeleteAccountsAccountOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeBankAccountResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeBankAccountPropsSchema,
     outputsSchema: StripeBankAccountOutputsSchema,
     identify: bindStripeBankAccountReadInput,
     projectOutputs: projectStripeBankAccountOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::BankAccount"].observedProperties,
     responseSchema: StripeBankAccountResponseSchema,
     inputOutputs: {
       AccountId: "account",
@@ -913,32 +921,37 @@ const stripeBankAccountResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeCardResourceCommandMetadataLayer = stripeResourcePolicyRegistration(
-  {
-    propsSchema: StripeCardPropsSchema,
-    outputsSchema: StripeCardOutputsSchema,
-    identify: bindStripeCardReadInput,
-    projectOutputs: projectStripeCardOutputs,
-    responseSchema: StripeCardResponseSchema,
-    inputOutputs: {
-      AccountId: "account",
-    },
-    operations: {
-      create: PostAccountsAccountExternalAccountsOperation,
-      read: GetAccountsAccountExternalAccountsIdOperation,
-      update: PostAccountsAccountExternalAccountsIdOperation,
-      remove: DeleteAccountsAccountExternalAccountsIdOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
+
+const stripeCardResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeCardPropsSchema,
+  outputsSchema: StripeCardOutputsSchema,
+  identify: bindStripeCardReadInput,
+  projectOutputs: projectStripeCardOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Card"].observedProperties,
+  responseSchema: StripeCardResponseSchema,
+  inputOutputs: {
+    AccountId: "account",
   },
-);
-const stripeApplePayDomainResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+  operations: {
+    create: PostAccountsAccountExternalAccountsOperation,
+    read: GetAccountsAccountExternalAccountsIdOperation,
+    update: PostAccountsAccountExternalAccountsIdOperation,
+    remove: DeleteAccountsAccountExternalAccountsIdOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeApplePayDomainResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeApplePayDomainPropsSchema,
     outputsSchema: StripeApplePayDomainOutputsSchema,
     identify: bindStripeApplePayDomainReadInput,
     projectOutputs: projectStripeApplePayDomainOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::ApplePayDomain"]
+        .observedProperties,
     operations: {
       create: PostApplePayDomainsOperation,
       read: GetApplePayDomainsDomainOperation,
@@ -947,12 +960,15 @@ const stripeApplePayDomainResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeAppsInstallResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeAppsInstallResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeAppsInstallPropsSchema,
     outputsSchema: StripeAppsInstallOutputsSchema,
     identify: bindStripeAppsInstallReadInput,
     projectOutputs: projectStripeAppsInstallOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::AppsInstall"].observedProperties,
     operations: {
       create: PostAppsInstallsOperation,
       read: GetAppsInstallsIdOperation,
@@ -961,12 +977,15 @@ const stripeAppsInstallResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeBillingAlertResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeBillingAlertResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeBillingAlertPropsSchema,
     outputsSchema: StripeBillingAlertOutputsSchema,
     identify: bindStripeBillingAlertReadInput,
     projectOutputs: projectStripeBillingAlertOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::BillingAlert"].observedProperties,
     operations: {
       create: PostBillingAlertsOperation,
       read: GetBillingAlertsIdOperation,
@@ -974,12 +993,16 @@ const stripeBillingAlertResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeBillingCreditGrantResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeBillingCreditGrantResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeBillingCreditGrantPropsSchema,
     outputsSchema: StripeBillingCreditGrantOutputsSchema,
     identify: bindStripeBillingCreditGrantReadInput,
     projectOutputs: projectStripeBillingCreditGrantOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::BillingCreditGrant"]
+        .observedProperties,
     operations: {
       create: PostBillingCreditGrantsOperation,
       read: GetBillingCreditGrantsIdOperation,
@@ -988,12 +1011,16 @@ const stripeBillingCreditGrantResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeBillingFeedbackOptionResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeBillingFeedbackOptionResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeBillingFeedbackOptionPropsSchema,
     outputsSchema: StripeBillingFeedbackOptionOutputsSchema,
     identify: bindStripeBillingFeedbackOptionReadInput,
     projectOutputs: projectStripeBillingFeedbackOptionOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::BillingFeedbackOption"]
+        .observedProperties,
     operations: {
       create: PostBillingFeedbackOptionsOperation,
       read: GetBillingFeedbackOptionsIdOperation,
@@ -1002,12 +1029,15 @@ const stripeBillingFeedbackOptionResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeBillingMeterResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeBillingMeterResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeBillingMeterPropsSchema,
     outputsSchema: StripeBillingMeterOutputsSchema,
     identify: bindStripeBillingMeterReadInput,
     projectOutputs: projectStripeBillingMeterOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::BillingMeter"].observedProperties,
     operations: {
       create: PostBillingMetersOperation,
       read: GetBillingMetersIdOperation,
@@ -1016,12 +1046,16 @@ const stripeBillingMeterResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeBillingPortalConfigurationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeBillingPortalConfigurationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeBillingPortalConfigurationPropsSchema,
     outputsSchema: StripeBillingPortalConfigurationOutputsSchema,
     identify: bindStripeBillingPortalConfigurationReadInput,
     projectOutputs: projectStripeBillingPortalConfigurationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::BillingPortalConfiguration"]
+        .observedProperties,
     operations: {
       create: PostBillingPortalConfigurationsOperation,
       read: GetBillingPortalConfigurationsConfigurationOperation,
@@ -1036,40 +1070,48 @@ const stripeBillingPortalConfigurationResourceCommandMetadataLayer =
     >,
     deletedResponseMeansMissing: false,
   });
-const stripeChargeResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeChargePropsSchema,
-    outputsSchema: StripeChargeOutputsSchema,
-    identify: bindStripeChargeReadInput,
-    projectOutputs: projectStripeChargeOutputs,
-    operations: {
-      create: PostChargesOperation,
-      read: GetChargesChargeOperation,
-      update: PostChargesChargeOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeRefundResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeRefundPropsSchema,
-    outputsSchema: StripeRefundOutputsSchema,
-    identify: bindStripeRefundReadInput,
-    projectOutputs: projectStripeRefundOutputs,
-    operations: {
-      create: PostRefundsOperation,
-      read: GetRefundsRefundOperation,
-      update: PostRefundsRefundOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeCheckoutSessionResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeChargeResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeChargePropsSchema,
+  outputsSchema: StripeChargeOutputsSchema,
+  identify: bindStripeChargeReadInput,
+  projectOutputs: projectStripeChargeOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Charge"].observedProperties,
+  operations: {
+    create: PostChargesOperation,
+    read: GetChargesChargeOperation,
+    update: PostChargesChargeOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeRefundResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeRefundPropsSchema,
+  outputsSchema: StripeRefundOutputsSchema,
+  identify: bindStripeRefundReadInput,
+  projectOutputs: projectStripeRefundOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Refund"].observedProperties,
+  operations: {
+    create: PostRefundsOperation,
+    read: GetRefundsRefundOperation,
+    update: PostRefundsRefundOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeCheckoutSessionResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeCheckoutSessionPropsSchema,
     outputsSchema: StripeCheckoutSessionOutputsSchema,
     identify: bindStripeCheckoutSessionReadInput,
     projectOutputs: projectStripeCheckoutSessionOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::CheckoutSession"]
+        .observedProperties,
     operations: {
       create: PostCheckoutSessionsOperation,
       read: GetCheckoutSessionsSessionOperation,
@@ -1078,12 +1120,15 @@ const stripeCheckoutSessionResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeClimateOrderResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeClimateOrderResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeClimateOrderPropsSchema,
     outputsSchema: StripeClimateOrderOutputsSchema,
     identify: bindStripeClimateOrderReadInput,
     projectOutputs: projectStripeClimateOrderOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::ClimateOrder"].observedProperties,
     operations: {
       create: PostClimateOrdersOperation,
       read: GetClimateOrdersOrderOperation,
@@ -1092,27 +1137,32 @@ const stripeClimateOrderResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeCouponResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeCouponPropsSchema,
-    outputsSchema: StripeCouponOutputsSchema,
-    identify: bindStripeCouponReadInput,
-    projectOutputs: projectStripeCouponOutputs,
-    operations: {
-      create: PostCouponsOperation,
-      read: GetCouponsCouponOperation,
-      update: PostCouponsCouponOperation,
-      remove: DeleteCouponsCouponOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeCreditNoteResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeCouponResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeCouponPropsSchema,
+  outputsSchema: StripeCouponOutputsSchema,
+  identify: bindStripeCouponReadInput,
+  projectOutputs: projectStripeCouponOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Coupon"].observedProperties,
+  operations: {
+    create: PostCouponsOperation,
+    read: GetCouponsCouponOperation,
+    update: PostCouponsCouponOperation,
+    remove: DeleteCouponsCouponOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeCreditNoteResourcePolicyDefinition = stripeResourcePolicyDefinition(
+  {
     propsSchema: StripeCreditNotePropsSchema,
     outputsSchema: StripeCreditNoteOutputsSchema,
     identify: bindStripeCreditNoteReadInput,
     projectOutputs: projectStripeCreditNoteOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::CreditNote"].observedProperties,
     operations: {
       create: PostCreditNotesOperation,
       read: GetCreditNotesIdOperation,
@@ -1120,28 +1170,34 @@ const stripeCreditNoteResourceCommandMetadataLayer =
     },
     removalValues: {},
     deletedResponseMeansMissing: false,
-  });
-const stripeCustomerResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeCustomerPropsSchema,
-    outputsSchema: StripeCustomerOutputsSchema,
-    identify: bindStripeCustomerReadInput,
-    projectOutputs: projectStripeCustomerOutputs,
-    operations: {
-      create: PostCustomersOperation,
-      read: GetCustomersCustomerOperation,
-      update: PostCustomersCustomerOperation,
-      remove: DeleteCustomersCustomerOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: true,
-  });
-const stripeSubscriptionResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+  },
+);
+
+const stripeCustomerResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeCustomerPropsSchema,
+  outputsSchema: StripeCustomerOutputsSchema,
+  identify: bindStripeCustomerReadInput,
+  projectOutputs: projectStripeCustomerOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Customer"].observedProperties,
+  operations: {
+    create: PostCustomersOperation,
+    read: GetCustomersCustomerOperation,
+    update: PostCustomersCustomerOperation,
+    remove: DeleteCustomersCustomerOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: true,
+});
+
+const stripeSubscriptionResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeSubscriptionPropsSchema,
     outputsSchema: StripeSubscriptionOutputsSchema,
     identify: bindStripeSubscriptionReadInput,
     projectOutputs: projectStripeSubscriptionOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::Subscription"].observedProperties,
     operations: {
       create: PostSubscriptionsOperation,
       read: GetSubscriptionsSubscriptionExposedIdOperation,
@@ -1151,26 +1207,32 @@ const stripeSubscriptionResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTaxIdResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeTaxIdPropsSchema,
-    outputsSchema: StripeTaxIdOutputsSchema,
-    identify: bindStripeTaxIdReadInput,
-    projectOutputs: projectStripeTaxIdOutputs,
-    operations: {
-      create: PostTaxIdsOperation,
-      read: GetTaxIdsIdOperation,
-      remove: DeleteTaxIdsIdOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeEntitlementsFeatureResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTaxIdResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeTaxIdPropsSchema,
+  outputsSchema: StripeTaxIdOutputsSchema,
+  identify: bindStripeTaxIdReadInput,
+  projectOutputs: projectStripeTaxIdOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::TaxId"].observedProperties,
+  operations: {
+    create: PostTaxIdsOperation,
+    read: GetTaxIdsIdOperation,
+    remove: DeleteTaxIdsIdOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeEntitlementsFeatureResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeEntitlementsFeaturePropsSchema,
     outputsSchema: StripeEntitlementsFeatureOutputsSchema,
     identify: bindStripeEntitlementsFeatureReadInput,
     projectOutputs: projectStripeEntitlementsFeatureOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::EntitlementsFeature"]
+        .observedProperties,
     operations: {
       create: PostEntitlementsFeaturesOperation,
       read: GetEntitlementsFeaturesIdOperation,
@@ -1179,26 +1241,32 @@ const stripeEntitlementsFeatureResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeFileLinkResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeFileLinkPropsSchema,
-    outputsSchema: StripeFileLinkOutputsSchema,
-    identify: bindStripeFileLinkReadInput,
-    projectOutputs: projectStripeFileLinkOutputs,
-    operations: {
-      create: PostFileLinksOperation,
-      read: GetFileLinksLinkOperation,
-      update: PostFileLinksLinkOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeFinancialConnectionsSessionResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeFileLinkResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeFileLinkPropsSchema,
+  outputsSchema: StripeFileLinkOutputsSchema,
+  identify: bindStripeFileLinkReadInput,
+  projectOutputs: projectStripeFileLinkOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::FileLink"].observedProperties,
+  operations: {
+    create: PostFileLinksOperation,
+    read: GetFileLinksLinkOperation,
+    update: PostFileLinksLinkOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeFinancialConnectionsSessionResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeFinancialConnectionsSessionPropsSchema,
     outputsSchema: StripeFinancialConnectionsSessionOutputsSchema,
     identify: bindStripeFinancialConnectionsSessionReadInput,
     projectOutputs: projectStripeFinancialConnectionsSessionOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::FinancialConnectionsSession"]
+        .observedProperties,
     operations: {
       create: PostFinancialConnectionsSessionsOperation,
       read: GetFinancialConnectionsSessionsSessionOperation,
@@ -1206,12 +1274,16 @@ const stripeFinancialConnectionsSessionResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeForwardingRequestResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeForwardingRequestResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeForwardingRequestPropsSchema,
     outputsSchema: StripeForwardingRequestOutputsSchema,
     identify: bindStripeForwardingRequestReadInput,
     projectOutputs: projectStripeForwardingRequestOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::ForwardingRequest"]
+        .observedProperties,
     operations: {
       create: PostForwardingRequestsOperation,
       read: GetForwardingRequestsIdOperation,
@@ -1219,12 +1291,16 @@ const stripeForwardingRequestResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeIdentityVerificationSessionResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeIdentityVerificationSessionResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeIdentityVerificationSessionPropsSchema,
     outputsSchema: StripeIdentityVerificationSessionOutputsSchema,
     identify: bindStripeIdentityVerificationSessionReadInput,
     projectOutputs: projectStripeIdentityVerificationSessionOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::IdentityVerificationSession"]
+        .observedProperties,
     operations: {
       create: PostIdentityVerificationSessionsOperation,
       read: GetIdentityVerificationSessionsSessionOperation,
@@ -1233,12 +1309,15 @@ const stripeIdentityVerificationSessionResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeInvoiceitemResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeInvoiceitemResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeInvoiceitemPropsSchema,
     outputsSchema: StripeInvoiceitemOutputsSchema,
     identify: bindStripeInvoiceitemReadInput,
     projectOutputs: projectStripeInvoiceitemOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::Invoiceitem"].observedProperties,
     operations: {
       create: PostInvoiceitemsOperation,
       read: GetInvoiceitemsInvoiceitemOperation,
@@ -1248,27 +1327,33 @@ const stripeInvoiceitemResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeInvoiceResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeInvoicePropsSchema,
-    outputsSchema: StripeInvoiceOutputsSchema,
-    identify: bindStripeInvoiceReadInput,
-    projectOutputs: projectStripeInvoiceOutputs,
-    operations: {
-      create: PostInvoicesOperation,
-      read: GetInvoicesInvoiceOperation,
-      update: PostInvoicesInvoiceOperation,
-      remove: DeleteInvoicesInvoiceOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeIssuingCardholderResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeInvoiceResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeInvoicePropsSchema,
+  outputsSchema: StripeInvoiceOutputsSchema,
+  identify: bindStripeInvoiceReadInput,
+  projectOutputs: projectStripeInvoiceOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Invoice"].observedProperties,
+  operations: {
+    create: PostInvoicesOperation,
+    read: GetInvoicesInvoiceOperation,
+    update: PostInvoicesInvoiceOperation,
+    remove: DeleteInvoicesInvoiceOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeIssuingCardholderResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeIssuingCardholderPropsSchema,
     outputsSchema: StripeIssuingCardholderOutputsSchema,
     identify: bindStripeIssuingCardholderReadInput,
     projectOutputs: projectStripeIssuingCardholderOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::IssuingCardholder"]
+        .observedProperties,
     operations: {
       create: PostIssuingCardholdersOperation,
       read: GetIssuingCardholdersCardholderOperation,
@@ -1277,12 +1362,15 @@ const stripeIssuingCardholderResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeIssuingCardResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeIssuingCardResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeIssuingCardPropsSchema,
     outputsSchema: StripeIssuingCardOutputsSchema,
     identify: bindStripeIssuingCardReadInput,
     projectOutputs: projectStripeIssuingCardOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::IssuingCard"].observedProperties,
     operations: {
       create: PostIssuingCardsOperation,
       read: GetIssuingCardsCardOperation,
@@ -1291,12 +1379,16 @@ const stripeIssuingCardResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeIssuingDisputeResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeIssuingDisputeResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeIssuingDisputePropsSchema,
     outputsSchema: StripeIssuingDisputeOutputsSchema,
     identify: bindStripeIssuingDisputeReadInput,
     projectOutputs: projectStripeIssuingDisputeOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::IssuingDispute"]
+        .observedProperties,
     operations: {
       create: PostIssuingDisputesOperation,
       read: GetIssuingDisputesDisputeOperation,
@@ -1305,12 +1397,16 @@ const stripeIssuingDisputeResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeIssuingPersonalizationDesignResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeIssuingPersonalizationDesignResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeIssuingPersonalizationDesignPropsSchema,
     outputsSchema: StripeIssuingPersonalizationDesignOutputsSchema,
     identify: bindStripeIssuingPersonalizationDesignReadInput,
     projectOutputs: projectStripeIssuingPersonalizationDesignOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::IssuingPersonalizationDesign"]
+        .observedProperties,
     operations: {
       create: PostIssuingPersonalizationDesignsOperation,
       read: GetIssuingPersonalizationDesignsPersonalizationDesignOperation,
@@ -1319,12 +1415,16 @@ const stripeIssuingPersonalizationDesignResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripePaymentIntentResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripePaymentIntentResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripePaymentIntentPropsSchema,
     outputsSchema: StripePaymentIntentOutputsSchema,
     identify: bindStripePaymentIntentReadInput,
     projectOutputs: projectStripePaymentIntentOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::PaymentIntent"]
+        .observedProperties,
     operations: {
       create: PostPaymentIntentsOperation,
       read: GetPaymentIntentsIntentOperation,
@@ -1333,12 +1433,15 @@ const stripePaymentIntentResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripePaymentLinkResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripePaymentLinkResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripePaymentLinkPropsSchema,
     outputsSchema: StripePaymentLinkOutputsSchema,
     identify: bindStripePaymentLinkReadInput,
     projectOutputs: projectStripePaymentLinkOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::PaymentLink"].observedProperties,
     operations: {
       create: PostPaymentLinksOperation,
       read: GetPaymentLinksPaymentLinkOperation,
@@ -1347,12 +1450,16 @@ const stripePaymentLinkResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripePaymentMethodConfigurationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripePaymentMethodConfigurationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripePaymentMethodConfigurationPropsSchema,
     outputsSchema: StripePaymentMethodConfigurationOutputsSchema,
     identify: bindStripePaymentMethodConfigurationReadInput,
     projectOutputs: projectStripePaymentMethodConfigurationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::PaymentMethodConfiguration"]
+        .observedProperties,
     operations: {
       create: PostPaymentMethodConfigurationsOperation,
       read: GetPaymentMethodConfigurationsConfigurationOperation,
@@ -1361,12 +1468,16 @@ const stripePaymentMethodConfigurationResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripePaymentMethodDomainResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripePaymentMethodDomainResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripePaymentMethodDomainPropsSchema,
     outputsSchema: StripePaymentMethodDomainOutputsSchema,
     identify: bindStripePaymentMethodDomainReadInput,
     projectOutputs: projectStripePaymentMethodDomainOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::PaymentMethodDomain"]
+        .observedProperties,
     operations: {
       create: PostPaymentMethodDomainsOperation,
       read: GetPaymentMethodDomainsPaymentMethodDomainOperation,
@@ -1375,12 +1486,16 @@ const stripePaymentMethodDomainResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripePaymentMethodResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripePaymentMethodResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripePaymentMethodPropsSchema,
     outputsSchema: StripePaymentMethodOutputsSchema,
     identify: bindStripePaymentMethodReadInput,
     projectOutputs: projectStripePaymentMethodOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::PaymentMethod"]
+        .observedProperties,
     operations: {
       create: PostPaymentMethodsOperation,
       read: GetPaymentMethodsPaymentMethodOperation,
@@ -1389,60 +1504,69 @@ const stripePaymentMethodResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripePayoutResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripePayoutPropsSchema,
-    outputsSchema: StripePayoutOutputsSchema,
-    identify: bindStripePayoutReadInput,
-    projectOutputs: projectStripePayoutOutputs,
-    operations: {
-      create: PostPayoutsOperation,
-      read: GetPayoutsPayoutOperation,
-      update: PostPayoutsPayoutOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripePlanResourceCommandMetadataLayer = stripeResourcePolicyRegistration(
-  {
-    propsSchema: StripePlanPropsSchema,
-    outputsSchema: StripePlanOutputsSchema,
-    identify: bindStripePlanReadInput,
-    projectOutputs: projectStripePlanOutputs,
-    operations: {
-      create: PostPlansOperation,
-      read: GetPlansPlanOperation,
-      update: PostPlansPlanOperation,
-      remove: DeletePlansPlanOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
+
+const stripePayoutResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripePayoutPropsSchema,
+  outputsSchema: StripePayoutOutputsSchema,
+  identify: bindStripePayoutReadInput,
+  projectOutputs: projectStripePayoutOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Payout"].observedProperties,
+  operations: {
+    create: PostPayoutsOperation,
+    read: GetPayoutsPayoutOperation,
+    update: PostPayoutsPayoutOperation,
   },
-);
-const stripePriceResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripePricePropsSchema,
-    outputsSchema: StripePriceOutputsSchema,
-    identify: bindStripePriceReadInput,
-    projectOutputs: projectStripePriceOutputs,
-    operations: {
-      create: PostPricesOperation,
-      read: GetPricesPriceOperation,
-      update: PostPricesPriceOperation,
-      remove: PostPricesPriceOperation,
-    },
-    removalValues: {
-      active: false,
-      lookup_key: "",
-    } satisfies Omit<PostPricesPriceInput, "price">,
-    deletedResponseMeansMissing: false,
-  });
-const stripeProductCatalogTrialOfferResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripePlanResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripePlanPropsSchema,
+  outputsSchema: StripePlanOutputsSchema,
+  identify: bindStripePlanReadInput,
+  projectOutputs: projectStripePlanOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Plan"].observedProperties,
+  operations: {
+    create: PostPlansOperation,
+    read: GetPlansPlanOperation,
+    update: PostPlansPlanOperation,
+    remove: DeletePlansPlanOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripePriceResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripePricePropsSchema,
+  outputsSchema: StripePriceOutputsSchema,
+  identify: bindStripePriceReadInput,
+  projectOutputs: projectStripePriceOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Price"].observedProperties,
+  operations: {
+    create: PostPricesOperation,
+    read: GetPricesPriceOperation,
+    update: PostPricesPriceOperation,
+    remove: PostPricesPriceOperation,
+  },
+  removalValues: {
+    active: false,
+    lookup_key: "",
+  } satisfies Omit<PostPricesPriceInput, "price">,
+  deletedResponseMeansMissing: false,
+});
+
+const stripeProductCatalogTrialOfferResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeProductCatalogTrialOfferPropsSchema,
     outputsSchema: StripeProductCatalogTrialOfferOutputsSchema,
     identify: bindStripeProductCatalogTrialOfferReadInput,
     projectOutputs: projectStripeProductCatalogTrialOfferOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::ProductCatalogTrialOffer"]
+        .observedProperties,
     operations: {
       create: PostProductCatalogTrialOffersOperation,
       read: GetProductCatalogTrialOffersIdOperation,
@@ -1451,29 +1575,35 @@ const stripeProductCatalogTrialOfferResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeProductResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeProductPropsSchema,
-    outputsSchema: StripeProductOutputsSchema,
-    identify: bindStripeProductReadInput,
-    projectOutputs: projectStripeProductOutputs,
-    operations: {
-      create: PostProductsOperation,
-      read: GetProductsIdOperation,
-      update: PostProductsIdOperation,
-      remove: PostProductsIdOperation,
-    },
-    removalValues: {
-      active: false,
-    } satisfies Omit<PostProductsIdInput, "id">,
-    deletedResponseMeansMissing: false,
-  });
-const stripePromotionCodeResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeProductResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeProductPropsSchema,
+  outputsSchema: StripeProductOutputsSchema,
+  identify: bindStripeProductReadInput,
+  projectOutputs: projectStripeProductOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Product"].observedProperties,
+  operations: {
+    create: PostProductsOperation,
+    read: GetProductsIdOperation,
+    update: PostProductsIdOperation,
+    remove: PostProductsIdOperation,
+  },
+  removalValues: {
+    active: false,
+  } satisfies Omit<PostProductsIdInput, "id">,
+  deletedResponseMeansMissing: false,
+});
+
+const stripePromotionCodeResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripePromotionCodePropsSchema,
     outputsSchema: StripePromotionCodeOutputsSchema,
     identify: bindStripePromotionCodeReadInput,
     projectOutputs: projectStripePromotionCodeOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::PromotionCode"]
+        .observedProperties,
     operations: {
       create: PostPromotionCodesOperation,
       read: GetPromotionCodesPromotionCodeOperation,
@@ -1482,26 +1612,32 @@ const stripePromotionCodeResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeQuoteResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeQuotePropsSchema,
-    outputsSchema: StripeQuoteOutputsSchema,
-    identify: bindStripeQuoteReadInput,
-    projectOutputs: projectStripeQuoteOutputs,
-    operations: {
-      create: PostQuotesOperation,
-      read: GetQuotesQuoteOperation,
-      update: PostQuotesQuoteOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeRadarValueListItemResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeQuoteResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeQuotePropsSchema,
+  outputsSchema: StripeQuoteOutputsSchema,
+  identify: bindStripeQuoteReadInput,
+  projectOutputs: projectStripeQuoteOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Quote"].observedProperties,
+  operations: {
+    create: PostQuotesOperation,
+    read: GetQuotesQuoteOperation,
+    update: PostQuotesQuoteOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeRadarValueListItemResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeRadarValueListItemPropsSchema,
     outputsSchema: StripeRadarValueListItemOutputsSchema,
     identify: bindStripeRadarValueListItemReadInput,
     projectOutputs: projectStripeRadarValueListItemOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::RadarValueListItem"]
+        .observedProperties,
     operations: {
       create: PostRadarValueListItemsOperation,
       read: GetRadarValueListItemsItemOperation,
@@ -1510,12 +1646,16 @@ const stripeRadarValueListItemResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeRadarValueListResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeRadarValueListResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeRadarValueListPropsSchema,
     outputsSchema: StripeRadarValueListOutputsSchema,
     identify: bindStripeRadarValueListReadInput,
     projectOutputs: projectStripeRadarValueListOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::RadarValueList"]
+        .observedProperties,
     operations: {
       create: PostRadarValueListsOperation,
       read: GetRadarValueListsValueListOperation,
@@ -1525,12 +1665,16 @@ const stripeRadarValueListResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeReportingReportRunResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeReportingReportRunResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeReportingReportRunPropsSchema,
     outputsSchema: StripeReportingReportRunOutputsSchema,
     identify: bindStripeReportingReportRunReadInput,
     projectOutputs: projectStripeReportingReportRunOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::ReportingReportRun"]
+        .observedProperties,
     operations: {
       create: PostReportingReportRunsOperation,
       read: GetReportingReportRunsReportRunOperation,
@@ -1538,12 +1682,15 @@ const stripeReportingReportRunResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeSetupIntentResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeSetupIntentResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeSetupIntentPropsSchema,
     outputsSchema: StripeSetupIntentOutputsSchema,
     identify: bindStripeSetupIntentReadInput,
     projectOutputs: projectStripeSetupIntentOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::SetupIntent"].observedProperties,
     operations: {
       create: PostSetupIntentsOperation,
       read: GetSetupIntentsIntentOperation,
@@ -1552,12 +1699,15 @@ const stripeSetupIntentResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeShippingRateResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeShippingRateResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeShippingRatePropsSchema,
     outputsSchema: StripeShippingRateOutputsSchema,
     identify: bindStripeShippingRateReadInput,
     projectOutputs: projectStripeShippingRateOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::ShippingRate"].observedProperties,
     operations: {
       create: PostShippingRatesOperation,
       read: GetShippingRatesShippingRateTokenOperation,
@@ -1566,26 +1716,32 @@ const stripeShippingRateResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeSourceResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeSourcePropsSchema,
-    outputsSchema: StripeSourceOutputsSchema,
-    identify: bindStripeSourceReadInput,
-    projectOutputs: projectStripeSourceOutputs,
-    operations: {
-      create: PostSourcesOperation,
-      read: GetSourcesSourceOperation,
-      update: PostSourcesSourceOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeSubscriptionItemResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeSourceResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeSourcePropsSchema,
+  outputsSchema: StripeSourceOutputsSchema,
+  identify: bindStripeSourceReadInput,
+  projectOutputs: projectStripeSourceOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Source"].observedProperties,
+  operations: {
+    create: PostSourcesOperation,
+    read: GetSourcesSourceOperation,
+    update: PostSourcesSourceOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeSubscriptionItemResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeSubscriptionItemPropsSchema,
     outputsSchema: StripeSubscriptionItemOutputsSchema,
     identify: bindStripeSubscriptionItemReadInput,
     projectOutputs: projectStripeSubscriptionItemOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::SubscriptionItem"]
+        .observedProperties,
     operations: {
       create: PostSubscriptionItemsOperation,
       read: GetSubscriptionItemsItemOperation,
@@ -1595,12 +1751,16 @@ const stripeSubscriptionItemResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeSubscriptionScheduleResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeSubscriptionScheduleResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeSubscriptionSchedulePropsSchema,
     outputsSchema: StripeSubscriptionScheduleOutputsSchema,
     identify: bindStripeSubscriptionScheduleReadInput,
     projectOutputs: projectStripeSubscriptionScheduleOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::SubscriptionSchedule"]
+        .observedProperties,
     operations: {
       create: PostSubscriptionSchedulesOperation,
       read: GetSubscriptionSchedulesScheduleOperation,
@@ -1609,12 +1769,15 @@ const stripeSubscriptionScheduleResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTaxLocationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTaxLocationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTaxLocationPropsSchema,
     outputsSchema: StripeTaxLocationOutputsSchema,
     identify: bindStripeTaxLocationReadInput,
     projectOutputs: projectStripeTaxLocationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TaxLocation"].observedProperties,
     operations: {
       create: PostTaxLocationsOperation,
       read: GetTaxLocationsLocationOperation,
@@ -1622,12 +1785,16 @@ const stripeTaxLocationResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTaxRegistrationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTaxRegistrationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTaxRegistrationPropsSchema,
     outputsSchema: StripeTaxRegistrationOutputsSchema,
     identify: bindStripeTaxRegistrationReadInput,
     projectOutputs: projectStripeTaxRegistrationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TaxRegistration"]
+        .observedProperties,
     operations: {
       create: PostTaxRegistrationsOperation,
       read: GetTaxRegistrationsIdOperation,
@@ -1636,26 +1803,32 @@ const stripeTaxRegistrationResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTaxRateResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeTaxRatePropsSchema,
-    outputsSchema: StripeTaxRateOutputsSchema,
-    identify: bindStripeTaxRateReadInput,
-    projectOutputs: projectStripeTaxRateOutputs,
-    operations: {
-      create: PostTaxRatesOperation,
-      read: GetTaxRatesTaxRateOperation,
-      update: PostTaxRatesTaxRateOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeTerminalConfigurationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTaxRateResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeTaxRatePropsSchema,
+  outputsSchema: StripeTaxRateOutputsSchema,
+  identify: bindStripeTaxRateReadInput,
+  projectOutputs: projectStripeTaxRateOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::TaxRate"].observedProperties,
+  operations: {
+    create: PostTaxRatesOperation,
+    read: GetTaxRatesTaxRateOperation,
+    update: PostTaxRatesTaxRateOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeTerminalConfigurationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTerminalConfigurationPropsSchema,
     outputsSchema: StripeTerminalConfigurationOutputsSchema,
     identify: bindStripeTerminalConfigurationReadInput,
     projectOutputs: projectStripeTerminalConfigurationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TerminalConfiguration"]
+        .observedProperties,
     operations: {
       create: PostTerminalConfigurationsOperation,
       read: GetTerminalConfigurationsConfigurationOperation,
@@ -1665,12 +1838,16 @@ const stripeTerminalConfigurationResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTerminalLocationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTerminalLocationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTerminalLocationPropsSchema,
     outputsSchema: StripeTerminalLocationOutputsSchema,
     identify: bindStripeTerminalLocationReadInput,
     projectOutputs: projectStripeTerminalLocationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TerminalLocation"]
+        .observedProperties,
     operations: {
       create: PostTerminalLocationsOperation,
       read: GetTerminalLocationsLocationOperation,
@@ -1680,12 +1857,16 @@ const stripeTerminalLocationResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTerminalReaderResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTerminalReaderResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTerminalReaderPropsSchema,
     outputsSchema: StripeTerminalReaderOutputsSchema,
     identify: bindStripeTerminalReaderReadInput,
     projectOutputs: projectStripeTerminalReaderOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TerminalReader"]
+        .observedProperties,
     operations: {
       create: PostTerminalReadersOperation,
       read: GetTerminalReadersReaderOperation,
@@ -1695,12 +1876,16 @@ const stripeTerminalReaderResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTestHelpersTestClockResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTestHelpersTestClockResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTestHelpersTestClockPropsSchema,
     outputsSchema: StripeTestHelpersTestClockOutputsSchema,
     identify: bindStripeTestHelpersTestClockReadInput,
     projectOutputs: projectStripeTestHelpersTestClockOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TestHelpersTestClock"]
+        .observedProperties,
     operations: {
       create: PostTestHelpersTestClocksOperation,
       read: GetTestHelpersTestClocksTestClockOperation,
@@ -1710,12 +1895,16 @@ const stripeTestHelpersTestClockResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeThreeDSecureAuthenticationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeThreeDSecureAuthenticationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeThreeDSecureAuthenticationPropsSchema,
     outputsSchema: StripeThreeDSecureAuthenticationOutputsSchema,
     identify: bindStripeThreeDSecureAuthenticationReadInput,
     projectOutputs: projectStripeThreeDSecureAuthenticationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::ThreeDSecureAuthentication"]
+        .observedProperties,
     operations: {
       create: PostThreeDSecureAuthenticationsOperation,
       read: GetThreeDSecureAuthenticationsAuthenticationOperation,
@@ -1723,53 +1912,63 @@ const stripeThreeDSecureAuthenticationResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTokenResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeTokenPropsSchema,
-    outputsSchema: StripeTokenOutputsSchema,
-    identify: bindStripeTokenReadInput,
-    projectOutputs: projectStripeTokenOutputs,
-    operations: {
-      create: PostTokensOperation,
-      read: GetTokensTokenOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeTopupResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeTopupPropsSchema,
-    outputsSchema: StripeTopupOutputsSchema,
-    identify: bindStripeTopupReadInput,
-    projectOutputs: projectStripeTopupOutputs,
-    operations: {
-      create: PostTopupsOperation,
-      read: GetTopupsTopupOperation,
-      update: PostTopupsTopupOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeTransferResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeTransferPropsSchema,
-    outputsSchema: StripeTransferOutputsSchema,
-    identify: bindStripeTransferReadInput,
-    projectOutputs: projectStripeTransferOutputs,
-    operations: {
-      create: PostTransfersOperation,
-      read: GetTransfersTransferOperation,
-      update: PostTransfersTransferOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeTreasuryCreditReversalResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTokenResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeTokenPropsSchema,
+  outputsSchema: StripeTokenOutputsSchema,
+  identify: bindStripeTokenReadInput,
+  projectOutputs: projectStripeTokenOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Token"].observedProperties,
+  operations: {
+    create: PostTokensOperation,
+    read: GetTokensTokenOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeTopupResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeTopupPropsSchema,
+  outputsSchema: StripeTopupOutputsSchema,
+  identify: bindStripeTopupReadInput,
+  projectOutputs: projectStripeTopupOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Topup"].observedProperties,
+  operations: {
+    create: PostTopupsOperation,
+    read: GetTopupsTopupOperation,
+    update: PostTopupsTopupOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeTransferResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeTransferPropsSchema,
+  outputsSchema: StripeTransferOutputsSchema,
+  identify: bindStripeTransferReadInput,
+  projectOutputs: projectStripeTransferOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Billing::Transfer"].observedProperties,
+  operations: {
+    create: PostTransfersOperation,
+    read: GetTransfersTransferOperation,
+    update: PostTransfersTransferOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeTreasuryCreditReversalResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTreasuryCreditReversalPropsSchema,
     outputsSchema: StripeTreasuryCreditReversalOutputsSchema,
     identify: bindStripeTreasuryCreditReversalReadInput,
     projectOutputs: projectStripeTreasuryCreditReversalOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TreasuryCreditReversal"]
+        .observedProperties,
     operations: {
       create: PostTreasuryCreditReversalsOperation,
       read: GetTreasuryCreditReversalsCreditReversalOperation,
@@ -1777,12 +1976,16 @@ const stripeTreasuryCreditReversalResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTreasuryDebitReversalResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTreasuryDebitReversalResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTreasuryDebitReversalPropsSchema,
     outputsSchema: StripeTreasuryDebitReversalOutputsSchema,
     identify: bindStripeTreasuryDebitReversalReadInput,
     projectOutputs: projectStripeTreasuryDebitReversalOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TreasuryDebitReversal"]
+        .observedProperties,
     operations: {
       create: PostTreasuryDebitReversalsOperation,
       read: GetTreasuryDebitReversalsDebitReversalOperation,
@@ -1790,12 +1993,16 @@ const stripeTreasuryDebitReversalResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTreasuryFinancialAccountResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTreasuryFinancialAccountResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTreasuryFinancialAccountPropsSchema,
     outputsSchema: StripeTreasuryFinancialAccountOutputsSchema,
     identify: bindStripeTreasuryFinancialAccountReadInput,
     projectOutputs: projectStripeTreasuryFinancialAccountOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TreasuryFinancialAccount"]
+        .observedProperties,
     operations: {
       create: PostTreasuryFinancialAccountsOperation,
       read: GetTreasuryFinancialAccountsFinancialAccountOperation,
@@ -1804,12 +2011,16 @@ const stripeTreasuryFinancialAccountResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTreasuryInboundTransferResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTreasuryInboundTransferResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTreasuryInboundTransferPropsSchema,
     outputsSchema: StripeTreasuryInboundTransferOutputsSchema,
     identify: bindStripeTreasuryInboundTransferReadInput,
     projectOutputs: projectStripeTreasuryInboundTransferOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TreasuryInboundTransfer"]
+        .observedProperties,
     operations: {
       create: PostTreasuryInboundTransfersOperation,
       read: GetTreasuryInboundTransfersIdOperation,
@@ -1817,12 +2028,16 @@ const stripeTreasuryInboundTransferResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTreasuryOutboundPaymentResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTreasuryOutboundPaymentResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTreasuryOutboundPaymentPropsSchema,
     outputsSchema: StripeTreasuryOutboundPaymentOutputsSchema,
     identify: bindStripeTreasuryOutboundPaymentReadInput,
     projectOutputs: projectStripeTreasuryOutboundPaymentOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TreasuryOutboundPayment"]
+        .observedProperties,
     operations: {
       create: PostTreasuryOutboundPaymentsOperation,
       read: GetTreasuryOutboundPaymentsIdOperation,
@@ -1830,12 +2045,16 @@ const stripeTreasuryOutboundPaymentResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeTreasuryOutboundTransferResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeTreasuryOutboundTransferResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeTreasuryOutboundTransferPropsSchema,
     outputsSchema: StripeTreasuryOutboundTransferOutputsSchema,
     identify: bindStripeTreasuryOutboundTransferReadInput,
     projectOutputs: projectStripeTreasuryOutboundTransferOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::TreasuryOutboundTransfer"]
+        .observedProperties,
     operations: {
       create: PostTreasuryOutboundTransfersOperation,
       read: GetTreasuryOutboundTransfersOutboundTransferOperation,
@@ -1843,12 +2062,16 @@ const stripeTreasuryOutboundTransferResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeWebhookEndpointResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeWebhookEndpointResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeWebhookEndpointDeclarationPropsSchema,
     outputsSchema: StripeWebhookEndpointOutputsSchema,
     identify: bindStripeWebhookEndpointReadInput,
     projectOutputs: projectStripeWebhookEndpointOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Billing::WebhookEndpoint"]
+        .observedProperties,
     request: {
       urlCredentials: [
         {
@@ -1868,12 +2091,16 @@ const stripeWebhookEndpointResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeProductCatalogImportResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeProductCatalogImportResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeProductCatalogImportPropsSchema,
     outputsSchema: StripeProductCatalogImportOutputsSchema,
     identify: bindStripeProductCatalogImportReadInput,
     projectOutputs: projectStripeProductCatalogImportOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Commerce::ProductCatalogImport"]
+        .observedProperties,
     operations: {
       create: PostV2CommerceProductCatalogImportsOperation,
       read: GetV2CommerceProductCatalogImportsIdOperation,
@@ -1881,12 +2108,15 @@ const stripeProductCatalogImportResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeAccountTokenResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeAccountTokenResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeAccountTokenPropsSchema,
     outputsSchema: StripeAccountTokenOutputsSchema,
     identify: bindStripeAccountTokenReadInput,
     projectOutputs: projectStripeAccountTokenOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Core::AccountToken"].observedProperties,
     operations: {
       create: PostV2CoreAccountTokensOperation,
       read: GetV2CoreAccountTokensIdOperation,
@@ -1894,26 +2124,32 @@ const stripeAccountTokenResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeAccountResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
-    propsSchema: StripeAccountPropsSchema,
-    outputsSchema: StripeAccountOutputsSchema,
-    identify: bindStripeAccountReadInput,
-    projectOutputs: projectStripeAccountOutputs,
-    operations: {
-      create: PostV2CoreAccountsOperation,
-      read: GetV2CoreAccountsIdOperation,
-      update: PostV2CoreAccountsIdOperation,
-    },
-    removalValues: {},
-    deletedResponseMeansMissing: false,
-  });
-const stripeEventDestinationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeAccountResourcePolicyDefinition = stripeResourcePolicyDefinition({
+  propsSchema: StripeAccountPropsSchema,
+  outputsSchema: StripeAccountOutputsSchema,
+  identify: bindStripeAccountReadInput,
+  projectOutputs: projectStripeAccountOutputs,
+  observedProperties:
+    stripeResourceCatalog["Stripe::Core::Account"].observedProperties,
+  operations: {
+    create: PostV2CoreAccountsOperation,
+    read: GetV2CoreAccountsIdOperation,
+    update: PostV2CoreAccountsIdOperation,
+  },
+  removalValues: {},
+  deletedResponseMeansMissing: false,
+});
+
+const stripeEventDestinationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeEventDestinationPropsSchema,
     outputsSchema: StripeEventDestinationOutputsSchema,
     identify: bindStripeEventDestinationReadInput,
     projectOutputs: projectStripeEventDestinationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Core::EventDestination"]
+        .observedProperties,
     operations: {
       create: PostV2CoreEventDestinationsOperation,
       read: GetV2CoreEventDestinationsIdOperation,
@@ -1923,12 +2159,15 @@ const stripeEventDestinationResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeGBBankAccountResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeGBBankAccountResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeGBBankAccountPropsSchema,
     outputsSchema: StripeGBBankAccountOutputsSchema,
     identify: bindStripeGBBankAccountReadInput,
     projectOutputs: projectStripeGBBankAccountOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Core::GBBankAccount"].observedProperties,
     operations: {
       create: PostV2CoreVaultGbBankAccountsOperation,
       read: GetV2CoreVaultGbBankAccountsIdOperation,
@@ -1936,12 +2175,15 @@ const stripeGBBankAccountResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeUSBankAccountResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeUSBankAccountResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeUSBankAccountPropsSchema,
     outputsSchema: StripeUSBankAccountOutputsSchema,
     identify: bindStripeUSBankAccountReadInput,
     projectOutputs: projectStripeUSBankAccountOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Core::USBankAccount"].observedProperties,
     operations: {
       create: PostV2CoreVaultUsBankAccountsOperation,
       read: GetV2CoreVaultUsBankAccountsIdOperation,
@@ -1950,12 +2192,16 @@ const stripeUSBankAccountResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeFinancialAddressResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeFinancialAddressResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeFinancialAddressPropsSchema,
     outputsSchema: StripeFinancialAddressOutputsSchema,
     identify: bindStripeFinancialAddressReadInput,
     projectOutputs: projectStripeFinancialAddressOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Money_management::FinancialAddress"]
+        .observedProperties,
     operations: {
       create: PostV2MoneyManagementFinancialAddressesOperation,
       read: GetV2MoneyManagementFinancialAddressesIdOperation,
@@ -1963,12 +2209,16 @@ const stripeFinancialAddressResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeInboundTransferResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeInboundTransferResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeInboundTransferPropsSchema,
     outputsSchema: StripeInboundTransferOutputsSchema,
     identify: bindStripeInboundTransferReadInput,
     projectOutputs: projectStripeInboundTransferOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Money_management::InboundTransfer"]
+        .observedProperties,
     operations: {
       create: PostV2MoneyManagementInboundTransfersOperation,
       read: GetV2MoneyManagementInboundTransfersIdOperation,
@@ -1976,12 +2226,16 @@ const stripeInboundTransferResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeOutboundPaymentResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeOutboundPaymentResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeOutboundPaymentPropsSchema,
     outputsSchema: StripeOutboundPaymentOutputsSchema,
     identify: bindStripeOutboundPaymentReadInput,
     projectOutputs: projectStripeOutboundPaymentOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Money_management::OutboundPayment"]
+        .observedProperties,
     operations: {
       create: PostV2MoneyManagementOutboundPaymentsOperation,
       read: GetV2MoneyManagementOutboundPaymentsIdOperation,
@@ -1989,12 +2243,16 @@ const stripeOutboundPaymentResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeOutboundSetupIntentResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeOutboundSetupIntentResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeOutboundSetupIntentPropsSchema,
     outputsSchema: StripeOutboundSetupIntentOutputsSchema,
     identify: bindStripeOutboundSetupIntentReadInput,
     projectOutputs: projectStripeOutboundSetupIntentOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Money_management::OutboundSetupIntent"]
+        .observedProperties,
     operations: {
       create: PostV2MoneyManagementOutboundSetupIntentsOperation,
       read: GetV2MoneyManagementOutboundSetupIntentsIdOperation,
@@ -2003,12 +2261,16 @@ const stripeOutboundSetupIntentResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripePayoutIntentResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripePayoutIntentResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripePayoutIntentPropsSchema,
     outputsSchema: StripePayoutIntentOutputsSchema,
     identify: bindStripePayoutIntentReadInput,
     projectOutputs: projectStripePayoutIntentOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Money_management::PayoutIntent"]
+        .observedProperties,
     operations: {
       create: PostV2MoneyManagementPayoutIntentsOperation,
       read: GetV2MoneyManagementPayoutIntentsIdOperation,
@@ -2017,12 +2279,16 @@ const stripePayoutIntentResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
-const stripeRecipientVerificationResourceCommandMetadataLayer =
-  stripeResourcePolicyRegistration({
+
+const stripeRecipientVerificationResourcePolicyDefinition =
+  stripeResourcePolicyDefinition({
     propsSchema: StripeRecipientVerificationPropsSchema,
     outputsSchema: StripeRecipientVerificationOutputsSchema,
     identify: bindStripeRecipientVerificationReadInput,
     projectOutputs: projectStripeRecipientVerificationOutputs,
+    observedProperties:
+      stripeResourceCatalog["Stripe::Money_management::RecipientVerification"]
+        .observedProperties,
     operations: {
       create: PostV2MoneyManagementRecipientVerificationsOperation,
       read: GetV2MoneyManagementRecipientVerificationsIdOperation,
@@ -2030,6 +2296,7 @@ const stripeRecipientVerificationResourceCommandMetadataLayer =
     removalValues: {},
     deletedResponseMeansMissing: false,
   });
+
 const stripeBillingConfigurationExportResourceCommandMetadataLayer =
   jsonFileResourcePolicyRegistration({
     propsSchema: StripeBillingConfigurationExportPropsSchema,
@@ -2040,93 +2307,96 @@ const stripeBillingConfigurationExportResourceCommandMetadataLayer =
       pathOutput: "OutputPath",
     },
   });
+
 /**
- * The stripeGeneratedResourceCommandLayer Layer lets stack commands find
- * the execution policy for each generated resource's saved identity.
- * Provider commands require StripeClient; file commands require the
- * application filesystem. Compose these registrations in the shared stack graph.
+ * Keep this Layer in the application when removing a Stripe declaration.
+ * The stack needs the saved resource type's policy to finish removal.
+ * The policy is prepared when that type receives its first command.
  *
+ * @see ../../../resourceCommandPolicyLayer.ts (registerResourceCommands)
  */
 export const stripeGeneratedResourceCommandLayer = Layer.mergeAll(
-  stripeV1AccountResourceCommandMetadataLayer,
-  stripeBankAccountResourceCommandMetadataLayer,
-  stripeCardResourceCommandMetadataLayer,
-  stripeApplePayDomainResourceCommandMetadataLayer,
-  stripeAppsInstallResourceCommandMetadataLayer,
-  stripeBillingAlertResourceCommandMetadataLayer,
-  stripeBillingCreditGrantResourceCommandMetadataLayer,
-  stripeBillingFeedbackOptionResourceCommandMetadataLayer,
-  stripeBillingMeterResourceCommandMetadataLayer,
-  stripeBillingPortalConfigurationResourceCommandMetadataLayer,
-  stripeChargeResourceCommandMetadataLayer,
-  stripeRefundResourceCommandMetadataLayer,
-  stripeCheckoutSessionResourceCommandMetadataLayer,
-  stripeClimateOrderResourceCommandMetadataLayer,
-  stripeCouponResourceCommandMetadataLayer,
-  stripeCreditNoteResourceCommandMetadataLayer,
-  stripeCustomerResourceCommandMetadataLayer,
-  stripeSubscriptionResourceCommandMetadataLayer,
-  stripeTaxIdResourceCommandMetadataLayer,
-  stripeEntitlementsFeatureResourceCommandMetadataLayer,
-  stripeFileLinkResourceCommandMetadataLayer,
-  stripeFinancialConnectionsSessionResourceCommandMetadataLayer,
-  stripeForwardingRequestResourceCommandMetadataLayer,
-  stripeIdentityVerificationSessionResourceCommandMetadataLayer,
-  stripeInvoiceitemResourceCommandMetadataLayer,
-  stripeInvoiceResourceCommandMetadataLayer,
-  stripeIssuingCardholderResourceCommandMetadataLayer,
-  stripeIssuingCardResourceCommandMetadataLayer,
-  stripeIssuingDisputeResourceCommandMetadataLayer,
-  stripeIssuingPersonalizationDesignResourceCommandMetadataLayer,
-  stripePaymentIntentResourceCommandMetadataLayer,
-  stripePaymentLinkResourceCommandMetadataLayer,
-  stripePaymentMethodConfigurationResourceCommandMetadataLayer,
-  stripePaymentMethodDomainResourceCommandMetadataLayer,
-  stripePaymentMethodResourceCommandMetadataLayer,
-  stripePayoutResourceCommandMetadataLayer,
-  stripePlanResourceCommandMetadataLayer,
-  stripePriceResourceCommandMetadataLayer,
-  stripeProductCatalogTrialOfferResourceCommandMetadataLayer,
-  stripeProductResourceCommandMetadataLayer,
-  stripePromotionCodeResourceCommandMetadataLayer,
-  stripeQuoteResourceCommandMetadataLayer,
-  stripeRadarValueListItemResourceCommandMetadataLayer,
-  stripeRadarValueListResourceCommandMetadataLayer,
-  stripeReportingReportRunResourceCommandMetadataLayer,
-  stripeSetupIntentResourceCommandMetadataLayer,
-  stripeShippingRateResourceCommandMetadataLayer,
-  stripeSourceResourceCommandMetadataLayer,
-  stripeSubscriptionItemResourceCommandMetadataLayer,
-  stripeSubscriptionScheduleResourceCommandMetadataLayer,
-  stripeTaxLocationResourceCommandMetadataLayer,
-  stripeTaxRegistrationResourceCommandMetadataLayer,
-  stripeTaxRateResourceCommandMetadataLayer,
-  stripeTerminalConfigurationResourceCommandMetadataLayer,
-  stripeTerminalLocationResourceCommandMetadataLayer,
-  stripeTerminalReaderResourceCommandMetadataLayer,
-  stripeTestHelpersTestClockResourceCommandMetadataLayer,
-  stripeThreeDSecureAuthenticationResourceCommandMetadataLayer,
-  stripeTokenResourceCommandMetadataLayer,
-  stripeTopupResourceCommandMetadataLayer,
-  stripeTransferResourceCommandMetadataLayer,
-  stripeTreasuryCreditReversalResourceCommandMetadataLayer,
-  stripeTreasuryDebitReversalResourceCommandMetadataLayer,
-  stripeTreasuryFinancialAccountResourceCommandMetadataLayer,
-  stripeTreasuryInboundTransferResourceCommandMetadataLayer,
-  stripeTreasuryOutboundPaymentResourceCommandMetadataLayer,
-  stripeTreasuryOutboundTransferResourceCommandMetadataLayer,
-  stripeWebhookEndpointResourceCommandMetadataLayer,
-  stripeProductCatalogImportResourceCommandMetadataLayer,
-  stripeAccountTokenResourceCommandMetadataLayer,
-  stripeAccountResourceCommandMetadataLayer,
-  stripeEventDestinationResourceCommandMetadataLayer,
-  stripeGBBankAccountResourceCommandMetadataLayer,
-  stripeUSBankAccountResourceCommandMetadataLayer,
-  stripeFinancialAddressResourceCommandMetadataLayer,
-  stripeInboundTransferResourceCommandMetadataLayer,
-  stripeOutboundPaymentResourceCommandMetadataLayer,
-  stripeOutboundSetupIntentResourceCommandMetadataLayer,
-  stripePayoutIntentResourceCommandMetadataLayer,
-  stripeRecipientVerificationResourceCommandMetadataLayer,
+  stripeResourcePoliciesLayer([
+    stripeV1AccountResourcePolicyDefinition,
+    stripeBankAccountResourcePolicyDefinition,
+    stripeCardResourcePolicyDefinition,
+    stripeApplePayDomainResourcePolicyDefinition,
+    stripeAppsInstallResourcePolicyDefinition,
+    stripeBillingAlertResourcePolicyDefinition,
+    stripeBillingCreditGrantResourcePolicyDefinition,
+    stripeBillingFeedbackOptionResourcePolicyDefinition,
+    stripeBillingMeterResourcePolicyDefinition,
+    stripeBillingPortalConfigurationResourcePolicyDefinition,
+    stripeChargeResourcePolicyDefinition,
+    stripeRefundResourcePolicyDefinition,
+    stripeCheckoutSessionResourcePolicyDefinition,
+    stripeClimateOrderResourcePolicyDefinition,
+    stripeCouponResourcePolicyDefinition,
+    stripeCreditNoteResourcePolicyDefinition,
+    stripeCustomerResourcePolicyDefinition,
+    stripeSubscriptionResourcePolicyDefinition,
+    stripeTaxIdResourcePolicyDefinition,
+    stripeEntitlementsFeatureResourcePolicyDefinition,
+    stripeFileLinkResourcePolicyDefinition,
+    stripeFinancialConnectionsSessionResourcePolicyDefinition,
+    stripeForwardingRequestResourcePolicyDefinition,
+    stripeIdentityVerificationSessionResourcePolicyDefinition,
+    stripeInvoiceitemResourcePolicyDefinition,
+    stripeInvoiceResourcePolicyDefinition,
+    stripeIssuingCardholderResourcePolicyDefinition,
+    stripeIssuingCardResourcePolicyDefinition,
+    stripeIssuingDisputeResourcePolicyDefinition,
+    stripeIssuingPersonalizationDesignResourcePolicyDefinition,
+    stripePaymentIntentResourcePolicyDefinition,
+    stripePaymentLinkResourcePolicyDefinition,
+    stripePaymentMethodConfigurationResourcePolicyDefinition,
+    stripePaymentMethodDomainResourcePolicyDefinition,
+    stripePaymentMethodResourcePolicyDefinition,
+    stripePayoutResourcePolicyDefinition,
+    stripePlanResourcePolicyDefinition,
+    stripePriceResourcePolicyDefinition,
+    stripeProductCatalogTrialOfferResourcePolicyDefinition,
+    stripeProductResourcePolicyDefinition,
+    stripePromotionCodeResourcePolicyDefinition,
+    stripeQuoteResourcePolicyDefinition,
+    stripeRadarValueListItemResourcePolicyDefinition,
+    stripeRadarValueListResourcePolicyDefinition,
+    stripeReportingReportRunResourcePolicyDefinition,
+    stripeSetupIntentResourcePolicyDefinition,
+    stripeShippingRateResourcePolicyDefinition,
+    stripeSourceResourcePolicyDefinition,
+    stripeSubscriptionItemResourcePolicyDefinition,
+    stripeSubscriptionScheduleResourcePolicyDefinition,
+    stripeTaxLocationResourcePolicyDefinition,
+    stripeTaxRegistrationResourcePolicyDefinition,
+    stripeTaxRateResourcePolicyDefinition,
+    stripeTerminalConfigurationResourcePolicyDefinition,
+    stripeTerminalLocationResourcePolicyDefinition,
+    stripeTerminalReaderResourcePolicyDefinition,
+    stripeTestHelpersTestClockResourcePolicyDefinition,
+    stripeThreeDSecureAuthenticationResourcePolicyDefinition,
+    stripeTokenResourcePolicyDefinition,
+    stripeTopupResourcePolicyDefinition,
+    stripeTransferResourcePolicyDefinition,
+    stripeTreasuryCreditReversalResourcePolicyDefinition,
+    stripeTreasuryDebitReversalResourcePolicyDefinition,
+    stripeTreasuryFinancialAccountResourcePolicyDefinition,
+    stripeTreasuryInboundTransferResourcePolicyDefinition,
+    stripeTreasuryOutboundPaymentResourcePolicyDefinition,
+    stripeTreasuryOutboundTransferResourcePolicyDefinition,
+    stripeWebhookEndpointResourcePolicyDefinition,
+    stripeProductCatalogImportResourcePolicyDefinition,
+    stripeAccountTokenResourcePolicyDefinition,
+    stripeAccountResourcePolicyDefinition,
+    stripeEventDestinationResourcePolicyDefinition,
+    stripeGBBankAccountResourcePolicyDefinition,
+    stripeUSBankAccountResourcePolicyDefinition,
+    stripeFinancialAddressResourcePolicyDefinition,
+    stripeInboundTransferResourcePolicyDefinition,
+    stripeOutboundPaymentResourcePolicyDefinition,
+    stripeOutboundSetupIntentResourcePolicyDefinition,
+    stripePayoutIntentResourcePolicyDefinition,
+    stripeRecipientVerificationResourcePolicyDefinition,
+  ]),
   stripeBillingConfigurationExportResourceCommandMetadataLayer,
 );

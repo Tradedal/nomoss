@@ -186,13 +186,14 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
       });
 
       /**
-       * The remove service method lets a native policy delete the object
-       * that matches the stack's saved identity. A mismatch stops the
-       * operation before it changes the provider. The stack can release
-       * ownership when a read confirms that the saved object is gone.
+       * Supply a retirement condition when the provider leaves a retired
+       * object readable. Once a read confirms retirement or absence, the stack
+       * can release ownership. A retry can finish without repeating a write
+       * when the first read proves either result. A different provider ID
+       * leaves the saved record in place and stops the operation.
        *
        * @see ./resourceStabilization.ts (waitForAbsence)
-       * @see ../../../node_modules/effect/src/Effect.ts (when)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (when)
        */
       const remove = <A, E, R>(
         request: (
@@ -201,6 +202,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
             readonly observed: Outputs;
           },
         ) => Effect.Effect<A, E, R>,
+        isRetired: (outputs: Outputs) => boolean = Fn.constFalse,
       ) =>
         Effect.fn("ResourceLifecycle.remove")(function* ({
           node,
@@ -208,8 +210,13 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
         }: ResourceRemoval) {
           const identity = yield* model.decodeOutputs(node, resource.identity);
 
-          const observation = lookup(identity, node);
-          const observed = yield* observation;
+          const observation = Effect.fnUntraced(function* () {
+            return yield* lookup(identity, node).pipe(
+              Effect.map(Option.filter((outputs) => !isRetired(outputs))),
+            );
+          });
+
+          const observed = yield* observation();
 
           yield* observed.pipe(
             Option.map((observed) =>
@@ -217,7 +224,7 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
             ),
             Effect.transposeOption,
             Effect.flatMap((submitted) =>
-              observation.pipe(
+              observation().pipe(
                 stabilization.waitForAbsence(timeout),
                 Effect.when(Effect.succeed(Option.isSome(submitted))),
               ),

@@ -24,10 +24,9 @@ import { StripeSchemaCompiler } from "./stripeSchemaCompiler.js";
 import { StripeSourceLoader } from "./stripeSourceLoader.js";
 
 /**
- * The StripeClientGenerator service produces one client for resources found
- * in Stripe's pinned specification and local resources registered by the
- * application. It allows inspection of that client before publication can
- * replace the existing files.
+ * Published clients and resource contracts need to agree on operation IDs and
+ * output names. Inspect them together from one pinned Stripe source and the
+ * local resource manifest before replacing the published files.
  */
 export class StripeClientGenerator extends Context.Service<StripeClientGenerator>()(
   "nomoss/tools/stripe/generator/stripeClientGenerator",
@@ -46,148 +45,161 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
       const publisher = yield* StripeModulePublisher;
 
       /**
-       * The renderModules service method returns the selected client modules
-       * for review and leaves published files unchanged. Operation IDs restrict
-       * discovery and compilation to those API operations; an empty selection
-       * includes every operation. The caller must supply the original
-       * specification selected by openapi-source.json in
-       * referenceDirectory. The local manifest declares input contracts and
-       * document projections for application resources.
+       * Use the prepared definitions for both command previews and complete
+       * generation so they select the same resources from the pinned source.
+       * When operation IDs limit the input, discovery and hint validation
+       * apply to that selection.
        *
-       * The method fails for an invalid manifest, a checksum mismatch, or a
-       * missing local property. Failures in source correction, resource discovery,
-       * schema compilation, or module emission also propagate. The
-       * complete operation works in memory and preserves existing output files.
+       * @see ../README.md (Compose resource generation)
+       */
+      const prepare = Effect.fn("StripeClientGenerator.prepare")(function* (
+        referenceDirectory: string,
+        operationIds: ReadonlyArray<string> = [],
+      ) {
+        const source = yield* fs
+          .readFileString("tools/stripe/openapi-source.json")
+          .pipe(
+            Effect.flatMap(
+              Schema.decodeEffect(Schema.fromJsonString(StripeOpenApiSource)),
+            ),
+          );
+
+        const specification = yield* loader.loadOpenApiDocument(
+          referenceDirectory,
+          source,
+        );
+
+        // Discover relationships from Stripe's corrected definitions before
+        // normalizing nullability for Effect's schema importer.
+        const sourceCatalog = yield* catalogs.buildOperationCatalog(
+          {
+            provider: "Stripe",
+            service: "Stripe",
+            name: source.specification,
+            format: "OpenApi",
+          },
+          specification,
+          operationIds,
+        );
+
+        const graph = yield* resourceSchemas.buildGraph(sourceCatalog);
+
+        const hints = yield* Match.value(operationIds.length).pipe(
+          Match.when(0, () => Effect.succeed(source.resourceHints)),
+          Match.orElse(() =>
+            Effect.gen(function* () {
+              const candidates = yield* resourceBindings.discoverResources(
+                sourceCatalog,
+                graph,
+                source.resourceHints,
+              );
+
+              const selected: OpenApiResourceHints = Record.filter(
+                source.resourceHints,
+                (_, name) =>
+                  Arr.some(
+                    candidates.resources,
+                    (resource) => resource.name === name,
+                  ),
+              );
+
+              return selected;
+            }),
+          ),
+        );
+
+        const discovered = yield* resourceCatalogs.buildDiscoveredCatalog(
+          sourceCatalog,
+          hints,
+          source.resourceNamespace,
+          graph,
+        );
+
+        const normalized = yield* resourceSchemas.normalizeNullability(
+          sourceCatalog,
+          graph,
+        );
+
+        const catalog = yield* catalogs.buildOperationCatalog(
+          sourceCatalog.source,
+          normalized,
+          operationIds,
+        );
+
+        const document = yield* Schema.decodeUnknownEffect(
+          StripeOpenApiDocument,
+        )(normalized);
+
+        // Keep resources whose create encoding cannot run in the catalog so
+        // the published issues explain why applications cannot execute them.
+        const preparation = yield* bindings.prepareResourceClients(
+          catalog,
+          discovered,
+        );
+
+        const discoveredResources = preparation.resources;
+
+        const operations = yield* bindings.bindClientOperations(
+          catalog,
+          source,
+          discoveredResources,
+        );
+
+        const apiResources = Arr.filter(
+          Record.values(discoveredResources),
+          (resource) => resource.operations !== undefined,
+        );
+
+        const localSource = yield* fs
+          .readFileString("tools/stripe/local-resource-source.json")
+          .pipe(
+            Effect.flatMap(
+              Schema.decodeEffect(
+                Schema.fromJsonString(JsonSchemaResourceSource),
+              ),
+            ),
+          );
+
+        const localResources =
+          yield* resourceCatalogs.prepareJsonSchemaResources(localSource);
+
+        const resources = Arr.appendAll(
+          apiResources,
+          Arr.map(localResources, (resource) => resource.catalog),
+        );
+
+        return {
+          source,
+          catalog,
+          document,
+          operations,
+          resources,
+          localResources,
+          discoveredResources,
+          unresolved: preparation.unresolved,
+        };
+      });
+
+      /**
+       * Use the returned modules to review changes before replacing the
+       * published client. A failed compilation leaves those files available
+       * to applications.
        */
       const renderModules = Effect.fn("StripeClientGenerator.renderModules")(
         function* (
           referenceDirectory: string,
           operationIds: ReadonlyArray<string> = [],
         ) {
-          const source = yield* fs
-            .readFileString("tools/stripe/openapi-source.json")
-            .pipe(
-              Effect.flatMap(
-                Schema.decodeEffect(Schema.fromJsonString(StripeOpenApiSource)),
-              ),
-            );
-
-          const specification = yield* loader.loadOpenApiDocument(
-            referenceDirectory,
+          const {
             source,
-          );
-
-          /**
-           * The catalog used for discovery retains the corrected definitions
-           * that establish relationships between resources. The catalog used
-           * for compilation expresses their nullable constraints in a form
-           * that Effect's schema importer can consume.
-           */
-          const sourceCatalog = yield* catalogs.buildOperationCatalog(
-            {
-              provider: "Stripe",
-              service: "Stripe",
-              name: source.specification,
-              format: "OpenApi",
-            },
-            specification,
-            operationIds,
-          );
-
-          const graph = yield* resourceSchemas.buildGraph(sourceCatalog);
-
-          const hints = yield* Match.value(operationIds.length).pipe(
-            Match.when(0, () => Effect.succeed(source.resourceHints)),
-            Match.orElse(() =>
-              Effect.gen(function* () {
-                const candidates = yield* resourceBindings.discoverResources(
-                  sourceCatalog,
-                  graph,
-                  source.resourceHints,
-                );
-
-                const selected: OpenApiResourceHints = Record.filter(
-                  source.resourceHints,
-                  (_, name) =>
-                    Arr.some(
-                      candidates.resources,
-                      (resource) => resource.name === name,
-                    ),
-                );
-
-                return selected;
-              }),
-            ),
-          );
-
-          const discovered = yield* resourceCatalogs.buildDiscoveredCatalog(
-            sourceCatalog,
-            hints,
-            source.resourceNamespace,
-            graph,
-          );
-
-          const normalized = yield* resourceSchemas.normalizeNullability(
-            sourceCatalog,
-            graph,
-          );
-
-          const catalog = yield* catalogs.buildOperationCatalog(
-            sourceCatalog.source,
-            normalized,
-            operationIds,
-          );
-
-          const document = yield* Schema.decodeUnknownEffect(
-            StripeOpenApiDocument,
-          )(normalized);
-
-          /**
-           * The prepared catalog keeps a resource available for inspection
-           * when its creation request uses an unsupported encoding. Its issues
-           * explain why the published metadata has no executable client for
-           * that resource.
-           */
-          const preparation = yield* bindings.prepareResourceClients(
             catalog,
-            discovered,
-          );
-
-          const discoveredResources = preparation.resources;
-
-          const operations = yield* bindings.bindClientOperations(
-            catalog,
-            source,
+            document,
+            operations,
+            resources,
+            localResources,
             discoveredResources,
-          );
-
-          const apiResources = Arr.filter(
-            Record.values(discoveredResources),
-            (resource) => resource.operations !== undefined,
-          );
-
-          const localSource = yield* fs
-            .readFileString("tools/stripe/local-resource-source.json")
-            .pipe(
-              Effect.flatMap(
-                Schema.decodeEffect(
-                  Schema.fromJsonString(JsonSchemaResourceSource),
-                ),
-              ),
-            );
-
-          /**
-           * The JsonSchemaResourceSource declaration selects document fields
-           * from the same input contract that validates the local resource.
-           * Those projections preserve each selected field's constraints.
-           */
-          const localResources =
-            yield* resourceCatalogs.prepareJsonSchemaResources(localSource);
-
-          const resources = Arr.appendAll(
-            apiResources,
-            Arr.map(localResources, (resource) => resource.catalog),
-          );
+            unresolved,
+          } = yield* prepare(referenceDirectory, operationIds);
 
           /**
            * The root schemas receive their public names by position during
@@ -217,7 +229,7 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
             resources,
             localResources,
             discoveredResources,
-            preparation.unresolved,
+            unresolved,
           );
 
           const rendered: ReadonlyArray<SourceFile> = modules;
@@ -257,7 +269,7 @@ export class StripeClientGenerator extends Context.Service<StripeClientGenerator
         return published;
       });
 
-      return { renderModules, generate };
+      return { prepare, renderModules, generate };
     }),
   },
 ) {}

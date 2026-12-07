@@ -120,7 +120,7 @@ To inspect a declaration schema before publication, run the input compiler below
 timeout -k 1s 15s nice -n 10 env NODE_OPTIONS='--max-old-space-size=512 --v8-pool-size=1' UV_THREADPOOL_SIZE=1 GOMAXPROCS=1 NOMOSS_RESOURCE_TYPE='Stripe::Billing::Price' node --import tsx tools/compileStripeResourceInputs.ts
 ```
 
-To inspect generated command registrations, run the command below. It reads the pinned provider source and published resource catalog, then uses the production operation bindings and emitter to write .nomoss/stripe-command-feedback/resourceCommands.ts. Existing operation clients and schemas remain unchanged.
+To inspect generated command registrations, run the command below. It discovers the resources and their read properties from the pinned provider source, then writes resourceCatalog.ts and resourceCommands.ts under .nomoss/stripe-command-feedback. Compare both candidates with the published modules before replacing them. The command leaves published clients and schemas in place.
 
 ```sh
 timeout -k 1s 15s nice -n 10 env NODE_OPTIONS='--max-old-space-size=512 --v8-pool-size=1' UV_THREADPOOL_SIZE=1 GOMAXPROCS=1 node --import tsx tools/compileStripeResourceCommands.ts

@@ -28,6 +28,7 @@ import type { ResourceCommandFailure } from "../resource/resourceCommandPolicy.j
 import {
   type EnvironmentState,
   EnvironmentStateSchema,
+  type ResourceCreateAttempt,
   type ResourceFailure,
   ResourceFailureSchema,
   type ResourceState,
@@ -35,6 +36,13 @@ import {
   type ResourceStateSnapshot,
 } from "./resourceState.js";
 import { StateSecretService } from "./stateSecretService.js";
+
+const matchesResourceInstance = (node: ResourceNode) => {
+  const instanceKey = resourceInstanceKey(node);
+
+  return (state: ResourceState) =>
+    resourceInstanceKey(state.node) === instanceKey;
+};
 
 /**
  * The ResourceStateStore service requires secret handling and schema-validated
@@ -332,9 +340,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
 
         const existing = Arr.findFirst(
           states,
-          (state) =>
-            resourceInstanceKey(state.node) ===
-            resourceInstanceKey(action.node),
+          matchesResourceInstance(action.node),
         );
 
         const startedAt = yield* DateTime.now.pipe(
@@ -344,12 +350,26 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         const resourceState: ResourceState = Match.value(action).pipe(
           Match.tag("Create", ({ node }) =>
             existing.pipe(
-              Option.filter(
-                (state) =>
-                  state._tag === "Creating" && state.submitted === true,
+              Option.flatMap(
+                Match.type<ResourceState>().pipe(
+                  Match.whenOr(
+                    { _tag: "Creating", submitted: true },
+                    { _tag: "Creating", attempt: Match.defined },
+                    (state) => state,
+                  ),
+                  Match.tag("Creating", (state) =>
+                    ResourceStateSchema.make({ ...state, node, startedAt }),
+                  ),
+                  Match.option,
+                ),
               ),
               Option.getOrElse(() =>
-                ResourceStateSchema.make({ _tag: "Creating", node, startedAt }),
+                ResourceStateSchema.make({
+                  _tag: "Creating",
+                  node,
+                  startedAt,
+                  unsubmitted: true,
+                }),
               ),
             ),
           ),
@@ -401,22 +421,74 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
       }, changes.withPermits(1));
 
       /**
-       * The recordResourceCreation service method requires an active creation
-       * for the supplied generation. The saved identity is available to
-       * teardown, and dependent resources must wait for confirmation before
-       * they can use the outputs.
+       * Wait for this call to succeed before sending the first create
+       * request, so a restart can recover its token. A saved attempt or
+       * provider response means a retry must use the existing record.
        *
-       * @see ../../../node_modules/effect/src/Semaphore.ts (withPermits)
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
+       */
+      const recordResourceCreateAttempt = Effect.fn(
+        "ResourceStateStore.recordResourceCreateAttempt",
+      )(function* (
+        stack: string,
+        node: ResourceNode,
+        attempt: ResourceCreateAttempt,
+      ) {
+        const states = yield* restoreResourceStates(stack);
+
+        const unsubmittedCreation = Match.type<ResourceState>().pipe(
+          Match.when({ _tag: "Creating", unsubmitted: true }, (state) => state),
+          Match.option,
+        );
+
+        const matchesInstance = matchesResourceInstance(node);
+        const active = yield* Arr.findFirst(states, (state) =>
+          unsubmittedCreation(state).pipe(
+            Option.filter(matchesInstance),
+            Option.filter(({ attempt }) => Predicate.isUndefined(attempt)),
+            Option.filter(({ submitted }) => Predicate.isUndefined(submitted)),
+          ),
+        ).pipe(Effect.fromOption);
+
+        const recorded = ResourceStateSchema.make({
+          _tag: "Creating",
+          node: active.node,
+          startedAt: active.startedAt,
+          lastFailure: active.lastFailure,
+          attempt,
+        });
+
+        yield* persistResourceStates(
+          stack,
+          Arr.map(states, (state) =>
+            Match.value(state === active).pipe(
+              Match.when(true, () => recorded),
+              Match.orElse(() => state),
+            ),
+          ),
+        );
+      }, changes.withPermits(1));
+
+      /**
+       * Once a create returns, teardown can use the saved provider ID for
+       * this generation. Dependent resources wait for confirmation before
+       * they can use the returned outputs.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
        */
       const recordResourceCreation = Effect.fn(
         "ResourceStateStore.recordResourceCreation",
       )(function* (stack: string, node: ResourceNode) {
         const states = yield* restoreResourceStates(stack);
-        const active = yield* Arr.findFirst(
-          states,
-          (state): state is Extract<ResourceState, { _tag: "Creating" }> =>
-            state._tag === "Creating" &&
-            resourceInstanceKey(state.node) === resourceInstanceKey(node),
+
+        const creation = Match.type<ResourceState>().pipe(
+          Match.tag("Creating", (state) => state),
+          Match.option,
+        );
+
+        const matchesInstance = matchesResourceInstance(node);
+        const active = yield* Arr.findFirst(states, (state) =>
+          creation(state).pipe(Option.filter(matchesInstance)),
         ).pipe(Effect.fromOption);
 
         yield* persistResourceStates(
@@ -650,6 +722,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         saveResources,
         markResourceStarted,
         recordResourceCreation,
+        recordResourceCreateAttempt,
         rejectResourceCreation,
         rejectResourceUpdate,
         markResourceApplied,

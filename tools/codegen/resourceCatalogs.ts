@@ -140,11 +140,8 @@ export class ResourceCatalogs extends Context.Service<ResourceCatalogs>()(
         const retained = selection.retainOnRead ?? [];
         const secretOutputs = selection.stateSecretOutputKeys ?? [];
 
-        const responseFields = yield* selectResponseOutputs(
-          graph,
-          typeName,
-          selection,
-        );
+        const { fields: responseFields, observedProperties } =
+          yield* selectResponseOutputs(graph, typeName, selection);
 
         const inputFields = yield* selectInputOutputs(
           catalog,
@@ -204,6 +201,7 @@ export class ResourceCatalogs extends Context.Service<ResourceCatalogs>()(
           stateSecretOutputKeys: secretOutputs,
           primaryIdentifier: described.primaryIdentifier,
           operations: binding,
+          observedProperties,
           outputs: Record.fromEntries(
             Arr.map(fields, (field) =>
               Tuple.make(field.name, {
@@ -980,8 +978,11 @@ export class ResourceCatalogs extends Context.Service<ResourceCatalogs>()(
       );
 
       /**
-       * The selectResponseOutputs helper validates selected provider fields
-       * and retains their validation and source locations for catalog construction.
+       * An open response schema may accept extra fields that the provider
+       * has no contract to return. Command policies need the modeled field
+       * names to reject updates whose result a read cannot confirm.
+       *
+       * @see ./openApiResourceSchemas.ts (OpenApiResourceSchemas.readProperties)
        */
       const selectResponseOutputs = Effect.fn(
         "ResourceCatalogs.selectResponseOutputs",
@@ -1000,7 +1001,12 @@ export class ResourceCatalogs extends Context.Service<ResourceCatalogs>()(
             readResponseOutput(typeName, selection.schema, properties, entry),
           );
 
-        return fields;
+        return {
+          fields,
+          observedProperties: Arr.dedupe(
+            Arr.map(properties, ({ name }) => name),
+          ),
+        };
       });
 
       /**
