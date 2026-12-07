@@ -15,17 +15,13 @@ import {
   Context,
   Effect,
   FileSystem,
+  Function as Fn,
   Layer,
   Match,
   Option,
   Schema,
 } from "effect";
-import {
-  FetchHttpClient,
-  HttpClient,
-  HttpClientRequest,
-  type HttpClientResponse,
-} from "effect/http";
+import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 import { AwsSessionCredentials } from "../client-core/awsCredentialSession.js";
 import {
   awsCredentialExchangeClientLayer,
@@ -112,32 +108,21 @@ export class AwsWorkloadCredentials extends Context.Service<AwsWorkloadCredentia
       const metadata = HttpClient.withScope(HttpClient.filterStatusOk(http));
 
       /**
-       * The readMetadata operation consumes the body before releasing the HTTP
-       * scope. Workload tokens stay on the configured address with transports
-       * that honor FetchHttpClient.RequestInit or disable redirects by default.
+       * Apply finishMetadataRead after selecting the response body. The HTTP
+       * scope keeps the response open until the body is read, and the deadline
+       * covers both steps. The Fetch transport rejects redirects so it cannot
+       * forward a workload token to another address.
        *
        * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (withScope and filterStatusOk)
+       * @see ../../../../refs/effect/packages/effect/src/Effect.ts (scoped and timeout)
        */
-      const readMetadata = Effect.fnUntraced(
-        function* <A, E, R>(
-          request: HttpClientRequest.HttpClientRequest,
-          read: (
-            response: HttpClientResponse.HttpClientResponse,
-          ) => Effect.Effect<A, E, R>,
-        ) {
-          const response = yield* metadata.execute(request);
-
-          return yield* read(response);
-        },
-        (effect) =>
-          effect.pipe(
-            Effect.scoped,
-            Effect.timeout("1 second"),
-            Effect.provideService(FetchHttpClient.RequestInit, {
-              redirect: "error",
-            }),
-            Effect.withTracerEnabled(false),
-          ),
+      const finishMetadataRead = Fn.flow(
+        Effect.scoped,
+        Effect.timeout("1 second"),
+        Effect.provideService(FetchHttpClient.RequestInit, {
+          redirect: "error",
+        }),
+        Effect.withTracerEnabled(false),
       );
 
       /**
@@ -256,10 +241,9 @@ export class AwsWorkloadCredentials extends Context.Service<AwsWorkloadCredentia
                   }),
               });
 
-              return yield* readMetadata(
-                request,
-                (response) => response.json,
-              ).pipe(
+              return yield* metadata.execute(request).pipe(
+                Effect.flatMap((response) => response.json),
+                finishMetadataRead,
                 Effect.flatMap(Schema.decodeUnknownEffect(metadataSession)),
               );
             }),
@@ -305,34 +289,47 @@ export class AwsWorkloadCredentials extends Context.Service<AwsWorkloadCredentia
             Match.exhaustive,
           );
 
-          const token = yield* readMetadata(
-            HttpClientRequest.put(`${origin}/latest/api/token`, {
-              headers: { "x-aws-ec2-metadata-token-ttl-seconds": "21600" },
-            }),
-            (response) => response.text,
-          ).pipe(Effect.flatMap(Schema.decodeEffect(headerToken)));
+          const token = yield* metadata
+            .execute(
+              HttpClientRequest.put(`${origin}/latest/api/token`, {
+                headers: { "x-aws-ec2-metadata-token-ttl-seconds": "21600" },
+              }),
+            )
+            .pipe(
+              Effect.flatMap((response) => response.text),
+              finishMetadataRead,
+              Effect.flatMap(Schema.decodeEffect(headerToken)),
+            );
 
           const headers = { "x-aws-ec2-metadata-token": token };
-          const role = yield* readMetadata(
-            HttpClientRequest.get(`${origin}${imdsRolePath}`, { headers }),
-            (response) => response.text,
-          ).pipe(
-            Effect.flatMap(
-              Schema.decodeEffect(
-                Schema.Trim.pipe(
-                  Schema.decodeTo(GetRoleRequest.fields.RoleName),
+          const role = yield* metadata
+            .execute(
+              HttpClientRequest.get(`${origin}${imdsRolePath}`, { headers }),
+            )
+            .pipe(
+              Effect.flatMap((response) => response.text),
+              finishMetadataRead,
+              Effect.flatMap(
+                Schema.decodeEffect(
+                  Schema.Trim.pipe(
+                    Schema.decodeTo(GetRoleRequest.fields.RoleName),
+                  ),
                 ),
               ),
-            ),
-          );
+            );
 
-          return yield* readMetadata(
-            HttpClientRequest.get(
-              `${origin}${imdsRolePath}${encodeURIComponent(role)}`,
-              { headers },
-            ),
-            (response) => response.json,
-          ).pipe(Effect.flatMap(Schema.decodeUnknownEffect(metadataSession)));
+          return yield* metadata
+            .execute(
+              HttpClientRequest.get(
+                `${origin}${imdsRolePath}${encodeURIComponent(role)}`,
+                { headers },
+              ),
+            )
+            .pipe(
+              Effect.flatMap((response) => response.json),
+              finishMetadataRead,
+              Effect.flatMap(Schema.decodeUnknownEffect(metadataSession)),
+            );
         },
         Effect.mapError((error) =>
           Match.value(error).pipe(
