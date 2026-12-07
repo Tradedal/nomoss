@@ -220,4 +220,21 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ssm:parameter:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ssm",
+      resource: "parameter",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ssm/parameter.js");
+      const declaration = await import("./resources/ssm/parameter.js");
+      return {
+        policy: policyModule.SsmParameterPolicy,
+        schema: declaration.AWSParameterResourceSchema,
+        outputsSchema: declaration.AWSParameterOutputsSchema,
+      };
+    },
+  },
 } as const;

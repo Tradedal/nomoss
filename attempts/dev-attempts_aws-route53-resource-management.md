@@ -14,27 +14,43 @@ When handing off work from an agent worktree, record the branch, reviewed commit
 
 Nomoss needs to manage an existing public hosted zone while preserving its zone ID, name servers, records, and consumer access. Test adoption with disposable resources in an isolated AWS account.
 
-On `dev`, an application can declare a [hosted zone](../providers/aws/generated/resources/route53/hostedzone.ts) and [record sets](../providers/aws/generated/resources/route53/recordset.ts) in a Nomoss stack. Applying either resource fails before sending a Route 53 request because the [AWS registry](../providers/aws/management/resourcePolicies.ts) has no handler for its resource type. The [generated client](../providers/aws/sdk/generated/clients/route-53/client.ts) supplies the AWS operations that those handlers will call.
-
 ## Direction
 
-Use the existing [resource lifecycle](../docs/application/resource-operations.md) to keep a stack change pending until AWS confirms the result. Routine updates and deletes use the saved resource identity, and AWS evaluates the caller's access. During explicit adoption, check for a prior claim before writing Nomoss ownership tags.
-
-Register the Route 53 resource types through the existing AWS registry. Before changing how registration or the lifecycle works, show which AWS requirement the existing API cannot express and what fails in the public stack workflow. Get review of that gap before changing shared code. Before proposing a Route 53 rule for another resource type, verify that its workload needs the same rule. Keep other AWS resource repairs and generator changes that affect the whole catalog in separate tasks.
-
-Let Effect infer the result, failure, and service types from the operations it composes. Remove helpers and aliases that only forward those types. Separate decisions and AWS calls with blank lines. Place comments beside the decision they explain and cite the AWS rule or repository contract that supports it. Use the [code review checklist](../docs/development/review-code.md) before marking the workflow complete.
+A Route 53 policy addresses changes by saved ID and waits for AWS to confirm propagation. Adoption must verify the account and look for an existing ownership claim before writing a tag or saving ownership. A registrar name-server change is a separate operation from writing an NS record in a parent zone.
 
 ## Completed work
 
-All tasks below are open.
+- [x] The [live Route 53 suite](../tests/aws/native/route53/dns.integration.test.ts) confirmed that stacks can create, update, and remove public hosted zones and simple TXT and NS records. Updates kept the zone and record IDs. Teardown removed the declared objects and preserved an unrelated record. The registry can load both policies on demand. Private zone associations, query logging, aliases, routing policies, health checks, and other record types remain outside this implementation.
+- [x] A [record set](../providers/aws/generated/resources/route53/recordset.ts) can take a hosted zone entity for `HostedZoneId`. A literal ID still works for an existing zone; name lookup requires one matching public zone. A parent delegation can use child name servers from a prior apply.
+- [x] The [generated client](../tools/awsServiceResources/sources/route-53.json) accepts the delegation set path AWS returns and validates bare IDs for requests.
+- [x] The [publisher discovery test](../tests/aws/native/ssm/parameter.integration.test.ts) uses an advanced SSM parameter to advertise the publisher's IAM role. Apply changes the role ARN readers see at the original parameter ARN and keeps a tag added outside the stack. Teardown removes the parameter and clears its saved ownership. The test passed in the isolated account. Commit `65c6c94b` on `feat/route53-dns` contains the policy and test.
 
 ## Tasks
 
-- [ ] Create a public hosted zone through the stack API. Wait for Route 53 to report `INSYNC` before declaring the zone ready. Verify that a comment update preserves its ID and name servers. On teardown, confirm that AWS removed the zone before Nomoss clears its saved record.
-- [ ] Publish and update a TXT record and a parent NS record that delegates to a child zone. Support a zone declared in the stack and an existing zone selected by ID. Use the current record values AWS requires for deletion and verify that unrelated records survive updates and teardown.
-- [ ] Adopt an existing hosted zone by AWS account and zone ID. Require explicit takeover when another stack has claimed it. Verify that a retry after an interrupted state save recovers the same zone ID and preserves name servers, DNS records, and unrelated tags.
-- [ ] Verify the application's DNS access across AWS accounts. Confirm that the configured IAM role can change permitted records and that AWS denies a change outside its grants. If the application shares DNS outputs through SSM and RAM, verify that the receiving account can read the advanced parameter by ARN and that withdrawing the share removes access.
-- [ ] Check the application's remaining CDK declarations to establish which other Route 53 features are needed before adding management. Review aliases, routing policies, private zone associations, query logging, reusable delegation sets, and registrar name servers wherever they appear. Treat a registrar name server change as a separate operation from editing an NS record in the parent zone.
+### Adopt an existing zone and delegation set
+
+Rehearse adopting an existing zone in an isolated account. The next plan should propose no changes, and the existing records and name servers should stay in place.
+
+- [ ] Manage the reusable delegation set and adopt an existing zone by AWS account and ID. Rehearse with disposable resources. Preserve IDs, name servers, DNS records, and unrelated tags. Require explicit takeover when another stack has claimed an object. A completed rehearsal has saved ownership and an empty plan.
+
+### Preserve publisher access across accounts
+
+The receiving account needs to read the IAM role ARN from the shared parameter. The role must allow the publisher to change only the DNS records it owns.
+
+- [ ] Let another AWS account discover the publisher's IAM role. Manage the RAM share for the advanced SSM parameter. Verify that a recipient can read the parameter by ARN and loses access when the share is withdrawn.
+- [ ] Verify that the publisher can change permitted DNS records and receives a denial outside its IAM grants. Review existing CDK declarations for aliases, routing, private zone associations, query logging, and registrar settings before adding management.
+
+### Delegate a child zone in one apply
+
+A parent NS record needs the parent zone ID and all name servers assigned to the child. The parent ID already resolves from a hosted zone entity.
+
+- [ ] Let the generated record declaration take the child's complete `NameServers` list as `ResourceRecords`. The [metadata importer](../tools/awsResources/awsResourceMetadata.ts#L242) treats an array relationship as a reference for one member, so the manifest trial produced a nested list that request validation rejects. Obtain approval before extending the generator. A single apply should create the zones and publish the returned child name servers in the parent.
+
+### Deferred recovery after interruption
+
+Route 53 can accept a write before the stack saves its reply. The next run needs evidence of the accepted change and its ownership.
+
+- [ ] Keep ownership available when a reply is lost or adoption stops before state is saved. A record can appear in a list before propagation, and matching values alone cannot establish ownership. Repeating a hosted zone create with the same caller reference does not recover the change ID required by `GetChange`. Use provider evidence to resume the same operation or stop safely with ownership intact.
 
 ## References
 

@@ -8,32 +8,55 @@ State the result each task must deliver and the behavior that establishes comple
 
 Before marking a task complete, compare the requested result and initial behavior with what the affected workflow now delivers. Confirm that it preserves the required existing behavior.
 
+When handing off work from an agent worktree, record the branch, reviewed commit, target branch, and validation results beside the affected task. Follow [Worktree handoffs](../docs/development/worktree-handoffs.md) to record the integration result.
+
 ## Scope statement
 
-The HTTP echo example declares a function and its invocation permission through native AWS APIs. Running that example depends on the IAM workload migration because the Lambda role factory still imports the deleted role declaration. Complete the native lifecycle and Registry property support for all 13 Lambda resource types in the coverage list.
+A stack should be able to deploy and update an `AWS::Lambda::Function` from inline source, an existing S3 ZIP, or an ECR image. The policy must apply the writable properties the declaration accepts and explain how a user can clear each setting. Other Lambda resource types have their own work below.
 
 ## Direction
 
-Use HTTP echo to verify Function and Permission with a declared role, key, and log group. Add other resources in dependency order and update the coverage list after verification.
+The [Function policy](../providers/aws/management/lambda/functionPolicy.ts) uses the generated Lambda API for code and configuration. The [shared lifecycle](../src/core/resource/resourceLifecycle.ts) keeps the ARN and saved ownership. Check each package source by invoking the resulting function through the same ARN after a code update.
 
 ## Completed work
 
-- [x] The HTTP echo example previously deployed a planned ZIP with an invocation permission and an IAM execution role. Nomoss waited for Lambda to become ready and verified the deployed code hash. The native function and permission registrations and the deployable example have since been removed.
+- [x] The [live reports stack](../tests/aws/native/lambda/function.integration.test.ts) deployed inline source, updated code at the same ARN, and restored the default environment and text logging. It confirmed that a renamed function served the report before teardown cleared its saved state. Lambda can return a different revision after an update settles, so the policy confirms the requested values and successful status using a fresh read. Writes still carry the last observed revision.
+- [x] The [tag test](../tests/aws/lambdaFunctionLifecycle.test.ts) confirms the stack removes its own tags and preserves external tags. The [read and destroy tests](../tests/aws/lambdaFunctionRead.test.ts) retain ownership when a read returns a different identity and permit removal once the identity matches.
 
 ## Tasks
 
-- [ ] Complete Lambda Function and Permission coverage against the Registry contract. Exercise ZIP, S3, and image code inputs and the applicable configuration and permission changes. Verify apply, reconcile, replacement, and teardown with the execution role and key declared in the same stack. Use the shared AWS recovery task to verify interrupted creation. [AWS resource creation recovery](dev-attempts_aws-smithy-resource-generation.md#aws-resource-creation-recovery)
+### Lambda Function rewrite
 
-- [ ] Publish Lambda ZIPs larger than 50 MiB through a managed asset lifecycle that retains the object while a function uses it and removes it during teardown. [Lambda ZIP request](https://docs.aws.amazon.com/lambda/latest/api/API_FunctionCode.html) · [Resource lifecycle](../docs/application/resource-operations.md)
+The inline and versioned S3 ZIP paths passed the live reports workflow. The [code service](../providers/aws/management/lambda/functionCode.ts) also passes ECR inputs to the generated client. The ECR path still needs live deployment evidence.
 
-- [ ] Add native Version, Alias, LayerVersion, and LayerVersionPermission support. Verify that an alias can move between published versions, that functions can consume a declared layer version, and that a stack can revoke a layer permission while preserving unrelated statements. [Lambda coverage](../docs/application/aws-resource-coverage.md#lambda)
+- [x] The [reports test](../tests/aws/native/lambda/function.integration.test.ts) deployed an older ZIP version while a newer version already existed at the same key. Apply changed the original function ARN to serve the newer archive, and teardown removed the function. Commit `63a4d75d` on `fix/aws-lambda-s3-deployment` builds on the S3 handoff. Both live cases, scoped lint, and the project type check passed.
+- [ ] Deploy an ECR image, update it to another image version, and invoke the same function ARN to confirm the change.
+- [ ] Check each declared Function property against create, update, removal from the declaration, and replacement where applicable. Fix missing behavior and record AWS-required inputs and reset rules in the policy. Use the [AWS policy handoff](dev-attempts_aws-resource-management-repair.md#finish-the-policy-rewrite) to record the reviewed commit and any work still open.
 
-- [ ] Add native EventSourceMapping, EventInvokeConfig, and Url support. Verify delivery from a declared event source, asynchronous invocation configuration, and invocation through the configured URL and permissions. Expand related services only as needed to verify these workflows. [Lambda coverage](../docs/application/aws-resource-coverage.md#lambda)
+### Lambda Managed Instances and other follow-up validation
 
-- [ ] Add native CodeSigningConfig support with the AWS Signer resources required by the signing workflow. Verify a function can deploy trusted code and AWS rejects untrusted code under the declared enforcement policy. [Lambda coverage](../docs/application/aws-resource-coverage.md#lambda) · [Signer coverage](../docs/application/aws-resource-coverage.md#signer)
+Functions with a capacity provider serve the published version and apply scaling limits to it. The inline ZIP case exercises a standard function.
 
-- [ ] Complete CapacityProvider, MicrovmImage, and NetworkConnector support. For each type, confirm the Registry and operation contracts, declare its required dependencies, and verify every applicable lifecycle action. Review all 13 Lambda types against the coverage criteria before closing the milestone. [Lambda coverage](../docs/application/aws-resource-coverage.md#lambda)
+- [ ] When `PublishToLatestPublished` remains true, make a configuration change visible through `$LATEST.PUBLISHED` while keeping the ARN. The policy calls `PublishVersion` after confirming the change. Verify it by invoking a function with a capacity provider. See [AWS version publishing](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-version-publishing.html).
+- [ ] Let the stack withdraw an owned `FunctionScalingConfig` limit. The [settings service](../providers/aws/management/lambda/functionSettings.ts) currently requires a replacement value. Establish what AWS does when the request contains the remaining limits or an empty configuration, then implement the reset.
+
+### Deferred reliability
+
+These cases concern a change that was interrupted or superseded by another writer.
+
+- [ ] Verify rejection of a stale revision and recovery after an interrupted write. The next run must use the saved identity and distinguish a completed change from unfinished work.
+
+### Lambda coverage backlog
+
+These resources extend what a stack can deploy around a function. They have separate lifecycles from the function's own properties.
+
+- [ ] Let a stack grant, change, and remove an invocation permission without altering unrelated policy statements. Verify Function and Permission together with the declared execution role and key.
+- [ ] Manage the S3 asset for a ZIP larger than 50 MiB. Keep the archive available while the function uses it and remove it during teardown. This is the asset's lifecycle. Deployment from an existing S3 archive is part of the Function rewrite.
+- [ ] Let a stack publish versions, move aliases between them, consume a declared layer version, and revoke access to a layer while preserving other grants. Manage Version, Alias, LayerVersion, and LayerVersionPermission through their own policies.
+- [ ] Let a stack connect an event source, set asynchronous invocation behavior, and publish a function URL. Add EventSourceMapping, EventInvokeConfig, and Url policies.
+- [ ] Let a stack enforce trusted code through CodeSigningConfig and the associated Signer resources. Verify that Lambda accepts trusted code and rejects untrusted code.
+- [ ] Manage CapacityProvider, MicrovmImage, and NetworkConnector so applications can declare the capacity, image, and network resources their functions depend on. Review all 13 Lambda types against the [coverage criteria](../docs/application/aws-resource-coverage.md#lambda) before closing that milestone.
 
 ## References
 
-The [IAM tracker](dev-attempts_aws-iam-workload.md) owns workload roles and grants. The [KMS and CloudWatch Logs tracker](dev-attempts_aws-kms-cloudwatch-logs.md) owns encryption and logging resources. The [Lambda coverage list](../docs/application/aws-resource-coverage.md#lambda) records provider support.
+The [resource management guide](../docs/development/effect-native-development.md#develop-resource-management) defines the division between a provider policy and the shared lifecycle. The [resource management repair tracker](dev-attempts_aws-resource-management-repair.md) covers the shared AWS work. The [Lambda coverage list](../docs/application/aws-resource-coverage.md#lambda) records provider support.
