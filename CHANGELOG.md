@@ -15,12 +15,9 @@
 
 ### Bug Fixes
 
-* **aws:** include bootstrap modules in the published provider ([51b2b2d](https://github.com/Tradedal/nomoss/commit/51b2b2d39ddbc78dddabf9202b8ef0c57e067bcd))
 * **aws:** include bootstrap modules in the published provider ([aa2b387](https://github.com/Tradedal/nomoss/commit/aa2b387ce1c9cff8e4dab8a4f2f99026fddb48d5))
-* **aws:** package bootstrap runtime modules ([51b2b2d](https://github.com/Tradedal/nomoss/commit/51b2b2d39ddbc78dddabf9202b8ef0c57e067bcd))
 * **aws:** resolve shared profile credentials before assuming roles ([37ae759](https://github.com/Tradedal/nomoss/commit/37ae7592bd661e09632db9e65acb82dbc7e763a2))
 * **core:** preserve stack state after interrupted changes ([ba9e0cf](https://github.com/Tradedal/nomoss/commit/ba9e0cfbde8beb13bae4d1e8afcc48c6b280b1cd))
-* **release:** validate archives and recover the unpublished stable release ([893e5d3](https://github.com/Tradedal/nomoss/commit/893e5d3d97905d3801e648d46d08c778b5e477cd))
 * **release:** verify archives before creating releases ([58a9232](https://github.com/Tradedal/nomoss/commit/58a92325dd24572c5304f58489398418ce2db895))
 * **stripe:** recover interrupted creates and confirm resource changes ([fbf9474](https://github.com/Tradedal/nomoss/commit/fbf94749df0285b981adbbcca02f9a3cc82dd7e9))
 
