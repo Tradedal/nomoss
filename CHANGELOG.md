@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.11](https://github.com/Tradedal/nomoss/compare/v0.0.10...v0.0.11) (2026-12-07)
+
+
+### Bug Fixes
+
+* **aws:** include bootstrap modules in the published provider ([51b2b2d](https://github.com/Tradedal/nomoss/commit/51b2b2d39ddbc78dddabf9202b8ef0c57e067bcd))
+* **aws:** include bootstrap modules in the published provider ([aa2b387](https://github.com/Tradedal/nomoss/commit/aa2b387ce1c9cff8e4dab8a4f2f99026fddb48d5))
+* **aws:** package bootstrap runtime modules ([51b2b2d](https://github.com/Tradedal/nomoss/commit/51b2b2d39ddbc78dddabf9202b8ef0c57e067bcd))
+
 ## [0.0.10](https://github.com/Tradedal/nomoss/compare/v0.0.9...v0.0.10) (2026-12-07)
 
 
