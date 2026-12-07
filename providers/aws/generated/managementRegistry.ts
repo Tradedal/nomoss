@@ -169,6 +169,23 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:ram:resourceshare:create": {
+    resourceType: {
+      provider: "aws",
+      service: "ram",
+      resource: "resourceshare",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/ram/resourceShare.js");
+      const declaration = await import("./resources/ram/resourceshare.js");
+      return {
+        policy: policyModule.ResourceSharePolicy,
+        schema: declaration.AWSResourceShareResourceSchema,
+        outputsSchema: declaration.AWSResourceShareOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:route53:hostedzone:create": {
     resourceType: {
       provider: "aws",

@@ -16,6 +16,7 @@
       "GetResourceShareAssociations",
       "GetResourceShares",
       "ListResourceSharePermissions",
+      "ListSourceAssociations",
       "TagResource",
       "UntagResource",
       "UpdateResourceShare"

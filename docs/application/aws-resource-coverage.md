@@ -16,11 +16,15 @@ The [generated resource modules](../../providers/aws/generated/resources/) provi
 
 ## API Gateway V2
 
-The [generated declarations](../../providers/aws/generated/resources/apigatewayv2/) cover API, integration, route, stage, and other gateway settings. The AWS provider does not register API Gateway policies. The [management tracker](../../attempts/dev-attempts_aws-resource-management-repair.md#iam-and-http-management) tracks the policies needed for the HTTP workload.
+The [generated declarations](../../providers/aws/generated/resources/apigatewayv2/) cover API, integration, route, stage, and other gateway settings. The [management tracker](../../attempts/dev-attempts_aws-resource-management-repair.md#expand-aws-resource-coverage) tracks the native policies needed to deploy the HTTP workload.
 
 ## Lambda
 
-The [Lambda Function policy](../../providers/aws/management/lambda/function.ts) deploys inline source, an S3 archive, or an ECR image through the native Lambda API. Pass an IAM Role declaration as `Role` to let the stack resolve its ARN before creating the function. The [live Lambda case](../../tests/aws/native/lambda/function.integration.test.ts) invokes the same function after changing its code and configuration and after clearing an environment variable. Teardown verifies that AWS and the stack no longer have the function.
+The [Lambda Function policy](../../providers/aws/management/lambda/functionPolicy.ts) lets a stack create, update, reconcile, and remove a function through the native Lambda API. A stack can deploy new code to the same function and clear its environment by removing the declared settings. The stack keeps tags added outside its declaration. See the [Lambda tracker](../../attempts/dev-attempts_aws-lambda.md#lambda-function-rewrite) for the validation results.
+
+## AWS Resource Access Manager
+
+The [resource share policy](../../providers/aws/management/ram/resourceShare.ts) manages associations and permissions for a share identified by its ARN. Nomoss confirms resources and principals through `GetResourceShareAssociations` and reads source associations through `ListSourceAssociations`. A live AWS check verified that principals in different organizational units could read an advanced Systems Manager parameter through a share. That check covered resource and principal associations.
 
 ## AppSync, Systems Manager, and EventBridge
 

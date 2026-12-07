@@ -20,6 +20,12 @@ Add the Registry file for the selected region to the resource manifest with its 
 yarn generate:aws-resources
 ```
 
+When a manifest change only registers management for declarations already on disk, regenerate the management registry without rewriting those declarations. The command verifies the pinned inputs and checks the registry imports against the published declarations and policy modules.
+
+```sh
+yarn generate:aws-resources tools/awsServiceResources/sources/resources.json providers/aws/generated/resources --registry-only
+```
+
 ## Resolve resource relationships
 
 When a property accepts a reference to another resource, Nomoss needs to know which output to use. The relationship metadata identifies that output so the stack can deploy the referenced resource first and pass its value in the request. If the generated module lists an ambiguous choice in its `RelationshipIssues` export, check which output AWS accepts at that property. Record the reviewed choice in the manifest's `relationshipOverrides` and regenerate. The declaration generator prints the location of its import report in the system temporary directory.

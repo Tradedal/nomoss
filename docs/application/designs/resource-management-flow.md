@@ -7,7 +7,7 @@ flowchart TB
   Schema["AWS CloudFormation schema for an IAM role"] -->|"Names the properties that require a new role"| Planner["Nomoss core: plan the change"]
   Planner -->|"Update the existing role"| Apply["Nomoss core: apply the plan"]
   Apply -->|"Send the previous and desired declarations"| Role["IAM role command policy"]
-  Role -->|"Supply both declarations and read the attachments from IAM"| Compare["Shared function: reconcileResourceEntries"]
+  Role -->|"Supply both declarations and read the attachments from IAM"| Compare["Shared function: pendingResourceEntries"]
   Compare -->|"Select billing for removal"| Write["Role policy: call IAM to detach billing"]
   Write --> Check["Role policy: read the attachments again"]
   Check -->|"Report the confirmed update"| State["Nomoss core: save the updated role"]
@@ -39,42 +39,9 @@ The [Nomoss generator](../../../tools/awsServiceResources/resourceDeclarations.t
 
 The new declaration says to keep logs. Taken alone, it says nothing about why billing is attached in AWS. The previous declaration establishes that the application managed billing. The role’s current attachments tell Nomoss whether billing still needs to be detached. A policy that someone else attached to the role may also appear in IAM, but the application never named it in either declaration. Removing that policy would go beyond the author’s edit.
 
-Nomoss [registers a command policy for IAM roles](../../../providers/aws/management/resourcePolicies.ts#L55). In this context, a command policy is the Nomoss implementation that carries out a plan for a particular kind of resource. The Effect `makeIamRoleManagement` constructs it. Inside that policy, the [function `reconcileAttachments`](../../../providers/aws/management/iam/role.ts#L246) passes the desired and previous attachments to the [shared function `reconcileResourceEntries`](../../../src/core/resource/resourceEntries.ts#L49). The role policy uses each ARN as the key for comparison. It also supplies the IAM calls that read and change attachments:
+The [IAM role policy](../../../providers/aws/management/iam/role.ts) uses each policy ARN as a key. It passes the desired and last applied attachments to [the shared entry comparison](../../../src/core/resource/resourceEntries.ts#L61) and gives that comparison the current attachments from IAM. Its delete request needs both the role name and the ARN of the attachment to remove. The policy uses the same read and comparison after the writes to confirm that IAM now reflects the change.
 
-```typescript
-reconcileResourceEntries(desired, previous, {
-  key: Fn.identity,
-  equivalent: Str.Equivalence,
-  read: iam.listAttachedRolePoliciesPages({ RoleName }).pipe(
-    Stream.runCollect,
-    Effect.map(
-      Arr.flatMap(({ AttachedPolicies = [] }) => AttachedPolicies),
-    ),
-    Effect.flatMap((attached) =>
-      Effect.forEach(attached, ({ PolicyArn }) =>
-        Schema.decodeUnknownEffect(attachedPolicyArn)(PolicyArn),
-      ),
-    ),
-  ),
-  write: (changed, removed) =>
-    Effect.forEach(
-      removed,
-      (PolicyArn) =>
-        ignoreMissing(iam.detachRolePolicy({ RoleName, PolicyArn })),
-      { discard: true },
-    ).pipe(
-      Effect.flatMap(() =>
-        Effect.forEach(
-          changed,
-          (PolicyArn) => iam.attachRolePolicy({ RoleName, PolicyArn }),
-          { discard: true },
-        ),
-      ),
-    ),
-});
-```
-
-For this update, the shared function finds billing in the previous declaration and among the live attachments. Billing is absent from the desired declaration, so the function passes its ARN to the role policy for removal. Logs stays attached. Any attachment that the application never declared also stays. Another resource can reuse this comparison if it manages entries by key. The IAM role policy owns the choice to call `detachRolePolicy` and knows which role name and policy ARN AWS needs.
+For this update, the comparison finds billing in the last applied declaration and among the live attachments. Since the new declaration omits billing, the policy detaches it. Logs stays attached. Any attachment the application never declared also stays. Another provider can use the same comparison if it manages a collection by key, and can supply the reads and writes required by its own API.
 
 ## Nomoss Core
 
