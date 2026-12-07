@@ -203,6 +203,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
        * See “Fork in Specific Scope” in the Effect v4 guide
        * concurrency/fibers.mdx and acquireUseRelease in Effect.ts.
        */
+      // CLEANUP_Q [manual-effect-channels] Compose the permit and scoped fork with the inferred operation before Effect.acquireUseRelease joins it.
       const runInApplication = Effect.fnUntraced(function* <A, E, R>(
         record: ResourcePreparedStack,
         operation: Effect.Effect<A, E, R>,
@@ -228,6 +229,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
         );
       });
 
+      // CLEANUP_Q [manual-effect-channels] Compose the ownership check with Effect.andThen inside the permitted operation.
       const runOwned = <A, E, R>(
         record: ResourcePreparedStack,
         operation: Effect.Effect<A, E, R>,
@@ -237,6 +239,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
           ownedRecord(record).pipe(Effect.andThen(operation)),
         );
 
+      // CLEANUP_Q [manual-effect-channels] Compose the plan claim with Effect.andThen inside the permitted operation.
       const runPlan = <A, E, R>(
         plan: ResourceApplyPlan | ResourceDestroyPlan,
         operation: Effect.Effect<A, E, R>,
@@ -248,6 +251,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
        * returns a stack for planning and execution. The application returns a
        * callback that apply evaluates after it saves provider outputs.
        */
+      // CLEANUP_Q [manual-effect-channels] Infer declaration channels where the declaration is composed with preparation in the open scope.
       const Stack = Effect.fn("ResourceStackOperations.Stack")(function* <
         Output,
         Error,

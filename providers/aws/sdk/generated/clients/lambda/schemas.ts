@@ -3632,6 +3632,454 @@ export const ListTagsResponseContent = Schema.Struct({
   Tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
 });
 
+export type PublishVersionRequest = {
+  readonly FunctionName: string;
+  readonly CodeSha256?: string;
+  readonly Description?: string;
+  readonly RevisionId?: string;
+  readonly PublishTo?: FunctionVersionLatestPublished;
+};
+
+export const PublishVersionRequest = Schema.Struct({
+  FunctionName: Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  )
+    .check(
+      Schema.isMaxCodePoints(140).annotate({
+        expected: "a string with at most 140 code points",
+      }),
+    )
+    .check(
+      Schema.isPattern(
+        new globalThis.RegExp(
+          "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
+          "u",
+        ),
+      ).annotate({
+        expected:
+          "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
+      }),
+    ),
+  CodeSha256: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Description: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      ),
+    ),
+  ),
+  RevisionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  PublishTo: Schema.optionalKey(
+    optionalRestJsonMember(FunctionVersionLatestPublished),
+  ),
+});
+
+export type PublishVersionResponseContent = {
+  readonly FunctionName?: string;
+  readonly FunctionArn?: string;
+  readonly Runtime?: Runtime;
+  readonly Role?: string;
+  readonly Handler?: string;
+  readonly CodeSize?: number;
+  readonly Description?: string;
+  readonly Timeout?: number;
+  readonly MemorySize?: number;
+  readonly LastModified?: string;
+  readonly CodeSha256?: string;
+  readonly Version?: string;
+  readonly VpcConfig?: VpcConfigResponse;
+  readonly DeadLetterConfig?: DeadLetterConfig;
+  readonly Environment?: EnvironmentResponse;
+  readonly KMSKeyArn?: string;
+  readonly TracingConfig?: TracingConfigResponse;
+  readonly MasterArn?: string;
+  readonly RevisionId?: string;
+  readonly Layers?: globalThis.ReadonlyArray<Layer>;
+  readonly State?: State;
+  readonly StateReason?: string;
+  readonly StateReasonCode?: StateReasonCode;
+  readonly LastUpdateStatus?: LastUpdateStatus;
+  readonly LastUpdateStatusReason?: string;
+  readonly LastUpdateStatusReasonCode?: LastUpdateStatusReasonCode;
+  readonly FileSystemConfigs?: globalThis.ReadonlyArray<FileSystemConfig>;
+  readonly SigningProfileVersionArn?: string;
+  readonly SigningJobArn?: string;
+  readonly PackageType?: PackageType;
+  readonly ImageConfigResponse?: ImageConfigResponse;
+  readonly Architectures?: globalThis.ReadonlyArray<Architecture>;
+  readonly EphemeralStorage?: EphemeralStorage;
+  readonly SnapStart?: SnapStartResponse;
+  readonly RuntimeVersionConfig?: RuntimeVersionConfig;
+  readonly LoggingConfig?: LoggingConfig;
+  readonly TenancyConfig?: TenancyConfig;
+  readonly CapacityProviderConfig?: CapacityProviderConfig;
+  readonly ConfigSha256?: string;
+  readonly DurableConfig?: DurableConfig;
+};
+
+export const PublishVersionResponseContent = Schema.Struct({
+  FunctionName: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_\\.]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_\\.]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$",
+          }),
+        ),
+    ),
+  ),
+  FunctionArn: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(10000).annotate({
+            expected: "a string with at most 10000 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_\\.]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_\\.]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$",
+          }),
+        ),
+    ),
+  ),
+  Runtime: Schema.optionalKey(optionalRestJsonMember(Runtime)),
+  Role: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(10000).annotate({
+            expected: "a string with at most 10000 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role\\/?[a-zA-Z_0-9+=,.@\\-_/]+$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role\\/?[a-zA-Z_0-9+=,.@\\-_/]+$",
+          }),
+        ),
+    ),
+  ),
+  Handler: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(128).annotate({
+            expected: "a string with at most 128 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^[^\\s]+$", "u")).annotate({
+            expected: "a string matching the RegExp ^[^\\s]+$",
+          }),
+        ),
+    ),
+  ),
+  CodeSize: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.Number.annotate({ default: 0 }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+  ),
+  Description: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      ),
+    ),
+  ),
+  Timeout: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(5400).annotate({
+          expected: "a value less than or equal to 5400",
+        }),
+      ),
+    ),
+  ),
+  MemorySize: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(128).annotate({
+          expected: "a value greater than or equal to 128",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(32768).annotate({
+          expected: "a value less than or equal to 32768",
+        }),
+      ),
+    ),
+  ),
+  LastModified: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(100).annotate({
+            expected: "a string with at most 100 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+            expected: "a string matching the RegExp ^.*$",
+          }),
+        ),
+    ),
+  ),
+  CodeSha256: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Version: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(1024).annotate({
+            expected: "a string with at most 1024 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp("^(\\$LATEST|[0-9]+)$", "u"),
+          ).annotate({
+            expected: "a string matching the RegExp ^(\\$LATEST|[0-9]+)$",
+          }),
+        ),
+    ),
+  ),
+  VpcConfig: Schema.optionalKey(optionalRestJsonMember(VpcConfigResponse)),
+  DeadLetterConfig: Schema.optionalKey(
+    optionalRestJsonMember(DeadLetterConfig),
+  ),
+  Environment: Schema.optionalKey(optionalRestJsonMember(EnvironmentResponse)),
+  KMSKeyArn: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(10000).annotate({
+            expected: "a string with at most 10000 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()$",
+          }),
+        ),
+    ),
+  ),
+  TracingConfig: Schema.optionalKey(
+    optionalRestJsonMember(TracingConfigResponse),
+  ),
+  MasterArn: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(10000).annotate({
+            expected: "a string with at most 10000 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
+          }),
+        ),
+    ),
+  ),
+  RevisionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Layers: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Layer))),
+  State: Schema.optionalKey(optionalRestJsonMember(State)),
+  StateReason: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  StateReasonCode: Schema.optionalKey(optionalRestJsonMember(StateReasonCode)),
+  LastUpdateStatus: Schema.optionalKey(
+    optionalRestJsonMember(LastUpdateStatus),
+  ),
+  LastUpdateStatusReason: Schema.optionalKey(
+    optionalRestJsonMember(Schema.String),
+  ),
+  LastUpdateStatusReasonCode: Schema.optionalKey(
+    optionalRestJsonMember(LastUpdateStatusReasonCode),
+  ),
+  FileSystemConfigs: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.Array(FileSystemConfig)
+        .check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(1).annotate({
+            expected: "a value with a length of at most 1",
+          }),
+        ),
+    ),
+  ),
+  SigningProfileVersionArn: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(10000).annotate({
+            expected: "a string with at most 10000 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
+          }),
+        ),
+    ),
+  ),
+  SigningJobArn: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.String.check(
+        Schema.isMinCodePoints(0).annotate({
+          expected: "a string with at least 0 code points",
+        }),
+      )
+        .check(
+          Schema.isMaxCodePoints(10000).annotate({
+            expected: "a string with at most 10000 code points",
+          }),
+        )
+        .check(
+          Schema.isPattern(
+            new globalThis.RegExp(
+              "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
+              "u",
+            ),
+          ).annotate({
+            expected:
+              "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
+          }),
+        ),
+    ),
+  ),
+  PackageType: Schema.optionalKey(optionalRestJsonMember(PackageType)),
+  ImageConfigResponse: Schema.optionalKey(
+    optionalRestJsonMember(ImageConfigResponse),
+  ),
+  Architectures: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.Array(Architecture)
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(1).annotate({
+            expected: "a value with a length of at most 1",
+          }),
+        ),
+    ),
+  ),
+  EphemeralStorage: Schema.optionalKey(
+    optionalRestJsonMember(EphemeralStorage),
+  ),
+  SnapStart: Schema.optionalKey(optionalRestJsonMember(SnapStartResponse)),
+  RuntimeVersionConfig: Schema.optionalKey(
+    optionalRestJsonMember(RuntimeVersionConfig),
+  ),
+  LoggingConfig: Schema.optionalKey(optionalRestJsonMember(LoggingConfig)),
+  TenancyConfig: Schema.optionalKey(optionalRestJsonMember(TenancyConfig)),
+  CapacityProviderConfig: Schema.optionalKey(
+    optionalRestJsonMember(CapacityProviderConfig),
+  ),
+  ConfigSha256: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  DurableConfig: Schema.optionalKey(optionalRestJsonMember(DurableConfig)),
+});
+
 export type PutFunctionCodeSigningConfigRequest = {
   readonly CodeSigningConfigArn: string;
   readonly FunctionName: string;

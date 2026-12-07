@@ -4,7 +4,10 @@ import {
   type ResourceCommandResult,
   ResourceCommandUnsupported,
 } from "../core/resource/lifecycle.js";
-import type { ResourceSchemaAnnotation } from "../core/resource/model.js";
+import type {
+  ResourceSchemaAnnotation,
+  ResourceType,
+} from "../core/resource/model.js";
 import {
   ResourceCommandExecutionFailed,
   type ResourceCommandFailure,
@@ -40,7 +43,9 @@ export class ResourceCommandPolicyResolver extends Context.Service<
  *
  * @see ../../node_modules/effect/src/Context.ts (Service)
  */
-export const providerCommandPolicyTag = (schema: ResourceSchemaAnnotation) =>
+export const providerCommandPolicyTag = (
+  schema: ResourceType & Pick<ResourceSchemaAnnotation, "operation">,
+) =>
   Context.Service<ProviderResourceCommandPolicy, ProviderResourceCommandPolicy>(
     `nomoss/providers/resourceCommandPolicyLayer/${schema.provider}:${schema.service}:${schema.resource}:${schema.operation}`,
   );
@@ -52,10 +57,10 @@ export const providerCommandPolicyTag = (schema: ResourceSchemaAnnotation) =>
  *
  * @see ../../node_modules/effect/src/Effect.ts (mapError)
  */
-export const resourceCommandPolicy = <Failure extends ResourceCommandFailure>(
+export const resourceCommandPolicy = (
   execute: (
     command: ResourceCommand,
-  ) => Effect.Effect<ResourceCommandResult, Failure>,
+  ) => Effect.Effect<ResourceCommandResult, ResourceCommandFailure>,
 ): ProviderResourceCommandPolicy => ({
   execute: (command) =>
     execute(command).pipe(
@@ -72,12 +77,10 @@ export const resourceCommandPolicy = <Failure extends ResourceCommandFailure>(
  *
  * @see ../../node_modules/effect/src/Context.ts (make and add)
  */
-export const registerResourceCommands = <
-  Failure extends ResourceCommandFailure,
->(
+export const registerResourceCommands = (
   execute: (
     command: ResourceCommand,
-  ) => Effect.Effect<ResourceCommandResult, Failure>,
+  ) => Effect.Effect<ResourceCommandResult, ResourceCommandFailure>,
   tag: Context.Key<
     ProviderResourceCommandPolicy,
     ProviderResourceCommandPolicy

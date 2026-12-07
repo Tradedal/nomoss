@@ -1,14 +1,16 @@
-import { Context, Effect, Layer } from "effect";
-import type {
-  AWSBucketOutputs,
-  AWSBucketRequest,
-} from "../../generated/resources/s3/bucket.js";
+import { Context, Effect, Layer, Option, Schema } from "effect";
+import { ResourceUpdateRejected } from "nomoss/core/resource/resourceCommandPolicy";
+import type { AWSBucketRequest } from "../../generated/resources/s3/bucket.js";
 import { S3BucketAccess, s3BucketAccessLayer } from "./bucketAccess.js";
 import {
   S3BucketLifecycle,
   s3BucketLifecycleLayer,
 } from "./bucketLifecycle.js";
-import { S3BucketMetadata, s3BucketMetadataLayer } from "./bucketMetadata.js";
+import {
+  type BucketMetadataObservation,
+  S3BucketMetadata,
+  s3BucketMetadataLayer,
+} from "./bucketMetadata.js";
 import {
   S3BucketNamedConfigurations,
   s3BucketNamedConfigurationsLayer,
@@ -21,10 +23,19 @@ import {
   s3BucketVersioningLayer,
 } from "./bucketVersioning.js";
 
+const rejectedReplication = Schema.is(
+  Schema.TaggedStruct("AwsServiceError", {
+    operation: Schema.Literal("PutBucketReplication"),
+    code: Schema.Literal("InvalidRequest"),
+    statusCode: Schema.Literal(400),
+    message: Schema.String,
+  }),
+);
+
 /**
- * A bucket policy can validate every configuration request before it creates
- * or updates a bucket. The same prepared requests remain available after
- * creation, when the bucket has an ARN and can accept the settings.
+ * The S3BucketConfiguration service prepares settings that can fail
+ * validation before S3 changes a bucket. The caller can then use the same
+ * requests after creation, when the bucket has an ARN.
  *
  * @see ../../../../refs/effect/packages/effect/src/Context.ts (Service)
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provide)
@@ -42,73 +53,101 @@ export class S3BucketConfiguration extends Context.Service<S3BucketConfiguration
       const tags = yield* S3BucketTags;
 
       /**
-       * The prepare service method validates the desired declaration against
-       * the last applied one. A failed request stops the policy before a
-       * write. Creation supplies an empty previous declaration.
+       * The prepare service method validates every request before the caller
+       * creates or changes the bucket. Supply an empty previous declaration
+       * for creation. The returned configuration can confirm settings that S3
+       * reports after the writes finish.
        *
-       * @see ../../../../refs/effect/packages/effect/src/Effect.ts (all)
+       * @see ../../../../refs/effect/packages/effect/src/Effect.ts (all and fn)
        */
-      const prepare = Effect.fn("S3BucketConfiguration.prepare")(
-        (
-          target: BucketTarget,
-          desired: AWSBucketRequest,
-          previous: AWSBucketRequest,
-        ) =>
-          Effect.all({
-            access: access.prepare(target, desired, previous),
-            versioning: versioning.prepare(target, desired, previous),
-            lifecycle: lifecycle.prepare(target, desired, previous),
-            settings: settings.prepare(target, desired, previous),
-            named: named.prepare(target, desired, previous),
-            metadata: metadata.prepare(target, desired, previous),
-            tags: tags.prepare(target, desired, previous),
-          }),
-      );
-
-      /**
-       * The apply service method writes validated settings to an existing
-       * bucket. It returns a check that the lifecycle can run after AWS
-       * accepts the requests, while versioning, tags and metadata become
-       * visible to reads.
-       *
-       * @see ../../../../refs/effect/packages/effect/src/Effect.ts (fn and all)
-       */
-      const apply = Effect.fn("S3BucketConfiguration.apply")(function* (
+      const prepare = Effect.fn("S3BucketConfiguration.prepare")(function* (
         target: BucketTarget,
-        arn: string,
-        prepared: Effect.Success<ReturnType<typeof prepare>>,
+        desired: AWSBucketRequest,
+        previous: AWSBucketRequest,
+        action: "Create" | "Update",
       ) {
-        yield* access.apply(target, prepared.access);
-        yield* versioning.apply(prepared.versioning);
-
-        yield* lifecycle.apply(target, prepared.lifecycle);
-        yield* settings.apply(target, prepared.settings);
-        yield* named.apply(target, prepared.named);
-
-        yield* metadata.apply(prepared.metadata.changes);
-
-        const confirmTags = yield* tags.apply(target, arn, prepared.tags);
-
-        const confirm = Effect.fn("S3BucketConfiguration.confirm")(function* (
-          observed: AWSBucketOutputs,
-        ) {
-          const [versioningMatches, tagsMatch] = yield* Effect.all([
-            versioning.confirm(target, prepared.versioning),
-            confirmTags(),
-          ]);
-
-          const metadataReady =
-            !prepared.metadata.requiresJournalTable ||
-            observed.MetadataConfiguration?.JournalTableConfiguration
-              .TableArn !== undefined;
-
-          return versioningMatches && tagsMatch && metadataReady;
+        const prepared = yield* Effect.all({
+          access: access.prepare(target, desired, previous),
+          versioning: versioning.prepare(target, desired, previous),
+          lifecycle: lifecycle.prepare(target, desired, previous),
+          settings: settings.prepare(target, desired, previous),
+          named: named.prepare(target, desired, previous),
+          metadata: metadata.prepare(target, desired, previous),
+          tags: tags.prepare(target, desired, previous, action),
         });
 
-        return confirm;
+        /**
+         * The apply operation can release an update after S3 rejects its first
+         * replication request with InvalidRequest. If the source first needs
+         * a versioning write, a later failure leaves the update available for retry.
+         *
+         * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (PutBucketReplication)
+         * @see ../../../../src/core/resource/resourceCommandPolicy.ts (ResourceUpdateRejected)
+         */
+        const apply = Effect.fn("S3BucketConfiguration.apply")(function* (
+          arn: string,
+        ) {
+          const writesVersioning =
+            Option.isSome(prepared.versioning.versioningRequest) ||
+            Option.isSome(prepared.versioning.objectLockRequest);
+          const replicationFirst = action === "Update" && !writesVersioning;
+
+          yield* prepared.settings.putReplication.pipe(
+            Effect.catchIf(rejectedReplication, (cause) =>
+              Effect.fail(new ResourceUpdateRejected({ cause })),
+            ),
+            Effect.when(Effect.succeed(replicationFirst)),
+          );
+
+          yield* prepared.settings.clearReplication;
+          yield* access.apply(target, prepared.access);
+          yield* versioning.apply(prepared.versioning);
+
+          yield* prepared.settings.putReplication.pipe(
+            Effect.when(Effect.succeed(!replicationFirst)),
+          );
+
+          yield* lifecycle.apply(target, prepared.lifecycle);
+          yield* prepared.settings.apply;
+          yield* prepared.named.apply;
+
+          yield* metadata.apply(prepared.metadata.changes);
+
+          const { confirm: confirmTags } = yield* tags.apply(
+            target,
+            arn,
+            prepared.tags,
+          );
+
+          return Effect.fn("S3BucketConfiguration.confirm")(
+            function* (observed: {
+              readonly metadata?: BucketMetadataObservation;
+            }) {
+              const confirmation = yield* Effect.all({
+                versioning: versioning.confirm(target, prepared.versioning),
+                tags: confirmTags,
+                named: prepared.named.confirm,
+                metadata: metadata.confirm(
+                  target,
+                  prepared.metadata,
+                  observed.metadata,
+                ),
+              });
+
+              return (
+                confirmation.versioning &&
+                confirmation.tags &&
+                confirmation.named &&
+                confirmation.metadata
+              );
+            },
+          );
+        });
+
+        return { ownership: prepared.access.ownership, apply };
       });
 
-      return { prepare, apply };
+      return { prepare };
     }),
   },
 ) {}
@@ -117,13 +156,13 @@ export const s3BucketConfigurationLayer = Layer.effect(
   S3BucketConfiguration,
   S3BucketConfiguration.make,
 ).pipe(
+  Layer.provideMerge(s3BucketMetadataLayer),
   Layer.provide([
     s3BucketAccessLayer,
     s3BucketVersioningLayer,
     s3BucketLifecycleLayer,
     s3BucketSettingsLayer,
     s3BucketNamedConfigurationsLayer,
-    s3BucketMetadataLayer,
     s3BucketTagsLayer,
   ]),
 );

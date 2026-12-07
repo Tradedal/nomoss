@@ -874,6 +874,35 @@ const listTagsOperation = {
   ],
 } as const;
 
+const publishVersionOperation = {
+  name: "PublishVersion",
+  method: "POST",
+  path: "/2015-03-31/functions/:FunctionName/versions",
+  rest: {
+    status: 201,
+  },
+  requestFields: {
+    params: Schemas.PublishVersionRequest.mapFields(
+      Fx.Struct.pick(["FunctionName"]),
+    ),
+    payload: Schemas.PublishVersionRequest.mapFields(
+      Fx.Struct.pick(["Description", "CodeSha256", "PublishTo", "RevisionId"]),
+    ),
+  },
+  input: Schemas.PublishVersionRequest,
+  output: Schemas.PublishVersionResponseContent,
+  errors: [
+    lambdaErrors.CodeStorageExceededException,
+    lambdaErrors.FunctionVersionsPerCapacityProviderLimitExceededException,
+    lambdaErrors.InvalidParameterValueException,
+    lambdaErrors.PreconditionFailedException,
+    lambdaErrors.ResourceConflictException,
+    lambdaErrors.ResourceNotFoundException,
+    lambdaErrors.ServiceException,
+    lambdaErrors.TooManyRequestsException,
+  ],
+} as const;
+
 const putFunctionCodeSigningConfigOperation = {
   name: "PutFunctionCodeSigningConfig",
   method: "PUT",
@@ -1227,6 +1256,8 @@ export const makeLambdaClient = Fx.Effect.map(AwsClient, (aws) => {
     invoke: bindOperation(invokeOperation),
     /** Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with GetFunction. */
     listTags: bindOperation(listTagsOperation),
+    /** Creates a version from the current code and configuration of a Lambda Event Function. Use versions to create a snapshot of your function code and configuration that doesn't change. */
+    publishVersion: bindOperation(publishVersionOperation),
     /** Update the code signing configuration for the function. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. */
     putFunctionCodeSigningConfig: bindOperation(
       putFunctionCodeSigningConfigOperation,

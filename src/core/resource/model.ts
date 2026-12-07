@@ -545,9 +545,7 @@ export const annotateResourceSchema = <
       ResourceSchemaAnnotationSchema.make(annotation),
   });
 
-export const readResourceSchemaAnnotation = <Resource>(
-  schema: Schema.Schema<Resource>,
-) =>
+export const readResourceSchemaAnnotation = (schema: Schema.Schema<unknown>) =>
   Option.fromUndefinedOr(
     Schema.resolveAnnotations(schema)?.[ResourceSchemaAnnotationId],
   ).pipe(
@@ -773,9 +771,9 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
        */
       const registerOutputsSchema = Effect.fn(
         "ResourceModel.registerOutputsSchema",
-      )(function* <Outputs>(
+      )(function* (
         schema: ResourceSchemaAnnotation,
-        outputsSchema: Schema.Schema<Outputs>,
+        outputsSchema: Schema.Schema<unknown>,
       ) {
         const decoder: Schema.Decoder<Schema.Json> = Schema.toType(
           outputsSchema,

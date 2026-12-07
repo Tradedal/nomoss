@@ -60,21 +60,13 @@ Effect.gen(function* () {
     return path.join(Str.toLowerCase(service), Str.toLowerCase(resource));
   };
 
-  // Each declaration needs an import relative to its publication directory so
-  // output getters reach the core's shared stack state after files are written.
   const modules = yield* Effect.forEach(prepared.resources, (resource) => {
     const outputPath = path.join(
       outputDirectory,
       `${resourceModule(resource.definition.typeName)}.ts`,
     );
-    const moduleDirectory = path.dirname(path.resolve(outputPath));
-    const bindingModule = path.relative(
-      moduleDirectory,
-      path.resolve("src/core/resource/resourceOutputBinding.js"),
-    );
-
     return declarations
-      .renderResource(resource, bindingModule)
+      .renderResource(resource, "nomoss/core/resource/resourceOutputBinding")
       .pipe(Effect.map((source) => ({ outputPath, source })));
   }).pipe(Effect.withSpan("codegen.typescript.emitDeclarations"));
 

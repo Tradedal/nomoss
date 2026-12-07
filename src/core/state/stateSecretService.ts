@@ -299,13 +299,18 @@ const persistStateSecretOutput = Effect.fn(
 
         yield* writeMacOSKeychainSecret(persistedReference, secret);
 
-        return Option.some<StateSecretOutputUpdate>({
+        const update: StateSecretOutputUpdate = {
           output: persistedReference,
           outputKey,
-        });
+        };
+
+        return Option.some(update);
       }),
-    onSome: () =>
-      Effect.succeedSome<StateSecretOutputUpdate>({ output, outputKey }),
+    onSome: () => {
+      const update: StateSecretOutputUpdate = { output, outputKey };
+
+      return Effect.succeedSome(update);
+    },
   });
 });
 

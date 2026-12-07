@@ -284,6 +284,7 @@ providerBuild(awsDirectory, [
   ...awsSdkSources,
   "awsEnvironment.ts",
   "runtime.ts",
+  "stack.ts",
   "management/**/*.ts",
   "generated/managementRegistry.ts",
   "generated/resources/**/*.ts",
@@ -432,8 +433,7 @@ project.package.addField("scripts", {
   format: "biome check --write",
   "format:staged": "biome check --write --staged --no-errors-on-unmatched",
   "generate:aws-resources":
-    "tsx tools/compileAwsServiceResourceDeclarations.ts && yarn generate:aws-management",
-  "generate:aws-management": "tsx tools/compileAwsManagementRegistry.ts",
+    "tsx tools/compileAwsServiceResourceDeclarations.ts",
   "generate:aws-credential-clients": "tsx tools/compileAwsCredentialClients.ts",
   "generate:stripe-client": "tsx tools/compileStripeClient.ts",
   "generate:tastytrade-client":
@@ -824,10 +824,18 @@ Effect.gen(function* () {
   // handwritten code that chooses between native and Effect collections.
   // See node_modules/@biomejs/biome/configuration_schema.json (PluginWithOptions).
   const plugins = Arr.map(preset.plugins, (path) =>
-    Match.value(Str.endsWith("/warn-native-collections.grit")(path)).pipe(
-      Match.when(true, () => ({
+    Match.value(path).pipe(
+      Match.when(Str.endsWith("/warn-native-collections.grit"), () => ({
         path,
         includes: ["**", "!**/generated/**"],
+      })),
+      Match.when(Str.endsWith("/prevent-dynamic-imports.grit"), () => ({
+        path,
+        includes: [
+          "**",
+          "!providers/aws/generated/managementRegistry.ts",
+          "!tools/generated/managementRegistry.ts",
+        ],
       })),
       Match.orElse(() => path),
     ),
