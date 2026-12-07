@@ -460,6 +460,7 @@ project.gitignore.addPatterns("/.env");
 project.gitignore.addPatterns("/.vscode/");
 project.gitignore.addPatterns("refs/");
 project.gitignore.addPatterns(
+  "!/tools/generated/resources/logs/",
   "!/providers/aws/generated/resources/logs/",
   "/providers/aws/generated/resources/logs/*",
   "!/providers/aws/generated/resources/logs/loggroup.ts",

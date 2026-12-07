@@ -80,26 +80,24 @@ export class CloudWatchLogGroupPolicy extends Context.Service<CloudWatchLogGroup
         Stream.paginate(
           { logGroupNamePrefix: LogGroupName },
           (request: DescribeLogGroupsRequest) =>
-            logs
-              .describeLogGroups(request)
-              .pipe(
-                Effect.map(
-                  ({ logGroups, nextToken }) =>
-                    [
-                      Option.getOrElse(
-                        Option.fromUndefinedOr(logGroups),
-                        () => [],
-                      ),
-                      Option.map(
-                        Option.fromUndefinedOr(nextToken),
-                        (nextToken) => ({
-                          logGroupNamePrefix: LogGroupName,
-                          nextToken,
-                        }),
-                      ),
-                    ] as const,
-                ),
+            logs.describeLogGroups(request).pipe(
+              Effect.map(
+                ({ logGroups, nextToken }) =>
+                  [
+                    Option.getOrElse(
+                      Option.fromUndefinedOr(logGroups),
+                      () => [],
+                    ),
+                    Option.map(
+                      Option.fromUndefinedOr(nextToken),
+                      (nextToken) => ({
+                        logGroupNamePrefix: LogGroupName,
+                        nextToken,
+                      }),
+                    ),
+                  ] as const,
               ),
+            ),
         ).pipe(
           Stream.filter((group) => group.logGroupName === LogGroupName),
           Stream.mapEffect((group) =>
