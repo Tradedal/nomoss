@@ -4,36 +4,25 @@ name: release
 on:
   push:
     branches:
-      - main
       - dev
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      stable_release:
+        description: Run an explicitly approved stable release on main
+        type: boolean
+        default: false
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 jobs:
-  release_please:
-    if: github.ref_name == 'main' || github.ref_name == 'dev'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-    steps:
-      - id: release
-        uses: googleapis/release-please-action@v5
-        with:
-          config-file: ${{ github.ref_name == 'dev' && 'release-please-config.dev.json' || 'release-please-config.json' }}
-          manifest-file: .release-please-manifest.json
-          target-branch: ${{ github.ref_name }}
-  publish_npm:
-    needs: release_please
+  prepare_archives:
+    if: github.ref_name == 'dev' || (github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.stable_release)
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
     env:
       CI: "true"
-    if: ${{ needs.release_please.outputs.release_created == 'true' }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -108,35 +97,111 @@ jobs:
           EOF
           node smoke.mts
           "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --ignoreConfig --noEmit --strict --skipLibCheck --module NodeNext --target ESNext --types node smoke.mts
-      - name: Stage npm packages
-        if: github.ref_name == 'main'
-        env:
-          NPM_CONFIG_PROVENANCE: "true"
+      - name: Record verified version
+        id: version
+        run: node -p '"version=" + require("./package.json").version' >> "$GITHUB_OUTPUT"
+      - name: Checksum verified archives
+        working-directory: ${{ runner.temp }}/nomoss-release
+        run: sha256sum *.tgz > SHA256SUMS
+      - name: Save verified archives
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: verified-npm-${{ github.sha }}
+          path: ${{ runner.temp }}/nomoss-release
+          if-no-files-found: error
+          retention-days: 90
+  release_please:
+    needs: prepare_archives
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: ${{ github.ref_name == 'dev' && 'release-please-config.dev.json' || 'release-please-config.json' }}
+          manifest-file: .release-please-manifest.json
+          target-branch: ${{ github.ref_name }}
+  stage_npm:
+    needs: [prepare_archives, release_please]
+    if: github.ref_name == 'main' && github.event_name == 'workflow_dispatch' && inputs.stable_release && needs.release_please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NPM_CONFIG_PROVENANCE: "true"
+      EXPECTED_VERSION: ${{ needs.prepare_archives.outputs.version }}
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24.11.1
+          package-manager-cache: false
+      - name: Install npm
+        run: npm install --global npm@11.21.3
+      - name: Download verified archives
+        uses: actions/download-artifact@v5
+        with:
+          name: verified-npm-${{ github.sha }}
+          path: ${{ runner.temp }}/nomoss-release
+      - name: Stage verified packages
+        working-directory: ${{ runner.temp }}/nomoss-release
         run: |
-          yarn workspaces foreach --all --no-private --topological exec sh -eu -c '
-            archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
-            npm stage publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --access public
-          '
-      - name: Publish dev packages
-        if: github.ref_name == 'dev'
-        env:
-          NPM_CONFIG_PROVENANCE: "true"
+          sha256sum -c SHA256SUMS
+          case "$EXPECTED_VERSION" in
+            *-*) echo "Expected a stable version: $EXPECTED_VERSION"; exit 1 ;;
+          esac
+          for archive in nomoss.tgz @nomoss-aws.tgz @nomoss-stripe.tgz @nomoss-tastytrade.tgz; do
+            package_version=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
+            test "$package_version" = "$EXPECTED_VERSION"
+            npm stage publish "$archive" --access public
+          done
+  publish_dev:
+    needs: [prepare_archives, release_please]
+    if: github.ref_name == 'dev' && needs.release_please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NPM_CONFIG_PROVENANCE: "true"
+      EXPECTED_VERSION: ${{ needs.prepare_archives.outputs.version }}
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24.11.1
+          package-manager-cache: false
+      - name: Install release tools
+        run: npm install --global npm@11.21.3 semver@7.7.3
+      - name: Download verified archives
+        uses: actions/download-artifact@v5
+        with:
+          name: verified-npm-${{ github.sha }}
+          path: ${{ runner.temp }}/nomoss-release
+      - name: Publish verified dev packages
+        working-directory: ${{ runner.temp }}/nomoss-release
         run: |
-          yarn workspaces foreach --all --no-private --topological exec sh -eu -c '
-            case "$npm_package_version" in
-              *-dev|*-dev.*) ;;
-              *) echo "Expected a dev version for $npm_package_name: $npm_package_version"; exit 1 ;;
-            esac
-
-            latest_version=$(npm view "$npm_package_name" dist-tags.latest)
+          sha256sum -c SHA256SUMS
+          case "$EXPECTED_VERSION" in
+            *-dev|*-dev.*) ;;
+            *) echo "Expected a dev version: $EXPECTED_VERSION"; exit 1 ;;
+          esac
+          for archive in nomoss.tgz @nomoss-aws.tgz @nomoss-stripe.tgz @nomoss-tastytrade.tgz; do
+            package_name=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).name')
+            package_version=$(tar -xOf "$archive" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
+            test "$package_version" = "$EXPECTED_VERSION"
+            latest_version=$(npm view "$package_name" dist-tags.latest)
             if test -n "$latest_version"; then
-              "$GITHUB_WORKSPACE/node_modules/.bin/semver" "$npm_package_version" --range ">$latest_version" --include-prerelease
+              semver "$package_version" --range ">$latest_version" --include-prerelease
             fi
-            if npm view "$npm_package_name@$npm_package_version" version >/dev/null 2>&1; then
-              echo "$npm_package_name@$npm_package_version is already published"
-              exit 0
+            if npm view "$package_name@$package_version" version >/dev/null 2>&1; then
+              echo "$package_name@$package_version is already published"
+              continue
             fi
-
-            archive_name=$(printf "%s" "$npm_package_name" | tr "/" "-")
-            npm publish "$RUNNER_TEMP/nomoss-release/$archive_name.tgz" --tag dev --access public --loglevel=verbose
-          '
+            npm publish "$archive" --tag dev --access public --loglevel=verbose
+          done
