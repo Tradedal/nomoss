@@ -72,39 +72,44 @@ const http2Dispatcher = NodeHttpClient.layerDispatcherOptions({
 });
 
 /**
- * The awsClientConfigurationLayerLive Layer lets stacks and generated clients
- * in one application use the same credential session. A streaming upload
- * can supply a Content-Length for signing because the Node transport sends
- * the declared length with the stream.
+ * The awsHttpClientLayer Layer lets a stack use the Node transport with its
+ * selected credentials. A streaming upload can supply a Content-Length for
+ * signing because the transport sends the declared length with the stream.
  *
  * @see Effect NodeHttpClient.layerNodeHttp and Layer.provideMerge.
  */
-export const awsClientConfigurationLayerLive = awsClientConfigLayer.pipe(
-  Layer.provideMerge(
-    Layer.effect(HttpClient.HttpClient)(
-      Effect.gen(function* () {
-        const http1 = yield* HttpClient.HttpClient;
-        const http2 = yield* NodeHttpClient.makeUndici;
-        const select = Option.match({
-          onNone: () => http1,
-          onSome: () => http2,
-        });
+export const awsHttpClientLayer = Layer.effect(HttpClient.HttpClient)(
+  Effect.gen(function* () {
+    const http1 = yield* HttpClient.HttpClient;
+    const http2 = yield* NodeHttpClient.makeUndici;
+    const select = Option.match({
+      onNone: () => http1,
+      onSome: () => http2,
+    });
 
-        return HttpClient.makeWith(
-          (request: Parameters<HttpClient.HttpClient["postprocess"]>[0]) =>
-            AwsHttpVersion.pipe(
-              Effect.flatMap((version) => select(version).postprocess(request)),
-            ),
-          (request) =>
-            AwsHttpVersion.pipe(
-              Effect.flatMap((version) => select(version).preprocess(request)),
-            ),
-        );
-      }),
-    ).pipe(
-      Layer.provide(Layer.merge(NodeHttpClient.layerNodeHttp, http2Dispatcher)),
-    ),
-  ),
+    return HttpClient.makeWith(
+      (request: Parameters<HttpClient.HttpClient["postprocess"]>[0]) =>
+        AwsHttpVersion.pipe(
+          Effect.flatMap((version) => select(version).postprocess(request)),
+        ),
+      (request) =>
+        AwsHttpVersion.pipe(
+          Effect.flatMap((version) => select(version).preprocess(request)),
+        ),
+    );
+  }),
+).pipe(
+  Layer.provide(Layer.merge(NodeHttpClient.layerNodeHttp, http2Dispatcher)),
+);
+
+/**
+ * The awsClientConfigurationLayerLive Layer lets generated clients share
+ * the credential session obtained from the environment or a shared profile.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provideMerge)
+ */
+export const awsClientConfigurationLayerLive = awsClientConfigLayer.pipe(
+  Layer.provideMerge(awsHttpClientLayer),
 );
 
 /**

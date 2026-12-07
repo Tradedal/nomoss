@@ -4,6 +4,7 @@ import packageManifest from "nomoss/package.json" with { type: "json" };
 export {
   nomossCliCommand,
   stackCommandRuntimeLayer,
+  stackCommands,
   stackLifecycleCommands,
   stackStateCommand,
   withStackCommands,
