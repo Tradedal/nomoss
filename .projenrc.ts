@@ -282,6 +282,8 @@ const awsSdkSources = [
 ];
 providerBuild(awsDirectory, [
   ...awsSdkSources,
+  "awsBootstrap.ts",
+  "awsBootstrapResources.ts",
   "awsEnvironment.ts",
   "runtime.ts",
   "stack.ts",
