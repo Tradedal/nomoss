@@ -458,6 +458,12 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             submitted,
             attempt,
             canSubmit,
+            findOwner: (matches: (candidate: ResourceNode) => boolean) =>
+              stateStore.findResourceOwner(
+                stackName,
+                resolvedAction.node,
+                matches,
+              ),
             recordAttempt: (attempt: ResourceCreateAttempt) =>
               stateStore.recordResourceCreateAttempt(
                 stackName,

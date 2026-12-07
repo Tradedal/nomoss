@@ -20,11 +20,12 @@ A Route 53 policy addresses changes by saved ID and waits for AWS to confirm pro
 
 ## Completed work
 
-- [x] The [live Route 53 suite](../tests/aws/native/route53/dns.integration.test.ts) confirmed that stacks can create, update, and remove public hosted zones and simple TXT and NS records. Updates kept the zone and record IDs. Teardown removed the declared objects and preserved an unrelated record. The registry can load both policies on demand. Private zone associations, query logging, aliases, routing policies, health checks, and other record types remain outside this implementation.
+- [x] The [live Route 53 suite](../tests/aws/native/route53/dns.integration.test.ts) confirmed that stacks can create, update, and remove public hosted zones and simple TXT and NS records. Updates kept the zone and record IDs. Teardown removed the declared objects and preserved an unrelated record. The registry can load both policies on demand. Private zone associations, query logging, and health check resources remain separate work.
 - [x] A [record set](../providers/aws/generated/resources/route53/recordset.ts) can take a hosted zone entity for `HostedZoneId`. A literal ID still works for an existing zone; name lookup requires one matching public zone. A parent delegation can use child name servers from a prior apply.
 - [x] The [generated client](../tools/awsServiceResources/sources/route-53.json) accepts the delegation set path AWS returns and validates bare IDs for requests.
 - [x] The [publisher discovery test](../tests/aws/native/ssm/parameter.integration.test.ts) uses an advanced SSM parameter to advertise the publisher's IAM role. Apply changes the role ARN readers see at the original parameter ARN and keeps a tag added outside the stack. Teardown removes the parameter and clears its saved ownership. The test passed in the isolated account. Commit `65c6c94b` on `feat/route53-dns` contains the policy and test.
 - [x] A stack can [adopt an existing public hosted zone](../docs/application/resource-operations.md#adopt-a-public-hosted-zone) by account and zone ID. The live rehearsal preserved the hosted zone ID, reusable delegation set, name servers, records, and external tags. The next plan was empty, and a second stack could not claim the same zone.
+- [x] A stack can [adopt retained record sets](../docs/application/resource-operations.md#adopt-an-existing-record-set) for all 17 Route 53 record types. The isolated integration case preserved every stored record and an alias DNS answer, rejected a mismatch and a competing claim in the same state store, and updated one weighted variant without changing its neighbors.
 
 ## Tasks
 
@@ -34,6 +35,10 @@ An existing zone may belong to another deployment. That deployment must release 
 
 - [ ] Rehearse releasing a retained hosted zone from its prior deployment and adopting it in Nomoss. Keep the shared delegation set and the other hosted zones in place.
 - [ ] Give reusable delegation sets their own lifecycle for stacks that need to manage the set itself. Require AWS to confirm that no hosted zone still uses a set before it can be removed.
+
+### Release application DNS records from CloudFormation
+
+- [ ] Rehearse releasing a CloudFormation stack's retained record sets in an isolated account. Verify that the release leaves the records in Route 53, then adopt those records through Nomoss and compare the DNS answers across the transfer.
 
 ### Preserve publisher access across accounts
 
