@@ -698,6 +698,17 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-events-rule.json",
+      "stableOutputsOnUpdate": ["Arn"],
+      "corrections": [
+        {
+          "id": "eventbridge-rule-bus-is-part-of-identity",
+          "reason": "PutRule identifies a rule by its name and event bus. Changing the bus creates a different rule ARN, so the stack must replace the rule and update its dependent permissions.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": ["/properties/Name"],
+          "value": ["/properties/Name", "/properties/EventBusName"]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7f4dd98f7a0da54fa79553d98afa6f971612504c3f9064e5d6ce3163c24017e9"
     },

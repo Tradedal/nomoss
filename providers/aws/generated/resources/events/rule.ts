@@ -1006,8 +1006,9 @@ export const AWSRuleResourceSchema = ResourceSchemaAnnotationSchema.make({
   stateSecretOutputKeys: [],
   replacement: {
     order: "createBeforeDestroy",
-    properties: [["Name"]],
+    properties: [["Name"], ["EventBusName"]],
   },
+  stableOutputsOnUpdate: ["Arn"],
   primaryIdentifier: ["/properties/Arn"],
 });
 

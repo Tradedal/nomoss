@@ -1,9 +1,17 @@
 import { assert, it } from "@effect/vitest";
-import { Array as Arr, Effect, Graph } from "effect";
+import { Array as Arr, Effect, Graph, Struct } from "effect";
+import {
+  AWSRuleRequestSchema,
+  AWSRuleResourceSchema,
+} from "../providers/aws/generated/resources/events/rule.js";
 import {
   AWSRoleRequestSchema,
   AWSRoleResourceSchema,
 } from "../providers/aws/generated/resources/iam/role.js";
+import {
+  AWSPermissionRequestSchema,
+  AWSPermissionResourceSchema,
+} from "../providers/aws/generated/resources/lambda/permission.js";
 import {
   type DependencyEdge,
   PlanAction,
@@ -17,11 +25,110 @@ import {
 import { ResourceStateSchema } from "../src/core/state/resourceState.js";
 
 it.effect(
+  "Enabling an EventBridge rule keeps its Lambda permission; renaming it requires a new permission",
+  () =>
+    Effect.gen(function* () {
+      const planner = yield* ResourcePlanner;
+      const Arn = "arn:aws:events:us-east-1:111122223333:rule/report";
+
+      const rule = ResourceNodeSchema.make({
+        key: { logicalId: "ReportSchedule" },
+        schema: AWSRuleResourceSchema,
+        props: AWSRuleRequestSchema.make({
+          Name: "report",
+          State: "DISABLED",
+          ScheduleExpression: "rate(1 day)",
+        }),
+        outputs: { Arn },
+      });
+
+      const grantSource = {
+        property: ["SourceArn"],
+        reference: {
+          _tag: "ResourceReference",
+          source: rule.key,
+          resourceType: {
+            provider: "aws",
+            service: "events",
+            resource: "rule",
+          },
+          mapping: { value: null, outputs: [{ source: ["Arn"], target: [] }] },
+        },
+      } as const;
+
+      const permission = ResourceNodeSchema.make({
+        key: { logicalId: "InvokeReportWriter" },
+        schema: AWSPermissionResourceSchema,
+        props: AWSPermissionRequestSchema.make({
+          Action: "lambda:InvokeFunction",
+          FunctionName: "report-writer",
+          Principal: "events.amazonaws.com",
+          SourceArn: Arn,
+        }),
+        outputs: {},
+        relationships: [grantSource],
+      });
+
+      const plan = (Name: string) => {
+        const desired = ResourceNodeSchema.make({
+          key: rule.key,
+          schema: AWSRuleResourceSchema,
+          props: AWSRuleRequestSchema.make({
+            Name,
+            State: "ENABLED",
+            ScheduleExpression: "rate(1 day)",
+          }),
+          outputs: {},
+        });
+
+        const graph = Graph.directed<ResourceNode, DependencyEdge>((graph) => {
+          const source = Graph.addNode(graph, desired);
+          const target = Graph.addNode(graph, permission);
+
+          Graph.addEdge(graph, source, target, {
+            kind: "relationship",
+            property: grantSource.property,
+            reference: grantSource.reference,
+          });
+        });
+
+        const applied = [rule, permission];
+
+        return planner.planFromGraph("reports", graph, applied, applied, []);
+      };
+
+      const enabled = yield* plan("report");
+
+      assert.deepStrictEqual(
+        Arr.flatten(enabled.createOrUpdate).map(({ _tag, node }) => [
+          _tag,
+          node.key.logicalId,
+        ]),
+        [["Update", "ReportSchedule"]],
+      );
+
+      const renamed = yield* plan("daily-report");
+
+      const permissionChange = yield* Arr.findFirst(
+        Arr.flatten(renamed.createOrUpdate),
+        ({ node }) => node.key.logicalId === permission.key.logicalId,
+      ).pipe(Effect.fromOption);
+
+      assert.strictEqual(
+        permissionChange._tag,
+        "Replace",
+        "The new rule ARN requires a new invocation permission",
+      );
+    }).pipe(Effect.provide(resourcePlannerLayer)),
+);
+
+it.effect(
   "A reviewed IAM path change puts creation before removal, including after a restart",
   () =>
     Effect.gen(function* () {
       const planner = yield* ResourcePlanner;
       const key = { logicalId: "ReportWriter" };
+
       const current = ResourceNodeSchema.make({
         key,
         schema: AWSRoleResourceSchema,
@@ -32,6 +139,7 @@ it.effect(
         }),
         outputs: { RoleName: "ReportsWriter" },
       });
+
       const desired = ResourceNodeSchema.make({
         key,
         schema: AWSRoleResourceSchema,
@@ -42,6 +150,7 @@ it.effect(
         }),
         outputs: {},
       });
+
       const graph = Graph.directed<ResourceNode, DependencyEdge>((graph) => {
         Graph.addNode(graph, desired);
       });
@@ -53,6 +162,7 @@ it.effect(
         [current],
         [],
       );
+
       const replacement = yield* Arr.findFirst(
         Arr.flatten(planned.createOrUpdate),
         PlanAction.$is("Replace"),
@@ -63,24 +173,22 @@ it.effect(
         ["Create", "Destroy"],
       );
 
+      const previousSchema = Struct.assign(replacement.node.schema, {
+        replacement: {
+          order: "destroyBeforeCreate",
+          properties: [["Path"], ["RoleName"]],
+          conflict: {
+            input: "RoleName",
+            output: "RoleName",
+            comparison: "caseInsensitive",
+          },
+        },
+      } as const);
+
       const successor = ResourceStateSchema.make({
         _tag: "Creating",
         startedAt: "2026-11-30T04:59:00Z",
-        node: {
-          ...replacement.node,
-          schema: {
-            ...replacement.node.schema,
-            replacement: {
-              order: "destroyBeforeCreate",
-              properties: [["Path"], ["RoleName"]],
-              conflict: {
-                input: "RoleName",
-                output: "RoleName",
-                comparison: "caseInsensitive",
-              },
-            },
-          },
-        },
+        node: Struct.assign(replacement.node, { schema: previousSchema }),
       });
 
       const recovering = yield* planner.planFromGraph(
@@ -90,6 +198,7 @@ it.effect(
         [current],
         [successor],
       );
+
       const safeOrder = yield* Arr.findFirst(
         Arr.flatten(recovering.createOrUpdate),
         PlanAction.$is("Replace"),
@@ -114,6 +223,7 @@ it.effect(
           successor,
         ],
       );
+
       const remaining = yield* Arr.findFirst(
         Arr.flatten(resumed.createOrUpdate),
         PlanAction.$is("Replace"),
