@@ -96,6 +96,16 @@ const targetStackRuntime = (
   );
 
 /**
+ * Use this for an application command that changes AWS state outside the
+ * stack lifecycle. The command waits for the deploy role and bootstrap
+ * version check before it can call a provider service.
+ *
+ * @see ../../refs/effect/packages/effect/src/cli/Command.ts (provide)
+ */
+export const awsDeploymentTargetLayer = (target: typeof AwsTarget.Encoded) =>
+  targetStackRuntime(target, "deploy");
+
+/**
  * The withAwsStackCommands function uses the bootstrapped lookup role for
  * read commands and the deploy role for commands that change resources. A
  * command checks the version marker before it evaluates the declaration or
