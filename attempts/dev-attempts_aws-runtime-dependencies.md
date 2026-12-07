@@ -35,10 +35,10 @@ Use the same request execution code for credential exchanges and other AWS opera
 
 ## Shared role profile handoff
 
-The credentials implementation is commit `448271a` and the live verification stack is commit `3abf78d` on `feat/aws-core-credentials` in `.nomoss/worktrees/protocols-and-resources`. The receiving branch is local `dev`. The 19 tests in the credential and AWS client suites passed, along with lint on the changed files and the project type check.
+The 19 credential and AWS client tests passed, along with scoped lint and the project type check.
 
 The test role plan lists one IAM role and shows the supplied role ARN as its trusted principal. The CLI rejects a missing ARN or an STS session ARN before preparing the plan. The live verification role remains available for repeat checks. Use the provisioning profile and the same Nomoss state to delete it when testing ends.
 
 ## Workload credential handoff
 
-The workload credential changes are on `feat/aws-workload-credentials` in `.nomoss/worktrees/protocols-and-resources`. The receiving branch is local `dev`. Lint, the project type check, and all 25 tests across the workload, shared role, Identity Center, and AWS client suites passed. The workload tests use the public SDK Layer and simulated provider responses. Verification against live workload identities remains open under Tasks.
+The project type check, scoped lint, and all 25 tests across workload, shared role, Identity Center, and AWS client suites passed. These tests use the public SDK Layer and simulated provider responses. Live workload verification remains open under Tasks.

@@ -6,7 +6,10 @@ import {
 import { Array as Arr, Effect, Option, Schema, Struct } from "effect";
 import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
 import { reconcileResourceEntries } from "nomoss/core/resource/resourceEntries";
-import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
+import {
+  ResourceLifecycle,
+  type ResourceUpdate,
+} from "nomoss/core/resource/resourceLifecycle";
 import {
   AWSRouteTableOutputsSchema,
   AWSRouteTableRequestSchema,
@@ -113,19 +116,23 @@ export const makeRouteTableManagement = Effect.gen(function* () {
           ),
       }),
       Read: (command) => lifecycle.observe(command),
-      Update: lifecycle.update(
-        lifecycle.observedUpdate(
-          (node, current) =>
-            Effect.all({ desired: prepare(node), previous: prepare(current) }),
-          (id, { desired, previous }) =>
-            reconcileResourceEntries(
-              desired.tags,
-              previous.tags,
-              tagPolicy(id),
-            ),
-        ),
-      ),
-      Destroy: lifecycle.remove((id) =>
+      Update: Effect.fnUntraced(function* ({ node, current }: ResourceUpdate) {
+        const { desired, previous } = yield* Effect.all({
+          desired: prepare(node),
+          previous: prepare(current),
+        });
+
+        const observed = yield* lifecycle.readForUpdate(current);
+
+        const accepts = yield* reconcileResourceEntries(
+          desired.tags,
+          previous.tags,
+          tagPolicy(observed),
+        );
+
+        return yield* lifecycle.confirmUpdate(node, current.outputs, accepts);
+      }),
+      Destroy: lifecycle.remove(({ identity: id }) =>
         ec2
           .deleteRouteTable(id)
           .pipe(Effect.catchIf(missingRouteTable, () => Effect.void)),

@@ -5,7 +5,6 @@ import {
   type HeadBucketOutput,
   type HeadBucketRequest,
 } from "@nomoss/aws/s3/schemas";
-import { makeS3ControlClient } from "@nomoss/aws/s3-control";
 import {
   Boolean as Bool,
   Effect,
@@ -21,23 +20,24 @@ import {
   resourceGeneration,
 } from "nomoss/core/resource/model";
 import { ResourceCommandStackName } from "nomoss/core/resource/resourceCommandPolicy";
-import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
+import {
+  ResourceLifecycle,
+  type ResourceUpdate,
+} from "nomoss/core/resource/resourceLifecycle";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import {
   AWSBucketOutputsSchema,
-  type AWSBucketRequest,
   AWSBucketRequestSchema,
   AWSBucketResourceSchema,
 } from "../../generated/resources/s3/bucket.js";
+import { S3BucketConfiguration } from "./bucketConfiguration.js";
 import {
   bucketMissing,
-  bucketOwnership,
   defined,
   InvalidBucketConfiguration,
   invalidBucketWhen,
-  objectLockEnabled,
-  prepareBucketConfiguration,
-} from "./bucketConfiguration.js";
+} from "./bucketRequests.js";
+import { objectLockEnabled } from "./bucketVersioning.js";
 
 const bucketName = Schema.String.check(
   Schema.isPattern(/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/),
@@ -68,10 +68,19 @@ const legacyWebsiteRegions = [
   "ap-southeast-2",
 ];
 
+/**
+ * The makeS3BucketManagement Effect gives the stack an S3 policy that uses
+ * the saved bucket name and ARN for updates and removal. The requests name
+ * the configured AWS account as the expected owner. An owner or identity
+ * mismatch fails the command and leaves the saved bucket available for retry.
+ *
+ * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (HeadBucket.ExpectedBucketOwner)
+ * @see ../../../../src/core/resource/resourceLifecycle.ts (readForUpdate and remove)
+ */
 export const makeS3BucketManagement = Effect.gen(function* () {
   const model = yield* ResourceModel;
   const s3 = yield* makeS3Client;
-  const control = yield* makeS3ControlClient;
+  const bucketConfiguration = yield* S3BucketConfiguration;
   const environment = yield* AwsEnvironment;
   const digest = yield* Digest.Digest;
 
@@ -81,6 +90,7 @@ export const makeS3BucketManagement = Effect.gen(function* () {
   );
 
   const resolve = yield* Effect.cached(environment.resolve());
+
   const target = (Bucket: string) =>
     resolve.pipe(
       Effect.map(({ account: ExpectedBucketOwner }) => ({
@@ -104,18 +114,23 @@ export const makeS3BucketManagement = Effect.gen(function* () {
    *
    * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (HeadBucket)
    */
-  const lookup = Effect.fnUntraced(function* (
+  const lookup = Effect.fn("S3Bucket.lookup")(function* (
     saved: typeof identity.Type,
     node: ResourceNode,
   ) {
     const env = yield* resolve;
     const request = yield* target(saved.BucketName);
+
     const props = yield* model.decodeProps(node, AWSBucketRequestSchema);
+
     const found = yield* read(request);
 
     return yield* found.pipe(
       Option.map(
-        Effect.fnUntraced(function* ({ BucketArn, BucketRegion }) {
+        Effect.fn("S3Bucket.readOutputs")(function* ({
+          BucketArn,
+          BucketRegion,
+        }) {
           yield* invalidBucketWhen(
             BucketRegion !== undefined && BucketRegion !== env.region,
             `Bucket ${saved.BucketName} is in ${BucketRegion}; the stack uses ${env.region}`,
@@ -123,6 +138,7 @@ export const makeS3BucketManagement = Effect.gen(function* () {
 
           const { dnsSuffix: suffix, supportsDualStack } =
             yield* awsPartitionDns(env.partition).pipe(Effect.fromOption);
+
           const { BucketName } = saved;
           const separator = Bool.match(
             legacyWebsiteRegions.includes(env.region),
@@ -210,47 +226,20 @@ export const makeS3BucketManagement = Effect.gen(function* () {
     "2 minutes",
   );
 
-  const configure = Effect.fnUntraced(function* (
-    desired: AWSBucketRequest,
-    saved: typeof identity.Type,
-    previous?: AWSBucketRequest,
-  ) {
-    const request = yield* target(saved.BucketName);
-    const { apply } = yield* prepareBucketConfiguration(
-      s3,
-      control,
-      request,
-      saved.Arn,
-      desired,
-      previous,
-    );
-
-    const confirmConfiguration = yield* apply;
-
-    return (observed: typeof outputs.Type) =>
-      confirmConfiguration().pipe(
-        Effect.map(
-          (ready) =>
-            ready &&
-            (desired.MetadataConfiguration === undefined ||
-              observed.MetadataConfiguration?.JournalTableConfiguration
-                .TableArn !== undefined),
-        ),
-      );
-  });
-
   /**
-   * S3 can return success for a repeated CreateBucket call in us-east-1
-   * and reset its existing ACL. Check the name before submitting the
-   * request. The shared lifecycle records an accepted create before it
-   * applies settings, which lets a retry resume from that identity.
+   * The prepareCreate method validates the bucket settings before S3 can
+   * allocate the bucket. When the declaration omits the name, the account,
+   * region, stack, declaration ID, and generation select the same name on
+   * retry.
    *
-   * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (CreateBucket and BucketAlreadyOwnedByYou)
-   * @see ../../../../src/core/resource/resourceLifecycle.ts (create checkpoint)
+   * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (CreateBucketRequest)
    */
-  const submit = Effect.fnUntraced(function* (node: ResourceNode) {
+  const prepareCreate = Effect.fn("S3Bucket.prepareCreate")(function* (
+    node: ResourceNode,
+  ) {
     const props = yield* model.decodeProps(node, AWSBucketRequestSchema);
     const { account, partition, region } = yield* resolve;
+
     const namespaceSuffix = Bool.match(
       props.BucketNamespace === "account-regional",
       {
@@ -258,12 +247,14 @@ export const makeS3BucketManagement = Effect.gen(function* () {
         onFalse: () => "",
       },
     );
+
     const name = yield* Option.match(Option.fromUndefinedOr(props.BucketName), {
       onNone: () =>
         Effect.gen(function* () {
           const stackName = yield* ResourceCommandStackName.pipe(
             Effect.flatMap(Effect.fromOption),
           );
+
           const seed = yield* Schema.encodeEffect(nameSeed)([
             account,
             region,
@@ -275,6 +266,7 @@ export const makeS3BucketManagement = Effect.gen(function* () {
             Digest.sha256,
             new TextEncoder().encode(seed),
           );
+
           const prefix = props.BucketNamePrefix ?? "nomoss-";
           const available = 63 - namespaceSuffix.length - prefix.length;
 
@@ -287,6 +279,7 @@ export const makeS3BucketManagement = Effect.gen(function* () {
         }),
       onSome: Effect.succeed,
     });
+
     const Bucket = yield* Schema.decodeEffect(bucketName)(name);
 
     yield* invalidBucketWhen(
@@ -298,6 +291,13 @@ export const makeS3BucketManagement = Effect.gen(function* () {
     const Arn = yield* Schema.decodeEffect(AwsArn)(
       `arn:${partition}:s3:::${Bucket}`,
     );
+
+    const configuration = yield* bucketConfiguration.prepare(
+      request,
+      props,
+      {},
+    );
+
     const create = yield* Schema.decodeUnknownEffect(
       Schema.toType(CreateBucketRequest),
     )(
@@ -315,54 +315,89 @@ export const makeS3BucketManagement = Effect.gen(function* () {
           objectLockEnabled(props),
           (value) => value,
         ).pipe(Option.getOrUndefined),
-        ObjectOwnership: bucketOwnership(props),
+        ObjectOwnership: Option.getOrUndefined(configuration.access.ownership),
       }),
     );
 
-    yield* prepareBucketConfiguration(s3, control, request, Arn, props).pipe(
-      Effect.asVoid,
-    );
+    return { request, create, Arn, configuration };
+  });
 
-    yield* invalidBucketWhen(
-      Option.isSome(yield* read(request)),
-      `Bucket ${Bucket} already exists`,
-    );
+  /**
+   * The create method checks the name before it submits the request. In
+   * us-east-1, repeating CreateBucket against an existing bucket can succeed
+   * and reset its ACL. Nomoss records the accepted identity before applying
+   * settings, so a retry can configure the same bucket.
+   *
+   * @see ../../../../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (BucketAlreadyOwnedByYou)
+   * @see ../../../../src/core/resource/resourceLifecycle.ts (create checkpoint)
+   */
+  const create = Effect.fn("S3Bucket.create")(function* (command: {
+    readonly node: ResourceNode;
+  }) {
+    const prepared = yield* prepareCreate(command.node);
+    const { request, Arn, configuration } = prepared;
 
-    const result = yield* s3.createBucket(create);
+    return yield* lifecycle.create(
+      () =>
+        Effect.gen(function* () {
+          yield* invalidBucketWhen(
+            Option.isSome(yield* read(request)),
+            `Bucket ${request.Bucket} already exists`,
+          );
 
-    return yield* Schema.decodeUnknownEffect(outputs)({
-      BucketName: Bucket,
-      Arn: result.BucketArn ?? Arn,
-    });
+          const result = yield* s3.createBucket(prepared.create);
+
+          return yield* Schema.decodeUnknownEffect(outputs)({
+            BucketName: request.Bucket,
+            Arn: result.BucketArn ?? Arn,
+          });
+        }),
+      {
+        checkpoint: outputs,
+        configure: (_, saved) =>
+          bucketConfiguration.apply(request, saved.Arn, configuration),
+      },
+    )(command);
   });
 
   return ResourceLifecycle.execute(
     ResourceLifecycle.commands({
-      Create: lifecycle.create(submit, {
-        checkpoint: outputs,
-        configure: (node, saved) =>
-          model
-            .decodeProps(node, AWSBucketRequestSchema)
-            .pipe(Effect.flatMap((desired) => configure(desired, saved))),
-      }),
+      Create: create,
       Read: (command) => lifecycle.observe(command),
-      Update: lifecycle.update(
-        lifecycle.observedUpdate(
-          (node, current) =>
-            Effect.all({
-              desired: model.decodeProps(node, AWSBucketRequestSchema),
-              previous: model.decodeProps(current, AWSBucketRequestSchema),
-            }),
-          (saved, { desired, previous }) => configure(desired, saved, previous),
+      Update: Effect.fn("S3Bucket.update")(function* ({
+        node,
+        current,
+      }: ResourceUpdate) {
+        const prepare = (node: ResourceNode) =>
+          model.decodeProps(node, AWSBucketRequestSchema);
+
+        const { desired, previous } = yield* Effect.all({
+          desired: prepare(node),
+          previous: prepare(current),
+        });
+
+        const observed = yield* lifecycle.readForUpdate(current);
+        const request = yield* target(observed.BucketName);
+
+        const configuration = yield* bucketConfiguration.prepare(
+          request,
+          desired,
+          previous,
+        );
+
+        const accepts = yield* bucketConfiguration.apply(
+          request,
+          observed.Arn,
+          configuration,
+        );
+
+        return yield* lifecycle.confirmUpdate(node, current.outputs, accepts);
+      }),
+      Destroy: lifecycle.remove(({ identity: saved }) =>
+        target(saved.BucketName).pipe(
+          Effect.flatMap(s3.deleteBucket),
+          Effect.catchIf(bucketMissing, () => Effect.void),
         ),
-      ),
-      Destroy: lifecycle.remove(
-        (saved) =>
-          target(saved.BucketName).pipe(
-            Effect.flatMap(s3.deleteBucket),
-            Effect.catchIf(bucketMissing, () => Effect.void),
-          ),
-        { cleanup: () => Effect.void },
       ),
     }),
   );

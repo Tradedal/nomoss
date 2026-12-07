@@ -10,6 +10,7 @@ import {
   Data,
   Effect,
   Function as Fn,
+  HashSet,
   JsonPatch,
   Match,
   Option,
@@ -24,13 +25,19 @@ import {
   type ResourceNode,
   resourceGeneration,
 } from "nomoss/core/resource/model";
-import { ResourceCommandStackName } from "nomoss/core/resource/resourceCommandPolicy";
+import {
+  ResourceCommandStackName,
+  ResourceUpdateRejected,
+} from "nomoss/core/resource/resourceCommandPolicy";
 import {
   prepareResourceEntries,
   reconcileNamedResourceEntries,
   reconcileResourceEntries,
 } from "nomoss/core/resource/resourceEntries";
-import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
+import {
+  ResourceLifecycle,
+  type ResourceUpdate,
+} from "nomoss/core/resource/resourceLifecycle";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import {
   AWSRoleOutputsSchema,
@@ -111,10 +118,10 @@ const roleNameSeed = Schema.fromJsonString(
 );
 
 /**
- * IAM can assign the same role name to a different object after deletion. The
- * lifecycle checks the saved RoleId before changing that name or releasing
- * ownership. Observations may include provider settings for confirmation;
- * applied outputs preserve the identity that dependent resources receive.
+ * The makeIamRoleManagement factory gives the stack a policy that checks
+ * RoleId because IAM can reuse a deleted role's name. If the ID differs
+ * from the saved ID, Nomoss keeps its record and stops before it changes
+ * the other role.
  *
  * @see ../../../../refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json (Role, GetRole, and DeleteRole)
  * @see ../../../../src/core/resource/resourceLifecycle.ts (ResourceLifecycle.make)
@@ -243,15 +250,18 @@ export const makeIamRoleManagement = Effect.gen(function* () {
   const ignoreMissing = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     effect.pipe(Effect.catchIf(missingRole, () => Effect.void));
 
-  const reconcileAttachments = (
-    { RoleName }: RoleIdentity,
-    desired: RoleConfiguration["attachments"],
-    previous: RoleConfiguration["attachments"],
-  ) =>
-    reconcileResourceEntries(desired, previous, {
-      key: Fn.identity,
-      equivalent: Str.Equivalence,
-      read: iam.listAttachedRolePoliciesPages({ RoleName }).pipe(
+  /**
+   * The readAttachmentArns operation gives update and teardown the complete
+   * set of attached policies before they start detaching any of them. IAM
+   * can return the set across several pages, so one page cannot establish
+   * whether a requested policy is attached.
+   *
+   * @see ../../../../refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json (ListAttachedRolePoliciesResponse)
+   * @see ../../../../refs/effect/packages/effect/src/Stream.ts (runCollect)
+   */
+  const readAttachmentArns = Effect.fn("IamRole.readAttachmentArns")(
+    (RoleName: RoleIdentity["RoleName"]) =>
+      iam.listAttachedRolePoliciesPages({ RoleName }).pipe(
         Stream.runCollect,
         Effect.map(
           Arr.flatMap(({ AttachedPolicies = [] }) => AttachedPolicies),
@@ -262,6 +272,17 @@ export const makeIamRoleManagement = Effect.gen(function* () {
           ),
         ),
       ),
+  );
+
+  const reconcileAttachments = (
+    { RoleName }: RoleIdentity,
+    desired: RoleConfiguration["attachments"],
+    previous: RoleConfiguration["attachments"],
+  ) =>
+    reconcileResourceEntries(desired, previous, {
+      key: Fn.identity,
+      equivalent: Str.Equivalence,
+      read: readAttachmentArns(RoleName),
       write: (changed, removed) =>
         Effect.forEach(
           removed,
@@ -478,22 +499,71 @@ export const makeIamRoleManagement = Effect.gen(function* () {
     return yield* Schema.decodeUnknownEffect(roleObservation)(Role);
   });
 
+  /**
+   * The remove operation can delete a role after an interrupted update. IAM
+   * requires the role to have no attached policies before deletion. The
+   * operation uses policy names and ARNs from the last confirmed declaration
+   * and the unfinished request to find policies Nomoss may have added.
+   * The caller must remove policies attached outside Nomoss.
+   *
+   * @see ../../../../refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json (DeleteRole)
+   * @see ../../../../refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json (ListRolePoliciesResponse)
+   * @see ../../../../refs/effect/packages/effect/src/HashSet.ts (has)
+   */
   const remove = lifecycle.remove(
-    ({ RoleName }) => ignoreMissing(iam.deleteRole({ RoleName })),
-    {
-      cleanup: (observed, node) =>
-        prepare(node).pipe(
-          Effect.flatMap(({ attachments, policies }) =>
-            Effect.all(
-              [
-                reconcileAttachments(observed, {}, attachments),
-                reconcilePolicies(observed, {}, policies),
-              ],
-              { discard: true },
-            ),
+    Effect.fn("IamRole.remove")(function* ({ identity, node, pendingUpdate }) {
+      const { RoleName } = identity;
+      const applied = yield* model.decodeProps(node, AWSRoleRequestSchema);
+      const pending = yield* Option.fromUndefinedOr(pendingUpdate).pipe(
+        Option.map((request) =>
+          model.decodeProps(request, AWSRoleRequestSchema),
+        ),
+        Effect.transposeOption,
+      );
+
+      const declarations = Arr.prepend(Option.toArray(pending), applied);
+      const attachments = HashSet.fromIterable(
+        Arr.flatMap(
+          declarations,
+          ({ ManagedPolicyArns = [] }) => ManagedPolicyArns,
+        ),
+      );
+      const policies = HashSet.fromIterable(
+        Arr.flatMap(declarations, ({ Policies = [] }) =>
+          Arr.map(Policies, ({ PolicyName }) => PolicyName),
+        ),
+      );
+
+      yield* readAttachmentArns(RoleName).pipe(
+        Effect.map(Arr.filter((arn) => HashSet.has(attachments, arn))),
+        Effect.flatMap((arns) =>
+          Effect.forEach(
+            arns,
+            (PolicyArn) =>
+              ignoreMissing(iam.detachRolePolicy({ RoleName, PolicyArn })),
+            { discard: true },
           ),
         ),
-    },
+        Effect.when(Effect.succeed(HashSet.size(attachments) > 0)),
+      );
+
+      yield* iam.listRolePoliciesPages({ RoleName }).pipe(
+        Stream.runCollect,
+        Effect.map(Arr.flatMap(({ PolicyNames }) => PolicyNames)),
+        Effect.map(Arr.filter((name) => HashSet.has(policies, name))),
+        Effect.flatMap((names) =>
+          Effect.forEach(
+            names,
+            (PolicyName) =>
+              ignoreMissing(iam.deleteRolePolicy({ RoleName, PolicyName })),
+            { discard: true },
+          ),
+        ),
+        Effect.when(Effect.succeed(HashSet.size(policies) > 0)),
+      );
+
+      yield* ignoreMissing(iam.deleteRole({ RoleName }));
+    }),
   );
 
   return ResourceLifecycle.execute(
@@ -506,14 +576,24 @@ export const makeIamRoleManagement = Effect.gen(function* () {
           ),
       }),
       Read: (command) => lifecycle.observe(command),
-      Update: lifecycle.update(
-        lifecycle.observedUpdate(
-          (node, current) =>
-            Effect.all({ desired: prepare(node), previous: prepare(current) }),
-          (observed, { desired, previous }) =>
-            configure(observed, desired, previous),
-        ),
-      ),
+      Update: Effect.fnUntraced(function* ({ node, current }: ResourceUpdate) {
+        // IAM role updates decode the trust document and inline policies
+        // before the first write. The stack can accept a corrected declaration
+        // after this validation fails because this attempt changed no AWS data.
+        // See refs/effect/packages/effect/src/Effect.ts (mapError).
+        const { desired, previous } = yield* Effect.all({
+          desired: prepare(node),
+          previous: prepare(current),
+        }).pipe(
+          Effect.mapError((cause) => new ResourceUpdateRejected({ cause })),
+        );
+
+        const observed = yield* lifecycle.readForUpdate(current);
+
+        const accepts = yield* configure(observed, desired, previous);
+
+        return yield* lifecycle.confirmUpdate(node, current.outputs, accepts);
+      }),
       Destroy: remove,
     }),
   );

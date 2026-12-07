@@ -442,10 +442,10 @@ const restoreResourceNodeSecrets = Effect.fn(
 });
 
 /**
- * The persistResourceStateSecrets helper preserves the instance generation and
- * lifecycle status while preparing protected outputs for storage. An unfinished
- * update also preserves its previous node so recovery can still use the last
- * applied provider values.
+ * The persistResourceStateSecrets helper keeps protected outputs out of the
+ * state document. An unfinished update and the last confirmed resource can
+ * both carry protected outputs. When a deletion retains the update request,
+ * its protected outputs must also go through the secret store.
  */
 const persistResourceStateSecrets = (
   stack: string,
@@ -464,6 +464,21 @@ const persistResourceStateSecrets = (
           }),
       ),
     ),
+    Match.tag("Deleting", (deleting) =>
+      Effect.zipWith(
+        persistResourceNodeSecrets(stack, deleting.node),
+        Option.fromUndefinedOr(deleting.pendingUpdate).pipe(
+          Option.map((node) => persistResourceNodeSecrets(stack, node)),
+          Effect.transposeOption,
+        ),
+        (node, pending) =>
+          ResourceStateSchema.make({
+            ...deleting,
+            node,
+            pendingUpdate: Option.getOrUndefined(pending),
+          }),
+      ),
+    ),
     Match.orElse((state) =>
       Effect.map(persistResourceNodeSecrets(stack, state.node), (node) =>
         ResourceStateSchema.make({ ...state, node }),
@@ -472,10 +487,11 @@ const persistResourceStateSecrets = (
   );
 
 /**
- * The restoreResourceStateSecrets helper requires every referenced secret to
- * be readable before the saved operation becomes usable. An unfinished update
- * restores both nodes so callers can compare the requested configuration with
- * the last applied provider values.
+ * The restoreResourceStateSecrets helper gives lifecycle callers the provider
+ * values they need to resume a saved action. An update retry can compare its
+ * request with the last confirmed resource. A deletion retry can use the
+ * confirmed resource and the unfinished update request it retained. A
+ * missing secret prevents the caller from proceeding with incomplete values.
  */
 const restoreResourceStateSecrets = (resourceState: ResourceState) =>
   Match.value(resourceState).pipe(
@@ -488,6 +504,21 @@ const restoreResourceStateSecrets = (resourceState: ResourceState) =>
             ...updating,
             node,
             previous,
+          }),
+      ),
+    ),
+    Match.tag("Deleting", (deleting) =>
+      Effect.zipWith(
+        restoreResourceNodeSecrets(deleting.node),
+        Option.fromUndefinedOr(deleting.pendingUpdate).pipe(
+          Option.map(restoreResourceNodeSecrets),
+          Effect.transposeOption,
+        ),
+        (node, pending) =>
+          ResourceStateSchema.make({
+            ...deleting,
+            node,
+            pendingUpdate: Option.getOrUndefined(pending),
           }),
       ),
     ),

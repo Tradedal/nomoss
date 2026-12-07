@@ -476,10 +476,15 @@ it.live(
 
       const logDeclaration = yield* logs.declare({
         AccessControl: "LogDeliveryWrite",
+        OwnershipControls: {
+          Rules: [{ ObjectOwnership: "BucketOwnerPreferred" }],
+        },
       });
+
       const {
         outputs: { BucketName: DestinationBucketName },
       } = yield* logs.stacks.apply(logDeclaration);
+
       const logTarget = { Bucket: DestinationBucketName };
       const acl = yield* s3.getBucketAcl(logTarget);
       const logDelivery = "http://acs.amazonaws.com/groups/s3/LogDelivery";

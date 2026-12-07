@@ -1,7 +1,10 @@
 import { makeEC2Client } from "@nomoss/aws/ec2";
-import { Array as Arr, Effect, Match, Option, Schema, Struct } from "effect";
+import { Array as Arr, Effect, Match, Option, Schema } from "effect";
 import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
-import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
+import {
+  ResourceLifecycle,
+  type ResourceUpdate,
+} from "nomoss/core/resource/resourceLifecycle";
 import {
   AWSVPCGatewayAttachmentOutputsSchema,
   AWSVPCGatewayAttachmentRequestSchema,
@@ -162,26 +165,22 @@ export const makeVpcGatewayAttachmentManagement = Effect.gen(function* () {
       Effect.map(() => saved),
     );
 
-  const remove = lifecycle.remove(
-    ({ VpcId }, node) =>
-      prepare(node).pipe(
-        Effect.flatMap(({ target }) =>
-          Match.value(target).pipe(
-            Match.when(
-              { InternetGatewayId: Match.string },
-              ({ InternetGatewayId }) =>
-                ec2.detachInternetGateway({ InternetGatewayId, VpcId }),
-            ),
-            Match.orElse(({ VpnGatewayId }) =>
-              ec2.detachVpnGateway({ VpnGatewayId, VpcId }),
-            ),
+  const remove = lifecycle.remove(({ identity: { VpcId }, node }) =>
+    prepare(node).pipe(
+      Effect.flatMap(({ target }) =>
+        Match.value(target).pipe(
+          Match.when(
+            { InternetGatewayId: Match.string },
+            ({ InternetGatewayId }) =>
+              ec2.detachInternetGateway({ InternetGatewayId, VpcId }),
+          ),
+          Match.orElse(({ VpnGatewayId }) =>
+            ec2.detachVpnGateway({ VpnGatewayId, VpcId }),
           ),
         ),
       ),
-    {},
+    ),
   );
-
-  const confirmUpdate = lifecycle.update(() => Effect.succeed(isReady));
 
   /**
    * The update helper releases the previous gateway before attaching a new
@@ -190,18 +189,20 @@ export const makeVpcGatewayAttachmentManagement = Effect.gen(function* () {
    *
    * @see ../../../../refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-vpcgatewayattachment.json (primaryIdentifier and update handler)
    */
-  const update = Effect.fn("VpcGatewayAttachment.update")(function* (
-    command: Parameters<typeof confirmUpdate>[0],
-  ) {
-    const { node, current } = command;
+  const update = Effect.fn("VpcGatewayAttachment.update")(function* ({
+    node,
+    current,
+  }: ResourceUpdate) {
     const previous = yield* prepare(current);
     const next = yield* prepare(node);
+
     const changed = !Schema.toEquivalence(gateway)(
       previous.target,
       next.target,
     );
 
     yield* remove({ node: current }).pipe(Effect.when(Effect.succeed(changed)));
+
     yield* read(next).pipe(
       Effect.flatMap(
         Option.match({
@@ -210,12 +211,12 @@ export const makeVpcGatewayAttachmentManagement = Effect.gen(function* () {
         }),
       ),
     );
-    const expected = yield* model.withOutputs(
-      current,
-      projectOutputs(next.saved),
-    );
 
-    return yield* confirmUpdate(Struct.assign(command, { current: expected }));
+    return yield* lifecycle.confirmUpdate(
+      node,
+      projectOutputs(next.saved),
+      isReady,
+    );
   });
 
   return ResourceLifecycle.execute(

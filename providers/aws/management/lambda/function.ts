@@ -33,7 +33,10 @@ import {
   prepareResourceEntries,
   reconcileResourceEntries,
 } from "nomoss/core/resource/resourceEntries";
-import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
+import {
+  ResourceLifecycle,
+  type ResourceUpdate,
+} from "nomoss/core/resource/resourceLifecycle";
 import { ResourceStabilization } from "nomoss/core/resource/resourceStabilization";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import {
@@ -508,10 +511,10 @@ export const makeLambdaFunctionManagement = Effect.gen(function* () {
     return yield* project(created);
   });
 
-  const update = Effect.fnUntraced(function* (
-    node: ResourceNode,
-    current: ResourceNode,
-  ) {
+  const update = Effect.fnUntraced(function* ({
+    node,
+    current,
+  }: ResourceUpdate) {
     const { desired, previous, saved } = yield* Effect.all({
       desired: model.decodeProps(node, AWSFunctionRequestSchema),
       previous: model.decodeProps(current, AWSFunctionRequestSchema),
@@ -520,6 +523,7 @@ export const makeLambdaFunctionManagement = Effect.gen(function* () {
 
     const FunctionName = saved.Arn;
     const Code = yield* deploymentPackage(desired);
+
     yield* prepareTags(desired);
 
     yield* validate(
@@ -527,6 +531,7 @@ export const makeLambdaFunctionManagement = Effect.gen(function* () {
         (desired.DurableConfig === undefined),
       "Create a replacement function to change whether it uses durable execution",
     );
+
     yield* validate(
       previous.CapacityProviderConfig !== undefined &&
         desired.CapacityProviderConfig === undefined,
@@ -626,7 +631,9 @@ export const makeLambdaFunctionManagement = Effect.gen(function* () {
         Effect.when(Effect.succeed(codeChanged || publish)),
       );
 
-    return yield* configure(saved, desired, previous);
+    const accepts = yield* configure(saved, desired, previous);
+
+    return yield* lifecycle.confirmUpdate(node, current.outputs, accepts);
   });
 
   return ResourceLifecycle.execute(
@@ -640,8 +647,8 @@ export const makeLambdaFunctionManagement = Effect.gen(function* () {
           ),
       }),
       Read: (command) => lifecycle.observe(command),
-      Update: lifecycle.update(update),
-      Destroy: lifecycle.remove(({ Arn: FunctionName }) =>
+      Update: update,
+      Destroy: lifecycle.remove(({ identity: { Arn: FunctionName } }) =>
         lambda
           .deleteFunction({ FunctionName })
           .pipe(Effect.catchIf(missingFunction, () => Effect.void)),

@@ -13,7 +13,10 @@ import {
 } from "effect";
 import { IpInterface, IpNetwork } from "effect/net";
 import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
-import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
+import {
+  ResourceLifecycle,
+  type ResourceUpdate,
+} from "nomoss/core/resource/resourceLifecycle";
 import {
   AWSRouteOutputsSchema,
   type AWSRouteRequest,
@@ -229,22 +232,24 @@ export const makeRouteManagement = Effect.gen(function* () {
           prepare(node).pipe(Effect.map(({ targets }) => accepts(targets))),
       }),
       Read: (command) => lifecycle.observe(command),
-      Update: lifecycle.update((node) =>
+      Update: Effect.fnUntraced(function* ({ node, current }: ResourceUpdate) {
+        const { destination, targets } = yield* prepare(node);
+
+        yield* lifecycle.readForUpdate(current);
+
+        yield* ec2.replaceRoute(Struct.assign(destination, targets));
+
+        return yield* lifecycle.confirmUpdate(
+          node,
+          current.outputs,
+          accepts(targets),
+        );
+      }),
+      Destroy: lifecycle.remove(({ node }) =>
         prepare(node).pipe(
-          Effect.flatMap(({ destination, targets }) =>
-            ec2
-              .replaceRoute(Struct.assign(destination, targets))
-              .pipe(Effect.map(() => accepts(targets))),
-          ),
+          Effect.flatMap(({ destination }) => ec2.deleteRoute(destination)),
+          Effect.catchIf(missingRoute, () => Effect.void),
         ),
-      ),
-      Destroy: lifecycle.remove(
-        (_, node) =>
-          prepare(node).pipe(
-            Effect.flatMap(({ destination }) => ec2.deleteRoute(destination)),
-            Effect.catchIf(missingRoute, () => Effect.void),
-          ),
-        {},
       ),
     }),
   );

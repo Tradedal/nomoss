@@ -60,6 +60,17 @@ export type ResourceObservation = Data.TaggedEnum<{
 export const ResourceObservation = Data.taggedEnum<ResourceObservation>();
 
 /**
+ * The ResourceRemoval interface lets a policy find the resource at its last
+ * confirmed identity and account for changes from an unfinished update. For
+ * example, an IAM role policy needs the requested policy ARN to find an
+ * attachment AWS may have added before Nomoss could confirm the update.
+ */
+export interface ResourceRemoval {
+  readonly node: ResourceNode;
+  readonly pendingUpdate?: ResourceNode;
+}
+
+/**
  * PlanDecision records the selected resource action for review and execution.
  * Decisions retain resource nodes so an apply request does not have to infer
  * its target from a display label or reconstruct the planning inputs.
@@ -80,12 +91,8 @@ export type PlanDecision = Data.TaggedEnum<{
     readonly reason: string;
     readonly changes?: ReadonlyArray<PlanRepairChange>;
   };
-  Delete: {
-    readonly node: ResourceNode;
-  };
-  Destroy: {
-    readonly node: ResourceNode;
-  };
+  Delete: ResourceRemoval;
+  Destroy: ResourceRemoval;
 }>;
 
 export const PlanDecision = Data.taggedEnum<PlanDecision>();
@@ -112,12 +119,8 @@ export type ResourceCommand = Data.TaggedEnum<{
   Update: {
     readonly node: ResourceNode;
   };
-  Delete: {
-    readonly node: ResourceNode;
-  };
-  Destroy: {
-    readonly node: ResourceNode;
-  };
+  Delete: ResourceRemoval;
+  Destroy: ResourceRemoval;
 }>;
 
 export const ResourceCommand = Data.taggedEnum<ResourceCommand>();
