@@ -147,18 +147,14 @@ export const stackStateCommand = () =>
   );
 
 /**
- * The withStackCommands function adds Nomoss operations to a command created
- * with Command.make. Command.withSubcommands preserves the parent command's
- * name and flags. Command.provideEffect prepares the declaration for lifecycle
- * handlers. State inspection and deletion use the stack name and its saved
- * records, so they can run when the declaration is incomplete.
- * An application can supply renderCreateOutputs to present selected values
- * after create succeeds. Command.withHandler gives create access to the
- * typed outputs of that application's declaration.
+ * The stackCommands function lets applications provide services to individual
+ * stack commands before attaching them to a command tree. State inspection and
+ * deletion can run when the declaration is incomplete because they use the
+ * stack name and its saved records.
  *
  * @see ../refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands, Command.provideEffect and Command.withHandler)
  */
-export const withStackCommands = <Output, Error, Requirements>(stack: {
+export const stackCommands = <Output, Error, Requirements>(stack: {
   readonly name: string;
   readonly resources: Effect.Effect<() => Output, Error, Requirements>;
   readonly renderCreateOutputs?: (outputs: Output) => Effect.Effect<void>;
@@ -183,22 +179,49 @@ export const withStackCommands = <Output, Error, Requirements>(stack: {
     ),
   );
 
-  return Command.withSubcommands([
-    Command.provideEffect(diff, ResourceStackDefinition, prepare),
-    Command.provideEffect(dependencies, ResourceStackDefinition, prepare),
-    Command.withHandler(create, () =>
+  return {
+    diff: Command.provideEffect(diff, ResourceStackDefinition, prepare),
+    dependencies: Command.provideEffect(
+      dependencies,
+      ResourceStackDefinition,
+      prepare,
+    ),
+    create: Command.withHandler(create, () =>
       prepare.pipe(
         Effect.flatMap((prepared) =>
           renderCreate(prepared, stack.renderCreateOutputs),
         ),
       ),
     ),
-    Command.provideEffect(update, ResourceStackDefinition, prepare),
-    Command.provideEffect(reconcile, ResourceStackDefinition, prepare),
-    Command.provideEffect(deleteStack, ResourceStackDefinition, prepareRemoval),
-    Command.provideSync(stackStateCommand(), ResourceStackName, stack.name),
-  ]);
+    update: Command.provideEffect(update, ResourceStackDefinition, prepare),
+    reconcile: Command.provideEffect(
+      reconcile,
+      ResourceStackDefinition,
+      prepare,
+    ),
+    delete: Command.provideEffect(
+      deleteStack,
+      ResourceStackDefinition,
+      prepareRemoval,
+    ),
+    state: Command.provideSync(
+      stackStateCommand(),
+      ResourceStackName,
+      stack.name,
+    ),
+  };
 };
+
+/**
+ * The withStackCommands function lets an application attach the standard
+ * operations to a parent command. The parent can supply one Layer when all
+ * its stack commands use the same services.
+ *
+ * @see ../refs/effect/packages/effect/src/cli/Command.ts (Command.withSubcommands)
+ */
+export const withStackCommands = <Output, Error, Requirements>(
+  stack: Parameters<typeof stackCommands<Output, Error, Requirements>>[0],
+) => Command.withSubcommands(Object.values(stackCommands(stack)));
 
 /**
  * The nomossCliCommand command lets an application manage the stack selected

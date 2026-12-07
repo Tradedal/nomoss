@@ -22,6 +22,14 @@ npm install nomoss@dev @nomoss/aws@dev effect@4.1.7
 
 Set `AWS_PROFILE` to a shared profile and `AWS_REGION` to your target region. If the profile uses IAM Identity Center, first run `aws sso login --profile my-profile` with your profile name. See the [SDK credential guide](sdk/README.md#how-the-sdk-chooses-credentials-and-a-region) for other credential sources.
 
+### Bootstrap an AWS target
+
+Run bootstrap with credentials for the target account. In the bootstrap application, declare the resources with `awsBootstrapResources(target, { trustedRoleArn, deployPolicyArn })`. Install them with Nomoss's `withStackCommands` and provide `awsBootstrapStackRuntimeLayer(target)` alongside the application's state Layer. Review the stack with `diff --detailed`, then use `create` for a new bootstrap or `update` to resume a partial deployment. Both roles trust the supplied IAM role. The deploy role uses the supplied managed policy, and the lookup role uses AWS `ReadOnlyAccess` with an explicit denial of KMS decryption. Preserve the existing stack name and state when switching an already deployed bootstrap to this declaration.
+
+### Run a stack on a bootstrapped target
+
+Pass `withAwsStackCommands` a stack with a `target` containing its AWS partition, account, and region. Supply the application's state Layer with `Command.provide`. The current profile supplies the source credentials for STS. Nomoss uses the target's lookup role for `diff`, `dependencies`, and `reconcile`, and the deploy role for `create`, `update`, and `delete`. Nomoss checks the SSM version marker as the selected role before it runs the command. A failed role assumption or version check stops the command before it reaches the resource operations. The `state` commands read the local store directly.
+
 ## Examples
 
 Both examples report the account and partition of the AWS principal and the region selected by your configuration. They make an STS request and leave AWS resources unchanged.
