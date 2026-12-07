@@ -2,48 +2,27 @@ import {
   Context,
   type Duration,
   Effect,
-  Exit,
+  Filter,
   Function as Fn,
+  Layer,
   Match,
   Option,
   type Schema,
+  Stream,
 } from "effect";
 import {
+  type PlanDecision,
   ResourceCommand,
   ResourceCommandResult,
   ResourceCommandUnsupported,
   ResourceObservation,
+  type ResourceRemoval,
 } from "./lifecycle.js";
 import { ResourceModel, type ResourceNode } from "./model.js";
 import { ResourceCommandCreation } from "./resourceCommandPolicy.js";
 import { ResourceStabilization } from "./resourceStabilization.js";
 
-type Confirmation<Outputs, Failure, Services> = (
-  outputs: Outputs,
-) => boolean | Effect.Effect<boolean, Failure, Services>;
-
-/**
- * The PreparedResourceChange interface lets the lifecycle verify a change
- * without saving write-only values from the provider request.
- */
-interface PreparedResourceChange<Outputs, Failure, Services> {
-  readonly outputs: Outputs;
-  readonly request: Effect.Effect<unknown, Failure, Services>;
-}
-
-/** The RemovalPrerequisite interface specifies when an observed resource is safe to delete and which failure to report if it stays in use. */
-interface RemovalPrerequisite<Outputs, Failure> {
-  readonly accepts: (outputs: Outputs) => boolean;
-  readonly repeats: number;
-  readonly onBlocked: (outputs: Outputs) => Failure;
-}
-
-/**
- * The ResourceLifecycleLookup interface lets each mutation use the same
- * validated provider observation when it checks the outcome of a change.
- *
- * @see ../../../docs/application/resource-operations.md (Create, read, update, and remove a resource)
- */
+// CLEANUP_Q [manual-effect-channels] Keep the identity and ownership contract here and infer channels from the composed provider read.
 interface ResourceLifecycleLookup<
   Outputs extends Schema.JsonObject,
   Identity,
@@ -51,51 +30,33 @@ interface ResourceLifecycleLookup<
   Services,
   OwnershipFailure,
 > {
-  /** The identity schema selects the saved outputs required by lookup and deletion. */
   readonly identity: Schema.Schema<Identity>;
-  /**
-   * The lookup operation can use the command's declaration when one stack
-   * resource has several provider addresses. An inline IAM policy, for
-   * example, has a separate copy on each principal that the node names.
-   */
   readonly lookup: (
     identity: Identity,
     node: ResourceNode,
   ) => Effect.Effect<Option.Option<Outputs>, Failure, Services>;
-  /** IAM can reuse a name or ARN. A registration can require an immutable ID as well. */
   readonly ownership?: {
     readonly matches: (saved: Identity, observed: Outputs) => boolean;
     readonly onMismatch: (saved: Identity) => OwnershipFailure;
   };
-  /**
-   * The projectOutputs callback lets a provider use additional attributes
-   * to verify a change while saving only the declared outputs.
-   */
   readonly projectOutputs?: (outputs: Outputs) => Schema.JsonObject;
 }
 
+export type ResourceUpdate = Extract<PlanDecision, { _tag: "Update" }> & {
+  readonly command: ResourceCommand;
+};
+
 type LifecycleCommand =
   | Extract<ResourceCommand, { _tag: "Read" | "Create" | "Destroy" }>
-  | {
-      readonly _tag: "Update";
-      readonly node: ResourceNode;
-      readonly current: ResourceNode;
-      readonly command: ResourceCommand;
-    };
+  | ResourceUpdate;
 
-/**
- * The ResourceLifecycle service executes a resource's mutations and
- * confirms the resulting identity or absence before reporting success.
- * A registration can opt into the same removal workflow for create rollback.
- *
- * @see ../../../docs/application/resource-operations.md (Resource lifecycle operations)
- * @see ../../../node_modules/effect/src/Context.ts (Service with a parameterized make)
- * @see ../../../node_modules/effect/src/Effect.ts (acquireUseRelease)
- */
-export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
-  "nomoss/core/resource/resourceLifecycle",
-  {
-    make: Effect.fn("ResourceLifecycle.make")(function* <
+const makeResourceLifecycle = Effect.gen(function* () {
+  const model = yield* ResourceModel;
+  const stabilization = yield* ResourceStabilization;
+
+  return {
+    // CLEANUP_Q [manual-effect-channels] Compose the provider read at registration so Effect infers its failures and services.
+    forResource<
       Outputs extends Schema.JsonObject,
       Identity,
       Failure,
@@ -111,14 +72,8 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
       >,
       timeout: Duration.Input,
     ) {
-      const model = yield* ResourceModel;
-      const stabilization = yield* ResourceStabilization;
-
       const { projectOutputs: persisted = Fn.identity } = resource;
 
-      // The lookup operation compares immutable ownership when a provider can
-      // reuse an address. A mismatch leaves the resource under its current owner.
-      // See ../../../node_modules/effect/src/Effect.ts (transposeOption).
       const lookup = Effect.fnUntraced(function* (
         identity: Identity,
         node: ResourceNode,
@@ -138,13 +93,6 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
         return observed;
       });
 
-      /**
-       * The read operation returns a validated observation of the identified
-       * resource. It passes through confirmed absence and fails if the provider
-       * returns a primary identifier that differs from the one on the node.
-       *
-       * @see ./model.ts (ResourceModel.withObservedOutputs)
-       */
       const read = Effect.fnUntraced(function* (node: ResourceNode) {
         const identity = yield* model.decodeOutputs(node, resource.identity);
 
@@ -164,458 +112,231 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
         );
       });
 
-      /**
-       * The confirm operation waits for the provider to report the requested
-       * state at the saved identity. Its predicate can use a separate operation
-       * to check configuration, so removal can still use the identity read on
-       * its own. A failed read or expired deadline leaves the change unfinished.
-       *
-       * @see ./resourceStabilization.ts (waitForPresence)
-       * @see Effect Effect.when and Match.boolean
-       */
-      const confirm = Effect.fnUntraced(function* <E = never, R = never>(
-        node: ResourceNode,
-        accepts: Confirmation<Outputs, E, R>,
-      ) {
-        const observed = yield* read(node).pipe(
-          Effect.flatMap(
-            Option.match({
-              onNone: () => Effect.succeedNone,
-              onSome: (state) =>
-                Effect.succeed(state).pipe(
-                  Effect.when(
-                    Match.value(accepts(state.outputs)).pipe(
-                      Match.when(Match.boolean, (ready) =>
-                        Effect.succeed(ready),
-                      ),
-                      Match.orElse((effect) => effect),
-                    ),
-                  ),
-                ),
-            }),
-          ),
-          stabilization.waitForPresence(timeout),
+      const observations = (node: ResourceNode) =>
+        Stream.fromEffectSchedule(read(node), stabilization.schedule).pipe(
+          Stream.filterMap(Filter.fromPredicateOption((observed) => observed)),
         );
 
-        return observed;
-      });
+      const confirm = Fn.flow(
+        Stream.runHead,
+        Effect.flatMap(Effect.fromOption),
+        Effect.timeout(timeout),
+      );
+
+      const created = ({ node }: { readonly node: ResourceNode }) =>
+        ResourceCommandResult.Created({ node });
+
+      const confirmCreated = Fn.flow(Stream.map(created), confirm);
 
       /**
-       * The reconcile operation applies desired state at its stable
-       * identity. It reads the provider first so a retry can skip a
-       * mutation that already took effect. The caller confirms the result.
+       * Supply a retirement condition when the provider keeps retired objects
+       * readable. After an interrupted removal, the first read can confirm
+       * retirement or absence and release the saved identity. If the resource
+       * is still active, use `pendingUpdate` to clean up changes left by an
+       * unfinished update before removing it.
        *
-       * @see ../../../node_modules/effect/src/Effect.ts (when)
+       * @see ../../../docs/application/resource-operations.md (Remove a resource)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (andThen and transposeOption)
        */
-      const reconcile = Effect.fn("ResourceLifecycle.reconcile")(function* <
-        E,
-        R,
-      >(
-        node: ResourceNode,
-        { outputs: desired, request }: PreparedResourceChange<Outputs, E, R>,
-        matches: (
-          desired: Outputs,
-          observed: Outputs,
-        ) => boolean = Fn.constTrue,
-      ) {
-        const identified = yield* model.withOutputs(node, persisted(desired));
-        const observed = yield* read(identified);
-
-        const alreadyApplied = Option.exists(observed, ({ outputs }) =>
-          matches(desired, outputs),
-        );
-
-        yield* request.pipe(Effect.when(Effect.succeed(!alreadyApplied)));
-
-        return desired;
-      });
-
-      /**
-       * The remove operation lets teardown and create rollback share the same
-       * prerequisites. If a preparatory read finds the resource gone, removal
-       * is complete. If the resource is still present, a successful delete
-       * requires a later read to confirm its absence.
-       *
-       * @see ./resourceStabilization.ts (observeWithinAttempts and waitForAbsence)
-       * @see ../../../node_modules/effect/src/Effect.ts (transposeOption)
-       */
-      const remove = <
-        E,
-        R,
-        CleanupFailure = never,
-        CleanupServices = never,
-        Blocked = never,
-      >(
+      // CLEANUP_Q [manual-effect-channels] Compose the inferred delete Effect between the shared ownership and absence checks.
+      const remove = <RequestFailure, RequestServices>(
         request: (
-          identity: Identity,
-          node: ResourceNode,
-        ) => Effect.Effect<unknown, E, R>,
-        verification?: {
-          readonly prerequisite?: RemovalPrerequisite<Outputs, Blocked>;
-          readonly cleanup?: (
-            outputs: Outputs,
-            node: ResourceNode,
-          ) => Effect.Effect<unknown, CleanupFailure, CleanupServices>;
-        },
+          resource: ResourceRemoval & {
+            readonly identity: Identity;
+            readonly observed: Outputs;
+          },
+        ) => Effect.Effect<void, RequestFailure, RequestServices>,
+        isRetired: (outputs: Outputs) => boolean = Fn.constFalse,
       ) =>
         Effect.fn("ResourceLifecycle.remove")(function* ({
           node,
-        }: {
-          readonly node: ResourceNode;
-        }) {
+          pendingUpdate,
+        }: ResourceRemoval) {
           const identity = yield* model.decodeOutputs(node, resource.identity);
 
-          const observation = lookup(identity, node);
+          const observeActive = () =>
+            lookup(identity, node).pipe(
+              Effect.map(Option.filter((outputs) => !isRetired(outputs))),
+            );
 
-          const deleteResource = Effect.fnUntraced(function* () {
-            yield* request(identity, node);
-
-            yield* observation.pipe(stabilization.waitForAbsence(timeout));
-          });
-
-          yield* Option.match(Option.fromUndefinedOr(verification), {
-            onNone: deleteResource,
-            onSome: ({ prerequisite, cleanup = () => Effect.void }) =>
-              Effect.gen(function* () {
-                const ready = yield* Option.match(
-                  Option.fromUndefinedOr(prerequisite),
-                  {
-                    onNone: () => observation,
-                    onSome: ({ accepts, repeats, onBlocked }) =>
-                      Effect.gen(function* () {
-                        const satisfied = (state: Option.Option<Outputs>) =>
-                          Option.isNone(state) || accepts(state.value);
-
-                        const observed = yield* observation.pipe(
-                          stabilization.observeWithinAttempts(
-                            satisfied,
-                            repeats,
-                          ),
-                        );
-
-                        yield* observed.pipe(
-                          Option.filter((outputs) => !accepts(outputs)),
-                          Option.map((outputs) =>
-                            Effect.fail(onBlocked(outputs)),
-                          ),
-                          Effect.transposeOption,
-                        );
-
-                        return observed;
-                      }),
-                  },
-                );
-
-                yield* ready.pipe(
-                  Option.map((outputs) =>
-                    cleanup(outputs, node).pipe(
-                      Effect.andThen(deleteResource()),
-                    ),
+          yield* observeActive().pipe(
+            Effect.flatMap((observed) =>
+              Option.map(observed, (outputs) =>
+                request({
+                  identity,
+                  observed: outputs,
+                  node,
+                  pendingUpdate,
+                }).pipe(
+                  Effect.andThen(
+                    observeActive().pipe(stabilization.waitForAbsence(timeout)),
                   ),
-                  Effect.transposeOption,
-                );
-              }),
-          });
+                ),
+              ).pipe(Effect.transposeOption),
+            ),
+          );
 
           const result: ResourceCommandResult = ResourceCommandResult.Destroyed(
-            { node },
+            {
+              node,
+            },
           );
 
           return result;
         });
 
       /**
-       * The create operation waits for the provider to report the required
-       * configuration before returning outputs. A checkpoint schema
-       * must be able to read the saved create result because a retry can
-       * confirm that result without creating another instance. A checkpoint
-       * registration can identify request failures that guarantee no
-       * instance was created so the caller can correct the declaration.
-       * A rollback registration can use the create response to remove an
-       * instance after failed or interrupted confirmation.
+       * Creation can resume from its saved provider identity if a previous
+       * attempt failed after submission. Run any follow-up configuration
+       * after the first observation, then confirm it using the same identity.
        *
-       * @see ../../../docs/application/resource-operations.md (Create a resource)
-       * @see ../../../node_modules/effect/src/Effect.ts (acquireUseRelease)
+       * @see ../../../docs/application/resource-operations.md (Create a resource and Replace a resource)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (uninterruptibleMask)
        */
-      const create = <
-        E,
-        R,
-        ConfigureFailure = never,
-        ConfigureServices = never,
-        ConfirmFailure = never,
-        ConfirmServices = never,
-        RollbackFailure = never,
-        RollbackServices = never,
-      >(
-        request: (node: ResourceNode) => Effect.Effect<Outputs, E, R>,
+      // CLEANUP_Q [manual-effect-channels] Infer the submission failure used to classify rejected writes when composing the checkpoint.
+      const create = Effect.fn("ResourceLifecycle.create")(function* <E, R>(
+        node: ResourceNode,
+        request: Effect.Effect<Outputs, E, R>,
         options: {
+          readonly checkpoint: Schema.Schema<Outputs>;
+          readonly definitiveRejection?: (failure: E) => boolean;
           readonly matches?: (created: Outputs, observed: Outputs) => boolean;
-          readonly configure?: (
-            node: ResourceNode,
-            outputs: Outputs,
-          ) => Effect.Effect<
-            Confirmation<Outputs, ConfirmFailure, ConfirmServices>,
-            ConfigureFailure,
-            ConfigureServices
-          >;
-        } & (
-          | {
-              readonly checkpoint?: never;
-              readonly definitiveRejection?: never;
-              readonly rollback?: (command: {
-                readonly node: ResourceNode;
-              }) => Effect.Effect<unknown, RollbackFailure, RollbackServices>;
-            }
-          | {
-              readonly checkpoint: Schema.Schema<Outputs>;
-              readonly definitiveRejection?: (failure: E) => boolean;
-              readonly rollback?: never;
-            }
-        ) = {},
-      ) =>
-        Effect.fn("ResourceLifecycle.create")(function* ({
-          node,
-        }: {
-          readonly node: ResourceNode;
-        }) {
-          const {
-            matches = Fn.constTrue,
-            configure,
-            rollback,
-            checkpoint,
-            definitiveRejection = Fn.constFalse,
-          } = options;
+        },
+      ) {
+        const {
+          matches = Fn.constTrue,
+          checkpoint,
+          definitiveRejection = Fn.constFalse,
+        } = options;
 
-          const creation = yield* ResourceCommandCreation;
+        const creation = yield* ResourceCommandCreation;
 
-          const finish = Effect.fnUntraced(function* (created: Outputs) {
-            const identified = yield* model.withOutputs(
-              node,
-              persisted(created),
-            );
+        const finish = Effect.fnUntraced(function* (created: Outputs) {
+          const identified = yield* model.withOutputs(node, persisted(created));
 
-            const observed = yield* confirm(identified, (outputs) =>
-              matches(created, outputs),
-            );
+          const afterConfiguration = observations(identified);
+          const observed = yield* afterConfiguration.pipe(
+            Stream.filter(({ outputs }) => matches(created, outputs)),
+            confirm,
+          );
 
-            const confirmed = yield* Option.match(
-              Option.fromUndefinedOr(configure),
-              {
-                onNone: () => Effect.succeed(observed),
-                onSome: (configure) =>
-                  configure(identified, observed.outputs).pipe(
-                    Effect.flatMap((accepts) => confirm(identified, accepts)),
-                  ),
-              },
-            );
+          return { identified, observed, afterConfiguration };
+        });
 
-            const result: ResourceCommandResult = ResourceCommandResult.Created(
-              {
-                node: confirmed.node,
-              },
-            );
-
-            return result;
-          });
-
-          const submit = Effect.fnUntraced(function* () {
-            return yield* Match.value({ checkpoint, creation }).pipe(
-              Match.when(
-                { checkpoint: Match.defined, creation: { _tag: "Some" } },
-                ({
-                  checkpoint,
-                  creation: {
-                    value: { submitted, record, reject },
-                  },
-                }) =>
-                  Option.match(submitted, {
-                    onSome: (pending) =>
-                      model.decodeOutputs(pending, checkpoint),
-                    onNone: () =>
-                      Effect.uninterruptibleMask((restore) =>
-                        restore(request(node)).pipe(
-                          Effect.tapError((failure) =>
-                            reject().pipe(
-                              Effect.when(
-                                Effect.succeed(definitiveRejection(failure)),
-                              ),
-                            ),
-                          ),
-                          Effect.tap((outputs) =>
-                            model
-                              .withOutputs(node, persisted(outputs))
-                              .pipe(Effect.flatMap(record)),
+        const submit = Effect.fnUntraced(function* () {
+          return yield* Match.value(creation).pipe(
+            Match.tag("Some", ({ value: { submitted, record, reject } }) =>
+              Option.match(submitted, {
+                onSome: (pending) => model.decodeOutputs(pending, checkpoint),
+                onNone: () =>
+                  Effect.uninterruptibleMask((restore) =>
+                    restore(request).pipe(
+                      Effect.tapError((failure) =>
+                        reject().pipe(
+                          Effect.when(
+                            Effect.succeed(definitiveRejection(failure)),
                           ),
                         ),
                       ),
-                  }),
-              ),
-              Match.orElse(() => request(node)),
-            );
-          });
-
-          return yield* Option.match(Option.fromUndefinedOr(rollback), {
-            onNone: () => Effect.flatMap(submit(), finish),
-            onSome: (remove) =>
-              Effect.acquireUseRelease(submit(), finish, (created, exit) =>
-                Effect.suspend(() =>
-                  remove({ node: { ...node, outputs: persisted(created) } }),
-                ).pipe(
-                  Effect.when(Effect.succeed(Exit.isFailure(exit))),
-                  Effect.asVoid,
-                ),
-              ),
-          });
+                      Effect.tap((outputs) =>
+                        model
+                          .withOutputs(node, persisted(outputs))
+                          .pipe(Effect.flatMap(record)),
+                      ),
+                    ),
+                  ),
+              }),
+            ),
+            Match.orElse(() => request),
+          );
         });
 
+        return yield* Effect.flatMap(submit(), finish);
+      });
+
+      const readForUpdate = Effect.fn("ResourceLifecycle.readForUpdate")(
+        (current: ResourceNode) =>
+          read(current).pipe(
+            Effect.flatMap(Effect.fromOption),
+            Effect.map(({ outputs }) => outputs),
+          ),
+      );
+
       /**
-       * The update operation uses the saved resource identity to confirm
-       * a change. The provider mutation supplies a condition that a later
-       * read must satisfy before the stack can save the updated outputs.
+       * Pass the identity expected after the update, which may differ from
+       * the last applied identity. Add the policy's readiness check with
+       * Stream.filter or Stream.filterEffect before confirming the update.
        *
        * @see ../../../docs/application/resource-operations.md (Update a resource)
+       * @see ../../../refs/effect/packages/effect/src/Stream.ts (fromEffectSchedule and filterEffect)
        */
-      const update = <
-        E,
-        R,
-        ConfirmFailure = never,
-        ConfirmServices = never,
-        VerifyFailure = never,
-        VerifyServices = never,
-      >(
-        request: (
-          node: ResourceNode,
-          current: ResourceNode,
-        ) => Effect.Effect<
-          Confirmation<Outputs, ConfirmFailure, ConfirmServices>,
-          E,
-          R
-        >,
-        verify?: (
-          node: ResourceNode,
-          outputs: Outputs,
-        ) => Effect.Effect<unknown, VerifyFailure, VerifyServices>,
+      const observeUpdate = (
+        node: ResourceNode,
+        expectedOutputs: Schema.Json,
       ) =>
-        Effect.fn("ResourceLifecycle.update")(function* ({
-          node,
-          current,
-        }: Extract<LifecycleCommand, { _tag: "Update" }>) {
-          const accepts = yield* request(node, current);
+        model.withOutputs(node, expectedOutputs).pipe(Effect.map(observations));
 
-          const identified = yield* model.withOutputs(node, current.outputs);
-          const observed = yield* confirm(identified, accepts);
-
-          yield* Option.fromUndefinedOr(verify).pipe(
-            Option.map((verify) => verify(identified, observed.outputs)),
-            Effect.transposeOption,
-          );
-
-          const result: ResourceCommandResult = ResourceCommandResult.Updated({
-            node: observed.node,
-          });
-
-          return result;
-        });
+      const confirmUpdate = Fn.flow(
+        Stream.map(({ node }: { readonly node: ResourceNode }) =>
+          ResourceCommandResult.Updated({ node }),
+        ),
+        confirm,
+      );
 
       /**
-       * The observedUpdate method reads the current provider state before
-       * submitting a mutation that depends on it. The mutation supplies the
-       * condition that will confirm the resulting change.
-       *
-       * @see ../../../node_modules/effect/src/Effect.ts (fromOption)
-       */
-      const observedUpdate = <
-        Input,
-        E,
-        R,
-        ApplyFailure,
-        ApplyServices,
-        ConfirmFailure = never,
-        ConfirmServices = never,
-      >(
-        prepare: (
-          node: ResourceNode,
-          current: ResourceNode,
-        ) => Effect.Effect<Input, E, R>,
-        apply: (
-          outputs: Outputs,
-          input: Input,
-        ) => Effect.Effect<
-          Confirmation<Outputs, ConfirmFailure, ConfirmServices>,
-          ApplyFailure,
-          ApplyServices
-        >,
-      ) =>
-        Effect.fnUntraced(function* (
-          node: ResourceNode,
-          current: ResourceNode,
-        ) {
-          const desired = yield* prepare(node, current);
-
-          const observed = yield* read(current).pipe(
-            Effect.flatMap(Effect.fromOption),
-          );
-
-          return yield* apply(observed.outputs, desired);
-        });
-
-      /**
-       * The observe operation lets reconciliation distinguish a missing resource
-       * from a failed read. For a present resource, the registration can return
-       * additional details without adding them to the saved outputs.
+       * A missing observation means the provider confirmed absence. An
+       * unsuccessful read leaves the saved identity available for retry.
+       * For a present resource, planning receives the full observation while
+       * the saved node contains only the declared outputs.
        *
        * @see ../../../docs/application/resource-operations.md (Read a saved resource)
+       * @see ../../../refs/effect/packages/effect/src/Option.ts (match)
        */
-      const observe = <E = never, R = never>(
-        { node }: { readonly node: ResourceNode },
-        project: (
-          outputs: Outputs,
-        ) => Effect.Effect<Schema.JsonObject, E, R> = Effect.succeed,
-      ) =>
-        Effect.gen(function* () {
-          const observed = yield* read(node);
+      const observe = Effect.fn("ResourceLifecycle.observe")(function* ({
+        node,
+      }: {
+        readonly node: ResourceNode;
+      }) {
+        const observed = yield* read(node);
 
-          const present = yield* observed.pipe(
-            Option.map(({ node, outputs }) =>
-              project(outputs).pipe(
-                Effect.map((observed) =>
-                  ResourceObservation.Present({ node, observed }),
-                ),
-              ),
-            ),
-            Effect.transposeOption,
-          );
+        const observation = Option.match(observed, {
+          onNone: () => ResourceObservation.Missing({ node }),
+          onSome: ({ node, outputs }) =>
+            ResourceObservation.Present({ node, observed: outputs }),
+        });
+        const result: ResourceCommandResult = ResourceCommandResult.Observed({
+          observation,
+        });
 
-          const result: ResourceCommandResult = ResourceCommandResult.Observed({
-            observation: Option.getOrElse(present, () =>
-              ResourceObservation.Missing({ node }),
-            ),
-          });
+        return result;
+      });
 
-          return result;
-        }).pipe(Effect.withSpan("ResourceLifecycle.observe"));
+      return {
+        observe,
+        create,
+        created,
+        confirmCreated,
+        readForUpdate,
+        observeUpdate,
+        confirmUpdate,
+        remove,
+      };
+    },
+  };
+});
 
-      return { observe, create, update, observedUpdate, remove, reconcile };
-    }),
-  },
+export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
+  "nomoss/core/resource/resourceLifecycle",
+  { make: makeResourceLifecycle },
 ) {
-  /**
-   * The commands function matches the actions supported by a native
-   * lifecycle. The matcher infers the return type from the registered actions.
-   *
-   * @see ../../../docs/development/effect-native-development.md (Let Effect infer channels at the call site)
-   * @see ../../../node_modules/effect/src/Match.ts (typeTags)
-   */
+  static readonly layer = Layer.effect(
+    ResourceLifecycle,
+    ResourceLifecycle.make,
+  );
+
   static commands = Match.typeTags<LifecycleCommand>();
 
-  /**
-   * The execute method runs a direct command or the corresponding step in a
-   * reviewed plan. Only a reviewed update supplies the saved node required
-   * for confirmation.
-   *
-   * @see ../../../node_modules/effect/src/Match.ts (tag and when)
-   * @see ../../../node_modules/effect/src/Effect.ts (fromOption and flatMap)
-   */
+  // CLEANUP_Q [manual-effect-channels] Resolve the command action here and compose the registered handler with Effect.flatMap.
   static execute<E, R>(
     run: (
       action: LifecycleCommand,
@@ -630,11 +351,18 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
 
         const lifecycleAction = Match.value(action).pipe(
           Match.tag("Read", "Create", "Destroy", (supported) => supported),
-          Match.tag("Delete", ({ node }) => ResourceCommand.Destroy({ node })),
-          Match.when({ _tag: "Update", current: Match.defined }, (update) => ({
-            ...update,
-            command,
-          })),
+          Match.tag("Delete", ({ node, pendingUpdate }) =>
+            ResourceCommand.Destroy({ node, pendingUpdate }),
+          ),
+          Match.when(
+            { _tag: "Update", current: Match.defined },
+            ({ node, current }): ResourceUpdate => ({
+              _tag: "Update",
+              node,
+              current,
+              command,
+            }),
+          ),
           Match.option,
         );
 
@@ -648,12 +376,6 @@ export class ResourceLifecycle extends Context.Service<ResourceLifecycle>()(
     return { execute };
   }
 
-  /**
-   * The unsupported method records the original command when a registration
-   * has no operation for it.
-   *
-   * @see ./lifecycle.ts (ResourceCommandUnsupported)
-   */
   static unsupported({ command }: { readonly command: ResourceCommand }) {
     return Effect.fail(new ResourceCommandUnsupported({ command }));
   }

@@ -13,13 +13,8 @@ import {
 } from "effect";
 import { SourceCorrection } from "./correctionSchemas.js";
 
-const decodeArray = Schema.decodeUnknownEffect(Schema.Array(Schema.Json));
+const jsonArray = Schema.Array(Schema.Json);
 const decodeObject = Schema.decodeUnknownEffect(Schema.JsonObject);
-
-const readProperty = <A>(
-  document: Effect.Effect<A, Schema.SchemaError>,
-  get: (document: A) => Option.Option<Schema.Json>,
-) => document.pipe(Effect.map(get), Effect.flatMap(Effect.fromOption));
 
 /**
  * The SourceCorrectionError class identifies the rejected correction and its
@@ -63,15 +58,29 @@ export class SourceCorrections extends Context.Service<SourceCorrections>()(
           const actual = yield* Effect.reduce(
             correction.path,
             (): Schema.Json => source,
-            (value: Schema.Json, segment) =>
-              Match.value(segment).pipe(
-                Match.when(Match.number, (index) =>
-                  readProperty(decodeArray(value), Arr.get(index)),
+            (value: Schema.Json, segment) => {
+              const parentSchema = Match.value(segment).pipe(
+                Match.when(Match.number, () => jsonArray),
+                Match.orElse(() => Schema.JsonObject),
+              );
+
+              return Schema.decodeUnknownEffect(parentSchema)(value).pipe(
+                Effect.map((document) =>
+                  Match.value(document).pipe(
+                    Match.when(
+                      Arr.isArray<
+                        ReadonlyArray<Schema.Json> | Schema.JsonObject
+                      >,
+                      (array) => Arr.get(array, Number(segment)),
+                    ),
+                    Match.orElse((record) =>
+                      Record.get(record, String(segment)),
+                    ),
+                  ),
                 ),
-                Match.orElse((key) =>
-                  readProperty(decodeObject(value), Record.get(key)),
-                ),
-              ),
+                Effect.flatMap(Effect.fromOption),
+              );
+            },
           ).pipe(
             Effect.mapError(
               (cause) =>

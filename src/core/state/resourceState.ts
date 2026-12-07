@@ -13,16 +13,34 @@ export const ResourceFailureSchema = Schema.Struct({
 });
 
 /**
- * The ResourceStateSchema schema lets the stack resume a submitted creation
- * with the identity the provider already returned. Until confirmation, the
- * stack can remove that instance and keeps its outputs unavailable to
- * dependents. An unfinished update retains the previous applied node, and a
- * completed removal remains recorded until the containing operation commits.
+ * When a create reply is lost, a retry needs the original token and its age
+ * to determine whether replay is still possible. It compares the fingerprint
+ * before resending so a change of request or provider scope leaves the
+ * original attempt intact. The record contains neither credentials nor the
+ * resolved request.
+ */
+export const ResourceCreateAttemptSchema = Schema.Struct({
+  token: Schema.NonEmptyString,
+  fingerprint: Schema.NonEmptyString,
+  startedAt: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+});
+
+export type ResourceCreateAttempt = typeof ResourceCreateAttemptSchema.Type;
+
+/**
+ * An interrupted create can be eligible for removal before its outputs are
+ * ready for dependents: removal needs the saved provider ID, and dependents
+ * need confirmation. An interrupted update can already have added entries
+ * at the provider. If removal fails, the saved update request lets the next
+ * run find those entries. The stack keeps a completed removal on record
+ * until it commits the operation so a retry can skip it.
  */
 export const ResourceStateSchema = Schema.Union([
   Schema.TaggedStruct("Creating", {
     node: ResourceNodeSchema,
     submitted: Schema.optionalKey(Schema.Literal(true)),
+    unsubmitted: Schema.optionalKey(Schema.Literal(true)),
+    attempt: Schema.optionalKey(ResourceCreateAttemptSchema),
     startedAt: Schema.NonEmptyString,
     lastFailure: Schema.optional(ResourceFailureSchema),
   }),
@@ -42,6 +60,7 @@ export const ResourceStateSchema = Schema.Union([
   }),
   Schema.TaggedStruct("Deleting", {
     node: ResourceNodeSchema,
+    pendingUpdate: Schema.optional(ResourceNodeSchema),
     startedAt: Schema.NonEmptyString,
     lastFailure: Schema.optional(ResourceFailureSchema),
   }),

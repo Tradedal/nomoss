@@ -551,6 +551,41 @@ const listResourceSharePermissionsOperation = {
   ],
 } as const;
 
+const listSourceAssociationsOperation = {
+  name: "ListSourceAssociations",
+  method: "POST",
+  path: "/listsourceassociations",
+  pagination: {
+    inputToken: "nextToken",
+    outputToken: "nextToken",
+  },
+  rest: {
+    status: 200,
+  },
+  requestFields: {
+    payload: Schemas.ListSourceAssociationsRequest.mapFields(
+      Fx.Struct.pick([
+        "sourceId",
+        "resourceShareArns",
+        "sourceType",
+        "nextToken",
+        "maxResults",
+        "associationStatus",
+      ]),
+    ),
+  },
+  input: Schemas.ListSourceAssociationsRequest,
+  output: Schemas.ListSourceAssociationsResponseContent,
+  errors: [
+    ramErrors.InvalidNextTokenException,
+    ramErrors.InvalidParameterException,
+    ramErrors.MalformedArnException,
+    ramErrors.ServerInternalException,
+    ramErrors.ServiceUnavailableException,
+    ramErrors.UnknownResourceException,
+  ],
+} as const;
+
 const tagResourceOperation = {
   name: "TagResource",
   method: "POST",
@@ -669,6 +704,8 @@ export const makeRAMClient = Fx.Effect.map(AwsClient, (aws) => {
     listResourceSharePermissions: bindOperation(
       listResourceSharePermissionsOperation,
     ),
+    /** Lists source associations for resource shares. Source associations control which sources can be used with service principals in resource shares. This operation provides visibility into source associations for resource share owners. This call returns one page. Use listSourceAssociationsPages to read subsequent pages. */
+    listSourceAssociations: bindOperation(listSourceAssociationsOperation),
     /** Adds the specified tag keys and values to a resource share or managed permission. If you choose a resource share, the tags are attached to only the resource share, not to the resources that are in the resource share. Success means AWS accepted the request. */
     tagResource: bindOperation(tagResourceOperation),
     /** Removes the specified tag key and value pairs from the specified resource share or managed permission. Success means AWS accepted the request. */
@@ -684,6 +721,10 @@ export const makeRAMClient = Fx.Effect.map(AwsClient, (aws) => {
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listResourceSharePermissionsPages: bindOperationPages(
       listResourceSharePermissionsOperation,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSourceAssociationsPages: bindOperationPages(
+      listSourceAssociationsOperation,
     ),
   };
 });

@@ -1,4 +1,5 @@
 import { Context, Data, Effect, Option } from "effect";
+import type { ResourceCreateAttempt } from "../state/resourceState.js";
 import type { ResourceStateStore } from "../state/stateStore.js";
 import type { ResourceCommand, ResourceCommandResult } from "./lifecycle.js";
 import type { ResourceNode } from "./model.js";
@@ -16,16 +17,25 @@ export const ResourceCommandStackName = Context.Reference<
 });
 
 /**
- * The ResourceCommandCreation reference lets a provider lifecycle resume a
- * submitted create during stack apply. The lifecycle can save one-time
- * outputs before confirmation so the next apply can recover them. A provider
- * rejection that guarantees no creation can release the pending intent.
+ * Losing a create response can leave the stack responsible for an object
+ * whose ID it has yet to save. A provider that supports replay must record
+ * the attempt before sending the request. With no saved attempt, it may
+ * submit only when the stack has established that the first request remains
+ * unsubmitted. After a response arrives, save the ID and any one-time
+ * outputs before confirmation so a retry can recover them.
  *
- * @see ../../../node_modules/effect/src/Context.ts (Reference)
+ * @see ../../../refs/effect/packages/effect/src/Context.ts (Reference)
  */
 export const ResourceCommandCreation = Context.Reference<
   Option.Option<{
     readonly submitted: Option.Option<ResourceNode>;
+    readonly attempt: Option.Option<ResourceCreateAttempt>;
+    readonly canSubmit: boolean;
+    readonly recordAttempt: (
+      attempt: ResourceCreateAttempt,
+    ) => ReturnType<
+      ResourceStateStore["Service"]["recordResourceCreateAttempt"]
+    >;
     readonly record: (
       node: ResourceNode,
     ) => ReturnType<ResourceStateStore["Service"]["recordResourceCreation"]>;
@@ -46,7 +56,7 @@ export const ResourceCommandCreation = Context.Reference<
  */
 export const ResourceCommandProgress = Context.Reference(
   "nomoss/core/resource/resourceCommandPolicy/progress",
-  { defaultValue: () => (_message: string) => Effect.succeed<boolean>(false) },
+  { defaultValue: () => (_message: string) => Effect.succeed(false) },
 );
 
 /**
@@ -58,6 +68,24 @@ export type ResourceCommandFailure = {
   readonly _tag: string;
   readonly message: string;
 };
+
+/**
+ * A policy reports a ResourceUpdateRejected error when it can establish that
+ * this update attempt made no provider changes. The stack can then accept a
+ * corrected declaration if the last saved record described a completed action.
+ * The original diagnostic tells the caller what prevented the update.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Data.ts (TaggedError)
+ */
+export class ResourceUpdateRejected extends Data.TaggedError(
+  "ResourceUpdateRejected",
+)<{
+  readonly cause: ResourceCommandFailure;
+}> {
+  override get message() {
+    return this.cause.message;
+  }
+}
 
 /**
  * ResourceCommandExecutionFailed reports a provider failure together with the

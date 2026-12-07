@@ -112,10 +112,10 @@ export const ResourceInputReference = Schema.Struct({
 });
 
 /**
- * The ResourceOutputCatalog schema ties application output names to the source
- * fields used for validation and the request bindings needed for later reads.
- * Reviewed replacement rules remain in emitted metadata so planning uses the
- * lifecycle decisions selected during generation.
+ * A later stack run may have only the saved outputs to identify a provider
+ * object. Validate the output mappings together with the operation bindings
+ * so generated reads can recover the identity under the provider's parameter
+ * names.
  */
 export const ResourceOutputCatalog = Schema.Struct({
   projectNestedProperties: Schema.optionalKey(
@@ -135,7 +135,17 @@ export const ResourceOutputCatalog = Schema.Struct({
   writeOnlyProperties: Schema.optionalKey(
     ResourceDefinition.fields.writeOnlyProperties,
   ),
+  /**
+   * An OpenAPI entry without operation bindings is available for inspection
+   * and produces no stack commands.
+   */
   operations: Schema.optionalKey(ResourceOperations),
+  /**
+   * Confirmation can use fields in the provider's read model even when the
+   * application does not save them as outputs. With no modeled fields, the
+   * Stripe policy rejects updates that it cannot verify from a read.
+   */
+  observedProperties: Schema.optionalKey(Schema.Array(Schema.NonEmptyString)),
   deletedResponseMeansMissing: Schema.optionalKey(Schema.Boolean),
   declaration: Schema.optionalKey(ResourceDeclaration),
   request: Schema.optionalKey(ResourceRequestConfiguration),
@@ -151,6 +161,10 @@ export const ResourceOutputCatalog = Schema.Struct({
       schemaPath: Schema.NonEmptyString,
       valuePath: Schema.NonEmptyString,
       required: Schema.Boolean,
+      /**
+       * Keep the saved value when a later read omits a field returned during
+       * creation, such as a signing secret.
+       */
       retainOnRead: Schema.optionalKey(Schema.Boolean),
       inputParameter: Schema.optionalKey(Schema.NonEmptyString),
     }),

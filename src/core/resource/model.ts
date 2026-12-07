@@ -411,6 +411,7 @@ export const ResourceNodeSchema = Schema.Struct({
   schema: ResourceSchemaAnnotationSchema,
   props: Schema.Json,
   outputs: Schema.Json,
+  adoption: Schema.optionalKey(Schema.JsonObject),
   cloudControlIdentifier: Schema.optionalKey(Schema.NonEmptyString),
   relationships: Schema.optionalKey(Schema.Array(ResourceRelationshipSchema)),
   dependencyLogicalIds: Schema.optionalKey(Schema.Array(Schema.NonEmptyString)),
@@ -545,9 +546,7 @@ export const annotateResourceSchema = <
       ResourceSchemaAnnotationSchema.make(annotation),
   });
 
-export const readResourceSchemaAnnotation = <Resource>(
-  schema: Schema.Schema<Resource>,
-) =>
+export const readResourceSchemaAnnotation = (schema: Schema.Schema<unknown>) =>
   Option.fromUndefinedOr(
     Schema.resolveAnnotations(schema)?.[ResourceSchemaAnnotationId],
   ).pipe(
@@ -773,9 +772,9 @@ export class ResourceModel extends Context.Service<ResourceModel>()(
        */
       const registerOutputsSchema = Effect.fn(
         "ResourceModel.registerOutputsSchema",
-      )(function* <Outputs>(
+      )(function* (
         schema: ResourceSchemaAnnotation,
-        outputsSchema: Schema.Schema<Outputs>,
+        outputsSchema: Schema.Schema<unknown>,
       ) {
         const decoder: Schema.Decoder<Schema.Json> = Schema.toType(
           outputsSchema,

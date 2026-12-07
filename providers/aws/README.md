@@ -22,6 +22,14 @@ npm install nomoss@dev @nomoss/aws@dev effect@4.1.7
 
 Set `AWS_PROFILE` to a shared profile and `AWS_REGION` to your target region. If the profile uses IAM Identity Center, first run `aws sso login --profile my-profile` with your profile name. See the [SDK credential guide](sdk/README.md#how-the-sdk-chooses-credentials-and-a-region) for other credential sources.
 
+### Bootstrap an AWS target
+
+Run bootstrap with credentials for the target account. In the bootstrap application, declare the resources with `awsBootstrapResources(target, { trustedRoleArn, deployPolicyArn })`. Install them with Nomoss's `withStackCommands` and provide `awsBootstrapStackRuntimeLayer(target)` alongside the application's state Layer. Review the stack with `diff --detailed`, then use `create` for a new bootstrap or `update` to resume a partial deployment. Both roles trust the supplied IAM role. The deploy role uses the supplied managed policy, and the lookup role uses AWS `ReadOnlyAccess` with an explicit denial of KMS decryption. Preserve the existing stack name and state when switching an already deployed bootstrap to this declaration.
+
+### Run a stack on a bootstrapped target
+
+Pass `withAwsStackCommands` a stack with a `target` containing its AWS partition, account, and region. Supply the application's state Layer with `Command.provide`. The current profile supplies the source credentials for STS. Nomoss uses the target's lookup role for `diff`, `dependencies`, and `reconcile`, and the deploy role for `create`, `update`, and `delete`. Nomoss checks the SSM version marker as the selected role before it runs the command. A failed role assumption or version check stops the command before it reaches the resource operations. The `state` commands read the local store directly.
+
 ## Examples
 
 Both examples report the account and partition of the AWS principal and the region selected by your configuration. They make an STS request and leave AWS resources unchanged.
@@ -80,7 +88,15 @@ To add an IAM API operation, select it in the [IAM Smithy manifest](../../tools/
 
 The [CloudFormation Registry manifest](../../tools/awsServiceResources/sources/resources.json) selects IAM resource declarations. It includes [groups](generated/resources/iam/group.ts) and [group memberships](generated/resources/iam/usertogroupaddition.ts), which currently have declarations only.
 
-The [role policy](management/iam/role.ts) manages role trust, inline policies, policy attachments, and tags. The [role integration case](../../tests/aws/native/iam/role.integration.test.ts) verifies that updates retain the role's identity and that teardown removes the role from AWS and saved state. Run `yarn generate:aws-management` after you add or rename a management definition.
+The [role policy](management/iam/role.ts) manages role trust, inline policies, policy attachments, and tags. The [role integration case](../../tests/aws/native/iam/role.integration.test.ts) verifies that updates retain the role's identity and that teardown removes the role from AWS and saved state.
+
+## S3 bucket management
+
+Use the [generated S3 bucket declaration](generated/resources/s3/bucket.ts) to set the bucket properties Nomoss manages. S3 creates buckets with ACLs disabled. To grant access through `AccessControl`, declare one ownership rule with `ObjectWriter` or `BucketOwnerPreferred`. The [bucket access service](management/s3/bucketAccess.ts) rejects a grant without that rule before any bucket write. When the app switches to `BucketOwnerEnforced`, the service withdraws any ACL grant that the app previously declared before it disables ACLs.
+
+The [bucket policy](management/s3/bucket.ts) owns the bucket name and submits create and delete requests. It asks the [configuration service](management/s3/bucketConfiguration.ts) to prepare requests from the desired declaration and the last applied declaration. Preparation validates the requests without sending them to S3. After creation, the policy uses those same requests to configure the bucket. The returned check lets Nomoss confirm the requested settings before it saves the result.
+
+Each configuration service owns the S3 rules for its settings. The [versioning service](management/s3/bucketVersioning.ts) enables versioning before it applies Object Lock. The [lifecycle service for bucket objects](management/s3/bucketLifecycle.ts) maps rules for expiration and storage tiers and clears those rules when the app removes its configuration. The [tag service](management/s3/bucketTags.ts) uses the bucket's ABAC setting to choose the S3 tagging API and keeps tags the app never declared.
 
 ## License
 

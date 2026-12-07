@@ -321,7 +321,7 @@ export class Assets extends Context.Service<Assets>()(
        */
       const prepare = Effect.fn("Assets.prepare")(function* (
         value: Schema.Json,
-      ): Effect.fn.Return<Schema.Json, AssetError, never> {
+      ): Effect.fn.Return<Schema.Json, AssetError> {
         const children: ReadonlyArray<readonly [string, Schema.Json]> =
           Match.value(value).pipe(
             Match.when(Schema.is(Schema.Array(Schema.Json)), (values) =>

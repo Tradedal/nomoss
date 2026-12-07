@@ -349,6 +349,11 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
      * resolve those values after the source finishes and can retain the applied
      * instance when its request is unchanged. Explicit prerequisites affect
      * ordering without requesting that dependent refresh.
+     *
+     * When an update ends without confirmation, the provider may already
+     * have changed. Selecting an action even when the declaration returns
+     * to its last applied values lets the stack check the unfinished
+     * request before it treats the resource as current.
      */
     const selectCreateOrUpdateActions = (
       desired: ResourceDependencyGraph,
@@ -386,15 +391,33 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
                 index,
                 key: node.key.logicalId,
               }),
-            onSome: (currentNode) =>
-              Option.match(
+            onSome: (currentNode) => {
+              const unfinishedUpdate = Arr.some(
+                states,
+                Predicate.and(
+                  (state: ResourceState) =>
+                    resourceInstanceKey(state.node) ===
+                    resourceInstanceKey(currentNode),
+                  Match.type<ResourceState>().pipe(
+                    Match.tag("Updating", () => true),
+                    Match.tag("Deleting", ({ pendingUpdate }) =>
+                      Predicate.isNotUndefined(pendingUpdate),
+                    ),
+                    Match.orElse(() => false),
+                  ),
+                ),
+              );
+
+              return Option.match(
                 Option.liftPredicate(
                   currentNode,
                   Predicate.or(
-                    Predicate.not((candidate: ResourceNode) =>
-                      resourceModel.propsEqual(candidate, node),
+                    () => unfinishedUpdate,
+                    Predicate.or(
+                      () => Arr.isReadonlyArrayNonEmpty(refreshed),
+                      (candidate: ResourceNode) =>
+                        !resourceModel.propsEqual(candidate, node),
                     ),
-                    () => Arr.isReadonlyArrayNonEmpty(refreshed),
                   ),
                 ),
                 {
@@ -454,7 +477,8 @@ export class ResourcePlanner extends Context.Service<ResourcePlanner>()(id, {
                     });
                   },
                 },
-              ),
+              );
+            },
           });
         },
       );

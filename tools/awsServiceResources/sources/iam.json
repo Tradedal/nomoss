@@ -4,6 +4,16 @@
     "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
     "sha256": "c1f74d3eda269e4fa2f00b57d57ed19c0e0a6d7fc7c70d4e351e319d178430f9",
     "serviceId": "com.amazonaws.iam#AWSIdentityManagementV20100508",
+    "corrections": [
+      {
+        "id": "iam-update-role-empty-response",
+        "reason": "UpdateRole returns a successful XML response with no output values. Unit lets the AWS Query codec validate the response envelope without decoding the empty result as an object.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.iam#UpdateRole", "output", "target"],
+        "expected": "com.amazonaws.iam#UpdateRoleResponse",
+        "value": "smithy.api#Unit"
+      }
+    ],
     "operations": [
       "CreateRole",
       "GetRole",

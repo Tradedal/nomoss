@@ -666,7 +666,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
 
         const source: string = module.getFullText();
 
-        return source;
+        return { source, annotation, name };
       });
 
       return { renderResource, emitRegistration };

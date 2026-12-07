@@ -244,6 +244,7 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
                   definition,
                   outputCatalog,
                   metadata,
+                  management: selected.management,
                   stateSecretOutputKeys: selected.stateSecretOutputKeys ?? [],
                   relationshipValuePrefixes:
                     selected.relationshipValuePrefixes ?? {},

@@ -257,6 +257,35 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
       );
 
       /**
+       * Require adoption before the declaration is prepared. The existing
+       * graph edges still refer to the same logical resource, and the snapshot
+       * retains the identity the provider must verify during apply.
+       * @see ../../../refs/effect/packages/effect/src/Graph.ts (updateNode)
+       */
+      const requireAdoption = Effect.fn("ResourceGraphStore.requireAdoption")(
+        function* (key: ResourceKey, identity: Schema.JsonObject) {
+          const current = yield* Ref.get(state);
+          const index = yield* Effect.fromOption(
+            Option.fromUndefinedOr(current.indexByKey.get(key.logicalId)),
+          ).pipe(Effect.mapError(() => new ResourceNotFound({ key })));
+          const adoption = yield* Schema.decodeEffect(Schema.JsonObject)(
+            identity,
+          );
+
+          yield* Ref.set(state, {
+            ...current,
+            graph: Graph.mutate(current.graph, (mutable) => {
+              Graph.updateNode(mutable, index, (node) => ({
+                ...node,
+                adoption,
+              }));
+            }),
+          });
+        },
+        mutation.withPermits(1),
+      );
+
+      /**
        * The dependencyEdgesOf service method returns dependencies that target a resource in the
        * supplied snapshot. Output resolution can therefore follow a prepared
        * stack's graph after another declaration changes the active graph.
@@ -358,6 +387,7 @@ export class ResourceGraphStore extends Context.Service<ResourceGraphStore>()(
         bindStack,
         addResource,
         addDependency,
+        requireAdoption,
         dependencyEdgesOf,
         snapshot,
         topologicalLogicalIds,

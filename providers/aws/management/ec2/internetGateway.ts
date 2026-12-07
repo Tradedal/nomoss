@@ -1,15 +1,26 @@
 import { makeEC2Client } from "@nomoss/aws/ec2";
-import type { InternetGateway } from "@nomoss/aws/ec2/schemas";
-import { Array as Arr, Effect, Option, Schema, Struct } from "effect";
-import { ResourceModel, type ResourceNode } from "nomoss/core/resource/model";
-import { reconcileResourceEntries } from "nomoss/core/resource/resourceEntries";
-import { ResourceLifecycle } from "nomoss/core/resource/resourceLifecycle";
+import { Tag } from "@nomoss/aws/ec2/schemas";
 import {
-  AWSInternetGatewayOutputsSchema,
-  AWSInternetGatewayRequestSchema,
-  AWSInternetGatewayResourceSchema,
-} from "../../generated/resources/ec2/internetgateway.js";
-import { ec2ResourceTags, ec2TagSpecifications } from "./resourceTags.js";
+  Array as Arr,
+  Context,
+  Effect,
+  Layer,
+  Option,
+  Schema,
+  Stream,
+} from "effect";
+import {
+  ResourceIdentityMismatch,
+  ResourceModel,
+  type ResourceNode,
+} from "nomoss/core/resource/model";
+import { ResourceUpdateRejected } from "nomoss/core/resource/resourceCommandPolicy";
+import {
+  ResourceLifecycle,
+  type ResourceUpdate,
+} from "nomoss/core/resource/resourceLifecycle";
+import { AWSInternetGatewayRequestSchema } from "../../generated/resources/ec2/internetgateway.js";
+import { ec2ResourceTags } from "./resourceTags.js";
 
 /** The identity schema retains the gateway ID after the declaration is removed. */
 const identity = Schema.Struct({
@@ -18,6 +29,12 @@ const identity = Schema.Struct({
   ),
 });
 
+const observation = identity.pipe(
+  Schema.fieldsAssign({
+    Tags: Schema.optionalKey(Schema.Array(Schema.toType(Tag))),
+  }),
+);
+
 const missingGateway = Schema.is(
   Schema.TaggedStruct("AwsServiceError", {
     code: Schema.Literal("InvalidInternetGatewayID.NotFound"),
@@ -25,102 +42,199 @@ const missingGateway = Schema.is(
 );
 
 /**
- * The makeInternetGatewayManagement policy lets a stack own a gateway
- * independently of its VPC attachment. AWS requires the attachment to be
- * removed before the gateway can be deleted.
+ * A stack can own an internet gateway independently of its VPC attachment.
+ * AWS requires the attachment to be removed before deleting the gateway.
  *
  * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateInternetGateway and DeleteInternetGateway)
  */
-export const makeInternetGatewayManagement = Effect.gen(function* () {
-  const ec2 = yield* makeEC2Client;
-  const model = yield* ResourceModel;
-  const tags = ec2ResourceTags(
-    ec2,
-    AWSInternetGatewayRequestSchema.fields.Tags.schema.value,
-  );
+export class InternetGatewayPolicy extends Context.Service<InternetGatewayPolicy>()(
+  "@nomoss/aws/management/ec2/internetGateway/InternetGatewayPolicy",
+  {
+    make: Effect.gen(function* () {
+      const ec2 = yield* makeEC2Client;
+      const model = yield* ResourceModel;
+      const tagPolicy = yield* ec2ResourceTags("internet-gateway");
 
-  yield* model.registerOutputsSchema(
-    AWSInternetGatewayResourceSchema,
-    AWSInternetGatewayOutputsSchema,
-  );
+      const readInternetGateway = ({
+        InternetGatewayId,
+      }: typeof identity.Type) =>
+        ec2
+          .describeInternetGateways({ InternetGatewayIds: [InternetGatewayId] })
+          .pipe(
+            Effect.map(({ InternetGateways }) =>
+              Arr.head(InternetGateways ?? []),
+            ),
+            Effect.flatMap((found) =>
+              found.pipe(
+                Option.map((gateway) =>
+                  Effect.succeed(gateway).pipe(
+                    Effect.filterOrFail(
+                      (gateway) =>
+                        gateway.InternetGatewayId === InternetGatewayId,
+                      (gateway) =>
+                        new ResourceIdentityMismatch({
+                          property: "InternetGatewayId",
+                          expected: InternetGatewayId,
+                          actual: gateway.InternetGatewayId ?? null,
+                        }),
+                    ),
+                  ),
+                ),
+                Effect.transposeOption,
+              ),
+            ),
+            Effect.catchIf(missingGateway, () => Effect.succeedNone),
+          );
 
-  const read = ({ InternetGatewayId }: typeof identity.Type) =>
-    ec2
-      .describeInternetGateways({ InternetGatewayIds: [InternetGatewayId] })
-      .pipe(
-        Effect.map(({ InternetGateways }) => Arr.head(InternetGateways ?? [])),
-        Effect.catchIf(missingGateway, () =>
-          Effect.succeed(Option.none<InternetGateway>()),
-        ),
+      const resourceLifecycle = yield* ResourceLifecycle;
+      const lifecycle = resourceLifecycle.forResource(
+        {
+          identity,
+          lookup: (id) =>
+            readInternetGateway(id).pipe(
+              Effect.flatMap((gateway) =>
+                Option.map(
+                  gateway,
+                  Schema.decodeUnknownEffect(observation),
+                ).pipe(Effect.transposeOption),
+              ),
+            ),
+          projectOutputs: ({ InternetGatewayId }) => ({ InternetGatewayId }),
+        },
+        "2 minutes",
       );
 
-  const lifecycle = yield* ResourceLifecycle.make(
-    {
-      identity,
-      lookup: (id) =>
-        read(id).pipe(
-          Effect.flatMap((gateway) =>
-            Option.map(gateway, Schema.decodeUnknownEffect(identity)).pipe(
-              Effect.transposeOption,
-            ),
-          ),
-        ),
-    },
-    "2 minutes",
-  );
+      const prepare = (node: ResourceNode) =>
+        model
+          .decodeProps(node, AWSInternetGatewayRequestSchema)
+          .pipe(Effect.flatMap(({ Tags }) => tagPolicy.prepare(Tags ?? [])));
 
-  const prepare = (node: ResourceNode) =>
-    model
-      .decodeProps(node, AWSInternetGatewayRequestSchema)
-      .pipe(Effect.flatMap(({ Tags }) => tags.prepare(Tags ?? [])));
+      /**
+       * The submit helper sends tags with creation so the gateway has the declared
+       * tags from the time AWS assigns its ID.
+       *
+       * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateInternetGatewayRequest.TagSpecifications)
+       */
+      const submit = Effect.fn("InternetGateway.submit")(function* (
+        desired: Effect.Success<ReturnType<typeof prepare>>,
+      ) {
+        const { InternetGateway } = yield* ec2.createInternetGateway(
+          tagPolicy.specifications(desired),
+        );
 
-  /**
-   * The submit helper sends tags with creation so the gateway has the declared
-   * tags from the time AWS assigns its ID.
-   *
-   * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateInternetGatewayRequest.TagSpecifications)
-   */
-  const submit = Effect.fn("InternetGateway.submit")(function* (
-    node: ResourceNode,
-  ) {
-    const desired = yield* prepare(node);
-    const { InternetGateway } = yield* ec2.createInternetGateway(
-      ec2TagSpecifications("internet-gateway", desired),
-    );
+        return yield* Schema.decodeUnknownEffect(identity)(InternetGateway);
+      });
 
-    return yield* Schema.decodeUnknownEffect(identity)(InternetGateway);
-  });
+      /**
+       * The create service method saves the internet gateway ID when EC2 accepts
+       * creation. The stack can resume from that ID if it has yet to confirm
+       * the declared tags.
+       *
+       * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateInternetGateway)
+       * @see ../../../../src/core/resource/resourceLifecycle.ts (create and confirmCreated)
+       */
+      const create = Effect.fn("InternetGateway.create")(function* ({
+        node,
+      }: {
+        readonly node: ResourceNode;
+      }) {
+        const desired = yield* prepare(node);
 
-  const tagPolicy = (id: typeof identity.Type) =>
-    Struct.assign(tags.forResource(id.InternetGatewayId), {
-      read: read(id).pipe(tags.readTags),
-    });
+        const { observed, afterConfiguration } = yield* lifecycle.create(
+          node,
+          submit(desired),
+          {
+            checkpoint: identity,
+          },
+        );
 
-  return ResourceLifecycle.execute(
-    ResourceLifecycle.commands({
-      Create: lifecycle.create(submit, {
-        checkpoint: identity,
-        configure: (node, id) =>
-          prepare(node).pipe(
-            Effect.flatMap((desired) =>
-              reconcileResourceEntries(desired, {}, tagPolicy(id)),
-            ),
-          ),
-      }),
-      Read: (command) => lifecycle.observe(command),
-      Update: lifecycle.update(
-        lifecycle.observedUpdate(
-          (node, current) =>
-            Effect.all({ desired: prepare(node), previous: prepare(current) }),
-          (id, { desired, previous }) =>
-            reconcileResourceEntries(desired, previous, tagPolicy(id)),
-        ),
-      ),
-      Destroy: lifecycle.remove((id) =>
+        const tags = tagPolicy.reconcile(
+          observed.outputs.InternetGatewayId,
+          desired,
+        );
+
+        yield* tags.apply(observed.outputs);
+
+        return yield* afterConfiguration.pipe(
+          Stream.filterEffect(({ outputs }) => tags.confirmed(outputs)),
+          lifecycle.confirmCreated,
+        );
+      });
+
+      /**
+       * The read service method distinguishes an absent gateway from a
+       * failed read. EC2 can report absence through an empty result or a
+       * missing gateway error.
+       *
+       * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (DescribeInternetGateways)
+       */
+      const read = lifecycle.observe;
+
+      /**
+       * The update service method changes the tags owned by this stack on the
+       * saved internet gateway. EC2 retains tags added outside this stack.
+       *
+       * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (CreateTags and DeleteTags)
+       */
+      const update = Effect.fn("InternetGateway.update")(function* ({
+        node,
+        current,
+      }: ResourceUpdate) {
+        const { desired, previous } = yield* Effect.all({
+          desired: prepare(node),
+          previous: prepare(current),
+        }).pipe(
+          Effect.mapError((cause) => new ResourceUpdateRejected({ cause })),
+        );
+
+        const observed = yield* lifecycle.readForUpdate(current);
+
+        const tags = tagPolicy.reconcile(
+          observed.InternetGatewayId,
+          desired,
+          previous,
+        );
+
+        yield* tags.apply(observed);
+
+        const observations = yield* lifecycle.observeUpdate(
+          node,
+          current.outputs,
+        );
+
+        return yield* observations.pipe(
+          Stream.filterEffect(({ outputs }) => tags.confirmed(outputs)),
+          lifecycle.confirmUpdate,
+        );
+      });
+
+      /**
+       * The destroy service method can remove the gateway after its VPC
+       * attachment is gone. EC2 rejects deletion of an attached gateway.
+       *
+       * @see ../../../../refs/aws-api-models/models/ec2/service/2016-11-15/ec2-2016-11-15.json (DeleteInternetGateway)
+       */
+      const destroy = lifecycle.remove(({ identity: id }) =>
         ec2
           .deleteInternetGateway(id)
           .pipe(Effect.catchIf(missingGateway, () => Effect.void)),
-      ),
+      );
+
+      const { execute } = ResourceLifecycle.execute(
+        ResourceLifecycle.commands({
+          Create: create,
+          Read: read,
+          Update: update,
+          Destroy: destroy,
+        }),
+      );
+
+      return { create, read, update, destroy, execute };
     }),
+  },
+) {
+  static readonly layer = Layer.effect(
+    InternetGatewayPolicy,
+    InternetGatewayPolicy.make,
   );
-});
+}

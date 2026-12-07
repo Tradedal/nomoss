@@ -20,6 +20,7 @@
     "sdk/generated/clients/**/*.ts",
     "awsEnvironment.ts",
     "runtime.ts",
+    "stack.ts",
     "management/**/*.ts",
     "generated/managementRegistry.ts",
     "generated/resources/**/*.ts"

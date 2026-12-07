@@ -13478,13 +13478,6 @@ export const UpdateRoleRequest = Schema.Struct({
   ),
 });
 
-export type UpdateRoleResponse = { readonly [x: string]: Schema.Json };
-
-export const UpdateRoleResponse = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
 export type UpdateRoleDescriptionRequest = {
   readonly RoleName: string;
   readonly Description: string;

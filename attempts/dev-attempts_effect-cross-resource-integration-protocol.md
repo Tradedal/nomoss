@@ -10,27 +10,29 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-Cross-resource integrations lack shared contracts that let provider capabilities accept references to declared and imported resources and return managed configuration actions. Applications therefore cannot yet compose permissions and dependent configuration through those reusable contracts.
+An application that sends S3 events to SQS needs the queue, permission for S3 to send messages, and a bucket notification. The integration protocol should let the application declare that relationship once and have the stack manage the AWS changes in the right order.
 
 ## Direction
 
-This scope is planned; implementation requires a separate instruction. Follow the [development contracts](../docs/development/effect-native-development.md), [review rules](../docs/development/review-remediation-spec.md), and [AWS specification](../docs/application/aws-resource-lifecycle-management.md).
+This work is planned and requires a separate instruction to implement. Resource declarations describe resources. Provider services own decisions such as where a grant belongs, and integrations use those capabilities through the application's Effect Layers. References must use canonical schemas and stable resource keys. Building a reference must leave AWS unchanged.
 
-Resource modules declare and register resources. Provider services implement capabilities such as permission placement, and integration services compose those capabilities through the same Layer graph. Capability implementations must remain independent of their consumers, and lint rules must enforce those import relationships. References must use canonical schemas and stable graph keys. Operations that construct references must not mutate provider resources.
-
-Preserve the Registry schemas and relationship metadata selected by the [resource source manifest](../tools/awsServiceResources/sources/resources.json). Generate AWS operations through Smithy and retain Cloud Control execution. Direct service execution requires reviewed lifecycle mappings. Integration results must expose managed prerequisites and configuration actions, with failures in the Effect error channel. Keep private project details and borrowed application code outside repository documentation.
+Use the [pinned provider descriptions](../tools/awsServiceResources/sources/resources.json) for Registry and Smithy facts. The shared stack graph must receive the prerequisites, the changes it owns, and typed failures. Use reviewed mappings for direct AWS calls and retain the existing Cloud Control client.
 
 ## Completed work
 
-- [x] ResourceGraphStore records property dependencies and ordering prerequisites together. ResourceOutputResolver supplies upstream values before provider execution.
-
-- [x] Registry generation preserves identifiers, property classifications, and relationship annotations. The shared Effect AWS client executes generated Cloud Control contracts.
+- [x] The graph records both property references and ordering requirements. Core resolves upstream values before it sends dependent requests. Registry generation preserves the identifiers and property classifications those requests use.
 
 ## Tasks
 
-- [ ] Core integration contracts lack schema-derived references that capability consumers can accept for both declared and imported resources. Define the validated data those consumers need. Operations that construct references must leave provider state unchanged.
-- [ ] Provider capability services and resource-specific Facades lack implementations that callers can select through Layers. Supply reusable permission and encryption operations through those services and Facades. Base declarations must not acquire relationship methods.
-- [ ] Integration services cannot yet return managed prerequisites and configuration actions. Define those results so ResourceGraphBuilder and ResourceStackLifecycle can order, save, and retry the work in the application graph.
-- [ ] AWS grant generation lacks reviewed facts about policy placement, encryption, IAM actions, ARN scope, KMS actions, and conditions. Define catalogs from which generation can describe the intended grant for the service that places the policy. Generation must reject unsupported combinations before publication, and specialized grant inputs must have an explicit declaration contract.
-- [ ] S3-to-SQS integration must represent permission, encryption, and notification changes as managed work through the shared capabilities. ResourceStackLifecycle must establish authorization before it configures notifications and reverse that order during teardown.
-- [ ] Shared fixtures do not yet establish whether capability implementations and consumers can operate independently. Exercise distinct implementations through distinct integration services so their public contracts demonstrate compatible references, support for additional implementations and consumers, and typed failures.
+### Let applications compose resource capabilities
+
+Applications should be able to grant access or configure encryption using the same contract for a declared resource and one that already exists.
+
+- [ ] Define schema-derived references that provider capabilities accept for declared and imported resources. Supply permission and encryption through provider services and resource-specific facades selected by Layers. Keep base declarations independent of those relationship operations.
+- [ ] Let an integration return the prerequisites and changes a stack will own. Use the graph to order them and the lifecycle to save their outcomes and handle retry. Exercise different providers and consumers through public operations to establish that their references and failures fit the same contract.
+
+### Make S3 event delivery work through the stack
+
+S3 must be authorized before the bucket starts sending messages. During teardown, delivery must stop before the stack removes its grant.
+
+- [ ] Manage S3 notification, queue permission, and any required KMS grant together. Base the AWS grant on reviewed policy placement, actions, ARN scope, encryption, and conditions. Give specialized grant inputs an explicit declaration contract and reject combinations outside it before publishing generated support.

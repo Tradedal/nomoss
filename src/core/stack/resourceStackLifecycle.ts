@@ -6,7 +6,6 @@ import {
   Data,
   Effect,
   Equal,
-  Exit,
   Graph,
   HashMap,
   Layer,
@@ -31,6 +30,7 @@ import {
   type ResourceNode,
   type ResourceOperation,
   type ResourcePlan,
+  type ResourceSchemaAnnotation,
   resourceGeneration,
   resourceInstanceKey,
 } from "../resource/model.js";
@@ -39,6 +39,7 @@ import {
   ResourceCommandPolicy,
   ResourceCommandProgress,
   ResourceCommandStackName,
+  ResourceUpdateRejected,
 } from "../resource/resourceCommandPolicy.js";
 import {
   ResourceGraphStore,
@@ -49,6 +50,7 @@ import {
   resourceOutputResolverLayer,
 } from "../resource/resourceOutputResolver.js";
 import {
+  type ResourceCreateAttempt,
   type ResourceState,
   ResourceStateSchema,
   type ResourceStateSnapshot,
@@ -68,6 +70,20 @@ export type ResourcePreparedStack = {
   readonly stackName: string;
   readonly desired: ResourceDependencyGraph;
 };
+
+class ResourceAdoptionChanged extends Data.TaggedError(
+  "ResourceAdoptionChanged",
+)<{
+  readonly logicalId: string;
+}> {
+  override get message() {
+    return `Keep the saved adoption selection for "${this.logicalId}". Declare a different logical ID to adopt a different resource.`;
+  }
+}
+
+const sameAdoption = Schema.toEquivalence(
+  Schema.UndefinedOr(Schema.JsonObject),
+);
 
 export type ResourceApplyResult = {
   readonly stackName: string;
@@ -129,17 +145,41 @@ export class ResourceCurrentNodeMissing extends Data.TaggedError(
 }> {}
 
 /**
- * The ResourceOperationInProgress error requires the caller to complete or
- * remove saved instances before changing their requested configuration or
- * reconciling them as a single applied resource.
+ * The ResourceOperationInProgress error tells the caller how to resume work
+ * on an instance whose provider state may differ from its last confirmed
+ * configuration. A new request cannot take the place of the saved operation
+ * while the stack may need that operation to recover or finish removal.
  */
 export class ResourceOperationInProgress extends Data.TaggedError(
   "ResourceOperationInProgress",
 )<{
   readonly logicalId: string;
+  readonly operation?: "Create" | "Update" | "Delete";
 }> {
   override get message() {
-    return `Resource "${this.logicalId}" has an unfinished operation. Rerun the command that started it before changing the declaration or reconciling the stack.`;
+    const resource = `Resource "${this.logicalId}"`;
+
+    return Match.value(this.operation).pipe(
+      Match.when(
+        "Create",
+        () =>
+          `${resource} has an unfinished creation. Retry apply with the original values to recover it.`,
+      ),
+      Match.when(
+        "Update",
+        () =>
+          `${resource} has an unfinished update. Retry apply with the original values or remove the resource.`,
+      ),
+      Match.when(
+        "Delete",
+        () =>
+          `${resource} has an unfinished removal. Finish removing it before applying a declaration that keeps it.`,
+      ),
+      Match.orElse(
+        () =>
+          `${resource} has an unfinished operation. Rerun the command that started it before changing the declaration or reconciling the stack.`,
+      ),
+    );
   }
 }
 
@@ -176,6 +216,120 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
 
       const equivalentStates = Schema.toEquivalence(
         Schema.Array(ResourceStateSchema),
+      );
+
+      /**
+       * Reusing a logical ID for a different resource type leaves the old
+       * resource available for removal. A create retry may use the saved
+       * record only when the declaration still selects the same commands.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Predicate.ts (Struct)
+       */
+      const matchesSchema = (saved: ResourceSchemaAnnotation) =>
+        Predicate.Struct({
+          provider: Equal.equals(saved.provider),
+          service: Equal.equals(saved.service),
+          resource: Equal.equals(saved.resource),
+          operation: Equal.equals(saved.operation),
+        });
+
+      /**
+       * A create request can reach the provider before Nomoss saves the
+       * identity needed for removal. While that outcome is uncertain,
+       * planning rejects teardown or an apply that drops the declaration
+       * or changes its type. A retry needs the original declaration to
+       * recover the resource before removal can address it.
+       *
+       * @see ../state/resourceState.ts (ResourceCreateAttemptSchema)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (transposeOption)
+       */
+      const checkPendingCreations = Effect.fnUntraced(function* (
+        states: ReadonlyArray<ResourceState>,
+        declared: (node: ResourceNode) => boolean,
+      ) {
+        const awaitingIdentity = Match.type<ResourceState>().pipe(
+          Match.when(
+            { _tag: "Creating", attempt: Match.defined },
+            ({ submitted, node }) =>
+              Option.liftPredicate(node, () =>
+                Predicate.isUndefined(submitted),
+              ),
+          ),
+          Match.orElse(() => Option.none()),
+        );
+
+        const undeclaredAttempt = Arr.findFirst(states, (state) =>
+          awaitingIdentity(state).pipe(Option.filter(Predicate.not(declared))),
+        );
+
+        yield* undeclaredAttempt.pipe(
+          Option.map((node) =>
+            Effect.fail(
+              new ResourceOperationInProgress({
+                logicalId: node.key.logicalId,
+                operation: "Create",
+              }),
+            ),
+          ),
+          Effect.transposeOption,
+          Effect.asVoid,
+        );
+      });
+
+      /**
+       * The validateResourceOperation method checks resolved inputs before
+       * the stack records a new action. A submitted creation or unfinished
+       * update can resume with its saved request. Removal can use that
+       * request to find changes the provider made before confirmation.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Match.ts (whenOr and when)
+       * @see ../../../refs/effect/packages/effect/src/Result.ts (liftPredicate)
+       */
+      const validateResourceOperation = Effect.fn(
+        "ResourceStackLifecycle.validateResourceOperation",
+      )((action: ResourceOperation, saved: Option.Option<ResourceState>) =>
+        Match.value({ action, saved: Option.getOrUndefined(saved) }).pipe(
+          Match.whenOr(
+            {
+              action: { _tag: "Create" },
+              saved: { _tag: "Creating", submitted: true },
+            },
+            {
+              action: { _tag: "Create" },
+              saved: { _tag: "Creating", attempt: Match.defined },
+            },
+            { action: { _tag: "Update" }, saved: { _tag: "Updating" } },
+            ({ action, saved }) =>
+              Result.liftPredicate(
+                action.node,
+                (requested) =>
+                  matchesSchema(saved.node.schema)(requested.schema) &&
+                  sameAdoption(requested.adoption, saved.node.adoption) &&
+                  model.propsEqual(requested, saved.node),
+                (requested) =>
+                  new ResourceOperationInProgress({
+                    logicalId: requested.key.logicalId,
+                    operation: action._tag,
+                  }),
+              ),
+          ),
+          Match.when(
+            {
+              action: { _tag: Match.is("Create", "Update") },
+              saved: { _tag: "Deleting" },
+            },
+            ({ action }) =>
+              Result.fail(
+                new ResourceOperationInProgress({
+                  logicalId: action.node.key.logicalId,
+                  operation: "Delete",
+                }),
+              ),
+          ),
+          Match.orElse(({ action }) => Result.succeed(action.node)),
+          Effect.fromResult,
+          Effect.asVoid,
+        ),
       );
 
       /**
@@ -220,12 +374,12 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
       );
 
       /**
-       * The applyAction service method returns after the provider result has
-       * been saved for later actions and retries. Provider execution remains
-       * interruptible, and result persistence finishes before interruption can
-       * be observed. An update with unchanged resolved inputs keeps the current
-       * provider node. Input-resolution and provider failures retain their tags
-       * in the saved operation record.
+       * The applyAction service method lets dependent actions use provider
+       * values after the stack saves them. If the caller interrupts a
+       * provider request before confirmation, the next run can use the
+       * saved update inputs to recover. Saving those inputs before the
+       * request lets teardown recover the original values even if a
+       * dependency has since returned different ones.
        */
       const applyAction = Effect.fn("ResourceStackLifecycle.applyAction")(
         function* (
@@ -236,8 +390,6 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           yield* Effect.spanAnnotations.pipe(
             Effect.flatMap(Effect.annotateCurrentSpan),
           );
-
-          yield* stateStore.markResourceStarted(stackName, action);
 
           const states = yield* stateStore.loadResourceStates(stackName);
 
@@ -261,6 +413,15 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             ),
           );
 
+          const savedInstance = Arr.findFirst(
+            states,
+            (state) =>
+              resourceInstanceKey(state.node) ===
+              resourceInstanceKey(resolvedAction.node),
+          );
+
+          yield* validateResourceOperation(resolvedAction, savedInstance);
+
           const unchanged = Match.value(resolvedAction).pipe(
             Match.tag("Update", ({ node, current }) =>
               Option.some(current).pipe(
@@ -270,31 +431,39 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             Match.orElse(() => Option.none<ResourceNode>()),
           );
 
-          const submitted = Arr.findFirst(
-            states,
-            (state) =>
-              state._tag === "Creating" &&
-              state.submitted === true &&
-              resourceInstanceKey(state.node) ===
-                resourceInstanceKey(resolvedAction.node),
-          ).pipe(Option.map(({ node }) => node));
+          const started = yield* stateStore.markResourceStarted(
+            stackName,
+            resolvedAction,
+          );
 
-          yield* submitted.pipe(
-            Option.filter(
-              (node) => !model.propsEqual(node, resolvedAction.node),
+          const submitted = Match.value(started).pipe(
+            Match.when({ _tag: "Creating", submitted: true }, ({ node }) =>
+              Option.some(node),
             ),
-            Option.map(() =>
-              Effect.fail(
-                new ResourceOperationInProgress({
-                  logicalId: action.node.key.logicalId,
-                }),
-              ),
+            Match.orElse(() => Option.none()),
+          );
+
+          const attempt = Match.value(started).pipe(
+            Match.tag("Creating", ({ attempt }) =>
+              Option.fromUndefinedOr(attempt),
             ),
-            Effect.transposeOption,
+            Match.orElse(() => Option.none()),
+          );
+          const canSubmit = Match.value(started).pipe(
+            Match.when({ _tag: "Creating", unsubmitted: true }, () => true),
+            Match.orElse(() => false),
           );
 
           const creation = Option.some({
             submitted,
+            attempt,
+            canSubmit,
+            recordAttempt: (attempt: ResourceCreateAttempt) =>
+              stateStore.recordResourceCreateAttempt(
+                stackName,
+                resolvedAction.node,
+                attempt,
+              ),
             record: (node: ResourceNode) =>
               stateStore.recordResourceCreation(stackName, node),
             reject: () =>
@@ -305,45 +474,92 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             "nomoss.resource.inputs_unchanged": Option.isSome(unchanged),
           });
 
+          const pendingUpdate = Match.value(started).pipe(
+            Match.tag("Deleting", ({ pendingUpdate }) => pendingUpdate),
+            Match.orElse(() => undefined),
+          );
+
           const decision: PlanDecision = Match.value(resolvedAction).pipe(
             Match.tag("Create", ({ node }) => PlanDecision.Create({ node })),
             Match.tag("Update", ({ node, current }) =>
               PlanDecision.Update({ node, current }),
             ),
-            Match.tag("Delete", ({ node }) => PlanDecision.Delete({ node })),
-            Match.tag("Destroy", ({ node }) => PlanDecision.Destroy({ node })),
+            Match.tag("Delete", ({ node }) =>
+              PlanDecision.Delete({ node, pendingUpdate }),
+            ),
+            Match.tag("Destroy", ({ node }) =>
+              PlanDecision.Destroy({ node, pendingUpdate }),
+            ),
             Match.exhaustive,
           );
 
           // The applyAction operation keeps the stack's recovery data available
           // to the provider. A retried create can reuse its physical name or
           // confirm the provider identity already saved for that generation.
-          const result = yield* policy
-            .execute(ResourceCommand.Apply({ decision }))
-            .pipe(
-              Effect.provideService(
-                ResourceCommandStackName,
-                Option.some(stackName),
-              ),
-              Effect.provideService(ResourceCommandCreation, creation),
-              Effect.interruptible,
-              Effect.tapErrorTag(
-                "ResourceCommandExecutionFailed",
-                ({ cause }) =>
+          const command = Match.value(decision).pipe(
+            Match.when(
+              { _tag: "Create", node: { adoption: Match.defined } },
+              ({ node }) =>
+                ResourceCommand.Adopt({ node, identity: node.adoption }),
+            ),
+            Match.orElse(() => ResourceCommand.Apply({ decision })),
+          );
+          const result = yield* policy.execute(command).pipe(
+            Effect.provideService(
+              ResourceCommandStackName,
+              Option.some(stackName),
+            ),
+            Effect.provideService(ResourceCommandCreation, creation),
+            Effect.interruptible,
+            Effect.tapErrorTag("ResourceCommandExecutionFailed", ({ cause }) =>
+              // The update operation can reject this attempt before any
+              // provider change. An earlier attempt may have made changes,
+              // so teardown needs its saved request even after a rejection.
+              // See refs/effect/packages/effect/src/Match.ts (instanceOf).
+              Match.value({
+                action: resolvedAction,
+                cause,
+                saved: Option.getOrUndefined(savedInstance),
+              }).pipe(
+                Match.when(
+                  {
+                    action: { _tag: "Update" },
+                    cause: Match.instanceOf(ResourceUpdateRejected),
+                    saved: { _tag: Match.is("Created", "Updated") },
+                  },
+                  ({ saved }) =>
+                    stateStore.rejectResourceUpdate(stackName, saved),
+                ),
+                Match.orElse(() =>
                   stateStore.markResourceFailure(stackName, action.node, cause),
+                ),
               ),
-              Effect.when(Effect.succeed(Option.isNone(unchanged))),
-            );
+            ),
+            Effect.when(Effect.succeed(Option.isNone(unchanged))),
+          );
 
           const providerNode = yield* result.pipe(
             Option.map((result) =>
-              Match.value(result).pipe(
-                Match.tag(
-                  "Created",
-                  "Updated",
-                  "Deleted",
-                  "Destroyed",
-                  ({ node }) => Effect.succeed(node),
+              Match.value({ action: resolvedAction, result }).pipe(
+                Match.when(
+                  { action: { _tag: "Create" }, result: { _tag: "Created" } },
+                  ({ result }) => Effect.succeed(result.node),
+                ),
+                Match.when(
+                  { action: { _tag: "Update" }, result: { _tag: "Updated" } },
+                  ({ result }) => Effect.succeed(result.node),
+                ),
+
+                Match.when(
+                  {
+                    action: { _tag: Match.is("Delete", "Destroy") },
+                    result: { _tag: "Destroyed" },
+                  },
+                  ({ result }) => Effect.succeed(result.node),
+                ),
+                Match.when(
+                  { action: { _tag: "Delete" }, result: { _tag: "Deleted" } },
+                  ({ result }) => Effect.succeed(result.node),
                 ),
                 Match.orElse(() =>
                   Effect.fail(
@@ -399,16 +615,6 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             },
           );
 
-          const stateTag: "Created" | "Updated" = result.pipe(
-            Option.map((result) =>
-              Match.value(result).pipe(
-                Match.tag("Updated", (): "Updated" => "Updated"),
-                Match.orElse((): "Created" => "Created"),
-              ),
-            ),
-            Option.getOrElse((): "Updated" => "Updated"),
-          );
-
           yield* Match.value(action).pipe(
             Match.tag("Delete", "Destroy", () =>
               stateStore.markResourceApplied(
@@ -417,11 +623,18 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                 "Deleted",
               ),
             ),
-            Match.tag("Create", "Update", () =>
+            Match.tag("Create", () =>
               stateStore.markResourceApplied(
                 stackName,
                 persistedNode,
-                stateTag,
+                "Created",
+              ),
+            ),
+            Match.tag("Update", () =>
+              stateStore.markResourceApplied(
+                stackName,
+                persistedNode,
+                "Updated",
               ),
             ),
             Match.exhaustive,
@@ -751,28 +964,6 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
       );
 
       /**
-       * The rollbackCreatedResource service method destroys a resource created
-       * by an apply scope that later failed. It removes the saved record only
-       * after provider destruction succeeds, so recovery information remains
-       * available if destruction fails.
-       */
-      const rollbackCreatedResource = Effect.fn(
-        "ResourceStackLifecycle.rollbackCreatedResource",
-      )(function* (stackName: string, node: ResourceNode) {
-        const rollbackAction = PlanAction.Destroy({ node });
-
-        yield* stateStore.markResourceStarted(stackName, rollbackAction);
-
-        yield* policy.execute(
-          ResourceCommand.Apply({
-            decision: PlanDecision.Destroy({ node }),
-          }),
-        );
-
-        yield* stateStore.deleteResourceState(stackName, node);
-      });
-
-      /**
        * The planDestroy service method uses saved ownership and dependencies
        * so a resource removed from the declaration still gets destroyed. A
        * retry plans only instances whose removal has yet to succeed.
@@ -780,6 +971,8 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
       const planDestroy = Effect.fn("ResourceStackLifecycle.planDestroy")(
         function* (prepared: ResourcePreparedStack) {
           const state = yield* stateStore.loadSnapshot(prepared.stackName);
+
+          yield* checkPendingCreations(state.states, () => false);
 
           const owned = stateStore.ownedResources(state.states);
 
@@ -908,38 +1101,114 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           },
         );
 
-        const declared = stateStore.resourcesFromGraph(desired);
+        const declared = HashMap.fromIterable(
+          Arr.map(
+            stateStore.resourcesFromGraph(desired),
+            (node) => [node.key.logicalId, node] as const,
+          ),
+        );
 
-        yield* Effect.forEach(
-          Arr.filter(state.states, (instance) =>
-            Option.exists(
-              Arr.findFirst(
-                state.resources,
-                (node) => node.key.logicalId === instance.node.key.logicalId,
-              ),
-              (node) =>
-                resourceGeneration(instance.node) > resourceGeneration(node),
+        yield* checkPendingCreations(state.states, (node) =>
+          HashMap.get(declared, node.key.logicalId).pipe(
+            Option.exists((candidate) =>
+              matchesSchema(node.schema)(candidate.schema),
             ),
           ),
-          (instance) =>
-            Effect.succeed(
-              Arr.findFirst(
-                declared,
-                (node) => node.key.logicalId === instance.node.key.logicalId,
-              ),
+        );
+
+        yield* Effect.forEach(
+          state.resources,
+          (node) =>
+            Effect.fail(
+              new ResourceAdoptionChanged({ logicalId: node.key.logicalId }),
             ).pipe(
-              Effect.filterOrFail(
-                Option.match({
-                  onNone: () => true,
-                  onSome: (node: ResourceNode) =>
-                    model.propsEqual(instance.node, node),
-                }),
-                () =>
-                  new ResourceOperationInProgress({
-                    logicalId: instance.node.key.logicalId,
-                  }),
+              Effect.when(
+                Effect.succeed(
+                  Option.exists(
+                    HashMap.get(declared, node.key.logicalId),
+                    (desired) => !sameAdoption(desired.adoption, node.adoption),
+                  ),
+                ),
               ),
             ),
+          { discard: true },
+        );
+
+        const successors = Arr.filter(state.states, (instance) =>
+          Option.exists(
+            Arr.findFirst(
+              state.resources,
+              (node) => node.key.logicalId === instance.node.key.logicalId,
+            ),
+            (node) =>
+              resourceGeneration(instance.node) > resourceGeneration(node),
+          ),
+        );
+
+        // An apply plan can retain the declaration during removal when a
+        // replacement is already under way. Otherwise the user must finish
+        // removal before apply can treat the resource as current.
+        // See refs/effect/packages/effect/src/Effect.ts (fromOption).
+        yield* Effect.forEach(
+          Arr.filter(
+            state.states,
+            Match.type<ResourceState>().pipe(
+              Match.tag("Deleting", ({ node }) =>
+                HashMap.has(declared, node.key.logicalId),
+              ),
+              Match.orElse(() => false),
+            ),
+          ),
+          ({ node }) => {
+            const logicalId = node.key.logicalId;
+            const successor = Arr.findFirst(
+              successors,
+              Predicate.and(
+                (state: ResourceState) =>
+                  state.node.key.logicalId === logicalId,
+                Match.type<ResourceState>().pipe(
+                  Match.tag(
+                    "Creating",
+                    "Created",
+                    "Updating",
+                    "Updated",
+                    (successor) =>
+                      resourceGeneration(successor.node) >
+                      resourceGeneration(node),
+                  ),
+                  Match.orElse(() => false),
+                ),
+              ),
+            );
+
+            return Effect.fromOption(
+              successor,
+              () =>
+                new ResourceOperationInProgress({
+                  logicalId,
+                  operation: "Delete",
+                }),
+            );
+          },
+          { discard: true },
+        );
+
+        yield* Effect.forEach(successors, (instance) =>
+          Effect.succeed(
+            HashMap.get(declared, instance.node.key.logicalId),
+          ).pipe(
+            Effect.filterOrFail(
+              Option.match({
+                onNone: () => true,
+                onSome: (node: ResourceNode) =>
+                  model.propsEqual(instance.node, node),
+              }),
+              () =>
+                new ResourceOperationInProgress({
+                  logicalId: instance.node.key.logicalId,
+                }),
+            ),
+          ),
         );
 
         const owned = stateStore.ownedResources(state.states);
@@ -1004,30 +1273,23 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
               ([, node]) => [node.key.logicalId, node.schema] as const,
             ),
           );
-          const [managed, undeclared] = Arr.partition(
-            state.resources,
-            (node) => {
-              const { provider, service, resource, operation } = node.schema;
 
-              return HashMap.get(declared, node.key.logicalId).pipe(
-                Option.filter(
-                  Predicate.Struct({
-                    provider: Equal.equals(provider),
-                    service: Equal.equals(service),
-                    resource: Equal.equals(resource),
-                    operation: Equal.equals(operation),
-                  }),
-                ),
-                Option.match({
-                  onNone: () => Result.fail(node),
-                  onSome: () => Result.succeed(node),
-                }),
-              );
-            },
+          const [managed, undeclared] = Arr.partition(state.resources, (node) =>
+            HashMap.get(declared, node.key.logicalId).pipe(
+              Option.filter(matchesSchema(node.schema)),
+              Option.match({
+                onNone: () => Result.fail(node),
+                onSome: () => Result.succeed(node),
+              }),
+            ),
           );
 
           const observations = yield* Effect.forEach(managed, (node) =>
             policy.execute(ResourceCommand.Read({ node })).pipe(
+              Effect.provideService(
+                ResourceCommandStackName,
+                Option.some(prepared.stackName),
+              ),
               Effect.flatMap(
                 Match.type<ResourceCommandResult>().pipe(
                   Match.when(
@@ -1072,39 +1334,15 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
         },
       );
 
-      const executeApplyAction = Effect.fn(
-        "ResourceStackLifecycle.executeApplyAction",
-      )(
-        (
-          graph: ResourceDependencyGraph,
-          stackName: string,
-          action: PlanActionValue,
-        ) =>
-          Match.value(action).pipe(
-            Match.tag("Create", (create) =>
-              Effect.acquireRelease(
-                executePlannedAction(graph, stackName, create),
-                (node, exit) =>
-                  Exit.match(exit, {
-                    onFailure: () =>
-                      Effect.ignore(rollbackCreatedResource(stackName, node)),
-                    onSuccess: () => Effect.void,
-                  }),
-              ),
-            ),
-            Match.orElse((existing) =>
-              executePlannedAction(graph, stackName, existing),
-            ),
-          ),
-      );
-
       /**
        * The applyPlan service method executes the reviewed plan if its saved
        * state still matches. Deletions run first. A provider failure stops later
        * dependency batches. Independent actions in the current batch can
-       * finish and save their results so rollback can identify new resources.
+       * finish and save their results. A completed update can already depend
+       * on a new resource, so later failures leave both resources available
+       * for the next plan.
        *
-       * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.validate and Effect.scoped)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (Effect.validate)
        * @see ../../../refs/effect/packages/effect/src/Config.ts (Config.schema and Config.withDefault)
        */
       const applyPlan = Effect.fn("ResourceStackLifecycle.applyPlan")(
@@ -1135,14 +1373,12 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             { discard: true },
           );
 
-          // A failed batch uses Effect.validate to let independent
-          // creations register their rollback before the scope closes.
           const appliedNodeBatches = yield* Effect.forEach(
             plan.createOrUpdate,
             (batch) =>
               Effect.validate(
                 batch,
-                (action) => executeApplyAction(desired, stackName, action),
+                (action) => executePlannedAction(desired, stackName, action),
                 { concurrency },
               ).pipe(
                 Effect.catch((failures) => {
@@ -1151,7 +1387,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                   return Effect.failCause(Cause.fromReasons(reasons));
                 }),
               ),
-          ).pipe(Effect.scoped);
+          );
 
           const appliedNodes = Arr.flatten(appliedNodeBatches);
 
@@ -1293,7 +1529,6 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
       return {
         applyActions,
         applyAction,
-        rollbackCreatedResource,
         prepare,
         plan,
         planDestroy,

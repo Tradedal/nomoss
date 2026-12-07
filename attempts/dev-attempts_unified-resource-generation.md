@@ -30,11 +30,13 @@ Keep deleted APIs absent. Preserve DESIGN_Q and REVIEW_Q annotations under their
 
 ## Completed work
 
-- [x] Stripe declarations connect products, prices, and nested portal settings, and customers can use test clocks from the same stack. Nomoss orders prerequisites and resolves their applied IDs before dependent requests.
+- [x] A billing stack can connect products, prices, and nested portal settings, and use the same stack to manage Stripe test clocks. Nomoss resolves each upstream ID before sending the dependent request.
 
 - [x] Stripe resources and the six existing AWS declarations expose typed applied values. Preparing a stack restores its own saved outputs. Replacement publishes new values, failed updates retain the last applied values, and removal clears them. Webhook signing secrets survive reconciliation because creation saves the values Stripe omits from later reads.
 
 - [x] Billing applications export product, price, portal, and webhook IDs after apply. Teardown removes the generated file. Coupons retain identity across name changes and are deleted when removed from declarations. Teardown saves each successful removal so retries handle only resources still recorded as managed.
+
+- [x] The AWS declaration manifest generates the registry that loads policies by saved resource type. The RAM resource share policy reads source associations through the dedicated AWS operation and keeps the share ARN in stack state. The checked-in RAM client and management registry were regenerated from the pinned sources.
 
 ## Tasks
 
@@ -44,24 +46,31 @@ Generated AWS declarations already accept typed entity references, including [S3
 
 ### Stripe resources
 
-- [ ] ResourceCatalogs and StripeResourceInputs leave relationships without resolved targets as scalar inputs, and generated mappings currently select one saved output. Applications cannot rely on every relationship property to validate entity types or obtain all required request values. Retain source evidence and a concrete unresolved issue for every affected relationship, supply reviewed declarative semantics where the source is insufficient, and generate the allowed entities and complete request mapping. Keep unresolved relationships separate from unsupported lifecycle operations. The [resource mapping tracker](dev-attempts_resource-mapping.md) owns source-resolution defects.
+A billing stack should be able to manage related resources using their typed entities and saved provider identities. Several generated declarations still need complete request mappings.
 
-- [ ] ResourceCatalogs.resolveOpenApiResourceMutation still assumes POST, PUT, or PATCH updates, DELETE removal, string identity parameters, a matching resource response for updates, and no required removal body. Automatic selection uses the read operation, and replacement properties require a createOnlyProperties hint. Generated resource consumers cannot treat these unverified restrictions as provider semantics. Review the complete corrected source, retain a concrete reason for each unresolved entry, and derive executable operations from that source or reviewed annotations.
-
-- [ ] ResourceCatalogs and generated resource policies cannot yet manage all parent identities, reads with several identifiers, fixed removal body values, or deactivation and custom retirement policies. Nested resource consumers lack complete saved-identity bindings, and generated registration currently requires executable removal. Resolve the source identities and select reviewed Effect policies through the existing command contract. StripeResourcePolicy must define property removal, replacement order, and updates whose identity parameters differ from reads before it accepts those changes.
+- [ ] Let relationships obtain every request value the dependent resource needs. The generator currently leaves unresolved inputs as scalar fields and selects one saved output for generated mappings. Record the source for each mapping and keep unresolved relationships separate from unsupported lifecycle actions. The [mapping tracker](dev-attempts_resource-mapping.md) owns source-resolution defects.
+- [ ] Let stacks manage nested resources and resources with provider-specific retirement rules. A saved identity may need a parent ID or several request fields. Some resources retire through deactivation or a request with fixed body values. Derive operation and replacement rules from reviewed provider sources, including the identity used for updates, property removal, and replacement order. Keep a concrete explanation for operations the source cannot resolve.
 
 ### Drift detection
 
-- [ ] ResourceModel lacks a canonical projection of observed managed properties for ResourcePlanner to compare with declarations. Stack consumers cannot yet obtain the required drift decisions for defaults, read-only and write-only properties, or retained secrets. Define that projection through canonical schemas and connect it to update and replacement decisions. ResourceStackLifecycle and StripeClient must retain the provider progress, idempotency, retry, and cleanup behavior needed to resume failed execution without losing accepted identities or dependent relationships.
+The plan should show when a live change affects a setting the stack owns. Provider defaults, fields used only in requests, and secrets retained from creation need distinct treatment.
+
+- [ ] Derive comparable managed properties from canonical schemas and use them in update and replacement decisions. Keep provider-owned and read-only values from creating spurious changes.
 
 ### Deployment recovery (low priority)
 
-- [ ] Recover a Stripe deployment when price replacement succeeds and a dependent resource fails. Resumption must use the replacement price in nested portal settings and exported application IDs, preserve recoverable state, and avoid creating the successful replacement again. Core recovery resolves replacement identities; this behavior remains unestablished through production Stripe declarations in StripeExampleApps and ResourceStackLifecycle.
+A resumed deploy should reuse successful work and restore the same typed outputs to dependent resources.
 
-- [ ] Resume interrupted deployments after restarting Nomoss with saved relationships, provider identities, output names, request mappings, and retained secrets intact. Current saved-dependent recovery leaves compatibility across runtime restarts and generated-contract changes unresolved in ResourceModel, ResourceGraphBuilder, ResourceStackLifecycle, and ResourceStateStore. Use canonical state and schema registration for compatibility fixes; changes that require migration need an explicit decision.
+- [ ] After a Stripe price replacement succeeds and a dependent action fails, resume using the new price in nested portal settings and exported application IDs. The stack must retain the new identity and avoid creating another replacement.
+- [ ] Restore saved relationships, provider identities, output names, request mappings, and retained secrets after a process restart. Use canonical state schemas for compatibility. Get a separate decision for any change that requires state migration.
 
 ### Provider clients and generation
 
-- [ ] StripeOperationBindings and StripeClient combine request locations and require JSON response bodies, leaving some discovered operations unusable by generated resource consumers. Preserve modeled locations, encodings, optional bodies, and empty responses through generated contracts and execution. The [shared client tracker](dev-attempts_shared-client-generator.md) owns transport implementation; catalog entries must retain their concrete execution limits until those operations work.
+A generated resource can offer a lifecycle action once the client can send that operation's modeled request and interpret its reply. Failed generation should leave the last working client set available.
 
-- [ ] StripeModulePublisher does not yet guarantee that failed publication preserves the previous complete output. Applications and generators need an intact set of imports and schemas after a failure. Make publication preserve the prior complete module set when preparation or publication fails, without requiring manual repair of generated artifacts.
+- [ ] Preserve path, query, and body values in their modeled locations. Support the defined encodings, optional bodies, and empty replies. The [shared client tracker](dev-attempts_shared-client-generator.md) owns the transport changes. Catalog entries should retain the reason an operation is unavailable.
+- [ ] Keep the previous complete Stripe module set if preparation or publication fails. Applications need the set of client and schema imports to remain usable without manual repair.
+
+## Local dev handoff
+
+The integrated resource workflows passed the project type check and 67 focused tests. Scoped Biome lint passed, and generation verified the pinned RAM model and AWS declaration inputs.

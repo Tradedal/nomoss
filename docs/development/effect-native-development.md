@@ -30,7 +30,9 @@ The [operation inspection command](../../tools/awsServiceResources/README.md#gen
 
 ## Connect services and manage their lifetimes
 
-Declare services through Context.Service and compose declaration and execution through one application Layer graph. Both operations need the same ResourceModel instance so execution can validate provider values against the schemas registered by the declaration. Output validation fails with ResourceOutputSchemaMissing if a separate instance lacks a schema registered by the declaration.
+Declare a service with `Context.Service` and acquire its dependencies through their service keys in `make`. Keep each complete operation on the service that owns its decisions. When an operation depends on data loaded by another service, wait through that service's public method. The service that loads the data supplies its result or failure to callers that arrive before or after the load.
+
+Compose the graph at the application entry point. Use `Layer.provide` to satisfy a dependency and `Layer.provideMerge` when the resulting Layer must also expose that dependency to another consumer. Name reusable Layers for what they supply and reuse the same Layer values within the owning scope. Declaration and execution need the same `ResourceModel` instance: it holds the output schemas execution uses to validate provider results. A second model without those registrations fails with `ResourceOutputSchemaMissing`. [Effect Layer composition](../../refs/effect/packages/effect/src/Layer.ts)
 
 When the compiler reports a type mismatch, correct the operation that produces the value or the Layer composition that supplies its services. A manual type alias, cast, caller annotation, or handwritten Layer requirement changes the declared type while the absent service remains unresolved, so it is prohibited as a fix.
 
@@ -79,7 +81,7 @@ When AWS preserves a setting omitted from an update, supply the reset value in t
 
 ### Resolve management by resource type
 
-The provider Layer supplies services shared across resource types. Import management definitions statically and index them by resource type. Initialize a definition when a stack command needs it, using the existing application scope. The stack must still manage a saved resource after its declaration disappears. If a definition is missing, report the unsupported command before the runtime sends a request for that resource.
+The provider Layer supplies services shared across resource types. The AWS provider uses a registry keyed by the type in each resource declaration. A command uses the saved type to select an entry after the declaration disappears. That entry imports its policy and schemas through literal module paths, and Effect initializes the policy in the application scope. If a definition is missing, report the unsupported command before sending an AWS request.
 
 A new resource must leave provider runtime composition unchanged. A provider-wide `Layer.mergeAll` of resource command Layers builds every registration at startup. A generated list has the same cost, even if the generator writes one list per service. Keep that pattern out of provider composition. See the [Effect Layer implementation](../../refs/effect/packages/effect/src/Layer.ts) for how `mergeAll` builds its inputs.
 
@@ -116,3 +118,15 @@ Represent provider rejections, transport failures, and invalid responses with Da
 ## Run applications through the shared service graph
 
 Run the infrastructure Effect under a stable stack name through the executable's shared application Layers. A later run under that name restores saved resource identities and values before a new plan. Supply provider credentials and configuration, such as the AWS region, through those Layers.
+
+## Test behavior with the production service graph
+
+Start with the public operation a caller uses and the result that existing coverage leaves unverified. For a resource workflow, run the production stack, policy, model, and state services. Supply external dependencies through reusable fixture Layers at the point where the application normally supplies them. For example, an offline AWS stack test uses [the native AWS stack Layer](../../providers/aws/runtime.ts), supplies a controlled provider transport, and uses the production `ResourceStateStore` with `KeyValueStore.layerMemory`. Saved records still pass through the real state service. [Test Nomoss behavior](testing.md#supply-test-dependencies-through-shared-fixtures)
+
+Provide one composed Layer to the Effect returned by `it.effect`. Seed test data, run the public operation, and inspect the outcome through that graph. The writer and reader must receive the same model, provider, and state instances for the actions in the scenario. Give independent cases fresh state. Put shared configuration and provider behavior in the fixture Layer; the test body supplies the data and actions that distinguish its scenario. [Effect Vitest](../../refs/effect/packages/vitest/README.md)
+
+A provider fixture selects its response from the incoming operation and resource identity. Unexpected requests fail the fixture. For example, a Lambda response that confirms a particular function is missing is available only to a configuration read for that function's ARN. A transport that returns the same response to any request can let a reconciliation test pass while the policy reads the wrong resource. When a fixture accepts a write, later reads reflect the change under the provider's visibility rules. Configure failures or delayed visibility through the fixture's API so the test can retry against the same records.
+
+Use the existing provider fixture. When test support cannot represent the required response, identify the missing part of the external contract and extend the shared fixture or use a live provider check. A new test case may supply its own input values. It may not install an ad hoc transport, replace a production service on the path the test claims to exercise, or rebuild the application's Layer graph to make a scenario pass. [Test resource graph behavior](resource-graph-testing-approach.md)
+
+Assert what the caller can observe. For reconciliation, check which resources the stack reports as missing and which identities remain in saved state. An SDK test can check signing or serialization through the generated client; a live workflow establishes behavior that depends on the provider. For a new regression case, show that it fails when the production defect is present and passes with the fix. Record the result of each run with the task. [Choose evidence for the required behavior](testing.md#choose-evidence-for-the-required-behavior)

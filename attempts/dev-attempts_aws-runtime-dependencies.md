@@ -8,37 +8,59 @@ Keep each task open until its acceptance check passes. Record delivered behavior
 
 Nomoss must obtain and renew AWS credentials, choose a service address, sign requests, and execute generated AWS operations without an AWS SDK or JavaScript Smithy runtime dependency. A TypeScript application must be able to supply source credentials and a target role, then use that role through a generated client. Preserve the generated client and stack workflows, including the existing development profile and workload credential sources. Keep Smithy models and the converter as inputs to generation.
 
+For AWS stack deployments, the operator bootstraps a target once. The application declares the target partition, account, and region. Nomoss derives the deployment role from that target and uses the operator's credentials to assume it.
+
 ## Direction
 
-Publish STS, SSO, and SSO OIDC as service client packages under `providers/aws/generated/clients/`, using the same workspace rules as IAM and SQS. Keep the handwritten credential provider in its own package. It depends on those clients to acquire sessions. The generated clients depend on `@tradedal/aws-client-core`, which executes requests and receives credentials through Effect. Core has no dependency on the credential package. The application combines the packages through Layers.
+Keep credential discovery and renewal behind the public credential Layer. That Layer uses the generated credential exchange clients and supplies signing credentials to the shared runtime. A selected profile controls the identity used for the request. If its source fails, report the failure without choosing a different identity.
 
 Use the same request execution code for credential exchanges and other AWS operations. A signed STS request uses the source credentials for the role assumption. An operation that Smithy marks as unsigned skips signing; its token or other input supplies the authorization AWS requires. Authentication executes in TypeScript. Keep the generator responsible for carrying the model's requirements into the operation contract.
 
 ## Completed work
 
-- [x] The AWS provider has separate packages for generated service clients and shared request execution. IAM and SQS install independently of the Nomoss stack engine. See the [AWS package layout](../providers/aws/README.md).
-- [x] Projen configures STS, SSO, and SSO OIDC as generated service packages and `@tradedal/aws-credentials` as the handwritten credential package. The Nomoss runtime uses its public Layers. Yarn resolves the workspaces, and the client core package has no dependency on the credential package. See the [AWS package layout](../providers/aws/README.md).
-- [x] Applications can supply source credentials and a target role to the [programmatic STS Layer](../providers/aws/credentials/awsAssumeRole.ts). The [request recovery test](../tests/aws/awsClient.test.ts) recovers an accepted result after STS renewal by resending the original payload and idempotency token.
-- [x] The production Identity Center provider signed requests successfully in the live AWS suite. IAM User, Group, Role, and AccessKey passed creation, read, and teardown. The generated SQS client passed creation, update, and deletion. The other 12 IAM cases lack entries in the [native management registry](../providers/aws/management/resourceManagementRegistry.ts).
-- [x] A clean application installed the packed IAM and SQS clients with client core, the credential package, and its generated service clients. The application constructed both clients with the public credential Layer. The installed dependency graph contained no AWS SDK, AWS Crypto, or JavaScript Smithy packages.
-- [x] The default credential provider resolves shared role profiles through the same STS exchange used by the programmatic provider. The previous credential tests covered Identity Center renewal and roles selected in code. The [role profile tests](../tests/aws/awsRoleProfiles.test.ts) verify that applications select an identity through either a profile chain or an environment credential source, that concurrent calls share one renewed role session, and that missing or cyclic source profiles fail before an AWS request.
-- [x] The [Nomoss role verification stack](../examples/aws/README.md#create-a-role-for-live-verification) created a role that trusts the IAM role selected by an Identity Center profile. A shared profile used that source to assume the new role, and the live identity probe returned the expected assumed role ARN.
-- [x] The public SDK Layer supports web identity, container task credentials, and EC2 role credentials through IMDSv2. The earlier credential tests covered Identity Center and shared role profiles, leaving workload renewal unverified. The [workload tests](../tests/aws/awsWorkloadCredentials.test.ts) confirm that calls signed after web identity and ECS token rotation still use the intended role. They also confirm that shared role profiles can renew through either metadata source and that disabling IMDS prevents provider requests.
+- [x] The [SDK package](../providers/aws/sdk/README.md) provides generated service clients and public credential Layers to standalone applications and Nomoss stacks. The default provider uses environment keys, static profile keys, or IAM Identity Center credentials. A live suite used Identity Center credentials to sign IAM and SQS requests.
+- [x] Applications can supply source credentials and a target role to the [programmatic STS Layer](../providers/aws/sdk/credentials/awsAssumeRole.ts). The [request recovery test](../tests/aws/awsClient.test.ts) verifies that a retry after STS renewal resends the original payload and idempotency token with the renewed credentials.
+- [x] The shared AWS Query client sends signed form requests and decodes XML replies for IAM, STS, and other published services. The [feature reference](../docs/application/aws-sdk-feature-support.md) records protocol coverage and the current credential gaps.
+- [x] The default credential provider signs as the role selected by a shared profile with `source_profile` or `credential_source = Environment`. The [role profile tests](../tests/aws/awsRoleProfiles.test.ts) verify that concurrent requests share session renewal and that missing or cyclic sources fail before an AWS request. The [Nomoss verification stack](../examples/aws/README.md#create-a-role-for-live-verification) created a test role, and the identity probe returned the expected assumed role ARN in AWS.
+- [x] The public SDK Layer supports web identity token files, container task credentials, and IMDSv2. The [workload credential tests](../tests/aws/awsWorkloadCredentials.test.ts) confirm that signing keeps the expected identity through renewal, that shared role profiles can use container or instance credentials, and that disabling IMDS prevents requests.
+- [x] Two IAM Identity Center roles can share a sign-in after its token expires. The [credential tests](../tests/aws/awsNativeCredentials.test.ts) exercise a provider that accepts the refresh token once, then verify that a generated call signs as the selected role. An expired sign-in that needs replacement reports its profile name.
+- [x] A shared profile can use a trusted `credential_process` helper. The [process credential tests](../tests/aws/awsProcessCredentials.test.ts) verify that the SDK signs as the selected identity after the helper renews its credentials. A helper failure names the profile without exposing the helper's output.
+- [x] A profile created by `aws login` can use and renew its cached session. The [Sign-In renewal test](../tests/aws/awsLoginCredentials.test.ts) verifies that a generated call signs as the selected identity after renewal and that the CLI cache receives the new refresh token. The standalone install also verified that a missing sign-in reports the affected profile.
+- [x] A standalone application installed the packed SDK and exercised shared role and web identity exchanges through the public Layer with simulated AWS responses. Its dependency graph contained no AWS SDK, AWS Crypto, or JavaScript Smithy packages.
+- [x] The [AWS bootstrap declaration](../providers/aws/awsBootstrapResources.ts) creates the deploy and lookup roles and the SSM version marker with verified caller credentials. An existing bootstrap reported all resources unchanged and retained its state file. A second target created only the three bootstrap resources and showed them unchanged in a follow-up diff.
+- [x] The [AWS stack commands](../providers/aws/runtime.ts) select the lookup role for reads and the deploy role for deployment and removal. They check the SSM marker before declaration or execution. CloudTrail showed the lookup role reading the marker and the deploy role creating an IAM role. A source identity outside the role trust policy caused the command to stop at STS before it could read the marker or run resource operations.
 
 ## Tasks
 
-- [ ] Verify workload credentials in live AWS environments. Run a generated identity call with a projected web identity token, an ECS task role, and an EC2 instance role with IMDSv2 required. Check the expected ARN before and after renewal.
-- [ ] Complete credential discovery for `credential_process` and `aws login` profiles. Verify renewal through the public SDK Layer and keep tokens and keys out of diagnostics. Coordinate Identity Center refresh for callers who share a sign-in, and verify that a sign-in that needs renewal identifies the selected profile.
-- [ ] Complete request settings and signing compatibility. Preserve explicit region precedence, shared file overrides, region discovery, retry limits, FIPS, dual-stack, and custom service URLs. Verify that global IAM and regional services use the correct host and signing region. Cover restricted partitions, signed and unsigned operations, and supported path and query forms. Confirm that local commands can prepare a stack without AWS credentials. Use the [Smithy rules specification](../refs/smithy/docs/source-2.0/additional-specs/rules-engine/specification.rst) and the [signing fixtures](../refs/smithy-typescript/packages/signature-v4/src/suite.fixture.ts).
-- [ ] Complete the AWS Query replacement. Generate wire metadata from Smithy and use it for form requests and XML replies, including nested and flattened collections, timestamps, pagination, and modeled errors with request IDs. Keep the existing JSON execution path. An XML parser can handle XML syntax; Nomoss implements the AWS Query wire rules and validates the result against the generated schema. Verify IAM behavior against the [AWS Query specification](../refs/smithy/docs/source-2.0/aws/protocols/aws-query-protocol.rst).
-- [ ] Repeat the package install and live AWS checks after completing the remaining credential sources and protocol work. Follow the [integration testing procedure](../docs/development/testing.md#test-aws-workflows).
+### Live web identity verification
 
-## Shared role profile handoff
+- [ ] Run a generated identity call with a projected web identity token. Verify the expected role ARN before and after renewal.
 
-The credentials implementation is commit `448271a` and the live verification stack is commit `3abf78d` on `feat/aws-core-credentials` in `.nomoss/worktrees/protocols-and-resources`. The receiving branch is local `dev`. The 19 tests in the credential and AWS client suites passed, along with lint on the changed files and the project type check.
+### Live AWS Sign-In verification
 
-The test role plan lists one IAM role and shows the supplied role ARN as its trusted principal. The CLI rejects a missing ARN or an STS session ARN before preparing the plan. The live verification role remains available for repeat checks. Use the provisioning profile and the same Nomoss state to delete it when testing ends.
+- [ ] Run a generated identity call with a live `aws login` session. Verify that the call reports the selected identity before and after renewal.
 
-## Workload credential handoff
+### Separate request settings and signing work
 
-The workload credential changes are on `feat/aws-workload-credentials` in `.nomoss/worktrees/protocols-and-resources`. The receiving branch is local `dev`. Lint, the project type check, and all 25 tests across the workload, shared role, Identity Center, and AWS client suites passed. The workload tests use the public SDK Layer and simulated provider responses. Verification against live workload identities remains open under Tasks.
+- [ ] Verify the remaining settings and signing cases for explicit region precedence, shared file overrides, region discovery, retry limits, restricted partitions, and signed and unsigned requests. Preserve the tested global and regional signing rules, FIPS, dual stack, and custom URLs. Confirm that local stack preparation succeeds without AWS credentials.
+
+### Last: live ECS and EC2 verification
+
+- [ ] Run a generated identity call in an ECS task and confirm it returns the task role ARN before and after renewal. Verify that a shared role profile can use the task credentials as its source.
+- [ ] Run a generated identity call on an EC2 instance that requires IMDSv2 and confirm it returns the instance role ARN before and after renewal. Verify that a shared role profile can use the instance credentials as its source.
+
+## Shared role profile integration
+
+Local `dev` merged `feat/aws-core-credentials` at `079a3e1` in merge commit `b173dfd`. All 19 focused tests and lint passed on the merged checkout. The live identity probe returned the expected test role ARN in the development account. The identical tracked tree passed the project type check in the feature worktree.
+
+## Workload credential integration
+
+Local `dev` merged `feat/aws-workload-credentials` at `28a8272` in merge commit `fdb1ab4`. All 25 focused tests, lint, and the project type check passed on the merged checkout. The tests exercised the public SDK Layer with simulated provider responses.
+
+## Local credential integration
+
+The 29 focused credential tests, scoped lint, and the project type check passed. Live credential checks remain open under Tasks.
+
+## AWS bootstrap handoff
+
+The bootstrap workflow passed scoped Biome lint, the project type check, and 37 tests across AWS signing, role profiles, stack lifecycle, and the CLI. Live verification used the bootstrap and AWS stack commands.

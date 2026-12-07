@@ -8,32 +8,55 @@ State the result each task must deliver and the behavior that establishes comple
 
 Before marking a task complete, compare the requested result and initial behavior with what the affected workflow now delivers. Confirm that it preserves the required existing behavior.
 
+When handing off work from an agent worktree, record the branch, reviewed commit, target branch, and validation results beside the affected task. Follow [Worktree handoffs](../docs/development/worktree-handoffs.md) to record the integration result.
+
 ## Scope statement
 
-AWS declarations and SDK clients are available for more types than the stack can manage. This tracker covers IAM and the AWS resources needed by the HTTP workload. The [AWS policy registration](../providers/aws/management/resourcePolicies.ts) lists the types the stack can manage.
+A Nomoss stack should be able to create an AWS resource, change the settings it owns, and remove the resource using its saved identity. This tracker covers the [native AWS policies](../providers/aws/management/resourcePolicies.ts). The [Route 53 tracker](dev-attempts_aws-route53-resource-management.md) covers existing zone adoption and DNS management. The [core lifecycle tracker](dev-attempts_resource-lifecycle-recovery.md) owns changes that affect more than one provider.
 
 ## Direction
 
-The CloudFormation Registry defines the writable inputs and read-only outputs. Each AWS resource policy owns its native requests and call order. Use the shared lifecycle for ownership, confirmation, state, and recovery. Validate the complete request before a destructive operation.
+A policy validates the declaration before writing, calls the generated AWS client, and checks the result. Core plans the actions and records confirmed identities. A rejection before mutation must leave the existing resource available for a corrected apply. See the [resource management guide](../docs/development/effect-native-development.md#develop-resource-management).
 
 ## Completed work
 
-- [x] The current [IAM Role policy](../providers/aws/management/iam/role.ts) updates trust and reconciles inline policies, managed policy attachments, and tags. The [live Role case](../tests/aws/native/iam/role.integration.test.ts) verifies a trust update and confirmed removal using the saved role identity.
-- [x] The [EC2 VPC policy](../providers/aws/management/ec2/vpc.ts) uses the shared lifecycle to save the VPC ID and confirm availability and removal. The [live VPC case](../tests/aws/native/ec2/vpc.integration.test.ts) verified the requested CIDR and removal from AWS and saved state.
-- [x] The [Lambda Function policy](../providers/aws/management/lambda/function.ts) maps the Registry inputs to native operations and waits for configuration to finish before updating code. The [live function case](../tests/aws/native/lambda/function.integration.test.ts) checked the response after both updates at the saved ARN, then cleared the environment variable and confirmed teardown.
+- [x] The [EC2 network policies](../providers/aws/management/ec2/) use the shared lifecycle for seven resource types. The live cases confirmed VPC replacement moved the dependent subnet, routing still worked, and teardown used saved IDs. The [IAM Role policy](../providers/aws/management/iam/role.ts) kept the role ID through trust and settings updates. A malformed trust document can be corrected or followed by teardown, and IAM policy cleanup preserves attachments made outside the stack. Commit `e438c98` contains the independent empty `UpdateRole` response fix.
+- [x] The [S3 policy](dev-attempts_aws-s3.md#s3-bucket-policy-rewrite) can apply a corrected bucket configuration after a definitive rejection. Regional replacement retains the bucket and its report until the declared cleanup removes them. The [Lambda policy](dev-attempts_aws-lambda.md#lambda-function-rewrite) can deploy inline source or a versioned ZIP from S3 and update the original function ARN.
+- [x] The [shared lifecycle](../src/core/resource/resourceLifecycle.ts) checks ownership before removal and accepts a new identity when an update changes it. The [stack tests](../tests/resourceStackLifecycle.test.ts) show that a failed action preserves the last confirmed settings or a newly created prerequisite when another resource uses it. A failed removal remains eligible for teardown.
+- [x] The native AWS policies passed 78 offline tests, the project type check, and the AWS provider build. The live EC2, IAM, Lambda, and S3 suites passed 25 cases. The [Route Table teardown case](../tests/aws/resourcePolicies.test.ts#L83) removes a table from a fresh runtime after its declaration disappears.
+- [x] Merge commit `43c8b7bb` brought `feat/route53-dns` into local `dev`. The test results above are from before the merge.
+
+### Shared AWS resource tags
+
+A stack must be able to remove tags it previously declared while keeping tags added by other tools.
+
+- [x] The [shared tag service](../providers/aws/management/resourceTags.ts) compares the last applied tags with a fresh AWS read. Incremental writes remove withdrawn keys before adding new ones. EC2 can confirm tags from its normal resource read. S3 waits for the requested ABAC mode before choosing its tag API. Its replacement API preserves unrelated tags from the read; a competing write between the read and replacement can still be lost.
 
 ## Tasks
 
-### Foundation Defects
+### Finish the policy rewrite
 
-- [ ] Make teardown account for owned entries applied during an unfinished update. The [state store](../src/core/state/stateStore.ts) gives teardown the previous node for an updating resource. Persist or recover the accepted pending entries so teardown removes them and preserves entries the stack never owned. Verify cleanup after interruption and after restarting the stack command.
-- [ ] Make IAM replacement safe through retries. A native successor request that fails validation must leave the original role owned and available, including when the requested name already exists. With a distinct successor name, confirm that dependent policies move before the original role is removed. Keep the restart regression with the [planner change](../src/core/stack/planner.ts) and verify dependent order through stack execution.
+Commit `93e3c7bd` on `feat/route53-dns` contains the generated Lambda and Route 53 clients and their manifests. The SDK suite passed 15 tests and the SDK declaration build passed.
 
-### IAM and HTTP management
+- [ ] Finish the [Lambda Function property review](dev-attempts_aws-lambda.md#lambda-function-rewrite) and verify an ECR image update through the existing function ARN.
 
-- [ ] Verify that changing a Role trust policy changes who can assume it. Show a denied STS call before apply and confirm the resulting target session with signed `GetCallerIdentity` after apply. Verify that setting and clearing one permission leaves unrelated permissions intact. Include an escaped policy document and compare it with the value IAM returns.
-- [ ] Register API Gateway and Lambda invocation permission management for the [HTTP workload](dev-attempts_aws-management-acceleration.md#tasks). Support the full writable schemas, including OpenAPI definitions, API CORS and tags, integration TLS and response parameters, and stage access logging and tags. Preserve Route target translation, Model document handling, and unrelated routes.
-- [ ] Implement IAM Group changes that update its path and its inline and managed policies in one apply. The Group policy owns that call sequence and the shared lifecycle retains confirmation and recovery. Verify that the stack finishes an interrupted update and removes only the policies it owns. Add other IAM policies in the order the [resource generation backlog](dev-attempts_aws-smithy-resource-generation.md#tasks) needs them.
+### Expand AWS resource coverage
+
+These changes let stacks manage workloads and settings beyond the workflows that passed above.
+
+- [ ] Let the planner replace a VPC when tenancy changes from default to dedicated and update it in place when tenancy changes back. The [VPC policy](../providers/aws/management/ec2/vpc.ts) currently rejects the first change before writing.
+- [ ] Let the [HTTP workload](dev-attempts_aws-management-acceleration.md#tasks) deploy an API Gateway route backed by Lambda and manage its invocation permission. Cover the writable API, integration, model, and stage settings. Keep route target translation and preserve unrelated routes.
+- [ ] Let a stack change an IAM Group's path and its inline and managed policies in one apply. Keep policies the stack does not own. Order the remaining IAM resources by the [workloads that need them](dev-attempts_aws-smithy-resource-generation.md#tasks).
+- [ ] Establish that a Role trust change grants the declared STS access and leaves unrelated permissions in place. Compare the escaped policy document with the value IAM returns. This checks what the role permits after apply.
+
+### Deferred recovery and reliability
+
+Carry the current behavior forward while finishing the policies. Return here when the goal is to handle interrupted or competing changes.
+
+- [ ] Keep an existing IAM role available if creation of its replacement fails, such as when the requested name is taken. When a replacement succeeds, dependent policies must use the new role before Nomoss removes the original.
+- [ ] Verify IAM and EC2 with live partial changes. IAM teardown must remove an attachment the stack added before confirmation while preserving external attachments. An interrupted gateway attachment change must recover using the saved identity. Keep shared changes in the [core recovery tracker](dev-attempts_resource-lifecycle-recovery.md#tasks).
+- [ ] Check IAM tag key spelling and S3 tag replacement when another writer makes changes. The normal tag workflow already preserves unrelated keys in the provider read.
+- [ ] Revisit [policy generation research](dev-attempts_aws-resource-command-resolution.md#tasks) when a new resource needs it. The checked-in registry already lets the current policies handle saved resources.
 
 ## References
 

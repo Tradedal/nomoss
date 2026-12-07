@@ -6,6 +6,14 @@
     "serviceId": "com.amazonaws.s3#AmazonS3",
     "corrections": [
       {
+        "id": "s3-put-bucket-analytics-success-status",
+        "reason": "A signed PutBucketAnalyticsConfiguration call on a general purpose bucket installed the configuration and returned HTTP 204 with no body.",
+        "op": "replace",
+        "path": ["shapes", "com.amazonaws.s3#PutBucketAnalyticsConfiguration", "traits", "smithy.api#http", "code"],
+        "expected": 200,
+        "value": 204
+      },
+      {
         "id": "s3-put-bucket-metrics-success-status",
         "reason": "A signed PutBucketMetricsConfiguration call on a general purpose bucket returned HTTP 204 with no body.",
         "op": "replace",

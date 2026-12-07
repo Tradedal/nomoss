@@ -14,14 +14,15 @@ import {
   Array as Arr,
   Clock,
   Config,
+  Data,
   Effect,
-  Equal,
   Exit,
   Layer,
   Match,
   Option,
   Predicate,
   Record,
+  Result,
   Schema,
   Struct,
 } from "effect";
@@ -49,15 +50,157 @@ const staticCredentials = AwsCredentials.mapFields(Struct.omit(["expiration"]));
 
 const setting = (name: string) => Config.option(Config.NonEmptyString(name));
 
-const canDiscoverWorkload = Predicate.Struct({
-  implicit: Equal.equals(true),
-  accessKeyId: Predicate.isUndefined,
-  secretAccessKey: Predicate.isUndefined,
-  processCommand: Predicate.isUndefined,
-  loginSession: Predicate.isUndefined,
-  source: Predicate.isUndefined,
-  sourceProfile: Predicate.isUndefined,
-});
+type SharedProfile = typeof AwsSharedProfile.Type;
+
+type ProfileCredentialSettings = Partial<
+  Pick<
+    SharedProfile["profile"],
+    | "aws_access_key_id"
+    | "aws_secret_access_key"
+    | "aws_session_token"
+    | "credential_process"
+    | "credential_source"
+    | "login_session"
+    | "role_arn"
+    | "source_profile"
+    | "sso_session"
+    | "sso_start_url"
+    | "web_identity_token_file"
+  >
+>;
+
+type ProfileLookup = Data.TaggedEnum<{
+  Named: { readonly name: string };
+  Default: { readonly name: "default" };
+  Source: { readonly name: string; readonly visited: ReadonlyArray<string> };
+}>;
+const ProfileLookup = Data.taggedEnum<ProfileLookup>();
+
+type ProfileCredentialSource = Data.TaggedEnum<{
+  Static: { readonly credentials: AwsCredentials };
+  WebIdentity: { readonly tokenFile: string };
+  Role: { readonly roleArn: string };
+  Provider: { readonly provider: string };
+  Process: { readonly command: string };
+  IdentityCenter: Record<never, never>;
+  Login: { readonly session: string };
+  Workload: Record<never, never>;
+}>;
+const ProfileCredentialSource = Data.taggedEnum<ProfileCredentialSource>();
+
+/**
+ * A selected profile with `role_arn` gives the role precedence over static
+ * keys. A profile reached through `source_profile` can supply its static
+ * keys first or name a `credential_source` without a role of its own.
+ * Either source can sign the enclosing profile's role request directly.
+ *
+ * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveProfileData.ts (source profile precedence)
+ * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveAssumeRoleCredentials.ts (isCredentialSourceWithoutRoleArn)
+ * @see ../../../../refs/effect/packages/effect/src/Data.ts (taggedEnum)
+ */
+const selectProfileCredentialSource = (
+  lookup: ProfileLookup,
+  profile: ProfileCredentialSettings,
+): Result.Result<ProfileCredentialSource, AwsClientConfigurationError> => {
+  const keys = Schema.decodeUnknownOption(staticCredentials)({
+    accessKeyId: profile.aws_access_key_id,
+    secretAccessKey: profile.aws_secret_access_key,
+    sessionToken: profile.aws_session_token,
+  }).pipe(
+    Option.filter(
+      () => lookup._tag === "Source" || profile.role_arn === undefined,
+    ),
+  );
+
+  return Option.match(keys, {
+    onSome: (credentials) =>
+      Result.succeed(ProfileCredentialSource.Static({ credentials })),
+    onNone: () =>
+      Match.value(profile).pipe(
+        Match.when(
+          () =>
+            lookup._tag === "Source" && lookup.visited.includes(lookup.name),
+          () =>
+            Result.fail(
+              new AwsClientConfigurationError({
+                message: `AWS profile "${lookup.name}" appears twice in the source_profile chain.`,
+              }),
+            ),
+        ),
+        Match.when(
+          (profile) =>
+            profile.web_identity_token_file !== undefined &&
+            (profile.source_profile !== undefined ||
+              profile.credential_source !== undefined),
+          () =>
+            Result.fail(
+              new AwsClientConfigurationError({
+                message: `AWS profile "${lookup.name}" must choose one source for its role.`,
+              }),
+            ),
+        ),
+        Match.when({ web_identity_token_file: Match.string }, (profile) =>
+          Result.succeed(
+            ProfileCredentialSource.WebIdentity({
+              tokenFile: profile.web_identity_token_file,
+            }),
+          ),
+        ),
+        Match.when({ role_arn: Match.string }, (profile) =>
+          Result.succeed(
+            ProfileCredentialSource.Role({ roleArn: profile.role_arn }),
+          ),
+        ),
+        Match.when(
+          (
+            profile,
+          ): profile is ProfileCredentialSettings & {
+            readonly credential_source: string;
+          } =>
+            lookup._tag === "Source" &&
+            profile.source_profile === undefined &&
+            profile.credential_source !== undefined,
+          ({ credential_source }) =>
+            Result.succeed(
+              ProfileCredentialSource.Provider({ provider: credential_source }),
+            ),
+        ),
+        Match.when({ credential_process: Match.string }, (profile) =>
+          Result.succeed(
+            ProfileCredentialSource.Process({
+              command: profile.credential_process,
+            }),
+          ),
+        ),
+        Match.whenOr(
+          { sso_session: Match.string },
+          { sso_start_url: Match.string },
+          () => Result.succeed(ProfileCredentialSource.IdentityCenter()),
+        ),
+        Match.when({ login_session: Match.string }, (profile) =>
+          Result.succeed(
+            ProfileCredentialSource.Login({ session: profile.login_session }),
+          ),
+        ),
+        Match.when(
+          (profile) =>
+            lookup._tag === "Default" &&
+            profile.aws_access_key_id === undefined &&
+            profile.aws_secret_access_key === undefined &&
+            profile.credential_source === undefined &&
+            profile.source_profile === undefined,
+          () => Result.succeed(ProfileCredentialSource.Workload()),
+        ),
+        Match.orElse(() =>
+          Result.fail(
+            new AwsClientConfigurationError({
+              message: `AWS profile "${lookup.name}" did not supply credentials. Check the selected profile and its credential source.`,
+            }),
+          ),
+        ),
+      ),
+  });
+};
 
 /**
  * The profileRoleRequest schema checks the STS parameters from a shared
@@ -178,10 +321,9 @@ export const awsDefaultCredentialsLayer = Layer.effect(
      * session, the region comes from that session's entry.
      */
     const resolveIdentityCenter = Effect.fnUntraced(function* (
-      source: typeof AwsSharedProfile.Type,
+      profile: SharedProfile["profile"],
+      session: SharedProfile["session"],
     ) {
-      const { profile, session } = source;
-
       const signIn = Option.match(Option.fromUndefinedOr(profile.sso_session), {
         onNone: () => ({
           _tag: "Legacy",
@@ -209,23 +351,134 @@ export const awsDefaultCredentialsLayer = Layer.effect(
     });
 
     /**
-     * The readProfile operation resolves the named identity or fails before
-     * the application sends a signed request. When profiles form a chain,
-     * STS starts with the innermost source and assumes each role in order.
+     * Validate the role's STS request and region before resolving its source
+     * credentials. An invalid request fails before any role in the source
+     * chain is assumed.
      *
-     * @see ../../../../refs/aws-sdk-js-v3/packages/credential-providers/README.md (fromIni, profiles with source profiles or source providers)
-     * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveProfileData.ts (static keys on subsequent hops)
-     * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveAssumeRoleCredentials.ts (STS uses the role profile region when present)
+     * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-ini/src/resolveAssumeRoleCredentials.ts (source credentials and the STS region)
+     * @see ../../../../refs/effect/packages/effect/src/Match.ts (when)
+     */
+    const resolveProfileRole = Effect.fnUntraced(function* (
+      lookup: ProfileLookup,
+      profile: SharedProfile["profile"],
+      roleArn: string,
+      profileRegion: Option.Option<string>,
+      environmentCredentials: Option.Option<AwsCredentials>,
+    ) {
+      const { name } = lookup;
+
+      const request = yield* Clock.currentTimeMillis.pipe(
+        Effect.flatMap((now) =>
+          Schema.decodeUnknownEffect(profileRoleRequest)(
+            Record.filter(
+              {
+                RoleArn: roleArn,
+                RoleSessionName: profile.role_session_name ?? `nomoss-${now}`,
+                ExternalId: profile.external_id,
+                DurationSeconds: profile.duration_seconds,
+              },
+              Predicate.isNotUndefined,
+            ),
+          ),
+        ),
+        Effect.mapError(
+          () =>
+            new AwsClientConfigurationError({
+              message: `AWS role profile "${name}" contains invalid STS request settings.`,
+            }),
+        ),
+      );
+
+      const roleRegion = yield* Schema.decodeUnknownEffect(
+        awsCredentialExchangeRegion,
+      )(Option.getOrUndefined(profileRegion)).pipe(
+        Effect.mapError(
+          () =>
+            new AwsClientConfigurationError({
+              message: `AWS role profile "${name}" needs a valid AWS region.`,
+            }),
+        ),
+      );
+
+      yield* Effect.fail(
+        new AwsClientConfigurationError({
+          message: `AWS role profile "${name}" requires a separate credential provider for MFA.`,
+        }),
+      ).pipe(Effect.when(Effect.succeed(profile.mfa_serial !== undefined)));
+
+      const source = yield* Match.value([
+        Record.get(profile, "source_profile"),
+        Record.get(profile, "credential_source"),
+      ]).pipe(
+        Match.when([{ _tag: "Some" }, { _tag: "None" }], ([sourceProfile]) => {
+          const visited = Match.value(lookup).pipe(
+            Match.tag("Source", ({ visited }) => Arr.append(visited, name)),
+            Match.orElse(() => [name]),
+          );
+
+          return readProfile(
+            ProfileLookup.Source({
+              name: sourceProfile.value,
+              visited,
+            }),
+            environmentCredentials,
+            Option.some(roleRegion),
+          );
+        }),
+        Match.when([{ _tag: "None" }, { _tag: "Some" }], ([, provider]) =>
+          resolveCredentialSource(name, provider.value, environmentCredentials),
+        ),
+        Match.orElse(() =>
+          Effect.fail(
+            new AwsClientConfigurationError({
+              message: `AWS role profile "${name}" requires either source_profile or credential_source.`,
+            }),
+          ),
+        ),
+      );
+
+      return yield* assumeRole(roleRegion, request, {
+        resolveCredentials: () => Effect.succeed(source),
+      }).pipe(
+        Effect.mapError((error) =>
+          Match.value(error).pipe(
+            Match.when(
+              AwsServiceError.hasCode("AccessDenied", "AccessDeniedException"),
+              () =>
+                new AwsClientConfigurationError({
+                  message: `AWS STS denied role assumption for profile "${name}". Check the role trust policy and the source principal's sts:AssumeRole permission.`,
+                }),
+            ),
+            Match.orElse(
+              () =>
+                new AwsClientConfigurationError({
+                  message: `AWS STS could not issue credentials for profile "${name}". Check its source credentials, role trust policy, and region.`,
+                }),
+            ),
+          ),
+        ),
+      );
+    });
+
+    /**
+     * The automatic default lookup can use workload credentials when its
+     * profile supplies no credential settings. For a role with a
+     * `source_profile`, Nomoss resolves the source credentials before sending
+     * `AssumeRole`. When the source requires its own `AssumeRole` request, the
+     * resulting session signs the request for the enclosing role.
+     *
+     * @see ../../../../refs/aws-sdk-js-v3/packages/credential-providers/README.md (fromIni and profiles with source profiles)
+     * @see ../../../../refs/effect/packages/effect/src/Match.ts (valueTags)
+     * @see ../../../../refs/effect/packages/effect/src/internal/glob.ts (recursive directory generator with Effect.fn.Return)
      */
     const readProfile = Effect.fn("AwsDefaultCredentials.readProfile")(
       function* (
-        name: string,
+        lookup: ProfileLookup,
         environmentCredentials: Option.Option<AwsCredentials>,
         configuredRegion: Option.Option<string>,
-        visited: ReadonlyArray<string> = [],
-        implicit = false,
       ): Effect.fn.Return<AwsCredentials, AwsClientConfigurationError> {
-        const shared = yield* profiles.read(name).pipe(
+        const { name } = lookup;
+        const { profile, session } = yield* profiles.read(name).pipe(
           Effect.mapError(
             () =>
               new AwsClientConfigurationError({
@@ -233,75 +486,18 @@ export const awsDefaultCredentialsLayer = Layer.effect(
               }),
           ),
         );
-        const { profile } = shared;
 
+        const source = yield* Effect.fromResult(
+          selectProfileCredentialSource(lookup, profile),
+        );
         const profileRegion = Option.orElse(
           Record.get(profile, "region"),
           () => configuredRegion,
         );
 
-        const credentials = Schema.decodeOption(staticCredentials)({
-          accessKeyId: profile.aws_access_key_id,
-          secretAccessKey: profile.aws_secret_access_key,
-          sessionToken: profile.aws_session_token,
-        });
-        const staticSource = Option.filter(
-          credentials,
-          () => visited.length > 0 || profile.role_arn === undefined,
-        );
-
-        const identityCenterSource =
-          profile.credential_process === undefined &&
-          profile.web_identity_token_file === undefined &&
-          (profile.sso_session !== undefined ||
-            profile.sso_start_url !== undefined);
-
-        return yield* Match.value({
-          staticSource,
-          identityCenterSource,
-          implicit,
-          accessKeyId: profile.aws_access_key_id,
-          secretAccessKey: profile.aws_secret_access_key,
-          processCommand: Option.getOrUndefined(
-            Record.get(profile, "credential_process"),
-          ),
-          loginSession: Option.getOrUndefined(
-            Record.get(profile, "login_session"),
-          ),
-          cyclic: visited.includes(name),
-          roleArn: Option.getOrUndefined(Record.get(profile, "role_arn")),
-          tokenFile: Option.getOrUndefined(
-            Record.get(profile, "web_identity_token_file"),
-          ),
-          source: Option.getOrUndefined(
-            Record.get(profile, "credential_source"),
-          ),
-          sourceProfile: profile.source_profile,
-          chainedSource:
-            visited.length > 0 && profile.source_profile === undefined,
-          conflictingWebSource:
-            profile.web_identity_token_file !== undefined &&
-            (profile.source_profile !== undefined ||
-              profile.credential_source !== undefined),
-        }).pipe(
-          Match.when({ staticSource: { _tag: "Some" } }, ({ staticSource }) =>
-            Effect.succeed(staticSource.value),
-          ),
-          Match.when({ cyclic: true }, () =>
-            Effect.fail(
-              new AwsClientConfigurationError({
-                message: `AWS profile "${name}" appears twice in the source_profile chain.`,
-              }),
-            ),
-          ),
-          Match.when({ conflictingWebSource: true }, () =>
-            Effect.fail(
-              new AwsClientConfigurationError({
-                message: `AWS profile "${name}" must choose one source for its role.`,
-              }),
-            ),
-          ),
-          Match.when({ tokenFile: Match.defined }, ({ tokenFile }) =>
+        return yield* Match.valueTags(source, {
+          Static: ({ credentials }) => Effect.succeed(credentials),
+          WebIdentity: ({ tokenFile }) =>
             workload
               .resolveWebIdentity({
                 tokenFile,
@@ -317,131 +513,19 @@ export const awsDefaultCredentialsLayer = Layer.effect(
                     }),
                 ),
               ),
-          ),
-          Match.when({ roleArn: Match.defined }, ({ roleArn }) =>
-            Effect.gen(function* () {
-              const now = yield* Clock.currentTimeMillis;
-              const request = yield* Schema.decodeUnknownEffect(
-                profileRoleRequest,
-              )(
-                Record.filter(
-                  {
-                    RoleArn: roleArn,
-                    RoleSessionName: Record.get(
-                      profile,
-                      "role_session_name",
-                    ).pipe(Option.getOrElse(() => `nomoss-${now}`)),
-                    ExternalId: profile.external_id,
-                    DurationSeconds: profile.duration_seconds,
-                  },
-                  Predicate.isNotUndefined,
-                ),
-              ).pipe(
-                Effect.mapError(
-                  () =>
-                    new AwsClientConfigurationError({
-                      message: `AWS role profile "${name}" contains invalid STS request settings.`,
-                    }),
-                ),
-              );
-
-              const roleRegion = yield* Schema.decodeUnknownEffect(
-                awsCredentialExchangeRegion,
-              )(Option.getOrUndefined(profileRegion)).pipe(
-                Effect.mapError(
-                  () =>
-                    new AwsClientConfigurationError({
-                      message: `AWS role profile "${name}" needs a valid AWS region.`,
-                    }),
-                ),
-              );
-
-              const source = yield* Match.value({
-                source_profile: Option.getOrUndefined(
-                  Record.get(profile, "source_profile"),
-                ),
-                credential_source: Option.getOrUndefined(
-                  Record.get(profile, "credential_source"),
-                ),
-                mfa: profile.mfa_serial !== undefined,
-              }).pipe(
-                Match.when({ mfa: true }, () =>
-                  Effect.fail(
-                    new AwsClientConfigurationError({
-                      message: `AWS role profile "${name}" requires a separate credential provider for MFA.`,
-                    }),
-                  ),
-                ),
-                Match.when(
-                  {
-                    source_profile: Match.defined,
-                    credential_source: undefined,
-                  },
-                  ({ source_profile }) =>
-                    readProfile(
-                      source_profile,
-                      environmentCredentials,
-                      Option.some(roleRegion),
-                      Arr.append(visited, name),
-                    ),
-                ),
-                Match.when(
-                  {
-                    source_profile: undefined,
-                    credential_source: Match.defined,
-                  },
-                  ({ credential_source }) =>
-                    resolveCredentialSource(
-                      name,
-                      credential_source,
-                      environmentCredentials,
-                    ),
-                ),
-                Match.orElse(() =>
-                  Effect.fail(
-                    new AwsClientConfigurationError({
-                      message: `AWS role profile "${name}" requires either source_profile or credential_source.`,
-                    }),
-                  ),
-                ),
-              );
-
-              return yield* assumeRole(roleRegion, request, {
-                resolveCredentials: () => Effect.succeed(source),
-              }).pipe(
-                Effect.mapError((error) =>
-                  Match.value(error).pipe(
-                    Match.when(
-                      AwsServiceError.hasCode(
-                        "AccessDenied",
-                        "AccessDeniedException",
-                      ),
-                      () =>
-                        new AwsClientConfigurationError({
-                          message: `AWS STS denied role assumption for profile "${name}". Check the role trust policy and the source principal's sts:AssumeRole permission.`,
-                        }),
-                    ),
-                    Match.orElse(
-                      () =>
-                        new AwsClientConfigurationError({
-                          message: `AWS STS could not issue credentials for profile "${name}". Check its source credentials, role trust policy, and region.`,
-                        }),
-                    ),
-                  ),
-                ),
-              );
-            }),
-          ),
-          Match.when(
-            { chainedSource: true, source: Match.defined },
-            ({ source }) =>
-              resolveCredentialSource(name, source, environmentCredentials),
-          ),
-          Match.when({ processCommand: Match.defined }, ({ processCommand }) =>
-            resolveProcessCredentials(name, processCommand),
-          ),
-          Match.when({ identityCenterSource: true }, () =>
-            resolveIdentityCenter(shared).pipe(
+          Role: ({ roleArn }) =>
+            resolveProfileRole(
+              lookup,
+              profile,
+              roleArn,
+              profileRegion,
+              environmentCredentials,
+            ),
+          Provider: ({ provider }) =>
+            resolveCredentialSource(name, provider, environmentCredentials),
+          Process: ({ command }) => resolveProcessCredentials(name, command),
+          IdentityCenter: () =>
+            resolveIdentityCenter(profile, session).pipe(
               Effect.mapError(
                 () =>
                   new AwsClientConfigurationError({
@@ -449,25 +533,15 @@ export const awsDefaultCredentialsLayer = Layer.effect(
                   }),
               ),
             ),
-          ),
-          Match.when({ loginSession: Match.defined }, ({ loginSession }) =>
-            login.resolveCredentials(name, loginSession, profileRegion),
-          ),
-          Match.when(canDiscoverWorkload, () =>
+          Login: ({ session }) =>
+            login.resolveCredentials(name, session, profileRegion),
+          Workload: () =>
             discoverWorkload(
               Option.orElse(configuredRegion, () =>
                 Record.get(profile, "region"),
               ),
             ),
-          ),
-          Match.orElse(() =>
-            Effect.fail(
-              new AwsClientConfigurationError({
-                message: `AWS profile "${name}" did not supply credentials. Check the selected profile and its credential source.`,
-              }),
-            ),
-          ),
-        );
+        });
       },
     );
 
@@ -499,17 +573,19 @@ export const awsDefaultCredentialsLayer = Layer.effect(
 
       return yield* Option.match(selectedProfile, {
         onSome: (name) =>
-          readProfile(name, environmentCredentials, configuredRegion),
+          readProfile(
+            ProfileLookup.Named({ name }),
+            environmentCredentials,
+            configuredRegion,
+          ),
         onNone: () =>
           Option.match(environmentCredentials, {
             onSome: Effect.succeed,
             onNone: () =>
               readProfile(
-                "default",
+                ProfileLookup.Default({ name: "default" }),
                 environmentCredentials,
                 configuredRegion,
-                [],
-                true,
               ),
           }),
       });

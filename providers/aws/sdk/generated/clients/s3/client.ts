@@ -4432,10 +4432,10 @@ const putBucketAnalyticsConfigurationOperation = {
       analytics: "",
     },
     successBody: "empty",
-    status: 200,
+    status: 204,
   },
   input: Schemas.PutBucketAnalyticsConfigurationRequest,
-  output: HttpApiSchema.Empty(200),
+  output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
 

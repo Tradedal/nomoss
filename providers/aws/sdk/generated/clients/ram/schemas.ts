@@ -205,6 +205,38 @@ export const ResourceSharePermissionSummary = Schema.Struct({
   tags: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Tag))),
 }).annotate({ identifier: "ResourceSharePermissionSummary" });
 
+export type AssociatedSource = {
+  readonly resourceShareArn?: string;
+  readonly sourceId?: string;
+  readonly sourceType?: string;
+  readonly status?: string;
+  readonly lastUpdatedTime?: number;
+  readonly creationTime?: number;
+  readonly statusMessage?: string;
+};
+
+export const AssociatedSource = Schema.Struct({
+  resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  sourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  sourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  status: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  lastUpdatedTime: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+  ),
+  creationTime: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.Number.annotate({ format: "double" }).check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    ),
+  ),
+  statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+}).annotate({ identifier: "AssociatedSource" });
+
 export type AssociateResourceShareRequest = {
   readonly resourceShareArn: string;
   readonly resourceArns?: globalThis.ReadonlyArray<string>;
@@ -620,6 +652,52 @@ export type ListResourceSharePermissionsResponseContent = {
 export const ListResourceSharePermissionsResponseContent = Schema.Struct({
   permissions: Schema.optionalKey(
     optionalRestJsonMember(Schema.Array(ResourceSharePermissionSummary)),
+  ),
+  nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+});
+
+export type ListSourceAssociationsRequest = {
+  readonly resourceShareArns?: globalThis.ReadonlyArray<string>;
+  readonly sourceId?: string;
+  readonly sourceType?: string;
+  readonly associationStatus?: ResourceShareAssociationStatus;
+  readonly nextToken?: string;
+  readonly maxResults?: number;
+};
+
+export const ListSourceAssociationsRequest = Schema.Struct({
+  resourceShareArns: Schema.optionalKey(
+    optionalRestJsonMember(Schema.Array(Schema.String)),
+  ),
+  sourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  sourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  associationStatus: Schema.optionalKey(
+    optionalRestJsonMember(ResourceShareAssociationStatus),
+  ),
+  nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  maxResults: Schema.optionalKey(
+    optionalRestJsonMember(
+      Schema.Finite.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(500).annotate({
+          expected: "a value less than or equal to 500",
+        }),
+      ),
+    ),
+  ),
+});
+
+export type ListSourceAssociationsResponseContent = {
+  readonly sourceAssociations?: globalThis.ReadonlyArray<AssociatedSource>;
+  readonly nextToken?: string;
+};
+
+export const ListSourceAssociationsResponseContent = Schema.Struct({
+  sourceAssociations: Schema.optionalKey(
+    optionalRestJsonMember(Schema.Array(AssociatedSource)),
   ),
   nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
 });

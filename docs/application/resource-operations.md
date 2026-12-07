@@ -6,6 +6,20 @@ The resource lifecycle contract defines how Nomoss turns a declaration into a va
 
 Once the declaration's dependencies resolve, Nomoss validates the creation request, calls the provider, and saves the returned identity and outputs only after they pass validation. A hint selects the intended operation and response model when discovery finds several candidates. Output aliases preserve names already in saved records.
 
+## Adopt a public hosted zone
+
+After declaring an existing Route 53 zone inside `Stack`, call `requireAdoption` with the declaration key and the AWS account and hosted zone IDs. Supply the delegation set ID when the zone uses a reusable set that must stay in place. The plan marks the action as adoption. Apply checks the account, zone name, supplied delegation set, and any declared comment and tags before claiming the zone.
+
+```ts
+yield* stacks.requireAdoption(zone.key, {
+  account: "123456789012",
+  hostedZoneId: "Z0123456789EXAMPLE",
+  delegationSetId: "N0123456789EXAMPLE",
+});
+```
+
+Nomoss refuses an existing claim by another stack. A successful claim adds only its ownership tags and saves the existing zone ID and name servers. Keep the adoption selection in the declaration for later applies. Run a new plan after adoption to confirm that the declaration requires no changes. Teardown still follows the resource's normal deletion rules.
+
 ## Read a saved resource
 
 A read uses the saved identity. Nomoss verifies the returned object before it refreshes its outputs. For a creation-only output such as a webhook signing secret, the resource retains the saved value if the read omits it. A failed read leaves the identity and outputs available for retry.
@@ -16,11 +30,23 @@ Stripe treats HTTP 404 as confirmed absence. A Customer hint also permits a dele
 
 An update targets the saved object. Its mapping specifies which output supplies each identity parameter, even if the names differ. Nomoss validates the complete request and any required constants. If a declaration drops a property, the policy defines how to clear the provider value. Without such a rule, the change fails before mutation.
 
+For a native resource that changes identity during an update, the policy supplies the new identity to confirm. Nomoss retains the last applied identity until the update succeeds. If a later action fails, Nomoss keeps the resources that completed so the next plan can resume without removing a prerequisite that an updated resource now uses.
+
+If Nomoss rejects an IAM trust document while preparing an update, the role keeps its previous configuration. Correct the document and run apply again to update the same role.
+
+If Nomoss cannot establish that a failed update left the provider unchanged, it keeps the request along with the last confirmed configuration. Retry with the same values or remove the resource. Nomoss blocks a different update because replacing the saved request could make it forget changes it needs to clean up during removal.
+
 Generated Stripe updates currently use the same identity mapping as reads. StripeResourcePolicy returns ResourceCommandUnsupported if the update schema discards a changed field or the declaration drops a saved property. Other identity mappings, constant update values, and provider-specific property resets remain outstanding. A constant that conflicts with the saved identity is invalid.
 
 ## Remove a resource
 
 Removal uses the saved identity. Nomoss releases ownership only after the provider call succeeds. When HTTP DELETE does not express the intended action, a hint selects the operation and any constants its request requires.
+
+The shared lifecycle for native AWS policies reads the object before it lets the policy issue a delete request. Confirmed absence completes removal. A failed lookup or an identity mismatch leaves the saved record available for retry. After a delete request succeeds, the lifecycle waits for a read to confirm absence before it reports success.
+
+If removal fails, complete it before applying a declaration that keeps the same resource. Leave the resource out of the declaration to retry its removal with apply, or run destroy to finish tearing down the stack. When a replacement already has a saved successor, apply can resume that replacement and finish removing the predecessor.
+
+An AWS IAM role update can attach a managed policy before Nomoss confirms the change. When you remove the role, Nomoss uses the saved role identity to find it and the interrupted request to identify any policy the update attached. IAM requires that attachment to be removed before it will delete the role. If deletion fails, the next run can use the same request to finish the removal. IAM also requires you to detach policies that were added outside Nomoss before it will delete the role.
 
 A resource that manages part of a shared provider object removes the entries it owns and preserves unrelated entries. Its management definition identifies those entries and defines how to confirm their removal.
 

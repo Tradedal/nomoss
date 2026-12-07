@@ -17,10 +17,14 @@ Put provider code in `providers/aws/management/operations/<service>/` when a sha
 Add the Registry file for the selected region to the resource manifest with its revision and SHA-256 checksum. From the repository root, run the declaration generator. It checks the pinned sources, then writes the declaration and its property, request, and output schemas to `providers/aws/generated/resources/<service>/<resource>.ts`. [Resource manifest](sources/resources.json)
 
 ```sh
-yarn exec tsx tools/compileAwsServiceResourceDeclarations.ts
+yarn generate:aws-resources
 ```
 
-Run `yarn generate:aws-resources` to regenerate both the declarations and the management registry. The registry includes only resources with a management definition. A generated declaration can be reviewed and imported before its management definition exists.
+When a manifest change only registers management for declarations already on disk, regenerate the management registry without rewriting those declarations. The command verifies the pinned inputs and checks the registry imports against the published declarations and policy modules.
+
+```sh
+yarn generate:aws-resources tools/awsServiceResources/sources/resources.json providers/aws/generated/resources --registry-only
+```
 
 ## Resolve resource relationships
 

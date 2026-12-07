@@ -2252,7 +2252,7 @@ export const makeIAMClient = Fx.Effect.map(AwsClient, (aws) => {
   const updateRoleOperation = queryOperation({
     name: "UpdateRole",
     input: Schemas.UpdateRoleRequest,
-    output: Schemas.UpdateRoleResponse,
+    output: Fx.Schema.Void,
     errors: [
       iamErrors.NoSuchEntityException,
       iamErrors.ServiceFailureException,
@@ -2792,7 +2792,7 @@ export const makeIAMClient = Fx.Effect.map(AwsClient, (aws) => {
     updateOpenIDConnectProviderThumbprint: bindOperation(
       updateOpenIDConnectProviderThumbprintOperation,
     ),
-    /** Updates the description or maximum session duration setting of a role. */
+    /** Updates the description or maximum session duration setting of a role. Success means AWS accepted the request. */
     updateRole: bindOperation(updateRoleOperation),
     /** Use UpdateRole instead. */
     updateRoleDescription: bindOperation(updateRoleDescriptionOperation),
