@@ -1483,8 +1483,8 @@ export const DelegationSet = Schema.Struct({
         expected: "a string with at least 0 code points",
       }),
     ).check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
+      Schema.isMaxCodePoints(255).annotate({
+        expected: "a string with at most 255 code points",
       }),
     ),
   ),
@@ -2237,22 +2237,7 @@ export const ResourceTagSet = awsXmlStruct(
         }),
       ),
     ),
-    Tags: Schema.optionalKey(
-      awsXmlList(
-        Schema.Array(Tag)
-          .check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-          )
-          .check(
-            Schema.isMaxLength(10).annotate({
-              expected: "a value with a length of at most 10",
-            }),
-          ),
-        "Tag",
-      ),
-    ),
+    Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "Tag")),
   }).annotate({ identifier: "ResourceTagSet" }),
 );
 

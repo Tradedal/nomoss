@@ -169,6 +169,40 @@ export const awsManagementCatalog = {
       };
     },
   },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:route53:hostedzone:create": {
+    resourceType: {
+      provider: "aws",
+      service: "route53",
+      resource: "hostedzone",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/route53/hostedZone.js");
+      const declaration = await import("./resources/route53/hostedzone.js");
+      return {
+        policy: policyModule.HostedZonePolicy,
+        schema: declaration.AWSHostedZoneResourceSchema,
+        outputsSchema: declaration.AWSHostedZoneOutputsSchema,
+      };
+    },
+  },
+  "nomoss/providers/resourceCommandPolicyLayer/aws:route53:recordset:create": {
+    resourceType: {
+      provider: "aws",
+      service: "route53",
+      resource: "recordset",
+      operation: "create",
+    },
+    load: async () => {
+      const policyModule = await import("../management/route53/recordSet.js");
+      const declaration = await import("./resources/route53/recordset.js");
+      return {
+        policy: policyModule.RecordSetPolicy,
+        schema: declaration.AWSRecordSetResourceSchema,
+        outputsSchema: declaration.AWSRecordSetOutputsSchema,
+      };
+    },
+  },
   "nomoss/providers/resourceCommandPolicyLayer/aws:s3:bucket:create": {
     resourceType: {
       provider: "aws",
