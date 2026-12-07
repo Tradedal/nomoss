@@ -245,6 +245,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-iam-role.json",
+      "management": {
+        "module": "iam/role",
+        "export": "IamRolePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "f43e323a6b7f7e652687bf09bd0c4c2bf986b62cfc8c466b4d5e88e88c4731a1"
     },
@@ -324,6 +328,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-s3-bucket.json",
+      "management": {
+        "module": "s3/bucket",
+        "export": "S3BucketPolicy"
+      },
       "projectNestedProperties": ["MetadataConfiguration"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c60060e0af9d6132fc9f9a283e07f0d2a4b99d8e1be841ddd961e4463c22a7f3"
@@ -350,6 +358,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-lambda-function.json",
+      "management": {
+        "module": "lambda/functionPolicy",
+        "export": "LambdaFunctionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "dd30d0d073e95ebbd962498fda21f5a498992d10b38bc4b9ef21a6c268adb055"
     },
@@ -1127,8 +1139,21 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ssm-parameter.json",
+      "management": {
+        "module": "ssm/parameter",
+        "export": "SsmParameterPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c66511f6449c91d3ec397ddd960c2e1db8092251f2cd9f98c8dff77d54da5fe8"
+    },
+    {
+      "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ram-resourceshare.json",
+      "management": {
+        "module": "ram/resourceShare",
+        "export": "ResourceSharePolicy"
+      },
+      "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
+      "sha256": "6a2fac0be302a4b02354c49b8e279f91c1839d2e55d591abde4314a34bb1b404"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-eip.json",
@@ -1142,6 +1167,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-internetgateway.json",
+      "management": {
+        "module": "ec2/internetGateway",
+        "export": "InternetGatewayPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ce27f44a162586dddeb02a65d3bd97632042abb67bf2bd692d6d4a7b0a1efdde"
     },
@@ -1157,11 +1186,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-route.json",
+      "management": {
+        "module": "ec2/route",
+        "export": "RoutePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d20ad0ace3f56bd216511de685c9b67d52bd989094e7eb19ff5eb6ff6ffe3d89"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-routetable.json",
+      "management": {
+        "module": "ec2/routeTable",
+        "export": "RouteTablePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "7d832ee1aff1c2b791459a1e1064c846c8c013f0ebe31c20f8bef225b760786c"
     },
@@ -1182,11 +1219,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-subnet.json",
+      "management": {
+        "module": "ec2/subnet",
+        "export": "SubnetPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0a098354c0e16766e1639575a6f574ffe7b706c13e2b759db2aca10a6fc5d7d7"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-subnetroutetableassociation.json",
+      "management": {
+        "module": "ec2/subnetRouteTableAssociation",
+        "export": "SubnetRouteTableAssociationPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "5915cad081236bafdc5ad8181b7d2b8630e96b36c0a48b23bb777e7f363a35d1"
     },
@@ -1202,6 +1247,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-vpc.json",
+      "management": {
+        "module": "ec2/vpc",
+        "export": "VpcPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d7334fabc026b2b09246c50674282a09e89c31009a0da52282b96074d48a8b6a"
     },
@@ -1212,6 +1261,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-vpcgatewayattachment.json",
+      "management": {
+        "module": "ec2/vpcGatewayAttachment",
+        "export": "VpcGatewayAttachmentPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "760c9efa46f250671981f523f70cb85b9f40e883c2d2fb3569ae336b4556e8e5"
     },
@@ -1257,11 +1310,19 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-hostedzone.json",
+      "management": {
+        "module": "route53/hostedZone",
+        "export": "HostedZonePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "9b3df2fb63c541371928c3f17174317b56f02023737d3456f97aeb28d8a137c9"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-route53-recordset.json",
+      "management": {
+        "module": "route53/recordSet",
+        "export": "RecordSetPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "9a3e881c2e70560bc028a994377a8b6d78f9ea60c61df3bb86fc6d8e22ab81d5"
     },
@@ -1439,6 +1500,16 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::Route53::RecordSet": {
+      "relationships": {
+        "HostedZoneId": [
+          {
+            "cloudformationType": "AWS::Route53::HostedZone",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
     "AWS::AppSync::ApiKey": {
       "relationships": {
         "ApiId": [

@@ -50,7 +50,7 @@ Reuse the Effect Layer graph, native schema compilation, and AST emission. Verif
 
 ### Native AWS registrations
 
-The [management repair tracker](dev-attempts_aws-resource-management-repair.md#iam-and-http-management) owns the IAM Group policy and the policies needed for the HTTP workload. The [workload tracker](dev-attempts_aws-management-acceleration.md#tasks) owns the HTTP acceptance check. The [S3 Bucket tracker](dev-attempts_aws-s3.md#s3-bucket-verification) owns bucket management.
+The [management repair tracker](dev-attempts_aws-resource-management-repair.md#expand-aws-resource-coverage) owns the IAM Group policy and the policies needed for the HTTP workload. The [workload tracker](dev-attempts_aws-management-acceleration.md#tasks) describes what that workload must do after apply. The [S3 Bucket tracker](dev-attempts_aws-s3.md#s3-bucket-policy-rewrite) owns bucket management.
 
 - [ ] Restore the SQS Queue policy using the shared lifecycle. Verify that a stack can create the queue, update and clear declared attributes and tags at the saved identity, and confirm removal. The [SDK workflow](../tests/awsServiceResources.integration.test.ts) already exercises those queue operations directly.
 - [ ] Add the Lambda route helper after the explicit HTTP workload passes. The helper must create the same route, integration, and scoped invocation permission, and remove their owned configuration when the application removes the helper declaration.
@@ -70,7 +70,7 @@ The [management repair tracker](dev-attempts_aws-resource-management-repair.md#i
 
 - [ ] Add state machine `grantStartExecution` and `grantStartSyncExecution`. Each grant must authorize its named operation on the selected state machine. Synchronous execution applies to an Express workflow. Removing the grant must revoke access.
 
-- [ ] Register User and Instance Profile policies. Use the Group policy tracked in the [management repair tracker](dev-attempts_aws-resource-management-repair.md#iam-and-http-management) for group updates. Verify membership changes and role replacement in an instance profile without deleting unrelated principals. Follow the [secret handling contract](../docs/application/resource-lifecycle-tracker.md#secrets-across-runs) before managing login passwords, private keys, or access key secrets. Record separate recovery rules for federation providers and service-linked roles.
+- [ ] Register User and Instance Profile policies so a stack can change a user's group membership or replace the role in an instance profile while preserving unrelated principals. Use the [IAM Group policy work](dev-attempts_aws-resource-management-repair.md#expand-aws-resource-coverage) for group updates. Follow the [secret handling contract](../docs/application/resource-lifecycle-tracker.md#secrets-across-runs) for credentials and record separate recovery rules for federation providers and service-linked roles.
 
 ### Encryption and notification delivery
 

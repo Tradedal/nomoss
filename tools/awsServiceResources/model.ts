@@ -44,17 +44,19 @@ const memberName = Schema.String.check(
 );
 
 /**
- * The operationModulePathPattern expression identifies a service directory
- * and an exported resource definition. A path such as `iam/roleOperations`
- * selects the IAM client and the `roleOperations` export.
+ * The serviceModulePathPattern expression accepts a service directory and one
+ * module name without an extension. A policy module such as `ec2/routeTable`
+ * resolves under the AWS management directory.
  */
-const operationModulePathPattern = /^[A-Za-z]\w*\/[A-Za-z]\w*$/;
+const serviceModulePathPattern = /^[A-Za-z]\w*\/[A-Za-z]\w*$/;
 
 /**
  * The AwsResourceDeclarationsManifest schema selects one region's definitions
  * and the relationship source reviewed with them. A local relationship
  * override supplies the target definitions for a property when generation
- * needs a choice beyond the upstream metadata.
+ * needs a choice beyond the upstream metadata. A management binding gives
+ * the compiler the policy a saved resource can use after its declaration
+ * disappears.
  */
 export const AwsResourceDeclarationsManifest = Schema.Struct({
   region: Schema.NonEmptyString,
@@ -62,7 +64,15 @@ export const AwsResourceDeclarationsManifest = Schema.Struct({
     SpecificationFile.pipe(
       Schema.fieldsAssign({
         operations: Schema.optionalKey(
-          Schema.String.check(Schema.isPattern(operationModulePathPattern)),
+          Schema.String.check(Schema.isPattern(serviceModulePathPattern)),
+        ),
+        management: Schema.optionalKey(
+          Schema.Struct({
+            module: Schema.String.check(
+              Schema.isPattern(serviceModulePathPattern),
+            ),
+            export: memberName,
+          }),
         ),
         stateSecretOutputKeys: Schema.optionalKey(Schema.Array(memberName)),
         projectNestedProperties: Schema.optionalKey(
