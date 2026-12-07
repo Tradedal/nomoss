@@ -60,7 +60,152 @@ const requireIntegrationAccount = Effect.fn(
     expected,
     "Use the isolated Route 53 test account",
   );
+  return expected;
 });
+
+/**
+ * A stack taking over a hosted zone needs to preserve delegation and DNS
+ * records that were already in use before it recorded ownership.
+ * @see ../../../../docs/application/resource-operations.md
+ */
+it.live(
+  "Adopting a zone preserves its DNS, leaves an empty plan, and prevents a second stack from claiming it",
+  () =>
+    Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const state = yield* ResourceStateStore;
+      const route53 = yield* makeRoute53Client;
+      const random = yield* SecureRandom.SecureRandom;
+      const account = yield* requireIntegrationAccount();
+      const stackName = `nomoss-adopt-${yield* random.uuidV4()}`;
+      const Name = `${stackName}.test.`;
+      const bareId = Str.replace("/hostedzone/", "");
+      const waitForChange = Effect.fnUntraced(function* (Id: string) {
+        yield* route53.getChange({ Id: Str.replace("/change/", "")(Id) }).pipe(
+          Effect.repeat({
+            until: ({ ChangeInfo }) => ChangeInfo.Status === "INSYNC",
+            schedule: Schedule.spaced("1 second"),
+          }),
+          Effect.timeout("2 minutes"),
+        );
+      });
+
+      const { DelegationSet } = yield* route53.createReusableDelegationSet({
+        CallerReference: stackName,
+      });
+      const delegationSetId = yield* Effect.fromOption(
+        Option.fromUndefinedOr(DelegationSet.Id),
+      );
+      const setId = Str.replace("/delegationset/", "")(delegationSetId);
+      yield* Effect.addFinalizer(() =>
+        route53
+          .deleteReusableDelegationSet({ Id: setId })
+          .pipe(Effect.orDie, Effect.asVoid),
+      );
+
+      const existing = yield* route53.createHostedZone({
+        Name,
+        CallerReference: stackName,
+        DelegationSetId: setId,
+      });
+      const Id = bareId(existing.HostedZone.Id);
+      const existingRecord = {
+        Name: `_verification.${Name}`,
+        Type: "TXT" as const,
+        TTL: 60,
+        ResourceRecords: [{ Value: '"original"' }],
+      };
+      const changeRecord = Effect.fnUntraced(function* (
+        Action: "UPSERT" | "DELETE",
+      ) {
+        const { ChangeInfo } = yield* route53.changeResourceRecordSets({
+          HostedZoneId: Id,
+          ChangeBatch: {
+            Changes: [{ Action, ResourceRecordSet: existingRecord }],
+          },
+        });
+        yield* waitForChange(ChangeInfo.Id);
+      });
+      yield* Effect.addFinalizer(() =>
+        route53.deleteHostedZone({ Id }).pipe(
+          Effect.flatMap(({ ChangeInfo }) => waitForChange(ChangeInfo.Id)),
+          Effect.orDie,
+        ),
+      );
+      yield* waitForChange(existing.ChangeInfo.Id);
+      yield* changeRecord("UPSERT");
+      yield* Effect.addFinalizer(() =>
+        changeRecord("DELETE").pipe(Effect.orDie),
+      );
+      const externalTag = { Key: "Inventory", Value: "External" };
+      const tagTarget = { ResourceId: Id, ResourceType: "hostedzone" as const };
+      yield* route53.changeTagsForResource({
+        ...tagTarget,
+        AddTags: [externalTag],
+      });
+      const before = yield* route53.listResourceRecordSets({
+        HostedZoneId: Id,
+      });
+
+      const declare = (name: string, hostedZoneId = existing.HostedZone.Id) =>
+        stacks.Stack(
+          name,
+          Effect.gen(function* () {
+            const zone = yield* AWSHostedZone({
+              logicalId: "PublicZone",
+              props: { Name },
+            });
+            yield* stacks.requireAdoption(zone.key, {
+              account,
+              hostedZoneId,
+              delegationSetId,
+            });
+            return () => ({ Id: zone.Id, NameServers: zone.NameServers });
+          }),
+        );
+      const initial = yield* declare(stackName);
+      const applied = yield* stacks.apply(initial);
+      const review = yield* declare(stackName);
+      const plan = yield* stacks.planPrepared(review);
+      const saved = yield* state.readSavedStates(stackName);
+      const after = yield* route53.listResourceRecordSets({ HostedZoneId: Id });
+      const tags = yield* route53.listTagsForResource(tagTarget);
+
+      assert.strictEqual(applied.outputs.Id, Id);
+      assert.sameMembers(
+        [...applied.outputs.NameServers],
+        [...DelegationSet.NameServers],
+      );
+      assert.deepStrictEqual(
+        after.ResourceRecordSets,
+        before.ResourceRecordSets,
+      );
+      assert.deepInclude(tags.ResourceTagSet.Tags ?? [], externalTag);
+      assert.deepStrictEqual(
+        state.ownedResources(saved).map(({ outputs }) => outputs),
+        [applied.outputs],
+      );
+      assert.deepStrictEqual(plan.plan, {
+        createOrUpdate: [],
+        delete: [],
+        destroy: [],
+      });
+
+      const wrongSelection = yield* declare(stackName, "Z0123456789EXAMPLE");
+      const changed = yield* stacks
+        .planPrepared(wrongSelection)
+        .pipe(Effect.flip);
+      assert.include(changed.message, "Keep the saved adoption selection");
+
+      const other = yield* declare(`${stackName}-other`);
+      const conflict = yield* stacks.apply(other).pipe(Effect.flip);
+      assert.include(
+        conflict.message,
+        "already carries another Nomoss ownership claim",
+      );
+    }).pipe(Effect.scoped, Effect.provide(integrationLayer)),
+  360_000,
+);
 
 /**
  * The first apply supplies the hosted zone ID and name servers. The next

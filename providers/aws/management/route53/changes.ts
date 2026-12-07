@@ -26,7 +26,9 @@ export const changeId = Schema.NonEmptyString.pipe(
  *
  * @see ../../../../tools/awsServiceResources/sources/route-53.json (route53-hosted-zone-id-response-path)
  */
-export const bareRoute53Id = (path: "/hostedzone/" | "/change/") =>
+export const bareRoute53Id = (
+  path: "/hostedzone/" | "/change/" | "/delegationset/",
+) =>
   Match.type<string>().pipe(
     Match.when(Str.startsWith(path), Str.substring(path.length)),
     Match.orElse((id) => id),

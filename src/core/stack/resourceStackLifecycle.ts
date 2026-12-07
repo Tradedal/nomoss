@@ -71,6 +71,20 @@ export type ResourcePreparedStack = {
   readonly desired: ResourceDependencyGraph;
 };
 
+class ResourceAdoptionChanged extends Data.TaggedError(
+  "ResourceAdoptionChanged",
+)<{
+  readonly logicalId: string;
+}> {
+  override get message() {
+    return `Keep the saved adoption selection for "${this.logicalId}". Declare a different logical ID to adopt a different resource.`;
+  }
+}
+
+const sameAdoption = Schema.toEquivalence(
+  Schema.UndefinedOr(Schema.JsonObject),
+);
+
 export type ResourceApplyResult = {
   readonly stackName: string;
   readonly plan: ResourcePlan;
@@ -290,6 +304,7 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
                 action.node,
                 (requested) =>
                   matchesSchema(saved.node.schema)(requested.schema) &&
+                  sameAdoption(requested.adoption, saved.node.adoption) &&
                   model.propsEqual(requested, saved.node),
                 (requested) =>
                   new ResourceOperationInProgress({
@@ -481,47 +496,47 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           // The applyAction operation keeps the stack's recovery data available
           // to the provider. A retried create can reuse its physical name or
           // confirm the provider identity already saved for that generation.
-          const result = yield* policy
-            .execute(ResourceCommand.Apply({ decision }))
-            .pipe(
-              Effect.provideService(
-                ResourceCommandStackName,
-                Option.some(stackName),
+          const command = Match.value(decision).pipe(
+            Match.when(
+              { _tag: "Create", node: { adoption: Match.defined } },
+              ({ node }) =>
+                ResourceCommand.Adopt({ node, identity: node.adoption }),
+            ),
+            Match.orElse(() => ResourceCommand.Apply({ decision })),
+          );
+          const result = yield* policy.execute(command).pipe(
+            Effect.provideService(
+              ResourceCommandStackName,
+              Option.some(stackName),
+            ),
+            Effect.provideService(ResourceCommandCreation, creation),
+            Effect.interruptible,
+            Effect.tapErrorTag("ResourceCommandExecutionFailed", ({ cause }) =>
+              // The update operation can reject this attempt before any
+              // provider change. An earlier attempt may have made changes,
+              // so teardown needs its saved request even after a rejection.
+              // See refs/effect/packages/effect/src/Match.ts (instanceOf).
+              Match.value({
+                action: resolvedAction,
+                cause,
+                saved: Option.getOrUndefined(savedInstance),
+              }).pipe(
+                Match.when(
+                  {
+                    action: { _tag: "Update" },
+                    cause: Match.instanceOf(ResourceUpdateRejected),
+                    saved: { _tag: Match.is("Created", "Updated") },
+                  },
+                  ({ saved }) =>
+                    stateStore.rejectResourceUpdate(stackName, saved),
+                ),
+                Match.orElse(() =>
+                  stateStore.markResourceFailure(stackName, action.node, cause),
+                ),
               ),
-              Effect.provideService(ResourceCommandCreation, creation),
-              Effect.interruptible,
-              Effect.tapErrorTag(
-                "ResourceCommandExecutionFailed",
-                ({ cause }) =>
-                  // The update operation can reject this attempt before any
-                  // provider change. An earlier attempt may have made changes,
-                  // so teardown needs its saved request even after a rejection.
-                  // See refs/effect/packages/effect/src/Match.ts (instanceOf).
-                  Match.value({
-                    action: resolvedAction,
-                    cause,
-                    saved: Option.getOrUndefined(savedInstance),
-                  }).pipe(
-                    Match.when(
-                      {
-                        action: { _tag: "Update" },
-                        cause: Match.instanceOf(ResourceUpdateRejected),
-                        saved: { _tag: Match.is("Created", "Updated") },
-                      },
-                      ({ saved }) =>
-                        stateStore.rejectResourceUpdate(stackName, saved),
-                    ),
-                    Match.orElse(() =>
-                      stateStore.markResourceFailure(
-                        stackName,
-                        action.node,
-                        cause,
-                      ),
-                    ),
-                  ),
-              ),
-              Effect.when(Effect.succeed(Option.isNone(unchanged))),
-            );
+            ),
+            Effect.when(Effect.succeed(Option.isNone(unchanged))),
+          );
 
           const providerNode = yield* result.pipe(
             Option.map((result) =>
@@ -1101,6 +1116,24 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           ),
         );
 
+        yield* Effect.forEach(
+          state.resources,
+          (node) =>
+            Effect.fail(
+              new ResourceAdoptionChanged({ logicalId: node.key.logicalId }),
+            ).pipe(
+              Effect.when(
+                Effect.succeed(
+                  Option.exists(
+                    HashMap.get(declared, node.key.logicalId),
+                    (desired) => !sameAdoption(desired.adoption, node.adoption),
+                  ),
+                ),
+              ),
+            ),
+          { discard: true },
+        );
+
         const successors = Arr.filter(state.states, (instance) =>
           Option.exists(
             Arr.findFirst(
@@ -1253,6 +1286,10 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
 
           const observations = yield* Effect.forEach(managed, (node) =>
             policy.execute(ResourceCommand.Read({ node })).pipe(
+              Effect.provideService(
+                ResourceCommandStackName,
+                Option.some(prepared.stackName),
+              ),
               Effect.flatMap(
                 Match.type<ResourceCommandResult>().pipe(
                   Match.when(
