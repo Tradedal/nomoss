@@ -9,6 +9,7 @@ import {
   Record,
   Schema,
   String as Str,
+  Struct,
 } from "effect";
 import {
   type Project,
@@ -20,6 +21,7 @@ import { ResourceDeclarations } from "../../codegen/resourceDeclarations.js";
 import { ResourceSourceInvalid } from "../../codegen/resourceErrors.js";
 import type {
   OpenApiResourceCatalog,
+  ResourceOperations,
   ResourceOutputCatalog,
 } from "../../codegen/resourceSchemas.js";
 import { ResourceReadBinding } from "../../codegen/resourceSchemas.js";
@@ -40,6 +42,350 @@ import { StripeResourceClientEmitter } from "./stripeResourceClientEmitter.js";
 import { StripeResourceDeclarations } from "./stripeResourceDeclarations.js";
 
 const factory = ts.factory;
+const equivalentIdentityParameters = Schema.toEquivalence(
+  ResourceReadBinding.fields.parameters,
+);
+
+/**
+ * Generate an update policy only when the saved identity used for reads
+ * also supplies that operation's identity parameters. A different mapping
+ * needs an explicit policy before the stack can use the mutation.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Schema.ts (toEquivalence)
+ */
+const selectPolicyOperations = (bindings: ResourceOperations) => {
+  const update = Option.fromUndefinedOr(bindings.update).pipe(
+    Option.filter((binding) =>
+      equivalentIdentityParameters(
+        binding.parameters,
+        bindings.read.parameters,
+      ),
+    ),
+  );
+
+  return {
+    create: bindings.create,
+    read: bindings.read.operationId,
+    update,
+    remove: Option.fromUndefinedOr(bindings.remove),
+  };
+};
+
+type PolicyOperations = ReturnType<typeof selectPolicyOperations>;
+
+const operationReference = (operationId: string) =>
+  identifier(`${operationId}Operation`);
+
+const emitPolicyOperations = ({
+  create,
+  read,
+  update,
+  remove,
+}: PolicyOperations) =>
+  factory.createObjectLiteralExpression(
+    Arr.appendAll(
+      [
+        property("create", operationReference(create)),
+        property("read", operationReference(read)),
+      ],
+      Arr.getSomes([
+        Option.map(update, ({ operationId }) =>
+          property("update", operationReference(operationId)),
+        ),
+        Option.map(remove, ({ operationId }) =>
+          property("remove", operationReference(operationId)),
+        ),
+      ]),
+    ),
+    true,
+  );
+
+const emitPolicyRequest = ({ request, declaration }: ResourceOutputCatalog) => {
+  const requestConfiguration = Option.match(
+    Option.fromUndefinedOr(declaration),
+    {
+      onNone: (): Option.Option<
+        NonNullable<ResourceOutputCatalog["request"]>
+      > => Option.fromUndefinedOr(request),
+      onSome: ({ property: name }) =>
+        Option.some(Struct.assign(request ?? {}, { propertyPath: [name] })),
+    },
+  );
+
+  return Option.map(requestConfiguration, (configuration) =>
+    property("request", jsonExpression(configuration)),
+  );
+};
+
+/**
+ * A retirement hint can set fields such as `active: false`. Identity always
+ * comes from the saved object, so the hint's generated type excludes those
+ * parameters.
+ */
+const emitRemovalValues = (
+  module: SourceFile,
+  remove: PolicyOperations["remove"],
+  operations: ReadonlyArray<StripeOpenApiInvocation>,
+) =>
+  Option.flatMap(remove, (binding) =>
+    Option.fromUndefinedOr(binding.values).pipe(
+      Option.map((values) => ({ binding, values })),
+    ),
+  ).pipe(
+    Option.match({
+      onNone: () => factory.createObjectLiteralExpression(),
+      onSome: ({ binding, values }) => {
+        const { operationId, parameters } = binding;
+        const inputType = `${operationId}Input`;
+        const operation = Arr.findFirst(
+          operations,
+          ({ name }) => name === operationId,
+        );
+
+        module.addImportDeclarations(
+          operation.pipe(
+            Option.map(({ client }) => ({
+              moduleSpecifier: `./${client}.js`,
+              namedImports: [{ name: inputType, isTypeOnly: true }],
+            })),
+            Option.toArray,
+          ),
+        );
+
+        return factory.createSatisfiesExpression(
+          jsonExpression(values),
+          factory.createTypeReferenceNode("Omit", [
+            factory.createTypeReferenceNode(inputType),
+            factory.createUnionTypeNode(
+              Arr.map(Record.keys(parameters), (name) =>
+                factory.createLiteralTypeNode(literal(name)),
+              ),
+            ),
+          ]),
+        );
+      },
+    }),
+  );
+
+const emitStripePolicyDefinition = Effect.fnUntraced(function* (
+  module: SourceFile,
+  resource: ResourceOutputCatalog,
+  bindings: ResourceOperations,
+  operations: ReadonlyArray<StripeOpenApiInvocation>,
+) {
+  const selected = selectPolicyOperations(bindings);
+  const operationIds = Arr.appendAll(
+    [selected.create, selected.read],
+    Arr.getSomes([
+      Option.map(selected.remove, ({ operationId }) => operationId),
+      Option.map(selected.update, ({ operationId }) => operationId),
+    ]),
+  );
+
+  const clients = yield* Effect.forEach(operationIds, (operationId) =>
+    Effect.fromOption(
+      Arr.findFirst(operations, ({ name }) => name === operationId),
+      () =>
+        new ResourceSourceInvalid({
+          typeName: resource.typeName,
+          operationId,
+          message: `Stack execution requires a generated client for ${operationId}`,
+        }),
+    ),
+  );
+
+  const removalValues = emitRemovalValues(module, selected.remove, clients);
+  const [provider, , name] = Str.split(resource.typeName, "::");
+  const outputsSchema = `${provider}${name}OutputsSchema`;
+  const responseSchema = Option.fromUndefinedOr(resource.responseSchema).pipe(
+    Option.map(() => `${provider}${name}ResponseSchema`),
+  );
+  const propsSchema = Option.match(
+    Option.fromUndefinedOr(resource.declaration),
+    {
+      onNone: () => resource.propsSchema ?? `${provider}${name}PropsSchema`,
+      onSome: () => `${provider}${name}DeclarationPropsSchema`,
+    },
+  );
+
+  module.addImportDeclarations([
+    {
+      moduleSpecifier: `./resourceInputs/${propsSchema}.js`,
+      namedImports: [propsSchema],
+    },
+    {
+      moduleSpecifier: "./resourceOutputs.js",
+      namedImports: Arr.prepend(Option.toArray(responseSchema), outputsSchema),
+    },
+    {
+      moduleSpecifier: `./resourceBindings/${name}.js`,
+      namedImports: [
+        `bind${provider}${name}ReadInput`,
+        `project${provider}${name}Outputs`,
+      ],
+    },
+  ]);
+
+  const observedProperties = Option.match(
+    Option.fromUndefinedOr(resource.observedProperties),
+    {
+      onNone: () => jsonExpression([]),
+      onSome: () =>
+        access(
+          factory.createElementAccessExpression(
+            identifier("stripeResourceCatalog"),
+            literal(resource.typeName),
+          ),
+          "observedProperties",
+        ),
+    },
+  );
+  const inputOutputs = Record.getSomes(
+    Record.map(resource.outputs, ({ inputParameter }) =>
+      Option.fromUndefinedOr(inputParameter),
+    ),
+  );
+
+  const configuration = factory.createObjectLiteralExpression(
+    Arr.flatten([
+      [
+        property("propsSchema", identifier(propsSchema)),
+        property("outputsSchema", identifier(outputsSchema)),
+        property("identify", identifier(`bind${provider}${name}ReadInput`)),
+        property(
+          "projectOutputs",
+          identifier(`project${provider}${name}Outputs`),
+        ),
+        property("observedProperties", observedProperties),
+      ],
+      Arr.getSomes([
+        emitPolicyRequest(resource),
+        Option.map(responseSchema, (name) =>
+          property("responseSchema", identifier(name)),
+        ),
+        Option.liftPredicate(
+          inputOutputs,
+          Predicate.not(Record.isEmptyRecord),
+        ).pipe(
+          Option.map((outputs) =>
+            property("inputOutputs", jsonExpression(outputs)),
+          ),
+        ),
+      ]),
+      [
+        property("operations", emitPolicyOperations(selected)),
+        property("removalValues", removalValues),
+        property(
+          "deletedResponseMeansMissing",
+          jsonExpression(resource.deletedResponseMeansMissing ?? false),
+        ),
+      ],
+    ]),
+    true,
+  );
+
+  const definitionName = `stripe${name}ResourcePolicyDefinition`;
+  module.addVariableStatement({
+    leadingTrivia: (writer) => writer.blankLine(),
+    declarationKind: VariableDeclarationKind.Const,
+    declarations: [
+      {
+        name: definitionName,
+        initializer: print(
+          call(identifier("stripeResourcePolicyDefinition"), [configuration]),
+        ),
+      },
+    ],
+  });
+
+  return { definition: identifier(definitionName), clients };
+});
+
+const emitStripePolicyRegistration = (
+  module: SourceFile,
+  policies: ReadonlyArray<{
+    readonly definition: ts.Identifier;
+    readonly clients: ReadonlyArray<StripeOpenApiInvocation>;
+  }>,
+) =>
+  Arr.match(policies, {
+    onEmpty: () => Option.none(),
+    onNonEmpty: (definitions) => {
+      const clients = Arr.dedupeWith(
+        Arr.flatMap(definitions, (policy) => policy.clients),
+        (left: StripeOpenApiInvocation, right: StripeOpenApiInvocation) =>
+          left.name === right.name,
+      );
+
+      module.addImportDeclarations(
+        Arr.map(clients, ({ client, name }) => ({
+          moduleSpecifier: `./${client}.js`,
+          namedImports: [`${name}Operation`],
+        })),
+      );
+      module.addImportDeclaration({
+        moduleSpecifier: "../../management/resourcePolicy.js",
+        namedImports: [
+          "stripeResourcePolicyDefinition",
+          "stripeResourcePoliciesLayer",
+        ],
+      });
+
+      return Option.some(
+        call(identifier("stripeResourcePoliciesLayer"), [
+          factory.createArrayLiteralExpression(
+            Arr.map(definitions, ({ definition }) => definition),
+            true,
+          ),
+        ]),
+      );
+    },
+  });
+
+const emitCommandLayerExport = (
+  module: SourceFile,
+  registrations: ReadonlyArray<ts.Expression>,
+) => {
+  const layer = Arr.match(registrations, {
+    onEmpty: () => access(identifier("Layer"), "empty"),
+    onNonEmpty: (layers) =>
+      call(access(identifier("Layer"), "mergeAll"), layers),
+  });
+
+  module.addVariableStatement({
+    leadingTrivia: (writer) => writer.blankLine(),
+    isExported: true,
+    declarationKind: VariableDeclarationKind.Const,
+    docs: [
+      {
+        description: (writer) =>
+          writer
+            .newLine()
+            .writeLine(
+              "Keep this Layer in the application when removing a Stripe declaration.",
+            )
+            .writeLine(
+              "The stack needs the saved resource type's policy to finish removal.",
+            )
+            .writeLine(
+              "The policy is prepared when that type receives its first command.",
+            ),
+        tags: [
+          {
+            tagName: "see",
+            text: "../../../resourceCommandPolicyLayer.ts (registerResourceCommands)",
+          },
+        ],
+      },
+    ],
+    declarations: [
+      {
+        name: "stripeGeneratedResourceCommandLayer",
+        initializer: print(layer),
+      },
+    ],
+  });
+};
 
 /**
  * The StripeResourceBindingsEmitter service gives provider and local resources
@@ -393,6 +739,7 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
             );
 
             module.addVariableStatement({
+              leadingTrivia: (writer) => writer.blankLine(),
               declarationKind: VariableDeclarationKind.Const,
               declarations: [
                 {
@@ -428,13 +775,12 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
       });
 
       /**
-       * The emitResourceCommandLayer service method requires generated clients
-       * for creation, reads, and each selected mutation. Its Layer shares
-       * the application's StripeClient and ResourceModel with stack execution.
-       * Updates use the selected operation when it shares the saved identity
-       * mapping used by reads. The policy rejects changes that its update
-       * contract cannot represent. Other changes still need an explicit policy.
-       * Missing selected clients fail emission before publication.
+       * Publish the Layer with the operation clients generated from the same
+       * catalog. A selected operation without its client fails generation
+       * so a stack never receives an incomplete command registration.
+       *
+       * @see ../openapi-source.json (resourceHints)
+       * @see ../../../refs/effect/packages/effect/src/Layer.ts (mergeAll)
        */
       const emitResourceCommandLayer = Effect.fn(
         "StripeResourceBindingsEmitter.emitResourceCommandLayer",
@@ -448,260 +794,34 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
           moduleSpecifier: "effect",
           namedImports: ["Layer"],
         });
-        const executable = Arr.filter(
-          resources,
-          Predicate.and(
-            (resource: ResourceOutputCatalog) =>
-              resource.source.format === "OpenApi",
-            (resource) => Predicate.isNotUndefined(resource.operations),
+
+        const executable = Arr.flatMap(resources, (resource) =>
+          Option.fromUndefinedOr(resource.operations).pipe(
+            Option.filter(() => resource.source.format === "OpenApi"),
+            Option.map((bindings) => ({ resource, bindings })),
+            Option.toArray,
           ),
         );
 
-        const configurations = yield* Effect.forEach(executable, (resource) =>
-          Effect.gen(function* () {
-            const bindings = yield* Option.fromUndefinedOr(
-              resource.operations,
-            ).pipe(Effect.fromOption);
-            const remove = Option.fromUndefinedOr(bindings.remove);
-            const update = Option.fromUndefinedOr(bindings.update).pipe(
-              Option.filter((binding) =>
-                Schema.toEquivalence(ResourceReadBinding.fields.parameters)(
-                  binding.parameters,
-                  bindings.read.parameters,
-                ),
-              ),
-            );
-            const selected = yield* Effect.forEach(
-              Arr.appendAll(
-                [
-                  bindings.create,
-                  bindings.read.operationId,
-                  ...Option.toArray(
-                    Option.map(remove, (binding) => binding.operationId),
-                  ),
-                ],
-                Option.toArray(
-                  Option.map(update, (binding) => binding.operationId),
-                ),
-              ),
-              (name) =>
-                Arr.findFirst(
-                  operations,
-                  (operation) => operation.name === name,
-                ).pipe(
-                  Effect.fromOption,
-                  Effect.mapError(
-                    () =>
-                      new ResourceSourceInvalid({
-                        typeName: resource.typeName,
-                        operationId: name,
-                        message: `Stack execution requires a generated client for ${name}`,
-                      }),
-                  ),
-                ),
-            );
-            const [provider, , name] = Str.split(resource.typeName, "::");
+        const usesReadCatalog = Arr.some(executable, ({ resource }) =>
+          Predicate.isNotUndefined(resource.observedProperties),
+        );
+        module.addImportDeclarations(
+          Match.value(usesReadCatalog).pipe(
+            Match.when(true, () => [
+              {
+                moduleSpecifier: "./resourceCatalog.js",
+                namedImports: ["stripeResourceCatalog"],
+              },
+            ]),
+            Match.orElse(() => []),
+          ),
+        );
 
-            // Fixed removal values must satisfy the selected operation's input
-            // type. Saved outputs supply the identity separately, so those
-            // parameters are omitted from the type applied to fixed values.
-            const fixedRemoval = remove.pipe(
-              Option.flatMap((binding) =>
-                Option.fromUndefinedOr(binding.values).pipe(
-                  Option.map((values) => ({ ...binding, values })),
-                ),
-              ),
-            );
-            const removalInput = fixedRemoval.pipe(
-              Option.flatMap((binding) =>
-                Arr.findFirst(
-                  selected,
-                  (operation) => operation.name === binding.operationId,
-                ),
-              ),
-            );
-
-            module.addImportDeclarations(
-              removalInput.pipe(
-                Option.map((operation) => ({
-                  moduleSpecifier: `./${operation.client}.js`,
-                  namedImports: [
-                    { name: `${operation.name}Input`, isTypeOnly: true },
-                  ],
-                })),
-                Option.toArray,
-              ),
-            );
-
-            const propsSchema = Option.match(
-              Option.fromUndefinedOr(resource.declaration),
-              {
-                onNone: () =>
-                  resource.propsSchema ?? `${provider}${name}PropsSchema`,
-                onSome: () => `${provider}${name}DeclarationPropsSchema`,
-              },
-            );
-            const layerName = `stripe${name}ResourceCommandMetadataLayer`;
-            module.addImportDeclarations([
-              {
-                moduleSpecifier: `./resourceInputs/${propsSchema}.js`,
-                namedImports: [propsSchema],
-              },
-              {
-                moduleSpecifier: "./resourceOutputs.js",
-                namedImports: [
-                  `${provider}${name}OutputsSchema`,
-                  ...Option.toArray(
-                    Option.fromUndefinedOr(resource.responseSchema).pipe(
-                      Option.map(() => `${provider}${name}ResponseSchema`),
-                    ),
-                  ),
-                ],
-              },
-              {
-                moduleSpecifier: `./resourceBindings/${name}.js`,
-                namedImports: [
-                  `bind${provider}${name}ReadInput`,
-                  `project${provider}${name}Outputs`,
-                ],
-              },
-            ]);
-            const inputOutputs = Record.getSomes(
-              Record.map(resource.outputs, (output) =>
-                Option.fromUndefinedOr(output.inputParameter),
-              ),
-            );
-            const configuration = factory.createObjectLiteralExpression(
-              [
-                property("propsSchema", identifier(propsSchema)),
-                property(
-                  "outputsSchema",
-                  identifier(`${provider}${name}OutputsSchema`),
-                ),
-                property(
-                  "identify",
-                  identifier(`bind${provider}${name}ReadInput`),
-                ),
-                property(
-                  "projectOutputs",
-                  identifier(`project${provider}${name}Outputs`),
-                ),
-                ...Option.toArray(
-                  Option.fromUndefinedOr(
-                    resource.request ?? resource.declaration,
-                  ).pipe(
-                    Option.map(() =>
-                      property(
-                        "request",
-                        jsonExpression({
-                          ...resource.request,
-                          ...Option.match(
-                            Option.fromUndefinedOr(resource.declaration),
-                            {
-                              onNone: () => ({}),
-                              onSome: (declaration) => ({
-                                propertyPath: [declaration.property],
-                              }),
-                            },
-                          ),
-                        }),
-                      ),
-                    ),
-                  ),
-                ),
-                ...Option.toArray(
-                  Option.fromUndefinedOr(resource.responseSchema).pipe(
-                    Option.map(() =>
-                      property(
-                        "responseSchema",
-                        identifier(`${provider}${name}ResponseSchema`),
-                      ),
-                    ),
-                  ),
-                ),
-                ...Match.value(inputOutputs).pipe(
-                  Match.when(Record.isEmptyRecord, () => []),
-                  Match.orElse((outputs) => [
-                    property("inputOutputs", jsonExpression(outputs)),
-                  ]),
-                ),
-                property(
-                  "operations",
-                  factory.createObjectLiteralExpression(
-                    [
-                      property(
-                        "create",
-                        identifier(`${bindings.create}Operation`),
-                      ),
-                      property(
-                        "read",
-                        identifier(`${bindings.read.operationId}Operation`),
-                      ),
-                      ...Option.toArray(
-                        Option.map(update, (binding) =>
-                          property(
-                            "update",
-                            identifier(`${binding.operationId}Operation`),
-                          ),
-                        ),
-                      ),
-                      ...Option.toArray(
-                        Option.map(remove, (binding) =>
-                          property(
-                            "remove",
-                            identifier(`${binding.operationId}Operation`),
-                          ),
-                        ),
-                      ),
-                    ],
-                    true,
-                  ),
-                ),
-                property(
-                  "removalValues",
-                  Option.match(fixedRemoval, {
-                    onNone: () => factory.createObjectLiteralExpression(),
-                    onSome: (binding) =>
-                      factory.createSatisfiesExpression(
-                        jsonExpression(binding.values),
-                        factory.createTypeReferenceNode("Omit", [
-                          factory.createTypeReferenceNode(
-                            `${binding.operationId}Input`,
-                          ),
-                          factory.createUnionTypeNode(
-                            Arr.map(Record.keys(binding.parameters), (name) =>
-                              factory.createLiteralTypeNode(
-                                factory.createStringLiteral(name),
-                              ),
-                            ),
-                          ),
-                        ]),
-                      ),
-                  }),
-                ),
-                property(
-                  "deletedResponseMeansMissing",
-                  jsonExpression(resource.deletedResponseMeansMissing ?? false),
-                ),
-              ],
-              true,
-            );
-            module.addVariableStatement({
-              declarationKind: VariableDeclarationKind.Const,
-              declarations: [
-                {
-                  name: layerName,
-                  initializer: print(
-                    call(identifier("stripeResourcePolicyRegistration"), [
-                      configuration,
-                    ]),
-                  ),
-                },
-              ],
-            });
-            const registration: ts.Identifier = identifier(layerName);
-            return { registration, operations: selected };
-          }),
+        const policies = yield* Effect.forEach(
+          executable,
+          ({ resource, bindings }) =>
+            emitStripePolicyDefinition(module, resource, bindings, operations),
         );
 
         const fileRegistrations = yield* emitFileCommandRegistrations(
@@ -709,72 +829,17 @@ export class StripeResourceBindingsEmitter extends Context.Service<StripeResourc
           resources,
         );
 
-        const registrations = Arr.appendAll(
-          Arr.map(
-            configurations,
-            (configuration) => configuration.registration,
-          ),
-          fileRegistrations,
+        const stripeRegistration = emitStripePolicyRegistration(
+          module,
+          policies,
         );
-        const selectedOperations = Arr.dedupeWith(
-          Arr.flatMap(
-            configurations,
-            (configuration) => configuration.operations,
-          ),
-          (left: StripeOpenApiInvocation, right: StripeOpenApiInvocation) =>
-            left.name === right.name,
-        );
-        module.addImportDeclarations(
-          Arr.map(selectedOperations, (operation) => ({
-            moduleSpecifier: `./${operation.client}.js`,
-            namedImports: [`${operation.name}Operation`],
-          })),
-        );
-
-        module.addImportDeclarations(
-          Option.some({
-            moduleSpecifier: "../../management/resourcePolicy.js",
-            namedImports: ["stripeResourcePolicyRegistration"],
-          }).pipe(
-            Option.filter(() => configurations.length > 0),
-            Option.toArray,
-          ),
-        );
-        const layer = Match.value(registrations.length).pipe(
-          Match.when(0, () => access(identifier("Layer"), "empty")),
-          Match.orElse(() =>
-            call(access(identifier("Layer"), "mergeAll"), registrations),
-          ),
-        );
-        module.addVariableStatement({
-          isExported: true,
-          declarationKind: VariableDeclarationKind.Const,
-          docs: [
-            {
-              description: (writer) =>
-                writer
-                  .newLine()
-                  .writeLine(
-                    "The stripeGeneratedResourceCommandLayer Layer lets stack commands find",
-                  )
-                  .writeLine(
-                    "the execution policy for each generated resource's saved identity.",
-                  )
-                  .writeLine(
-                    "Provider commands require StripeClient; file commands require the",
-                  )
-                  .writeLine(
-                    "application filesystem. Compose these registrations in the shared stack graph.",
-                  ),
-            },
-          ],
-          declarations: [
-            {
-              name: "stripeGeneratedResourceCommandLayer",
-              initializer: print(layer),
-            },
-          ],
+        const registrations = Option.match(stripeRegistration, {
+          onNone: () => fileRegistrations,
+          onSome: (stripe) => Arr.prepend(fileRegistrations, stripe),
         });
+
+        emitCommandLayerExport(module, registrations);
+
         const generated: SourceFile = module;
         return generated;
       });

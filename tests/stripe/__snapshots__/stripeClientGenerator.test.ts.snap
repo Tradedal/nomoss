@@ -249,6 +249,14 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "secret",
+                "owner",
+                "mode",
+                "settings",
+                "members"
+            ],
             "declaration": {
                 "property": "configuration",
                 "properties": {
@@ -345,6 +353,7 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
             ]
         }
     };
+
 export const stripeUnresolvedResources = [
         {
             "operationId": "CreateThing",
@@ -361,18 +370,20 @@ export const stripeUnresolvedResources = [
     ];
 ",
   "/resourceCommands.ts": "import { Layer } from "effect";
+import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingDeclarationPropsSchema } from "./resourceInputs/ExampleThingDeclarationPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
 import { CreateThingOperation } from "./things.js";
 import { ReadThingOperation } from "./things.js";
-import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
 
-const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingDeclarationPropsSchema,
         outputsSchema: ExampleThingOutputsSchema,
         identify: bindExampleThingReadInput,
         projectOutputs: projectExampleThingOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Thing"].observedProperties,
         request: {
             "propertyPath": [
                 "configuration"
@@ -385,14 +396,17 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
         removalValues: {},
         deletedResponseMeansMissing: false
     });
+
 /**
- * The stripeGeneratedResourceCommandLayer Layer lets stack commands find
- * the execution policy for each generated resource's saved identity.
- * Provider commands require StripeClient; file commands require the
- * application filesystem. Compose these registrations in the shared stack graph.
+ * Keep this Layer in the application when removing a Stripe declaration.
+ * The stack needs the saved resource type's policy to finish removal.
+ * The policy is prepared when that type receives its first command.
  *
+ * @see ../../../resourceCommandPolicyLayer.ts (registerResourceCommands)
  */
-export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
+export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResourcePoliciesLayer([
+        stripeThingResourcePolicyDefinition
+    ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema, Record, Predicate } from "effect";
 import type { ResourceKey } from "nomoss/core/resource/model";
@@ -937,6 +951,14 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "secret",
+                "owner",
+                "mode",
+                "settings",
+                "members"
+            ],
             "outputs": {
                 "ThingId": {
                     "schema": {
@@ -1072,6 +1094,7 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
             }
         }
     };
+
 export const stripeUnresolvedResources = [
         {
             "operationId": "CreateThing",
@@ -1088,6 +1111,7 @@ export const stripeUnresolvedResources = [
     ];
 ",
   "/resourceCommands.ts": "import { Layer } from "effect";
+import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
@@ -1097,13 +1121,14 @@ import { ExampleCatalogExportOutputsSchema } from "./resourceOutputs.js";
 import { jsonFileResourcePolicyRegistration } from "nomoss/providers/file";
 import { CreateThingOperation } from "./things.js";
 import { ReadThingOperation } from "./things.js";
-import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
 
-const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
         outputsSchema: ExampleThingOutputsSchema,
         identify: bindExampleThingReadInput,
         projectOutputs: projectExampleThingOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Thing"].observedProperties,
         operations: {
             create: CreateThingOperation,
             read: ReadThingOperation
@@ -1111,6 +1136,7 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
         removalValues: {},
         deletedResponseMeansMissing: false
     });
+
 const stripeCatalogExportResourceCommandMetadataLayer = jsonFileResourcePolicyRegistration({
         propsSchema: ExampleCatalogExportPropsSchema,
         documentSchema: ExampleCatalogExportDocumentSchema,
@@ -1120,14 +1146,17 @@ const stripeCatalogExportResourceCommandMetadataLayer = jsonFileResourcePolicyRe
             "pathOutput": "OutputPath"
         }
     });
+
 /**
- * The stripeGeneratedResourceCommandLayer Layer lets stack commands find
- * the execution policy for each generated resource's saved identity.
- * Provider commands require StripeClient; file commands require the
- * application filesystem. Compose these registrations in the shared stack graph.
+ * Keep this Layer in the application when removing a Stripe declaration.
+ * The stack needs the saved resource type's policy to finish removal.
+ * The policy is prepared when that type receives its first command.
  *
+ * @see ../../../resourceCommandPolicyLayer.ts (registerResourceCommands)
  */
-export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer, stripeCatalogExportResourceCommandMetadataLayer);
+export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResourcePoliciesLayer([
+        stripeThingResourcePolicyDefinition
+    ]), stripeCatalogExportResourceCommandMetadataLayer);
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
 import type { ResourceKey } from "nomoss/core/resource/model";
@@ -1705,6 +1734,14 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "secret",
+                "owner",
+                "mode",
+                "settings",
+                "members"
+            ],
             "outputs": {
                 "ThingId": {
                     "schema": {
@@ -1789,6 +1826,7 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
             ]
         }
     };
+
 export const stripeUnresolvedResources = [
         {
             "operationId": "CreateThing",
@@ -1801,19 +1839,21 @@ export const stripeUnresolvedResources = [
     ];
 ",
   "/resourceCommands.ts": "import { Layer } from "effect";
+import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
 import { CreateThingOperation } from "./things.js";
 import { ReadThingOperation } from "./things.js";
 import { RemoveThingOperation } from "./things.js";
-import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
 
-const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
         outputsSchema: ExampleThingOutputsSchema,
         identify: bindExampleThingReadInput,
         projectOutputs: projectExampleThingOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Thing"].observedProperties,
         operations: {
             create: CreateThingOperation,
             read: ReadThingOperation,
@@ -1822,14 +1862,17 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
         removalValues: {},
         deletedResponseMeansMissing: false
     });
+
 /**
- * The stripeGeneratedResourceCommandLayer Layer lets stack commands find
- * the execution policy for each generated resource's saved identity.
- * Provider commands require StripeClient; file commands require the
- * application filesystem. Compose these registrations in the shared stack graph.
+ * Keep this Layer in the application when removing a Stripe declaration.
+ * The stack needs the saved resource type's policy to finish removal.
+ * The policy is prepared when that type receives its first command.
  *
+ * @see ../../../resourceCommandPolicyLayer.ts (registerResourceCommands)
  */
-export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
+export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResourcePoliciesLayer([
+        stripeThingResourcePolicyDefinition
+    ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
 import type { ResourceKey } from "nomoss/core/resource/model";
@@ -3379,6 +3422,9 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id"
+            ],
             "outputs": {
                 "OwnerId": {
                     "schema": {
@@ -3470,6 +3516,10 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "object"
+            ],
             "responseSchema": "#/components/schemas/thing",
             "outputs": {
                 "ThingId": {
@@ -3561,6 +3611,10 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "object"
+            ],
             "responseSchema": "#/components/schemas/other_thing",
             "outputs": {
                 "OtherThingId": {
@@ -3648,6 +3702,10 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "source"
+            ],
             "outputs": {
                 "DependentId": {
                     "schema": {
@@ -3694,6 +3752,7 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
             ]
         }
     };
+
 export const stripeUnresolvedResources = [
         {
             "operationId": "CreateOwner",
@@ -3714,6 +3773,7 @@ export const stripeUnresolvedResources = [
     ];
 ",
   "/resourceCommands.ts": "import { Layer } from "effect";
+import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleOwnerPropsSchema } from "./resourceInputs/ExampleOwnerPropsSchema.js";
 import { ExampleOwnerOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleOwnerReadInput, projectExampleOwnerOutputs } from "./resourceBindings/Owner.js";
@@ -3735,13 +3795,14 @@ import { RemoveThingOperation } from "./ownersThings.js";
 import { CreateDependentOperation } from "./dependents.js";
 import { ReadDependentOperation } from "./dependents.js";
 import { RemoveDependentOperation } from "./dependents.js";
-import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
 
-const stripeOwnerResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+const stripeOwnerResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleOwnerPropsSchema,
         outputsSchema: ExampleOwnerOutputsSchema,
         identify: bindExampleOwnerReadInput,
         projectOutputs: projectExampleOwnerOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Owner"].observedProperties,
         operations: {
             create: CreateOwnerOperation,
             read: ReadOwnerOperation,
@@ -3750,11 +3811,13 @@ const stripeOwnerResourceCommandMetadataLayer = stripeResourcePolicyRegistration
         removalValues: {},
         deletedResponseMeansMissing: false
     });
-const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+
+const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
         outputsSchema: ExampleThingOutputsSchema,
         identify: bindExampleThingReadInput,
         projectOutputs: projectExampleThingOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Thing"].observedProperties,
         responseSchema: ExampleThingResponseSchema,
         inputOutputs: {
             "ParentId": "parent_id"
@@ -3767,11 +3830,13 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
         removalValues: {},
         deletedResponseMeansMissing: false
     });
-const stripeOtherThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+
+const stripeOtherThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleOtherThingPropsSchema,
         outputsSchema: ExampleOtherThingOutputsSchema,
         identify: bindExampleOtherThingReadInput,
         projectOutputs: projectExampleOtherThingOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::OtherThing"].observedProperties,
         responseSchema: ExampleOtherThingResponseSchema,
         inputOutputs: {
             "ParentId": "parent_id"
@@ -3784,11 +3849,13 @@ const stripeOtherThingResourceCommandMetadataLayer = stripeResourcePolicyRegistr
         removalValues: {},
         deletedResponseMeansMissing: false
     });
-const stripeDependentResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+
+const stripeDependentResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleDependentPropsSchema,
         outputsSchema: ExampleDependentOutputsSchema,
         identify: bindExampleDependentReadInput,
         projectOutputs: projectExampleDependentOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Dependent"].observedProperties,
         operations: {
             create: CreateDependentOperation,
             read: ReadDependentOperation,
@@ -3797,14 +3864,20 @@ const stripeDependentResourceCommandMetadataLayer = stripeResourcePolicyRegistra
         removalValues: {},
         deletedResponseMeansMissing: false
     });
+
 /**
- * The stripeGeneratedResourceCommandLayer Layer lets stack commands find
- * the execution policy for each generated resource's saved identity.
- * Provider commands require StripeClient; file commands require the
- * application filesystem. Compose these registrations in the shared stack graph.
+ * Keep this Layer in the application when removing a Stripe declaration.
+ * The stack needs the saved resource type's policy to finish removal.
+ * The policy is prepared when that type receives its first command.
  *
+ * @see ../../../resourceCommandPolicyLayer.ts (registerResourceCommands)
  */
-export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeOwnerResourceCommandMetadataLayer, stripeThingResourceCommandMetadataLayer, stripeOtherThingResourceCommandMetadataLayer, stripeDependentResourceCommandMetadataLayer);
+export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResourcePoliciesLayer([
+        stripeOwnerResourcePolicyDefinition,
+        stripeThingResourcePolicyDefinition,
+        stripeOtherThingResourcePolicyDefinition,
+        stripeDependentResourcePolicyDefinition
+    ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
 import type { ResourceKey } from "nomoss/core/resource/model";
@@ -4419,6 +4492,14 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "secret",
+                "owner",
+                "mode",
+                "settings",
+                "members"
+            ],
             "outputs": {
                 "ThingId": {
                     "schema": {
@@ -4507,6 +4588,7 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
             ]
         }
     };
+
 export const stripeUnresolvedResources = [
         {
             "operationId": "CreateThing",
@@ -4523,18 +4605,20 @@ export const stripeUnresolvedResources = [
     ];
 ",
   "/resourceCommands.ts": "import { Layer } from "effect";
+import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
 import { CreateThingOperation } from "./things.js";
 import { ReadThingOperation } from "./things.js";
-import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
 
-const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
         outputsSchema: ExampleThingOutputsSchema,
         identify: bindExampleThingReadInput,
         projectOutputs: projectExampleThingOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Thing"].observedProperties,
         operations: {
             create: CreateThingOperation,
             read: ReadThingOperation
@@ -4542,14 +4626,17 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
         removalValues: {},
         deletedResponseMeansMissing: false
     });
+
 /**
- * The stripeGeneratedResourceCommandLayer Layer lets stack commands find
- * the execution policy for each generated resource's saved identity.
- * Provider commands require StripeClient; file commands require the
- * application filesystem. Compose these registrations in the shared stack graph.
+ * Keep this Layer in the application when removing a Stripe declaration.
+ * The stack needs the saved resource type's policy to finish removal.
+ * The policy is prepared when that type receives its first command.
  *
+ * @see ../../../resourceCommandPolicyLayer.ts (registerResourceCommands)
  */
-export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
+export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResourcePoliciesLayer([
+        stripeThingResourcePolicyDefinition
+    ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
 import type { ResourceKey } from "nomoss/core/resource/model";
@@ -4992,6 +5079,14 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "secret",
+                "owner",
+                "mode",
+                "settings",
+                "members"
+            ],
             "outputs": {
                 "ThingId": {
                     "schema": {
@@ -5080,6 +5175,7 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
             ]
         }
     };
+
 export const stripeUnresolvedResources = [
         {
             "operationId": "CreateThing",
@@ -5096,18 +5192,20 @@ export const stripeUnresolvedResources = [
     ];
 ",
   "/resourceCommands.ts": "import { Layer } from "effect";
+import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
 import { CreateThingOperation } from "./things.js";
 import { ReadThingOperation } from "./things.js";
-import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
 
-const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
         outputsSchema: ExampleThingOutputsSchema,
         identify: bindExampleThingReadInput,
         projectOutputs: projectExampleThingOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Thing"].observedProperties,
         operations: {
             create: CreateThingOperation,
             read: ReadThingOperation
@@ -5115,14 +5213,17 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
         removalValues: {},
         deletedResponseMeansMissing: false
     });
+
 /**
- * The stripeGeneratedResourceCommandLayer Layer lets stack commands find
- * the execution policy for each generated resource's saved identity.
- * Provider commands require StripeClient; file commands require the
- * application filesystem. Compose these registrations in the shared stack graph.
+ * Keep this Layer in the application when removing a Stripe declaration.
+ * The stack needs the saved resource type's policy to finish removal.
+ * The policy is prepared when that type receives its first command.
  *
+ * @see ../../../resourceCommandPolicyLayer.ts (registerResourceCommands)
  */
-export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
+export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResourcePoliciesLayer([
+        stripeThingResourcePolicyDefinition
+    ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
 import type { ResourceKey } from "nomoss/core/resource/model";
@@ -5628,6 +5729,14 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
                     }
                 }
             },
+            "observedProperties": [
+                "id",
+                "secret",
+                "owner",
+                "mode",
+                "settings",
+                "members"
+            ],
             "outputs": {
                 "ThingId": {
                     "schema": {
@@ -5712,6 +5821,7 @@ export function createExampleThingDeclaration<Props>(key: ResourceKey, props: Pr
             ]
         }
     };
+
 export const stripeUnresolvedResources = [
         {
             "operationId": "CreateThing",
@@ -5724,19 +5834,21 @@ export const stripeUnresolvedResources = [
     ];
 ",
   "/resourceCommands.ts": "import { Layer } from "effect";
+import { stripeResourceCatalog } from "./resourceCatalog.js";
 import { ExampleThingPropsSchema } from "./resourceInputs/ExampleThingPropsSchema.js";
 import { ExampleThingOutputsSchema } from "./resourceOutputs.js";
 import { bindExampleThingReadInput, projectExampleThingOutputs } from "./resourceBindings/Thing.js";
 import { CreateThingOperation } from "./things.js";
 import { ReadThingOperation } from "./things.js";
 import { UpdateThingOperation } from "./things.js";
-import { stripeResourcePolicyRegistration } from "../../management/resourcePolicy.js";
+import { stripeResourcePolicyDefinition, stripeResourcePoliciesLayer } from "../../management/resourcePolicy.js";
 
-const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration({
+const stripeThingResourcePolicyDefinition = stripeResourcePolicyDefinition({
         propsSchema: ExampleThingPropsSchema,
         outputsSchema: ExampleThingOutputsSchema,
         identify: bindExampleThingReadInput,
         projectOutputs: projectExampleThingOutputs,
+        observedProperties: stripeResourceCatalog["Example::Core::Thing"].observedProperties,
         operations: {
             create: CreateThingOperation,
             read: ReadThingOperation,
@@ -5745,14 +5857,17 @@ const stripeThingResourceCommandMetadataLayer = stripeResourcePolicyRegistration
         removalValues: {},
         deletedResponseMeansMissing: false
     });
+
 /**
- * The stripeGeneratedResourceCommandLayer Layer lets stack commands find
- * the execution policy for each generated resource's saved identity.
- * Provider commands require StripeClient; file commands require the
- * application filesystem. Compose these registrations in the shared stack graph.
+ * Keep this Layer in the application when removing a Stripe declaration.
+ * The stack needs the saved resource type's policy to finish removal.
+ * The policy is prepared when that type receives its first command.
  *
+ * @see ../../../resourceCommandPolicyLayer.ts (registerResourceCommands)
  */
-export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeThingResourceCommandMetadataLayer);
+export const stripeGeneratedResourceCommandLayer = (Layer.mergeAll)(stripeResourcePoliciesLayer([
+        stripeThingResourcePolicyDefinition
+    ]));
 ",
   "/resourceDeclarations.ts": "import { Effect, Schema } from "effect";
 import type { ResourceKey } from "nomoss/core/resource/model";

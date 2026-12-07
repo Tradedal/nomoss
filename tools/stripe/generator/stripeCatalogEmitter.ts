@@ -118,6 +118,7 @@ export class StripeCatalogEmitter extends Context.Service<StripeCatalogEmitter>(
         );
 
         module.addVariableStatement({
+          leadingTrivia: (writer) => writer.blankLine(),
           isExported: true,
           declarationKind: VariableDeclarationKind.Const,
           declarations: [

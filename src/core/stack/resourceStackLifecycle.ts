@@ -30,6 +30,7 @@ import {
   type ResourceNode,
   type ResourceOperation,
   type ResourcePlan,
+  type ResourceSchemaAnnotation,
   resourceGeneration,
   resourceInstanceKey,
 } from "../resource/model.js";
@@ -49,6 +50,7 @@ import {
   resourceOutputResolverLayer,
 } from "../resource/resourceOutputResolver.js";
 import {
+  type ResourceCreateAttempt,
   type ResourceState,
   ResourceStateSchema,
   type ResourceStateSnapshot,
@@ -147,7 +149,7 @@ export class ResourceOperationInProgress extends Data.TaggedError(
       Match.when(
         "Create",
         () =>
-          `${resource} has an unfinished creation. Retry apply with the original values or remove the resource.`,
+          `${resource} has an unfinished creation. Retry apply with the original values to recover it.`,
       ),
       Match.when(
         "Update",
@@ -203,6 +205,64 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
       );
 
       /**
+       * Reusing a logical ID for a different resource type leaves the old
+       * resource available for removal. A create retry may use the saved
+       * record only when the declaration still selects the same commands.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Predicate.ts (Struct)
+       */
+      const matchesSchema = (saved: ResourceSchemaAnnotation) =>
+        Predicate.Struct({
+          provider: Equal.equals(saved.provider),
+          service: Equal.equals(saved.service),
+          resource: Equal.equals(saved.resource),
+          operation: Equal.equals(saved.operation),
+        });
+
+      /**
+       * A create request can reach the provider before Nomoss saves the
+       * identity needed for removal. While that outcome is uncertain,
+       * planning rejects teardown or an apply that drops the declaration
+       * or changes its type. A retry needs the original declaration to
+       * recover the resource before removal can address it.
+       *
+       * @see ../state/resourceState.ts (ResourceCreateAttemptSchema)
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (transposeOption)
+       */
+      const checkPendingCreations = Effect.fnUntraced(function* (
+        states: ReadonlyArray<ResourceState>,
+        declared: (node: ResourceNode) => boolean,
+      ) {
+        const awaitingIdentity = Match.type<ResourceState>().pipe(
+          Match.when(
+            { _tag: "Creating", attempt: Match.defined },
+            ({ submitted, node }) =>
+              Option.liftPredicate(node, () =>
+                Predicate.isUndefined(submitted),
+              ),
+          ),
+          Match.orElse(() => Option.none()),
+        );
+
+        const undeclaredAttempt = Arr.findFirst(states, (state) =>
+          awaitingIdentity(state).pipe(Option.filter(Predicate.not(declared))),
+        );
+
+        yield* undeclaredAttempt.pipe(
+          Option.map((node) =>
+            Effect.fail(
+              new ResourceOperationInProgress({
+                logicalId: node.key.logicalId,
+                operation: "Create",
+              }),
+            ),
+          ),
+          Effect.transposeOption,
+          Effect.asVoid,
+        );
+      });
+
+      /**
        * The validateResourceOperation method checks resolved inputs before
        * the stack records a new action. A submitted creation or unfinished
        * update can resume with its saved request. Removal can use that
@@ -220,11 +280,17 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
               action: { _tag: "Create" },
               saved: { _tag: "Creating", submitted: true },
             },
+            {
+              action: { _tag: "Create" },
+              saved: { _tag: "Creating", attempt: Match.defined },
+            },
             { action: { _tag: "Update" }, saved: { _tag: "Updating" } },
             ({ action, saved }) =>
               Result.liftPredicate(
                 action.node,
-                (requested) => model.propsEqual(requested, saved.node),
+                (requested) =>
+                  matchesSchema(saved.node.schema)(requested.schema) &&
+                  model.propsEqual(requested, saved.node),
                 (requested) =>
                   new ResourceOperationInProgress({
                     logicalId: requested.key.logicalId,
@@ -362,8 +428,27 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             Match.orElse(() => Option.none()),
           );
 
+          const attempt = Match.value(started).pipe(
+            Match.tag("Creating", ({ attempt }) =>
+              Option.fromUndefinedOr(attempt),
+            ),
+            Match.orElse(() => Option.none()),
+          );
+          const canSubmit = Match.value(started).pipe(
+            Match.when({ _tag: "Creating", unsubmitted: true }, () => true),
+            Match.orElse(() => false),
+          );
+
           const creation = Option.some({
             submitted,
+            attempt,
+            canSubmit,
+            recordAttempt: (attempt: ResourceCreateAttempt) =>
+              stateStore.recordResourceCreateAttempt(
+                stackName,
+                resolvedAction.node,
+                attempt,
+              ),
             record: (node: ResourceNode) =>
               stateStore.recordResourceCreation(stackName, node),
             reject: () =>
@@ -872,6 +957,8 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
         function* (prepared: ResourcePreparedStack) {
           const state = yield* stateStore.loadSnapshot(prepared.stackName);
 
+          yield* checkPendingCreations(state.states, () => false);
+
           const owned = stateStore.ownedResources(state.states);
 
           const destroy = yield* planner.destroyOwnedBatches(
@@ -1005,6 +1092,15 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
             (node) => [node.key.logicalId, node] as const,
           ),
         );
+
+        yield* checkPendingCreations(state.states, (node) =>
+          HashMap.get(declared, node.key.logicalId).pipe(
+            Option.exists((candidate) =>
+              matchesSchema(node.schema)(candidate.schema),
+            ),
+          ),
+        );
+
         const successors = Arr.filter(state.states, (instance) =>
           Option.exists(
             Arr.findFirst(
@@ -1144,26 +1240,15 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
               ([, node]) => [node.key.logicalId, node.schema] as const,
             ),
           );
-          const [managed, undeclared] = Arr.partition(
-            state.resources,
-            (node) => {
-              const { provider, service, resource, operation } = node.schema;
 
-              return HashMap.get(declared, node.key.logicalId).pipe(
-                Option.filter(
-                  Predicate.Struct({
-                    provider: Equal.equals(provider),
-                    service: Equal.equals(service),
-                    resource: Equal.equals(resource),
-                    operation: Equal.equals(operation),
-                  }),
-                ),
-                Option.match({
-                  onNone: () => Result.fail(node),
-                  onSome: () => Result.succeed(node),
-                }),
-              );
-            },
+          const [managed, undeclared] = Arr.partition(state.resources, (node) =>
+            HashMap.get(declared, node.key.logicalId).pipe(
+              Option.filter(matchesSchema(node.schema)),
+              Option.match({
+                onNone: () => Result.fail(node),
+                onSome: () => Result.succeed(node),
+              }),
+            ),
           );
 
           const observations = yield* Effect.forEach(managed, (node) =>
