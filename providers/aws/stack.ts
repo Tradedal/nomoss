@@ -16,10 +16,7 @@ const awsResourceServices = Layer.mergeAll(
   Digest.layerWebCrypto,
   resourceModelLayer,
   resourceStabilizationLayer,
-).pipe(
-  Layer.provideMerge(AwsResourceEntries.layer),
-  Layer.provideMerge(awsClientLayer),
-);
+).pipe(Layer.provideMerge(AwsResourceEntries.layer));
 
 export const awsResourceLifecycleLayer = ResourceLifecycle.layer.pipe(
   Layer.provideMerge(awsResourceServices),
@@ -36,4 +33,5 @@ export const awsResourceLifecycleLayer = ResourceLifecycle.layer.pipe(
 export const awsNativeStackServicesLayer = resourceStackRuntimeLayer.pipe(
   Layer.provideMerge(providerResourceCommandPolicyLayerLive),
   Layer.provideMerge(awsResourceLifecycleLayer),
+  Layer.provideMerge(awsClientLayer),
 );

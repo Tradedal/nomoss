@@ -34,7 +34,8 @@
     "sdk/README.md",
     "*.ts",
     "management/**",
-    "generated/**"
+    "generated/**",
+    "resources/**"
   ],
   "exports": {
     ".": "./sdk/client-core/awsClient.ts",
@@ -173,6 +174,8 @@
     "./eventbridge/schemas": "./sdk/generated/clients/eventbridge/schemas.ts",
     "./secrets-manager": "./sdk/generated/clients/secrets-manager/client.ts",
     "./secrets-manager/schemas": "./sdk/generated/clients/secrets-manager/schemas.ts",
+    "./bootstrap": "./awsBootstrap.ts",
+    "./events/targets": "./resources/events/targets.ts",
     "./provider": "./runtime.ts",
     "./provider/configuration": "./management/resourceConfiguration.ts",
     "./resources/*.commands": null,
@@ -747,6 +750,14 @@
       "./secrets-manager/schemas": {
         "types": "./dist/sdk/generated/clients/secrets-manager/schemas.d.ts",
         "default": "./dist/sdk/generated/clients/secrets-manager/schemas.js"
+      },
+      "./bootstrap": {
+        "types": "./awsBootstrap.ts",
+        "default": "./dist/awsBootstrap.js"
+      },
+      "./events/targets": {
+        "types": "./resources/events/targets.ts",
+        "default": "./dist/resources/events/targets.js"
       },
       "./provider": {
         "types": "./runtime.ts",
