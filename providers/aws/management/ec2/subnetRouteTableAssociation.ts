@@ -115,7 +115,7 @@ export const makeSubnetRouteTableAssociationManagement = Effect.gen(
         }),
         Read: (command) => lifecycle.observe(command),
         Update: ResourceLifecycle.unsupported,
-        Destroy: lifecycle.remove(({ Id }) =>
+        Destroy: lifecycle.remove(({ identity: { Id } }) =>
           ec2
             .disassociateRouteTable({ AssociationId: Id })
             .pipe(Effect.catchIf(missingAssociation, () => Effect.void)),

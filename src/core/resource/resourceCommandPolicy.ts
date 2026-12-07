@@ -60,6 +60,24 @@ export type ResourceCommandFailure = {
 };
 
 /**
+ * A policy reports a ResourceUpdateRejected error when it can establish that
+ * this update attempt made no provider changes. The stack can then accept a
+ * corrected declaration if the last saved record described a completed action.
+ * The original diagnostic tells the caller what prevented the update.
+ *
+ * @see ../../../refs/effect/packages/effect/src/Data.ts (TaggedError)
+ */
+export class ResourceUpdateRejected extends Data.TaggedError(
+  "ResourceUpdateRejected",
+)<{
+  readonly cause: ResourceCommandFailure;
+}> {
+  override get message() {
+    return this.cause.message;
+  }
+}
+
+/**
  * ResourceCommandExecutionFailed reports a provider failure together with the
  * resource command that failed. The provider's typed cause and message remain
  * available for diagnostics and the saved record of the unfinished operation.

@@ -319,15 +319,23 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
       );
 
       /**
-       * The markResourceStarted service method identifies work by resource
-       * generation. Starting the same creation again preserves any provider
-       * identity already recorded for that generation. A replacement keeps
-       * the previous generation available for teardown.
+       * The markResourceStarted service method gives the caller a durable
+       * record of the action before it contacts the provider. Updates must
+       * supply resolved inputs because a later removal may need those
+       * values to undo a partial change. A retried create retains the
+       * identity the provider already returned.
        */
       const markResourceStarted = Effect.fn(
         "ResourceStateStore.markResourceStarted",
       )(function* (stack: string, action: ResourceOperation) {
         const states = yield* restoreResourceStates(stack);
+
+        const existing = Arr.findFirst(
+          states,
+          (state) =>
+            resourceInstanceKey(state.node) ===
+            resourceInstanceKey(action.node),
+        );
 
         const startedAt = yield* DateTime.now.pipe(
           Effect.map(DateTime.formatIso),
@@ -335,13 +343,11 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
 
         const resourceState: ResourceState = Match.value(action).pipe(
           Match.tag("Create", ({ node }) =>
-            Arr.findFirst(
-              states,
-              (state) =>
-                state._tag === "Creating" &&
-                state.submitted === true &&
-                resourceInstanceKey(state.node) === resourceInstanceKey(node),
-            ).pipe(
+            existing.pipe(
+              Option.filter(
+                (state) =>
+                  state._tag === "Creating" && state.submitted === true,
+              ),
               Option.getOrElse(() =>
                 ResourceStateSchema.make({ _tag: "Creating", node, startedAt }),
               ),
@@ -355,9 +361,27 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
               startedAt,
             }),
           ),
-          Match.tag("Delete", "Destroy", ({ node }) =>
-            ResourceStateSchema.make({ _tag: "Deleting", node, startedAt }),
-          ),
+          Match.tag("Delete", "Destroy", ({ node }) => {
+            const pendingUpdate = existing.pipe(
+              Option.flatMap(
+                Match.type<ResourceState>().pipe(
+                  Match.tag("Updating", ({ node }) => Option.some(node)),
+                  Match.tag("Deleting", ({ pendingUpdate }) =>
+                    Option.fromUndefinedOr(pendingUpdate),
+                  ),
+                  Match.orElse(() => Option.none()),
+                ),
+              ),
+              Option.getOrUndefined,
+            );
+
+            return ResourceStateSchema.make({
+              _tag: "Deleting",
+              node,
+              pendingUpdate,
+              startedAt,
+            });
+          }),
           Match.exhaustive,
         );
 
@@ -372,6 +396,8 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         );
 
         yield* persistResourceStates(stack, resourceStates);
+
+        return resourceState;
       }, changes.withPermits(1));
 
       /**
@@ -427,6 +453,38 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
       }, changes.withPermits(1));
 
       /**
+       * The rejectResourceUpdate service method restores the last completed
+       * action for this instance so a later plan can use a corrected
+       * declaration. The caller must establish that no attempt at the update
+       * changed the provider resource before releasing the saved request.
+       *
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermits)
+       */
+      const rejectResourceUpdate = Effect.fn(
+        "ResourceStateStore.rejectResourceUpdate",
+      )(function* (
+        stack: string,
+        previous: Extract<ResourceState, { _tag: "Created" | "Updated" }>,
+      ) {
+        const states = yield* restoreResourceStates(stack);
+        const key = resourceInstanceKey(previous.node);
+
+        const restored = Arr.map(states, (state) =>
+          Match.value(state).pipe(
+            Match.when(
+              (state) =>
+                state._tag === "Updating" &&
+                resourceInstanceKey(state.node) === key,
+              () => previous,
+            ),
+            Match.orElse(() => state),
+          ),
+        );
+
+        yield* persistResourceStates(stack, restored);
+      }, changes.withPermits(1));
+
+      /**
        * The markResourceApplied service method requires a validated node and
        * its completed operation status. Its saved result belongs to that node's
        * generation, leaving progress for other instances available to retries.
@@ -461,26 +519,6 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         );
 
         yield* persistResourceStates(stack, resourceStates);
-      }, changes.withPermits(1));
-
-      /**
-       * The deleteResourceState service method requires provider removal to
-       * have succeeded before rollback releases the saved instance. Its exact
-       * generation identifies the record to release, preserving other instances
-       * that the stack still owns.
-       */
-      const deleteResourceState = Effect.fn(
-        "ResourceStateStore.deleteResourceState",
-      )(function* (stack: string, node: ResourceNode) {
-        const states = yield* restoreResourceStates(stack);
-
-        const resources: ReadonlyArray<ResourceState> = Arr.filter(
-          states,
-          (state) =>
-            resourceInstanceKey(state.node) !== resourceInstanceKey(node),
-        );
-
-        yield* persistResourceStates(stack, resources);
       }, changes.withPermits(1));
 
       /**
@@ -613,8 +651,8 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         markResourceStarted,
         recordResourceCreation,
         rejectResourceCreation,
+        rejectResourceUpdate,
         markResourceApplied,
-        deleteResourceState,
         completeResourceActions,
         markResourceFailure,
         resourcesFromGraph,

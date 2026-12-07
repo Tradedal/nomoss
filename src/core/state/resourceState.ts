@@ -16,8 +16,10 @@ export const ResourceFailureSchema = Schema.Struct({
  * The ResourceStateSchema schema lets the stack resume a submitted creation
  * with the identity the provider already returned. Until confirmation, the
  * stack can remove that instance and keeps its outputs unavailable to
- * dependents. An unfinished update retains the previous applied node, and a
- * completed removal remains recorded until the containing operation commits.
+ * dependents. The schema also keeps an interrupted update request with its
+ * deletion record. If deletion fails, the next run has the same request to
+ * check for entries the provider added during the update. A completed removal
+ * stays recorded until the stack commits the operation.
  */
 export const ResourceStateSchema = Schema.Union([
   Schema.TaggedStruct("Creating", {
@@ -42,6 +44,7 @@ export const ResourceStateSchema = Schema.Union([
   }),
   Schema.TaggedStruct("Deleting", {
     node: ResourceNodeSchema,
+    pendingUpdate: Schema.optional(ResourceNodeSchema),
     startedAt: Schema.NonEmptyString,
     lastFailure: Schema.optional(ResourceFailureSchema),
   }),

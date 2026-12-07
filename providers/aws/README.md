@@ -82,6 +82,14 @@ The [CloudFormation Registry manifest](../../tools/awsServiceResources/sources/r
 
 The [role policy](management/iam/role.ts) manages role trust, inline policies, policy attachments, and tags. The [role integration case](../../tests/aws/native/iam/role.integration.test.ts) verifies that updates retain the role's identity and that teardown removes the role from AWS and saved state. Run `yarn generate:aws-management` after you add or rename a management definition.
 
+## S3 bucket management
+
+Use the [generated S3 bucket declaration](generated/resources/s3/bucket.ts) to set the bucket properties Nomoss manages. S3 creates buckets with ACLs disabled. To grant access through `AccessControl`, declare one ownership rule with `ObjectWriter` or `BucketOwnerPreferred`. The [bucket access service](management/s3/bucketAccess.ts) rejects a grant without that rule before any bucket write. When the app switches to `BucketOwnerEnforced`, the service withdraws any ACL grant that the app previously declared before it disables ACLs.
+
+The [bucket policy](management/s3/bucket.ts) owns the bucket name and submits create and delete requests. It asks the [configuration service](management/s3/bucketConfiguration.ts) to prepare requests from the desired declaration and the last applied declaration. Preparation validates the requests without sending them to S3. After creation, the policy uses those same requests to configure the bucket. The returned check lets Nomoss confirm the requested settings before it saves the result.
+
+Each configuration service owns the S3 rules for its settings. The [versioning service](management/s3/bucketVersioning.ts) enables versioning before it applies Object Lock. The [lifecycle service for bucket objects](management/s3/bucketLifecycle.ts) maps rules for expiration and storage tiers and clears those rules when the app removes its configuration. The [tag service](management/s3/bucketTags.ts) uses the bucket's ABAC setting to choose the S3 tagging API and keeps tags the app never declared.
+
 ## License
 
 [MIT](LICENSE)

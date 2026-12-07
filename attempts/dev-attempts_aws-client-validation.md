@@ -43,4 +43,4 @@ Use the application Effect Layer and the [AWS test fixtures](../docs/development
 
 ## Route 53 handoff
 
-The `.nomoss/worktrees/protocols-and-resources` worktree delivered the Route 53 SDK through `feat/aws-route53` at `4a3ad99`. Local `dev` includes both SDK commits through `e365738`. The integrated SDK passed the scoped Biome checks, the Effect type check, and 19 SDK tests. The live Route 53 test passed in 129 seconds and AWS confirmed that the test zone was gone.
+The Route 53 SDK passed scoped Biome checks, the Effect type check, and 19 SDK tests. The live test confirmed that AWS removed the test zone.

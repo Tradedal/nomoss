@@ -30,6 +30,7 @@ import { makeVpcGatewayAttachmentManagement } from "./ec2/vpcGatewayAttachment.j
 import { makeIamRoleManagement } from "./iam/role.js";
 import { makeLambdaFunctionManagement } from "./lambda/function.js";
 import { makeS3BucketManagement } from "./s3/bucket.js";
+import { s3BucketConfigurationLayer } from "./s3/bucketConfiguration.js";
 
 const register = <
   InitFailure extends ResourceCommandFailure,
@@ -55,7 +56,10 @@ const register = <
 const definitions = [
   register(AWSRoleResourceSchema, makeIamRoleManagement),
   register(AWSFunctionResourceSchema, makeLambdaFunctionManagement),
-  register(AWSBucketResourceSchema, makeS3BucketManagement),
+  register(
+    AWSBucketResourceSchema,
+    makeS3BucketManagement.pipe(Effect.provide(s3BucketConfigurationLayer)),
+  ),
   register(AWSVPCResourceSchema, makeVpcManagement),
   register(AWSSubnetResourceSchema, makeSubnetManagement),
   register(AWSInternetGatewayResourceSchema, makeInternetGatewayManagement),
