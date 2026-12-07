@@ -14,6 +14,8 @@ import {
   Record,
   Ref,
   Semaphore,
+  String as Str,
+  Stream,
 } from "effect";
 import { KeyValueStore } from "effect/persistence";
 import {
@@ -167,6 +169,72 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
        */
       const readSavedStates = Effect.fn("ResourceStateStore.readSavedStates")(
         readStateDocument,
+        changes.withPermits(1),
+      );
+
+      /**
+       * An adoption can claim an existing provider object only when no other
+       * stack in this store owns it or is applying a claim to it. Include
+       * unfinished creations because the provider may have accepted a request
+       * before Nomoss could record the response. A failed adoption with no
+       * submitted request or recorded attempt has no claim to retain.
+       *
+       * @see ../../../refs/effect/packages/effect/src/persistence/KeyValueStore.ts (keys)
+       */
+      const findResourceOwner = Effect.fn(
+        "ResourceStateStore.findResourceOwner",
+      )(
+        (
+          stack: string,
+          node: ResourceNode,
+          matches: (candidate: ResourceNode) => boolean,
+        ) =>
+          Stream.fromIterableEffect(storage.keys).pipe(
+            Stream.filter(Str.endsWith(".json")),
+            Stream.map(Str.replace(/\.json$/, "")),
+            Stream.mapEffect((owner) =>
+              readStateDocument(owner).pipe(
+                Effect.map((states) => {
+                  const activeCreations = Arr.flatMap(states, (state) =>
+                    Match.value(state).pipe(
+                      Match.tag("Creating", ({ node, lastFailure, attempt }) =>
+                        Option.liftPredicate(
+                          node,
+                          () =>
+                            node.adoption === undefined ||
+                            lastFailure === undefined ||
+                            attempt !== undefined,
+                        ).pipe(Option.toArray),
+                      ),
+                      Match.orElse(() => []),
+                    ),
+                  );
+
+                  const candidates = Arr.appendAll(
+                    ownedResources(states),
+                    activeCreations,
+                  );
+
+                  return Arr.findFirst(
+                    candidates,
+                    (candidate) =>
+                      (owner !== stack ||
+                        resourceInstanceKey(candidate) !==
+                          resourceInstanceKey(node)) &&
+                      matches(candidate),
+                  ).pipe(
+                    Option.map(({ key }) => ({
+                      stack: owner,
+                      logicalId: key.logicalId,
+                    })),
+                  );
+                }),
+              ),
+            ),
+            Stream.map(Option.toArray),
+            Stream.flattenIterable,
+            Stream.runHead,
+          ),
         changes.withPermits(1),
       );
 
@@ -714,6 +782,7 @@ export class ResourceStateStore extends Context.Service<ResourceStateStore>()(
         currentResource,
         ownedResources,
         readSavedStates,
+        findResourceOwner,
         loadResourceStates,
         loadSnapshot,
         loadResources,

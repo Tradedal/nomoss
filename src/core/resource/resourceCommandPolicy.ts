@@ -31,6 +31,9 @@ export const ResourceCommandCreation = Context.Reference<
     readonly submitted: Option.Option<ResourceNode>;
     readonly attempt: Option.Option<ResourceCreateAttempt>;
     readonly canSubmit: boolean;
+    readonly findOwner: (
+      matches: (candidate: ResourceNode) => boolean,
+    ) => ReturnType<ResourceStateStore["Service"]["findResourceOwner"]>;
     readonly recordAttempt: (
       attempt: ResourceCreateAttempt,
     ) => ReturnType<

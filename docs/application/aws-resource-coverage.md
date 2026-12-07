@@ -62,7 +62,9 @@ For a public subnet, declare the [VPC gateway attachment](../../providers/aws/ge
 
 ## Public DNS and TLS
 
-The catalog includes declarations for [Route 53 hosted zones](../../providers/aws/generated/resources/route53/hostedzone.ts) and [record sets](../../providers/aws/generated/resources/route53/recordset.ts), [ACM certificates](../../providers/aws/generated/resources/certificatemanager/certificate.ts), and [CloudFront distributions](../../providers/aws/generated/resources/cloudfront/distribution.ts). Native management for these types is pending in the [AWS policy registry](../../providers/aws/management/resourcePolicies.ts#L55).
+Nomoss manages [Route 53 public hosted zones](../../providers/aws/management/route53/hostedZone.ts) and [record sets](../../providers/aws/management/route53/recordSet.ts). The record policy accepts every record type in the Route 53 model, including aliases and records with routing policies. Use [record adoption](resource-operations.md#adopt-an-existing-record-set) to claim a retained record while keeping its DNS answers.
+
+The catalog also includes declarations for [ACM certificates](../../providers/aws/generated/resources/certificatemanager/certificate.ts) and [CloudFront distributions](../../providers/aws/generated/resources/cloudfront/distribution.ts). These declarations await native policy registration.
 
 ## Foundational SDK inventory
 
