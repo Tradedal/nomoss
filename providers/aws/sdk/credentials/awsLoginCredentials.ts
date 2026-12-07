@@ -39,7 +39,7 @@ import {
  * The cachedSession schema requires temporary signing credentials and their
  * expiration so the SDK can decide whether AWS Sign-In must renew them.
  *
- * @see ../../../../refs/distilled/packages/aws/src/credential-providers/from-login-credentials.ts (LoginAccessToken)
+ * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/types.ts (LoginToken.accessToken)
  */
 const cachedSession = AwsCredentials.pipe(
   Schema.fieldsAssign({
@@ -53,7 +53,7 @@ const cachedSession = AwsCredentials.pipe(
  * The loginCache schema requires the proof key and refresh token from the
  * same sign-in. The SDK preserves other CLI fields when it saves a renewal.
  *
- * @see ../../../../refs/distilled/packages/aws/src/credential-providers/from-login-credentials.ts (LoginToken)
+ * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/types.ts (LoginToken)
  */
 const loginCache = Schema.Struct({
   accessToken: Schema.JsonObject,
@@ -70,7 +70,7 @@ const renewalWindow = Duration.toMillis("5 minutes");
  * uses to verify an ES256 signature.
  *
  * @see ../../../../refs/effect/packages/effect/src/crypto/KeyFormat.ts (encode)
- * @see ../../../../refs/distilled/packages/aws/src/credential-providers/from-login-credentials.ts (DPoP)
+ * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/types.ts (DpopHeader)
  */
 const publicProofKey = Schema.Struct({
   kty: Schema.Literal("EC"),
@@ -86,7 +86,7 @@ const publicProofKey = Schema.Struct({
  *
  * @see ../../../../refs/effect/packages/effect/src/crypto/KeyFormat.ts (decodePrivate and encode)
  * @see ../../../../refs/effect/packages/effect/src/crypto/Signature.ts (publicKeyOf and sign)
- * @see ../../../../refs/distilled/packages/aws/src/credential-providers/from-login-credentials.ts (DPoP)
+ * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/LoginCredentialsFetcher.ts (generateDpop)
  */
 const makeSignInProof = Effect.fnUntraced(function* (
   pem: string,
@@ -167,7 +167,7 @@ const attachSignInProof = Effect.fnUntraced(
  * method and URL, while the base client still supplies the transport.
  *
  * @see ../../../../refs/effect/packages/effect/src/http/HttpClient.ts (makeWith)
- * @see ../../../../refs/distilled/packages/aws/src/credential-providers/from-login-credentials.ts (DPoP)
+ * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/LoginCredentialsFetcher.ts (createDPoPInterceptor)
  */
 const signInTransport = Layer.effect(
   HttpClient.HttpClient,
@@ -280,7 +280,7 @@ export class AwsLoginCredentials extends Context.Service<AwsLoginCredentials>()(
        * The readSession operation rechecks expiration after it obtains the
        * cache permit. The CLI renews credentials within five minutes of expiry.
        *
-       * @see ../../../../refs/distilled/packages/aws/src/credential-providers/from-login-credentials.ts (REFRESH_THRESHOLD_MS)
+       * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/LoginCredentialsFetcher.ts (REFRESH_THRESHOLD)
        */
       const readSession = Effect.fnUntraced(function* (
         file: string,
@@ -318,7 +318,7 @@ export class AwsLoginCredentials extends Context.Service<AwsLoginCredentials>()(
        * the error names the profile and tells the user how to sign in again.
        *
        * @see ../../../../refs/aws-sdk-js-v3/packages/credential-providers/README.md (fromLoginCredentials)
-       * @see ../../../../refs/distilled/packages/aws/src/credential-providers/from-login-credentials.ts (tokenFilePath)
+       * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/LoginCredentialsFetcher.ts (getTokenFilePath)
        */
       const resolveCredentials = Effect.fn(
         "AwsLoginCredentials.resolveCredentials",

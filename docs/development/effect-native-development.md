@@ -89,18 +89,6 @@ A new resource must leave provider runtime composition unchanged. A provider-wid
 
 Show that a new resource can use an existing lifecycle through its definition and generator inputs. Run a fixed stack against a catalog of hundreds of resource types and check which management services initialize. Record the catalog size, the types the stack uses, and the observed startup work. Use the stack to verify mutation results, recovery after a failure, and removal after a declaration disappears.
 
-### Use a local AWS client from another repository
-
-Run `yarn install` in the Nomoss checkout. In a Yarn 4 app, add `@tradedal/aws-client-iam` and `@tradedal/aws-client-core` to `dependencies` with `"*"` as the version. Then run this from the app directory:
-
-```sh
-NOMOSS=/path/to/nomoss
-yarn link "$NOMOSS/providers/aws/generated/clients/iam" \
-          "$NOMOSS/providers/aws/client-core"
-```
-
-The app imports both packages by name and reads the linked source. If the app uses Yarn's `node-modules` linker, set `NODE_OPTIONS=--preserve-symlinks` when launching it. For an npm app, run `yarn workspace <package-name> pack --out /tmp/<package>.tgz` in Nomoss for each package, then install both archives together with `npm install` from the app. Repack and reinstall to pick up changes.
-
 ## Compose operations and return typed failures
 
 ### Let Effect infer channels at the call site

@@ -4952,10 +4952,10 @@ const putBucketPolicyOperation = {
       policy: "",
     },
     successBody: "empty",
-    status: 200,
+    status: 204,
   },
   input: Schemas.PutBucketPolicyRequest,
-  output: HttpApiSchema.Empty(200),
+  output: HttpApiSchema.Empty(204),
   errors: [],
 } as const;
 
