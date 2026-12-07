@@ -4,8 +4,8 @@ import type { ResourceEntity } from "nomoss/core";
 import {
   AWSRule,
   type AWSRuleProps,
-} from "./generated/resources/events/rule.js";
-import { AWSPermission } from "./generated/resources/lambda/permission.js";
+} from "../../generated/resources/events/rule.js";
+import { AWSPermission } from "../../generated/resources/lambda/permission.js";
 
 type RuleTarget = NonNullable<AWSRuleProps["Targets"]>[number];
 type LambdaFunction = ResourceEntity<{
@@ -31,7 +31,7 @@ export type EventBridgeLambdaTarget = Pick<
  * with the same ID could replace one another, including entries created for
  * different functions.
  *
- * @see ../../refs/aws-api-models/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json (PutTargets and Target)
+ * @see ../../../../refs/aws-api-models/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json (PutTargets and Target)
  */
 const targetIds = Schema.decodeEffect(Schema.UniqueArray(Target.fields.Id));
 
@@ -43,8 +43,8 @@ const targetIds = Schema.decodeEffect(Schema.UniqueArray(Target.fields.Id));
  * A dead-letter queue also needs a queue policy that allows this rule to send
  * messages to it.
  *
- * @see ../../refs/aws-cdk/packages/aws-cdk-lib/aws-events-targets/lib/lambda.ts (LambdaFunction.bind)
- * @see ../../refs/aws-cdk/packages/aws-cdk-lib/aws-events-targets/lib/util.ts (addLambdaPermission)
+ * @see ../../../../refs/aws-cdk/packages/aws-cdk-lib/aws-events-targets/lib/lambda.ts (LambdaFunction.bind)
+ * @see ../../../../refs/aws-cdk/packages/aws-cdk-lib/aws-events-targets/lib/util.ts (addLambdaPermission)
  */
 export const eventBridgeRuleWithLambdaTargets = Effect.fn(
   "EventBridge.ruleWithLambdaTargets",

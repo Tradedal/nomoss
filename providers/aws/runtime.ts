@@ -1,23 +1,12 @@
-import {
-  AwsRegion,
-  awsClientConfigLayerFromProvider,
-} from "@nomoss/aws/config";
-import {
-  awsAssumeRoleCredentialsLayer,
-  awsClientConfigurationLayerLive,
-  awsDefaultCredentialsLayer,
-  awsHttpClientLayer,
-} from "@nomoss/aws/credentials";
+import { awsClientLayer } from "@nomoss/aws";
+import { AwsRegion } from "@nomoss/aws/config";
+import { awsClientConfigurationLayerLive } from "@nomoss/aws/credentials";
 import { Data, Effect, Layer, Option, Schema } from "effect";
 import { Command } from "effect/cli";
 import { stackCommandRuntimeLayer, stackCommands } from "nomoss/cli";
 import { resourceStackRuntimeLayer } from "nomoss/core/runtime/stackRuntimeLayer";
 import { providerResourceCommandPolicyLayerLive } from "nomoss/providers/commands";
-import {
-  AwsTarget,
-  awsBootstrap,
-  requireAwsBootstrap,
-} from "./awsBootstrap.js";
+import { AwsTarget, awsTargetClientLayer } from "./awsBootstrap.js";
 import { AwsEnvironment } from "./awsEnvironment.js";
 import { awsResourcePoliciesLayer } from "./management/resourcePolicies.js";
 import { awsResourceLifecycleLayer } from "./stack.js";
@@ -34,17 +23,21 @@ export {
   AwsEnvironment,
   type AwsResolvedEnvironment,
 } from "./awsEnvironment.js";
-export {
-  type EventBridgeLambdaTarget,
-  eventBridgeRuleWithLambdaTargets,
-} from "./eventBridgeLambda.js";
 
-export const awsServiceResourceCommandLayer = awsResourcePoliciesLayer.pipe(
+const awsResourceCommandLayer = awsResourcePoliciesLayer.pipe(
   Layer.provideMerge(awsResourceLifecycleLayer),
 );
 
-export const AwsProviderLive = providerResourceCommandPolicyLayerLive.pipe(
-  Layer.provideMerge(awsServiceResourceCommandLayer),
+export const awsServiceResourceCommandLayer = awsResourceCommandLayer.pipe(
+  Layer.provideMerge(awsClientLayer),
+);
+
+const awsProviderLayer = providerResourceCommandPolicyLayerLive.pipe(
+  Layer.provideMerge(awsResourceCommandLayer),
+);
+
+export const AwsProviderLive = awsProviderLayer.pipe(
+  Layer.provideMerge(awsClientLayer),
 );
 
 /**
@@ -69,45 +62,10 @@ const targetStackRuntime = (
   input: typeof AwsTarget.Encoded,
   role: "lookup" | "deploy",
 ) =>
-  Layer.unwrap(
-    Effect.gen(function* () {
-      const target = yield* Schema.decodeEffect(AwsTarget)(input);
-      const bootstrap = awsBootstrap(target);
-
-      const credentials = awsAssumeRoleCredentialsLayer(target.region, {
-        RoleArn: bootstrap[role].arn,
-        RoleSessionName: `nomoss-${role}`,
-      }).pipe(Layer.provide(awsDefaultCredentialsLayer));
-
-      const config = awsClientConfigLayerFromProvider.pipe(
-        Layer.provide(credentials),
-        Layer.provideMerge(awsHttpClientLayer),
-        Layer.provide(Layer.succeed(AwsRegion, Option.some(target.region))),
-      );
-
-      const runtime = stackCommandRuntimeLayer.pipe(
-        Layer.provideMerge(AwsProviderLive),
-        Layer.provide(config),
-      );
-
-      // Layer.provideMerge gives the version check and the command the same
-      // generated clients. Command.provide waits for the check to succeed.
-      // See refs/effect/packages/effect/src/Layer.ts (provideMerge).
-      return Layer.effectDiscard(requireAwsBootstrap(bootstrap)).pipe(
-        Layer.provideMerge(runtime),
-      );
-    }),
+  stackCommandRuntimeLayer.pipe(
+    Layer.provideMerge(awsProviderLayer),
+    Layer.provideMerge(awsTargetClientLayer(input, role)),
   );
-
-/**
- * Use this for an application command that changes AWS state outside the
- * stack lifecycle. The command waits for the deploy role and bootstrap
- * version check before it can call a provider service.
- *
- * @see ../../refs/effect/packages/effect/src/cli/Command.ts (provide)
- */
-export const awsDeploymentTargetLayer = (target: typeof AwsTarget.Encoded) =>
-  targetStackRuntime(target, "deploy");
 
 /**
  * The withAwsStackCommands function uses the bootstrapped lookup role for

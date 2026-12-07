@@ -180,6 +180,8 @@ const awsSdkEntries = Record.fromEntries([
 const awsClientEntries = Record.map(awsSdkEntries, (path) => `sdk/${path}`);
 const awsProviderEntries = {
   ...awsClientEntries,
+  "./bootstrap": "awsBootstrap",
+  "./events/targets": "resources/events/targets",
   "./provider": "runtime",
   "./provider/configuration": "management/resourceConfiguration",
   "./resources/*.commands": null,
@@ -232,7 +234,14 @@ new JsonFile(project, `${awsDirectory}/package.json`, {
       url: "git+https://github.com/Tradedal/nomoss.git",
       directory: awsDirectory,
     },
-    files: ["dist", "sdk/README.md", "*.ts", "management/**", "generated/**"],
+    files: [
+      "dist",
+      "sdk/README.md",
+      "*.ts",
+      "management/**",
+      "generated/**",
+      "resources/**",
+    ],
     exports: manifestExports(awsProviderEntries),
     scripts: {
       prepack:
@@ -282,13 +291,9 @@ const awsSdkSources = [
 ];
 providerBuild(awsDirectory, [
   ...awsSdkSources,
-  "awsBootstrap.ts",
-  "awsBootstrapResources.ts",
-  "awsEnvironment.ts",
-  "runtime.ts",
-  "stack.ts",
-  "eventBridgeLambda.ts",
+  "*.ts",
   "management/**/*.ts",
+  "resources/**/*.ts",
   "generated/managementRegistry.ts",
   "generated/resources/**/*.ts",
 ]);

@@ -1,5 +1,6 @@
 import { assert, it } from "@effect/vitest";
 import { makeEventBridgeClient } from "@nomoss/aws/eventbridge";
+import { eventBridgeRuleWithLambdaTargets } from "@nomoss/aws/events/targets";
 import { makeLambdaClient } from "@nomoss/aws/lambda";
 import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
 import { makeS3Client } from "@nomoss/aws/s3";
@@ -7,7 +8,6 @@ import { Effect, Match, Schedule, Schema, Stream } from "effect";
 import { AWSRole } from "../../../../providers/aws/generated/resources/iam/role.js";
 import { AWSFunction } from "../../../../providers/aws/generated/resources/lambda/function.js";
 import { AWSBucket } from "../../../../providers/aws/generated/resources/s3/bucket.js";
-import { eventBridgeRuleWithLambdaTargets } from "../../../../providers/aws/runtime.js";
 import {
   awsIntegrationStackLayer,
   openAwsIntegrationStack,

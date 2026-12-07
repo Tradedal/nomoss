@@ -30,6 +30,8 @@ Run bootstrap with credentials for the target account. In the bootstrap applicat
 
 Pass `withAwsStackCommands` a stack with a `target` containing its AWS partition, account, and region. Supply the application's state Layer with `Command.provide`. The current profile supplies the source credentials for STS. Nomoss uses the target's lookup role for `diff`, `dependencies`, and `reconcile`, and the deploy role for `create`, `update`, and `delete`. Nomoss checks the SSM version marker as the selected role before it runs the command. A failed role assumption or version check stops the command before it reaches the resource operations. The `state` commands read the local store directly.
 
+For a command that calls AWS directly, provide `awsDeploymentTargetLayer(target)` from `@nomoss/aws/bootstrap`. This gives the command AWS clients that use the deploy role after it checks the bootstrap version. Supply the state store separately if the command reads a saved resource identity.
+
 ## Examples
 
 Both examples report the account and partition of the AWS principal and the region selected by your configuration. They make an STS request and leave AWS resources unchanged.

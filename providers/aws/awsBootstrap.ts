@@ -1,6 +1,16 @@
+import { awsClientLayer } from "@nomoss/aws";
+import {
+  AwsRegion,
+  awsClientConfigLayerFromProvider,
+} from "@nomoss/aws/config";
+import {
+  awsAssumeRoleCredentialsLayer,
+  awsDefaultCredentialsLayer,
+  awsHttpClientLayer,
+} from "@nomoss/aws/credentials";
 import { AwsAccountId, AwsPartition, AwsRegionName } from "@nomoss/aws/model";
 import { makeSSMClient } from "@nomoss/aws/ssm";
-import { Data, Effect, Schema } from "effect";
+import { Data, Effect, Layer, Option, Schema } from "effect";
 
 const qualifier = "default";
 const version = 1;
@@ -94,3 +104,47 @@ export const requireAwsBootstrap = Effect.fn("AwsBootstrap.requireVersion")(
     );
   },
 );
+
+/**
+ * The version check uses the same region and assumed role as the caller's
+ * AWS requests. A failed assumption or version check prevents the Layer from
+ * providing AWS client configuration.
+ *
+ * @see ../../refs/effect/packages/effect/src/Layer.ts (provideMerge)
+ */
+export const awsTargetClientLayer = (
+  input: typeof AwsTarget.Encoded,
+  role: "lookup" | "deploy",
+) =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const target = yield* Schema.decodeEffect(AwsTarget)(input);
+      const bootstrap = awsBootstrap(target);
+
+      const credentials = awsAssumeRoleCredentialsLayer(target.region, {
+        RoleArn: bootstrap[role].arn,
+        RoleSessionName: `nomoss-${role}`,
+      }).pipe(Layer.provide(awsDefaultCredentialsLayer));
+
+      const configuration = awsClientConfigLayerFromProvider.pipe(
+        Layer.provide(credentials),
+        Layer.provideMerge(awsHttpClientLayer),
+        Layer.provide(Layer.succeed(AwsRegion, Option.some(target.region))),
+      );
+
+      const client = awsClientLayer.pipe(Layer.provideMerge(configuration));
+
+      return Layer.effectDiscard(requireAwsBootstrap(bootstrap)).pipe(
+        Layer.provideMerge(client),
+      );
+    }),
+  );
+
+/**
+ * Supply the deploy role to commands that call AWS directly. Provide state
+ * separately when a command needs to read a saved resource identity.
+ *
+ * @see ../../refs/effect/packages/effect/src/cli/Command.ts (provide)
+ */
+export const awsDeploymentTargetLayer = (target: typeof AwsTarget.Encoded) =>
+  awsTargetClientLayer(target, "deploy");
