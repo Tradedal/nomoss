@@ -14,6 +14,14 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "us-east-1",
       },
       {
+        locations: ["us-east-1"],
+        url: "https://route53.amazonaws.com",
+      },
+      {
+        locations: ["us-gov-west-1"],
+        url: "https://route53.us-gov.amazonaws.com",
+      },
+      {
         locations: ["aws-us-gov"],
         url: "https://route53.us-gov.amazonaws.com",
         signingRegion: "us-gov-west-1",
@@ -24,12 +32,24 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "cn-northwest-1",
       },
       {
+        locations: ["cn-northwest-1"],
+        url: "https://route53.amazonaws.com.cn",
+      },
+      {
+        locations: ["us-iso-east-1"],
+        url: "https://route53.c2s.ic.gov",
+      },
+      {
         locations: ["aws-iso"],
         url: "https://route53.c2s.ic.gov",
         signingRegion: "us-iso-east-1",
       },
       {
         locations: ["aws-iso-b"],
+        url: "https://route53.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-b-global"],
         url: "https://route53.sc2s.sgov.gov",
         signingRegion: "us-isob-east-1",
       },
@@ -39,9 +59,12 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "us-isof-south-1",
       },
       {
+        locations: ["us-isof-south-1"],
+        url: "https://route53.csp.hci.ic.gov",
+      },
+      {
         locations: ["aws-eusc"],
         url: "https://route53.amazonaws.eu",
-        signingRegion: "eusc-de-east-1",
       },
     ],
     fips: [
@@ -49,6 +72,14 @@ export const route53Service: AwsServiceDefinition = {
         locations: ["aws"],
         url: "https://route53-fips.amazonaws.com",
         signingRegion: "us-east-1",
+      },
+      {
+        locations: ["us-east-1"],
+        url: "https://route53-fips.amazonaws.com",
+      },
+      {
+        locations: ["us-gov-west-1"],
+        url: "https://route53.us-gov.amazonaws.com",
       },
       {
         locations: ["aws-us-gov"],
@@ -61,12 +92,24 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "cn-northwest-1",
       },
       {
+        locations: ["cn-northwest-1"],
+        url: "https://route53-fips.amazonaws.com.cn",
+      },
+      {
+        locations: ["us-iso-east-1"],
+        url: "https://route53-fips.c2s.ic.gov",
+      },
+      {
         locations: ["aws-iso"],
         url: "https://route53-fips.c2s.ic.gov",
         signingRegion: "us-iso-east-1",
       },
       {
         locations: ["aws-iso-b"],
+        url: "https://route53-fips.sc2s.sgov.gov",
+      },
+      {
+        locations: ["aws-iso-b-global"],
         url: "https://route53-fips.sc2s.sgov.gov",
         signingRegion: "us-isob-east-1",
       },
@@ -76,9 +119,12 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "us-isof-south-1",
       },
       {
+        locations: ["us-isof-south-1"],
+        url: "https://route53-fips.csp.hci.ic.gov",
+      },
+      {
         locations: ["aws-eusc"],
         url: "https://route53-fips.amazonaws.eu",
-        signingRegion: "eusc-de-east-1",
       },
     ],
     dualStack: [
@@ -86,6 +132,14 @@ export const route53Service: AwsServiceDefinition = {
         locations: ["aws"],
         url: "https://route53.global.api.aws",
         signingRegion: "us-east-1",
+      },
+      {
+        locations: ["us-east-1"],
+        url: "https://route53.global.api.aws",
+      },
+      {
+        locations: ["us-gov-west-1"],
+        url: "https://route53.us-gov.api.aws",
       },
       {
         locations: ["aws-us-gov"],
@@ -98,12 +152,24 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "cn-northwest-1",
       },
       {
+        locations: ["cn-northwest-1"],
+        url: "https://route53.global.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["us-iso-east-1"],
+        url: "https://route53.api.aws.ic.gov",
+      },
+      {
         locations: ["aws-iso"],
         url: "https://route53.api.aws.ic.gov",
         signingRegion: "us-iso-east-1",
       },
       {
         locations: ["aws-iso-b"],
+        url: "https://route53.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-b-global"],
         url: "https://route53.api.aws.scloud",
         signingRegion: "us-isob-east-1",
       },
@@ -113,9 +179,12 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "us-isof-south-1",
       },
       {
+        locations: ["us-isof-south-1"],
+        url: "https://route53.api.aws.hci.ic.gov",
+      },
+      {
         locations: ["aws-eusc"],
         url: "https://route53.global.api.amazonwebservices.eu",
-        signingRegion: "eusc-de-east-1",
       },
     ],
     fipsDualStack: [
@@ -123,6 +192,14 @@ export const route53Service: AwsServiceDefinition = {
         locations: ["aws"],
         url: "https://route53-fips.global.api.aws",
         signingRegion: "us-east-1",
+      },
+      {
+        locations: ["us-east-1"],
+        url: "https://route53-fips.global.api.aws",
+      },
+      {
+        locations: ["us-gov-west-1"],
+        url: "https://route53.us-gov.api.aws",
       },
       {
         locations: ["aws-us-gov"],
@@ -135,12 +212,24 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "cn-northwest-1",
       },
       {
+        locations: ["cn-northwest-1"],
+        url: "https://route53-fips.api.amazonwebservices.com.cn",
+      },
+      {
+        locations: ["us-iso-east-1"],
+        url: "https://route53-fips.api.aws.ic.gov",
+      },
+      {
         locations: ["aws-iso"],
         url: "https://route53-fips.api.aws.ic.gov",
         signingRegion: "us-iso-east-1",
       },
       {
         locations: ["aws-iso-b"],
+        url: "https://route53-fips.api.aws.scloud",
+      },
+      {
+        locations: ["aws-iso-b-global"],
         url: "https://route53-fips.api.aws.scloud",
         signingRegion: "us-isob-east-1",
       },
@@ -150,9 +239,12 @@ export const route53Service: AwsServiceDefinition = {
         signingRegion: "us-isof-south-1",
       },
       {
+        locations: ["us-isof-south-1"],
+        url: "https://route53-fips.api.aws.hci.ic.gov",
+      },
+      {
         locations: ["aws-eusc"],
         url: "https://route53-fips.api.amazonwebservices.eu",
-        signingRegion: "eusc-de-east-1",
       },
     ],
     custom: [

@@ -7,6 +7,20 @@
     "serviceId": "com.amazonaws.route53#AWSDnsV20130401",
     "corrections": [
       {
+        "id": "route53-delegation-set-id-response-path",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.route53#DelegationSet",
+          "members",
+          "Id",
+          "target"
+        ],
+        "expected": "com.amazonaws.route53#ResourceId",
+        "value": "com.amazonaws.route53#ResourcePath",
+        "reason": "GetHostedZone returns a reusable delegation set ID with the /delegationset/ prefix. The response can exceed the 32-character limit on bare request IDs."
+      },
+      {
         "id": "route53-hosted-zone-id-response-path",
         "op": "replace",
         "path": [
@@ -47,6 +61,37 @@
         ],
         "expected": {},
         "reason": "The live first page of reusable delegation sets can omit the echoed Marker."
+      },
+      {
+        "id": "route53-allow-empty-observed-tags",
+        "op": "remove",
+        "path": [
+          "shapes",
+          "com.amazonaws.route53#TagList",
+          "traits",
+          "smithy.api#length"
+        ],
+        "expected": { "min": 1, "max": 10 },
+        "reason": "ListTagsForResource returns an empty Tags list for an untagged hosted zone. The request length belongs on ChangeTagsForResourceRequest.AddTags."
+      },
+      {
+        "id": "route53-preserve-add-tags-request-length",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.route53#ChangeTagsForResourceRequest",
+          "members",
+          "AddTags",
+          "traits"
+        ],
+        "expected": {
+          "smithy.api#documentation": "<p>A complex type that contains a list of the tags that you want to add to the specified\n\t\t\thealth check or hosted zone and/or the tags that you want to edit <code>Value</code>\n\t\t\tfor.</p>\n         <p>You can add a maximum of 10 tags to a health check or a hosted zone.</p>"
+        },
+        "value": {
+          "smithy.api#documentation": "<p>A complex type that contains a list of the tags that you want to add to the specified\n\t\t\thealth check or hosted zone and/or the tags that you want to edit <code>Value</code>\n\t\t\tfor.</p>\n         <p>You can add a maximum of 10 tags to a health check or a hosted zone.</p>",
+          "smithy.api#length": { "min": 1, "max": 10 }
+        },
+        "reason": "Preserve the existing one-to-ten item constraint on AddTags after the shared response list allows empty observations."
       }
     ]
   }
