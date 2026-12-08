@@ -107,7 +107,13 @@ export const AWSRecordSetResourceSchema = ResourceSchemaAnnotationSchema.make({
   stateSecretOutputKeys: [],
   replacement: {
     order: "createBeforeDestroy",
-    properties: [["HostedZoneName"], ["Name"], ["HostedZoneId"]],
+    properties: [
+      ["HostedZoneName"],
+      ["Name"],
+      ["HostedZoneId"],
+      ["Type"],
+      ["SetIdentifier"],
+    ],
   },
   primaryIdentifier: ["/properties/Id"],
 });

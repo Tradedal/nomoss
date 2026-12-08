@@ -13,6 +13,10 @@ import {
   AWSPermissionResourceSchema,
 } from "../providers/aws/generated/resources/lambda/permission.js";
 import {
+  AWSRecordSetRequestSchema,
+  AWSRecordSetResourceSchema,
+} from "../providers/aws/generated/resources/route53/recordset.js";
+import {
   type DependencyEdge,
   PlanAction,
   type ResourceNode,
@@ -23,6 +27,60 @@ import {
   resourcePlannerLayer,
 } from "../src/core/stack/planner.js";
 import { ResourceStateSchema } from "../src/core/state/resourceState.js";
+
+it.effect(
+  "A Route 53 plan shows replacement for a type or routing identifier change and an update for a TTL change",
+  () =>
+    Effect.gen(function* () {
+      const planner = yield* ResourcePlanner;
+      const props = AWSRecordSetRequestSchema.make({
+        HostedZoneId: "Z1234567890",
+        Name: "mail.example.test.",
+        Type: "A",
+        SetIdentifier: "primary",
+        Weight: 1,
+        TTL: "60",
+        ResourceRecords: ["192.0.2.1"],
+      });
+      const saved = ResourceNodeSchema.make({
+        key: { logicalId: "Mail" },
+        schema: AWSRecordSetResourceSchema,
+        props,
+        outputs: {},
+      });
+
+      const plan = (changes: Partial<typeof props>) => {
+        const desired = ResourceNodeSchema.make({
+          ...saved,
+          props: AWSRecordSetRequestSchema.make({ ...props, ...changes }),
+        });
+        const graph = Graph.directed<ResourceNode, DependencyEdge>((graph) => {
+          Graph.addNode(graph, desired);
+        });
+
+        return planner.planFromGraph("mail", graph, [saved], [saved], []);
+      };
+
+      const changedType = yield* plan({
+        Type: "AAAA",
+        ResourceRecords: ["2001:db8::1"],
+      });
+      const changedIdentifier = yield* plan({ SetIdentifier: "blue" });
+      const changedTtl = yield* plan({ TTL: "120" });
+
+      Arr.forEach([changedType, changedIdentifier], (replacement) => {
+        assert.deepStrictEqual(
+          Arr.flatten(replacement.createOrUpdate).map(({ _tag }) => _tag),
+          ["Replace"],
+        );
+      });
+
+      assert.deepStrictEqual(
+        Arr.flatten(changedTtl.createOrUpdate).map(({ _tag }) => _tag),
+        ["Update"],
+      );
+    }).pipe(Effect.provide(resourcePlannerLayer)),
+);
 
 it.effect(
   "Enabling an EventBridge rule keeps its Lambda permission; renaming it requires a new permission",
