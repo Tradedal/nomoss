@@ -1,5 +1,6 @@
 import { NodeFileSystem, NodePath } from "@effect/platform-node";
 import { assert, describe, it } from "@effect/vitest";
+import { AWSRecordSet } from "@nomoss/aws/resources/route53/recordset";
 import { AWSQueue } from "@nomoss/aws/resources/sqs/queue";
 import {
   Array as Arr,
@@ -143,6 +144,104 @@ const appliedResources = Effect.fnUntraced(function* (stackName: string) {
 
   return yield* state.loadResources(stackName);
 });
+
+it.effect(
+  "Replacing an adopted Route 53 record saves the new record ID",
+  () => {
+    const recordProvider = Layer.succeed(ResourceCommandPolicy, {
+      execute: (command) =>
+        Match.value(command).pipe(
+          Match.tag("Adopt", ({ node }) =>
+            Effect.succeed(
+              ResourceCommandResult.Created({
+                node: { ...node, outputs: { Id: "retained-record" } },
+              }),
+            ),
+          ),
+          Match.when(
+            { _tag: "Apply", decision: { _tag: "Create" } },
+            ({ decision: { node } }) =>
+              Effect.succeed(
+                ResourceCommandResult.Created({
+                  node: { ...node, outputs: { Id: "replacement-record" } },
+                }),
+              ),
+          ),
+          Match.when(
+            { _tag: "Apply", decision: { _tag: "Destroy" } },
+            ({ decision: { node } }) =>
+              Effect.succeed(ResourceCommandResult.Destroyed({ node })),
+          ),
+          Match.orElse((command) =>
+            Effect.fail(
+              new ResourceCommandExecutionFailed({
+                command,
+                cause: new ResourceCommandUnsupported({ command }),
+              }),
+            ),
+          ),
+        ),
+    });
+    const runtime = resourceStackOperationsLayer.pipe(
+      Layer.provideMerge(resourceStackRuntimeLayer),
+      Layer.provide([
+        recordProvider,
+        KeyValueStore.layerMemory,
+        StateSecretServiceDefaultLayer,
+        NodeFileSystem.layer,
+        NodePath.layer,
+      ]),
+    );
+
+    return Effect.gen(function* () {
+      const stacks = yield* ResourceStackOperations;
+      const stackName = "mail-routing";
+      const hostedZoneId = "Z1234567890";
+      const name = "mail.example.test.";
+      const declare = (SetIdentifier: string) =>
+        stacks.Stack(
+          stackName,
+          Effect.gen(function* () {
+            const mail = yield* AWSRecordSet({
+              logicalId: "Mail",
+              props: {
+                HostedZoneId: hostedZoneId,
+                Name: name,
+                Type: "MX",
+                SetIdentifier,
+                Weight: 1,
+                TTL: "60",
+                ResourceRecords: ["10 exchanger.example.test."],
+              },
+            });
+
+            yield* stacks.requireAdoption(mail.key, {
+              account: "111122223333",
+              hostedZoneId,
+              name,
+              type: "MX",
+              setIdentifier: "primary",
+            });
+
+            return () => mail.Id;
+          }),
+        );
+
+      const initial = yield* stacks.apply(yield* declare("primary"));
+      const replacement = yield* stacks.apply(yield* declare("blue"));
+      const saved = yield* appliedResources(stackName);
+      const next = yield* stacks.planPrepared(yield* declare("blue"));
+
+      assert.strictEqual(initial.outputs, "retained-record");
+      assert.strictEqual(replacement.outputs, "replacement-record");
+      assert.deepStrictEqual(
+        saved.map(({ outputs }) => outputs),
+        [{ Id: "replacement-record" }],
+      );
+      assert.deepStrictEqual(next.plan.createOrUpdate, []);
+    }).pipe(Effect.provide(runtime));
+  },
+);
 
 const deleteSavedWebhook = Effect.fnUntraced(function* (stackName: string) {
   const provider = yield* ResourceCommandPolicy;

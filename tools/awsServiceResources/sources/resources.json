@@ -1366,6 +1366,26 @@
         "module": "route53/recordSet",
         "export": "RecordSetPolicy"
       },
+      "corrections": [
+        {
+          "id": "route53-record-set-type-and-routing-identifier-require-replacement",
+          "reason": "ListResourceRecordSets identifies a record by name, type, and routing identifier within its hosted zone. The native policy keeps that address fixed during updates, so a change to the type or routing identifier requires replacement.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": [
+            "/properties/HostedZoneName",
+            "/properties/Name",
+            "/properties/HostedZoneId"
+          ],
+          "value": [
+            "/properties/HostedZoneName",
+            "/properties/Name",
+            "/properties/HostedZoneId",
+            "/properties/Type",
+            "/properties/SetIdentifier"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "9a3e881c2e70560bc028a994377a8b6d78f9ea60c61df3bb86fc6d8e22ab81d5"
     },

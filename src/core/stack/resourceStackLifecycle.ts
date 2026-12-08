@@ -503,10 +503,17 @@ export class ResourceStackLifecycle extends Context.Service<ResourceStackLifecyc
           // to the provider. A retried create can reuse its physical name or
           // confirm the provider identity already saved for that generation.
           const command = Match.value(decision).pipe(
+            // The adoption selection belongs to the original instance. Keep it
+            // in the declaration while creating a replacement with a new identity.
             Match.when(
               { _tag: "Create", node: { adoption: Match.defined } },
               ({ node }) =>
-                ResourceCommand.Adopt({ node, identity: node.adoption }),
+                Match.value(resourceGeneration(node)).pipe(
+                  Match.when(0, () =>
+                    ResourceCommand.Adopt({ node, identity: node.adoption }),
+                  ),
+                  Match.orElse(() => ResourceCommand.Apply({ decision })),
+                ),
             ),
             Match.orElse(() => ResourceCommand.Apply({ decision })),
           );
