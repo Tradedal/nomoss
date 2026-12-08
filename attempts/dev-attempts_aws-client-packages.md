@@ -24,7 +24,6 @@ Keep one SDK with per-service imports for Nomoss and standalone Effect applicati
 ## Tasks
 
 - [ ] Measure a deployment that only uses environment credentials before deciding whether to distribute Node profile support separately. Effect itself accounts for 62.4 MiB of the measured 70 MiB install. The Node platform package and its WebSocket and type dependencies account for about 4.4 MiB. Keep XML decoding for AWS Query services such as IAM and STS.
-- [ ] Verify the trusted publisher connection on the first release run. Approve the staged SDK in npm before approving the Nomoss release that depends on it.
 
 ## References
 
