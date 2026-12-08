@@ -1,10 +1,28 @@
 # AWS provider resource coverage
 
-The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) lists the AWS resources that applications can declare in TypeScript. A stack can deploy a type when the [AWS provider](../../providers/aws/management/resourcePolicies.ts) registers a policy that executes its resource commands.
+## Resources a stack can manage
+
+The [management registry](../../providers/aws/generated/managementRegistry.ts) lists the types that a Nomoss stack can create, read, update, and remove through AWS service APIs. The table uses the resource names from the generated TypeScript declarations.
+
+| AWS service | Resources |
+| --- | --- |
+| Certificate Manager (ACM) | Certificate |
+| CloudFront | Distribution, OriginAccessControl |
+| CloudWatch | Alarm |
+| CloudWatch Logs | LogGroup |
+| EC2 | InternetGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCGatewayAttachment |
+| EventBridge | Rule |
+| IAM | Role |
+| Lambda | EventInvokeConfig, Function, Permission |
+| Resource Access Manager (RAM) | ResourceShare |
+| Route 53 | HostedZone, RecordSet |
+| S3 | Bucket, BucketPolicy |
+| SQS | Queue, QueueInlinePolicy |
+| Systems Manager | Parameter |
 
 ## Core AWS declarations
 
-Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/dynamodb/table`. The manifest lists the supported declarations and the pinned Registry source for each type.
+Import a [generated resource declaration](../../providers/aws/generated/resources/) from `@nomoss/aws/resources/<service>/<resource>`, for example `@nomoss/aws/resources/sqs/queue`. The [declaration manifest](../../tools/awsServiceResources/sources/resources.json) records the pinned AWS Registry source for each type. A stack rejects apply for a type that has a declaration but lacks a management policy.
 
 | Application need | Services with declarations |
 | --- | --- |
@@ -64,7 +82,15 @@ For a public subnet, declare the [VPC gateway attachment](../../providers/aws/ge
 
 Nomoss manages [Route 53 public hosted zones](../../providers/aws/management/route53/hostedZone.ts) and [record sets](../../providers/aws/management/route53/recordSet.ts). The record policy accepts every record type in the Route 53 model, including aliases and records with routing policies. Use [record adoption](resource-operations.md#adopt-an-existing-record-set) to claim a retained record while keeping its DNS answers.
 
-The catalog also includes declarations for [ACM certificates](../../providers/aws/generated/resources/certificatemanager/certificate.ts) and [CloudFront distributions](../../providers/aws/generated/resources/cloudfront/distribution.ts). These declarations await native policy registration.
+## CloudFront and ACM
+
+| Resource | What a stack manages |
+| --- | --- |
+| [ACM certificate](../../providers/aws/management/acm/certificate.ts) | Requests the certificate and waits for ACM to issue it before a dependent receives its ARN. Supply a Route 53 hosted zone ID to publish the validation CNAME. The CNAME stays in DNS for later issuance and renewal. Changes to the export setting replace the certificate. |
+| [CloudFront distribution](../../providers/aws/management/cloudfront/distribution.ts) | Manages the configuration, including viewer certificates, aliases, origins, and cache behaviors. Nomoss uses the current distribution version for updates and disables the distribution before removal. A stack can adopt a distribution by account and ID. |
+| [CloudFront origin access control](../../providers/aws/management/cloudfront/originAccessControl.ts) | Manages the settings that tell CloudFront how to sign requests to an origin. The distribution references the control by ID, and the origin's own policy grants CloudFront access. |
+
+CloudFront Functions, cache policies, origin request policies, and response headers policies have declarations. Use existing resources for these settings: pass a function ARN or a policy ID to the distribution. The [live distribution test](../../tests/aws/native/cloudfront/distribution.integration.test.ts) serves HTML from a private S3 bucket over HTTP and HTTPS at a delegated Route 53 name. It also checks that the direct S3 URL returns HTTP 403.
 
 ## Foundational SDK inventory
 
@@ -73,7 +99,7 @@ The [SDK feature table](aws-sdk-feature-support.md) describes protocol, routing,
 | Service | Pinned manifest | SDK result | Live verification |
 | --- | --- | --- | --- |
 | AWS Account Management | [account.json](../../tools/awsServiceResources/sources/account.json) | Published all 18 operations. | `GetRegionOptStatus` returned HTTP 403 `ForbiddenException`. [Trace](http://localhost:16686/trace/3c1c87cbca66d52fde124a50ba77a35c) |
-| ACM | [acm.json](../../tools/awsServiceResources/sources/acm.json) | Exports all 40 operations. Signed HTTP fixtures verified custom URLs with FIPS or dual stack. | `GetAccountConfiguration` and `ListAcmeEndpoints` passed. The `ListCertificates` reply failed validation at `CertificateSummaryList[0].KeyAlgorithm`. |
+| ACM | [acm.json](../../tools/awsServiceResources/sources/acm.json) | Exports all 40 operations. Signed HTTP fixtures verified custom URLs with FIPS or dual stack. The response schemas preserve the key algorithm spelling AWS returns. | `GetAccountConfiguration` and `ListAcmeEndpoints` passed. The certificate policy used `DescribeCertificate` to confirm that ACM issued a DNS-validated certificate. |
 | API Gateway | [apigateway.json](../../tools/awsServiceResources/sources/apigateway.json) | Exports all 124 operations. `GetExport` accepts the export options map and returns the document bytes and modeled headers. | Pending. A signed request against an HTTP fixture requested integration extensions and decoded YAML bytes. |
 | API Gateway V2 | [apigatewayv2.json](../../tools/awsServiceResources/sources/apigatewayv2.json) | Exports all 103 operations. `ExportApi` returns the document bytes. | Pending. A signed request against an HTTP fixture decoded a YAML export. |
 | Application Auto Scaling | [application-auto-scaling.json](../../tools/awsServiceResources/sources/application-auto-scaling.json) | Published all 14 operations. | `DescribeScalableTargets` found no ECS scaling targets. [Trace](http://localhost:16686/trace/c9e278722857d4ddba7dc2b78012b824) |

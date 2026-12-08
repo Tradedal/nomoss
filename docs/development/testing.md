@@ -146,6 +146,20 @@ Before you request credentials on a workstation already configured for integrati
 
 To validate resources in AWS, supply live provider Layers and verify the resources through provider reads. Effect Vitest's it.live selects live test services, such as the clock. The Layers supplied to the test determine which provider it calls.
 
+### Serve S3 content through the CloudFront fixture
+
+Set `NOMOSS_AWS_INTEGRATION_PROFILE` and `NOMOSS_AWS_INTEGRATION_ACCOUNT` for the isolated integration account in `us-east-1`. Use a public hosted zone delegated to that account. Set `NOMOSS_AWS_INTEGRATION_DNS_NAME` to the delegated name and `NOMOSS_AWS_INTEGRATION_DNS_ZONE_ID` to its hosted zone ID.
+
+To create the delegated zone, set `NOMOSS_AWS_INTEGRATION_DNS_PARENT_NAME`, `NOMOSS_AWS_INTEGRATION_DNS_PARENT_ZONE_ID`, `NOMOSS_AWS_INTEGRATION_DNS_PARENT_PROFILE`, and `NOMOSS_AWS_INTEGRATION_DNS_PARENT_ACCOUNT` for the parent zone. Run `node --import tsx tools/provisionAcmDnsIntegration.ts`. Nomoss creates the child zone in the integration account and writes its NS record in the parent account. The command prints the child zone name and ID for the test.
+
+Run `node --import tsx tools/provisionCloudFrontIntegration.ts` to create the distribution through Nomoss. To adopt a disabled distribution that matches the fixture declaration, set `NOMOSS_AWS_INTEGRATION_CLOUDFRONT_DISTRIBUTION_ID` to that ID for setup and later tests. Keep `.nomoss/state` between runs. Subsequent setup runs return the saved distribution ID.
+
+```sh
+yarn exec vitest run --config vitest.integration.config.ts tests/aws/native/cloudfront/distribution.integration.test.ts --pool forks
+```
+
+On the first run, Nomoss requests the ACM certificate and waits for CloudFront to deploy the origin configuration. Later runs reuse the distribution, certificate, bucket, and DNS alias. Each run uploads a fresh HTML object and reads it over HTTP and HTTPS at the delegated name. The test also checks that S3 denies direct access. It removes the object when it ends.
+
 ## Test Stripe workflows
 
 The live Stripe suite exercises three billing applications to check resource updates and their application outputs. One has a single offer, and another exports three offers and a webhook. When a price amount changes, the suite follows the replacement price ID into the dependent portal configuration and exported application IDs.

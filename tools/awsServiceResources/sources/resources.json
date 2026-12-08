@@ -1323,6 +1323,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-distribution.json",
+      "management": {
+        "module": "cloudfront/distribution",
+        "export": "CloudFrontDistributionPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "e31efc5761497cd2b6ce91aeda7893790fb038deeb5b2ee3a8686df708112c6f"
     },
@@ -1333,6 +1337,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cloudfront-originaccesscontrol.json",
+      "management": {
+        "module": "cloudfront/originAccessControl",
+        "export": "CloudFrontOriginAccessControlPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "8da07949408f364515b8078c1801f9247969775521be31a920cb51126ce9e214"
     },
@@ -1396,6 +1404,35 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-certificatemanager-certificate.json",
+      "management": {
+        "module": "acm/certificate",
+        "export": "AcmCertificatePolicy"
+      },
+      "corrections": [
+        {
+          "id": "acm-certificate-export-requires-replacement",
+          "reason": "The pinned ACM Smithy model for CertificateOptions.Export says the export setting is fixed at creation.",
+          "op": "replace",
+          "path": ["createOnlyProperties"],
+          "expected": [
+            "/properties/SubjectAlternativeNames",
+            "/properties/DomainValidationOptions",
+            "/properties/ValidationMethod",
+            "/properties/KeyAlgorithm",
+            "/properties/DomainName",
+            "/properties/CertificateAuthorityArn"
+          ],
+          "value": [
+            "/properties/SubjectAlternativeNames",
+            "/properties/DomainValidationOptions",
+            "/properties/ValidationMethod",
+            "/properties/KeyAlgorithm",
+            "/properties/DomainName",
+            "/properties/CertificateAuthorityArn",
+            "/properties/CertificateExport"
+          ]
+        }
+      ],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "03dd732268062957813e696aa8c4a1c96f5bfea736383c58506facefb4ecef47"
     },

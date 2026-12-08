@@ -1,5 +1,7 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+
+import { max128CodePoints } from "@nomoss/aws/json-codecs";
 import { Schema } from "effect";
 
 export type _String29chlgnnc4uyq = string;
@@ -34,11 +36,7 @@ export const _String2qejpkgoc2jon = Schema.String.check(
     expected: "a value with a length of at least 1",
   }),
 )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-  )
+  .check(max128CodePoints)
   .check(
     Schema.isPattern(
       new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
@@ -730,25 +728,6 @@ export const RevocationReason = Schema.Literals([
   "A_A_COMPROMISE",
 ]).annotate({ identifier: "RevocationReason" });
 
-export type KeyAlgorithm =
-  | "RSA_1024"
-  | "RSA_2048"
-  | "RSA_3072"
-  | "RSA_4096"
-  | "EC_prime256v1"
-  | "EC_secp384r1"
-  | "EC_secp521r1";
-
-export const KeyAlgorithm = Schema.Literals([
-  "RSA_1024",
-  "RSA_2048",
-  "RSA_3072",
-  "RSA_4096",
-  "EC_prime256v1",
-  "EC_secp384r1",
-  "EC_secp521r1",
-]).annotate({ identifier: "KeyAlgorithm" });
-
 export type FailureReason =
   | "NO_AVAILABLE_CONTACTS"
   | "ADDITIONAL_VERIFICATION_REQUIRED"
@@ -1033,7 +1012,7 @@ export type CertificateDetail = {
   readonly RevocationReason?: RevocationReason;
   readonly NotBefore?: number;
   readonly NotAfter?: number;
-  readonly KeyAlgorithm?: KeyAlgorithm;
+  readonly KeyAlgorithm?: string;
   readonly SignatureAlgorithm?: string;
   readonly InUseBy?: globalThis.ReadonlyArray<string>;
   readonly FailureReason?: FailureReason;
@@ -1115,7 +1094,7 @@ export const CertificateDetail = Schema.Struct({
       Schema.isFinite().annotate({ expected: "a finite number" }),
     ),
   ),
-  KeyAlgorithm: Schema.optionalKey(KeyAlgorithm),
+  KeyAlgorithm: Schema.optionalKey(Schema.String),
   SignatureAlgorithm: Schema.optionalKey(Schema.String),
   InUseBy: Schema.optionalKey(Schema.Array(Schema.String)),
   FailureReason: Schema.optionalKey(FailureReason),
@@ -1142,12 +1121,7 @@ export const _String2dxf4g2bbqchp = Schema.String.annotate({
       expected: "a string with at least 4 code points",
     }),
   )
-  .check(
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-      identifier: "_String2dxf4g2bbqchp",
-    }),
-  );
+  .check(max128CodePoints.annotate({ identifier: "_String2dxf4g2bbqchp" }));
 
 export type _String2kg0miz3j0fmd = string;
 
@@ -1541,6 +1515,25 @@ export const DomainValidationSummary = Schema.Struct({
   RequestedValidationConfiguration: Schema.optionalKey(ValidationConfiguration),
 }).annotate({ identifier: "DomainValidationSummary" });
 
+export type KeyAlgorithm =
+  | "RSA_1024"
+  | "RSA_2048"
+  | "RSA_3072"
+  | "RSA_4096"
+  | "EC_prime256v1"
+  | "EC_secp384r1"
+  | "EC_secp521r1";
+
+export const KeyAlgorithm = Schema.Literals([
+  "RSA_1024",
+  "RSA_2048",
+  "RSA_3072",
+  "RSA_4096",
+  "EC_prime256v1",
+  "EC_secp384r1",
+  "EC_secp521r1",
+]).annotate({ identifier: "KeyAlgorithm" });
+
 export type Filters = {
   readonly extendedKeyUsage?: globalThis.ReadonlyArray<ExtendedKeyUsageName>;
   readonly keyUsage?: globalThis.ReadonlyArray<KeyUsageName>;
@@ -1576,7 +1569,7 @@ export type CertificateSummary = {
   readonly HasAdditionalSubjectAlternativeNames?: boolean;
   readonly Status?: CertificateStatus;
   readonly Type?: CertificateType;
-  readonly KeyAlgorithm?: KeyAlgorithm;
+  readonly KeyAlgorithm?: string;
   readonly KeyUsages?: globalThis.ReadonlyArray<KeyUsageName>;
   readonly ExtendedKeyUsages?: globalThis.ReadonlyArray<ExtendedKeyUsageName>;
   readonly ExportOption?: CertificateExport;
@@ -1612,7 +1605,7 @@ export const CertificateSummary = Schema.Struct({
   HasAdditionalSubjectAlternativeNames: Schema.optionalKey(Schema.Boolean),
   Status: Schema.optionalKey(CertificateStatus),
   Type: Schema.optionalKey(CertificateType),
-  KeyAlgorithm: Schema.optionalKey(KeyAlgorithm),
+  KeyAlgorithm: Schema.optionalKey(Schema.String),
   KeyUsages: Schema.optionalKey(Schema.Array(KeyUsageName)),
   ExtendedKeyUsages: Schema.optionalKey(Schema.Array(ExtendedKeyUsageName)),
   ExportOption: Schema.optionalKey(CertificateExport),

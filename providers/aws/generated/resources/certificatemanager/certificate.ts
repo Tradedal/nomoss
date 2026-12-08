@@ -82,6 +82,7 @@ export const AWSCertificateResourceSchema = ResourceSchemaAnnotationSchema.make(
         ["KeyAlgorithm"],
         ["DomainName"],
         ["CertificateAuthorityArn"],
+        ["CertificateExport"],
       ],
     },
     primaryIdentifier: ["/properties/Id"],
