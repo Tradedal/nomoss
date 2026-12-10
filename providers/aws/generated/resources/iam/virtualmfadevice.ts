@@ -1,20 +1,31 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("[\\w+=,.@-]+", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("(\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)", "u"),
+);
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("[\\w+=/:,.@-]+", "u"),
+);
 interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -48,14 +59,12 @@ const Tag = Schema.Struct({
   description: "A key-value pair to associate with a resource.",
   identifier: "Tag",
 });
-
 interface ResourceInputProperties {
   readonly VirtualMfaDeviceName?: string;
   readonly Path?: string;
   readonly Users: globalThis.ReadonlyArray<string>;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
-
 const ResourceInputProperties = Schema.Struct({
   VirtualMfaDeviceName: Schema.optionalKey(
     Schema.String.check(
@@ -69,7 +78,7 @@ const ResourceInputProperties = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("[\\w+=,.@-]+", "u")).annotate({
+        resourcePattern_1.annotate({
           expected: "a string matching the RegExp [\\w+=,.@-]+",
         }),
       ),
@@ -86,12 +95,7 @@ const ResourceInputProperties = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "(\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_2.annotate({
           expected:
             "a string matching the RegExp (\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F)",
         }),
@@ -100,9 +104,7 @@ const ResourceInputProperties = Schema.Struct({
   Users: Schema.Array(Schema.String),
   Tags: Schema.optionalKey(Schema.Array(Tag)),
 });
-
 export type AWSVirtualMFADeviceProps = ResourceInputProperties;
-
 export const AWSVirtualMFADeviceResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -116,16 +118,13 @@ export const AWSVirtualMFADeviceResourceSchema =
     },
     primaryIdentifier: ["/properties/SerialNumber"],
   });
-
 export const AWSVirtualMFADevicePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSVirtualMFADeviceResourceSchema,
 );
-
 export interface AWSVirtualMFADeviceOutputs {
   readonly SerialNumber?: string;
 }
-
 export const AWSVirtualMFADeviceOutputsSchema = Schema.Struct({
   SerialNumber: Schema.optionalKey(
     Schema.String.check(
@@ -139,30 +138,25 @@ export const AWSVirtualMFADeviceOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("[\\w+=/:,.@-]+", "u")).annotate(
-          { expected: "a string matching the RegExp [\\w+=/:,.@-]+" },
-        ),
+        resourcePattern_3.annotate({
+          expected: "a string matching the RegExp [\\w+=/:,.@-]+",
+        }),
       ),
   ),
 });
-
 export type AWSVirtualMFADeviceRequest = ResourceInputProperties;
-
 export const AWSVirtualMFADeviceRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSVirtualMFADeviceRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSVirtualMFADeviceRelationshipIssues = [];
-
 export const AWSVirtualMFADeviceResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("virtualmfadevice"),
 });
-
 /**
  * The AWSVirtualMFADeviceResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -188,7 +182,6 @@ export class AWSVirtualMFADeviceResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -205,8 +198,20 @@ export class AWSVirtualMFADeviceResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVirtualMFADeviceOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVirtualMFADeviceOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -219,10 +224,8 @@ export function createAWSVirtualMFADeviceDeclaration<Props>(
 ): AWSVirtualMFADeviceResource<Props> {
   const resource: AWSVirtualMFADeviceResource<Props> =
     new AWSVirtualMFADeviceResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSVirtualMFADevice resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -230,25 +233,19 @@ export function createAWSVirtualMFADeviceDeclaration<Props>(
 export const AWSVirtualMFADevice = Effect.fn("AWSVirtualMFADevice")(
   function* (input: { logicalId: string; props: AWSVirtualMFADeviceProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSVirtualMFADevicePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSVirtualMFADeviceResourceTypeSchema, {
       propsSchema: AWSVirtualMFADevicePropsSchema,
       requestSchema: AWSVirtualMFADeviceRequestSchema,
       outputsSchema: AWSVirtualMFADeviceOutputsSchema,
       props,
     });
-
     const resource: AWSVirtualMFADeviceResource =
       createAWSVirtualMFADeviceDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

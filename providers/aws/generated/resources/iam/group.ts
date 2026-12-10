@@ -1,11 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,12 +20,32 @@ interface Policy {
   readonly PolicyDocument:
     | string
     | {
+        readonly [x: string]: ResourceInputJson;
+      };
+  readonly PolicyName: string;
+}
+const Policy = Schema.Struct({
+  PolicyDocument: Schema.Union([
+    Schema.String,
+    Schema.Record(Schema.String, ResourceInputJsonSchema),
+  ]).annotate({ description: "The policy document." }),
+  PolicyName: Schema.String.annotate({
+    description: "The friendly name (not ARN) identifying the policy.",
+  }),
+}).annotate({
+  description:
+    "Contains information about an attached policy.\n An attached policy is a managed policy that has been attached to a user, group, or role.\n For more information about managed policies, see [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.",
+  identifier: "Policy",
+});
+interface Policy_1 {
+  readonly PolicyDocument:
+    | string
+    | {
         readonly [x: string]: Schema.Json;
       };
   readonly PolicyName: string;
 }
-
-const Policy = Schema.Struct({
+const Policy_1 = Schema.Struct({
   PolicyDocument: Schema.Union([
     Schema.String,
     Schema.Record(
@@ -34,16 +59,8 @@ const Policy = Schema.Struct({
 }).annotate({
   description:
     "Contains information about an attached policy.\n An attached policy is a managed policy that has been attached to a user, group, or role.\n For more information about managed policies, see [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.",
-  identifier: "Policy",
+  identifier: "Policy_1",
 });
-
-type ResourceInputItems = globalThis.ReadonlyArray<Policy>;
-
-const ResourceInputItems = Schema.Array(Policy).annotate({
-  description:
-    "Adds or updates an inline policy document that is embedded in the specified IAM group. To view AWS::IAM::Group snippets, see [Declaring an Group Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-group).\n  The name of each inline policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a group, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
-});
-
 export interface AWSGroupProps {
   readonly GroupName?: string;
   readonly ManagedPolicyArns?: globalThis.ReadonlyArray<
@@ -55,9 +72,8 @@ export interface AWSGroupProps {
     | string
   >;
   readonly Path?: string;
-  readonly Policies?: ResourceInputItems;
+  readonly Policies?: globalThis.ReadonlyArray<Policy>;
 }
-
 export const AWSGroupResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "iam",
@@ -70,7 +86,6 @@ export const AWSGroupResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/GroupName"],
 });
-
 export const AWSGroupPropsSchema = annotateResourceSchema(
   Schema.Struct({
     GroupName: Schema.optionalKey(
@@ -119,16 +134,19 @@ export const AWSGroupPropsSchema = annotateResourceSchema(
           "The path to the group. For more information about paths, see [IAM identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.\n This parameter is optional. If it is not included, it defaults to a slash (/).\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (``\\u0021``) through the DEL character (``\\u007F``), including most punctuation characters, digits, and upper and lowercased letters.",
       }),
     ),
-    Policies: Schema.optionalKey(ResourceInputItems),
+    Policies: Schema.optionalKey(
+      Schema.Array(Policy).annotate({
+        description:
+          "Adds or updates an inline policy document that is embedded in the specified IAM group. To view AWS::IAM::Group snippets, see [Declaring an Group Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-group).\n  The name of each inline policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a group, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
+      }),
+    ),
   }),
   AWSGroupResourceSchema,
 );
-
 export interface AWSGroupOutputs {
   readonly Arn?: string;
   readonly GroupName?: string;
 }
-
 export const AWSGroupOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   GroupName: Schema.optionalKey(
@@ -138,14 +156,12 @@ export const AWSGroupOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSGroupRequest {
   readonly GroupName?: string;
   readonly ManagedPolicyArns?: globalThis.ReadonlyArray<string>;
   readonly Path?: string;
-  readonly Policies?: ResourceInputItems;
+  readonly Policies?: globalThis.ReadonlyArray<Policy_1>;
 }
-
 export const AWSGroupRequestSchema = Schema.Struct({
   GroupName: Schema.optionalKey(
     Schema.String.annotate({
@@ -169,22 +185,24 @@ export const AWSGroupRequestSchema = Schema.Struct({
         "The path to the group. For more information about paths, see [IAM identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.\n This parameter is optional. If it is not included, it defaults to a slash (/).\n This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (``\\u0021``) through the DEL character (``\\u007F``), including most punctuation characters, digits, and upper and lowercased letters.",
     }),
   ),
-  Policies: Schema.optionalKey(ResourceInputItems),
+  Policies: Schema.optionalKey(
+    Schema.Array(Policy_1).annotate({
+      description:
+        "Adds or updates an inline policy document that is embedded in the specified IAM group. To view AWS::IAM::Group snippets, see [Declaring an Group Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-group).\n  The name of each inline policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a group, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
+    }),
+  ),
 });
-
 /**
  * The AWSGroupRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSGroupRelationshipIssues = [];
-
 export const AWSGroupResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("group"),
 });
-
 /**
  * The AWSGroupResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -208,7 +226,6 @@ export class AWSGroupResource<Props = AWSGroupProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -222,7 +239,6 @@ export class AWSGroupResource<Props = AWSGroupProps> extends ResourceEntity<{
     );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -237,8 +253,18 @@ export class AWSGroupResource<Props = AWSGroupProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSGroupOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSGroupOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -254,10 +280,8 @@ export function createAWSGroupDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSGroup resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -267,25 +291,19 @@ export const AWSGroup = Effect.fn("AWSGroup")(function* (input: {
   props: AWSGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSGroupPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSGroupResourceTypeSchema, {
     propsSchema: AWSGroupPropsSchema,
     requestSchema: AWSGroupRequestSchema,
     outputsSchema: AWSGroupOutputsSchema,
     props,
   });
-
   const resource: AWSGroupResource = createAWSGroupDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

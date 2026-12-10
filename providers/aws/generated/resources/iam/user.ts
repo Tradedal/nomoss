@@ -1,11 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -14,13 +19,76 @@ import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBindin
 interface Policy {
   readonly PolicyDocument:
     | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
+  readonly PolicyName: string;
+}
+const Policy = Schema.Struct({
+  PolicyDocument: Schema.Union([
+    Schema.Record(Schema.String, ResourceInputJsonSchema),
+    Schema.String,
+  ]).annotate({
+    description:
+      "The entire contents of the policy that defines permissions. For more information, see [Overview of JSON policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json).",
+  }),
+  PolicyName: Schema.String.annotate({
+    description: "The friendly name (not ARN) identifying the policy.",
+  }),
+}).annotate({
+  description:
+    "Contains information about an attached policy.\n An attached policy is a managed policy that has been attached to a user, group, or role.\n For more information about managed policies, refer to [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.",
+  identifier: "Policy",
+});
+interface LoginProfile {
+  readonly PasswordResetRequired?: boolean;
+  readonly Password: string;
+}
+const LoginProfile = Schema.Struct({
+  PasswordResetRequired: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Specifies whether the user is required to set a new password on next sign-in.",
+    }),
+  ),
+  Password: Schema.String.annotate({ description: "The user's password." }),
+}).annotate({
+  description:
+    "Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.",
+  identifier: "LoginProfile",
+});
+interface Tag {
+  readonly Key: string;
+  readonly Value: string;
+}
+const Tag = Schema.Struct({
+  Key: Schema.String.annotate({
+    description:
+      "The key name that can be used to look up or retrieve the associated value. For example, ``Department`` or ``Cost Center`` are common choices.",
+  }),
+  Value: Schema.String.annotate({
+    description:
+      "The value associated with this tag. For example, tags with a key name of ``Department`` could have values such as ``Human Resources``, ``Accounting``, and ``Support``. Tags with a key name of ``Cost Center`` might have values that consist of the number associated with the different cost centers in your company. Typically, many resources have tags with the same key name but with different values.",
+  }),
+}).annotate({
+  description:
+    "A structure that represents user-provided metadata that can be associated with an IAM resource. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.",
+  identifier: "Tag",
+});
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+const ResourceInputItems = Schema.Array(Tag).annotate({
+  description:
+    "A list of tags that you want to attach to the new user. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.\n  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.",
+});
+interface Policy_1 {
+  readonly PolicyDocument:
+    | {
         readonly [x: string]: Schema.Json;
       }
     | string;
   readonly PolicyName: string;
 }
-
-const Policy = Schema.Struct({
+const Policy_1 = Schema.Struct({
   PolicyDocument: Schema.Union([
     Schema.Record(
       Schema.String,
@@ -37,62 +105,8 @@ const Policy = Schema.Struct({
 }).annotate({
   description:
     "Contains information about an attached policy.\n An attached policy is a managed policy that has been attached to a user, group, or role.\n For more information about managed policies, refer to [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.",
-  identifier: "Policy",
+  identifier: "Policy_1",
 });
-
-type ResourceInputItems = globalThis.ReadonlyArray<Policy>;
-
-const ResourceInputItems = Schema.Array(Policy).annotate({
-  description:
-    "Adds or updates an inline policy document that is embedded in the specified IAM user. To view AWS::IAM::User snippets, see [Declaring an User Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-user).\n  The name of each policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a user, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
-});
-
-interface LoginProfile {
-  readonly PasswordResetRequired?: boolean;
-  readonly Password: string;
-}
-
-const LoginProfile = Schema.Struct({
-  PasswordResetRequired: Schema.optionalKey(
-    Schema.Boolean.annotate({
-      description:
-        "Specifies whether the user is required to set a new password on next sign-in.",
-    }),
-  ),
-  Password: Schema.String.annotate({ description: "The user's password." }),
-}).annotate({
-  description:
-    "Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.",
-  identifier: "LoginProfile",
-});
-
-interface Tag {
-  readonly Key: string;
-  readonly Value: string;
-}
-
-const Tag = Schema.Struct({
-  Key: Schema.String.annotate({
-    description:
-      "The key name that can be used to look up or retrieve the associated value. For example, ``Department`` or ``Cost Center`` are common choices.",
-  }),
-  Value: Schema.String.annotate({
-    description:
-      "The value associated with this tag. For example, tags with a key name of ``Department`` could have values such as ``Human Resources``, ``Accounting``, and ``Support``. Tags with a key name of ``Cost Center`` might have values that consist of the number associated with the different cost centers in your company. Typically, many resources have tags with the same key name but with different values.",
-  }),
-}).annotate({
-  description:
-    "A structure that represents user-provided metadata that can be associated with an IAM resource. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.",
-  identifier: "Tag",
-});
-
-type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
-
-const ResourceInputItems_1 = Schema.Array(Tag).annotate({
-  description:
-    "A list of tags that you want to attach to the new user. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.\n  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.",
-});
-
 export interface AWSUserProps {
   readonly Path?: string;
   readonly ManagedPolicyArns?: globalThis.ReadonlyArray<
@@ -103,7 +117,7 @@ export interface AWSUserProps {
       }>
     | string
   >;
-  readonly Policies?: ResourceInputItems;
+  readonly Policies?: globalThis.ReadonlyArray<Policy>;
   readonly UserName?: string;
   readonly Groups?: globalThis.ReadonlyArray<
     | ResourceEntity<{
@@ -114,7 +128,7 @@ export interface AWSUserProps {
     | string
   >;
   readonly LoginProfile?: LoginProfile;
-  readonly Tags?: ResourceInputItems_1;
+  readonly Tags?: ResourceInputItems;
   readonly PermissionsBoundary?:
     | ResourceEntity<{
         readonly provider: "aws";
@@ -123,7 +137,6 @@ export interface AWSUserProps {
       }>
     | string;
 }
-
 export const AWSUserResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "iam",
@@ -136,7 +149,6 @@ export const AWSUserResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/UserName"],
 });
-
 export const AWSUserPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Path: Schema.optionalKey(
@@ -179,7 +191,12 @@ export const AWSUserPropsSchema = annotateResourceSchema(
           }),
         ),
     ),
-    Policies: Schema.optionalKey(ResourceInputItems),
+    Policies: Schema.optionalKey(
+      Schema.Array(Policy).annotate({
+        description:
+          "Adds or updates an inline policy document that is embedded in the specified IAM user. To view AWS::IAM::User snippets, see [Declaring an User Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-user).\n  The name of each policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a user, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
+      }),
+    ),
     UserName: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -214,7 +231,7 @@ export const AWSUserPropsSchema = annotateResourceSchema(
       }),
     ),
     LoginProfile: Schema.optionalKey(LoginProfile),
-    Tags: Schema.optionalKey(ResourceInputItems_1),
+    Tags: Schema.optionalKey(ResourceInputItems),
     PermissionsBoundary: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -244,12 +261,10 @@ export const AWSUserPropsSchema = annotateResourceSchema(
   }),
   AWSUserResourceSchema,
 );
-
 export interface AWSUserOutputs {
   readonly Arn?: string;
   readonly UserName?: string;
 }
-
 export const AWSUserOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   UserName: Schema.optionalKey(
@@ -259,18 +274,16 @@ export const AWSUserOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSUserRequest {
   readonly Path?: string;
   readonly ManagedPolicyArns?: globalThis.ReadonlyArray<string>;
-  readonly Policies?: ResourceInputItems;
+  readonly Policies?: globalThis.ReadonlyArray<Policy_1>;
   readonly UserName?: string;
   readonly Groups?: globalThis.ReadonlyArray<string>;
   readonly LoginProfile?: LoginProfile;
-  readonly Tags?: ResourceInputItems_1;
+  readonly Tags?: ResourceInputItems;
   readonly PermissionsBoundary?: string;
 }
-
 export const AWSUserRequestSchema = Schema.Struct({
   Path: Schema.optionalKey(
     Schema.String.annotate({
@@ -288,7 +301,12 @@ export const AWSUserRequestSchema = Schema.Struct({
         Schema.isUnique().annotate({ expected: "an array with unique items" }),
       ),
   ),
-  Policies: Schema.optionalKey(ResourceInputItems),
+  Policies: Schema.optionalKey(
+    Schema.Array(Policy_1).annotate({
+      description:
+        "Adds or updates an inline policy document that is embedded in the specified IAM user. To view AWS::IAM::User snippets, see [Declaring an User Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-user).\n  The name of each policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a user, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.",
+    }),
+  ),
   UserName: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -301,7 +319,7 @@ export const AWSUserRequestSchema = Schema.Struct({
     }),
   ),
   LoginProfile: Schema.optionalKey(LoginProfile),
-  Tags: Schema.optionalKey(ResourceInputItems_1),
+  Tags: Schema.optionalKey(ResourceInputItems),
   PermissionsBoundary: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -309,20 +327,17 @@ export const AWSUserRequestSchema = Schema.Struct({
     }),
   ),
 });
-
 /**
  * The AWSUserRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSUserRelationshipIssues = [];
-
 export const AWSUserResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("iam"),
   resource: Schema.Literal("user"),
 });
-
 /**
  * The AWSUserResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -346,7 +361,6 @@ export class AWSUserResource<Props = AWSUserProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -360,7 +374,6 @@ export class AWSUserResource<Props = AWSUserProps> extends ResourceEntity<{
     );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -375,8 +388,18 @@ export class AWSUserResource<Props = AWSUserProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSUserOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSUserOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -392,10 +415,8 @@ export function createAWSUserDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSUser resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -405,25 +426,19 @@ export const AWSUser = Effect.fn("AWSUser")(function* (input: {
   props: AWSUserProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSUserPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSUserResourceTypeSchema, {
     propsSchema: AWSUserPropsSchema,
     requestSchema: AWSUserRequestSchema,
     outputsSchema: AWSUserOutputsSchema,
     props,
   });
-
   const resource: AWSUserResource = createAWSUserDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

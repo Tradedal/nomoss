@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -18,7 +21,6 @@ interface S3Destination {
   readonly BucketRegion: string;
   readonly SyncFormat: string;
 }
-
 const S3Destination = Schema.Struct({
   KMSKeyArn: Schema.optionalKey(
     Schema.String.check(
@@ -70,12 +72,10 @@ const S3Destination = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "S3Destination" });
-
 interface AwsOrganizationsSource {
   readonly OrganizationalUnits?: globalThis.ReadonlyArray<string>;
   readonly OrganizationSourceType: string;
 }
-
 const AwsOrganizationsSource = Schema.Struct({
   OrganizationalUnits: Schema.optionalKey(Schema.Array(Schema.String)),
   OrganizationSourceType: Schema.String.check(
@@ -88,14 +88,12 @@ const AwsOrganizationsSource = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "AwsOrganizationsSource" });
-
 interface SyncSource {
   readonly IncludeFutureRegions?: boolean;
   readonly SourceRegions: globalThis.ReadonlyArray<string>;
   readonly SourceType: string;
   readonly AwsOrganizationsSource?: AwsOrganizationsSource;
 }
-
 const SyncSource = Schema.Struct({
   IncludeFutureRegions: Schema.optionalKey(Schema.Boolean),
   SourceRegions: Schema.Array(Schema.String),
@@ -110,7 +108,6 @@ const SyncSource = Schema.Struct({
   ),
   AwsOrganizationsSource: Schema.optionalKey(AwsOrganizationsSource),
 }).annotate({ identifier: "SyncSource" });
-
 export interface AWSResourceDataSyncProps {
   readonly S3Destination?: S3Destination;
   readonly KMSKeyArn?: string;
@@ -128,7 +125,6 @@ export interface AWSResourceDataSyncProps {
   readonly SyncType?: string;
   readonly BucketPrefix?: string;
 }
-
 export const AWSResourceDataSyncResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -151,7 +147,6 @@ export const AWSResourceDataSyncResourceSchema =
     },
     primaryIdentifier: ["/properties/SyncName"],
   });
-
 export const AWSResourceDataSyncPropsSchema = annotateResourceSchema(
   Schema.Struct({
     S3Destination: Schema.optionalKey(S3Destination),
@@ -254,11 +249,9 @@ export const AWSResourceDataSyncPropsSchema = annotateResourceSchema(
   }),
   AWSResourceDataSyncResourceSchema,
 );
-
 export interface AWSResourceDataSyncOutputs {
   readonly SyncName: string;
 }
-
 export const AWSResourceDataSyncOutputsSchema = Schema.Struct({
   SyncName: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -270,7 +263,6 @@ export const AWSResourceDataSyncOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSResourceDataSyncRequest {
   readonly S3Destination?: S3Destination;
   readonly KMSKeyArn?: string;
@@ -282,7 +274,6 @@ export interface AWSResourceDataSyncRequest {
   readonly SyncType?: string;
   readonly BucketPrefix?: string;
 }
-
 export const AWSResourceDataSyncRequestSchema = Schema.Struct({
   S3Destination: Schema.optionalKey(S3Destination),
   KMSKeyArn: Schema.optionalKey(
@@ -362,20 +353,17 @@ export const AWSResourceDataSyncRequestSchema = Schema.Struct({
     ),
   ),
 });
-
 /**
  * The AWSResourceDataSyncRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSResourceDataSyncRelationshipIssues = [];
-
 export const AWSResourceDataSyncResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ssm"),
   resource: Schema.Literal("resourcedatasync"),
 });
-
 /**
  * The AWSResourceDataSyncResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -401,7 +389,6 @@ export class AWSResourceDataSyncResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -416,8 +403,20 @@ export class AWSResourceDataSyncResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSResourceDataSyncOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSResourceDataSyncOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -430,10 +429,8 @@ export function createAWSResourceDataSyncDeclaration<Props>(
 ): AWSResourceDataSyncResource<Props> {
   const resource: AWSResourceDataSyncResource<Props> =
     new AWSResourceDataSyncResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSResourceDataSync resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -441,25 +438,19 @@ export function createAWSResourceDataSyncDeclaration<Props>(
 export const AWSResourceDataSync = Effect.fn("AWSResourceDataSync")(
   function* (input: { logicalId: string; props: AWSResourceDataSyncProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSResourceDataSyncPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSResourceDataSyncResourceTypeSchema, {
       propsSchema: AWSResourceDataSyncPropsSchema,
       requestSchema: AWSResourceDataSyncRequestSchema,
       outputsSchema: AWSResourceDataSyncOutputsSchema,
       props,
     });
-
     const resource: AWSResourceDataSyncResource =
       createAWSResourceDataSyncDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

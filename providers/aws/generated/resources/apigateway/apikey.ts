@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -27,7 +30,6 @@ interface StageKey {
       }>
     | string;
 }
-
 const StageKey = Schema.Struct({
   RestApiId: Schema.optionalKey(
     Schema.Union([
@@ -80,12 +82,10 @@ const StageKey = Schema.Struct({
     "``StageKey`` is a property of the [AWS::ApiGateway::ApiKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-apikey.html) resource that specifies the stage to associate with the API key. This association allows only clients with the key to make requests to methods in that stage.",
   identifier: "StageKey",
 });
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -113,16 +113,12 @@ const Tag = Schema.Struct({
     "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({ description: "" });
-
 interface StageKey_1 {
   readonly RestApiId?: string;
   readonly StageName?: string;
 }
-
 const StageKey_1 = Schema.Struct({
   RestApiId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   StageName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -131,7 +127,6 @@ const StageKey_1 = Schema.Struct({
     "``StageKey`` is a property of the [AWS::ApiGateway::ApiKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-apikey.html) resource that specifies the stage to associate with the API key. This association allows only clients with the key to make requests to methods in that stage.",
   identifier: "StageKey_1",
 });
-
 export interface AWSApiKeyProps {
   readonly CustomerId?: string;
   readonly Description?: string;
@@ -142,7 +137,6 @@ export interface AWSApiKeyProps {
   readonly Tags?: ResourceInputItems;
   readonly Value?: string;
 }
-
 export const AWSApiKeyResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigateway",
@@ -155,7 +149,6 @@ export const AWSApiKeyResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/APIKeyId"],
 });
-
 export const AWSApiKeyPropsSchema = annotateResourceSchema(
   Schema.Struct({
     CustomerId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -186,15 +179,12 @@ export const AWSApiKeyPropsSchema = annotateResourceSchema(
   }),
   AWSApiKeyResourceSchema,
 );
-
 export interface AWSApiKeyOutputs {
   readonly APIKeyId?: string;
 }
-
 export const AWSApiKeyOutputsSchema = Schema.Struct({
   APIKeyId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSApiKeyRequest {
   readonly CustomerId?: string;
   readonly Description?: string;
@@ -205,7 +195,6 @@ export interface AWSApiKeyRequest {
   readonly Tags?: ResourceInputItems;
   readonly Value?: string;
 }
-
 export const AWSApiKeyRequestSchema = Schema.Struct({
   CustomerId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Description: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -229,20 +218,17 @@ export const AWSApiKeyRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(ResourceInputItems),
   Value: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 /**
  * The AWSApiKeyRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSApiKeyRelationshipIssues = [];
-
 export const AWSApiKeyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigateway"),
   resource: Schema.Literal("apikey"),
 });
-
 /**
  * The AWSApiKeyResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -266,7 +252,6 @@ export class AWSApiKeyResource<Props = AWSApiKeyProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -281,8 +266,18 @@ export class AWSApiKeyResource<Props = AWSApiKeyProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSApiKeyOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSApiKeyOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -298,10 +293,8 @@ export function createAWSApiKeyDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSApiKey resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -311,25 +304,19 @@ export const AWSApiKey = Effect.fn("AWSApiKey")(function* (input: {
   props: AWSApiKeyProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSApiKeyPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSApiKeyResourceTypeSchema, {
     propsSchema: AWSApiKeyPropsSchema,
     requestSchema: AWSApiKeyRequestSchema,
     outputsSchema: AWSApiKeyOutputsSchema,
     props,
   });
-
   const resource: AWSApiKeyResource = createAWSApiKeyDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

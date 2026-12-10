@@ -1,20 +1,37 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^(?!aws:)[ a-zA-Z+-=._:/]+$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^[\\s\\w+-=\\.:/@]*$", "u"),
+);
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$", "u"),
+);
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:[a-z-]*:acm:[a-z0-9-]*:\\d{12}:certificate\\/[0-9A-Za-z_/-]*$",
+    "u",
+  ),
+);
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -31,9 +48,7 @@ const Tag = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(?!aws:)[ a-zA-Z+-=._:/]+$", "u"),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected: "a string matching the RegExp ^(?!aws:)[ a-zA-Z+-=._:/]+$",
       }),
     ),
@@ -52,9 +67,7 @@ const Tag = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[\\s\\w+-=\\.:/@]*$", "u"),
-      ).annotate({
+      resourcePattern_2.annotate({
         expected: "a string matching the RegExp ^[\\s\\w+-=\\.:/@]*$",
       }),
     ),
@@ -63,9 +76,7 @@ const Tag = Schema.Struct({
     "An arbitrary set of tags (key-value pairs) for this Domain Name.",
   identifier: "Tag",
 });
-
 type Tags = globalThis.ReadonlyArray<Tag>;
-
 const Tags = Schema.Array(Tag)
   .annotate({
     description:
@@ -77,14 +88,12 @@ const Tags = Schema.Array(Tag)
       identifier: "Tags",
     }),
   );
-
 interface ResourceInputProperties {
   readonly DomainName: string;
   readonly Description?: string;
   readonly CertificateArn: string;
   readonly Tags?: Tags;
 }
-
 const ResourceInputProperties = Schema.Struct({
   DomainName: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -97,12 +106,7 @@ const ResourceInputProperties = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_3.annotate({
         expected:
           "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
       }),
@@ -129,21 +133,14 @@ const ResourceInputProperties = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:[a-z-]*:acm:[a-z0-9-]*:\\d{12}:certificate\\/[0-9A-Za-z_/-]*$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_4.annotate({
         expected:
           "a string matching the RegExp ^arn:[a-z-]*:acm:[a-z0-9-]*:\\d{12}:certificate\\/[0-9A-Za-z_/-]*$",
       }),
     ),
   Tags: Schema.optionalKey(Tags),
 });
-
 export type AWSDomainNameProps = ResourceInputProperties;
-
 export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "appsync",
@@ -156,19 +153,16 @@ export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/DomainName"],
 });
-
 export const AWSDomainNamePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSDomainNameResourceSchema,
 );
-
 export interface AWSDomainNameOutputs {
   readonly AppSyncDomainName?: string;
   readonly HostedZoneId?: string;
   readonly DomainNameArn?: string;
   readonly DomainName: string;
 }
-
 export const AWSDomainNameOutputsSchema = Schema.Struct({
   AppSyncDomainName: Schema.optionalKey(Schema.String),
   HostedZoneId: Schema.optionalKey(Schema.String),
@@ -188,35 +182,25 @@ export const AWSDomainNameOutputsSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_3.annotate({
         expected:
           "a string matching the RegExp ^(\\*[a-z\\d-]*\\.)?([a-z\\d-]+\\.)+[a-z\\d-]+$",
       }),
     ),
 });
-
 export type AWSDomainNameRequest = ResourceInputProperties;
-
 export const AWSDomainNameRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSDomainNameRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSDomainNameRelationshipIssues = [];
-
 export const AWSDomainNameResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
   resource: Schema.Literal("domainname"),
 });
-
 /**
  * The AWSDomainNameResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -242,7 +226,6 @@ export class AWSDomainNameResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -257,7 +240,6 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -272,7 +254,6 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -287,7 +268,6 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -302,8 +282,20 @@ export class AWSDomainNameResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSDomainNameOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSDomainNameOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -316,10 +308,8 @@ export function createAWSDomainNameDeclaration<Props>(
 ): AWSDomainNameResource<Props> {
   const resource: AWSDomainNameResource<Props> =
     new AWSDomainNameResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSDomainName resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -329,27 +319,21 @@ export const AWSDomainName = Effect.fn("AWSDomainName")(function* (input: {
   props: AWSDomainNameProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSDomainNamePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSDomainNameResourceTypeSchema, {
     propsSchema: AWSDomainNamePropsSchema,
     requestSchema: AWSDomainNameRequestSchema,
     outputsSchema: AWSDomainNameOutputsSchema,
     props,
   });
-
   const resource: AWSDomainNameResource = createAWSDomainNameDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

@@ -1,39 +1,27 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface ResourceInputProperties {
+export interface AWSResourcePolicyProps {
   readonly ResourceArn: string;
   readonly Policy:
     | {
-        readonly [x: string]: Schema.Json;
+        readonly [x: string]: ResourceInputJson;
       }
     | string;
 }
-
-const ResourceInputProperties = Schema.Struct({
-  ResourceArn: Schema.String.annotate({
-    description: "Arn of OpsItemGroup etc.",
-  }),
-  Policy: Schema.Union([
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
-    ),
-    Schema.String,
-  ]).annotate({ description: "Actual policy statement." }),
-});
-
-export type AWSResourcePolicyProps = ResourceInputProperties;
-
 export const AWSResourcePolicyResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -47,18 +35,23 @@ export const AWSResourcePolicyResourceSchema =
     },
     primaryIdentifier: ["/properties/PolicyId", "/properties/ResourceArn"],
   });
-
 export const AWSResourcePolicyPropsSchema = annotateResourceSchema(
-  ResourceInputProperties,
+  Schema.Struct({
+    ResourceArn: Schema.String.annotate({
+      description: "Arn of OpsItemGroup etc.",
+    }),
+    Policy: Schema.Union([
+      Schema.Record(Schema.String, ResourceInputJsonSchema),
+      Schema.String,
+    ]).annotate({ description: "Actual policy statement." }),
+  }),
   AWSResourcePolicyResourceSchema,
 );
-
 export interface AWSResourcePolicyOutputs {
   readonly PolicyId?: string;
   readonly PolicyHash?: string;
   readonly ResourceArn: string;
 }
-
 export const AWSResourcePolicyOutputsSchema = Schema.Struct({
   PolicyId: Schema.optionalKey(
     Schema.String.annotate({
@@ -74,24 +67,37 @@ export const AWSResourcePolicyOutputsSchema = Schema.Struct({
     description: "Arn of OpsItemGroup etc.",
   }),
 });
-
-export type AWSResourcePolicyRequest = ResourceInputProperties;
-
-export const AWSResourcePolicyRequestSchema = ResourceInputProperties;
-
+export interface AWSResourcePolicyRequest {
+  readonly ResourceArn: string;
+  readonly Policy:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
+}
+export const AWSResourcePolicyRequestSchema = Schema.Struct({
+  ResourceArn: Schema.String.annotate({
+    description: "Arn of OpsItemGroup etc.",
+  }),
+  Policy: Schema.Union([
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+    Schema.String,
+  ]).annotate({ description: "Actual policy statement." }),
+});
 /**
  * The AWSResourcePolicyRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSResourcePolicyRelationshipIssues = [];
-
 export const AWSResourcePolicyResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ssm"),
   resource: Schema.Literal("resourcepolicy"),
 });
-
 /**
  * The AWSResourcePolicyResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -117,7 +123,6 @@ export class AWSResourcePolicyResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -132,7 +137,6 @@ export class AWSResourcePolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -147,7 +151,6 @@ export class AWSResourcePolicyResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -162,8 +165,20 @@ export class AWSResourcePolicyResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSResourcePolicyOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSResourcePolicyOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -176,10 +191,8 @@ export function createAWSResourcePolicyDeclaration<Props>(
 ): AWSResourcePolicyResource<Props> {
   const resource: AWSResourcePolicyResource<Props> =
     new AWSResourcePolicyResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSResourcePolicy resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -187,25 +200,19 @@ export function createAWSResourcePolicyDeclaration<Props>(
 export const AWSResourcePolicy = Effect.fn("AWSResourcePolicy")(
   function* (input: { logicalId: string; props: AWSResourcePolicyProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSResourcePolicyPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSResourcePolicyResourceTypeSchema, {
       propsSchema: AWSResourcePolicyPropsSchema,
       requestSchema: AWSResourcePolicyRequestSchema,
       outputsSchema: AWSResourcePolicyOutputsSchema,
       props,
     });
-
     const resource: AWSResourcePolicyResource =
       createAWSResourcePolicyDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

@@ -1,25 +1,51 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^(lambda:[*]|lambda:[a-zA-Z]+|[*])$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^[a-zA-Z0-9._\\-]+$", "u"),
+);
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
+    "u",
+  ),
+);
+const resourcePattern_4 = Schema.isPattern(new globalThis.RegExp("^.*$", "u"));
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
+);
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp("^\\d{12}$", "u"),
+);
+const resourcePattern_7 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
+    "u",
+  ),
+);
 type ResourceInputAlternatives = "AWS_IAM" | "NONE";
-
 const ResourceInputAlternatives = Schema.Literals(["AWS_IAM", "NONE"]).annotate(
   {
     description:
       "The type of authentication that your function URL uses. Set to ``AWS_IAM`` if you want to restrict access to authenticated users only. Set to ``NONE`` if you want to bypass IAM authentication to create a public endpoint. For more information, see [Control access to Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html).",
   },
 );
-
 export interface AWSPermissionProps {
   readonly Action: string;
   readonly EventSourceToken?: string;
@@ -109,7 +135,6 @@ export interface AWSPermissionProps {
       }>
     | string;
 }
-
 export const AWSPermissionResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "lambda",
@@ -132,7 +157,6 @@ export const AWSPermissionResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/FunctionName", "/properties/Id"],
 });
-
 export const AWSPermissionPropsSchema = annotateResourceSchema(
   Schema.Struct({
     Action: Schema.String.annotate({
@@ -150,9 +174,7 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(lambda:[*]|lambda:[a-zA-Z]+|[*])$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^(lambda:[*]|lambda:[a-zA-Z]+|[*])$",
         }),
@@ -173,9 +195,7 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[a-zA-Z0-9._\\-]+$", "u"),
-          ).annotate({
+          resourcePattern_2.annotate({
             expected: "a string matching the RegExp ^[a-zA-Z0-9._\\-]+$",
           }),
         ),
@@ -246,12 +266,7 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_3.annotate({
             expected:
               "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
           }),
@@ -314,7 +329,7 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+          resourcePattern_4.annotate({
             expected: "a string matching the RegExp ^.*$",
           }),
         ),
@@ -335,9 +350,7 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
-          ).annotate({
+          resourcePattern_5.annotate({
             expected: "a string matching the RegExp ^o-[a-z0-9]{10,32}$",
           }),
         ),
@@ -358,7 +371,7 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")).annotate({
+          resourcePattern_6.annotate({
             expected: "a string matching the RegExp ^\\d{12}$",
           }),
         ),
@@ -542,12 +555,7 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
             }),
           )
           .check(
-            Schema.isPattern(
-              new globalThis.RegExp(
-                "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
-                "u",
-              ),
-            ).annotate({
+            resourcePattern_7.annotate({
               expected:
                 "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
             }),
@@ -557,12 +565,10 @@ export const AWSPermissionPropsSchema = annotateResourceSchema(
   }),
   AWSPermissionResourceSchema,
 );
-
 export interface AWSPermissionOutputs {
   readonly Id?: string;
   readonly FunctionName: string;
 }
-
 export const AWSPermissionOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(
     Schema.String.annotate({ description: "" })
@@ -577,7 +583,7 @@ export const AWSPermissionOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+        resourcePattern_4.annotate({
           expected: "a string matching the RegExp ^.*$",
         }),
       ),
@@ -597,18 +603,12 @@ export const AWSPermissionOutputsSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_3.annotate({
         expected:
           "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
       }),
     ),
 });
-
 export interface AWSPermissionRequest {
   readonly Action: string;
   readonly EventSourceToken?: string;
@@ -620,7 +620,6 @@ export interface AWSPermissionRequest {
   readonly SourceAccount?: string;
   readonly SourceArn?: string;
 }
-
 export const AWSPermissionRequestSchema = Schema.Struct({
   Action: Schema.String.annotate({
     description:
@@ -637,9 +636,7 @@ export const AWSPermissionRequestSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(lambda:[*]|lambda:[a-zA-Z]+|[*])$", "u"),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected:
           "a string matching the RegExp ^(lambda:[*]|lambda:[a-zA-Z]+|[*])$",
       }),
@@ -660,9 +657,7 @@ export const AWSPermissionRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[a-zA-Z0-9._\\-]+$", "u"),
-        ).annotate({
+        resourcePattern_2.annotate({
           expected: "a string matching the RegExp ^[a-zA-Z0-9._\\-]+$",
         }),
       ),
@@ -682,12 +677,7 @@ export const AWSPermissionRequestSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_3.annotate({
         expected:
           "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?$",
       }),
@@ -714,7 +704,7 @@ export const AWSPermissionRequestSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(new globalThis.RegExp("^.*$", "u")).annotate({
+      resourcePattern_4.annotate({
         expected: "a string matching the RegExp ^.*$",
       }),
     ),
@@ -734,9 +724,7 @@ export const AWSPermissionRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^o-[a-z0-9]{10,32}$", "u"),
-        ).annotate({
+        resourcePattern_5.annotate({
           expected: "a string matching the RegExp ^o-[a-z0-9]{10,32}$",
         }),
       ),
@@ -757,7 +745,7 @@ export const AWSPermissionRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")).annotate({
+        resourcePattern_6.annotate({
           expected: "a string matching the RegExp ^\\d{12}$",
         }),
       ),
@@ -778,32 +766,24 @@ export const AWSPermissionRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_7.annotate({
           expected:
             "a string matching the RegExp ^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:((eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)$",
         }),
       ),
   ),
 });
-
 /**
  * The AWSPermissionRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSPermissionRelationshipIssues = [];
-
 export const AWSPermissionResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
   resource: Schema.Literal("permission"),
 });
-
 /**
  * The AWSPermissionResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -829,7 +809,6 @@ export class AWSPermissionResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -844,7 +823,6 @@ export class AWSPermissionResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -859,8 +837,20 @@ export class AWSPermissionResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSPermissionOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSPermissionOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -873,10 +863,8 @@ export function createAWSPermissionDeclaration<Props>(
 ): AWSPermissionResource<Props> {
   const resource: AWSPermissionResource<Props> =
     new AWSPermissionResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSPermission resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -886,27 +874,21 @@ export const AWSPermission = Effect.fn("AWSPermission")(function* (input: {
   props: AWSPermissionProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSPermissionPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSPermissionResourceTypeSchema, {
     propsSchema: AWSPermissionPropsSchema,
     requestSchema: AWSPermissionRequestSchema,
     outputsSchema: AWSPermissionOutputsSchema,
     props,
   });
-
   const resource: AWSPermissionResource = createAWSPermissionDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

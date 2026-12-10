@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -23,7 +26,6 @@ interface HostedRotationLambda {
   readonly SuperuserSecretKmsKeyArn?: string;
   readonly VpcSubnetIds?: string;
 }
-
 const HostedRotationLambda = Schema.Struct({
   Runtime: Schema.optionalKey(
     Schema.String.annotate({
@@ -87,12 +89,10 @@ const HostedRotationLambda = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "HostedRotationLambda" });
-
 interface ExternalSecretRotationMetadataItem {
   readonly Value: string;
   readonly Key: string;
 }
-
 const ExternalSecretRotationMetadataItem = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -107,13 +107,11 @@ const ExternalSecretRotationMetadataItem = Schema.Struct({
     "The metadata needed to successfully rotate a managed external secret. Each metadata item is a key and value pair of strings in a JSON text string.",
   identifier: "ExternalSecretRotationMetadataItem",
 });
-
 interface RotationRules {
   readonly ScheduleExpression?: string;
   readonly Duration?: string;
   readonly AutomaticallyAfterDays?: number;
 }
-
 const RotationRules = Schema.Struct({
   ScheduleExpression: Schema.optionalKey(
     Schema.String.annotate({
@@ -134,7 +132,6 @@ const RotationRules = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 }).annotate({ identifier: "RotationRules" });
-
 interface ResourceInputProperties {
   readonly HostedRotationLambda?: HostedRotationLambda;
   readonly SecretId: string;
@@ -144,7 +141,6 @@ interface ResourceInputProperties {
   readonly RotationLambdaARN?: string;
   readonly RotationRules?: RotationRules;
 }
-
 const ResourceInputProperties = Schema.Struct({
   HostedRotationLambda: Schema.optionalKey(HostedRotationLambda),
   SecretId: Schema.String.annotate({
@@ -176,9 +172,7 @@ const ResourceInputProperties = Schema.Struct({
   ),
   RotationRules: Schema.optionalKey(RotationRules),
 });
-
 export type AWSRotationScheduleProps = ResourceInputProperties;
-
 export const AWSRotationScheduleResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -192,39 +186,31 @@ export const AWSRotationScheduleResourceSchema =
     },
     primaryIdentifier: ["/properties/Id"],
   });
-
 export const AWSRotationSchedulePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSRotationScheduleResourceSchema,
 );
-
 export interface AWSRotationScheduleOutputs {
   readonly Id?: string;
 }
-
 export const AWSRotationScheduleOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(
     Schema.String.annotate({ description: "The ARN of the secret." }),
   ),
 });
-
 export type AWSRotationScheduleRequest = ResourceInputProperties;
-
 export const AWSRotationScheduleRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSRotationScheduleRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSRotationScheduleRelationshipIssues = [];
-
 export const AWSRotationScheduleResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("secretsmanager"),
   resource: Schema.Literal("rotationschedule"),
 });
-
 /**
  * The AWSRotationScheduleResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -250,7 +236,6 @@ export class AWSRotationScheduleResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -265,8 +250,20 @@ export class AWSRotationScheduleResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSRotationScheduleOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSRotationScheduleOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -279,10 +276,8 @@ export function createAWSRotationScheduleDeclaration<Props>(
 ): AWSRotationScheduleResource<Props> {
   const resource: AWSRotationScheduleResource<Props> =
     new AWSRotationScheduleResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSRotationSchedule resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -290,25 +285,19 @@ export function createAWSRotationScheduleDeclaration<Props>(
 export const AWSRotationSchedule = Effect.fn("AWSRotationSchedule")(
   function* (input: { logicalId: string; props: AWSRotationScheduleProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSRotationSchedulePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSRotationScheduleResourceTypeSchema, {
       propsSchema: AWSRotationSchedulePropsSchema,
       requestSchema: AWSRotationScheduleRequestSchema,
       outputsSchema: AWSRotationScheduleOutputsSchema,
       props,
     });
-
     const resource: AWSRotationScheduleResource =
       createAWSRotationScheduleDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

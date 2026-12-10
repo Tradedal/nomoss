@@ -1,29 +1,67 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
+  ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
+    "u",
+  ),
+);
+const resourcePattern_2 = Schema.isPattern(new globalThis.RegExp(".+", "u"));
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
+    "u",
+  ),
+);
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp("^[A-Za-z0-9\\-_]*$", "u"),
+);
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@\\/-]+$",
+    "u",
+  ),
+);
+const resourcePattern_6 = Schema.isPattern(
+  new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
+);
+const resourcePattern_7 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws[a-z-]*:kms:[a-z0-9\\-]+:\\d{12}:(key|alias)\\/[0-9a-zA-Z-_]*$",
+    "u",
+  ),
+);
+const resourcePattern_8 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws[a-z-]*:scheduler:[a-z0-9\\-]+:\\d{12}:schedule\\/[0-9a-zA-Z-_.]+\\/[0-9a-zA-Z-_.]+$",
+    "u",
+  ),
+);
 type FlexibleTimeWindowMode = "OFF" | "FLEXIBLE";
-
 const FlexibleTimeWindowMode = Schema.Literals(["OFF", "FLEXIBLE"]).annotate({
   description:
     "Determines whether the schedule is executed within a flexible time window.",
   identifier: "FlexibleTimeWindowMode",
 });
-
 interface FlexibleTimeWindow {
   readonly Mode: FlexibleTimeWindowMode;
   readonly MaximumWindowInMinutes?: number;
 }
-
 const FlexibleTimeWindow = Schema.Struct({
   Mode: FlexibleTimeWindowMode,
   MaximumWindowInMinutes: Schema.optionalKey(
@@ -48,14 +86,11 @@ const FlexibleTimeWindow = Schema.Struct({
     "Flexible time window allows configuration of a window within which a schedule can be invoked",
   identifier: "FlexibleTimeWindow",
 });
-
 type ScheduleState = "ENABLED" | "DISABLED";
-
 const ScheduleState = Schema.Literals(["ENABLED", "DISABLED"]).annotate({
   description: "Specifies whether the schedule is enabled or disabled.",
   identifier: "ScheduleState",
 });
-
 interface DeadLetterConfig {
   readonly Arn?:
     | ResourceEntity<{
@@ -65,7 +100,6 @@ interface DeadLetterConfig {
       }>
     | string;
 }
-
 const DeadLetterConfig = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.Union([
@@ -102,12 +136,7 @@ const DeadLetterConfig = Schema.Struct({
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp(
-              "^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
-              "u",
-            ),
-          ).annotate({
+          resourcePattern_1.annotate({
             expected:
               "a string matching the RegExp ^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
           }),
@@ -119,12 +148,10 @@ const DeadLetterConfig = Schema.Struct({
     "A DeadLetterConfig object that contains information about a dead-letter queue configuration.",
   identifier: "DeadLetterConfig",
 });
-
 interface RetryPolicy {
   readonly MaximumEventAgeInSeconds?: number;
   readonly MaximumRetryAttempts?: number;
 }
-
 const RetryPolicy = Schema.Struct({
   MaximumEventAgeInSeconds: Schema.optionalKey(
     Schema.Number.annotate({
@@ -165,29 +192,23 @@ const RetryPolicy = Schema.Struct({
     "A RetryPolicy object that includes information about the retry policy settings.",
   identifier: "RetryPolicy",
 });
-
 type LaunchType = "EC2" | "FARGATE" | "EXTERNAL";
-
 const LaunchType = Schema.Literals(["EC2", "FARGATE", "EXTERNAL"]).annotate({
   description:
     "Specifies the launch type on which your task is running. The launch type that you specify here must match one of the launch type (compatibilities) of the target task. The FARGATE value is supported only in the Regions where AWS Fargate with Amazon ECS is supported. For more information, see AWS Fargate on Amazon ECS in the Amazon Elastic Container Service Developer Guide.",
   identifier: "LaunchType",
 });
-
 type AssignPublicIp = "ENABLED" | "DISABLED";
-
 const AssignPublicIp = Schema.Literals(["ENABLED", "DISABLED"]).annotate({
   description:
     "Specifies whether the task's elastic network interface receives a public IP address. You can specify ENABLED only when LaunchType in EcsParameters is set to FARGATE.",
   identifier: "AssignPublicIp",
 });
-
 interface AwsVpcConfiguration {
   readonly Subnets: globalThis.ReadonlyArray<string>;
   readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
   readonly AssignPublicIp?: AssignPublicIp;
 }
-
 const AwsVpcConfiguration = Schema.Struct({
   Subnets: Schema.Array(
     Schema.String.annotate({
@@ -255,11 +276,9 @@ const AwsVpcConfiguration = Schema.Struct({
     "This structure specifies the VPC subnets and security groups for the task, and whether a public IP address is to be used. This structure is relevant only for ECS tasks that use the awsvpc network mode.",
   identifier: "AwsVpcConfiguration",
 });
-
 interface NetworkConfiguration {
   readonly AwsvpcConfiguration?: AwsVpcConfiguration;
 }
-
 const NetworkConfiguration = Schema.Struct({
   AwsvpcConfiguration: Schema.optionalKey(AwsVpcConfiguration),
 }).annotate({
@@ -267,13 +286,11 @@ const NetworkConfiguration = Schema.Struct({
     "This structure specifies the network configuration for an ECS task.",
   identifier: "NetworkConfiguration",
 });
-
 interface CapacityProviderStrategyItem {
   readonly CapacityProvider: string;
   readonly Weight?: number;
   readonly Base?: number;
 }
-
 const CapacityProviderStrategyItem = Schema.Struct({
   CapacityProvider: Schema.String.annotate({
     description: "The short name of the capacity provider.",
@@ -326,9 +343,18 @@ const CapacityProviderStrategyItem = Schema.Struct({
   description: "The details of a capacity provider strategy.",
   identifier: "CapacityProviderStrategyItem",
 });
-
+type ResourceInputItems =
+  globalThis.ReadonlyArray<CapacityProviderStrategyItem>;
+const ResourceInputItems = Schema.Array(CapacityProviderStrategyItem)
+  .annotate({
+    description: "The capacity provider strategy to use for the task.",
+  })
+  .check(
+    Schema.isMaxLength(6).annotate({
+      expected: "a value with a length of at most 6",
+    }),
+  );
 type PlacementConstraintType = "distinctInstance" | "memberOf";
-
 const PlacementConstraintType = Schema.Literals([
   "distinctInstance",
   "memberOf",
@@ -337,12 +363,10 @@ const PlacementConstraintType = Schema.Literals([
     "The type of constraint. Use distinctInstance to ensure that each task in a particular group is running on a different container instance. Use memberOf to restrict the selection to a group of valid candidates.",
   identifier: "PlacementConstraintType",
 });
-
 interface PlacementConstraint {
   readonly Type?: PlacementConstraintType;
   readonly Expression?: string;
 }
-
 const PlacementConstraint = Schema.Struct({
   Type: Schema.optionalKey(PlacementConstraintType),
   Expression: Schema.optionalKey(
@@ -359,9 +383,18 @@ const PlacementConstraint = Schema.Struct({
   description: "An object representing a constraint on task placement.",
   identifier: "PlacementConstraint",
 });
-
+type ResourceInputItems_1 = globalThis.ReadonlyArray<PlacementConstraint>;
+const ResourceInputItems_1 = Schema.Array(PlacementConstraint)
+  .annotate({
+    description:
+      "An array of placement constraint objects to use for the task. You can specify up to 10 constraints per task (including constraints in the task definition and those specified at runtime).",
+  })
+  .check(
+    Schema.isMaxLength(10).annotate({
+      expected: "a value with a length of at most 10",
+    }),
+  );
 type PlacementStrategyType = "random" | "spread" | "binpack";
-
 const PlacementStrategyType = Schema.Literals([
   "random",
   "spread",
@@ -371,12 +404,10 @@ const PlacementStrategyType = Schema.Literals([
     "The type of placement strategy. The random placement strategy randomly places tasks on available candidates. The spread placement strategy spreads placement across available candidates evenly based on the field parameter. The binpack strategy places tasks on available candidates that have the least available amount of the resource that is specified with the field parameter. For example, if you binpack on memory, a task is placed on the instance with the least amount of remaining memory (but still enough to run the task).",
   identifier: "PlacementStrategyType",
 });
-
 interface PlacementStrategy {
   readonly Type?: PlacementStrategyType;
   readonly Field?: string;
 }
-
 const PlacementStrategy = Schema.Struct({
   Type: Schema.optionalKey(PlacementStrategyType),
   Field: Schema.optionalKey(
@@ -393,36 +424,53 @@ const PlacementStrategy = Schema.Struct({
   description: "The task placement strategy for a task or service.",
   identifier: "PlacementStrategy",
 });
-
+type ResourceInputItems_2 = globalThis.ReadonlyArray<PlacementStrategy>;
+const ResourceInputItems_2 = Schema.Array(PlacementStrategy)
+  .annotate({
+    description:
+      "The placement strategy objects to use for the task. You can specify a maximum of five strategy rules per task.",
+  })
+  .check(
+    Schema.isMaxLength(5).annotate({
+      expected: "a value with a length of at most 5",
+    }),
+  );
 type PropagateTags = "TASK_DEFINITION";
-
 const PropagateTags = Schema.Literal("TASK_DEFINITION").annotate({
   description:
     "Specifies whether to propagate the tags from the task definition to the task. If no value is specified, the tags are not propagated. Tags can only be propagated to the task during task creation. To add tags to a task after task creation, use the TagResource API action.",
   identifier: "PropagateTags",
 });
-
 interface TagMap {
-  readonly [x: string]: string;
+  readonly [x: string]: string | ResourceOutput<string>;
 }
-
 const TagMap = Schema.Record(
   Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp(".+", "u")).annotate({
-      expected: "a string matching the RegExp .+",
-    }),
+    resourcePattern_2.annotate({ expected: "a string matching the RegExp .+" }),
   ),
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-  ),
+  Schema.Union([
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(256).annotate({
+        expected: "a string with at most 256 code points",
+      }),
+    ),
+    ResourceOutputSchema(
+      Schema.String.check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      ).check(
+        Schema.isMaxCodePoints(256).annotate({
+          expected: "a string with at most 256 code points",
+        }),
+      ),
+    ).annotate({ expected: "ResourceOutput" }),
+  ]),
 ).annotate({ identifier: "TagMap" });
-
 interface EcsParameters {
   readonly TaskDefinitionArn: string;
   readonly TaskCount?: number;
@@ -430,16 +478,15 @@ interface EcsParameters {
   readonly NetworkConfiguration?: NetworkConfiguration;
   readonly PlatformVersion?: string;
   readonly Group?: string;
-  readonly CapacityProviderStrategy?: globalThis.ReadonlyArray<CapacityProviderStrategyItem>;
+  readonly CapacityProviderStrategy?: ResourceInputItems;
   readonly EnableECSManagedTags?: boolean;
   readonly EnableExecuteCommand?: boolean;
-  readonly PlacementConstraints?: globalThis.ReadonlyArray<PlacementConstraint>;
-  readonly PlacementStrategy?: globalThis.ReadonlyArray<PlacementStrategy>;
+  readonly PlacementConstraints?: ResourceInputItems_1;
+  readonly PlacementStrategy?: ResourceInputItems_2;
   readonly PropagateTags?: PropagateTags;
   readonly ReferenceId?: string;
   readonly Tags?: globalThis.ReadonlyArray<TagMap>;
 }
-
 const EcsParameters = Schema.Struct({
   TaskDefinitionArn: Schema.String.annotate({
     description:
@@ -506,17 +553,7 @@ const EcsParameters = Schema.Struct({
         }),
       ),
   ),
-  CapacityProviderStrategy: Schema.optionalKey(
-    Schema.Array(CapacityProviderStrategyItem)
-      .annotate({
-        description: "The capacity provider strategy to use for the task.",
-      })
-      .check(
-        Schema.isMaxLength(6).annotate({
-          expected: "a value with a length of at most 6",
-        }),
-      ),
-  ),
+  CapacityProviderStrategy: Schema.optionalKey(ResourceInputItems),
   EnableECSManagedTags: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -529,30 +566,8 @@ const EcsParameters = Schema.Struct({
         "Whether or not to enable the execute command functionality for the containers in this task. If true, this enables execute command functionality on all containers in the task.",
     }),
   ),
-  PlacementConstraints: Schema.optionalKey(
-    Schema.Array(PlacementConstraint)
-      .annotate({
-        description:
-          "An array of placement constraint objects to use for the task. You can specify up to 10 constraints per task (including constraints in the task definition and those specified at runtime).",
-      })
-      .check(
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
-  ),
-  PlacementStrategy: Schema.optionalKey(
-    Schema.Array(PlacementStrategy)
-      .annotate({
-        description:
-          "The placement strategy objects to use for the task. You can specify a maximum of five strategy rules per task.",
-      })
-      .check(
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
-  ),
+  PlacementConstraints: Schema.optionalKey(ResourceInputItems_1),
+  PlacementStrategy: Schema.optionalKey(ResourceInputItems_2),
   PropagateTags: Schema.optionalKey(PropagateTags),
   ReferenceId: Schema.optionalKey(
     Schema.String.annotate({
@@ -585,12 +600,10 @@ const EcsParameters = Schema.Struct({
     "The custom parameters to be used when the target is an Amazon ECS task.",
   identifier: "EcsParameters",
 });
-
 interface EventBridgeParameters {
   readonly DetailType: string;
   readonly Source: string;
 }
-
 const EventBridgeParameters = Schema.Struct({
   DetailType: Schema.String.annotate({
     description:
@@ -618,12 +631,7 @@ const EventBridgeParameters = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_3.annotate({
         expected:
           "a string matching the RegExp ^(?=[/\\.\\-_A-Za-z0-9]+)((?!aws\\.).*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)$",
       }),
@@ -632,11 +640,9 @@ const EventBridgeParameters = Schema.Struct({
   description: "EventBridge PutEvent predefined target type.",
   identifier: "EventBridgeParameters",
 });
-
 interface KinesisParameters {
   readonly PartitionKey: string;
 }
-
 const KinesisParameters = Schema.Struct({
   PartitionKey: Schema.String.annotate({
     description:
@@ -657,12 +663,10 @@ const KinesisParameters = Schema.Struct({
     "The custom parameter you can use to control the shard to which EventBridge Scheduler sends the event.",
   identifier: "KinesisParameters",
 });
-
 interface SageMakerPipelineParameter {
   readonly Name: string;
   readonly Value: string;
 }
-
 const SageMakerPipelineParameter = Schema.Struct({
   Name: Schema.String.annotate({
     description:
@@ -679,9 +683,7 @@ const SageMakerPipelineParameter = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[A-Za-z0-9\\-_]*$", "u"),
-      ).annotate({
+      resourcePattern_4.annotate({
         expected: "a string matching the RegExp ^[A-Za-z0-9\\-_]*$",
       }),
     ),
@@ -704,11 +706,9 @@ const SageMakerPipelineParameter = Schema.Struct({
     "Name/Value pair of a parameter to start execution of a SageMaker Model Building Pipeline.",
   identifier: "SageMakerPipelineParameter",
 });
-
 interface SageMakerPipelineParameters {
   readonly PipelineParameterList?: globalThis.ReadonlyArray<SageMakerPipelineParameter>;
 }
-
 const SageMakerPipelineParameters = Schema.Struct({
   PipelineParameterList: Schema.optionalKey(
     Schema.Array(SageMakerPipelineParameter)
@@ -732,11 +732,9 @@ const SageMakerPipelineParameters = Schema.Struct({
     "These are custom parameters to use when the target is a SageMaker Model Building Pipeline that starts based on AWS EventBridge Scheduler schedules.",
   identifier: "SageMakerPipelineParameters",
 });
-
 interface SqsParameters {
   readonly MessageGroupId?: string;
 }
-
 const SqsParameters = Schema.Struct({
   MessageGroupId: Schema.optionalKey(
     Schema.String.annotate({
@@ -758,7 +756,6 @@ const SqsParameters = Schema.Struct({
     "Contains the message group ID to use when the target is a FIFO queue. If you specify an SQS FIFO queue as a target, the queue must have content-based deduplication enabled.",
   identifier: "SqsParameters",
 });
-
 interface Target {
   readonly Arn:
     | ResourceEntity<{
@@ -798,7 +795,6 @@ interface Target {
   readonly SageMakerPipelineParameters?: SageMakerPipelineParameters;
   readonly SqsParameters?: SqsParameters;
 }
-
 const Target = Schema.Struct({
   Arn: Schema.Union([
     Schema.Union([
@@ -915,12 +911,7 @@ const Target = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@\\/-]+$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_5.annotate({
           expected:
             "a string matching the RegExp ^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@\\/-]+$",
         }),
@@ -944,11 +935,9 @@ const Target = Schema.Struct({
   SageMakerPipelineParameters: Schema.optionalKey(SageMakerPipelineParameters),
   SqsParameters: Schema.optionalKey(SqsParameters),
 }).annotate({ description: "The schedule target.", identifier: "Target" });
-
 interface DeadLetterConfig_1 {
   readonly Arn?: string;
 }
-
 const DeadLetterConfig_1 = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
@@ -966,12 +955,7 @@ const DeadLetterConfig_1 = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^arn:aws[a-z-]*:sqs:[a-z0-9\\-]+:\\d{12}:[a-zA-Z0-9\\-_]+$",
         }),
@@ -982,20 +966,164 @@ const DeadLetterConfig_1 = Schema.Struct({
     "A DeadLetterConfig object that contains information about a dead-letter queue configuration.",
   identifier: "DeadLetterConfig_1",
 });
-
+interface TagMap_1 {
+  readonly [x: string]: string;
+}
+const TagMap_1 = Schema.Record(
+  Schema.String.check(
+    resourcePattern_2.annotate({ expected: "a string matching the RegExp .+" }),
+  ),
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+  ).check(
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+).annotate({ identifier: "TagMap_1" });
+interface EcsParameters_1 {
+  readonly TaskDefinitionArn: string;
+  readonly TaskCount?: number;
+  readonly LaunchType?: LaunchType;
+  readonly NetworkConfiguration?: NetworkConfiguration;
+  readonly PlatformVersion?: string;
+  readonly Group?: string;
+  readonly CapacityProviderStrategy?: ResourceInputItems;
+  readonly EnableECSManagedTags?: boolean;
+  readonly EnableExecuteCommand?: boolean;
+  readonly PlacementConstraints?: ResourceInputItems_1;
+  readonly PlacementStrategy?: ResourceInputItems_2;
+  readonly PropagateTags?: PropagateTags;
+  readonly ReferenceId?: string;
+  readonly Tags?: globalThis.ReadonlyArray<TagMap_1>;
+}
+const EcsParameters_1 = Schema.Struct({
+  TaskDefinitionArn: Schema.String.annotate({
+    description:
+      "The ARN of the task definition to use if the event target is an Amazon ECS task.",
+  })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxCodePoints(1600).annotate({
+        expected: "a string with at most 1600 code points",
+      }),
+    ),
+  TaskCount: Schema.optionalKey(
+    Schema.Number.annotate({
+      description:
+        "The number of tasks to create based on TaskDefinition. The default is 1.",
+    })
+      .check(Schema.isFinite().annotate({ expected: "a finite number" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      )
+      .check(
+        Schema.isLessThanOrEqualTo(10).annotate({
+          expected: "a value less than or equal to 10",
+        }),
+      ),
+  ),
+  LaunchType: Schema.optionalKey(LaunchType),
+  NetworkConfiguration: Schema.optionalKey(NetworkConfiguration),
+  PlatformVersion: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Specifies the platform version for the task. Specify only the numeric portion of the platform version, such as 1.1.0.",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(64).annotate({
+          expected: "a string with at most 64 code points",
+        }),
+      ),
+  ),
+  Group: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Specifies an ECS task group for the task. The maximum length is 255 characters.",
+    })
+      .check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
+        }),
+      )
+      .check(
+        Schema.isMaxCodePoints(255).annotate({
+          expected: "a string with at most 255 code points",
+        }),
+      ),
+  ),
+  CapacityProviderStrategy: Schema.optionalKey(ResourceInputItems),
+  EnableECSManagedTags: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Specifies whether to enable Amazon ECS managed tags for the task. For more information, see Tagging Your Amazon ECS Resources in the Amazon Elastic Container Service Developer Guide.",
+    }),
+  ),
+  EnableExecuteCommand: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Whether or not to enable the execute command functionality for the containers in this task. If true, this enables execute command functionality on all containers in the task.",
+    }),
+  ),
+  PlacementConstraints: Schema.optionalKey(ResourceInputItems_1),
+  PlacementStrategy: Schema.optionalKey(ResourceInputItems_2),
+  PropagateTags: Schema.optionalKey(PropagateTags),
+  ReferenceId: Schema.optionalKey(
+    Schema.String.annotate({
+      description: "The reference ID to use for the task.",
+    }).check(
+      Schema.isMaxCodePoints(1024).annotate({
+        expected: "a string with at most 1024 code points",
+      }),
+    ),
+  ),
+  Tags: Schema.optionalKey(
+    Schema.Array(TagMap_1)
+      .annotate({
+        description:
+          "The metadata that you apply to the task to help you categorize and organize them. Each tag consists of a key and an optional value, both of which you define. To learn more, see RunTask in the Amazon ECS API Reference.",
+      })
+      .check(
+        Schema.isMinLength(0).annotate({
+          expected: "a value with a length of at least 0",
+        }),
+      )
+      .check(
+        Schema.isMaxLength(50).annotate({
+          expected: "a value with a length of at most 50",
+        }),
+      ),
+  ),
+}).annotate({
+  description:
+    "The custom parameters to be used when the target is an Amazon ECS task.",
+  identifier: "EcsParameters_1",
+});
 interface Target_1 {
   readonly Arn: string;
   readonly RoleArn: string;
   readonly DeadLetterConfig?: DeadLetterConfig_1;
   readonly RetryPolicy?: RetryPolicy;
   readonly Input?: string;
-  readonly EcsParameters?: EcsParameters;
+  readonly EcsParameters?: EcsParameters_1;
   readonly EventBridgeParameters?: EventBridgeParameters;
   readonly KinesisParameters?: KinesisParameters;
   readonly SageMakerPipelineParameters?: SageMakerPipelineParameters;
   readonly SqsParameters?: SqsParameters;
 }
-
 const Target_1 = Schema.Struct({
   Arn: Schema.String.annotate({
     description: "The Amazon Resource Name (ARN) of the target.",
@@ -1025,12 +1153,7 @@ const Target_1 = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@\\/-]+$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_5.annotate({
         expected:
           "a string matching the RegExp ^arn:aws[a-z-]*:iam::\\d{12}:role\\/[\\w+=,.@\\/-]+$",
       }),
@@ -1047,13 +1170,12 @@ const Target_1 = Schema.Struct({
       }),
     ),
   ),
-  EcsParameters: Schema.optionalKey(EcsParameters),
+  EcsParameters: Schema.optionalKey(EcsParameters_1),
   EventBridgeParameters: Schema.optionalKey(EventBridgeParameters),
   KinesisParameters: Schema.optionalKey(KinesisParameters),
   SageMakerPipelineParameters: Schema.optionalKey(SageMakerPipelineParameters),
   SqsParameters: Schema.optionalKey(SqsParameters),
 }).annotate({ description: "The schedule target.", identifier: "Target_1" });
-
 export interface AWSScheduleProps {
   readonly Description?: string;
   readonly EndDate?: string;
@@ -1073,7 +1195,6 @@ export interface AWSScheduleProps {
   readonly State?: ScheduleState;
   readonly Target: Target;
 }
-
 export const AWSScheduleResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "scheduler",
@@ -1086,7 +1207,6 @@ export const AWSScheduleResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Name"],
 });
-
 export const AWSSchedulePropsSchema = annotateResourceSchema(
   Schema.Struct({
     Description: Schema.optionalKey(
@@ -1128,9 +1248,7 @@ export const AWSSchedulePropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-          ).annotate({
+          resourcePattern_6.annotate({
             expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
           }),
         ),
@@ -1170,12 +1288,7 @@ export const AWSSchedulePropsSchema = annotateResourceSchema(
             }),
           )
           .check(
-            Schema.isPattern(
-              new globalThis.RegExp(
-                "^arn:aws[a-z-]*:kms:[a-z0-9\\-]+:\\d{12}:(key|alias)\\/[0-9a-zA-Z-_]*$",
-                "u",
-              ),
-            ).annotate({
+            resourcePattern_7.annotate({
               expected:
                 "a string matching the RegExp ^arn:aws[a-z-]*:kms:[a-z0-9\\-]+:\\d{12}:(key|alias)\\/[0-9a-zA-Z-_]*$",
             }),
@@ -1194,9 +1307,7 @@ export const AWSSchedulePropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-          ).annotate({
+          resourcePattern_6.annotate({
             expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
           }),
         ),
@@ -1242,12 +1353,10 @@ export const AWSSchedulePropsSchema = annotateResourceSchema(
   }),
   AWSScheduleResourceSchema,
 );
-
 export interface AWSScheduleOutputs {
   readonly Arn?: string;
   readonly Name?: string;
 }
-
 export const AWSScheduleOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
@@ -1264,12 +1373,7 @@ export const AWSScheduleOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:scheduler:[a-z0-9\\-]+:\\d{12}:schedule\\/[0-9a-zA-Z-_.]+\\/[0-9a-zA-Z-_.]+$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_8.annotate({
           expected:
             "a string matching the RegExp ^arn:aws[a-z-]*:scheduler:[a-z0-9\\-]+:\\d{12}:schedule\\/[0-9a-zA-Z-_.]+\\/[0-9a-zA-Z-_.]+$",
         }),
@@ -1287,15 +1391,12 @@ export const AWSScheduleOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-        ).annotate({
+        resourcePattern_6.annotate({
           expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
         }),
       ),
   ),
 });
-
 export interface AWSScheduleRequest {
   readonly Description?: string;
   readonly EndDate?: string;
@@ -1309,7 +1410,6 @@ export interface AWSScheduleRequest {
   readonly State?: ScheduleState;
   readonly Target: Target_1;
 }
-
 export const AWSScheduleRequestSchema = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({ description: "The description of the schedule." })
@@ -1348,9 +1448,7 @@ export const AWSScheduleRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-        ).annotate({
+        resourcePattern_6.annotate({
           expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
         }),
       ),
@@ -1371,12 +1469,7 @@ export const AWSScheduleRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:kms:[a-z0-9\\-]+:\\d{12}:(key|alias)\\/[0-9a-zA-Z-_]*$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_7.annotate({
           expected:
             "a string matching the RegExp ^arn:aws[a-z-]*:kms:[a-z0-9\\-]+:\\d{12}:(key|alias)\\/[0-9a-zA-Z-_]*$",
         }),
@@ -1394,9 +1487,7 @@ export const AWSScheduleRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-        ).annotate({
+        resourcePattern_6.annotate({
           expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
         }),
       ),
@@ -1440,20 +1531,17 @@ export const AWSScheduleRequestSchema = Schema.Struct({
   State: Schema.optionalKey(ScheduleState),
   Target: Target_1,
 });
-
 /**
  * The AWSScheduleRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSScheduleRelationshipIssues = [];
-
 export const AWSScheduleResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("scheduler"),
   resource: Schema.Literal("schedule"),
 });
-
 /**
  * The AWSScheduleResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -1479,7 +1567,6 @@ export class AWSScheduleResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1494,7 +1581,6 @@ export class AWSScheduleResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -1509,8 +1595,20 @@ export class AWSScheduleResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSScheduleOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSScheduleOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -1526,10 +1624,8 @@ export function createAWSScheduleDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSSchedule resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -1539,25 +1635,19 @@ export const AWSSchedule = Effect.fn("AWSSchedule")(function* (input: {
   props: AWSScheduleProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSSchedulePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSScheduleResourceTypeSchema, {
     propsSchema: AWSSchedulePropsSchema,
     requestSchema: AWSScheduleRequestSchema,
     outputsSchema: AWSScheduleOutputsSchema,
     props,
   });
-
   const resource: AWSScheduleResource = createAWSScheduleDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

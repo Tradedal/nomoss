@@ -1,18 +1,20 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 type ResourceInputAlternatives = "Random" | "ByLogStream";
-
 const ResourceInputAlternatives = Schema.Literals([
   "Random",
   "ByLogStream",
@@ -20,14 +22,11 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "The method used to distribute log data to the destination, which can be either random or grouped by log stream.",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems = Schema.Array(Schema.String).annotate({
   description:
     "The list of system fields that are included in the log events sent to the subscription destination. Returns the ``emitSystemFields`` value if it was specified when the subscription filter was created.",
 });
-
 export interface AWSSubscriptionFilterProps {
   readonly FilterName?: string;
   readonly DestinationArn:
@@ -72,7 +71,6 @@ export interface AWSSubscriptionFilterProps {
   readonly FieldSelectionCriteria?: string;
   readonly EmitSystemFields?: ResourceInputItems;
 }
-
 export const AWSSubscriptionFilterResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -86,7 +84,6 @@ export const AWSSubscriptionFilterResourceSchema =
     },
     primaryIdentifier: ["/properties/FilterName", "/properties/LogGroupName"],
   });
-
 export const AWSSubscriptionFilterPropsSchema = annotateResourceSchema(
   Schema.Struct({
     FilterName: Schema.optionalKey(
@@ -246,12 +243,10 @@ export const AWSSubscriptionFilterPropsSchema = annotateResourceSchema(
   }),
   AWSSubscriptionFilterResourceSchema,
 );
-
 export interface AWSSubscriptionFilterOutputs {
   readonly FilterName?: string;
   readonly LogGroupName: string;
 }
-
 export const AWSSubscriptionFilterOutputsSchema = Schema.Struct({
   FilterName: Schema.optionalKey(
     Schema.String.annotate({
@@ -263,7 +258,6 @@ export const AWSSubscriptionFilterOutputsSchema = Schema.Struct({
       "The log group to associate with the subscription filter. All log events that are uploaded to this log group are filtered and delivered to the specified AWS resource if the filter pattern matches the log events.",
   }),
 });
-
 export interface AWSSubscriptionFilterRequest {
   readonly FilterName?: string;
   readonly DestinationArn: string;
@@ -275,7 +269,6 @@ export interface AWSSubscriptionFilterRequest {
   readonly FieldSelectionCriteria?: string;
   readonly EmitSystemFields?: ResourceInputItems;
 }
-
 export const AWSSubscriptionFilterRequestSchema = Schema.Struct({
   FilterName: Schema.optionalKey(
     Schema.String.annotate({
@@ -324,20 +317,17 @@ export const AWSSubscriptionFilterRequestSchema = Schema.Struct({
   ),
   EmitSystemFields: Schema.optionalKey(ResourceInputItems),
 });
-
 /**
  * The AWSSubscriptionFilterRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSSubscriptionFilterRelationshipIssues = [];
-
 export const AWSSubscriptionFilterResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("logs"),
   resource: Schema.Literal("subscriptionfilter"),
 });
-
 /**
  * The AWSSubscriptionFilterResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -363,7 +353,6 @@ export class AWSSubscriptionFilterResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -380,7 +369,6 @@ export class AWSSubscriptionFilterResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -395,8 +383,20 @@ export class AWSSubscriptionFilterResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSubscriptionFilterOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSubscriptionFilterOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -409,10 +409,8 @@ export function createAWSSubscriptionFilterDeclaration<Props>(
 ): AWSSubscriptionFilterResource<Props> {
   const resource: AWSSubscriptionFilterResource<Props> =
     new AWSSubscriptionFilterResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSSubscriptionFilter resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -420,25 +418,19 @@ export function createAWSSubscriptionFilterDeclaration<Props>(
 export const AWSSubscriptionFilter = Effect.fn("AWSSubscriptionFilter")(
   function* (input: { logicalId: string; props: AWSSubscriptionFilterProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSSubscriptionFilterPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSSubscriptionFilterResourceTypeSchema, {
       propsSchema: AWSSubscriptionFilterPropsSchema,
       requestSchema: AWSSubscriptionFilterRequestSchema,
       outputsSchema: AWSSubscriptionFilterOutputsSchema,
       props,
     });
-
     const resource: AWSSubscriptionFilterResource =
       createAWSSubscriptionFilterDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

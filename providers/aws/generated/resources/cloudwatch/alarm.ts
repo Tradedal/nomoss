@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -421,7 +424,6 @@ interface Dimension {
     | string;
   readonly Name: string;
 }
-
 const Dimension = Schema.Struct({
   Value: Schema.Union([
     Schema.Union([
@@ -1736,7 +1738,6 @@ const Dimension = Schema.Struct({
     "Dimension is an embedded property of the ``AWS::CloudWatch::Alarm`` type. Dimensions are name/value pairs that can be associated with a CW metric. You can specify a maximum of 30 dimensions for a given metric.",
   identifier: "Dimension",
 });
-
 interface Dimension_1 {
   readonly Value:
     | ResourceEntity<{
@@ -2147,7 +2148,6 @@ interface Dimension_1 {
     | string;
   readonly Name: string;
 }
-
 const Dimension_1 = Schema.Struct({
   Value: Schema.Union([
     Schema.Union([
@@ -3462,13 +3462,11 @@ const Dimension_1 = Schema.Struct({
     "Dimension is an embedded property of the ``AWS::CloudWatch::Alarm`` type. Dimensions are name/value pairs that can be associated with a CW metric. You can specify a maximum of 30 dimensions for a given metric.",
   identifier: "Dimension_1",
 });
-
 interface Metric {
   readonly MetricName?: string;
   readonly Dimensions?: globalThis.ReadonlyArray<Dimension_1>;
   readonly Namespace?: string;
 }
-
 const Metric = Schema.Struct({
   MetricName: Schema.optionalKey(
     Schema.String.annotate({
@@ -3492,14 +3490,12 @@ const Metric = Schema.Struct({
     "The ``Metric`` property type represents a specific metric. ``Metric`` is a property of the [MetricStat](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricstat.html) property type.",
   identifier: "Metric",
 });
-
 interface MetricStat {
   readonly Period: number;
   readonly Metric: Metric;
   readonly Stat: string;
   readonly Unit?: string;
 }
-
 const MetricStat = Schema.Struct({
   Period: Schema.Number.annotate({
     description:
@@ -3521,7 +3517,6 @@ const MetricStat = Schema.Struct({
     "This structure defines the metric to be returned, along with the statistics, period, and units.\n ``MetricStat`` is a property of the [MetricDataQuery](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricdataquery.html) property type.",
   identifier: "MetricStat",
 });
-
 interface MetricDataQuery {
   readonly Label?: string;
   readonly MetricStat?: MetricStat;
@@ -3531,7 +3526,6 @@ interface MetricDataQuery {
   readonly Period?: number;
   readonly AccountId?: string;
 }
-
 const MetricDataQuery = Schema.Struct({
   Label: Schema.optionalKey(
     Schema.String.annotate({
@@ -3573,12 +3567,10 @@ const MetricDataQuery = Schema.Struct({
     "The ``MetricDataQuery`` property type specifies the metric data to return, and whether this call is just retrieving a batch set of data for one metric, or is performing a math expression on metric data. \n Any expression used must return a single time series. For more information, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *User Guide*.",
   identifier: "MetricDataQuery",
 });
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -3612,9 +3604,7 @@ const Tag = Schema.Struct({
     "One of the key-value pairs associated with the alarm. Tags can help you organize and categorize your resources.",
   identifier: "Tag",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag)
   .annotate({
     description:
@@ -3628,13 +3618,11 @@ const ResourceInputItems = Schema.Array(Tag)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface AlarmPromQLCriteria {
   readonly Query?: string;
   readonly PendingPeriod?: number;
   readonly RecoveryPeriod?: number;
 }
-
 const AlarmPromQLCriteria = Schema.Struct({
   Query: Schema.optionalKey(
     Schema.String.annotate({
@@ -3659,11 +3647,9 @@ const AlarmPromQLCriteria = Schema.Struct({
     "Contains the configuration that determines how a PromQL alarm evaluates its contributors, including the query to run and the durations that define when contributors transition between states.",
   identifier: "AlarmPromQLCriteria",
 });
-
 interface EvaluationCriteria {
   readonly PromQLCriteria?: AlarmPromQLCriteria;
 }
-
 const EvaluationCriteria = Schema.Struct({
   PromQLCriteria: Schema.optionalKey(AlarmPromQLCriteria),
 }).annotate({
@@ -3671,12 +3657,10 @@ const EvaluationCriteria = Schema.Struct({
     "The evaluation criteria for an alarm. This is a union type that currently supports ``PromQLCriteria``.",
   identifier: "EvaluationCriteria",
 });
-
 interface Dimension_2 {
   readonly Value: string;
   readonly Name: string;
 }
-
 const Dimension_2 = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -3691,13 +3675,11 @@ const Dimension_2 = Schema.Struct({
     "Dimension is an embedded property of the ``AWS::CloudWatch::Alarm`` type. Dimensions are name/value pairs that can be associated with a CW metric. You can specify a maximum of 30 dimensions for a given metric.",
   identifier: "Dimension_2",
 });
-
 interface Metric_1 {
   readonly MetricName?: string;
   readonly Dimensions?: globalThis.ReadonlyArray<Dimension_2>;
   readonly Namespace?: string;
 }
-
 const Metric_1 = Schema.Struct({
   MetricName: Schema.optionalKey(
     Schema.String.annotate({
@@ -3721,14 +3703,12 @@ const Metric_1 = Schema.Struct({
     "The ``Metric`` property type represents a specific metric. ``Metric`` is a property of the [MetricStat](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricstat.html) property type.",
   identifier: "Metric_1",
 });
-
 interface MetricStat_1 {
   readonly Period: number;
   readonly Metric: Metric_1;
   readonly Stat: string;
   readonly Unit?: string;
 }
-
 const MetricStat_1 = Schema.Struct({
   Period: Schema.Number.annotate({
     description:
@@ -3750,7 +3730,6 @@ const MetricStat_1 = Schema.Struct({
     "This structure defines the metric to be returned, along with the statistics, period, and units.\n ``MetricStat`` is a property of the [MetricDataQuery](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alarm-metricdataquery.html) property type.",
   identifier: "MetricStat_1",
 });
-
 interface MetricDataQuery_1 {
   readonly Label?: string;
   readonly MetricStat?: MetricStat_1;
@@ -3760,7 +3739,6 @@ interface MetricDataQuery_1 {
   readonly Period?: number;
   readonly AccountId?: string;
 }
-
 const MetricDataQuery_1 = Schema.Struct({
   Label: Schema.optionalKey(
     Schema.String.annotate({
@@ -3802,7 +3780,6 @@ const MetricDataQuery_1 = Schema.Struct({
     "The ``MetricDataQuery`` property type specifies the metric data to return, and whether this call is just retrieving a batch set of data for one metric, or is performing a math expression on metric data. \n Any expression used must return a single time series. For more information, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *User Guide*.",
   identifier: "MetricDataQuery_1",
 });
-
 export interface AWSAlarmProps {
   readonly ThresholdMetricId?: string;
   readonly EvaluateLowSampleCountPercentile?: string;
@@ -3860,7 +3837,6 @@ export interface AWSAlarmProps {
   readonly EvaluationCriteria?: EvaluationCriteria;
   readonly EvaluationInterval?: number;
 }
-
 export const AWSAlarmResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "cloudwatch",
@@ -3873,7 +3849,6 @@ export const AWSAlarmResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/AlarmName"],
 });
-
 export const AWSAlarmPropsSchema = annotateResourceSchema(
   Schema.Struct({
     ThresholdMetricId: Schema.optionalKey(
@@ -4113,12 +4088,10 @@ export const AWSAlarmPropsSchema = annotateResourceSchema(
   }),
   AWSAlarmResourceSchema,
 );
-
 export interface AWSAlarmOutputs {
   readonly Arn?: string;
   readonly AlarmName?: string;
 }
-
 export const AWSAlarmOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   AlarmName: Schema.optionalKey(
@@ -4128,7 +4101,6 @@ export const AWSAlarmOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSAlarmRequest {
   readonly ThresholdMetricId?: string;
   readonly EvaluateLowSampleCountPercentile?: string;
@@ -4155,7 +4127,6 @@ export interface AWSAlarmRequest {
   readonly EvaluationCriteria?: EvaluationCriteria;
   readonly EvaluationInterval?: number;
 }
-
 export const AWSAlarmRequestSchema = Schema.Struct({
   ThresholdMetricId: Schema.optionalKey(
     Schema.String.annotate({
@@ -4292,7 +4263,6 @@ export const AWSAlarmRequestSchema = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 });
-
 /**
  * The AWSAlarmRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -4432,13 +4402,11 @@ export const AWSAlarmRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSAlarmResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cloudwatch"),
   resource: Schema.Literal("alarm"),
 });
-
 /**
  * The AWSAlarmResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -4462,7 +4430,6 @@ export class AWSAlarmResource<Props = AWSAlarmProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -4476,7 +4443,6 @@ export class AWSAlarmResource<Props = AWSAlarmProps> extends ResourceEntity<{
     );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -4491,8 +4457,18 @@ export class AWSAlarmResource<Props = AWSAlarmProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSAlarmOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSAlarmOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -4508,10 +4484,8 @@ export function createAWSAlarmDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSAlarm resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -4521,25 +4495,19 @@ export const AWSAlarm = Effect.fn("AWSAlarm")(function* (input: {
   props: AWSAlarmProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSAlarmPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSAlarmResourceTypeSchema, {
     propsSchema: AWSAlarmPropsSchema,
     requestSchema: AWSAlarmRequestSchema,
     outputsSchema: AWSAlarmOutputsSchema,
     props,
   });
-
   const resource: AWSAlarmResource = createAWSAlarmDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

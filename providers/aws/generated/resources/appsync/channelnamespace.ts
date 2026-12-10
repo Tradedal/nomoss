@@ -1,18 +1,35 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "([A-Za-z0-9](?:[A-Za-z0-9\\-]{0,48}[A-Za-z0-9])?)",
+    "u",
+  ),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^(?!aws:)[ a-zA-Z+-=._:/]+$", "u"),
+);
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^[\\s\\w+-=\\.:/@]*$", "u"),
+);
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp("([_A-Za-z][_0-9A-Za-z]{0,511})?", "u"),
+);
 type Namespace = string;
-
 const Namespace = Schema.String.annotate({
   description: "Namespace indentifier.",
 })
@@ -27,25 +44,18 @@ const Namespace = Schema.String.annotate({
     }),
   )
   .check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "([A-Za-z0-9](?:[A-Za-z0-9\\-]{0,48}[A-Za-z0-9])?)",
-        "u",
-      ),
-    ).annotate({
+    resourcePattern_1.annotate({
       expected:
         "a string matching the RegExp ([A-Za-z0-9](?:[A-Za-z0-9\\-]{0,48}[A-Za-z0-9])?)",
       identifier: "Namespace",
     }),
   );
-
 type AuthenticationType =
   | "AMAZON_COGNITO_USER_POOLS"
   | "AWS_IAM"
   | "API_KEY"
   | "OPENID_CONNECT"
   | "AWS_LAMBDA";
-
 const AuthenticationType = Schema.Literals([
   "AMAZON_COGNITO_USER_POOLS",
   "AWS_IAM",
@@ -56,21 +66,15 @@ const AuthenticationType = Schema.Literals([
   description: "Security configuration for your AppSync API.",
   identifier: "AuthenticationType",
 });
-
 interface AuthMode {
   readonly AuthType?: AuthenticationType;
 }
-
 const AuthMode = Schema.Struct({
   AuthType: Schema.optionalKey(AuthenticationType),
 }).annotate({ description: "An auth mode.", identifier: "AuthMode" });
-
 type AuthModes = globalThis.ReadonlyArray<AuthMode>;
-
 const AuthModes = Schema.Array(AuthMode).annotate({ identifier: "AuthModes" });
-
 type Code = string;
-
 const Code = Schema.String.annotate({
   description: "String of APPSYNC_JS code to be used by the handlers.",
 })
@@ -85,12 +89,10 @@ const Code = Schema.String.annotate({
       identifier: "Code",
     }),
   );
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -107,9 +109,7 @@ const Tag = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(?!aws:)[ a-zA-Z+-=._:/]+$", "u"),
-      ).annotate({
+      resourcePattern_2.annotate({
         expected: "a string matching the RegExp ^(?!aws:)[ a-zA-Z+-=._:/]+$",
       }),
     ),
@@ -128,9 +128,7 @@ const Tag = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[\\s\\w+-=\\.:/@]*$", "u"),
-      ).annotate({
+      resourcePattern_3.annotate({
         expected: "a string matching the RegExp ^[\\s\\w+-=\\.:/@]*$",
       }),
     ),
@@ -139,9 +137,7 @@ const Tag = Schema.Struct({
     "An arbitrary set of tags (key-value pairs) for this AppSync API.",
   identifier: "Tag",
 });
-
 type Tags = globalThis.ReadonlyArray<Tag>;
-
 const Tags = Schema.Array(Tag)
   .annotate({
     description:
@@ -153,34 +149,26 @@ const Tags = Schema.Array(Tag)
       identifier: "Tags",
     }),
   );
-
 type HandlerBehavior = "CODE" | "DIRECT";
-
 const HandlerBehavior = Schema.Literals(["CODE", "DIRECT"]).annotate({
   description: "Integration behavior for a handler configuration.",
   identifier: "HandlerBehavior",
 });
-
 type InvokeType = "REQUEST_RESPONSE" | "EVENT";
-
 const InvokeType = Schema.Literals(["REQUEST_RESPONSE", "EVENT"]).annotate({
   description: "Invocation type for direct lambda integrations.",
   identifier: "InvokeType",
 });
-
 interface LambdaConfig {
   readonly InvokeType: InvokeType;
 }
-
 const LambdaConfig = Schema.Struct({ InvokeType: InvokeType }).annotate({
   identifier: "LambdaConfig",
 });
-
 interface Integration {
   readonly DataSourceName: string;
   readonly LambdaConfig?: LambdaConfig;
 }
-
 const Integration = Schema.Struct({
   DataSourceName: Schema.String.annotate({
     description: "Data source to invoke for this integration.",
@@ -196,43 +184,34 @@ const Integration = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("([_A-Za-z][_0-9A-Za-z]{0,511})?", "u"),
-      ).annotate({
+      resourcePattern_4.annotate({
         expected:
           "a string matching the RegExp ([_A-Za-z][_0-9A-Za-z]{0,511})?",
       }),
     ),
   LambdaConfig: Schema.optionalKey(LambdaConfig),
 }).annotate({ identifier: "Integration" });
-
 interface HandlerConfig {
   readonly Behavior: HandlerBehavior;
   readonly Integration: Integration;
 }
-
 const HandlerConfig = Schema.Struct({
   Behavior: HandlerBehavior,
   Integration: Integration,
 }).annotate({ identifier: "HandlerConfig" });
-
 interface HandlerConfigs {
   readonly OnPublish?: HandlerConfig;
   readonly OnSubscribe?: HandlerConfig;
 }
-
 const HandlerConfigs = Schema.Struct({
   OnPublish: Schema.optionalKey(HandlerConfig),
   OnSubscribe: Schema.optionalKey(HandlerConfig),
 }).annotate({ identifier: "HandlerConfigs" });
-
 type ChannelNamespaceArn = string;
-
 const ChannelNamespaceArn = Schema.String.annotate({
   description: "The Amazon Resource Name (ARN) for the Channel Namespace.",
   identifier: "ChannelNamespaceArn",
 });
-
 export interface AWSChannelNamespaceProps {
   readonly ApiId:
     | ResourceEntity<{
@@ -249,7 +228,6 @@ export interface AWSChannelNamespaceProps {
   readonly Tags?: Tags;
   readonly HandlerConfigs?: HandlerConfigs;
 }
-
 export const AWSChannelNamespaceResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -263,7 +241,6 @@ export const AWSChannelNamespaceResourceSchema =
     },
     primaryIdentifier: ["/properties/ChannelNamespaceArn"],
   });
-
 export const AWSChannelNamespacePropsSchema = annotateResourceSchema(
   Schema.Struct({
     ApiId: Schema.Union([
@@ -303,15 +280,12 @@ export const AWSChannelNamespacePropsSchema = annotateResourceSchema(
   }),
   AWSChannelNamespaceResourceSchema,
 );
-
 export interface AWSChannelNamespaceOutputs {
   readonly ChannelNamespaceArn?: ChannelNamespaceArn;
 }
-
 export const AWSChannelNamespaceOutputsSchema = Schema.Struct({
   ChannelNamespaceArn: Schema.optionalKey(ChannelNamespaceArn),
 });
-
 export interface AWSChannelNamespaceRequest {
   readonly ApiId: string;
   readonly Name: Namespace;
@@ -322,7 +296,6 @@ export interface AWSChannelNamespaceRequest {
   readonly Tags?: Tags;
   readonly HandlerConfigs?: HandlerConfigs;
 }
-
 export const AWSChannelNamespaceRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({
     description: "AppSync Api Id that this Channel Namespace belongs to.",
@@ -339,20 +312,17 @@ export const AWSChannelNamespaceRequestSchema = Schema.Struct({
   Tags: Schema.optionalKey(Tags),
   HandlerConfigs: Schema.optionalKey(HandlerConfigs),
 });
-
 /**
  * The AWSChannelNamespaceRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSChannelNamespaceRelationshipIssues = [];
-
 export const AWSChannelNamespaceResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
   resource: Schema.Literal("channelnamespace"),
 });
-
 /**
  * The AWSChannelNamespaceResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -378,7 +348,6 @@ export class AWSChannelNamespaceResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -395,8 +364,20 @@ export class AWSChannelNamespaceResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSChannelNamespaceOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSChannelNamespaceOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -409,10 +390,8 @@ export function createAWSChannelNamespaceDeclaration<Props>(
 ): AWSChannelNamespaceResource<Props> {
   const resource: AWSChannelNamespaceResource<Props> =
     new AWSChannelNamespaceResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSChannelNamespace resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -420,25 +399,19 @@ export function createAWSChannelNamespaceDeclaration<Props>(
 export const AWSChannelNamespace = Effect.fn("AWSChannelNamespace")(
   function* (input: { logicalId: string; props: AWSChannelNamespaceProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSChannelNamespacePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSChannelNamespaceResourceTypeSchema, {
       propsSchema: AWSChannelNamespacePropsSchema,
       requestSchema: AWSChannelNamespaceRequestSchema,
       outputsSchema: AWSChannelNamespaceOutputsSchema,
       props,
     });
-
     const resource: AWSChannelNamespaceResource =
       createAWSChannelNamespaceDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -14,7 +17,6 @@ interface TagsEntry {
   readonly Key: string;
   readonly Value: string;
 }
-
 const TagsEntry = Schema.Struct({
   Key: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -35,13 +37,11 @@ const TagsEntry = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "TagsEntry" });
-
 interface EncryptionConfiguration {
   readonly KmsKeyId?: string;
   readonly KmsDataKeyReusePeriodSeconds?: number;
   readonly Type: "CUSTOMER_MANAGED_KMS_KEY" | "AWS_OWNED_KEY";
 }
-
 const EncryptionConfiguration = Schema.Struct({
   KmsKeyId: Schema.optionalKey(
     Schema.String.check(
@@ -67,13 +67,11 @@ const EncryptionConfiguration = Schema.Struct({
   ),
   Type: Schema.Literals(["CUSTOMER_MANAGED_KMS_KEY", "AWS_OWNED_KEY"]),
 }).annotate({ identifier: "EncryptionConfiguration" });
-
 interface ResourceInputProperties {
   readonly Name: string;
   readonly Tags?: globalThis.ReadonlyArray<TagsEntry>;
   readonly EncryptionConfiguration?: EncryptionConfiguration;
 }
-
 const ResourceInputProperties = Schema.Struct({
   Name: Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -87,9 +85,7 @@ const ResourceInputProperties = Schema.Struct({
   Tags: Schema.optionalKey(Schema.Array(TagsEntry)),
   EncryptionConfiguration: Schema.optionalKey(EncryptionConfiguration),
 });
-
 export type AWSActivityProps = ResourceInputProperties;
-
 export const AWSActivityResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "stepfunctions",
@@ -102,16 +98,13 @@ export const AWSActivityResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Arn"],
 });
-
 export const AWSActivityPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSActivityResourceSchema,
 );
-
 export interface AWSActivityOutputs {
   readonly Arn?: string;
 }
-
 export const AWSActivityOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.check(
@@ -125,24 +118,19 @@ export const AWSActivityOutputsSchema = Schema.Struct({
     ),
   ),
 });
-
 export type AWSActivityRequest = ResourceInputProperties;
-
 export const AWSActivityRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSActivityRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSActivityRelationshipIssues = [];
-
 export const AWSActivityResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("stepfunctions"),
   resource: Schema.Literal("activity"),
 });
-
 /**
  * The AWSActivityResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -168,7 +156,6 @@ export class AWSActivityResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -183,8 +170,20 @@ export class AWSActivityResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSActivityOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSActivityOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -200,10 +199,8 @@ export function createAWSActivityDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSActivity resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -213,25 +210,19 @@ export const AWSActivity = Effect.fn("AWSActivity")(function* (input: {
   props: AWSActivityProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSActivityPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSActivityResourceTypeSchema, {
     propsSchema: AWSActivityPropsSchema,
     requestSchema: AWSActivityRequestSchema,
     outputsSchema: AWSActivityOutputsSchema,
     props,
   });
-
   const resource: AWSActivityResource = createAWSActivityDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -16,7 +19,6 @@ interface ResourceInputProperties {
   readonly EnableResourceNameDnsARecord?: boolean;
   readonly EnableResourceNameDnsAAAARecord?: boolean;
 }
-
 const ResourceInputProperties = Schema.Struct({
   HostnameType: Schema.optionalKey(Schema.String),
   EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
@@ -25,12 +27,10 @@ const ResourceInputProperties = Schema.Struct({
   description:
     "The hostname type for EC2 instances launched into this subnet and how DNS A and AAAA record queries to the instances should be handled. For more information, see [Amazon EC2 instance hostname types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html) in the *User Guide*.\n Available options:\n  +  EnableResourceNameDnsAAAARecord (true | false)\n  +  EnableResourceNameDnsARecord (true | false)\n  +  HostnameType (ip-name | resource-name)",
 });
-
 interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -39,13 +39,10 @@ const Tag = Schema.Struct({
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "Any tags assigned to the subnet.",
 });
-
 export interface AWSSubnetProps {
   readonly AssignIpv6AddressOnCreation?: boolean;
   readonly VpcId:
@@ -71,7 +68,6 @@ export interface AWSSubnetProps {
   readonly Ipv6IpamPoolId?: string;
   readonly Ipv6NetmaskLength?: number;
 }
-
 export const AWSSubnetResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "ec2",
@@ -95,7 +91,6 @@ export const AWSSubnetResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/SubnetId"],
 });
-
 export const AWSSubnetPropsSchema = annotateResourceSchema(
   Schema.Struct({
     AssignIpv6AddressOnCreation: Schema.optionalKey(
@@ -203,7 +198,6 @@ export const AWSSubnetPropsSchema = annotateResourceSchema(
   }),
   AWSSubnetResourceSchema,
 );
-
 export interface AWSSubnetOutputs {
   readonly NetworkAclAssociationId?: string;
   readonly SubnetId?: string;
@@ -212,7 +206,6 @@ export interface AWSSubnetOutputs {
     readonly InternetGatewayBlockMode?: string;
   };
 }
-
 export const AWSSubnetOutputsSchema = Schema.Struct({
   NetworkAclAssociationId: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -232,7 +225,6 @@ export const AWSSubnetOutputsSchema = Schema.Struct({
     }).annotate({ description: "" }),
   ),
 });
-
 export interface AWSSubnetRequest {
   readonly AssignIpv6AddressOnCreation?: boolean;
   readonly VpcId: string;
@@ -252,7 +244,6 @@ export interface AWSSubnetRequest {
   readonly Ipv6IpamPoolId?: string;
   readonly Ipv6NetmaskLength?: number;
 }
-
 export const AWSSubnetRequestSchema = Schema.Struct({
   AssignIpv6AddressOnCreation: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -337,20 +328,17 @@ export const AWSSubnetRequestSchema = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 });
-
 /**
  * The AWSSubnetRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSSubnetRelationshipIssues = [];
-
 export const AWSSubnetResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("subnet"),
 });
-
 /**
  * The AWSSubnetResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -374,7 +362,6 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -391,7 +378,6 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -406,7 +392,6 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -421,7 +406,6 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -438,8 +422,18 @@ export class AWSSubnetResource<Props = AWSSubnetProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSubnetOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSubnetOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -455,10 +449,8 @@ export function createAWSSubnetDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSSubnet resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -468,25 +460,19 @@ export const AWSSubnet = Effect.fn("AWSSubnet")(function* (input: {
   props: AWSSubnetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSSubnetPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSSubnetResourceTypeSchema, {
     propsSchema: AWSSubnetPropsSchema,
     requestSchema: AWSSubnetRequestSchema,
     outputsSchema: AWSSubnetOutputsSchema,
     props,
   });
-
   const resource: AWSSubnetResource = createAWSSubnetDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

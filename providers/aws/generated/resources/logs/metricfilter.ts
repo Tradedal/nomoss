@@ -1,21 +1,38 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^((?![:*$])[\\x00-\\x7F]){1,255}", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(".{1,100}", "u"),
+);
+const resourcePattern_3 = Schema.isPattern(
+  new globalThis.RegExp("^[0-9a-zA-Z\\.\\-_\\/#]{1,256}", "u"),
+);
+const resourcePattern_4 = Schema.isPattern(
+  new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}", "u"),
+);
+const resourcePattern_5 = Schema.isPattern(
+  new globalThis.RegExp("^[^:*]{1,512}", "u"),
+);
 interface Dimension {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Dimension = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -50,7 +67,6 @@ const Dimension = Schema.Struct({
     "Specifies the CW metric dimensions to publish with this metric.\n  Because dimensions are part of the unique identifier for a metric, whenever a unique dimension name/value pair is extracted from your logs, you are creating a new variation of that metric.\n For more information about publishing dimensions with metrics created by metric filters, see [Publishing dimensions with metrics from values in JSON or space-delimited log events](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html#logs-metric-filters-dimensions).\n  Metrics extracted from log events are charged as custom metrics. To prevent unexpected high charges, do not specify high-cardinality fields such as ``IPAddress`` or ``requestID`` as dimensions. Each different value found for a dimension is treated as a separate metric and accrues charges as a separate custom metric. \n To help prevent accidental high charges, Amazon disables a metric filter if it generates 1000 different name/value pairs for the dimensions that you have specified within a certain amount of time.\n You can also set up a billing alarm to alert you if your charges are higher than expected. For more information, see [Creating a Billing Alarm to Monitor Your Estimated Charges](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html).",
   identifier: "Dimension",
 });
-
 interface MetricTransformation {
   readonly DefaultValue?: number;
   readonly MetricName: string;
@@ -86,7 +102,6 @@ interface MetricTransformation {
     | "Count/Second"
     | "None";
 }
-
 const MetricTransformation = Schema.Struct({
   DefaultValue: Schema.optionalKey(
     Schema.Number.annotate({
@@ -108,9 +123,7 @@ const MetricTransformation = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^((?![:*$])[\\x00-\\x7F]){1,255}", "u"),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected:
           "a string matching the RegExp ^((?![:*$])[\\x00-\\x7F]){1,255}",
       }),
@@ -130,7 +143,7 @@ const MetricTransformation = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(new globalThis.RegExp(".{1,100}", "u")).annotate({
+      resourcePattern_2.annotate({
         expected: "a string matching the RegExp .{1,100}",
       }),
     ),
@@ -149,9 +162,7 @@ const MetricTransformation = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[0-9a-zA-Z\\.\\-_\\/#]{1,256}", "u"),
-      ).annotate({
+      resourcePattern_3.annotate({
         expected: "a string matching the RegExp ^[0-9a-zA-Z\\.\\-_\\/#]{1,256}",
       }),
     ),
@@ -214,9 +225,7 @@ const MetricTransformation = Schema.Struct({
     "``MetricTransformation`` is a property of the ``AWS::Logs::MetricFilter`` resource that describes how to transform log streams into a CloudWatch metric.",
   identifier: "MetricTransformation",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<MetricTransformation>;
-
 const ResourceInputItems = Schema.Array(MetricTransformation)
   .annotate({ description: "The metric transformations." })
   .check(
@@ -229,14 +238,11 @@ const ResourceInputItems = Schema.Array(MetricTransformation)
       expected: "a value with a length of at most 1",
     }),
   );
-
 type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_1 = Schema.Array(Schema.String).annotate({
   description:
     "The list of system fields that are emitted as additional dimensions in the generated metrics. Returns the ``emitSystemFieldDimensions`` value if it was specified when the metric filter was created.",
 });
-
 export interface AWSMetricFilterProps {
   readonly FieldSelectionCriteria?: string;
   readonly MetricTransformations: ResourceInputItems;
@@ -252,7 +258,6 @@ export interface AWSMetricFilterProps {
   readonly ApplyOnTransformedLogs?: boolean;
   readonly FilterName?: string;
 }
-
 export const AWSMetricFilterResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -266,7 +271,6 @@ export const AWSMetricFilterResourceSchema =
     },
     primaryIdentifier: ["/properties/LogGroupName", "/properties/FilterName"],
   });
-
 export const AWSMetricFilterPropsSchema = annotateResourceSchema(
   Schema.Struct({
     FieldSelectionCriteria: Schema.optionalKey(
@@ -329,9 +333,7 @@ export const AWSMetricFilterPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}", "u"),
-          ).annotate({
+          resourcePattern_4.annotate({
             expected: "a string matching the RegExp ^[.\\-_/#A-Za-z0-9]{1,512}",
           }),
         ),
@@ -355,9 +357,7 @@ export const AWSMetricFilterPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[^:*]{1,512}", "u"),
-          ).annotate({
+          resourcePattern_5.annotate({
             expected: "a string matching the RegExp ^[^:*]{1,512}",
           }),
         ),
@@ -365,12 +365,10 @@ export const AWSMetricFilterPropsSchema = annotateResourceSchema(
   }),
   AWSMetricFilterResourceSchema,
 );
-
 export interface AWSMetricFilterOutputs {
   readonly LogGroupName: string;
   readonly FilterName?: string;
 }
-
 export const AWSMetricFilterOutputsSchema = Schema.Struct({
   LogGroupName: Schema.String.annotate({
     description:
@@ -387,9 +385,7 @@ export const AWSMetricFilterOutputsSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}", "u"),
-      ).annotate({
+      resourcePattern_4.annotate({
         expected: "a string matching the RegExp ^[.\\-_/#A-Za-z0-9]{1,512}",
       }),
     ),
@@ -406,13 +402,12 @@ export const AWSMetricFilterOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^[^:*]{1,512}", "u")).annotate({
+        resourcePattern_5.annotate({
           expected: "a string matching the RegExp ^[^:*]{1,512}",
         }),
       ),
   ),
 });
-
 export interface AWSMetricFilterRequest {
   readonly FieldSelectionCriteria?: string;
   readonly MetricTransformations: ResourceInputItems;
@@ -422,7 +417,6 @@ export interface AWSMetricFilterRequest {
   readonly ApplyOnTransformedLogs?: boolean;
   readonly FilterName?: string;
 }
-
 export const AWSMetricFilterRequestSchema = Schema.Struct({
   FieldSelectionCriteria: Schema.optionalKey(
     Schema.String.annotate({
@@ -465,9 +459,7 @@ export const AWSMetricFilterRequestSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}", "u"),
-      ).annotate({
+      resourcePattern_4.annotate({
         expected: "a string matching the RegExp ^[.\\-_/#A-Za-z0-9]{1,512}",
       }),
     ),
@@ -490,26 +482,23 @@ export const AWSMetricFilterRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(new globalThis.RegExp("^[^:*]{1,512}", "u")).annotate({
+        resourcePattern_5.annotate({
           expected: "a string matching the RegExp ^[^:*]{1,512}",
         }),
       ),
   ),
 });
-
 /**
  * The AWSMetricFilterRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSMetricFilterRelationshipIssues = [];
-
 export const AWSMetricFilterResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("logs"),
   resource: Schema.Literal("metricfilter"),
 });
-
 /**
  * The AWSMetricFilterResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -535,7 +524,6 @@ export class AWSMetricFilterResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -550,7 +538,6 @@ export class AWSMetricFilterResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -565,8 +552,20 @@ export class AWSMetricFilterResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSMetricFilterOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSMetricFilterOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -579,10 +578,8 @@ export function createAWSMetricFilterDeclaration<Props>(
 ): AWSMetricFilterResource<Props> {
   const resource: AWSMetricFilterResource<Props> =
     new AWSMetricFilterResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSMetricFilter resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -592,27 +589,21 @@ export const AWSMetricFilter = Effect.fn("AWSMetricFilter")(function* (input: {
   props: AWSMetricFilterProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSMetricFilterPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSMetricFilterResourceTypeSchema, {
     propsSchema: AWSMetricFilterPropsSchema,
     requestSchema: AWSMetricFilterRequestSchema,
     outputsSchema: AWSMetricFilterOutputsSchema,
     props,
   });
-
   const resource: AWSMetricFilterResource = createAWSMetricFilterDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

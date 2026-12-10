@@ -1,44 +1,28 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.",
-});
-
-interface ResourceInputProperties_1 {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties_1 = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of ``method.response.header.{name}``, where name is a valid and unique header name. The mapped non-static value must match the pattern of ``integration.response.header.{name}`` or ``integration.response.body.{JSON-expression}``, where ``{name}`` is a valid and unique response header name and ``{JSON-expression}`` is a valid JSON expression without the ``$`` prefix.",
-});
-
 export interface AWSIntegrationResponseProps {
-  readonly ResponseTemplates?: ResourceInputProperties;
+  readonly ResponseTemplates?: {
+    readonly [x: string]: ResourceInputJson;
+  };
   readonly TemplateSelectionExpression?: string;
-  readonly ResponseParameters?: ResourceInputProperties_1;
+  readonly ResponseParameters?: {
+    readonly [x: string]: ResourceInputJson;
+  };
   readonly ContentHandlingStrategy?: string;
   readonly IntegrationId:
     | ResourceEntity<{
@@ -56,7 +40,6 @@ export interface AWSIntegrationResponseProps {
       }>
     | string;
 }
-
 export const AWSIntegrationResponseResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -74,17 +57,26 @@ export const AWSIntegrationResponseResourceSchema =
       "/properties/IntegrationResponseId",
     ],
   });
-
 export const AWSIntegrationResponsePropsSchema = annotateResourceSchema(
   Schema.Struct({
-    ResponseTemplates: Schema.optionalKey(ResourceInputProperties),
+    ResponseTemplates: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.",
+      }),
+    ),
     TemplateSelectionExpression: Schema.optionalKey(
       Schema.String.annotate({
         description:
           "The template selection expression for the integration response. Supported only for WebSocket APIs.",
       }),
     ),
-    ResponseParameters: Schema.optionalKey(ResourceInputProperties_1),
+    ResponseParameters: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of ``method.response.header.{name}``, where name is a valid and unique header name. The mapped non-static value must match the pattern of ``integration.response.header.{name}`` or ``integration.response.body.{JSON-expression}``, where ``{name}`` is a valid and unique response header name and ``{JSON-expression}`` is a valid JSON expression without the ``$`` prefix.",
+      }),
+    ),
     ContentHandlingStrategy: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -139,13 +131,11 @@ export const AWSIntegrationResponsePropsSchema = annotateResourceSchema(
   }),
   AWSIntegrationResponseResourceSchema,
 );
-
 export interface AWSIntegrationResponseOutputs {
   readonly IntegrationResponseId?: string;
   readonly ApiId: string;
   readonly IntegrationId: string;
 }
-
 export const AWSIntegrationResponseOutputsSchema = Schema.Struct({
   IntegrationResponseId: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -153,26 +143,44 @@ export const AWSIntegrationResponseOutputsSchema = Schema.Struct({
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
   IntegrationId: Schema.String.annotate({ description: "The integration ID." }),
 });
-
 export interface AWSIntegrationResponseRequest {
-  readonly ResponseTemplates?: ResourceInputProperties;
+  readonly ResponseTemplates?: {
+    readonly [x: string]: Schema.Json;
+  };
   readonly TemplateSelectionExpression?: string;
-  readonly ResponseParameters?: ResourceInputProperties_1;
+  readonly ResponseParameters?: {
+    readonly [x: string]: Schema.Json;
+  };
   readonly ContentHandlingStrategy?: string;
   readonly IntegrationId: string;
   readonly IntegrationResponseKey: string;
   readonly ApiId: string;
 }
-
 export const AWSIntegrationResponseRequestSchema = Schema.Struct({
-  ResponseTemplates: Schema.optionalKey(ResourceInputProperties),
+  ResponseTemplates: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "The collection of response templates for the integration response as a string-to-string map of key-value pairs. Response templates are represented as a key/value map, with a content-type as the key and a template as the value.",
+    }),
+  ),
   TemplateSelectionExpression: Schema.optionalKey(
     Schema.String.annotate({
       description:
         "The template selection expression for the integration response. Supported only for WebSocket APIs.",
     }),
   ),
-  ResponseParameters: Schema.optionalKey(ResourceInputProperties_1),
+  ResponseParameters: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "A key-value map specifying response parameters that are passed to the method response from the backend. The key is a method response header parameter name and the mapped value is an integration response header value, a static value enclosed within a pair of single quotes, or a JSON expression from the integration response body. The mapping key must match the pattern of ``method.response.header.{name}``, where name is a valid and unique header name. The mapped non-static value must match the pattern of ``integration.response.header.{name}`` or ``integration.response.body.{JSON-expression}``, where ``{name}`` is a valid and unique response header name and ``{JSON-expression}`` is a valid JSON expression without the ``$`` prefix.",
+    }),
+  ),
   ContentHandlingStrategy: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -185,20 +193,17 @@ export const AWSIntegrationResponseRequestSchema = Schema.Struct({
   }),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
 });
-
 /**
  * The AWSIntegrationResponseRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSIntegrationResponseRelationshipIssues = [];
-
 export const AWSIntegrationResponseResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
   resource: Schema.Literal("integrationresponse"),
 });
-
 /**
  * The AWSIntegrationResponseResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -224,7 +229,6 @@ export class AWSIntegrationResponseResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -241,7 +245,6 @@ export class AWSIntegrationResponseResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -256,7 +259,6 @@ export class AWSIntegrationResponseResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -271,8 +273,20 @@ export class AWSIntegrationResponseResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSIntegrationResponseOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSIntegrationResponseOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -285,10 +299,8 @@ export function createAWSIntegrationResponseDeclaration<Props>(
 ): AWSIntegrationResponseResource<Props> {
   const resource: AWSIntegrationResponseResource<Props> =
     new AWSIntegrationResponseResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSIntegrationResponse resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -296,15 +308,11 @@ export function createAWSIntegrationResponseDeclaration<Props>(
 export const AWSIntegrationResponse = Effect.fn("AWSIntegrationResponse")(
   function* (input: { logicalId: string; props: AWSIntegrationResponseProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSIntegrationResponsePropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(
       AWSIntegrationResponseResourceTypeSchema,
       {
@@ -314,10 +322,8 @@ export const AWSIntegrationResponse = Effect.fn("AWSIntegrationResponse")(
         props,
       },
     );
-
     const resource: AWSIntegrationResponseResource =
       createAWSIntegrationResponseDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

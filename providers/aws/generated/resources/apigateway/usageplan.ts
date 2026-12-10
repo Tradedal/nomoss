@@ -1,21 +1,24 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(new globalThis.RegExp(".*", "u"));
 interface ThrottleSettings {
   readonly BurstLimit?: number;
   readonly RateLimit?: number;
 }
-
 const ThrottleSettings = Schema.Struct({
   BurstLimit: Schema.optionalKey(
     Schema.Number.annotate({ description: "" })
@@ -40,20 +43,15 @@ const ThrottleSettings = Schema.Struct({
     "``ThrottleSettings`` is a property of the [AWS::ApiGateway::UsagePlan](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-usageplan.html) resource that specifies the overall request rate (average requests per second) and burst capacity when users call your REST APIs.",
   identifier: "ThrottleSettings",
 });
-
 interface ResourceInputProperties {
   readonly [x: string]: ThrottleSettings;
 }
-
 const ResourceInputProperties = Schema.Record(
   Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp(".*", "u")).annotate({
-      expected: "a string matching the RegExp .*",
-    }),
+    resourcePattern_1.annotate({ expected: "a string matching the RegExp .*" }),
   ),
   ThrottleSettings,
 ).annotate({ description: "" });
-
 interface ApiStage {
   readonly ApiId?:
     | ResourceEntity<{
@@ -71,7 +69,6 @@ interface ApiStage {
     | string;
   readonly Throttle?: ResourceInputProperties;
 }
-
 const ApiStage = Schema.Struct({
   ApiId: Schema.optionalKey(
     Schema.Union([
@@ -121,13 +118,11 @@ const ApiStage = Schema.Struct({
   ),
   Throttle: Schema.optionalKey(ResourceInputProperties),
 }).annotate({ description: "", identifier: "ApiStage" });
-
 interface QuotaSettings {
   readonly Limit?: number;
   readonly Offset?: number;
   readonly Period?: string;
 }
-
 const QuotaSettings = Schema.Struct({
   Limit: Schema.optionalKey(
     Schema.Number.annotate({ description: "" })
@@ -153,12 +148,10 @@ const QuotaSettings = Schema.Struct({
     "``QuotaSettings`` is a property of the [AWS::ApiGateway::UsagePlan](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-usageplan.html) resource that specifies a target for the maximum number of requests users can make to your REST APIs.\n In some cases clients can exceed the targets that you set. Don’t rely on usage plans to control costs. Consider using [](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) to monitor costs and [](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html) to manage API requests.",
   identifier: "QuotaSettings",
 });
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -192,23 +185,18 @@ const Tag = Schema.Struct({
     "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({ description: "" });
-
 interface ApiStage_1 {
   readonly ApiId?: string;
   readonly Stage?: string;
   readonly Throttle?: ResourceInputProperties;
 }
-
 const ApiStage_1 = Schema.Struct({
   ApiId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Stage: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Throttle: Schema.optionalKey(ResourceInputProperties),
 }).annotate({ description: "", identifier: "ApiStage_1" });
-
 export interface AWSUsagePlanProps {
   readonly ApiStages?: globalThis.ReadonlyArray<ApiStage>;
   readonly Description?: string;
@@ -217,7 +205,6 @@ export interface AWSUsagePlanProps {
   readonly Throttle?: ThrottleSettings;
   readonly UsagePlanName?: string;
 }
-
 export const AWSUsagePlanResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigateway",
@@ -226,7 +213,6 @@ export const AWSUsagePlanResourceSchema = ResourceSchemaAnnotationSchema.make({
   stateSecretOutputKeys: [],
   primaryIdentifier: ["/properties/Id"],
 });
-
 export const AWSUsagePlanPropsSchema = annotateResourceSchema(
   Schema.Struct({
     ApiStages: Schema.optionalKey(
@@ -250,15 +236,12 @@ export const AWSUsagePlanPropsSchema = annotateResourceSchema(
   }),
   AWSUsagePlanResourceSchema,
 );
-
 export interface AWSUsagePlanOutputs {
   readonly Id?: string;
 }
-
 export const AWSUsagePlanOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSUsagePlanRequest {
   readonly ApiStages?: globalThis.ReadonlyArray<ApiStage_1>;
   readonly Description?: string;
@@ -267,7 +250,6 @@ export interface AWSUsagePlanRequest {
   readonly Throttle?: ThrottleSettings;
   readonly UsagePlanName?: string;
 }
-
 export const AWSUsagePlanRequestSchema = Schema.Struct({
   ApiStages: Schema.optionalKey(
     Schema.Array(ApiStage_1)
@@ -284,20 +266,17 @@ export const AWSUsagePlanRequestSchema = Schema.Struct({
     Schema.String.annotate({ description: "" }),
   ),
 });
-
 /**
  * The AWSUsagePlanRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSUsagePlanRelationshipIssues = [];
-
 export const AWSUsagePlanResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigateway"),
   resource: Schema.Literal("usageplan"),
 });
-
 /**
  * The AWSUsagePlanResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -323,7 +302,6 @@ export class AWSUsagePlanResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -338,8 +316,20 @@ export class AWSUsagePlanResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSUsagePlanOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSUsagePlanOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -355,10 +345,8 @@ export function createAWSUsagePlanDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSUsagePlan resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -368,27 +356,21 @@ export const AWSUsagePlan = Effect.fn("AWSUsagePlan")(function* (input: {
   props: AWSUsagePlanProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSUsagePlanPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSUsagePlanResourceTypeSchema, {
     propsSchema: AWSUsagePlanPropsSchema,
     requestSchema: AWSUsagePlanRequestSchema,
     outputsSchema: AWSUsagePlanOutputsSchema,
     props,
   });
-
   const resource: AWSUsagePlanResource = createAWSUsagePlanDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

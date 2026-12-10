@@ -1,38 +1,37 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 type ResourceInputAlternatives = "EVENTUAL" | "STRONG";
-
 const ResourceInputAlternatives = Schema.Literals(["EVENTUAL", "STRONG"]);
-
 interface SSESpecification {
   readonly SSEEnabled: boolean;
   readonly SSEType?: string;
 }
-
 const SSESpecification = Schema.Struct({
   SSEEnabled: Schema.Boolean,
   SSEType: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "SSESpecification" });
-
 interface StreamSpecification {
   readonly StreamViewType: string;
 }
-
 const StreamSpecification = Schema.Struct({
   StreamViewType: Schema.String,
 }).annotate({ identifier: "StreamSpecification" });
-
 type WarmThroughput =
   | {
       readonly ReadUnitsPerSecond: number;
@@ -42,7 +41,6 @@ type WarmThroughput =
       readonly WriteUnitsPerSecond: number;
       readonly ReadUnitsPerSecond?: number;
     };
-
 const WarmThroughput = Schema.Union([
   Schema.Struct({
     ReadUnitsPerSecond: Schema.Int.check(
@@ -73,15 +71,12 @@ const WarmThroughput = Schema.Union([
     ),
   }),
 ]).annotate({ identifier: "WarmThroughput" });
-
 type ResourceInputAlternatives_1 = string | string | string;
-
 const ResourceInputAlternatives_1 = Schema.Union([
   Schema.String,
   Schema.String,
   Schema.String,
 ]);
-
 interface ReplicaSSESpecification {
   readonly KMSMasterKeyId:
     | ResourceEntity<{
@@ -91,7 +86,6 @@ interface ReplicaSSESpecification {
       }>
     | ResourceInputAlternatives_1;
 }
-
 const ReplicaSSESpecification = Schema.Struct({
   KMSMasterKeyId: Schema.Union([
     Schema.Union([
@@ -115,35 +109,28 @@ const ReplicaSSESpecification = Schema.Struct({
     ResourceInputAlternatives_1,
   ]),
 }).annotate({ identifier: "ReplicaSSESpecification" });
-
 interface KinesisStreamSpecification {
   readonly ApproximateCreationDateTimePrecision?: "MICROSECOND" | "MILLISECOND";
   readonly StreamArn: string;
 }
-
 const KinesisStreamSpecification = Schema.Struct({
   ApproximateCreationDateTimePrecision: Schema.optionalKey(
     Schema.Literals(["MICROSECOND", "MILLISECOND"]),
   ),
   StreamArn: Schema.String,
 }).annotate({ identifier: "KinesisStreamSpecification" });
-
 interface ContributorInsightsSpecification {
   readonly Mode?: "ACCESSED_AND_THROTTLED_KEYS" | "THROTTLED_KEYS";
   readonly Enabled: boolean;
 }
-
 const ContributorInsightsSpecification = Schema.Struct({
   Mode: Schema.optionalKey(
     Schema.Literals(["ACCESSED_AND_THROTTLED_KEYS", "THROTTLED_KEYS"]),
   ),
   Enabled: Schema.Boolean,
 }).annotate({ identifier: "ContributorInsightsSpecification" });
-
 type ResourceInputAlternatives_2 = "ENABLED" | "DISABLED";
-
 const ResourceInputAlternatives_2 = Schema.Literals(["ENABLED", "DISABLED"]);
-
 type PointInTimeRecoverySpecification =
   | {
       readonly PointInTimeRecoveryEnabled?: boolean;
@@ -153,7 +140,6 @@ type PointInTimeRecoverySpecification =
       readonly PointInTimeRecoveryEnabled: boolean;
       readonly RecoveryPeriodInDays?: number;
     };
-
 const PointInTimeRecoverySpecification = Schema.Union([
   Schema.Struct({
     PointInTimeRecoveryEnabled: Schema.optionalKey(Schema.Boolean),
@@ -188,35 +174,26 @@ const PointInTimeRecoverySpecification = Schema.Union([
     ),
   }),
 ]).annotate({ identifier: "PointInTimeRecoverySpecification" });
-
 interface ResourcePolicy {
   readonly PolicyDocument: {
-    readonly [x: string]: Schema.Json;
+    readonly [x: string]: ResourceInputJson;
   };
 }
-
 const ResourcePolicy = Schema.Struct({
-  PolicyDocument: Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
+  PolicyDocument: Schema.Record(Schema.String, ResourceInputJsonSchema),
 }).annotate({ identifier: "ResourcePolicy" });
-
 interface ReplicaStreamSpecification {
   readonly ResourcePolicy: ResourcePolicy;
 }
-
 const ReplicaStreamSpecification = Schema.Struct({
   ResourcePolicy: ResourcePolicy,
 }).annotate({ identifier: "ReplicaStreamSpecification" });
-
 interface TargetTrackingScalingPolicyConfiguration {
   readonly ScaleOutCooldown?: number;
   readonly TargetValue: number;
   readonly DisableScaleIn?: boolean;
   readonly ScaleInCooldown?: number;
 }
-
 const TargetTrackingScalingPolicyConfiguration = Schema.Struct({
   ScaleOutCooldown: Schema.optionalKey(
     Schema.Int.check(
@@ -237,14 +214,12 @@ const TargetTrackingScalingPolicyConfiguration = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "TargetTrackingScalingPolicyConfiguration" });
-
 interface CapacityAutoScalingSettings {
   readonly MinCapacity: number;
   readonly SeedCapacity?: number;
   readonly TargetTrackingScalingPolicyConfiguration: TargetTrackingScalingPolicyConfiguration;
   readonly MaxCapacity: number;
 }
-
 const CapacityAutoScalingSettings = Schema.Struct({
   MinCapacity: Schema.Int.check(
     Schema.isGreaterThanOrEqualTo(1).annotate({
@@ -266,12 +241,10 @@ const CapacityAutoScalingSettings = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "CapacityAutoScalingSettings" });
-
 interface ReadProvisionedThroughputSettings {
   readonly ReadCapacityUnits?: number;
   readonly ReadCapacityAutoScalingSettings?: CapacityAutoScalingSettings;
 }
-
 const ReadProvisionedThroughputSettings = Schema.Struct({
   ReadCapacityUnits: Schema.optionalKey(
     Schema.Int.check(
@@ -284,11 +257,9 @@ const ReadProvisionedThroughputSettings = Schema.Struct({
     CapacityAutoScalingSettings,
   ),
 }).annotate({ identifier: "ReadProvisionedThroughputSettings" });
-
 interface ReadOnDemandThroughputSettings {
   readonly MaxReadRequestUnits?: number;
 }
-
 const ReadOnDemandThroughputSettings = Schema.Struct({
   MaxReadRequestUnits: Schema.optionalKey(
     Schema.Int.check(
@@ -298,14 +269,12 @@ const ReadOnDemandThroughputSettings = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "ReadOnDemandThroughputSettings" });
-
 interface ReplicaGlobalSecondaryIndexSpecification {
   readonly IndexName: string;
   readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
   readonly ReadProvisionedThroughputSettings?: ReadProvisionedThroughputSettings;
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
 }
-
 const ReplicaGlobalSecondaryIndexSpecification = Schema.Struct({
   IndexName: Schema.String.check(
     Schema.isMinCodePoints(3).annotate({
@@ -326,30 +295,31 @@ const ReplicaGlobalSecondaryIndexSpecification = Schema.Struct({
     ReadOnDemandThroughputSettings,
   ),
 }).annotate({ identifier: "ReplicaGlobalSecondaryIndexSpecification" });
-
 type ResourceInputItems =
   globalThis.ReadonlyArray<ReplicaGlobalSecondaryIndexSpecification>;
-
 const ResourceInputItems = Schema.Array(
   ReplicaGlobalSecondaryIndexSpecification,
 ).check(Schema.isUnique().annotate({ expected: "an array with unique items" }));
-
+interface ResourcePolicy_1 {
+  readonly PolicyDocument: {
+    readonly [x: string]: ResourceInputJson;
+  };
+}
+const ResourcePolicy_1 = Schema.Struct({
+  PolicyDocument: Schema.Record(Schema.String, ResourceInputJsonSchema),
+}).annotate({ identifier: "ResourcePolicy_1" });
 interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String,
   Key: Schema.String,
 }).annotate({ identifier: "Tag" });
-
 type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems_1 = Schema.Array(Tag).check(
   Schema.isUnique().annotate({ expected: "an array with unique items" }),
 );
-
 interface ReplicaSpecification {
   readonly SSESpecification?: ReplicaSSESpecification;
   readonly KinesisStreamSpecification?: KinesisStreamSpecification;
@@ -359,14 +329,13 @@ interface ReplicaSpecification {
   readonly ReplicaStreamSpecification?: ReplicaStreamSpecification;
   readonly GlobalSecondaryIndexes?: ResourceInputItems;
   readonly Region: string;
-  readonly ResourcePolicy?: ResourcePolicy;
+  readonly ResourcePolicy?: ResourcePolicy_1;
   readonly ReadProvisionedThroughputSettings?: ReadProvisionedThroughputSettings;
   readonly TableClass?: string;
   readonly DeletionProtectionEnabled?: boolean;
   readonly Tags?: ResourceInputItems_1;
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
 }
-
 const ReplicaSpecification = Schema.Struct({
   SSESpecification: Schema.optionalKey(ReplicaSSESpecification),
   KinesisStreamSpecification: Schema.optionalKey(KinesisStreamSpecification),
@@ -382,7 +351,7 @@ const ReplicaSpecification = Schema.Struct({
   ReplicaStreamSpecification: Schema.optionalKey(ReplicaStreamSpecification),
   GlobalSecondaryIndexes: Schema.optionalKey(ResourceInputItems),
   Region: Schema.String,
-  ResourcePolicy: Schema.optionalKey(ResourcePolicy),
+  ResourcePolicy: Schema.optionalKey(ResourcePolicy_1),
   ReadProvisionedThroughputSettings: Schema.optionalKey(
     ReadProvisionedThroughputSettings,
   ),
@@ -393,21 +362,17 @@ const ReplicaSpecification = Schema.Struct({
     ReadOnDemandThroughputSettings,
   ),
 }).annotate({ identifier: "ReplicaSpecification" });
-
 interface WriteProvisionedThroughputSettings {
   readonly WriteCapacityAutoScalingSettings?: CapacityAutoScalingSettings;
 }
-
 const WriteProvisionedThroughputSettings = Schema.Struct({
   WriteCapacityAutoScalingSettings: Schema.optionalKey(
     CapacityAutoScalingSettings,
   ),
 }).annotate({ identifier: "WriteProvisionedThroughputSettings" });
-
 interface WriteOnDemandThroughputSettings {
   readonly MaxWriteRequestUnits?: number;
 }
-
 const WriteOnDemandThroughputSettings = Schema.Struct({
   MaxWriteRequestUnits: Schema.optionalKey(
     Schema.Int.check(
@@ -417,17 +382,13 @@ const WriteOnDemandThroughputSettings = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "WriteOnDemandThroughputSettings" });
-
 interface GlobalTableWitness {
   readonly Region?: string;
 }
-
 const GlobalTableWitness = Schema.Struct({
   Region: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "GlobalTableWitness" });
-
 type ResourceInputItems_2 = globalThis.ReadonlyArray<GlobalTableWitness>;
-
 const ResourceInputItems_2 = Schema.Array(GlobalTableWitness)
   .check(
     Schema.isMinLength(1).annotate({
@@ -442,12 +403,10 @@ const ResourceInputItems_2 = Schema.Array(GlobalTableWitness)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface AttributeDefinition {
   readonly AttributeType: string;
   readonly AttributeName: string;
 }
-
 const AttributeDefinition = Schema.Struct({
   AttributeType: Schema.String,
   AttributeName: Schema.String.check(
@@ -460,9 +419,7 @@ const AttributeDefinition = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "AttributeDefinition" });
-
 type ResourceInputItems_3 = globalThis.ReadonlyArray<AttributeDefinition>;
-
 const ResourceInputItems_3 = Schema.Array(AttributeDefinition)
   .check(
     Schema.isMinLength(1).annotate({
@@ -472,12 +429,10 @@ const ResourceInputItems_3 = Schema.Array(AttributeDefinition)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface Projection {
   readonly NonKeyAttributes?: globalThis.ReadonlyArray<string>;
   readonly ProjectionType?: string;
 }
-
 const Projection = Schema.Struct({
   NonKeyAttributes: Schema.optionalKey(
     Schema.Array(Schema.String)
@@ -492,12 +447,10 @@ const Projection = Schema.Struct({
   ),
   ProjectionType: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "Projection" });
-
 interface KeySchema {
   readonly KeyType: string;
   readonly AttributeName: string;
 }
-
 const KeySchema = Schema.Struct({
   KeyType: Schema.String,
   AttributeName: Schema.String.check(
@@ -510,11 +463,9 @@ const KeySchema = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "KeySchema" });
-
 interface GlobalReadProvisionedThroughputSettings {
   readonly ReadCapacityUnits?: number;
 }
-
 const GlobalReadProvisionedThroughputSettings = Schema.Struct({
   ReadCapacityUnits: Schema.optionalKey(
     Schema.Int.check(
@@ -524,7 +475,6 @@ const GlobalReadProvisionedThroughputSettings = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "GlobalReadProvisionedThroughputSettings" });
-
 interface GlobalSecondaryIndex {
   readonly IndexName: string;
   readonly Projection: Projection;
@@ -535,7 +485,6 @@ interface GlobalSecondaryIndex {
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
   readonly WriteOnDemandThroughputSettings?: WriteOnDemandThroughputSettings;
 }
-
 const GlobalSecondaryIndex = Schema.Struct({
   IndexName: Schema.String.check(
     Schema.isMinCodePoints(3).annotate({
@@ -575,15 +524,11 @@ const GlobalSecondaryIndex = Schema.Struct({
     WriteOnDemandThroughputSettings,
   ),
 }).annotate({ identifier: "GlobalSecondaryIndex" });
-
 type ResourceInputItems_4 = globalThis.ReadonlyArray<GlobalSecondaryIndex>;
-
 const ResourceInputItems_4 = Schema.Array(GlobalSecondaryIndex).check(
   Schema.isUnique().annotate({ expected: "an array with unique items" }),
 );
-
 type ResourceInputItems_5 = globalThis.ReadonlyArray<KeySchema>;
-
 const ResourceInputItems_5 = Schema.Array(KeySchema)
   .check(
     Schema.isMinLength(1).annotate({
@@ -598,13 +543,11 @@ const ResourceInputItems_5 = Schema.Array(KeySchema)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface LocalSecondaryIndex {
   readonly IndexName: string;
   readonly Projection: Projection;
   readonly KeySchema: globalThis.ReadonlyArray<KeySchema>;
 }
-
 const LocalSecondaryIndex = Schema.Struct({
   IndexName: Schema.String.check(
     Schema.isMinCodePoints(3).annotate({
@@ -626,48 +569,57 @@ const LocalSecondaryIndex = Schema.Struct({
       Schema.isUnique().annotate({ expected: "an array with unique items" }),
     ),
 }).annotate({ identifier: "LocalSecondaryIndex" });
-
 type ResourceInputItems_6 = globalThis.ReadonlyArray<LocalSecondaryIndex>;
-
 const ResourceInputItems_6 = Schema.Array(LocalSecondaryIndex).check(
   Schema.isUnique().annotate({ expected: "an array with unique items" }),
 );
-
 interface TimeToLiveSpecification {
   readonly Enabled: boolean;
   readonly AttributeName?: string;
 }
-
 const TimeToLiveSpecification = Schema.Struct({
   Enabled: Schema.Boolean,
   AttributeName: Schema.optionalKey(Schema.String),
 }).annotate({ identifier: "TimeToLiveSpecification" });
-
 interface ReplicaSSESpecification_1 {
   readonly KMSMasterKeyId: ResourceInputAlternatives_1;
 }
-
 const ReplicaSSESpecification_1 = Schema.Struct({
   KMSMasterKeyId: ResourceInputAlternatives_1,
 }).annotate({ identifier: "ReplicaSSESpecification_1" });
-
+interface ResourcePolicy_2 {
+  readonly PolicyDocument: {
+    readonly [x: string]: Schema.Json;
+  };
+}
+const ResourcePolicy_2 = Schema.Struct({
+  PolicyDocument: Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+}).annotate({ identifier: "ResourcePolicy_2" });
+interface ReplicaStreamSpecification_1 {
+  readonly ResourcePolicy: ResourcePolicy_2;
+}
+const ReplicaStreamSpecification_1 = Schema.Struct({
+  ResourcePolicy: ResourcePolicy_2,
+}).annotate({ identifier: "ReplicaStreamSpecification_1" });
 interface ReplicaSpecification_1 {
   readonly SSESpecification?: ReplicaSSESpecification_1;
   readonly KinesisStreamSpecification?: KinesisStreamSpecification;
   readonly ContributorInsightsSpecification?: ContributorInsightsSpecification;
   readonly GlobalTableSettingsReplicationMode?: ResourceInputAlternatives_2;
   readonly PointInTimeRecoverySpecification?: PointInTimeRecoverySpecification;
-  readonly ReplicaStreamSpecification?: ReplicaStreamSpecification;
+  readonly ReplicaStreamSpecification?: ReplicaStreamSpecification_1;
   readonly GlobalSecondaryIndexes?: ResourceInputItems;
   readonly Region: string;
-  readonly ResourcePolicy?: ResourcePolicy;
+  readonly ResourcePolicy?: ResourcePolicy_2;
   readonly ReadProvisionedThroughputSettings?: ReadProvisionedThroughputSettings;
   readonly TableClass?: string;
   readonly DeletionProtectionEnabled?: boolean;
   readonly Tags?: ResourceInputItems_1;
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
 }
-
 const ReplicaSpecification_1 = Schema.Struct({
   SSESpecification: Schema.optionalKey(ReplicaSSESpecification_1),
   KinesisStreamSpecification: Schema.optionalKey(KinesisStreamSpecification),
@@ -680,10 +632,10 @@ const ReplicaSpecification_1 = Schema.Struct({
   PointInTimeRecoverySpecification: Schema.optionalKey(
     PointInTimeRecoverySpecification,
   ),
-  ReplicaStreamSpecification: Schema.optionalKey(ReplicaStreamSpecification),
+  ReplicaStreamSpecification: Schema.optionalKey(ReplicaStreamSpecification_1),
   GlobalSecondaryIndexes: Schema.optionalKey(ResourceInputItems),
   Region: Schema.String,
-  ResourcePolicy: Schema.optionalKey(ResourcePolicy),
+  ResourcePolicy: Schema.optionalKey(ResourcePolicy_2),
   ReadProvisionedThroughputSettings: Schema.optionalKey(
     ReadProvisionedThroughputSettings,
   ),
@@ -694,7 +646,6 @@ const ReplicaSpecification_1 = Schema.Struct({
     ReadOnDemandThroughputSettings,
   ),
 }).annotate({ identifier: "ReplicaSpecification_1" });
-
 export interface AWSGlobalTableProps {
   readonly MultiRegionConsistency?: ResourceInputAlternatives;
   readonly SSESpecification?: SSESpecification;
@@ -715,7 +666,6 @@ export interface AWSGlobalTableProps {
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
   readonly TimeToLiveSpecification?: TimeToLiveSpecification;
 }
-
 export const AWSGlobalTableResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
     provider: "aws",
@@ -730,7 +680,6 @@ export const AWSGlobalTableResourceSchema = ResourceSchemaAnnotationSchema.make(
     primaryIdentifier: ["/properties/TableName"],
   },
 );
-
 export const AWSGlobalTablePropsSchema = annotateResourceSchema(
   Schema.Struct({
     MultiRegionConsistency: Schema.optionalKey(ResourceInputAlternatives),
@@ -770,21 +719,18 @@ export const AWSGlobalTablePropsSchema = annotateResourceSchema(
   }),
   AWSGlobalTableResourceSchema,
 );
-
 export interface AWSGlobalTableOutputs {
   readonly Arn?: string;
   readonly StreamArn?: string;
   readonly TableId?: string;
   readonly TableName?: string;
 }
-
 export const AWSGlobalTableOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String),
   StreamArn: Schema.optionalKey(Schema.String),
   TableId: Schema.optionalKey(Schema.String),
   TableName: Schema.optionalKey(Schema.String),
 });
-
 export interface AWSGlobalTableRequest {
   readonly MultiRegionConsistency?: ResourceInputAlternatives;
   readonly SSESpecification?: SSESpecification;
@@ -805,7 +751,6 @@ export interface AWSGlobalTableRequest {
   readonly ReadOnDemandThroughputSettings?: ReadOnDemandThroughputSettings;
   readonly TimeToLiveSpecification?: TimeToLiveSpecification;
 }
-
 export const AWSGlobalTableRequestSchema = Schema.Struct({
   MultiRegionConsistency: Schema.optionalKey(ResourceInputAlternatives),
   SSESpecification: Schema.optionalKey(SSESpecification),
@@ -842,7 +787,6 @@ export const AWSGlobalTableRequestSchema = Schema.Struct({
   ),
   TimeToLiveSpecification: Schema.optionalKey(TimeToLiveSpecification),
 });
-
 /**
  * The AWSGlobalTableRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -857,13 +801,11 @@ export const AWSGlobalTableRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSGlobalTableResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("dynamodb"),
   resource: Schema.Literal("globaltable"),
 });
-
 /**
  * The AWSGlobalTableResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -889,7 +831,6 @@ export class AWSGlobalTableResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -904,7 +845,6 @@ export class AWSGlobalTableResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -919,7 +859,6 @@ export class AWSGlobalTableResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -934,7 +873,6 @@ export class AWSGlobalTableResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -949,8 +887,20 @@ export class AWSGlobalTableResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSGlobalTableOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSGlobalTableOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -963,10 +913,8 @@ export function createAWSGlobalTableDeclaration<Props>(
 ): AWSGlobalTableResource<Props> {
   const resource: AWSGlobalTableResource<Props> =
     new AWSGlobalTableResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSGlobalTable resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -976,27 +924,21 @@ export const AWSGlobalTable = Effect.fn("AWSGlobalTable")(function* (input: {
   props: AWSGlobalTableProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSGlobalTablePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSGlobalTableResourceTypeSchema, {
     propsSchema: AWSGlobalTablePropsSchema,
     requestSchema: AWSGlobalTableRequestSchema,
     outputsSchema: AWSGlobalTableOutputsSchema,
     props,
   });
-
   const resource: AWSGlobalTableResource = createAWSGlobalTableDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,7 +18,6 @@ interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -24,15 +26,11 @@ const Tag = Schema.Struct({
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "The tags for the NAT gateway.",
 });
-
 type ResourceInputItems_1 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_1 = Schema.Array(Schema.String)
   .annotate({
     description:
@@ -41,9 +39,7 @@ const ResourceInputItems_1 = Schema.Array(Schema.String)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 type ResourceInputItems_2 = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems_2 = Schema.Array(Schema.String)
   .annotate({
     description:
@@ -52,13 +48,11 @@ const ResourceInputItems_2 = Schema.Array(Schema.String)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface AvailabilityZoneAddress {
   readonly AvailabilityZone?: string;
   readonly AvailabilityZoneId?: string;
   readonly AllocationIds: globalThis.ReadonlyArray<string>;
 }
-
 const AvailabilityZoneAddress = Schema.Struct({
   AvailabilityZone: Schema.optionalKey(
     Schema.String.annotate({
@@ -85,9 +79,7 @@ const AvailabilityZoneAddress = Schema.Struct({
     "For regional NAT gateways only: The configuration specifying which Elastic IP address (EIP) to use for handling outbound NAT traffic from a specific Availability Zone. \n A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.\n For more information, see [Regional NAT gateways for automatic multi-AZ expansion](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) in the *Amazon VPC User Guide*.",
   identifier: "AvailabilityZoneAddress",
 });
-
 type ResourceInputItems_3 = globalThis.ReadonlyArray<AvailabilityZoneAddress>;
-
 const ResourceInputItems_3 = Schema.Array(AvailabilityZoneAddress)
   .annotate({
     description:
@@ -96,7 +88,6 @@ const ResourceInputItems_3 = Schema.Array(AvailabilityZoneAddress)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 export interface AWSNatGatewayProps {
   readonly SubnetId?:
     | ResourceEntity<{
@@ -123,7 +114,6 @@ export interface AWSNatGatewayProps {
   readonly AvailabilityMode?: string;
   readonly AvailabilityZoneAddresses?: ResourceInputItems_3;
 }
-
 export const AWSNatGatewayResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "ec2",
@@ -143,7 +133,6 @@ export const AWSNatGatewayResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/NatGatewayId"],
 });
-
 export const AWSNatGatewayPropsSchema = annotateResourceSchema(
   Schema.Struct({
     SubnetId: Schema.optionalKey(
@@ -246,7 +235,6 @@ export const AWSNatGatewayPropsSchema = annotateResourceSchema(
   }),
   AWSNatGatewayResourceSchema,
 );
-
 export interface AWSNatGatewayOutputs {
   readonly NatGatewayId?: string;
   readonly EniId?: string;
@@ -254,7 +242,6 @@ export interface AWSNatGatewayOutputs {
   readonly AutoScalingIps?: string;
   readonly RouteTableId?: string;
 }
-
 export const AWSNatGatewayOutputsSchema = Schema.Struct({
   NatGatewayId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   EniId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
@@ -266,7 +253,6 @@ export const AWSNatGatewayOutputsSchema = Schema.Struct({
   ),
   RouteTableId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSNatGatewayRequest {
   readonly SubnetId?: string;
   readonly ConnectivityType?: string;
@@ -281,7 +267,6 @@ export interface AWSNatGatewayRequest {
   readonly AvailabilityMode?: string;
   readonly AvailabilityZoneAddresses?: ResourceInputItems_3;
 }
-
 export const AWSNatGatewayRequestSchema = Schema.Struct({
   SubnetId: Schema.optionalKey(
     Schema.String.annotate({
@@ -340,20 +325,17 @@ export const AWSNatGatewayRequestSchema = Schema.Struct({
   ),
   AvailabilityZoneAddresses: Schema.optionalKey(ResourceInputItems_3),
 });
-
 /**
  * The AWSNatGatewayRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSNatGatewayRelationshipIssues = [];
-
 export const AWSNatGatewayResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("natgateway"),
 });
-
 /**
  * The AWSNatGatewayResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -379,7 +361,6 @@ export class AWSNatGatewayResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -394,7 +375,6 @@ export class AWSNatGatewayResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -409,7 +389,6 @@ export class AWSNatGatewayResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -426,7 +405,6 @@ export class AWSNatGatewayResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -441,7 +419,6 @@ export class AWSNatGatewayResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -456,8 +433,20 @@ export class AWSNatGatewayResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSNatGatewayOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSNatGatewayOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -470,10 +459,8 @@ export function createAWSNatGatewayDeclaration<Props>(
 ): AWSNatGatewayResource<Props> {
   const resource: AWSNatGatewayResource<Props> =
     new AWSNatGatewayResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSNatGateway resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -483,27 +470,21 @@ export const AWSNatGateway = Effect.fn("AWSNatGateway")(function* (input: {
   props: AWSNatGatewayProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSNatGatewayPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSNatGatewayResourceTypeSchema, {
     propsSchema: AWSNatGatewayPropsSchema,
     requestSchema: AWSNatGatewayRequestSchema,
     outputsSchema: AWSNatGatewayOutputsSchema,
     props,
   });
-
   const resource: AWSNatGatewayResource = createAWSNatGatewayDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

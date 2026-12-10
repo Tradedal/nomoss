@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,7 +18,6 @@ interface HostedZoneTag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const HostedZoneTag = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -38,9 +40,7 @@ const HostedZoneTag = Schema.Struct({
     "A complex type that contains information about a tag that you want to add or edit for the specified health check or hosted zone.",
   identifier: "HostedZoneTag",
 });
-
 type ResourceInputItems = globalThis.ReadonlyArray<HostedZoneTag>;
-
 const ResourceInputItems = Schema.Array(HostedZoneTag)
   .annotate({
     description:
@@ -49,7 +49,6 @@ const ResourceInputItems = Schema.Array(HostedZoneTag)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface VPC {
   readonly VPCRegion: string;
   readonly VPCId:
@@ -60,7 +59,6 @@ interface VPC {
       }>
     | string;
 }
-
 const VPC = Schema.Struct({
   VPCRegion: Schema.String.annotate({
     description:
@@ -95,11 +93,9 @@ const VPC = Schema.Struct({
     "*Private hosted zones only:* A complex type that contains information about an Amazon VPC. Route 53 Resolver uses the records in the private hosted zone to route traffic in that VPC. \n  For public hosted zones, omit ``VPCs``, ``VPCId``, and ``VPCRegion``.",
   identifier: "VPC",
 });
-
 interface HostedZoneFeatures {
   readonly EnableAcceleratedRecovery?: boolean;
 }
-
 const HostedZoneFeatures = Schema.Struct({
   EnableAcceleratedRecovery: Schema.optionalKey(
     Schema.Boolean.annotate({ description: "" }),
@@ -109,11 +105,9 @@ const HostedZoneFeatures = Schema.Struct({
     "Represents the features configuration for a hosted zone, including the status of various features and any associated failure reasons.",
   identifier: "HostedZoneFeatures",
 });
-
 interface HostedZoneConfig {
   readonly Comment?: string;
 }
-
 const HostedZoneConfig = Schema.Struct({
   Comment: Schema.optionalKey(
     Schema.String.annotate({
@@ -130,7 +124,6 @@ const HostedZoneConfig = Schema.Struct({
     "A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the ``HostedZoneConfig`` and ``Comment`` elements.",
   identifier: "HostedZoneConfig",
 });
-
 interface QueryLoggingConfig {
   readonly CloudWatchLogsLogGroupArn:
     | ResourceEntity<{
@@ -140,7 +133,6 @@ interface QueryLoggingConfig {
       }>
     | string;
 }
-
 const QueryLoggingConfig = Schema.Struct({
   CloudWatchLogsLogGroupArn: Schema.Union([
     Schema.Union([
@@ -171,12 +163,10 @@ const QueryLoggingConfig = Schema.Struct({
     "A complex type that contains information about a configuration for DNS query logging.",
   identifier: "QueryLoggingConfig",
 });
-
 interface VPC_1 {
   readonly VPCRegion: string;
   readonly VPCId: string;
 }
-
 const VPC_1 = Schema.Struct({
   VPCRegion: Schema.String.annotate({
     description:
@@ -191,11 +181,9 @@ const VPC_1 = Schema.Struct({
     "*Private hosted zones only:* A complex type that contains information about an Amazon VPC. Route 53 Resolver uses the records in the private hosted zone to route traffic in that VPC. \n  For public hosted zones, omit ``VPCs``, ``VPCId``, and ``VPCRegion``.",
   identifier: "VPC_1",
 });
-
 interface QueryLoggingConfig_1 {
   readonly CloudWatchLogsLogGroupArn: string;
 }
-
 const QueryLoggingConfig_1 = Schema.Struct({
   CloudWatchLogsLogGroupArn: Schema.String.annotate({
     description:
@@ -206,7 +194,6 @@ const QueryLoggingConfig_1 = Schema.Struct({
     "A complex type that contains information about a configuration for DNS query logging.",
   identifier: "QueryLoggingConfig_1",
 });
-
 export interface AWSHostedZoneProps {
   readonly HostedZoneTags?: ResourceInputItems;
   readonly VPCs?: globalThis.ReadonlyArray<VPC>;
@@ -215,7 +202,6 @@ export interface AWSHostedZoneProps {
   readonly QueryLoggingConfig?: QueryLoggingConfig;
   readonly Name?: string;
 }
-
 export const AWSHostedZoneResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "route53",
@@ -228,7 +214,6 @@ export const AWSHostedZoneResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Id"],
 });
-
 export const AWSHostedZonePropsSchema = annotateResourceSchema(
   Schema.Struct({
     HostedZoneTags: Schema.optionalKey(ResourceInputItems),
@@ -260,19 +245,16 @@ export const AWSHostedZonePropsSchema = annotateResourceSchema(
   }),
   AWSHostedZoneResourceSchema,
 );
-
 export interface AWSHostedZoneOutputs {
   readonly Id?: string;
   readonly NameServers?: globalThis.ReadonlyArray<string>;
 }
-
 export const AWSHostedZoneOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   NameServers: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({ description: "" }),
   ),
 });
-
 export interface AWSHostedZoneRequest {
   readonly HostedZoneTags?: ResourceInputItems;
   readonly VPCs?: globalThis.ReadonlyArray<VPC_1>;
@@ -281,7 +263,6 @@ export interface AWSHostedZoneRequest {
   readonly QueryLoggingConfig?: QueryLoggingConfig_1;
   readonly Name?: string;
 }
-
 export const AWSHostedZoneRequestSchema = Schema.Struct({
   HostedZoneTags: Schema.optionalKey(ResourceInputItems),
   VPCs: Schema.optionalKey(
@@ -308,20 +289,17 @@ export const AWSHostedZoneRequestSchema = Schema.Struct({
     ),
   ),
 });
-
 /**
  * The AWSHostedZoneRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSHostedZoneRelationshipIssues = [];
-
 export const AWSHostedZoneResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("route53"),
   resource: Schema.Literal("hostedzone"),
 });
-
 /**
  * The AWSHostedZoneResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -347,7 +325,6 @@ export class AWSHostedZoneResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -362,7 +339,6 @@ export class AWSHostedZoneResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -377,8 +353,20 @@ export class AWSHostedZoneResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSHostedZoneOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSHostedZoneOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -391,10 +379,8 @@ export function createAWSHostedZoneDeclaration<Props>(
 ): AWSHostedZoneResource<Props> {
   const resource: AWSHostedZoneResource<Props> =
     new AWSHostedZoneResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSHostedZone resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -404,27 +390,21 @@ export const AWSHostedZone = Effect.fn("AWSHostedZone")(function* (input: {
   props: AWSHostedZoneProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSHostedZonePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSHostedZoneResourceTypeSchema, {
     propsSchema: AWSHostedZonePropsSchema,
     requestSchema: AWSHostedZoneRequestSchema,
     outputsSchema: AWSHostedZoneOutputsSchema,
     props,
   });
-
   const resource: AWSHostedZoneResource = createAWSHostedZoneDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

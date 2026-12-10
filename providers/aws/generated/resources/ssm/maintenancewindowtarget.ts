@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,7 +18,6 @@ interface Targets {
   readonly Values: globalThis.ReadonlyArray<string>;
   readonly Key: string;
 }
-
 const Targets = Schema.Struct({
   Values: Schema.Array(Schema.String).annotate({
     description: "User-defined criteria that maps to Key.",
@@ -25,13 +27,10 @@ const Targets = Schema.Struct({
       "User-defined criteria for sending commands that target managed nodes that meet the criteria.",
   }),
 }).annotate({ identifier: "Targets" });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Targets>;
-
 const ResourceInputItems = Schema.Array(Targets).annotate({
   description: "The targets to register with the maintenance window.",
 });
-
 export interface AWSMaintenanceWindowTargetProps {
   readonly OwnerInformation?: string;
   readonly Description?: string;
@@ -46,7 +45,6 @@ export interface AWSMaintenanceWindowTargetProps {
   readonly Targets: ResourceInputItems;
   readonly Name?: string;
 }
-
 export const AWSMaintenanceWindowTargetResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -60,7 +58,6 @@ export const AWSMaintenanceWindowTargetResourceSchema =
     },
     primaryIdentifier: ["/properties/WindowId", "/properties/WindowTargetId"],
   });
-
 export const AWSMaintenanceWindowTargetPropsSchema = annotateResourceSchema(
   Schema.Struct({
     OwnerInformation: Schema.optionalKey(
@@ -109,12 +106,10 @@ export const AWSMaintenanceWindowTargetPropsSchema = annotateResourceSchema(
   }),
   AWSMaintenanceWindowTargetResourceSchema,
 );
-
 export interface AWSMaintenanceWindowTargetOutputs {
   readonly WindowTargetId?: string;
   readonly WindowId: string;
 }
-
 export const AWSMaintenanceWindowTargetOutputsSchema = Schema.Struct({
   WindowTargetId: Schema.optionalKey(
     Schema.String.annotate({ description: "The ID of the target." }),
@@ -124,7 +119,6 @@ export const AWSMaintenanceWindowTargetOutputsSchema = Schema.Struct({
       "The ID of the maintenance window to register the target with.",
   }),
 });
-
 export interface AWSMaintenanceWindowTargetRequest {
   readonly OwnerInformation?: string;
   readonly Description?: string;
@@ -133,7 +127,6 @@ export interface AWSMaintenanceWindowTargetRequest {
   readonly Targets: ResourceInputItems;
   readonly Name?: string;
 }
-
 export const AWSMaintenanceWindowTargetRequestSchema = Schema.Struct({
   OwnerInformation: Schema.optionalKey(
     Schema.String.annotate({
@@ -159,20 +152,17 @@ export const AWSMaintenanceWindowTargetRequestSchema = Schema.Struct({
     }),
   ),
 });
-
 /**
  * The AWSMaintenanceWindowTargetRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSMaintenanceWindowTargetRelationshipIssues = [];
-
 export const AWSMaintenanceWindowTargetResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ssm"),
   resource: Schema.Literal("maintenancewindowtarget"),
 });
-
 /**
  * The AWSMaintenanceWindowTargetResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -198,7 +188,6 @@ export class AWSMaintenanceWindowTargetResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -215,7 +204,6 @@ export class AWSMaintenanceWindowTargetResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -230,8 +218,20 @@ export class AWSMaintenanceWindowTargetResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<
+    Name extends keyof typeof AWSMaintenanceWindowTargetOutputsSchema.fields,
+  >(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSMaintenanceWindowTargetOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -244,10 +244,8 @@ export function createAWSMaintenanceWindowTargetDeclaration<Props>(
 ): AWSMaintenanceWindowTargetResource<Props> {
   const resource: AWSMaintenanceWindowTargetResource<Props> =
     new AWSMaintenanceWindowTargetResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSMaintenanceWindowTarget resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -259,15 +257,11 @@ export const AWSMaintenanceWindowTarget = Effect.fn(
   props: AWSMaintenanceWindowTargetProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(
     AWSMaintenanceWindowTargetPropsSchema,
   )(input.props);
-
   yield* declaration.registerEntity(
     AWSMaintenanceWindowTargetResourceTypeSchema,
     {
@@ -277,13 +271,11 @@ export const AWSMaintenanceWindowTarget = Effect.fn(
       props,
     },
   );
-
   const resource: AWSMaintenanceWindowTargetResource =
     createAWSMaintenanceWindowTargetDeclaration(
       key,
       props,
       declaration.outputs,
     );
-
   return resource;
 });

@@ -1,15 +1,24 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws(-(cn|us-gov))?:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$",
+    "u",
+  ),
+);
 type SourceApiAssociationConfig =
   | null
   | string
@@ -19,7 +28,6 @@ type SourceApiAssociationConfig =
       readonly MergeType?: "AUTO_MERGE" | "MANUAL_MERGE";
     }
   | globalThis.ReadonlyArray<Schema.Json>;
-
 const SourceApiAssociationConfig = Schema.Union([
   Schema.Null,
   Schema.String,
@@ -35,14 +43,12 @@ const SourceApiAssociationConfig = Schema.Union([
   }),
   Schema.Array(Schema.Json.annotate({ expected: "JSON value" })),
 ]).annotate({ identifier: "SourceApiAssociationConfig" });
-
 interface ResourceInputProperties {
   readonly SourceApiIdentifier?: string;
   readonly MergedApiIdentifier?: string;
   readonly Description?: string;
   readonly SourceApiAssociationConfig?: SourceApiAssociationConfig;
 }
-
 const ResourceInputProperties = Schema.Struct({
   SourceApiIdentifier: Schema.optionalKey(
     Schema.String.annotate({
@@ -63,9 +69,7 @@ const ResourceInputProperties = Schema.Struct({
   ),
   SourceApiAssociationConfig: Schema.optionalKey(SourceApiAssociationConfig),
 });
-
 export type AWSSourceApiAssociationProps = ResourceInputProperties;
-
 export const AWSSourceApiAssociationResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -79,12 +83,10 @@ export const AWSSourceApiAssociationResourceSchema =
     },
     primaryIdentifier: ["/properties/AssociationArn"],
   });
-
 export const AWSSourceApiAssociationPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSSourceApiAssociationResourceSchema,
 );
-
 export interface AWSSourceApiAssociationOutputs {
   readonly AssociationId?: string;
   readonly AssociationArn?: string;
@@ -104,7 +106,6 @@ export interface AWSSourceApiAssociationOutputs {
   readonly SourceApiAssociationStatusDetail?: string;
   readonly LastSuccessfulMergeDate?: string;
 }
-
 export const AWSSourceApiAssociationOutputsSchema = Schema.Struct({
   AssociationId: Schema.optionalKey(
     Schema.String.annotate({ description: "Id of the SourceApiAssociation." }),
@@ -121,12 +122,7 @@ export const AWSSourceApiAssociationOutputsSchema = Schema.Struct({
     Schema.String.annotate({
       description: "ARN of the source API in the association.",
     }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws(-(cn|us-gov))?:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected:
           "a string matching the RegExp ^arn:aws(-(cn|us-gov))?:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$",
       }),
@@ -141,12 +137,7 @@ export const AWSSourceApiAssociationOutputsSchema = Schema.Struct({
     Schema.String.annotate({
       description: "ARN of the Merged API in the association.",
     }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^arn:aws(-(cn|us-gov))?:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected:
           "a string matching the RegExp ^arn:aws(-(cn|us-gov))?:[a-z-]+:(([a-z]+-)+[0-9])?:([0-9]{12})?:[^.]+$",
       }),
@@ -176,24 +167,19 @@ export const AWSSourceApiAssociationOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export type AWSSourceApiAssociationRequest = ResourceInputProperties;
-
 export const AWSSourceApiAssociationRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSSourceApiAssociationRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSSourceApiAssociationRelationshipIssues = [];
-
 export const AWSSourceApiAssociationResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
   resource: Schema.Literal("sourceapiassociation"),
 });
-
 /**
  * The AWSSourceApiAssociationResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -219,7 +205,6 @@ export class AWSSourceApiAssociationResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -236,7 +221,6 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -253,7 +237,6 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -270,7 +253,6 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -287,7 +269,6 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -304,7 +285,6 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -321,7 +301,6 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -339,7 +318,6 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -357,7 +335,6 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -374,8 +351,20 @@ export class AWSSourceApiAssociationResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSourceApiAssociationOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSourceApiAssociationOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -388,10 +377,8 @@ export function createAWSSourceApiAssociationDeclaration<Props>(
 ): AWSSourceApiAssociationResource<Props> {
   const resource: AWSSourceApiAssociationResource<Props> =
     new AWSSourceApiAssociationResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSSourceApiAssociation resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -402,15 +389,11 @@ export const AWSSourceApiAssociation = Effect.fn("AWSSourceApiAssociation")(
     props: AWSSourceApiAssociationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       AWSSourceApiAssociationPropsSchema,
     )(input.props);
-
     yield* declaration.registerEntity(
       AWSSourceApiAssociationResourceTypeSchema,
       {
@@ -420,10 +403,8 @@ export const AWSSourceApiAssociation = Effect.fn("AWSSourceApiAssociation")(
         props,
       },
     );
-
     const resource: AWSSourceApiAssociationResource =
       createAWSSourceApiAssociationDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

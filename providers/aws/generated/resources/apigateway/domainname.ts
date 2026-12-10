@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -14,7 +17,6 @@ interface EndpointConfiguration {
   readonly Types?: globalThis.ReadonlyArray<string>;
   readonly IpAddressType?: string;
 }
-
 const EndpointConfiguration = Schema.Struct({
   Types: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({ description: "" }),
@@ -27,12 +29,10 @@ const EndpointConfiguration = Schema.Struct({
     "The ``EndpointConfiguration`` property type specifies the endpoint types and IP address types of an Amazon API Gateway domain name.\n ``EndpointConfiguration`` is a property of the [AWS::ApiGateway::DomainName](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-domainname.html) resource.",
   identifier: "EndpointConfiguration",
 });
-
 interface MutualTlsAuthentication {
   readonly TruststoreUri?: string;
   readonly TruststoreVersion?: string;
 }
-
 const MutualTlsAuthentication = Schema.Struct({
   TruststoreUri: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -41,12 +41,10 @@ const MutualTlsAuthentication = Schema.Struct({
     Schema.String.annotate({ description: "" }),
   ),
 }).annotate({ description: "", identifier: "MutualTlsAuthentication" });
-
 interface Tag {
   readonly Key?: string;
   readonly Value?: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.optionalKey(
     Schema.String.annotate({
@@ -64,7 +62,6 @@ const Tag = Schema.Struct({
     "An array of key-value pairs to apply to this resource.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
 interface ResourceInputProperties {
   readonly DomainName?: string;
   readonly EndpointConfiguration?: EndpointConfiguration;
@@ -80,7 +77,6 @@ interface ResourceInputProperties {
     | "ROUTING_RULE_ONLY";
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
-
 const ResourceInputProperties = Schema.Struct({
   DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   EndpointConfiguration: Schema.optionalKey(EndpointConfiguration),
@@ -112,9 +108,7 @@ const ResourceInputProperties = Schema.Struct({
   ),
   Tags: Schema.optionalKey(Schema.Array(Tag).annotate({ description: "" })),
 });
-
 export type AWSDomainNameProps = ResourceInputProperties;
-
 export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "apigateway",
@@ -127,12 +121,10 @@ export const AWSDomainNameResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/DomainName"],
 });
-
 export const AWSDomainNamePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSDomainNameResourceSchema,
 );
-
 export interface AWSDomainNameOutputs {
   readonly DomainNameArn?: string;
   readonly RegionalHostedZoneId?: string;
@@ -141,7 +133,6 @@ export interface AWSDomainNameOutputs {
   readonly DistributionHostedZoneId?: string;
   readonly DomainName?: string;
 }
-
 export const AWSDomainNameOutputsSchema = Schema.Struct({
   DomainNameArn: Schema.optionalKey(
     Schema.String.annotate({ description: "" }),
@@ -160,24 +151,19 @@ export const AWSDomainNameOutputsSchema = Schema.Struct({
   ),
   DomainName: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export type AWSDomainNameRequest = ResourceInputProperties;
-
 export const AWSDomainNameRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSDomainNameRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSDomainNameRelationshipIssues = [];
-
 export const AWSDomainNameResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigateway"),
   resource: Schema.Literal("domainname"),
 });
-
 /**
  * The AWSDomainNameResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -203,7 +189,6 @@ export class AWSDomainNameResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -218,7 +203,6 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -235,7 +219,6 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -252,7 +235,6 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -269,7 +251,6 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -286,7 +267,6 @@ export class AWSDomainNameResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -301,8 +281,20 @@ export class AWSDomainNameResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSDomainNameOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSDomainNameOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -315,10 +307,8 @@ export function createAWSDomainNameDeclaration<Props>(
 ): AWSDomainNameResource<Props> {
   const resource: AWSDomainNameResource<Props> =
     new AWSDomainNameResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSDomainName resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -328,27 +318,21 @@ export const AWSDomainName = Effect.fn("AWSDomainName")(function* (input: {
   props: AWSDomainNameProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSDomainNamePropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSDomainNameResourceTypeSchema, {
     propsSchema: AWSDomainNamePropsSchema,
     requestSchema: AWSDomainNameRequestSchema,
     outputsSchema: AWSDomainNameOutputsSchema,
     props,
   });
-
   const resource: AWSDomainNameResource = createAWSDomainNameDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

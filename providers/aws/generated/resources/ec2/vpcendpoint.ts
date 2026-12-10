@@ -1,11 +1,16 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -16,14 +21,12 @@ type ResourceInputAlternatives =
   | "ipv6"
   | "dualstack"
   | "not-specified";
-
 const ResourceInputAlternatives = Schema.Literals([
   "ipv4",
   "ipv6",
   "dualstack",
   "not-specified",
 ]).annotate({ description: "The supported IP address types." });
-
 interface DnsOptionsSpecification {
   readonly PrivateDnsOnlyForInboundResolverEndpoint?:
     | "OnlyInboundResolver"
@@ -42,7 +45,6 @@ interface DnsOptionsSpecification {
     | "VERIFIED_DOMAINS_AND_SPECIFIED_DOMAINS"
     | "SPECIFIED_DOMAINS_ONLY";
 }
-
 const DnsOptionsSpecification = Schema.Struct({
   PrivateDnsOnlyForInboundResolverEndpoint: Schema.optionalKey(
     Schema.Literals([
@@ -105,53 +107,29 @@ const DnsOptionsSpecification = Schema.Struct({
   description: "Describes the DNS options for an endpoint.",
   identifier: "DnsOptionsSpecification",
 });
-
 type ResourceInputAlternatives_1 = string | string | string;
-
 const ResourceInputAlternatives_1 = Schema.Union([
   Schema.String,
   Schema.String,
   Schema.String,
 ]);
-
 type ResourceInputAlternatives_2 =
-  | string
-  | {
-      readonly [x: string]: Schema.Json;
-    };
-
-const ResourceInputAlternatives_2 = Schema.Union([
-  Schema.String,
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-]).annotate({
-  description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
- For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
- \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
-});
-
-type ResourceInputAlternatives_3 =
   | "Interface"
   | "Gateway"
   | "GatewayLoadBalancer"
   | "ServiceNetwork"
   | "Resource";
-
-const ResourceInputAlternatives_3 = Schema.Literals([
+const ResourceInputAlternatives_2 = Schema.Literals([
   "Interface",
   "Gateway",
   "GatewayLoadBalancer",
   "ServiceNetwork",
   "Resource",
 ]).annotate({ description: "The type of endpoint.\n Default: Gateway" });
-
 interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description:
@@ -162,13 +140,10 @@ const Tag = Schema.Struct({
       "The key of the tag.\n Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. May not begin with ``aws:``.",
   }),
 }).annotate({ description: "Describes a tag.", identifier: "Tag" });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description: "The tags to associate with the endpoint.",
 });
-
 export interface AWSVPCEndpointProps {
   readonly PrivateDnsEnabled?: boolean;
   readonly IpAddressType?: ResourceInputAlternatives;
@@ -208,11 +183,14 @@ export interface AWSVPCEndpointProps {
     | string
   >;
   readonly ServiceName?: string;
-  readonly PolicyDocument?: ResourceInputAlternatives_2;
-  readonly VpcEndpointType?: ResourceInputAlternatives_3;
+  readonly PolicyDocument?:
+    | string
+    | {
+        readonly [x: string]: ResourceInputJson;
+      };
+  readonly VpcEndpointType?: ResourceInputAlternatives_2;
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSVPCEndpointResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
     provider: "aws",
@@ -236,7 +214,6 @@ export const AWSVPCEndpointResourceSchema = ResourceSchemaAnnotationSchema.make(
     primaryIdentifier: ["/properties/Id"],
   },
 );
-
 export const AWSVPCEndpointPropsSchema = annotateResourceSchema(
   Schema.Struct({
     PrivateDnsEnabled: Schema.optionalKey(
@@ -389,20 +366,27 @@ export const AWSVPCEndpointPropsSchema = annotateResourceSchema(
         description: "The name of the endpoint service.",
       }),
     ),
-    PolicyDocument: Schema.optionalKey(ResourceInputAlternatives_2),
-    VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_3),
+    PolicyDocument: Schema.optionalKey(
+      Schema.Union([
+        Schema.String,
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+      ]).annotate({
+        description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
+ For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
+ \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
+      }),
+    ),
+    VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_2),
     Tags: Schema.optionalKey(ResourceInputItems),
   }),
   AWSVPCEndpointResourceSchema,
 );
-
 export interface AWSVPCEndpointOutputs {
   readonly NetworkInterfaceIds?: globalThis.ReadonlyArray<string>;
   readonly CreationTimestamp?: string;
   readonly DnsEntries?: globalThis.ReadonlyArray<string>;
   readonly Id?: string;
 }
-
 export const AWSVPCEndpointOutputsSchema = Schema.Struct({
   NetworkInterfaceIds: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({ description: "" }),
@@ -415,7 +399,6 @@ export const AWSVPCEndpointOutputsSchema = Schema.Struct({
   ),
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSVPCEndpointRequest {
   readonly PrivateDnsEnabled?: boolean;
   readonly IpAddressType?: ResourceInputAlternatives;
@@ -428,11 +411,14 @@ export interface AWSVPCEndpointRequest {
   readonly VpcId: string;
   readonly RouteTableIds?: globalThis.ReadonlyArray<string>;
   readonly ServiceName?: string;
-  readonly PolicyDocument?: ResourceInputAlternatives_2;
-  readonly VpcEndpointType?: ResourceInputAlternatives_3;
+  readonly PolicyDocument?:
+    | string
+    | {
+        readonly [x: string]: Schema.Json;
+      };
+  readonly VpcEndpointType?: ResourceInputAlternatives_2;
   readonly Tags?: ResourceInputItems;
 }
-
 export const AWSVPCEndpointRequestSchema = Schema.Struct({
   PrivateDnsEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -492,11 +478,22 @@ export const AWSVPCEndpointRequestSchema = Schema.Struct({
       description: "The name of the endpoint service.",
     }),
   ),
-  PolicyDocument: Schema.optionalKey(ResourceInputAlternatives_2),
-  VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_3),
+  PolicyDocument: Schema.optionalKey(
+    Schema.Union([
+      Schema.String,
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+    ]).annotate({
+      description: `An endpoint policy, which controls access to the service from the VPC. The default endpoint policy allows full access to the service. Endpoint policies are supported only for gateway and interface endpoints.
+ For CloudFormation templates in YAML, you can provide the policy in JSON or YAML format. For example, if you have a JSON policy, you can convert it to YAML before including it in the YAML template, and CFNlong converts the policy to JSON format before calling the API actions for privatelink. Alternatively, you can include the JSON directly in the YAML, as shown in the following \`\`Properties\`\` section:
+ \`\`Properties: VpcEndpointType: 'Interface' ServiceName: !Sub 'com.amazonaws.\${AWS::Region}.logs' PolicyDocument: '{ "Version":"2012-10-17", "Statement": [{ "Effect":"Allow", "Principal":"*", "Action":["logs:Describe*","logs:Get*","logs:List*","logs:FilterLogEvents"], "Resource":"*" }] }'\`\``,
+    }),
+  ),
+  VpcEndpointType: Schema.optionalKey(ResourceInputAlternatives_2),
   Tags: Schema.optionalKey(ResourceInputItems),
 });
-
 /**
  * The AWSVPCEndpointRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -511,13 +508,11 @@ export const AWSVPCEndpointRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSVPCEndpointResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("vpcendpoint"),
 });
-
 /**
  * The AWSVPCEndpointResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -543,7 +538,6 @@ export class AWSVPCEndpointResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -560,7 +554,6 @@ export class AWSVPCEndpointResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -577,7 +570,6 @@ export class AWSVPCEndpointResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -592,7 +584,6 @@ export class AWSVPCEndpointResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -607,8 +598,20 @@ export class AWSVPCEndpointResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVPCEndpointOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVPCEndpointOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -621,10 +624,8 @@ export function createAWSVPCEndpointDeclaration<Props>(
 ): AWSVPCEndpointResource<Props> {
   const resource: AWSVPCEndpointResource<Props> =
     new AWSVPCEndpointResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSVPCEndpoint resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -634,27 +635,21 @@ export const AWSVPCEndpoint = Effect.fn("AWSVPCEndpoint")(function* (input: {
   props: AWSVPCEndpointProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSVPCEndpointPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSVPCEndpointResourceTypeSchema, {
     propsSchema: AWSVPCEndpointPropsSchema,
     requestSchema: AWSVPCEndpointRequestSchema,
     outputsSchema: AWSVPCEndpointOutputsSchema,
     props,
   });
-
   const resource: AWSVPCEndpointResource = createAWSVPCEndpointDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

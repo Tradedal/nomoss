@@ -1,18 +1,20 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
 type ResourceInputItems = globalThis.ReadonlyArray<string>;
-
 const ResourceInputItems = Schema.Array(
   Schema.String.annotate({
     description: "Amazon Resource Name (ARN) of the action",
@@ -37,12 +39,10 @@ const ResourceInputItems = Schema.Array(
       expected: "a value with a length of at most 5",
     }),
   );
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({
     description:
@@ -76,9 +76,7 @@ const Tag = Schema.Struct({
     "Metadata that you can assign to a composite alarm, Tags can help you organize and categorize your resources.",
   identifier: "Tag",
 });
-
 type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems_1 = Schema.Array(Tag)
   .annotate({
     description:
@@ -92,7 +90,6 @@ const ResourceInputItems_1 = Schema.Array(Tag)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 export interface AWSCompositeAlarmProps {
   readonly AlarmName?: string;
   readonly AlarmRule: string;
@@ -131,7 +128,6 @@ export interface AWSCompositeAlarmProps {
   readonly ActionsSuppressorExtensionPeriod?: number;
   readonly Tags?: ResourceInputItems_1;
 }
-
 export const AWSCompositeAlarmResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -145,7 +141,6 @@ export const AWSCompositeAlarmResourceSchema =
     },
     primaryIdentifier: ["/properties/AlarmName"],
   });
-
 export const AWSCompositeAlarmPropsSchema = annotateResourceSchema(
   Schema.Struct({
     AlarmName: Schema.optionalKey(
@@ -367,12 +362,10 @@ export const AWSCompositeAlarmPropsSchema = annotateResourceSchema(
   }),
   AWSCompositeAlarmResourceSchema,
 );
-
 export interface AWSCompositeAlarmOutputs {
   readonly Arn?: string;
   readonly AlarmName?: string;
 }
-
 export const AWSCompositeAlarmOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
@@ -403,7 +396,6 @@ export const AWSCompositeAlarmOutputsSchema = Schema.Struct({
       ),
   ),
 });
-
 export interface AWSCompositeAlarmRequest {
   readonly AlarmName?: string;
   readonly AlarmRule: string;
@@ -417,7 +409,6 @@ export interface AWSCompositeAlarmRequest {
   readonly ActionsSuppressorExtensionPeriod?: number;
   readonly Tags?: ResourceInputItems_1;
 }
-
 export const AWSCompositeAlarmRequestSchema = Schema.Struct({
   AlarmName: Schema.optionalKey(
     Schema.String.annotate({ description: "The name of the Composite Alarm" })
@@ -560,20 +551,17 @@ export const AWSCompositeAlarmRequestSchema = Schema.Struct({
   ),
   Tags: Schema.optionalKey(ResourceInputItems_1),
 });
-
 /**
  * The AWSCompositeAlarmRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSCompositeAlarmRelationshipIssues = [];
-
 export const AWSCompositeAlarmResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("cloudwatch"),
   resource: Schema.Literal("compositealarm"),
 });
-
 /**
  * The AWSCompositeAlarmResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -599,7 +587,6 @@ export class AWSCompositeAlarmResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -614,7 +601,6 @@ export class AWSCompositeAlarmResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -629,8 +615,20 @@ export class AWSCompositeAlarmResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSCompositeAlarmOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSCompositeAlarmOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -643,10 +641,8 @@ export function createAWSCompositeAlarmDeclaration<Props>(
 ): AWSCompositeAlarmResource<Props> {
   const resource: AWSCompositeAlarmResource<Props> =
     new AWSCompositeAlarmResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSCompositeAlarm resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -654,25 +650,19 @@ export function createAWSCompositeAlarmDeclaration<Props>(
 export const AWSCompositeAlarm = Effect.fn("AWSCompositeAlarm")(
   function* (input: { logicalId: string; props: AWSCompositeAlarmProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSCompositeAlarmPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSCompositeAlarmResourceTypeSchema, {
       propsSchema: AWSCompositeAlarmPropsSchema,
       requestSchema: AWSCompositeAlarmRequestSchema,
       outputsSchema: AWSCompositeAlarmOutputsSchema,
       props,
     });
-
     const resource: AWSCompositeAlarmResource =
       createAWSCompositeAlarmDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

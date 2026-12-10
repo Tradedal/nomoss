@@ -1,27 +1,36 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
+    "u",
+  ),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("((?!^[0-9]+$)([a-zA-Z0-9-_]+))", "u"),
+);
 type ResourceInputAlternatives = "AWS_IAM" | "NONE";
-
 const ResourceInputAlternatives = Schema.Literals(["AWS_IAM", "NONE"]).annotate(
   {
     description:
       "Can be either AWS_IAM if the requests are authorized via IAM, or NONE if no authorization is configured on the Function URL.",
   },
 );
-
 type ResourceInputAlternatives_1 = "BUFFERED" | "RESPONSE_STREAM";
-
 const ResourceInputAlternatives_1 = Schema.Literals([
   "BUFFERED",
   "RESPONSE_STREAM",
@@ -29,9 +38,7 @@ const ResourceInputAlternatives_1 = Schema.Literals([
   description:
     "The invocation mode for the function's URL. Set to BUFFERED if you want to buffer responses before returning them to the client. Set to RESPONSE_STREAM if you want to stream responses, allowing faster time to first byte and larger response payload sizes. If not set, defaults to BUFFERED.",
 });
-
 type AllowHeaders = globalThis.ReadonlyArray<string>;
-
 const AllowHeaders = Schema.Array(
   Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -54,11 +61,9 @@ const AllowHeaders = Schema.Array(
       identifier: "AllowHeaders",
     }),
   );
-
 type AllowMethods = globalThis.ReadonlyArray<
   "GET" | "PUT" | "HEAD" | "POST" | "PATCH" | "DELETE" | "*"
 >;
-
 const AllowMethods = Schema.Array(
   Schema.Literals(["GET", "PUT", "HEAD", "POST", "PATCH", "DELETE", "*"]),
 )
@@ -73,9 +78,7 @@ const AllowMethods = Schema.Array(
       identifier: "AllowMethods",
     }),
   );
-
 type AllowOrigins = globalThis.ReadonlyArray<string>;
-
 const AllowOrigins = Schema.Array(
   Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -98,9 +101,7 @@ const AllowOrigins = Schema.Array(
       identifier: "AllowOrigins",
     }),
   );
-
 type ExposeHeaders = globalThis.ReadonlyArray<string>;
-
 const ExposeHeaders = Schema.Array(
   Schema.String.check(
     Schema.isMinLength(1).annotate({
@@ -123,7 +124,6 @@ const ExposeHeaders = Schema.Array(
       identifier: "ExposeHeaders",
     }),
   );
-
 interface Cors {
   readonly AllowCredentials?: boolean;
   readonly AllowHeaders?: AllowHeaders;
@@ -132,7 +132,6 @@ interface Cors {
   readonly ExposeHeaders?: ExposeHeaders;
   readonly MaxAge?: number;
 }
-
 const Cors = Schema.Struct({
   AllowCredentials: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -156,7 +155,6 @@ const Cors = Schema.Struct({
     ),
   ),
 }).annotate({ identifier: "Cors" });
-
 export interface AWSUrlProps {
   readonly TargetFunctionArn:
     | ResourceEntity<{
@@ -170,7 +168,6 @@ export interface AWSUrlProps {
   readonly InvokeMode?: ResourceInputAlternatives_1;
   readonly Cors?: Cors;
 }
-
 export const AWSUrlResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "lambda",
@@ -183,7 +180,6 @@ export const AWSUrlResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/FunctionArn"],
 });
-
 export const AWSUrlPropsSchema = annotateResourceSchema(
   Schema.Struct({
     TargetFunctionArn: Schema.Union([
@@ -209,12 +205,7 @@ export const AWSUrlPropsSchema = annotateResourceSchema(
         description:
           "The Amazon Resource Name (ARN) of the function associated with the Function URL.",
       }).check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected:
             "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
         }),
@@ -236,9 +227,7 @@ export const AWSUrlPropsSchema = annotateResourceSchema(
           }),
         )
         .check(
-          Schema.isPattern(
-            new globalThis.RegExp("((?!^[0-9]+$)([a-zA-Z0-9-_]+))", "u"),
-          ).annotate({
+          resourcePattern_2.annotate({
             expected:
               "a string matching the RegExp ((?!^[0-9]+$)([a-zA-Z0-9-_]+))",
           }),
@@ -250,12 +239,10 @@ export const AWSUrlPropsSchema = annotateResourceSchema(
   }),
   AWSUrlResourceSchema,
 );
-
 export interface AWSUrlOutputs {
   readonly FunctionUrl?: string;
   readonly FunctionArn?: string;
 }
-
 export const AWSUrlOutputsSchema = Schema.Struct({
   FunctionUrl: Schema.optionalKey(
     Schema.String.annotate({
@@ -267,19 +254,13 @@ export const AWSUrlOutputsSchema = Schema.Struct({
       description:
         "The full Amazon Resource Name (ARN) of the function associated with the Function URL.",
     }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected:
           "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
       }),
     ),
   ),
 });
-
 export interface AWSUrlRequest {
   readonly TargetFunctionArn: string;
   readonly Qualifier?: string;
@@ -287,18 +268,12 @@ export interface AWSUrlRequest {
   readonly InvokeMode?: ResourceInputAlternatives_1;
   readonly Cors?: Cors;
 }
-
 export const AWSUrlRequestSchema = Schema.Struct({
   TargetFunctionArn: Schema.String.annotate({
     description:
       "The Amazon Resource Name (ARN) of the function associated with the Function URL.",
   }).check(
-    Schema.isPattern(
-      new globalThis.RegExp(
-        "^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
-        "u",
-      ),
-    ).annotate({
+    resourcePattern_1.annotate({
       expected:
         "a string matching the RegExp ^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:((?!\\d+)[0-9a-zA-Z-_]+))?$",
     }),
@@ -319,9 +294,7 @@ export const AWSUrlRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("((?!^[0-9]+$)([a-zA-Z0-9-_]+))", "u"),
-        ).annotate({
+        resourcePattern_2.annotate({
           expected:
             "a string matching the RegExp ((?!^[0-9]+$)([a-zA-Z0-9-_]+))",
         }),
@@ -331,20 +304,17 @@ export const AWSUrlRequestSchema = Schema.Struct({
   InvokeMode: Schema.optionalKey(ResourceInputAlternatives_1),
   Cors: Schema.optionalKey(Cors),
 });
-
 /**
  * The AWSUrlRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSUrlRelationshipIssues = [];
-
 export const AWSUrlResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("lambda"),
   resource: Schema.Literal("url"),
 });
-
 /**
  * The AWSUrlResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -368,7 +338,6 @@ export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -383,7 +352,6 @@ export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -398,8 +366,18 @@ export class AWSUrlResource<Props = AWSUrlProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSUrlOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSUrlOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -415,10 +393,8 @@ export function createAWSUrlDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSUrl resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -428,25 +404,19 @@ export const AWSUrl = Effect.fn("AWSUrl")(function* (input: {
   props: AWSUrlProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSUrlPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSUrlResourceTypeSchema, {
     propsSchema: AWSUrlPropsSchema,
     requestSchema: AWSUrlRequestSchema,
     outputsSchema: AWSUrlOutputsSchema,
     props,
   });
-
   const resource: AWSUrlResource = createAWSUrlDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

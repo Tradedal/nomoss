@@ -1,16 +1,26 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
+  ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^[A-Za-z]+\\w*$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp("^arn:.*", "u"),
+);
 interface LambdaAuthorizerConfig {
   readonly IdentityValidationExpression?: string;
   readonly AuthorizerUri?:
@@ -32,7 +42,6 @@ interface LambdaAuthorizerConfig {
     | string;
   readonly AuthorizerResultTtlInSeconds?: number;
 }
-
 const LambdaAuthorizerConfig = Schema.Struct({
   IdentityValidationExpression: Schema.optionalKey(
     Schema.String.annotate({
@@ -104,14 +113,12 @@ const LambdaAuthorizerConfig = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 }).annotate({ identifier: "LambdaAuthorizerConfig" });
-
 interface OpenIDConnectConfig {
   readonly ClientId?: string;
   readonly AuthTTL?: number;
   readonly Issuer?: string;
   readonly IatTTL?: number;
 }
-
 const OpenIDConnectConfig = Schema.Struct({
   ClientId: Schema.optionalKey(
     Schema.String.annotate({
@@ -137,7 +144,6 @@ const OpenIDConnectConfig = Schema.Struct({
     }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
   ),
 }).annotate({ identifier: "OpenIDConnectConfig" });
-
 interface CognitoUserPoolConfig {
   readonly AppIdClientRegex?: string;
   readonly UserPoolId?:
@@ -149,7 +155,6 @@ interface CognitoUserPoolConfig {
     | string;
   readonly AwsRegion?: string;
 }
-
 const CognitoUserPoolConfig = Schema.Struct({
   AppIdClientRegex: Schema.optionalKey(
     Schema.String.annotate({
@@ -186,14 +191,12 @@ const CognitoUserPoolConfig = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "CognitoUserPoolConfig" });
-
 interface AdditionalAuthenticationProvider {
   readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig;
   readonly OpenIDConnectConfig?: OpenIDConnectConfig;
   readonly UserPoolConfig?: CognitoUserPoolConfig;
   readonly AuthenticationType: string;
 }
-
 const AdditionalAuthenticationProvider = Schema.Struct({
   LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig),
   OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),
@@ -203,13 +206,11 @@ const AdditionalAuthenticationProvider = Schema.Struct({
       "The authentication type for API key, AWS Identity and Access Management, OIDC, Amazon Cognito user pools, or AWS Lambda.",
   }),
 }).annotate({ identifier: "AdditionalAuthenticationProvider" });
-
 interface EnhancedMetricsConfig {
   readonly OperationLevelMetricsConfig: string;
   readonly ResolverLevelMetricsBehavior: string;
   readonly DataSourceLevelMetricsBehavior: string;
 }
-
 const EnhancedMetricsConfig = Schema.Struct({
   OperationLevelMetricsConfig: Schema.String.annotate({
     description:
@@ -224,23 +225,6 @@ const EnhancedMetricsConfig = Schema.Struct({
       "Controls how data source metrics will be emitted to CloudWatch. Data source metrics include:\n\n",
   }),
 }).annotate({ identifier: "EnhancedMetricsConfig" });
-
-interface ResourceInputProperties {
-  readonly [x: string]: string;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^[A-Za-z]+\\w*$", "u")).annotate({
-      expected: "a string matching the RegExp ^[A-Za-z]+\\w*$",
-    }),
-  ),
-  Schema.String,
-).annotate({
-  description:
-    "A map containing the list of resources with their properties and environment variables.",
-});
-
 interface LambdaAuthorizerConfig_1 {
   readonly IdentityValidationExpression?: string;
   readonly AuthorizerUri?:
@@ -262,7 +246,6 @@ interface LambdaAuthorizerConfig_1 {
     | string;
   readonly AuthorizerResultTtlInSeconds?: number;
 }
-
 const LambdaAuthorizerConfig_1 = Schema.Struct({
   IdentityValidationExpression: Schema.optionalKey(
     Schema.String.annotate({
@@ -334,7 +317,6 @@ const LambdaAuthorizerConfig_1 = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 }).annotate({ identifier: "LambdaAuthorizerConfig_1" });
-
 interface LogConfig {
   readonly ExcludeVerboseContent?: boolean;
   readonly FieldLogLevel: string;
@@ -346,7 +328,6 @@ interface LogConfig {
       }>
     | string;
 }
-
 const LogConfig = Schema.Struct({
   ExcludeVerboseContent: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -383,19 +364,15 @@ const LogConfig = Schema.Struct({
     }),
   ]),
 }).annotate({ identifier: "LogConfig" });
-
 interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String,
   Key: Schema.String,
 }).annotate({ identifier: "Tag" });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag)
   .annotate({
     description:
@@ -404,7 +381,6 @@ const ResourceInputItems = Schema.Array(Tag)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
 interface UserPoolConfig {
   readonly AppIdClientRegex?: string;
   readonly UserPoolId?:
@@ -417,7 +393,6 @@ interface UserPoolConfig {
   readonly AwsRegion?: string;
   readonly DefaultAction?: string;
 }
-
 const UserPoolConfig = Schema.Struct({
   AppIdClientRegex: Schema.optionalKey(
     Schema.String.annotate({
@@ -460,13 +435,11 @@ const UserPoolConfig = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "UserPoolConfig" });
-
 interface LambdaAuthorizerConfig_2 {
   readonly IdentityValidationExpression?: string;
   readonly AuthorizerUri?: string;
   readonly AuthorizerResultTtlInSeconds?: number;
 }
-
 const LambdaAuthorizerConfig_2 = Schema.Struct({
   IdentityValidationExpression: Schema.optionalKey(
     Schema.String.annotate({
@@ -486,13 +459,11 @@ const LambdaAuthorizerConfig_2 = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 }).annotate({ identifier: "LambdaAuthorizerConfig_2" });
-
 interface CognitoUserPoolConfig_1 {
   readonly AppIdClientRegex?: string;
   readonly UserPoolId?: string;
   readonly AwsRegion?: string;
 }
-
 const CognitoUserPoolConfig_1 = Schema.Struct({
   AppIdClientRegex: Schema.optionalKey(
     Schema.String.annotate({
@@ -509,14 +480,12 @@ const CognitoUserPoolConfig_1 = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "CognitoUserPoolConfig_1" });
-
 interface AdditionalAuthenticationProvider_1 {
   readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig_2;
   readonly OpenIDConnectConfig?: OpenIDConnectConfig;
   readonly UserPoolConfig?: CognitoUserPoolConfig_1;
   readonly AuthenticationType: string;
 }
-
 const AdditionalAuthenticationProvider_1 = Schema.Struct({
   LambdaAuthorizerConfig: Schema.optionalKey(LambdaAuthorizerConfig_2),
   OpenIDConnectConfig: Schema.optionalKey(OpenIDConnectConfig),
@@ -526,13 +495,11 @@ const AdditionalAuthenticationProvider_1 = Schema.Struct({
       "The authentication type for API key, AWS Identity and Access Management, OIDC, Amazon Cognito user pools, or AWS Lambda.",
   }),
 }).annotate({ identifier: "AdditionalAuthenticationProvider_1" });
-
 interface LogConfig_1 {
   readonly ExcludeVerboseContent?: boolean;
   readonly FieldLogLevel: string;
   readonly CloudWatchLogsRoleArn: string;
 }
-
 const LogConfig_1 = Schema.Struct({
   ExcludeVerboseContent: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -549,14 +516,12 @@ const LogConfig_1 = Schema.Struct({
       "The service role that AWS AppSync will assume to publish to Amazon CloudWatch Logs in your account.",
   }),
 }).annotate({ identifier: "LogConfig_1" });
-
 interface UserPoolConfig_1 {
   readonly AppIdClientRegex?: string;
   readonly UserPoolId?: string;
   readonly AwsRegion?: string;
   readonly DefaultAction?: string;
 }
-
 const UserPoolConfig_1 = Schema.Struct({
   AppIdClientRegex: Schema.optionalKey(
     Schema.String.annotate({
@@ -579,13 +544,14 @@ const UserPoolConfig_1 = Schema.Struct({
     }),
   ),
 }).annotate({ identifier: "UserPoolConfig_1" });
-
 export interface AWSGraphQLApiProps {
   readonly AdditionalAuthenticationProviders?: globalThis.ReadonlyArray<AdditionalAuthenticationProvider>;
   readonly ApiType?: string;
   readonly AuthenticationType: string;
   readonly EnhancedMetricsConfig?: EnhancedMetricsConfig;
-  readonly EnvironmentVariables?: ResourceInputProperties;
+  readonly EnvironmentVariables?: {
+    readonly [x: string]: string | ResourceOutput<string>;
+  };
   readonly IntrospectionConfig?: string;
   readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig_1;
   readonly LogConfig?: LogConfig;
@@ -600,7 +566,6 @@ export interface AWSGraphQLApiProps {
   readonly Visibility?: string;
   readonly XrayEnabled?: boolean;
 }
-
 export const AWSGraphQLApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "appsync",
@@ -609,7 +574,6 @@ export const AWSGraphQLApiResourceSchema = ResourceSchemaAnnotationSchema.make({
   stateSecretOutputKeys: [],
   primaryIdentifier: ["/properties/ApiId"],
 });
-
 export const AWSGraphQLApiPropsSchema = annotateResourceSchema(
   Schema.Struct({
     AdditionalAuthenticationProviders: Schema.optionalKey(
@@ -634,7 +598,24 @@ export const AWSGraphQLApiPropsSchema = annotateResourceSchema(
       description: "Security configuration for your GraphQL API",
     }),
     EnhancedMetricsConfig: Schema.optionalKey(EnhancedMetricsConfig),
-    EnvironmentVariables: Schema.optionalKey(ResourceInputProperties),
+    EnvironmentVariables: Schema.optionalKey(
+      Schema.Record(
+        Schema.String.check(
+          resourcePattern_1.annotate({
+            expected: "a string matching the RegExp ^[A-Za-z]+\\w*$",
+          }),
+        ),
+        Schema.Union([
+          Schema.String,
+          ResourceOutputSchema(Schema.String).annotate({
+            expected: "ResourceOutput",
+          }),
+        ]),
+      ).annotate({
+        description:
+          "A map containing the list of resources with their properties and environment variables.",
+      }),
+    ),
     IntrospectionConfig: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -685,7 +666,6 @@ export const AWSGraphQLApiPropsSchema = annotateResourceSchema(
   }),
   AWSGraphQLApiResourceSchema,
 );
-
 export interface AWSGraphQLApiOutputs {
   readonly ApiId?: string;
   readonly Arn?: string;
@@ -695,7 +675,6 @@ export interface AWSGraphQLApiOutputs {
   readonly RealtimeDns?: string;
   readonly RealtimeUrl?: string;
 }
-
 export const AWSGraphQLApiOutputsSchema = Schema.Struct({
   ApiId: Schema.optionalKey(
     Schema.String.annotate({
@@ -706,7 +685,7 @@ export const AWSGraphQLApiOutputsSchema = Schema.Struct({
     Schema.String.annotate({
       description: "The Amazon Resource Name (ARN) of the API key",
     }).check(
-      Schema.isPattern(new globalThis.RegExp("^arn:.*", "u")).annotate({
+      resourcePattern_2.annotate({
         expected: "a string matching the RegExp ^arn:.*",
       }),
     ),
@@ -737,13 +716,14 @@ export const AWSGraphQLApiOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSGraphQLApiRequest {
   readonly AdditionalAuthenticationProviders?: globalThis.ReadonlyArray<AdditionalAuthenticationProvider_1>;
   readonly ApiType?: string;
   readonly AuthenticationType: string;
   readonly EnhancedMetricsConfig?: EnhancedMetricsConfig;
-  readonly EnvironmentVariables?: ResourceInputProperties;
+  readonly EnvironmentVariables?: {
+    readonly [x: string]: string;
+  };
   readonly IntrospectionConfig?: string;
   readonly LambdaAuthorizerConfig?: LambdaAuthorizerConfig_2;
   readonly LogConfig?: LogConfig_1;
@@ -758,7 +738,6 @@ export interface AWSGraphQLApiRequest {
   readonly Visibility?: string;
   readonly XrayEnabled?: boolean;
 }
-
 export const AWSGraphQLApiRequestSchema = Schema.Struct({
   AdditionalAuthenticationProviders: Schema.optionalKey(
     Schema.Array(AdditionalAuthenticationProvider_1)
@@ -780,7 +759,19 @@ export const AWSGraphQLApiRequestSchema = Schema.Struct({
     description: "Security configuration for your GraphQL API",
   }),
   EnhancedMetricsConfig: Schema.optionalKey(EnhancedMetricsConfig),
-  EnvironmentVariables: Schema.optionalKey(ResourceInputProperties),
+  EnvironmentVariables: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(
+        resourcePattern_1.annotate({
+          expected: "a string matching the RegExp ^[A-Za-z]+\\w*$",
+        }),
+      ),
+      Schema.String,
+    ).annotate({
+      description:
+        "A map containing the list of resources with their properties and environment variables.",
+    }),
+  ),
   IntrospectionConfig: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -829,20 +820,17 @@ export const AWSGraphQLApiRequestSchema = Schema.Struct({
     }),
   ),
 });
-
 /**
  * The AWSGraphQLApiRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSGraphQLApiRelationshipIssues = [];
-
 export const AWSGraphQLApiResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
   resource: Schema.Literal("graphqlapi"),
 });
-
 /**
  * The AWSGraphQLApiResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -868,7 +856,6 @@ export class AWSGraphQLApiResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -883,7 +870,6 @@ export class AWSGraphQLApiResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -898,7 +884,6 @@ export class AWSGraphQLApiResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -915,7 +900,6 @@ export class AWSGraphQLApiResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -930,7 +914,6 @@ export class AWSGraphQLApiResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -945,7 +928,6 @@ export class AWSGraphQLApiResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -960,7 +942,6 @@ export class AWSGraphQLApiResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -975,8 +956,20 @@ export class AWSGraphQLApiResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSGraphQLApiOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSGraphQLApiOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -989,10 +982,8 @@ export function createAWSGraphQLApiDeclaration<Props>(
 ): AWSGraphQLApiResource<Props> {
   const resource: AWSGraphQLApiResource<Props> =
     new AWSGraphQLApiResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSGraphQLApi resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -1002,27 +993,21 @@ export const AWSGraphQLApi = Effect.fn("AWSGraphQLApi")(function* (input: {
   props: AWSGraphQLApiProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSGraphQLApiPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSGraphQLApiResourceTypeSchema, {
     propsSchema: AWSGraphQLApiPropsSchema,
     requestSchema: AWSGraphQLApiRequestSchema,
     outputsSchema: AWSGraphQLApiOutputsSchema,
     props,
   });
-
   const resource: AWSGraphQLApiResource = createAWSGraphQLApiDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

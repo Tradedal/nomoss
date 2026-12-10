@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -22,7 +25,6 @@ interface GenerateSecretString {
   readonly SecretStringTemplate?: string;
   readonly ExcludeNumbers?: boolean;
 }
-
 const GenerateSecretString = Schema.Struct({
   ExcludeUppercase: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -89,12 +91,10 @@ const GenerateSecretString = Schema.Struct({
     "Generates a random password. We recommend that you specify the maximum length and include every character type that the system you are generating a password for can support.\n *Required permissions:*``secretsmanager:GetRandomPassword``. For more information, see [IAM policy actions for Secrets Manager](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awssecretsmanager.html#awssecretsmanager-actions-as-permissions) and [Authentication and access control in Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).",
   identifier: "GenerateSecretString",
 });
-
 interface ReplicaRegion {
   readonly KmsKeyId?: string;
   readonly Region: string;
 }
-
 const ReplicaRegion = Schema.Struct({
   KmsKeyId: Schema.optionalKey(
     Schema.String.annotate({
@@ -111,12 +111,10 @@ const ReplicaRegion = Schema.Struct({
     "Specifies a ``Region`` and the ``KmsKeyId`` for a replica secret.",
   identifier: "ReplicaRegion",
 });
-
 interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({
     description: "The string value associated with the key of the tag.",
@@ -128,7 +126,6 @@ const Tag = Schema.Struct({
   description: "A structure that contains information about a tag.",
   identifier: "Tag",
 });
-
 interface ResourceInputProperties {
   readonly Description?: string;
   readonly KmsKeyId?: string;
@@ -139,7 +136,6 @@ interface ResourceInputProperties {
   readonly Name?: string;
   readonly Type?: string;
 }
-
 const ResourceInputProperties = Schema.Struct({
   Description: Schema.optionalKey(
     Schema.String.annotate({ description: "The description of the secret." }),
@@ -182,9 +178,7 @@ const ResourceInputProperties = Schema.Struct({
     }),
   ),
 });
-
 export type AWSSecretProps = ResourceInputProperties;
-
 export const AWSSecretResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "secretsmanager",
@@ -197,24 +191,18 @@ export const AWSSecretResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/Id"],
 });
-
 export const AWSSecretPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSSecretResourceSchema,
 );
-
 export interface AWSSecretOutputs {
   readonly Id?: string;
 }
-
 export const AWSSecretOutputsSchema = Schema.Struct({
   Id: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export type AWSSecretRequest = ResourceInputProperties;
-
 export const AWSSecretRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSSecretRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -229,13 +217,11 @@ export const AWSSecretRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSSecretResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("secretsmanager"),
   resource: Schema.Literal("secret"),
 });
-
 /**
  * The AWSSecretResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -259,7 +245,6 @@ export class AWSSecretResource<Props = AWSSecretProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -273,8 +258,18 @@ export class AWSSecretResource<Props = AWSSecretProps> extends ResourceEntity<{
     );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSSecretOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSSecretOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -290,10 +285,8 @@ export function createAWSSecretDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSSecret resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -303,25 +296,19 @@ export const AWSSecret = Effect.fn("AWSSecret")(function* (input: {
   props: AWSSecretProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSSecretPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSSecretResourceTypeSchema, {
     propsSchema: AWSSecretPropsSchema,
     requestSchema: AWSSecretRequestSchema,
     outputsSchema: AWSSecretOutputsSchema,
     props,
   });
-
   const resource: AWSSecretResource = createAWSSecretDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

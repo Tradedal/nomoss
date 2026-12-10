@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -14,7 +17,6 @@ interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "The tag key." }),
   Value: Schema.String.annotate({ description: "The tag value." }),
@@ -23,7 +25,6 @@ const Tag = Schema.Struct({
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
 interface ResourceInputProperties {
   readonly MultiAttachEnabled?: boolean;
   readonly KmsKeyId?: string;
@@ -41,7 +42,6 @@ interface ResourceInputProperties {
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
   readonly VolumeInitializationRate?: number;
 }
-
 const ResourceInputProperties = Schema.Struct({
   MultiAttachEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -133,9 +133,7 @@ const ResourceInputProperties = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 });
-
 export type AWSVolumeProps = ResourceInputProperties;
-
 export const AWSVolumeResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "ec2",
@@ -144,37 +142,29 @@ export const AWSVolumeResourceSchema = ResourceSchemaAnnotationSchema.make({
   stateSecretOutputKeys: [],
   primaryIdentifier: ["/properties/VolumeId"],
 });
-
 export const AWSVolumePropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSVolumeResourceSchema,
 );
-
 export interface AWSVolumeOutputs {
   readonly VolumeId?: string;
 }
-
 export const AWSVolumeOutputsSchema = Schema.Struct({
   VolumeId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export type AWSVolumeRequest = ResourceInputProperties;
-
 export const AWSVolumeRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSVolumeRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSVolumeRelationshipIssues = [];
-
 export const AWSVolumeResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("volume"),
 });
-
 /**
  * The AWSVolumeResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -198,7 +188,6 @@ export class AWSVolumeResource<Props = AWSVolumeProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -213,8 +202,18 @@ export class AWSVolumeResource<Props = AWSVolumeProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVolumeOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVolumeOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -230,10 +229,8 @@ export function createAWSVolumeDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSVolume resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -243,25 +240,19 @@ export const AWSVolume = Effect.fn("AWSVolume")(function* (input: {
   props: AWSVolumeProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSVolumePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSVolumeResourceTypeSchema, {
     propsSchema: AWSVolumePropsSchema,
     requestSchema: AWSVolumeRequestSchema,
     outputsSchema: AWSVolumeOutputsSchema,
     props,
   });
-
   const resource: AWSVolumeResource = createAWSVolumeDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

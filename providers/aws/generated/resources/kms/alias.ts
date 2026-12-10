@@ -1,20 +1,25 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^(alias\\/)[a-zA-Z0-9:/_-]+$", "u"),
+);
 interface ResourceInputProperties {
   readonly TargetKeyId: string;
   readonly AliasName: string;
 }
-
 const ResourceInputProperties = Schema.Struct({
   TargetKeyId: Schema.String.annotate({
     description:
@@ -45,16 +50,12 @@ const ResourceInputProperties = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(alias\\/)[a-zA-Z0-9:/_-]+$", "u"),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected: "a string matching the RegExp ^(alias\\/)[a-zA-Z0-9:/_-]+$",
       }),
     ),
 });
-
 export type AWSAliasProps = ResourceInputProperties;
-
 export const AWSAliasResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "kms",
@@ -67,16 +68,13 @@ export const AWSAliasResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/AliasName"],
 });
-
 export const AWSAliasPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSAliasResourceSchema,
 );
-
 export interface AWSAliasOutputs {
   readonly AliasName: string;
 }
-
 export const AWSAliasOutputsSchema = Schema.Struct({
   AliasName: Schema.String.annotate({
     description:
@@ -93,18 +91,13 @@ export const AWSAliasOutputsSchema = Schema.Struct({
       }),
     )
     .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(alias\\/)[a-zA-Z0-9:/_-]+$", "u"),
-      ).annotate({
+      resourcePattern_1.annotate({
         expected: "a string matching the RegExp ^(alias\\/)[a-zA-Z0-9:/_-]+$",
       }),
     ),
 });
-
 export type AWSAliasRequest = ResourceInputProperties;
-
 export const AWSAliasRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSAliasRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -126,13 +119,11 @@ export const AWSAliasRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSAliasResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("kms"),
   resource: Schema.Literal("alias"),
 });
-
 /**
  * The AWSAliasResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -156,7 +147,6 @@ export class AWSAliasResource<Props = AWSAliasProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -171,8 +161,18 @@ export class AWSAliasResource<Props = AWSAliasProps> extends ResourceEntity<{
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSAliasOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSAliasOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -188,10 +188,8 @@ export function createAWSAliasDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSAlias resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -201,25 +199,19 @@ export const AWSAlias = Effect.fn("AWSAlias")(function* (input: {
   props: AWSAliasProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSAliasPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSAliasResourceTypeSchema, {
     propsSchema: AWSAliasPropsSchema,
     requestSchema: AWSAliasRequestSchema,
     outputsSchema: AWSAliasOutputsSchema,
     props,
   });
-
   const resource: AWSAliasResource = createAWSAliasDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

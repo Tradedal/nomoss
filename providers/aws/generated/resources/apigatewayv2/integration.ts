@@ -1,50 +1,33 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
+  ResourceOutputSchema,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly [x: string]: string;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-      expected: "a string matching the RegExp [a-zA-Z0-9]+",
-    }),
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("[a-zA-Z0-9]+", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "arn:(aws|aws-cn|aws-us-gov):iam::[0-9]*:(role|user|group)\\/.*",
+    "u",
   ),
-  Schema.String,
-).annotate({ description: "A key-value map specifying parameters." });
-
-interface ResourceInputProperties_1 {
-  readonly [x: string]: string;
-}
-
-const ResourceInputProperties_1 = Schema.Record(
-  Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
-      expected: "a string matching the RegExp [a-zA-Z0-9]+",
-    }),
-  ),
-  Schema.String,
-).annotate({
-  description:
-    "A map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client.",
-});
-
+);
 interface ResponseParameter {
   readonly Destination?: string;
   readonly Source?: string;
 }
-
 const ResponseParameter = Schema.Struct({
   Destination: Schema.optionalKey(Schema.String),
   Source: Schema.optionalKey(Schema.String),
@@ -52,32 +35,26 @@ const ResponseParameter = Schema.Struct({
   description: "response parameter",
   identifier: "ResponseParameter",
 });
-
 type ResponseParameterList = globalThis.ReadonlyArray<ResponseParameter>;
-
 const ResponseParameterList = Schema.Array(ResponseParameter).annotate({
   description: "list of response parameters",
   identifier: "ResponseParameterList",
 });
-
 interface ResponseParameterMap {
   readonly ResponseParameters?: ResponseParameterList;
 }
-
 const ResponseParameterMap = Schema.Struct({
   ResponseParameters: Schema.optionalKey(ResponseParameterList),
 }).annotate({
   description: "map of response parameter lists",
   identifier: "ResponseParameterMap",
 });
-
-interface ResourceInputProperties_2 {
+interface ResourceInputProperties {
   readonly [x: string]: ResponseParameterMap;
 }
-
-const ResourceInputProperties_2 = Schema.Record(
+const ResourceInputProperties = Schema.Record(
   Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("[a-zA-Z0-9]+", "u")).annotate({
+    resourcePattern_1.annotate({
       expected: "a string matching the RegExp [a-zA-Z0-9]+",
     }),
   ),
@@ -86,11 +63,9 @@ const ResourceInputProperties_2 = Schema.Record(
   description:
     "Parameters that transform the HTTP response from a backend integration before returning the response to clients. Supported only for HTTP APIs.",
 });
-
 interface TlsConfig {
   readonly ServerNameToVerify?: string;
 }
-
 const TlsConfig = Schema.Struct({
   ServerNameToVerify: Schema.optionalKey(Schema.String),
 }).annotate({
@@ -98,7 +73,6 @@ const TlsConfig = Schema.Struct({
     "The TlsConfig property specifies the TLS configuration for a private integration. Supported only for HTTP APIs.",
   identifier: "TlsConfig",
 });
-
 export interface AWSIntegrationProps {
   readonly ApiId:
     | ResourceEntity<{
@@ -110,7 +84,13 @@ export interface AWSIntegrationProps {
   readonly ConnectionId?: string;
   readonly ConnectionType?: string;
   readonly ContentHandlingStrategy?: string;
-  readonly CredentialsArn?: string;
+  readonly CredentialsArn?:
+    | ResourceEntity<{
+        readonly provider: "aws";
+        readonly service: "iam";
+        readonly resource: "role";
+      }>
+    | string;
   readonly Description?: string;
   readonly IntegrationMethod?: string;
   readonly IntegrationSubtype?: string;
@@ -124,14 +104,17 @@ export interface AWSIntegrationProps {
     | string;
   readonly PassthroughBehavior?: string;
   readonly PayloadFormatVersion?: string;
-  readonly RequestParameters?: ResourceInputProperties;
-  readonly RequestTemplates?: ResourceInputProperties_1;
-  readonly ResponseParameters?: ResourceInputProperties_2;
+  readonly RequestParameters?: {
+    readonly [x: string]: string | ResourceOutput<string>;
+  };
+  readonly RequestTemplates?: {
+    readonly [x: string]: string | ResourceOutput<string>;
+  };
+  readonly ResponseParameters?: ResourceInputProperties;
   readonly TemplateSelectionExpression?: string;
   readonly TimeoutInMillis?: number;
   readonly TlsConfig?: TlsConfig;
 }
-
 export const AWSIntegrationResourceSchema = ResourceSchemaAnnotationSchema.make(
   {
     provider: "aws",
@@ -146,7 +129,6 @@ export const AWSIntegrationResourceSchema = ResourceSchemaAnnotationSchema.make(
     primaryIdentifier: ["/properties/ApiId", "/properties/IntegrationId"],
   },
 );
-
 export const AWSIntegrationPropsSchema = annotateResourceSchema(
   Schema.Struct({
     ApiId: Schema.Union([
@@ -189,20 +171,35 @@ export const AWSIntegrationPropsSchema = annotateResourceSchema(
       }),
     ),
     CredentialsArn: Schema.optionalKey(
-      Schema.String.annotate({
-        description:
-          "Specifies the credentials required for the integration, if any. For AWS integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, don't specify this parameter.",
-      }).check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "arn:(aws|aws-cn|aws-us-gov):iam::[0-9]*:(role|user|group)\\/.*",
-            "u",
-          ),
-        ).annotate({
-          expected:
-            "a string matching the RegExp arn:(aws|aws-cn|aws-us-gov):iam::[0-9]*:(role|user|group)\\/.*",
-        }),
-      ),
+      Schema.Union([
+        Schema.Union([
+          ResourceReferenceSchema(
+            Schema.Struct({
+              provider: Schema.Literal("aws"),
+              service: Schema.Literal("iam"),
+              resource: Schema.Literal("role"),
+            }),
+            {
+              value: null,
+              outputs: [
+                {
+                  source: ["Arn"],
+                  target: [],
+                },
+              ],
+            },
+          ).annotate({ expected: "ResourceEntity" }),
+        ]),
+        Schema.String.annotate({
+          description:
+            "Specifies the credentials required for the integration, if any. For AWS integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, don't specify this parameter.",
+        }).check(
+          resourcePattern_2.annotate({
+            expected:
+              "a string matching the RegExp arn:(aws|aws-cn|aws-us-gov):iam::[0-9]*:(role|user|group)\\/.*",
+          }),
+        ),
+      ]),
     ),
     Description: Schema.optionalKey(
       Schema.String.annotate({
@@ -261,9 +258,40 @@ export const AWSIntegrationPropsSchema = annotateResourceSchema(
           "Specifies the format of the payload sent to an integration. Required for HTTP APIs. For HTTP APIs, supported values for Lambda proxy integrations are 1.0 and 2.0 For all other integrations, 1.0 is the only supported value.",
       }),
     ),
-    RequestParameters: Schema.optionalKey(ResourceInputProperties),
-    RequestTemplates: Schema.optionalKey(ResourceInputProperties_1),
-    ResponseParameters: Schema.optionalKey(ResourceInputProperties_2),
+    RequestParameters: Schema.optionalKey(
+      Schema.Record(
+        Schema.String.check(
+          resourcePattern_1.annotate({
+            expected: "a string matching the RegExp [a-zA-Z0-9]+",
+          }),
+        ),
+        Schema.Union([
+          Schema.String,
+          ResourceOutputSchema(Schema.String).annotate({
+            expected: "ResourceOutput",
+          }),
+        ]),
+      ).annotate({ description: "A key-value map specifying parameters." }),
+    ),
+    RequestTemplates: Schema.optionalKey(
+      Schema.Record(
+        Schema.String.check(
+          resourcePattern_1.annotate({
+            expected: "a string matching the RegExp [a-zA-Z0-9]+",
+          }),
+        ),
+        Schema.Union([
+          Schema.String,
+          ResourceOutputSchema(Schema.String).annotate({
+            expected: "ResourceOutput",
+          }),
+        ]),
+      ).annotate({
+        description:
+          "A map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client.",
+      }),
+    ),
+    ResponseParameters: Schema.optionalKey(ResourceInputProperties),
     TemplateSelectionExpression: Schema.optionalKey(
       Schema.String.annotate({
         description:
@@ -280,19 +308,16 @@ export const AWSIntegrationPropsSchema = annotateResourceSchema(
   }),
   AWSIntegrationResourceSchema,
 );
-
 export interface AWSIntegrationOutputs {
   readonly IntegrationId?: string;
   readonly ApiId: string;
 }
-
 export const AWSIntegrationOutputsSchema = Schema.Struct({
   IntegrationId: Schema.optionalKey(
     Schema.String.annotate({ description: "The integration ID." }),
   ),
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
 });
-
 export interface AWSIntegrationRequest {
   readonly ApiId: string;
   readonly ConnectionId?: string;
@@ -306,14 +331,17 @@ export interface AWSIntegrationRequest {
   readonly IntegrationUri?: string;
   readonly PassthroughBehavior?: string;
   readonly PayloadFormatVersion?: string;
-  readonly RequestParameters?: ResourceInputProperties;
-  readonly RequestTemplates?: ResourceInputProperties_1;
-  readonly ResponseParameters?: ResourceInputProperties_2;
+  readonly RequestParameters?: {
+    readonly [x: string]: string;
+  };
+  readonly RequestTemplates?: {
+    readonly [x: string]: string;
+  };
+  readonly ResponseParameters?: ResourceInputProperties;
   readonly TemplateSelectionExpression?: string;
   readonly TimeoutInMillis?: number;
   readonly TlsConfig?: TlsConfig;
 }
-
 export const AWSIntegrationRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({ description: "The API identifier." }),
   ConnectionId: Schema.optionalKey(
@@ -339,12 +367,7 @@ export const AWSIntegrationRequestSchema = Schema.Struct({
       description:
         "Specifies the credentials required for the integration, if any. For AWS integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::*:user/*. To use resource-based permissions on supported AWS services, don't specify this parameter.",
     }).check(
-      Schema.isPattern(
-        new globalThis.RegExp(
-          "arn:(aws|aws-cn|aws-us-gov):iam::[0-9]*:(role|user|group)\\/.*",
-          "u",
-        ),
-      ).annotate({
+      resourcePattern_2.annotate({
         expected:
           "a string matching the RegExp arn:(aws|aws-cn|aws-us-gov):iam::[0-9]*:(role|user|group)\\/.*",
       }),
@@ -387,9 +410,30 @@ export const AWSIntegrationRequestSchema = Schema.Struct({
         "Specifies the format of the payload sent to an integration. Required for HTTP APIs. For HTTP APIs, supported values for Lambda proxy integrations are 1.0 and 2.0 For all other integrations, 1.0 is the only supported value.",
     }),
   ),
-  RequestParameters: Schema.optionalKey(ResourceInputProperties),
-  RequestTemplates: Schema.optionalKey(ResourceInputProperties_1),
-  ResponseParameters: Schema.optionalKey(ResourceInputProperties_2),
+  RequestParameters: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(
+        resourcePattern_1.annotate({
+          expected: "a string matching the RegExp [a-zA-Z0-9]+",
+        }),
+      ),
+      Schema.String,
+    ).annotate({ description: "A key-value map specifying parameters." }),
+  ),
+  RequestTemplates: Schema.optionalKey(
+    Schema.Record(
+      Schema.String.check(
+        resourcePattern_1.annotate({
+          expected: "a string matching the RegExp [a-zA-Z0-9]+",
+        }),
+      ),
+      Schema.String,
+    ).annotate({
+      description:
+        "A map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client.",
+    }),
+  ),
+  ResponseParameters: Schema.optionalKey(ResourceInputProperties),
   TemplateSelectionExpression: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -404,20 +448,17 @@ export const AWSIntegrationRequestSchema = Schema.Struct({
   ),
   TlsConfig: Schema.optionalKey(TlsConfig),
 });
-
 /**
  * The AWSIntegrationRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSIntegrationRelationshipIssues = [];
-
 export const AWSIntegrationResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("apigatewayv2"),
   resource: Schema.Literal("integration"),
 });
-
 /**
  * The AWSIntegrationResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -443,7 +484,6 @@ export class AWSIntegrationResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -458,7 +498,6 @@ export class AWSIntegrationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -473,8 +512,20 @@ export class AWSIntegrationResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSIntegrationOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSIntegrationOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -487,10 +538,8 @@ export function createAWSIntegrationDeclaration<Props>(
 ): AWSIntegrationResource<Props> {
   const resource: AWSIntegrationResource<Props> =
     new AWSIntegrationResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSIntegration resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -500,27 +549,21 @@ export const AWSIntegration = Effect.fn("AWSIntegration")(function* (input: {
   props: AWSIntegrationProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSIntegrationPropsSchema)(
     input.props,
   );
-
   yield* declaration.registerEntity(AWSIntegrationResourceTypeSchema, {
     propsSchema: AWSIntegrationPropsSchema,
     requestSchema: AWSIntegrationRequestSchema,
     outputsSchema: AWSIntegrationOutputsSchema,
     props,
   });
-
   const resource: AWSIntegrationResource = createAWSIntegrationDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

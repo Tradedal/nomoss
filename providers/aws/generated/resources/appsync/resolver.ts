@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,7 +18,6 @@ interface CachingConfig {
   readonly CachingKeys?: globalThis.ReadonlyArray<string>;
   readonly Ttl: number;
 }
-
 const CachingConfig = Schema.Struct({
   CachingKeys: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -32,7 +34,6 @@ const CachingConfig = Schema.Struct({
     "The caching configuration for a resolver that has caching activated.",
   identifier: "CachingConfig",
 });
-
 interface PipelineConfig {
   readonly Functions?: globalThis.ReadonlyArray<
     | ResourceEntity<{
@@ -43,7 +44,6 @@ interface PipelineConfig {
     | string
   >;
 }
-
 const PipelineConfig = Schema.Struct({
   Functions: Schema.optionalKey(
     Schema.Array(
@@ -75,12 +75,10 @@ const PipelineConfig = Schema.Struct({
     "Use the ``PipelineConfig`` property type to specify ``PipelineConfig`` for an APSYlong resolver.\n ``PipelineConfig`` is a property of the [AWS::AppSync::Resolver](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-appsync-resolver.html) resource.",
   identifier: "PipelineConfig",
 });
-
 interface AppSyncRuntime {
   readonly RuntimeVersion: string;
   readonly Name: string;
 }
-
 const AppSyncRuntime = Schema.Struct({
   RuntimeVersion: Schema.String.annotate({
     description:
@@ -95,11 +93,9 @@ const AppSyncRuntime = Schema.Struct({
     "Describes a runtime used by an APSYlong resolver or APSYlong function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified.",
   identifier: "AppSyncRuntime",
 });
-
 interface LambdaConflictHandlerConfig {
   readonly LambdaConflictHandlerArn?: string;
 }
-
 const LambdaConflictHandlerConfig = Schema.Struct({
   LambdaConflictHandlerArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -112,13 +108,11 @@ const LambdaConflictHandlerConfig = Schema.Struct({
     "The ``LambdaConflictHandlerConfig`` when configuring LAMBDA as the Conflict Handler.",
   identifier: "LambdaConflictHandlerConfig",
 });
-
 interface SyncConfig {
   readonly ConflictHandler?: string;
   readonly ConflictDetection: string;
   readonly LambdaConflictHandlerConfig?: LambdaConflictHandlerConfig;
 }
-
 const SyncConfig = Schema.Struct({
   ConflictHandler: Schema.optionalKey(
     Schema.String.annotate({
@@ -136,9 +130,7 @@ const SyncConfig = Schema.Struct({
     "Describes a Sync configuration for a resolver.\n Specifies which Conflict Detection strategy and Resolution strategy to use when the resolver is invoked.",
   identifier: "SyncConfig",
 });
-
 type ResourceInputAlternatives = "ENABLED" | "DISABLED";
-
 const ResourceInputAlternatives = Schema.Literals([
   "ENABLED",
   "DISABLED",
@@ -146,11 +138,9 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "Enables or disables enhanced resolver metrics for specified resolvers. Note that ``MetricsConfig`` won't be used unless the ``resolverLevelMetricsBehavior`` value is set to ``PER_RESOLVER_METRICS``. If the ``resolverLevelMetricsBehavior`` is set to ``FULL_REQUEST_RESOLVER_METRICS`` instead, ``MetricsConfig`` will be ignored. However, you can still set its value.",
 });
-
 interface PipelineConfig_1 {
   readonly Functions?: globalThis.ReadonlyArray<string>;
 }
-
 const PipelineConfig_1 = Schema.Struct({
   Functions: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({
@@ -162,7 +152,6 @@ const PipelineConfig_1 = Schema.Struct({
     "Use the ``PipelineConfig`` property type to specify ``PipelineConfig`` for an APSYlong resolver.\n ``PipelineConfig`` is a property of the [AWS::AppSync::Resolver](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-appsync-resolver.html) resource.",
   identifier: "PipelineConfig_1",
 });
-
 export interface AWSResolverProps {
   readonly ApiId:
     | ResourceEntity<{
@@ -194,7 +183,6 @@ export interface AWSResolverProps {
   readonly TypeName: string;
   readonly MetricsConfig?: ResourceInputAlternatives;
 }
-
 export const AWSResolverResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "appsync",
@@ -207,7 +195,6 @@ export const AWSResolverResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/ResolverArn"],
 });
-
 export const AWSResolverPropsSchema = annotateResourceSchema(
   Schema.Struct({
     ApiId: Schema.Union([
@@ -315,15 +302,12 @@ export const AWSResolverPropsSchema = annotateResourceSchema(
   }),
   AWSResolverResourceSchema,
 );
-
 export interface AWSResolverOutputs {
   readonly ResolverArn?: string;
 }
-
 export const AWSResolverOutputsSchema = Schema.Struct({
   ResolverArn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSResolverRequest {
   readonly ApiId: string;
   readonly CachingConfig?: CachingConfig;
@@ -343,7 +327,6 @@ export interface AWSResolverRequest {
   readonly TypeName: string;
   readonly MetricsConfig?: ResourceInputAlternatives;
 }
-
 export const AWSResolverRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({
     description:
@@ -406,20 +389,17 @@ export const AWSResolverRequestSchema = Schema.Struct({
   }),
   MetricsConfig: Schema.optionalKey(ResourceInputAlternatives),
 });
-
 /**
  * The AWSResolverRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSResolverRelationshipIssues = [];
-
 export const AWSResolverResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
   resource: Schema.Literal("resolver"),
 });
-
 /**
  * The AWSResolverResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -445,7 +425,6 @@ export class AWSResolverResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -460,8 +439,20 @@ export class AWSResolverResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSResolverOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSResolverOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -477,10 +468,8 @@ export function createAWSResolverDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSResolver resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -490,25 +479,19 @@ export const AWSResolver = Effect.fn("AWSResolver")(function* (input: {
   props: AWSResolverProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSResolverPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSResolverResourceTypeSchema, {
     propsSchema: AWSResolverPropsSchema,
     requestSchema: AWSResolverRequestSchema,
     outputsSchema: AWSResolverOutputsSchema,
     props,
   });
-
   const resource: AWSResolverResource = createAWSResolverDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

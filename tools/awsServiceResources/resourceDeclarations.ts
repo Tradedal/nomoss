@@ -1,10 +1,12 @@
 import {
   Array as Arr,
   Context,
+  Data,
   Effect,
   JsonPointer,
   Layer,
   Match,
+  MutableHashMap,
   Option,
   Record,
   Schema,
@@ -51,6 +53,43 @@ import {
 import type { AwsServiceResourcePreparation } from "./model.js";
 
 const factory = ts.factory;
+
+class ResourcePattern extends Data.Class<{
+  readonly source: string;
+  readonly flags: string;
+}> {}
+
+const isMember = (node: ts.Expression, owner: string, member: string) =>
+  ts.isPropertyAccessExpression(node) &&
+  ts.isIdentifier(node.expression) &&
+  node.expression.text === owner &&
+  node.name.text === member;
+
+const readPattern = (check: ts.CallExpression) =>
+  Option.liftPredicate(
+    check.arguments,
+    (args) =>
+      args.length === 1 && isMember(check.expression, "Schema", "isPattern"),
+  ).pipe(
+    Option.flatMap(Arr.head),
+    Option.filter(ts.isNewExpression),
+    Option.filter(({ expression }) =>
+      isMember(expression, "globalThis", "RegExp"),
+    ),
+    Option.flatMap(({ arguments: args }) => Option.fromUndefinedOr(args)),
+    Option.filter((args) => args.length === 2),
+    Option.flatMap(([source, flags]) =>
+      Option.all({
+        source: Option.liftPredicate(source, ts.isStringLiteralLike).pipe(
+          Option.map(({ text }) => text),
+        ),
+        flags: Option.liftPredicate(flags, ts.isStringLiteralLike).pipe(
+          Option.map(({ text }) => text),
+        ),
+      }),
+    ),
+    Option.map((pattern) => new ResourcePattern(pattern)),
+  );
 
 /**
  * Applications using the AwsServiceResourceDeclarations service declare entities
@@ -417,16 +456,16 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           },
         );
 
-        // Declaration inputs accept resource entities and original values.
-        // Resolved requests retain the original Registry schema, so accepting
-        // an entity cannot weaken validation of the eventual provider value.
-        // Compile all three views together to keep shared definition names valid.
+        // The declaration can carry dependencies where the provider expects
+        // values, such as a table name in a Lambda environment entry. The
+        // original Registry schema validates those values after resolution.
+        // See refs/effect/packages/effect/src/Schema.ts (Record and Union).
         const imported = schemas.importSchemas(definition);
 
         const propsAst = applyResourceRelationships(
           imported[0].ast,
           relationships,
-          true,
+          { acceptValues: true, deferDictionaryValues: true },
         );
 
         const code = yield* compilation.compileSchemas(
@@ -643,6 +682,7 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
           factory.createTypeReferenceNode(`${name}Props`),
           "aws",
           outputBindingModule,
+          { outputReferences: true },
         );
 
         yield* emitRegistration(module, name);
@@ -654,13 +694,73 @@ export class AwsServiceResourceDeclarations extends Context.Service<AwsServiceRe
 
         module.organizeImports();
 
-        // The generated schema documentation can show literal interpolation
-        // syntax from AWS. TypeScript's template literal node preserves the
-        // text and escapes the interpolation opener when the AST is printed.
+        const patterns = MutableHashMap.empty<
+          ResourcePattern,
+          { readonly name: ts.Identifier; readonly check: ts.CallExpression }
+        >();
+
+        // Share the base pattern check across resource schemas. Effect's
+        // Filter.annotate returns a new check, so each property keeps its
+        // diagnostic. See refs/effect/packages/effect/src/SchemaAST.ts
+        // (Filter.annotate and isPattern).
+        // TypeScript's template literal node also preserves AWS examples with
+        // literal interpolation syntax. See node_modules/ts-morph/lib/ts-morph.d.ts
+        // (Node.transform).
         module.transform((traversal) => {
           const node = traversal.visitChildren();
 
           return Match.value(node).pipe(
+            Match.when(ts.isCallExpression, (check) =>
+              readPattern(check).pipe(
+                Option.map((pattern) =>
+                  MutableHashMap.get(patterns, pattern).pipe(
+                    Option.getOrElse(() => {
+                      const binding = {
+                        name: traversal.factory.createUniqueName(
+                          "resourcePattern",
+                        ),
+                        check,
+                      };
+                      MutableHashMap.set(patterns, pattern, binding);
+
+                      return binding;
+                    }),
+                    (binding) => binding.name,
+                  ),
+                ),
+                Option.getOrElse(() => check),
+              ),
+            ),
+            Match.when(ts.isSourceFile, (source) => {
+              const [imports, declarations] = Arr.span(
+                source.statements,
+                ts.isImportDeclaration,
+              );
+              const shared = Arr.fromIterable(
+                MutableHashMap.values(patterns),
+              ).map(({ name, check }) =>
+                traversal.factory.createVariableStatement(
+                  undefined,
+                  traversal.factory.createVariableDeclarationList(
+                    [
+                      traversal.factory.createVariableDeclaration(
+                        name,
+                        undefined,
+                        undefined,
+                        check,
+                      ),
+                    ],
+                    ts.NodeFlags.Const,
+                  ),
+                ),
+              );
+
+              return traversal.factory.updateSourceFile(source, [
+                ...imports,
+                ...shared,
+                ...declarations,
+              ]);
+            }),
             Match.when(ts.isStringLiteral, (literal) =>
               Match.value(Str.includes("${")(literal.text)).pipe(
                 Match.when(true, () =>

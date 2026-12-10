@@ -1,48 +1,31 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-interface ResourceInputProperties {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "Creates a data protection policy and assigns it to the log group. A data protection policy can help safeguard sensitive data that's ingested by the log group by auditing and masking the sensitive log data. When a user who does not have permission to view masked data views a log event that includes masked data, the sensitive data is replaced by asterisks.",
-});
-
-type ResourceInputItems = globalThis.ReadonlyArray<{
-  readonly [x: string]: Schema.Json;
-}>;
-
-const ResourceInputItems = Schema.Array(
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ).annotate({ description: "Index policy for log group in JSON format" }),
-)
-  .annotate({
-    description:
-      "Creates or updates a *field index policy* for the specified log group. Only log groups in the Standard log class support field index policies. For more information about log classes, see [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html).\n You can use field index policies to create *field indexes* on fields found in log events in the log group. Creating field indexes lowers the costs for CWL Insights queries that reference those field indexes, because these queries attempt to skip the processing of log events that are known to not match the indexed field. Good fields to index are fields that you often need to query for and fields that have high cardinality of values Common examples of indexes include request ID, session ID, userID, and instance IDs. For more information, see [Create field indexes to improve query performance and reduce costs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Field-Indexing.html).\n Currently, this array supports only one field index policy object.",
-  })
-  .check(
-    Schema.isUnique().annotate({ expected: "an array with unique items" }),
-  );
-
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:[a-z0-9-]+:kms:[a-z0-9-]+:\\d{12}:(key|alias)\\/.+$",
+    "u",
+  ),
+);
 type ResourceInputAlternatives = "STANDARD" | "INFREQUENT_ACCESS" | "DELIVERY";
-
 const ResourceInputAlternatives = Schema.Literals([
   "STANDARD",
   "INFREQUENT_ACCESS",
@@ -51,7 +34,6 @@ const ResourceInputAlternatives = Schema.Literals([
   description:
     "Specifies the log group class for this log group. There are two classes:\n  +  The ``Standard`` log class supports all CWL features.\n  +  The ``Infrequent Access`` log class supports a subset of CWL features and incurs lower costs.\n  \n For details about the features supported by each class, see [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)",
 });
-
 type ResourceInputAlternatives_1 =
   | 1
   | 3
@@ -75,7 +57,6 @@ type ResourceInputAlternatives_1 =
   | 2922
   | 3288
   | 3653;
-
 const ResourceInputAlternatives_1 = Schema.Literals([
   1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827,
   2192, 2557, 2922, 3288, 3653,
@@ -83,12 +64,10 @@ const ResourceInputAlternatives_1 = Schema.Literals([
   description:
     "The number of days to retain the log events in the specified log group. Possible values are: 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653.\n To set a log group so that its log events do not expire, do not specify this property.",
 });
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "" })
     .check(
@@ -118,10 +97,8 @@ const Tag = Schema.Struct({
   description: "The value of this key-value pair.",
   identifier: "Tag",
 });
-
-type ResourceInputItems_1 = globalThis.ReadonlyArray<Tag>;
-
-const ResourceInputItems_1 = Schema.Array(Tag)
+type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
+const ResourceInputItems = Schema.Array(Tag)
   .annotate({
     description:
       "An array of key-value pairs to apply to the log group.\n For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
@@ -129,19 +106,6 @@ const ResourceInputItems_1 = Schema.Array(Tag)
   .check(
     Schema.isUnique().annotate({ expected: "an array with unique items" }),
   );
-
-interface ResourceInputProperties_1 {
-  readonly [x: string]: Schema.Json;
-}
-
-const ResourceInputProperties_1 = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-).annotate({
-  description:
-    "Creates or updates a resource policy for the specified log group that allows other services to put log events to this account. A LogGroup can have 1 resource policy.",
-});
-
 export interface AWSLogGroupProps {
   readonly LogGroupName?:
     | ResourceEntity<{
@@ -157,16 +121,21 @@ export interface AWSLogGroupProps {
         readonly resource: "key";
       }>
     | string;
-  readonly DataProtectionPolicy?: ResourceInputProperties;
-  readonly FieldIndexPolicies?: ResourceInputItems;
+  readonly DataProtectionPolicy?: {
+    readonly [x: string]: ResourceInputJson;
+  };
+  readonly FieldIndexPolicies?: globalThis.ReadonlyArray<{
+    readonly [x: string]: ResourceInputJson;
+  }>;
   readonly LogGroupClass?: ResourceInputAlternatives;
   readonly RetentionInDays?: ResourceInputAlternatives_1;
-  readonly Tags?: ResourceInputItems_1;
-  readonly ResourcePolicyDocument?: ResourceInputProperties_1;
+  readonly Tags?: ResourceInputItems;
+  readonly ResourcePolicyDocument?: {
+    readonly [x: string]: ResourceInputJson;
+  };
   readonly DeletionProtectionEnabled?: boolean;
   readonly BearerTokenAuthenticationEnabled?: boolean;
 }
-
 export const AWSLogGroupResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "logs",
@@ -179,7 +148,6 @@ export const AWSLogGroupResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/LogGroupName"],
 });
-
 export const AWSLogGroupPropsSchema = annotateResourceSchema(
   Schema.Struct({
     LogGroupName: Schema.optionalKey(
@@ -217,9 +185,7 @@ export const AWSLogGroupPropsSchema = annotateResourceSchema(
             }),
           )
           .check(
-            Schema.isPattern(
-              new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}$", "u"),
-            ).annotate({
+            resourcePattern_1.annotate({
               expected:
                 "a string matching the RegExp ^[.\\-_/#A-Za-z0-9]{1,512}$",
             }),
@@ -256,24 +222,44 @@ export const AWSLogGroupPropsSchema = annotateResourceSchema(
             }),
           )
           .check(
-            Schema.isPattern(
-              new globalThis.RegExp(
-                "^arn:[a-z0-9-]+:kms:[a-z0-9-]+:\\d{12}:(key|alias)\\/.+$",
-                "u",
-              ),
-            ).annotate({
+            resourcePattern_2.annotate({
               expected:
                 "a string matching the RegExp ^arn:[a-z0-9-]+:kms:[a-z0-9-]+:\\d{12}:(key|alias)\\/.+$",
             }),
           ),
       ]),
     ),
-    DataProtectionPolicy: Schema.optionalKey(ResourceInputProperties),
-    FieldIndexPolicies: Schema.optionalKey(ResourceInputItems),
+    DataProtectionPolicy: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "Creates a data protection policy and assigns it to the log group. A data protection policy can help safeguard sensitive data that's ingested by the log group by auditing and masking the sensitive log data. When a user who does not have permission to view masked data views a log event that includes masked data, the sensitive data is replaced by asterisks.",
+      }),
+    ),
+    FieldIndexPolicies: Schema.optionalKey(
+      Schema.Array(
+        Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+          description: "Index policy for log group in JSON format",
+        }),
+      )
+        .annotate({
+          description:
+            "Creates or updates a *field index policy* for the specified log group. Only log groups in the Standard log class support field index policies. For more information about log classes, see [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html).\n You can use field index policies to create *field indexes* on fields found in log events in the log group. Creating field indexes lowers the costs for CWL Insights queries that reference those field indexes, because these queries attempt to skip the processing of log events that are known to not match the indexed field. Good fields to index are fields that you often need to query for and fields that have high cardinality of values Common examples of indexes include request ID, session ID, userID, and instance IDs. For more information, see [Create field indexes to improve query performance and reduce costs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Field-Indexing.html).\n Currently, this array supports only one field index policy object.",
+        })
+        .check(
+          Schema.isUnique().annotate({
+            expected: "an array with unique items",
+          }),
+        ),
+    ),
     LogGroupClass: Schema.optionalKey(ResourceInputAlternatives),
     RetentionInDays: Schema.optionalKey(ResourceInputAlternatives_1),
-    Tags: Schema.optionalKey(ResourceInputItems_1),
-    ResourcePolicyDocument: Schema.optionalKey(ResourceInputProperties_1),
+    Tags: Schema.optionalKey(ResourceInputItems),
+    ResourcePolicyDocument: Schema.optionalKey(
+      Schema.Record(Schema.String, ResourceInputJsonSchema).annotate({
+        description:
+          "Creates or updates a resource policy for the specified log group that allows other services to put log events to this account. A LogGroup can have 1 resource policy.",
+      }),
+    ),
     DeletionProtectionEnabled: Schema.optionalKey(
       Schema.Boolean.annotate({
         description:
@@ -289,12 +275,10 @@ export const AWSLogGroupPropsSchema = annotateResourceSchema(
   }),
   AWSLogGroupResourceSchema,
 );
-
 export interface AWSLogGroupOutputs {
   readonly Arn?: string;
   readonly LogGroupName?: string;
 }
-
 export const AWSLogGroupOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   LogGroupName: Schema.optionalKey(
@@ -313,28 +297,30 @@ export const AWSLogGroupOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected: "a string matching the RegExp ^[.\\-_/#A-Za-z0-9]{1,512}$",
         }),
       ),
   ),
 });
-
 export interface AWSLogGroupRequest {
   readonly LogGroupName?: string;
   readonly KmsKeyId?: string;
-  readonly DataProtectionPolicy?: ResourceInputProperties;
-  readonly FieldIndexPolicies?: ResourceInputItems;
+  readonly DataProtectionPolicy?: {
+    readonly [x: string]: Schema.Json;
+  };
+  readonly FieldIndexPolicies?: globalThis.ReadonlyArray<{
+    readonly [x: string]: Schema.Json;
+  }>;
   readonly LogGroupClass?: ResourceInputAlternatives;
   readonly RetentionInDays?: ResourceInputAlternatives_1;
-  readonly Tags?: ResourceInputItems_1;
-  readonly ResourcePolicyDocument?: ResourceInputProperties_1;
+  readonly Tags?: ResourceInputItems;
+  readonly ResourcePolicyDocument?: {
+    readonly [x: string]: Schema.Json;
+  };
   readonly DeletionProtectionEnabled?: boolean;
   readonly BearerTokenAuthenticationEnabled?: boolean;
 }
-
 export const AWSLogGroupRequestSchema = Schema.Struct({
   LogGroupName: Schema.optionalKey(
     Schema.String.annotate({
@@ -352,9 +338,7 @@ export const AWSLogGroupRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[.\\-_/#A-Za-z0-9]{1,512}$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected: "a string matching the RegExp ^[.\\-_/#A-Za-z0-9]{1,512}$",
         }),
       ),
@@ -370,23 +354,48 @@ export const AWSLogGroupRequestSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:[a-z0-9-]+:kms:[a-z0-9-]+:\\d{12}:(key|alias)\\/.+$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_2.annotate({
           expected:
             "a string matching the RegExp ^arn:[a-z0-9-]+:kms:[a-z0-9-]+:\\d{12}:(key|alias)\\/.+$",
         }),
       ),
   ),
-  DataProtectionPolicy: Schema.optionalKey(ResourceInputProperties),
-  FieldIndexPolicies: Schema.optionalKey(ResourceInputItems),
+  DataProtectionPolicy: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "Creates a data protection policy and assigns it to the log group. A data protection policy can help safeguard sensitive data that's ingested by the log group by auditing and masking the sensitive log data. When a user who does not have permission to view masked data views a log event that includes masked data, the sensitive data is replaced by asterisks.",
+    }),
+  ),
+  FieldIndexPolicies: Schema.optionalKey(
+    Schema.Array(
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ).annotate({ description: "Index policy for log group in JSON format" }),
+    )
+      .annotate({
+        description:
+          "Creates or updates a *field index policy* for the specified log group. Only log groups in the Standard log class support field index policies. For more information about log classes, see [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html).\n You can use field index policies to create *field indexes* on fields found in log events in the log group. Creating field indexes lowers the costs for CWL Insights queries that reference those field indexes, because these queries attempt to skip the processing of log events that are known to not match the indexed field. Good fields to index are fields that you often need to query for and fields that have high cardinality of values Common examples of indexes include request ID, session ID, userID, and instance IDs. For more information, see [Create field indexes to improve query performance and reduce costs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Field-Indexing.html).\n Currently, this array supports only one field index policy object.",
+      })
+      .check(
+        Schema.isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  ),
   LogGroupClass: Schema.optionalKey(ResourceInputAlternatives),
   RetentionInDays: Schema.optionalKey(ResourceInputAlternatives_1),
-  Tags: Schema.optionalKey(ResourceInputItems_1),
-  ResourcePolicyDocument: Schema.optionalKey(ResourceInputProperties_1),
+  Tags: Schema.optionalKey(ResourceInputItems),
+  ResourcePolicyDocument: Schema.optionalKey(
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ).annotate({
+      description:
+        "Creates or updates a resource policy for the specified log group that allows other services to put log events to this account. A LogGroup can have 1 resource policy.",
+    }),
+  ),
   DeletionProtectionEnabled: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -400,20 +409,17 @@ export const AWSLogGroupRequestSchema = Schema.Struct({
     }),
   ),
 });
-
 /**
  * The AWSLogGroupRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSLogGroupRelationshipIssues = [];
-
 export const AWSLogGroupResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("logs"),
   resource: Schema.Literal("loggroup"),
 });
-
 /**
  * The AWSLogGroupResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -439,7 +445,6 @@ export class AWSLogGroupResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -454,7 +459,6 @@ export class AWSLogGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -469,8 +473,20 @@ export class AWSLogGroupResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSLogGroupOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSLogGroupOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -486,10 +502,8 @@ export function createAWSLogGroupDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSLogGroup resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -499,25 +513,19 @@ export const AWSLogGroup = Effect.fn("AWSLogGroup")(function* (input: {
   props: AWSLogGroupProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSLogGroupPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSLogGroupResourceTypeSchema, {
     propsSchema: AWSLogGroupPropsSchema,
     requestSchema: AWSLogGroupRequestSchema,
     outputsSchema: AWSLogGroupOutputsSchema,
     props,
   });
-
   const resource: AWSLogGroupResource = createAWSLogGroupDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

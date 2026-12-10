@@ -1,67 +1,34 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
+  type ResourceInputJson,
+  ResourceInputJsonSchema,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
-type ResourceInputAlternatives =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    "The string that includes the parameters for the permissions for the dead-letter queue redrive permission and which source queues can specify dead-letter queues as a JSON object. The parameters are as follows:\n  +  ``redrivePermission``: The permission type that defines which source queues can specify the current queue as the dead-letter queue. Valid values are:\n  +  ``allowAll``: (Default) Any source queues in this AWS account in the same Region can specify this queue as the dead-letter queue.\n  +  ``denyAll``: No source queues can specify this queue as the dead-letter queue.\n  +  ``byQueue``: Only queues specified by the ``sourceQueueArns`` parameter can specify this queue as the dead-letter queue.\n  \n  +  ``sourceQueueArns``: The Amazon Resource Names (ARN)s of the source queues that can specify this queue as the dead-letter queue and redrive messages. You can specify this parameter only when the ``redrivePermission`` parameter is set to ``byQueue``. You can specify up to 10 source queue ARNs. To allow more than 10 source queues to specify dead-letter queues, set the ``redrivePermission`` parameter to ``allowAll``.",
-});
-
-type ResourceInputAlternatives_1 =
-  | {
-      readonly [x: string]: Schema.Json;
-    }
-  | string;
-
-const ResourceInputAlternatives_1 = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Json.annotate({ expected: "JSON value" }),
-  ),
-  Schema.String,
-]).annotate({
-  description:
-    'The string that includes the parameters for the dead-letter queue functionality of the source queue as a JSON object. The parameters are as follows:\n  +  ``deadLetterTargetArn``: The Amazon Resource Name (ARN) of the dead-letter queue to which SQS moves messages after the value of ``maxReceiveCount`` is exceeded.\n  +  ``maxReceiveCount``: The number of times a message is received by a consumer of the source queue before being moved to the dead-letter queue. When the ``ReceiveCount`` for a message exceeds the ``maxReceiveCount`` for a queue, SQS moves the message to the dead-letter-queue.\n  \n  The dead-letter queue of a FIFO queue must also be a FIFO queue. Similarly, the dead-letter queue of a standard queue must also be a standard queue.\n   *JSON* \n  ``{ "deadLetterTargetArn" : String, "maxReceiveCount" : Integer }`` \n  *YAML* \n  ``deadLetterTargetArn : String`` \n  ``maxReceiveCount : Integer``',
-});
-
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "" }),
   Value: Schema.String.annotate({ description: "" }),
 }).annotate({ description: "", identifier: "Tag" });
-
 type ResourceInputItems = globalThis.ReadonlyArray<Tag>;
-
 const ResourceInputItems = Schema.Array(Tag).annotate({
   description:
     "The tags that you attach to this queue. For more information, see [Resource tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html) in the *User Guide*.",
 });
-
 export interface AWSQueueProps {
   readonly ContentBasedDeduplication?: boolean;
   readonly DeduplicationScope?: string;
@@ -81,12 +48,19 @@ export interface AWSQueueProps {
   readonly MessageRetentionPeriod?: number;
   readonly QueueName?: string;
   readonly ReceiveMessageWaitTimeSeconds?: number;
-  readonly RedriveAllowPolicy?: ResourceInputAlternatives;
-  readonly RedrivePolicy?: ResourceInputAlternatives_1;
+  readonly RedriveAllowPolicy?:
+    | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
+  readonly RedrivePolicy?:
+    | {
+        readonly [x: string]: ResourceInputJson;
+      }
+    | string;
   readonly Tags?: ResourceInputItems;
   readonly VisibilityTimeout?: number;
 }
-
 export const AWSQueueResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "sqs",
@@ -99,7 +73,6 @@ export const AWSQueueResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/QueueUrl"],
 });
-
 export const AWSQueuePropsSchema = annotateResourceSchema(
   Schema.Struct({
     ContentBasedDeduplication: Schema.optionalKey(
@@ -194,8 +167,24 @@ export const AWSQueuePropsSchema = annotateResourceSchema(
           "Specifies the duration, in seconds, that the ReceiveMessage action call waits until a message is in the queue in order to include it in the response, rather than returning an empty response if a message isn't yet available. You can specify an integer from 1 to 20. Short polling is used as the default or when you specify 0 for this property. For more information, see [Consuming messages using long polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html#sqs-long-polling) in the *Developer Guide*.",
       }).check(Schema.isInt().annotate({ expected: "an integer" })),
     ),
-    RedriveAllowPolicy: Schema.optionalKey(ResourceInputAlternatives),
-    RedrivePolicy: Schema.optionalKey(ResourceInputAlternatives_1),
+    RedriveAllowPolicy: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({
+        description:
+          "The string that includes the parameters for the permissions for the dead-letter queue redrive permission and which source queues can specify dead-letter queues as a JSON object. The parameters are as follows:\n  +  ``redrivePermission``: The permission type that defines which source queues can specify the current queue as the dead-letter queue. Valid values are:\n  +  ``allowAll``: (Default) Any source queues in this AWS account in the same Region can specify this queue as the dead-letter queue.\n  +  ``denyAll``: No source queues can specify this queue as the dead-letter queue.\n  +  ``byQueue``: Only queues specified by the ``sourceQueueArns`` parameter can specify this queue as the dead-letter queue.\n  \n  +  ``sourceQueueArns``: The Amazon Resource Names (ARN)s of the source queues that can specify this queue as the dead-letter queue and redrive messages. You can specify this parameter only when the ``redrivePermission`` parameter is set to ``byQueue``. You can specify up to 10 source queue ARNs. To allow more than 10 source queues to specify dead-letter queues, set the ``redrivePermission`` parameter to ``allowAll``.",
+      }),
+    ),
+    RedrivePolicy: Schema.optionalKey(
+      Schema.Union([
+        Schema.Record(Schema.String, ResourceInputJsonSchema),
+        Schema.String,
+      ]).annotate({
+        description:
+          'The string that includes the parameters for the dead-letter queue functionality of the source queue as a JSON object. The parameters are as follows:\n  +  ``deadLetterTargetArn``: The Amazon Resource Name (ARN) of the dead-letter queue to which SQS moves messages after the value of ``maxReceiveCount`` is exceeded.\n  +  ``maxReceiveCount``: The number of times a message is received by a consumer of the source queue before being moved to the dead-letter queue. When the ``ReceiveCount`` for a message exceeds the ``maxReceiveCount`` for a queue, SQS moves the message to the dead-letter-queue.\n  \n  The dead-letter queue of a FIFO queue must also be a FIFO queue. Similarly, the dead-letter queue of a standard queue must also be a standard queue.\n   *JSON* \n  ``{ "deadLetterTargetArn" : String, "maxReceiveCount" : Integer }`` \n  *YAML* \n  ``deadLetterTargetArn : String`` \n  ``maxReceiveCount : Integer``',
+      }),
+    ),
     Tags: Schema.optionalKey(ResourceInputItems),
     VisibilityTimeout: Schema.optionalKey(
       Schema.Number.annotate({
@@ -206,17 +195,14 @@ export const AWSQueuePropsSchema = annotateResourceSchema(
   }),
   AWSQueueResourceSchema,
 );
-
 export interface AWSQueueOutputs {
   readonly QueueUrl?: string;
   readonly Arn?: string;
 }
-
 export const AWSQueueOutputsSchema = Schema.Struct({
   QueueUrl: Schema.optionalKey(Schema.String.annotate({ description: "" })),
   Arn: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export interface AWSQueueRequest {
   readonly ContentBasedDeduplication?: boolean;
   readonly DeduplicationScope?: string;
@@ -230,12 +216,19 @@ export interface AWSQueueRequest {
   readonly MessageRetentionPeriod?: number;
   readonly QueueName?: string;
   readonly ReceiveMessageWaitTimeSeconds?: number;
-  readonly RedriveAllowPolicy?: ResourceInputAlternatives;
-  readonly RedrivePolicy?: ResourceInputAlternatives_1;
+  readonly RedriveAllowPolicy?:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
+  readonly RedrivePolicy?:
+    | {
+        readonly [x: string]: Schema.Json;
+      }
+    | string;
   readonly Tags?: ResourceInputItems;
   readonly VisibilityTimeout?: number;
 }
-
 export const AWSQueueRequestSchema = Schema.Struct({
   ContentBasedDeduplication: Schema.optionalKey(
     Schema.Boolean.annotate({
@@ -309,8 +302,30 @@ export const AWSQueueRequestSchema = Schema.Struct({
         "Specifies the duration, in seconds, that the ReceiveMessage action call waits until a message is in the queue in order to include it in the response, rather than returning an empty response if a message isn't yet available. You can specify an integer from 1 to 20. Short polling is used as the default or when you specify 0 for this property. For more information, see [Consuming messages using long polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html#sqs-long-polling) in the *Developer Guide*.",
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
-  RedriveAllowPolicy: Schema.optionalKey(ResourceInputAlternatives),
-  RedrivePolicy: Schema.optionalKey(ResourceInputAlternatives_1),
+  RedriveAllowPolicy: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({
+      description:
+        "The string that includes the parameters for the permissions for the dead-letter queue redrive permission and which source queues can specify dead-letter queues as a JSON object. The parameters are as follows:\n  +  ``redrivePermission``: The permission type that defines which source queues can specify the current queue as the dead-letter queue. Valid values are:\n  +  ``allowAll``: (Default) Any source queues in this AWS account in the same Region can specify this queue as the dead-letter queue.\n  +  ``denyAll``: No source queues can specify this queue as the dead-letter queue.\n  +  ``byQueue``: Only queues specified by the ``sourceQueueArns`` parameter can specify this queue as the dead-letter queue.\n  \n  +  ``sourceQueueArns``: The Amazon Resource Names (ARN)s of the source queues that can specify this queue as the dead-letter queue and redrive messages. You can specify this parameter only when the ``redrivePermission`` parameter is set to ``byQueue``. You can specify up to 10 source queue ARNs. To allow more than 10 source queues to specify dead-letter queues, set the ``redrivePermission`` parameter to ``allowAll``.",
+    }),
+  ),
+  RedrivePolicy: Schema.optionalKey(
+    Schema.Union([
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ),
+      Schema.String,
+    ]).annotate({
+      description:
+        'The string that includes the parameters for the dead-letter queue functionality of the source queue as a JSON object. The parameters are as follows:\n  +  ``deadLetterTargetArn``: The Amazon Resource Name (ARN) of the dead-letter queue to which SQS moves messages after the value of ``maxReceiveCount`` is exceeded.\n  +  ``maxReceiveCount``: The number of times a message is received by a consumer of the source queue before being moved to the dead-letter queue. When the ``ReceiveCount`` for a message exceeds the ``maxReceiveCount`` for a queue, SQS moves the message to the dead-letter-queue.\n  \n  The dead-letter queue of a FIFO queue must also be a FIFO queue. Similarly, the dead-letter queue of a standard queue must also be a standard queue.\n   *JSON* \n  ``{ "deadLetterTargetArn" : String, "maxReceiveCount" : Integer }`` \n  *YAML* \n  ``deadLetterTargetArn : String`` \n  ``maxReceiveCount : Integer``',
+    }),
+  ),
   Tags: Schema.optionalKey(ResourceInputItems),
   VisibilityTimeout: Schema.optionalKey(
     Schema.Number.annotate({
@@ -319,7 +334,6 @@ export const AWSQueueRequestSchema = Schema.Struct({
     }).check(Schema.isInt().annotate({ expected: "an integer" })),
   ),
 });
-
 /**
  * The AWSQueueRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
@@ -334,13 +348,11 @@ export const AWSQueueRelationshipIssues = [
       "Choose one of the permitted source properties before using a resource reference",
   },
 ];
-
 export const AWSQueueResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("sqs"),
   resource: Schema.Literal("queue"),
 });
-
 /**
  * The AWSQueueResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -364,7 +376,6 @@ export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -379,7 +390,6 @@ export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -393,8 +403,18 @@ export class AWSQueueResource<Props = AWSQueueProps> extends ResourceEntity<{
     );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSQueueOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSQueueOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -410,10 +430,8 @@ export function createAWSQueueDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSQueue resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -423,25 +441,19 @@ export const AWSQueue = Effect.fn("AWSQueue")(function* (input: {
   props: AWSQueueProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSQueuePropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSQueueResourceTypeSchema, {
     propsSchema: AWSQueuePropsSchema,
     requestSchema: AWSQueueRequestSchema,
     outputsSchema: AWSQueueOutputsSchema,
     props,
   });
-
   const resource: AWSQueueResource = createAWSQueueDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

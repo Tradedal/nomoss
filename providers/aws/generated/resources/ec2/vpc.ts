@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
@@ -14,7 +17,6 @@ interface Tag {
   readonly Value: string;
   readonly Key: string;
 }
-
 const Tag = Schema.Struct({
   Value: Schema.String.annotate({ description: "The tag value." }),
   Key: Schema.String.annotate({ description: "The tag key." }),
@@ -23,7 +25,6 @@ const Tag = Schema.Struct({
     "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
   identifier: "Tag",
 });
-
 interface ResourceInputProperties {
   readonly InstanceTenancy?: string;
   readonly Ipv4NetmaskLength?: number;
@@ -33,7 +34,6 @@ interface ResourceInputProperties {
   readonly EnableDnsHostnames?: boolean;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
-
 const ResourceInputProperties = Schema.Struct({
   InstanceTenancy: Schema.optionalKey(
     Schema.String.annotate({
@@ -75,9 +75,7 @@ const ResourceInputProperties = Schema.Struct({
     Schema.Array(Tag).annotate({ description: "The tags for the VPC." }),
   ),
 });
-
 export type AWSVPCProps = ResourceInputProperties;
-
 export const AWSVPCResourceSchema = ResourceSchemaAnnotationSchema.make({
   provider: "aws",
   service: "ec2",
@@ -90,12 +88,10 @@ export const AWSVPCResourceSchema = ResourceSchemaAnnotationSchema.make({
   },
   primaryIdentifier: ["/properties/VpcId"],
 });
-
 export const AWSVPCPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSVPCResourceSchema,
 );
-
 export interface AWSVPCOutputs {
   readonly CidrBlockAssociations?: globalThis.ReadonlyArray<string>;
   readonly DefaultNetworkAcl?: string;
@@ -103,7 +99,6 @@ export interface AWSVPCOutputs {
   readonly Ipv6CidrBlocks?: globalThis.ReadonlyArray<string>;
   readonly VpcId?: string;
 }
-
 export const AWSVPCOutputsSchema = Schema.Struct({
   CidrBlockAssociations: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({ description: "" }),
@@ -119,24 +114,19 @@ export const AWSVPCOutputsSchema = Schema.Struct({
   ),
   VpcId: Schema.optionalKey(Schema.String.annotate({ description: "" })),
 });
-
 export type AWSVPCRequest = ResourceInputProperties;
-
 export const AWSVPCRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSVPCRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSVPCRelationshipIssues = [];
-
 export const AWSVPCResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("ec2"),
   resource: Schema.Literal("vpc"),
 });
-
 /**
  * The AWSVPCResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -160,7 +150,6 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -175,7 +164,6 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -190,7 +178,6 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -205,7 +192,6 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -220,7 +206,6 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -234,8 +219,18 @@ export class AWSVPCResource<Props = AWSVPCProps> extends ResourceEntity<{
     );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSVPCOutputsSchema.fields>(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSVPCOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -251,10 +246,8 @@ export function createAWSVPCDeclaration<Props>(
     props,
     binding,
   );
-
   return resource;
 }
-
 /**
  * The AWSVPC resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -264,25 +257,19 @@ export const AWSVPC = Effect.fn("AWSVPC")(function* (input: {
   props: AWSVPCProps;
 }) {
   const graph = yield* ResourceGraphBuilder;
-
   const key: ResourceKey = { logicalId: input.logicalId };
-
   const declaration = yield* graph.resource(key);
-
   const props = yield* Schema.decodeEffect(AWSVPCPropsSchema)(input.props);
-
   yield* declaration.registerEntity(AWSVPCResourceTypeSchema, {
     propsSchema: AWSVPCPropsSchema,
     requestSchema: AWSVPCRequestSchema,
     outputsSchema: AWSVPCOutputsSchema,
     props,
   });
-
   const resource: AWSVPCResource = createAWSVPCDeclaration(
     key,
     props,
     declaration.outputs,
   );
-
   return resource;
 });

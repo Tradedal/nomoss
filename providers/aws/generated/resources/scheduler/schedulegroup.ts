@@ -1,20 +1,31 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
 import { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 
+const resourcePattern_1 = Schema.isPattern(
+  new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
+);
+const resourcePattern_2 = Schema.isPattern(
+  new globalThis.RegExp(
+    "^arn:aws[a-z-]*:scheduler:[a-z0-9\\-]+:\\d{12}:schedule-group\\/[0-9a-zA-Z-_.]+$",
+    "u",
+  ),
+);
 interface Tag {
   readonly Key: string;
   readonly Value: string;
 }
-
 const Tag = Schema.Struct({
   Key: Schema.String.annotate({ description: "Key for the tag" })
     .check(
@@ -42,12 +53,10 @@ const Tag = Schema.Struct({
   description: "Tag to associate with the resource.",
   identifier: "Tag",
 });
-
 interface ResourceInputProperties {
   readonly Name?: string;
   readonly Tags?: globalThis.ReadonlyArray<Tag>;
 }
-
 const ResourceInputProperties = Schema.Struct({
   Name: Schema.optionalKey(
     Schema.String.check(
@@ -61,9 +70,7 @@ const ResourceInputProperties = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
         }),
       ),
@@ -85,16 +92,12 @@ const ResourceInputProperties = Schema.Struct({
       ),
   ),
 });
-
 type ScheduleGroupState = "ACTIVE" | "DELETING";
-
 const ScheduleGroupState = Schema.Literals(["ACTIVE", "DELETING"]).annotate({
   description: "Specifies the state of the schedule group.",
   identifier: "ScheduleGroupState",
 });
-
 export type AWSScheduleGroupProps = ResourceInputProperties;
-
 export const AWSScheduleGroupResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -108,12 +111,10 @@ export const AWSScheduleGroupResourceSchema =
     },
     primaryIdentifier: ["/properties/Name"],
   });
-
 export const AWSScheduleGroupPropsSchema = annotateResourceSchema(
   ResourceInputProperties,
   AWSScheduleGroupResourceSchema,
 );
-
 export interface AWSScheduleGroupOutputs {
   readonly Arn?: string;
   readonly CreationDate?: string;
@@ -121,7 +122,6 @@ export interface AWSScheduleGroupOutputs {
   readonly State?: ScheduleGroupState;
   readonly Name?: string;
 }
-
 export const AWSScheduleGroupOutputsSchema = Schema.Struct({
   Arn: Schema.optionalKey(
     Schema.String.annotate({
@@ -138,12 +138,7 @@ export const AWSScheduleGroupOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp(
-            "^arn:aws[a-z-]*:scheduler:[a-z0-9\\-]+:\\d{12}:schedule-group\\/[0-9a-zA-Z-_.]+$",
-            "u",
-          ),
-        ).annotate({
+        resourcePattern_2.annotate({
           expected:
             "a string matching the RegExp ^arn:aws[a-z-]*:scheduler:[a-z0-9\\-]+:\\d{12}:schedule-group\\/[0-9a-zA-Z-_.]+$",
         }),
@@ -174,32 +169,25 @@ export const AWSScheduleGroupOutputsSchema = Schema.Struct({
         }),
       )
       .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^[0-9a-zA-Z-_.]+$", "u"),
-        ).annotate({
+        resourcePattern_1.annotate({
           expected: "a string matching the RegExp ^[0-9a-zA-Z-_.]+$",
         }),
       ),
   ),
 });
-
 export type AWSScheduleGroupRequest = ResourceInputProperties;
-
 export const AWSScheduleGroupRequestSchema = ResourceInputProperties;
-
 /**
  * The AWSScheduleGroupRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSScheduleGroupRelationshipIssues = [];
-
 export const AWSScheduleGroupResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("scheduler"),
   resource: Schema.Literal("schedulegroup"),
 });
-
 /**
  * The AWSScheduleGroupResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -225,7 +213,6 @@ export class AWSScheduleGroupResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -240,7 +227,6 @@ export class AWSScheduleGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -255,7 +241,6 @@ export class AWSScheduleGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -272,7 +257,6 @@ export class AWSScheduleGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -287,7 +271,6 @@ export class AWSScheduleGroupResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -302,8 +285,20 @@ export class AWSScheduleGroupResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<Name extends keyof typeof AWSScheduleGroupOutputsSchema.fields>(
+    name: Name,
+  ) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSScheduleGroupOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -316,10 +311,8 @@ export function createAWSScheduleGroupDeclaration<Props>(
 ): AWSScheduleGroupResource<Props> {
   const resource: AWSScheduleGroupResource<Props> =
     new AWSScheduleGroupResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSScheduleGroup resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -327,25 +320,19 @@ export function createAWSScheduleGroupDeclaration<Props>(
 export const AWSScheduleGroup = Effect.fn("AWSScheduleGroup")(
   function* (input: { logicalId: string; props: AWSScheduleGroupProps }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(AWSScheduleGroupPropsSchema)(
       input.props,
     );
-
     yield* declaration.registerEntity(AWSScheduleGroupResourceTypeSchema, {
       propsSchema: AWSScheduleGroupPropsSchema,
       requestSchema: AWSScheduleGroupRequestSchema,
       outputsSchema: AWSScheduleGroupOutputsSchema,
       props,
     });
-
     const resource: AWSScheduleGroupResource =
       createAWSScheduleGroupDeclaration(key, props, declaration.outputs);
-
     return resource;
   },
 );

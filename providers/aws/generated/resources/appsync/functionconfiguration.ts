@@ -1,11 +1,14 @@
 // Generated from the CloudFormation Registry resource schema. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// Generated from the CloudFormation Registry resource schema. Do not edit.
+// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
 import { Effect, Schema } from "effect";
 import {
   annotateResourceSchema,
   ResourceEntity,
   ResourceGraphBuilder,
   type ResourceKey,
+  ResourceOutput,
   ResourceReferenceSchema,
   ResourceSchemaAnnotationSchema,
 } from "nomoss/core";
@@ -15,7 +18,6 @@ interface AppSyncRuntime {
   readonly Name: string;
   readonly RuntimeVersion: string;
 }
-
 const AppSyncRuntime = Schema.Struct({
   Name: Schema.String.annotate({
     description:
@@ -30,11 +32,9 @@ const AppSyncRuntime = Schema.Struct({
     "Describes a runtime used by an AWS AppSync pipeline resolver or AWS AppSync function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified.",
   identifier: "AppSyncRuntime",
 });
-
 interface LambdaConflictHandlerConfig {
   readonly LambdaConflictHandlerArn?: string;
 }
-
 const LambdaConflictHandlerConfig = Schema.Struct({
   LambdaConflictHandlerArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -47,13 +47,11 @@ const LambdaConflictHandlerConfig = Schema.Struct({
     "The LambdaConflictHandlerConfig when configuring LAMBDA as the Conflict Handler.",
   identifier: "LambdaConflictHandlerConfig",
 });
-
 interface SyncConfig {
   readonly ConflictDetection: string;
   readonly ConflictHandler?: string;
   readonly LambdaConflictHandlerConfig?: LambdaConflictHandlerConfig;
 }
-
 const SyncConfig = Schema.Struct({
   ConflictDetection: Schema.String.annotate({
     description: "The Conflict Detection strategy to use.",
@@ -70,7 +68,6 @@ const SyncConfig = Schema.Struct({
     "Describes a Sync configuration for a resolver. Specifies which Conflict Detection strategy and Resolution strategy to use when the resolver is invoked.",
   identifier: "SyncConfig",
 });
-
 export interface AWSFunctionConfigurationProps {
   readonly ApiId:
     | ResourceEntity<{
@@ -99,7 +96,6 @@ export interface AWSFunctionConfigurationProps {
   readonly Runtime?: AppSyncRuntime;
   readonly SyncConfig?: SyncConfig;
 }
-
 export const AWSFunctionConfigurationResourceSchema =
   ResourceSchemaAnnotationSchema.make({
     provider: "aws",
@@ -113,7 +109,6 @@ export const AWSFunctionConfigurationResourceSchema =
     },
     primaryIdentifier: ["/properties/FunctionArn"],
   });
-
 export const AWSFunctionConfigurationPropsSchema = annotateResourceSchema(
   Schema.Struct({
     ApiId: Schema.Union([
@@ -218,12 +213,10 @@ export const AWSFunctionConfigurationPropsSchema = annotateResourceSchema(
   }),
   AWSFunctionConfigurationResourceSchema,
 );
-
 export interface AWSFunctionConfigurationOutputs {
   readonly FunctionArn?: string;
   readonly FunctionId?: string;
 }
-
 export const AWSFunctionConfigurationOutputsSchema = Schema.Struct({
   FunctionArn: Schema.optionalKey(
     Schema.String.annotate({
@@ -237,7 +230,6 @@ export const AWSFunctionConfigurationOutputsSchema = Schema.Struct({
     }),
   ),
 });
-
 export interface AWSFunctionConfigurationRequest {
   readonly ApiId: string;
   readonly Code?: string;
@@ -254,7 +246,6 @@ export interface AWSFunctionConfigurationRequest {
   readonly Runtime?: AppSyncRuntime;
   readonly SyncConfig?: SyncConfig;
 }
-
 export const AWSFunctionConfigurationRequestSchema = Schema.Struct({
   ApiId: Schema.String.annotate({
     description:
@@ -316,20 +307,17 @@ export const AWSFunctionConfigurationRequestSchema = Schema.Struct({
   Runtime: Schema.optionalKey(AppSyncRuntime),
   SyncConfig: Schema.optionalKey(SyncConfig),
 });
-
 /**
  * The AWSFunctionConfigurationRelationshipIssues array lists inputs that can use several outputs
  * from one source type. Each input retains its provider value until a reviewed
  * mapping chooses an output.
  */
 export const AWSFunctionConfigurationRelationshipIssues = [];
-
 export const AWSFunctionConfigurationResourceTypeSchema = Schema.Struct({
   provider: Schema.Literal("aws"),
   service: Schema.Literal("appsync"),
   resource: Schema.Literal("functionconfiguration"),
 });
-
 /**
  * The AWSFunctionConfigurationResource class retains its owning stack across declarations.
  * Applied output properties are ordinary values maintained by the lifecycle.
@@ -355,7 +343,6 @@ export class AWSFunctionConfigurationResource<
       },
     });
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -372,7 +359,6 @@ export class AWSFunctionConfigurationResource<
       );
     return value;
   }
-
   /**
    * Successful lifecycle writes update this value for declarations owned by the stack.
    * Reading an unavailable value throws ResourceOutputResolutionMissing.
@@ -389,8 +375,20 @@ export class AWSFunctionConfigurationResource<
       );
     return value;
   }
+  /**
+   * Pass this reference as a dependent resource input during declaration. Apply reads the selected field from the current instance, including after replacement.
+   * @see refs/effect/packages/effect/src/SchemaAST.ts (toType)
+   */
+  output<
+    Name extends keyof typeof AWSFunctionConfigurationOutputsSchema.fields,
+  >(name: Name) {
+    return new ResourceOutput(
+      this.key,
+      name,
+      Schema.toType(AWSFunctionConfigurationOutputsSchema.fields[name]),
+    );
+  }
 }
-
 /**
  * Callers must validate properties before constructing the declaration.
  * Compatible resources can depend on it before apply supplies provider values.
@@ -403,10 +401,8 @@ export function createAWSFunctionConfigurationDeclaration<Props>(
 ): AWSFunctionConfigurationResource<Props> {
   const resource: AWSFunctionConfigurationResource<Props> =
     new AWSFunctionConfigurationResource<Props>(key, props, binding);
-
   return resource;
 }
-
 /**
  * The AWSFunctionConfiguration resource factory registers a validated declaration in the
  * stack graph. Its outputs become available after apply saves the resource.
@@ -417,15 +413,11 @@ export const AWSFunctionConfiguration = Effect.fn("AWSFunctionConfiguration")(
     props: AWSFunctionConfigurationProps;
   }) {
     const graph = yield* ResourceGraphBuilder;
-
     const key: ResourceKey = { logicalId: input.logicalId };
-
     const declaration = yield* graph.resource(key);
-
     const props = yield* Schema.decodeEffect(
       AWSFunctionConfigurationPropsSchema,
     )(input.props);
-
     yield* declaration.registerEntity(
       AWSFunctionConfigurationResourceTypeSchema,
       {
@@ -435,14 +427,12 @@ export const AWSFunctionConfiguration = Effect.fn("AWSFunctionConfiguration")(
         props,
       },
     );
-
     const resource: AWSFunctionConfigurationResource =
       createAWSFunctionConfigurationDeclaration(
         key,
         props,
         declaration.outputs,
       );
-
     return resource;
   },
 );
