@@ -581,7 +581,7 @@ new JsonFile(project, "tsconfig.json", {
               options: { barrelImportPackages: [] },
             },
             {
-              include: ["providers/aws/sdk/client-core/awsXmlDocument.ts"],
+              include: ["providers/aws/sdk/client-core/awsXmlReader.ts"],
               options: {
                 barrelImportPackages: [],
                 allowedExperimentalApis: [
