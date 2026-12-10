@@ -2,6 +2,7 @@ import { assert, layer } from "@effect/vitest";
 import {
   AWSBucketOutputsSchema as BucketOutputsSchema,
   AWSBucketPropsSchema as BucketPropsSchema,
+  AWSBucketRequestSchema as BucketRequestSchema,
 } from "@nomoss/aws/resources/s3/bucket";
 import {
   AWSQueueOutputsSchema as QueueOutputsSchema,
@@ -37,6 +38,7 @@ layer(resourceOutputResolverLayer, {
         const bucket = yield* model.nodeFromResource({
           key: { logicalId: "TaggedBucket" },
           propsSchema: BucketPropsSchema,
+          requestSchema: BucketRequestSchema,
           outputsSchema: BucketOutputsSchema,
           props: { Tags: [{ Key: "queue", Value: "pending" }] },
           outputs: {},

@@ -8,6 +8,7 @@ import {
   Layer,
   Match,
   Option,
+  Predicate,
   Record as Rec,
   Schema,
 } from "effect";
@@ -24,6 +25,11 @@ import {
   resourceModelLayer,
 } from "./model.js";
 import type { ResourceDependency } from "./resourceGraphStore.js";
+
+const sameDependencyEdge = Schema.toEquivalence(DependencyEdgeSchema);
+
+/** Array indices accept `0` and `12`; `01` can only be an object key. */
+const arrayIndex = /^(?:0|[1-9]\d*)$/;
 
 /**
  * ResourceOutputPropertyPathInvalid identifies a dependency whose target input
@@ -113,6 +119,10 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
           source.outputs,
         );
 
+        // ResourceModel has checked the output schema. Check only the
+        // current container while following the selected path.
+        // See refs/effect/packages/effect/src/Array.ts (isArray) and
+        // refs/effect/packages/effect/src/Predicate.ts (isObject).
         const value: Schema.Json = yield* Effect.reduce(
           reference.mapping.outputs,
           () => reference.mapping.value,
@@ -123,15 +133,16 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
                 () => outputs,
                 (current, segment) =>
                   Match.value(current).pipe(
-                    Match.when(Schema.is(Schema.Array(Schema.Json)), (values) =>
-                      Option.fromNullishOr(
-                        segment.match(/^(?:0|[1-9]\d*)$/),
+                    Match.when(Arr.isArray<Schema.Json>, (values) =>
+                      Option.liftPredicate(segment, (key) =>
+                        arrayIndex.test(key),
                       ).pipe(
                         Option.flatMap(() => Arr.get(values, Number(segment))),
                       ),
                     ),
                     Match.when(
-                      Schema.is(Schema.Record(Schema.String, Schema.Json)),
+                      (value): value is Schema.JsonObject =>
+                        Predicate.isObject(value),
                       (values) => Rec.get<string, Schema.Json>(values, segment),
                     ),
                     Match.orElse(() => Option.none<Schema.Json>()),
@@ -236,14 +247,15 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
             Arr.appendAll(
               Arr.filter(
                 dependencies,
-                (dependency) =>
-                  dependency.target.logicalId === node.key.logicalId,
+                ({ target, edge }) =>
+                  target.logicalId === node.key.logicalId &&
+                  edge.kind !== "prerequisite",
               ),
               savedRelationships,
             ),
             (left: ResourceDependency, right: ResourceDependency) =>
               left.source.logicalId === right.source.logicalId &&
-              Schema.toEquivalence(DependencyEdgeSchema)(left.edge, right.edge),
+              sameDependencyEdge(left.edge, right.edge),
           );
 
           const sensitivePropertyPaths = Arr.flatMap(
@@ -341,12 +353,7 @@ export class ResourceOutputResolver extends Context.Service<ResourceOutputResolv
             .validateResourceRequest(resolvedNode)
             .pipe(
               Effect.when(
-                Effect.succeed(
-                  Arr.some(
-                    incoming,
-                    (dependency) => dependency.edge.kind === "relationship",
-                  ),
-                ),
+                Effect.succeed(Arr.isReadonlyArrayNonEmpty(incoming)),
               ),
             );
 
