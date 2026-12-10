@@ -34,6 +34,8 @@ Declare a service with `Context.Service` and acquire its dependencies through th
 
 Compose the graph at the application entry point. Use `Layer.provide` to satisfy a dependency and `Layer.provideMerge` when the resulting Layer must also expose that dependency to another consumer. Name reusable Layers for what they supply and reuse the same Layer values within the owning scope. Declaration and execution need the same `ResourceModel` instance: it holds the output schemas execution uses to validate provider results. A second model without those registrations fails with `ResourceOutputSchemaMissing`. [Effect Layer composition](../../refs/effect/packages/effect/src/Layer.ts)
 
+When two clients in a runtime use different credentials, request settings, or HTTP transports, construct separate Layers for the services that capture those dependencies. Reuse the existing Layers for services whose inputs are the same. A fresh memoization map around the whole client also rebuilds its caches and protocol services. Check the shared service's initialization spans with both clients in one runtime to verify the intended sharing. [Effect memoization](../../refs/effect/packages/effect/src/Layer.ts)
+
 When the compiler reports a type mismatch, correct the operation that produces the value or the Layer composition that supplies its services. A manual type alias, cast, caller annotation, or handwritten Layer requirement changes the declared type while the absent service remains unresolved, so it is prohibited as a fix.
 
 If an export exposes implementation types that TypeScript cannot name, reduce its returned value to the required public capability and give that value a named domain type, as in the result example above. The Effect.gen body can still determine failures and required services from its calls, so callers receive those types along with the named result. A handwritten Effect.Effect or Layer.Layer annotation would require another description of the operation's failures and service requirements. Those annotations, universal return types for Effect.gen operations, and replacement iterator contracts are prohibited because their handwritten types can diverge from the composed operation.
@@ -50,11 +52,11 @@ Stop the active stream before its replacement starts. Give each stream its own s
 
 ### Regenerate Effect Layer diagrams
 
-From the repository root, run the [diagram generator](../../tools/generateEffectLayerDiagrams.ts) after changing the dependencies of a documented service. For each view, the generator starts at a service used by the application and reads its constructor's inferred Effect requirements through the TypeScript checker. The view selects the services to explain and gives each one a short label. The requirements determine the arrows. Effect's `Graph.toMermaid` writes the graph between the diagram markers, and Mermaid lays it out when the document renders.
+From the repository root, run the [diagram generator](../../tools/docs/generateEffectLayerDiagrams.ts) after changing the dependencies of a documented service. For each view, the generator starts at a service used by the application and reads its constructor's inferred Effect requirements through the TypeScript checker. An arrow points from a service to one it requires. The generator fails if a service named in the view is no longer reachable. It replaces the Mermaid diagram between the document's markers.
 
 ```sh
-yarn exec tsx tools/generateEffectLayerDiagrams.ts
-yarn exec tsx tools/generateEffectLayerDiagrams.ts --check
+yarn exec tsx tools/docs/generateEffectLayerDiagrams.ts
+yarn exec tsx tools/docs/generateEffectLayerDiagrams.ts --check
 ```
 
 Use `--check` to verify that the diagrams match the current service dependencies. It exits with an error if a diagram needs regeneration and leaves the files unchanged.
