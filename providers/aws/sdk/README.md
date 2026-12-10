@@ -12,12 +12,32 @@ The S3 client uploads and downloads objects. Applications that need parallel mul
 
 See [SDK feature support](https://github.com/Tradedal/nomoss/blob/dev/docs/application/aws-sdk-feature-support.md) for credentials, protocols, and transfer limits. [AWS operation coverage](https://github.com/Tradedal/nomoss/blob/dev/docs/application/aws-resource-coverage.md#foundational-sdk-inventory) describes what each client supports and which calls passed in AWS.
 
+## Operation tracing
+
+Generated clients run through Nomoss's Effect services directly. When the application provides an Effect tracer, an AWS operation appears under the span that called it. The trace shows which attempt failed, how long the retry waited, and where time went between request preparation and response decoding. Credential resolution, signing, and HTTP use the same Effect trace. The client makes those calls directly, so tracing needs no separate AWS SDK instrumentation.
+
+For a streaming read such as `GetObject`, keep the call and body consumption in the same Effect scope. Put the parent span around both if you need to time the transfer through the last byte. The [tracing guide](https://github.com/Tradedal/nomoss/blob/dev/docs/application/tracing.md) explains how to export those spans to an OTLP collector.
+
+## Bundle size and startup
+
+The [SDK performance comparison](https://github.com/Tradedal/nomoss/tree/dev/tests/aws/performance) shows minified Node.js bundle sizes and live AWS request timings for Nomoss and AWS SDK v3. The report reads the measurements from the latest benchmark runs.
+
+Use Effect's public module imports, such as `effect/Effect` and `effect/Schema`, when building a standalone client. With esbuild, selecting a namespace from the `effect` package root can keep its unused exports in the bundle. The SDK and the benchmark applications use the module imports so the bundler can keep only the functions they call.
+
+For Node deployments that bundle the default credential provider, use ESM output with code splitting. Nomoss selects the credential source before loading its provider. Keep the files reachable from the application entry, including dynamically imported providers, to preserve automatic discovery. A single-file build includes all providers in one file. A workload that receives all its signing keys and request settings in environment variables can instead use `awsClientNodeLayerFromEnvironment` from `@nomoss/aws/node-http`.
+
+## Browser support
+
+For a browser application, provide `AwsClientConfig` from `@nomoss/aws` with temporary credentials and use Effect's `FetchHttpClient.layer`. The S3 `HeadObject` integration test builds that configuration for a browser and checks that the client returns metadata for a signed request. Configure the bucket's CORS rules for the application's origin.
+
+The SDK uses the same CRC32 calculation in both runtimes.
+
 ## Install
 
 Use Node.js 24 or later. The SDK includes JavaScript and TypeScript declarations.
 
 ```sh
-npm install @nomoss/aws effect@4.1.7
+npm install @nomoss/aws effect@4.2.1
 ```
 
 ## Configure
@@ -35,7 +55,7 @@ Save this as `whoami.mts`. The example provides `awsClientLayerLive` to supply t
 ```ts
 import { awsClientLayerLive } from "@nomoss/aws/credentials";
 import { makeSTSClient } from "@nomoss/aws/sts";
-import { Effect } from "effect";
+import * as Effect from "effect/Effect";
 
 export const whoami = Effect.gen(function* () {
   const sts = yield* makeSTSClient;
@@ -50,7 +70,7 @@ export const whoami = Effect.gen(function* () {
 Save this as `run-whoami.mts` beside `whoami.mts`. The script prints the ARN on success. On failure it prints the error and exits with status 1.
 
 ```ts
-import { Effect } from "effect";
+import * as Effect from "effect/Effect";
 import { whoami } from "./whoami.mts";
 
 try {
@@ -67,15 +87,27 @@ AWS_PROFILE=my-profile AWS_REGION=us-east-1 node run-whoami.mts
 
 ## Service imports
 
+`@nomoss/aws/s3` exports factories for individual operations. For example, `yield* makeHeadObject()` obtains a callable that reads an object's metadata using the current AWS client settings. Keep that callable for subsequent requests. Use `makeS3Client` when you need the full client, including paginators.
+
+When you only need to check which AWS identity is signing requests, import `makeGetCallerIdentity` from `@nomoss/aws/sts`. Bind it once with `yield* makeGetCallerIdentity()` and call the result with `{}` to read the account, ARN, and user ID.
+
 `@nomoss/aws/sqs` exports `makeSQSClient` and the types for its queue operations. Import other service clients from their own paths in the same package. Provide `awsClientLayerLive` once to share AWS configuration across the clients in one Effect program.
 
 Import the default credentials Layer from `@nomoss/aws/credentials`. For custom AWS settings or a custom credential provider, use `@nomoss/aws/config`. Shared types such as ARNs and service errors come from `@nomoss/aws/model`.
+
+The default Node layer uses HTTP/1 for calls such as S3, Lambda, and STS. If your program calls Kinesis `SubscribeToShard`, provide `awsClientNodeHttp2Layer` from `@nomoss/aws/node-http2` in place of `awsClientLayerLive`. The HTTP/2 layer also serves HTTP/1 operations, so the program can share one client and credential session. Both layers support shared profiles and IAM Identity Center.
+
+When a Node workload receives its region and credentials through `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`, provide `awsClientNodeLayerFromEnvironment` from `@nomoss/aws/node-http`. It also reads `AWS_SESSION_TOKEN` for temporary credentials. Use the default credentials layer when the workload needs profile discovery or metadata credentials.
+
+If the application already obtains signing credentials, pass its provider Layer to `awsClientNodeLayerWithCredentialProvider` from `@nomoss/aws/node-http`. The provider supplies the current session whenever the client signs a request. Request settings still come from the environment, and the bundle only needs the provider code the application imports.
 
 The [AWS client generation guide](https://github.com/Tradedal/nomoss/blob/dev/docs/application/generation-architecture.md#api-clients) explains how Smithy models define the client schemas and operation bindings.
 
 ## Services behind an AWS call
 
 Service clients call [AwsClient](https://github.com/Tradedal/nomoss/blob/dev/providers/aws/sdk/client-core/awsClient.ts) to encode requests and decode results according to the operation model. The transport resolves the service URL and signs each attempt. The retry policy uses the decoded AWS error to decide whether to send the request again.
+
+Query operations supply their form and XML codecs, and REST XML operations supply an error reader that matches the service's modeled envelope. A client that imports only JSON operations and uses environment credentials can omit the XML parser. The default credential layer still uses AWS Query for STS role exchange.
 
 <!-- BEGIN GENERATED EFFECT LAYER DIAGRAM -->
 
@@ -86,25 +118,20 @@ config:
 ---
 flowchart LR
   0("AwsClient<br/>Run generated operations")
-  1["AwsQueryCodec<br/>Encode and decode AWS Query"]
-  2["AwsHttpTransport<br/>Route requests and run attempts"]
-  3["AwsRequestSigner<br/>Sign requests with SigV4"]
-  4["AwsClientConfig<br/>Resolve settings and credentials"]
-  5["AwsCredentialProvider<br/>Supply credentials for signing"]
-  6["HttpClient<br/>Send HTTP requests"]
-  7["AwsResponseDecoder<br/>Decode AWS errors"]
-  8["AwsRetryPolicy<br/>Decide when to retry"]
-  9["AwsEventStream<br/>Read AWS event frames"]
+  1["AwsHttpTransport<br/>Route requests and run attempts"]
+  2["AwsRequestSigner<br/>Sign requests with SigV4"]
+  3["AwsClientConfig<br/>Resolve settings and credentials"]
+  4["AwsCredentialProvider<br/>Supply credentials for signing"]
+  5["HttpClient<br/>Send HTTP requests"]
+  6["AwsResponseDecoder<br/>Decode AWS errors"]
+  7["AwsRetryPolicy<br/>Decide when to retry"]
+  1 --> 2
+  3 --> 4
+  1 --> 3
+  1 --> 5
+  1 --> 6
+  1 --> 7
   0 --> 1
-  2 --> 3
-  4 --> 5
-  2 --> 4
-  2 --> 6
-  2 --> 7
-  2 --> 8
-  0 --> 2
-  9 --> 7
-  0 --> 9
 ```
 
 <!-- END GENERATED EFFECT LAYER DIAGRAM -->

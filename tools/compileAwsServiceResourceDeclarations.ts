@@ -24,6 +24,10 @@ import { resourceCatalogServicesLayer } from "./codegen/resourceCatalogLayers.js
 import { resourceDeclarationsLayer } from "./codegen/resourceDeclarations.js";
 import { jsonExpression } from "./codegen/typeScriptJson.js";
 import {
+  TypeScriptModulePublisher,
+  typeScriptModulePublisherLayer,
+} from "./codegen/typeScriptModulePublisher.js";
+import {
   access,
   call,
   constant,
@@ -32,10 +36,6 @@ import {
   print,
   property,
 } from "./codegen/typeScriptNodes.js";
-import {
-  TypeScriptModulePublisher,
-  typeScriptModulePublisherLayer,
-} from "./typeScriptModulePublisher.js";
 
 const factory = ts.factory;
 

@@ -5,59 +5,99 @@ import {
   AwsRegion,
 } from "@nomoss/aws/config";
 import { AwsArn, AwsRegionName } from "@nomoss/aws/model";
-import { makeSTSClient } from "@nomoss/aws/sts";
-import type { AssumeRoleRequest } from "@nomoss/aws/sts/schemas";
-import { Clock, Effect, Exit, Layer, Option, Schema } from "effect";
-import { FetchHttpClient } from "effect/http";
+import { makeAssumeRole } from "@nomoss/aws/sts";
+import { AssumeRoleRequest } from "@nomoss/aws/sts/schemas";
+import * as Context from "effect/Context";
+import {
+  fn,
+  fnUntraced,
+  gen,
+  mapError,
+  provideService,
+  withTracerEnabled,
+} from "effect/Effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import { effect as effectLayer, provide as provideLayer } from "effect/Layer";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 import {
   AwsSessionCredentials,
-  credentialSessionTtl,
+  cacheCredentialSession,
 } from "../client-core/awsCredentialSession.js";
 import { awsCredentialExchangeClientLayer } from "./awsCredentialExchange.js";
 
-export { AwsSessionCredentials as AwsStsCredentials };
+export { awsCredentialExchangeRegion } from "./awsCredentialExchange.js";
 
 /**
- * The makeAwsAssumeRole effect supplies the same STS exchange to profile
- * resolution and to applications that select a role in code. Each call
- * supplies the source provider used to sign the exchange, including retries.
+ * Shared profiles encode duration as text. Validate it and the remaining STS
+ * request fields before acquiring source credentials for the exchange.
+ *
+ * @see ../../../../refs/aws-api-models/models/sts/service/2011-06-15/sts-2011-06-15.json (AssumeRoleRequest)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (mapFields and decodeTo)
+ */
+export const awsProfileRoleRequest = AssumeRoleRequest.mapFields((fields) => ({
+  RoleArn: AwsArn,
+  RoleSessionName: fields.RoleSessionName,
+  ExternalId: fields.ExternalId,
+  DurationSeconds: Schema.optionalKey(
+    Schema.FiniteFromString.pipe(
+      Schema.decodeTo(fields.DurationSeconds.schema.check(Schema.isInt())),
+    ),
+  ),
+}));
+
+/**
+ * Each exchange uses the source credentials supplied by its caller.
+ * An enclosing role can therefore sign with the session issued for its
+ * source role.
  *
  * @see ../../../../refs/aws-api-models/models/sts/service/2011-06-15/sts-2011-06-15.json (AssumeRole)
  * @see ../../../../refs/effect/packages/effect/src/Effect.ts (provideService)
  */
-export const makeAwsAssumeRole = Effect.gen(function* () {
-  const sts = yield* makeSTSClient;
+const makeAwsAssumeRole = gen(function* () {
+  const call = yield* makeAssumeRole();
 
-  return Effect.fnUntraced(
+  const assumeRole = fnUntraced(
     function* (
       _region: AwsRegionName,
       request: AssumeRoleRequest & { readonly RoleArn: AwsArn },
       _source: AwsCredentialProvider["Service"],
     ) {
-      const response = yield* sts.assumeRole(request);
+      const response = yield* call(request);
 
-      return yield* Schema.decodeUnknownEffect(AwsSessionCredentials)(
-        response.Credentials,
-      );
+      const credentials: AwsCredentials = yield* Schema.decodeUnknownEffect(
+        AwsSessionCredentials,
+      )(response.Credentials);
+
+      return credentials;
     },
     (effect, region, _request, source) =>
       effect.pipe(
-        Effect.provideService(AwsRegion, Option.some(region)),
-        Effect.provideService(AwsCredentialProvider, source),
-        Effect.provideService(FetchHttpClient.RequestInit, {
+        provideService(AwsRegion, Option.some(region)),
+        provideService(AwsCredentialProvider, source),
+        provideService(FetchHttpClient.RequestInit, {
           redirect: "error",
         }),
-        Effect.withTracerEnabled(false),
+        withTracerEnabled(false),
       ),
   );
+
+  return { assumeRole };
 });
 
+export class AwsAssumeRole extends Context.Service<AwsAssumeRole>()(
+  "@nomoss/aws/sdk/credentials/awsAssumeRole",
+  { make: makeAwsAssumeRole },
+) {
+  static readonly layer = effectLayer(AwsAssumeRole, AwsAssumeRole.make).pipe(
+    provideLayer(awsCredentialExchangeClientLayer),
+  );
+}
+
 /**
- * The awsAssumeRoleCredentialsLayer Layer lets an application sign AWS
- * requests as the role selected in its STS request. Supply an
- * AwsCredentialProvider for the source principal. STS uses that principal
- * for each exchange, including renewals. Callers sharing this Layer share
- * the resulting session.
+ * Supply the source principal through AwsCredentialProvider. STS uses those
+ * credentials for exchanges and renewals. Callers sharing the Layer can
+ * sign with the same role session.
  *
  * @see ../../../../refs/aws-sdk-js-v3/packages/credential-providers/README.md (fromTemporaryCredentials)
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (effect)
@@ -65,12 +105,12 @@ export const makeAwsAssumeRole = Effect.gen(function* () {
  */
 export const awsAssumeRoleCredentialsLayer = (
   region: string,
-  request: AssumeRoleRequest,
+  request: typeof AssumeRoleRequest.Type,
 ) =>
-  Layer.effect(
+  effectLayer(
     AwsCredentialProvider,
-    Effect.gen(function* () {
-      const assumeRole = yield* makeAwsAssumeRole;
+    gen(function* () {
+      const { assumeRole } = yield* AwsAssumeRole;
       const source = yield* AwsCredentialProvider;
 
       const configuredRegion =
@@ -79,35 +119,8 @@ export const awsAssumeRoleCredentialsLayer = (
         request.RoleArn,
       );
 
-      /**
-       * The acquireSession operation accepts only a current STS session.
-       * It calculates how long requests can reuse it before another exchange.
-       */
-      const acquireSession = Effect.fnUntraced(function* () {
-        const credentials: AwsCredentials = yield* assumeRole(
-          configuredRegion,
-          { ...request, RoleArn },
-          source,
-        );
-
-        const now = yield* Clock.currentTimeMillis;
-        const ttl = credentialSessionTtl(credentials, now);
-
-        return yield* Effect.succeed({ credentials, ttl }).pipe(
-          Effect.filterOrFail(
-            ({ ttl }) => ttl > 0,
-            () =>
-              new AwsClientConfigurationError({
-                message: "AWS STS returned an expired session.",
-              }),
-          ),
-        );
-      });
-
-      const session = yield* acquireSession().pipe(
-        Effect.cachedWithTTL(
-          Exit.match({ onSuccess: ({ ttl }) => ttl, onFailure: () => 0 }),
-        ),
+      const session = yield* cacheCredentialSession(
+        assumeRole(configuredRegion, { ...request, RoleArn }, source),
       );
 
       /**
@@ -115,9 +128,9 @@ export const awsAssumeRoleCredentialsLayer = (
        * the requested role. It shares renewal with other callers and
        * reports an exchange failure without exposing STS input or output.
        */
-      const resolveCredentials = Effect.fn("AwsAssumeRole.resolveCredentials")(
-        () => session.pipe(Effect.map(({ credentials }) => credentials)),
-        Effect.mapError(
+      const resolveCredentials = fn("AwsAssumeRole.resolveCredentials")(
+        () => session,
+        mapError(
           () =>
             new AwsClientConfigurationError({
               message:
@@ -128,4 +141,4 @@ export const awsAssumeRoleCredentialsLayer = (
 
       return { resolveCredentials };
     }),
-  ).pipe(Layer.provide(awsCredentialExchangeClientLayer));
+  ).pipe(provideLayer(AwsAssumeRole.layer));

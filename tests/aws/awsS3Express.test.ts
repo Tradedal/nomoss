@@ -5,7 +5,7 @@ import {
   awsClientConfigLayerFromProvider,
   awsCredentialProviderLayer,
 } from "@nomoss/aws/config";
-import { makeS3Client } from "@nomoss/aws/s3";
+import { makeGetObject } from "@nomoss/aws/s3";
 import {
   ConfigProvider,
   DateTime,
@@ -115,7 +115,7 @@ it.effect(
           return HttpClientResponse.fromWeb(request, response);
         }),
       );
-      const client = yield* makeS3Client.pipe(
+      const getObject = yield* makeGetObject().pipe(
         Effect.provide(
           awsClientLayer.pipe(
             Layer.provide([
@@ -126,7 +126,7 @@ it.effect(
         ),
       );
       const download = (bucket: string) =>
-        client.getObject({ Bucket: bucket, Key: "inventory.csv" }).pipe(
+        getObject({ Bucket: bucket, Key: "inventory.csv" }).pipe(
           Effect.flatMap(({ Body }) =>
             Body.pipe(Stream.decodeText(), Stream.runCollect),
           ),

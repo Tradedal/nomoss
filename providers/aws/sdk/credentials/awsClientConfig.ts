@@ -1,6 +1,6 @@
-import { Layer } from "effect";
-import { awsClientConfigLayerFromProvider as awsClientConfigLayer } from "../client-core/awsClientConfig.js";
-import { awsSharedProfilesLayer } from "./awsSharedProfilesLayer.js";
+import * as Layer from "effect/Layer";
+import { awsClientConfigLayerFromProvider as configWithProvider } from "../client-core/awsClientConfig.js";
+import { awsRequestProfilesLayer } from "./awsSharedProfilesLayer.js";
 
 export * from "../client-core/awsClientConfig.js";
 
@@ -11,6 +11,7 @@ export * from "../client-core/awsClientConfig.js";
  *
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (provide)
  */
-export const awsClientConfigLayerFromProvider = awsClientConfigLayer.pipe(
-  Layer.provide(awsSharedProfilesLayer),
+export const awsClientConfigLayerFromProvider = /* @__PURE__ */ Layer.provide(
+  configWithProvider,
+  awsRequestProfilesLayer,
 );

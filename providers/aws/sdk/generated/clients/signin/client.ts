@@ -1,7 +1,9 @@
-import { AwsClient } from "@nomoss/aws";
+import { awsHttpOperationClient as AwsClient } from "@nomoss/aws/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
-import * as Fx from "effect";
-import { HttpApiSchema } from "effect/http-api";
+import * as FxEffect from "effect/Effect";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
+import * as FxSchema from "effect/Schema";
+import * as FxSchemaGetter from "effect/SchemaGetter";
 import * as Schemas from "./schemas.js";
 
 export const signinService: AwsServiceDefinition = {
@@ -319,63 +321,74 @@ export const signinService: AwsServiceDefinition = {
   },
 };
 
-const signinErrors = {
-  AccessDeniedException: {
-    name: "AccessDeniedException",
-    retryable: null,
-    schema: Schemas.AccessDeniedException,
-  },
-  InternalServerException: {
-    name: "InternalServerException",
-    retryable: null,
-    schema: Schemas.InternalServerException,
-  },
-  TooManyRequestsError: {
-    name: "TooManyRequestsError",
-    retryable: null,
-    schema: Schemas.TooManyRequestsError,
-  },
-  ValidationException: {
-    name: "ValidationException",
-    retryable: null,
-    schema: Schemas.ValidationException,
-  },
+const signinErrorAccessDeniedException = {
+  name: "AccessDeniedException",
+  retryable: null,
+  schema: Schemas.AccessDeniedException,
 };
 
-const createOAuth2TokenOperation = {
-  name: "CreateOAuth2Token",
-  unsigned: true,
-  method: "POST",
-  path: "/v1/token",
-  rest: {
-    status: 200,
-  },
-  requestFields: {
-    payload: Schemas.CreateOAuth2TokenRequest.pipe(
-      Fx.Schema.encodeTo(Schemas.CreateOAuth2TokenRequest.fields.tokenInput, {
-        encode: Fx.SchemaGetter.transform((value) => value.tokenInput),
-        decode: Fx.SchemaGetter.forbidden(() => "Request encoder only"),
-      }),
-      HttpApiSchema.asJson({
-        contentType: "application/json",
-      }),
-    ),
-  },
-  input: Schemas.CreateOAuth2TokenRequest,
-  output: Schemas.CreateOAuth2TokenResponseBody,
-  errors: [
-    signinErrors.AccessDeniedException,
-    signinErrors.InternalServerException,
-    signinErrors.TooManyRequestsError,
-    signinErrors.ValidationException,
-  ],
-} as const;
+const signinErrorInternalServerException = {
+  name: "InternalServerException",
+  retryable: null,
+  schema: Schemas.InternalServerException,
+};
+
+const signinErrorTooManyRequestsError = {
+  name: "TooManyRequestsError",
+  retryable: null,
+  schema: Schemas.TooManyRequestsError,
+};
+
+const signinErrorValidationException = {
+  name: "ValidationException",
+  retryable: null,
+  schema: Schemas.ValidationException,
+};
+
+const createOAuth2TokenOperation = () =>
+  ({
+    name: "CreateOAuth2Token",
+    unsigned: true,
+    method: "POST",
+    path: "/v1/token",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: Schemas.CreateOAuth2TokenRequest.pipe(
+        FxSchema.encodeTo(Schemas.CreateOAuth2TokenRequest.fields.tokenInput, {
+          encode: FxSchemaGetter.transform((value) => value.tokenInput),
+          decode: FxSchemaGetter.forbidden(() => "Request encoder only"),
+        }),
+        HttpApiSchema.asJson({
+          contentType: "application/json",
+        }),
+      ),
+    },
+    input: Schemas.CreateOAuth2TokenRequest,
+    output: Schemas.CreateOAuth2TokenResponseBody,
+    errors: [
+      signinErrorAccessDeniedException,
+      signinErrorInternalServerException,
+      signinErrorTooManyRequestsError,
+      signinErrorValidationException,
+    ],
+  }) as const;
+
+/** Exchanges an authorization code or refresh token for an OAuth 2.0 access token and refresh token. */
+export const makeCreateOAuth2Token = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(signinService)(createOAuth2TokenOperation()),
+  );
 
 /** The makeSigninClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSigninClient = Fx.Effect.map(AwsClient, (aws) => {
-  const bindOperation = aws.bindOperation(signinService);
-  return {
-    /** Exchanges an authorization code or refresh token for an OAuth 2.0 access token and refresh token. */
-    createOAuth2Token: bindOperation(createOAuth2TokenOperation),
-  };
-});
+export const makeSigninClient = /* @__PURE__ */ FxEffect.map(
+  AwsClient,
+  (aws) => {
+    const bindOperation = aws.bindOperation(signinService);
+    return {
+      /** Exchanges an authorization code or refresh token for an OAuth 2.0 access token and refresh token. */
+      createOAuth2Token: bindOperation(createOAuth2TokenOperation()),
+    };
+  },
+);

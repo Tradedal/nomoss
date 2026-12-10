@@ -1,3 +1,8 @@
+// The CLI caches a SEC1 PEM key. Node imports that format and supplies an
+// existing CryptoKey to Effect's Signature service.
+// See refs/effect/packages/effect/src/crypto/Signature.ts (privateKeyFromCryptoKey).
+// @effect-diagnostics-next-line nodeBuiltinImport:off
+import { createPrivateKey, createPublicKey } from "node:crypto";
 import {
   AwsClientConfigurationError,
   AwsCredentials,
@@ -5,34 +10,32 @@ import {
   AwsSessionToken,
   AwsSharedProfiles,
 } from "@nomoss/aws/config";
-import { makeSigninClient } from "@nomoss/aws/signin";
+import { makeCreateOAuth2Token } from "@nomoss/aws/signin";
+import * as Clock from "effect/Clock";
+import * as Config from "effect/Config";
+import * as Context from "effect/Context";
+import * as Digest from "effect/crypto/Digest";
+import * as SecureRandom from "effect/crypto/SecureRandom";
+import * as Signature from "effect/crypto/Signature";
+import * as DateTime from "effect/DateTime";
+import * as Duration from "effect/Duration";
+import * as Effect from "effect/Effect";
+import * as Base64Url from "effect/encoding/Base64Url";
+import * as FileSystem from "effect/FileSystem";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Layer from "effect/Layer";
+import * as Match from "effect/Match";
+import * as Option from "effect/Option";
+import * as Path from "effect/Path";
+import * as Record from "effect/Record";
+import * as Schema from "effect/Schema";
+import * as Semaphore from "effect/Semaphore";
 import {
-  Clock,
-  Config,
-  Context,
-  DateTime,
-  Duration,
-  Effect,
-  FileSystem,
-  Layer,
-  Match,
-  Option,
-  Path,
-  Record,
-  Schema,
-  Semaphore,
-} from "effect";
-import { Digest, KeyFormat, SecureRandom, Signature } from "effect/crypto";
-import { Base64Url } from "effect/encoding";
-import {
-  FetchHttpClient,
-  HttpClient,
-  HttpClientError,
-  HttpClientRequest,
-} from "effect/http";
-import {
-  awsCredentialExchangeClientLayer,
   awsCredentialExchangeRegion,
+  makeAwsCredentialExchangeClientLayer,
 } from "./awsCredentialExchange.js";
 
 /**
@@ -69,7 +72,6 @@ const renewalWindow = Duration.toMillis("5 minutes");
  * The publicProofKey schema limits the DPoP header to the coordinates AWS
  * uses to verify an ES256 signature.
  *
- * @see ../../../../refs/effect/packages/effect/src/crypto/KeyFormat.ts (encode)
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/types.ts (DpopHeader)
  */
 const publicProofKey = Schema.Struct({
@@ -80,12 +82,24 @@ const publicProofKey = Schema.Struct({
 });
 
 /**
- * The makeSignInProof function imports the CLI's SEC1 key and derives the
- * public JWK sent to AWS. Each proof binds the key to one HTTP attempt
- * through its method, URL, timestamp, and unique identifier.
+ * Accept one EC private key from the CLI cache. Reject additional PEM
+ * blocks before the Node parser can select a key from the document.
  *
- * @see ../../../../refs/effect/packages/effect/src/crypto/KeyFormat.ts (decodePrivate and encode)
- * @see ../../../../refs/effect/packages/effect/src/crypto/Signature.ts (publicKeyOf and sign)
+ * @see ../../../../refs/effect/packages/effect/src/crypto/KeyFormat.ts (fromPem)
+ * @see ../../../../refs/effect/packages/effect/src/Schema.ts (Trim and isPattern)
+ */
+const signInPrivateKey = Schema.Trim.check(
+  Schema.isPattern(
+    /^-----BEGIN EC PRIVATE KEY-----\r?\n[A-Za-z0-9+/=\r\n]+-----END EC PRIVATE KEY-----$/,
+  ),
+);
+
+/**
+ * Each proof binds the CLI's P-256 key to one HTTP attempt through its
+ * method, URL, timestamp, and unique identifier. Node reads the PEM and
+ * exports the public coordinates. Effect signs with the private CryptoKey.
+ *
+ * @see ../../../../refs/effect/packages/effect/src/crypto/Signature.ts (privateKeyFromCryptoKey and sign)
  * @see ../../../../refs/aws-sdk-js-v3/packages-internal/credential-provider-login/src/LoginCredentialsFetcher.ts (generateDpop)
  */
 const makeSignInProof = Effect.fnUntraced(function* (
@@ -93,15 +107,31 @@ const makeSignInProof = Effect.fnUntraced(function* (
   signer: Signature.Signature["Service"],
   random: SecureRandom.SecureRandom["Service"],
 ) {
-  const privateKey = yield* KeyFormat.decodePrivate(
-    KeyFormat.pem(KeyFormat.sec1),
+  const key = yield* Schema.decodeEffect(signInPrivateKey)(pem).pipe(
+    Effect.flatMap((key) =>
+      Effect.try(() => {
+        const privateKey = createPrivateKey({
+          key,
+          format: "pem",
+          type: "sec1",
+        });
+
+        return {
+          privateKey: privateKey.toCryptoKey(
+            { name: "ECDSA", namedCurve: "P-256" },
+            false,
+            ["sign"],
+          ),
+          publicKey: createPublicKey(privateKey).export({ format: "jwk" }),
+        };
+      }),
+    ),
+  );
+  const privateKey = yield* Signature.privateKeyFromCryptoKey(
     Signature.ecdsaP256,
-    pem,
+    key.privateKey,
   );
-  const publicKey = yield* signer.publicKeyOf(privateKey);
-  const jwk = yield* KeyFormat.encode(KeyFormat.jwk, publicKey).pipe(
-    Effect.flatMap(Schema.decodeUnknownEffect(publicProofKey)),
-  );
+  const jwk = yield* Schema.decodeUnknownEffect(publicProofKey)(key.publicKey);
 
   const header = yield* Schema.encodeEffect(cacheDocument)({
     alg: "ES256",
@@ -194,7 +224,7 @@ export class AwsLoginCredentials extends Context.Service<AwsLoginCredentials>()(
       const signer = yield* Signature.Signature;
       const random = yield* SecureRandom.SecureRandom;
       const profiles = yield* AwsSharedProfiles;
-      const signin = yield* makeSigninClient;
+      const createOAuth2Token = yield* makeCreateOAuth2Token();
 
       const cacheAccess = yield* Semaphore.make(1);
 
@@ -214,23 +244,22 @@ export class AwsLoginCredentials extends Context.Service<AwsLoginCredentials>()(
         const configuredRegion = yield* Effect.fromOption(region).pipe(
           Effect.flatMap(Schema.decodeEffect(awsCredentialExchangeRegion)),
         );
+
         const proof = yield* makeSignInProof(cache.dpopKey, signer, random);
 
-        const reply = yield* signin
-          .createOAuth2Token({
-            tokenInput: {
-              clientId: cache.clientId,
-              grantType: "refresh_token",
-              refreshToken: cache.refreshToken,
-            },
-          })
-          .pipe(
-            Effect.provideService(signInProof, Option.some(proof)),
-            Effect.provideService(AwsRegion, Option.some(configuredRegion)),
-            Effect.provideService(FetchHttpClient.RequestInit, {
-              redirect: "error",
-            }),
-          );
+        const reply = yield* createOAuth2Token({
+          tokenInput: {
+            clientId: cache.clientId,
+            grantType: "refresh_token",
+            refreshToken: cache.refreshToken,
+          },
+        }).pipe(
+          Effect.provideService(signInProof, Option.some(proof)),
+          Effect.provideService(AwsRegion, Option.some(configuredRegion)),
+          Effect.provideService(FetchHttpClient.RequestInit, {
+            redirect: "error",
+          }),
+        );
 
         const now = yield* DateTime.now;
         const expiresAt = DateTime.toDateUtc(
@@ -368,7 +397,7 @@ export class AwsLoginCredentials extends Context.Service<AwsLoginCredentials>()(
     AwsLoginCredentials.make,
   ).pipe(
     Layer.provide(
-      Layer.fresh(awsCredentialExchangeClientLayer).pipe(
+      makeAwsCredentialExchangeClientLayer().pipe(
         Layer.provide(signInTransport),
       ),
     ),

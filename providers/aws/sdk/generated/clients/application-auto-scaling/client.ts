@@ -1,41 +1,9 @@
-import { AwsClient } from "@nomoss/aws";
+import { awsHttpApiClient as AwsClient } from "@nomoss/aws";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
-import * as Fx from "effect";
-import { HttpApiSchema } from "effect/http-api";
-import {
-  ConcurrentUpdateException,
-  DeleteScalingPolicyRequest,
-  DeleteScheduledActionRequest,
-  DeregisterScalableTargetRequest,
-  DescribeScalableTargetsRequest,
-  DescribeScalableTargetsResponse,
-  DescribeScalingActivitiesRequest,
-  DescribeScalingActivitiesResponse,
-  DescribeScalingPoliciesRequest,
-  DescribeScalingPoliciesResponse,
-  DescribeScheduledActionsRequest,
-  DescribeScheduledActionsResponse,
-  FailedResourceAccessException,
-  GetPredictiveScalingForecastRequest,
-  GetPredictiveScalingForecastResponse,
-  InternalServiceException,
-  InvalidNextTokenException,
-  LimitExceededException,
-  ListTagsForResourceRequest,
-  ListTagsForResourceResponse,
-  ObjectNotFoundException,
-  PutScalingPolicyRequest,
-  PutScalingPolicyResponse,
-  PutScheduledActionRequest,
-  RegisterScalableTargetRequest,
-  RegisterScalableTargetResponse,
-  ResourceNotFoundException,
-  TagResourceRequest,
-  TooManyTagsException,
-  UntagResourceRequest,
-  ValidationException,
-} from "./schemas.js";
+import * as FxEffect from "effect/Effect";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
+import * as Schemas from "./schemas.js";
 
 export const applicationAutoScalingService: AwsServiceDefinition = {
   service: "com.amazonaws.applicationautoscaling#AnyScaleFrontendService",
@@ -168,531 +136,621 @@ export const applicationAutoScalingService: AwsServiceDefinition = {
   },
 };
 
-const applicationAutoScalingErrors = {
-  ObjectNotFoundException: {
-    name: "ObjectNotFoundException",
-    code: "ObjectNotFoundException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: ObjectNotFoundException,
-  },
-  ValidationException: {
-    name: "ValidationException",
-    code: "ValidationException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: ValidationException,
-  },
-  ConcurrentUpdateException: {
-    name: "ConcurrentUpdateException",
-    code: "ConcurrentUpdateException",
-    fault: "server",
-    httpStatus: 500,
-    retryable: null,
-    schema: ConcurrentUpdateException,
-  },
-  InternalServiceException: {
-    name: "InternalServiceException",
-    code: "InternalServiceException",
-    fault: "server",
-    httpStatus: 500,
-    retryable: null,
-    schema: InternalServiceException,
-  },
-  InvalidNextTokenException: {
-    name: "InvalidNextTokenException",
-    code: "InvalidNextTokenException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidNextTokenException,
-  },
-  FailedResourceAccessException: {
-    name: "FailedResourceAccessException",
-    code: "FailedResourceAccessException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: FailedResourceAccessException,
-  },
-  ResourceNotFoundException: {
-    name: "ResourceNotFoundException",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: ResourceNotFoundException,
-  },
-  LimitExceededException: {
-    name: "LimitExceededException",
-    code: "LimitExceededException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: LimitExceededException,
-  },
-  TooManyTagsException: {
-    name: "TooManyTagsException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: TooManyTagsException,
-  },
+const applicationAutoScalingErrorObjectNotFoundException = {
+  name: "ObjectNotFoundException",
+  code: "ObjectNotFoundException",
+  retryable: null,
+  schema: Schemas.ObjectNotFoundException,
 };
 
-const deleteScalingPolicyOperation = {
-  name: "DeleteScalingPolicy",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.DeleteScalingPolicy",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: DeleteScalingPolicyRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: DeleteScalingPolicyRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
-  errors: [
-    applicationAutoScalingErrors.ObjectNotFoundException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const applicationAutoScalingErrorValidationException = {
+  name: "ValidationException",
+  code: "ValidationException",
+  retryable: null,
+  schema: Schemas.ValidationException,
+};
 
-const deleteScheduledActionOperation = {
-  name: "DeleteScheduledAction",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.DeleteScheduledAction",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: DeleteScheduledActionRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: DeleteScheduledActionRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
-  errors: [
-    applicationAutoScalingErrors.ObjectNotFoundException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const applicationAutoScalingErrorConcurrentUpdateException = {
+  name: "ConcurrentUpdateException",
+  code: "ConcurrentUpdateException",
+  retryable: null,
+  schema: Schemas.ConcurrentUpdateException,
+};
 
-const deregisterScalableTargetOperation = {
-  name: "DeregisterScalableTarget",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.DeregisterScalableTarget",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: DeregisterScalableTargetRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: DeregisterScalableTargetRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
-  errors: [
-    applicationAutoScalingErrors.ObjectNotFoundException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const applicationAutoScalingErrorInternalServiceException = {
+  name: "InternalServiceException",
+  code: "InternalServiceException",
+  retryable: null,
+  schema: Schemas.InternalServiceException,
+};
 
-const describeScalableTargetsOperation = {
-  name: "DescribeScalableTargets",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.DescribeScalableTargets",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "ScalableTargets",
-    pageSize: "MaxResults",
-  },
-  requestFields: {
-    payload: DescribeScalableTargetsRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: DescribeScalableTargetsRequest,
-  output: DescribeScalableTargetsResponse,
-  errors: [
-    applicationAutoScalingErrors.InvalidNextTokenException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const applicationAutoScalingErrorInvalidNextTokenException = {
+  name: "InvalidNextTokenException",
+  code: "InvalidNextTokenException",
+  retryable: null,
+  schema: Schemas.InvalidNextTokenException,
+};
 
-const describeScalingActivitiesOperation = {
-  name: "DescribeScalingActivities",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.DescribeScalingActivities",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "ScalingActivities",
-    pageSize: "MaxResults",
-  },
-  requestFields: {
-    payload: DescribeScalingActivitiesRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: DescribeScalingActivitiesRequest,
-  output: DescribeScalingActivitiesResponse,
-  errors: [
-    applicationAutoScalingErrors.InvalidNextTokenException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const applicationAutoScalingErrorFailedResourceAccessException = {
+  name: "FailedResourceAccessException",
+  code: "FailedResourceAccessException",
+  retryable: null,
+  schema: Schemas.FailedResourceAccessException,
+};
 
-const describeScalingPoliciesOperation = {
-  name: "DescribeScalingPolicies",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.DescribeScalingPolicies",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "ScalingPolicies",
-    pageSize: "MaxResults",
-  },
-  requestFields: {
-    payload: DescribeScalingPoliciesRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: DescribeScalingPoliciesRequest,
-  output: DescribeScalingPoliciesResponse,
-  errors: [
-    applicationAutoScalingErrors.FailedResourceAccessException,
-    applicationAutoScalingErrors.InvalidNextTokenException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const applicationAutoScalingErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  retryable: null,
+  schema: Schemas.ResourceNotFoundException,
+};
 
-const describeScheduledActionsOperation = {
-  name: "DescribeScheduledActions",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.DescribeScheduledActions",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "ScheduledActions",
-    pageSize: "MaxResults",
-  },
-  requestFields: {
-    payload: DescribeScheduledActionsRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: DescribeScheduledActionsRequest,
-  output: DescribeScheduledActionsResponse,
-  errors: [
-    applicationAutoScalingErrors.InvalidNextTokenException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const applicationAutoScalingErrorLimitExceededException = {
+  name: "LimitExceededException",
+  code: "LimitExceededException",
+  retryable: null,
+  schema: Schemas.LimitExceededException,
+};
 
-const getPredictiveScalingForecastOperation = {
-  name: "GetPredictiveScalingForecast",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.GetPredictiveScalingForecast",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: GetPredictiveScalingForecastRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: GetPredictiveScalingForecastRequest,
-  output: GetPredictiveScalingForecastResponse,
-  errors: [
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const applicationAutoScalingErrorTooManyTagsException = {
+  name: "TooManyTagsException",
+  retryable: null,
+  schema: Schemas.TooManyTagsException,
+};
 
-const listTagsForResourceOperation = {
-  name: "ListTagsForResource",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.ListTagsForResource",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: ListTagsForResourceRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: ListTagsForResourceRequest,
-  output: ListTagsForResourceResponse,
-  errors: [applicationAutoScalingErrors.ResourceNotFoundException],
-} as const;
+const deleteScalingPolicyOperation = () =>
+  ({
+    name: "DeleteScalingPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.DeleteScalingPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.DeleteScalingPolicyRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.DeleteScalingPolicyRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      applicationAutoScalingErrorObjectNotFoundException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
 
-const putScalingPolicyOperation = {
-  name: "PutScalingPolicy",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.PutScalingPolicy",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: PutScalingPolicyRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: PutScalingPolicyRequest,
-  output: PutScalingPolicyResponse,
-  errors: [
-    applicationAutoScalingErrors.FailedResourceAccessException,
-    applicationAutoScalingErrors.LimitExceededException,
-    applicationAutoScalingErrors.ObjectNotFoundException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const deleteScheduledActionOperation = () =>
+  ({
+    name: "DeleteScheduledAction",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.DeleteScheduledAction",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.DeleteScheduledActionRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.DeleteScheduledActionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      applicationAutoScalingErrorObjectNotFoundException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
 
-const putScheduledActionOperation = {
-  name: "PutScheduledAction",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.PutScheduledAction",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: PutScheduledActionRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: PutScheduledActionRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
-  errors: [
-    applicationAutoScalingErrors.LimitExceededException,
-    applicationAutoScalingErrors.ObjectNotFoundException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const deregisterScalableTargetOperation = () =>
+  ({
+    name: "DeregisterScalableTarget",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.DeregisterScalableTarget",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.DeregisterScalableTargetRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.DeregisterScalableTargetRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      applicationAutoScalingErrorObjectNotFoundException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
 
-const registerScalableTargetOperation = {
-  name: "RegisterScalableTarget",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.RegisterScalableTarget",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: RegisterScalableTargetRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: RegisterScalableTargetRequest,
-  output: RegisterScalableTargetResponse,
-  errors: [
-    applicationAutoScalingErrors.LimitExceededException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ConcurrentUpdateException,
-    applicationAutoScalingErrors.InternalServiceException,
-  ],
-} as const;
+const describeScalableTargetsOperation = () =>
+  ({
+    name: "DescribeScalableTargets",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.DescribeScalableTargets",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas.DescribeScalableTargetsRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.DescribeScalableTargetsRequest,
+    output: Schemas.DescribeScalableTargetsResponse,
+    errors: [
+      applicationAutoScalingErrorInvalidNextTokenException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
 
-const tagResourceOperation = {
-  name: "TagResource",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.TagResource",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: TagResourceRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
-    ),
-  },
-  input: TagResourceRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
-  errors: [
-    applicationAutoScalingErrors.TooManyTagsException,
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ResourceNotFoundException,
-  ],
-} as const;
+const describeScalingActivitiesOperation = () =>
+  ({
+    name: "DescribeScalingActivities",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.DescribeScalingActivities",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas.DescribeScalingActivitiesRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.DescribeScalingActivitiesRequest,
+    output: Schemas.DescribeScalingActivitiesResponse,
+    errors: [
+      applicationAutoScalingErrorInvalidNextTokenException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
 
-const untagResourceOperation = {
-  name: "UntagResource",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AnyScaleFrontendService.UntagResource",
-    "content-type": "application/x-amz-json-1.1",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: UntagResourceRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.1",
-      }),
+const describeScalingPoliciesOperation = () =>
+  ({
+    name: "DescribeScalingPolicies",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.DescribeScalingPolicies",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas.DescribeScalingPoliciesRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.DescribeScalingPoliciesRequest,
+    output: Schemas.DescribeScalingPoliciesResponse,
+    errors: [
+      applicationAutoScalingErrorFailedResourceAccessException,
+      applicationAutoScalingErrorInvalidNextTokenException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
+
+const describeScheduledActionsOperation = () =>
+  ({
+    name: "DescribeScheduledActions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.DescribeScheduledActions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas.DescribeScheduledActionsRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.DescribeScheduledActionsRequest,
+    output: Schemas.DescribeScheduledActionsResponse,
+    errors: [
+      applicationAutoScalingErrorInvalidNextTokenException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
+
+const getPredictiveScalingForecastOperation = () =>
+  ({
+    name: "GetPredictiveScalingForecast",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.GetPredictiveScalingForecast",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.GetPredictiveScalingForecastRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.GetPredictiveScalingForecastRequest,
+    output: Schemas.GetPredictiveScalingForecastResponse,
+    errors: [
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
+
+const listTagsForResourceOperation = () =>
+  ({
+    name: "ListTagsForResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.ListTagsForResource",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.ListTagsForResourceRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.ListTagsForResourceRequest,
+    output: Schemas.ListTagsForResourceResponse,
+    errors: [applicationAutoScalingErrorResourceNotFoundException],
+  }) as const;
+
+const putScalingPolicyOperation = () =>
+  ({
+    name: "PutScalingPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.PutScalingPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.PutScalingPolicyRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.PutScalingPolicyRequest,
+    output: Schemas.PutScalingPolicyResponse,
+    errors: [
+      applicationAutoScalingErrorFailedResourceAccessException,
+      applicationAutoScalingErrorLimitExceededException,
+      applicationAutoScalingErrorObjectNotFoundException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
+
+const putScheduledActionOperation = () =>
+  ({
+    name: "PutScheduledAction",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.PutScheduledAction",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.PutScheduledActionRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.PutScheduledActionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      applicationAutoScalingErrorLimitExceededException,
+      applicationAutoScalingErrorObjectNotFoundException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
+
+const registerScalableTargetOperation = () =>
+  ({
+    name: "RegisterScalableTarget",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.RegisterScalableTarget",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.RegisterScalableTargetRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.RegisterScalableTargetRequest,
+    output: Schemas.RegisterScalableTargetResponse,
+    errors: [
+      applicationAutoScalingErrorLimitExceededException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorConcurrentUpdateException,
+      applicationAutoScalingErrorInternalServiceException,
+    ],
+  }) as const;
+
+const tagResourceOperation = () =>
+  ({
+    name: "TagResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.TagResource",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.TagResourceRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.TagResourceRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      applicationAutoScalingErrorTooManyTagsException,
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const untagResourceOperation = () =>
+  ({
+    name: "UntagResource",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AnyScaleFrontendService.UntagResource",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: Schemas.UntagResourceRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: Schemas.UntagResourceRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      applicationAutoScalingErrorValidationException,
+      applicationAutoScalingErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+/** Deletes the specified scaling policy for an Application Auto Scaling scalable target. Success means AWS accepted the request. */
+export const makeDeleteScalingPolicy = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      deleteScalingPolicyOperation(),
     ),
-  },
-  input: UntagResourceRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
-  errors: [
-    applicationAutoScalingErrors.ValidationException,
-    applicationAutoScalingErrors.ResourceNotFoundException,
-  ],
-} as const;
+  );
+
+/** Deletes the specified scheduled action for an Application Auto Scaling scalable target. Success means AWS accepted the request. */
+export const makeDeleteScheduledAction = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      deleteScheduledActionOperation(),
+    ),
+  );
+
+/** Deregisters an Application Auto Scaling scalable target when you have finished using it. To see which resources have been registered, use DescribeScalableTargets. Success means AWS accepted the request. */
+export const makeDeregisterScalableTarget = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      deregisterScalableTargetOperation(),
+    ),
+  );
+
+/** Gets information about the scalable targets in the specified namespace. This call returns one page. Use describeScalableTargetsPages to read subsequent pages. */
+export const makeDescribeScalableTargets = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      describeScalableTargetsOperation(),
+    ),
+  );
+
+/** Provides descriptive information about the scaling activities in the specified namespace from the previous six weeks. This call returns one page. Use describeScalingActivitiesPages to read subsequent pages. */
+export const makeDescribeScalingActivities = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      describeScalingActivitiesOperation(),
+    ),
+  );
+
+/** Describes the Application Auto Scaling scaling policies for the specified service namespace. This call returns one page. Use describeScalingPoliciesPages to read subsequent pages. */
+export const makeDescribeScalingPolicies = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      describeScalingPoliciesOperation(),
+    ),
+  );
+
+/** Describes the Application Auto Scaling scheduled actions for the specified service namespace. This call returns one page. Use describeScheduledActionsPages to read subsequent pages. */
+export const makeDescribeScheduledActions = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      describeScheduledActionsOperation(),
+    ),
+  );
+
+/** Retrieves the forecast data for a predictive scaling policy. */
+export const makeGetPredictiveScalingForecast = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      getPredictiveScalingForecastOperation(),
+    ),
+  );
+
+/** Returns all the tags on the specified Application Auto Scaling scalable target. */
+export const makeListTagsForResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      listTagsForResourceOperation(),
+    ),
+  );
+
+/** Creates or updates a scaling policy for an Application Auto Scaling scalable target. */
+export const makePutScalingPolicy = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      putScalingPolicyOperation(),
+    ),
+  );
+
+/** Creates or updates a scheduled action for an Application Auto Scaling scalable target. Success means AWS accepted the request. */
+export const makePutScheduledAction = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      putScheduledActionOperation(),
+    ),
+  );
+
+/** Registers or updates a scalable target, which is the resource that you want to scale. */
+export const makeRegisterScalableTarget = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(
+      registerScalableTargetOperation(),
+    ),
+  );
+
+/** Adds or edits tags on an Application Auto Scaling scalable target. Success means AWS accepted the request. */
+export const makeTagResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(tagResourceOperation()),
+  );
+
+/** Deletes tags from an Application Auto Scaling scalable target. To delete a tag, specify the tag key and the Application Auto Scaling scalable target. Success means AWS accepted the request. */
+export const makeUntagResource = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(applicationAutoScalingService)(untagResourceOperation()),
+  );
 
 /** The makeApplicationAutoScalingClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeApplicationAutoScalingClient = Fx.Effect.map(
+export const makeApplicationAutoScalingClient = /* @__PURE__ */ FxEffect.map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(applicationAutoScalingService);
     const bindOperationPages = aws.bindOperationPages(
       applicationAutoScalingService,
     );
+    const describeScalableTargetsOperationDefinition =
+      describeScalableTargetsOperation();
+    const describeScalingActivitiesOperationDefinition =
+      describeScalingActivitiesOperation();
+    const describeScalingPoliciesOperationDefinition =
+      describeScalingPoliciesOperation();
+    const describeScheduledActionsOperationDefinition =
+      describeScheduledActionsOperation();
     return {
       /** Deletes the specified scaling policy for an Application Auto Scaling scalable target. Success means AWS accepted the request. */
-      deleteScalingPolicy: bindOperation(deleteScalingPolicyOperation),
+      deleteScalingPolicy: bindOperation(deleteScalingPolicyOperation()),
       /** Deletes the specified scheduled action for an Application Auto Scaling scalable target. Success means AWS accepted the request. */
-      deleteScheduledAction: bindOperation(deleteScheduledActionOperation),
+      deleteScheduledAction: bindOperation(deleteScheduledActionOperation()),
       /** Deregisters an Application Auto Scaling scalable target when you have finished using it. To see which resources have been registered, use DescribeScalableTargets. Success means AWS accepted the request. */
       deregisterScalableTarget: bindOperation(
-        deregisterScalableTargetOperation,
+        deregisterScalableTargetOperation(),
       ),
       /** Gets information about the scalable targets in the specified namespace. This call returns one page. Use describeScalableTargetsPages to read subsequent pages. */
-      describeScalableTargets: bindOperation(describeScalableTargetsOperation),
+      describeScalableTargets: bindOperation(
+        describeScalableTargetsOperationDefinition,
+      ),
       /** Provides descriptive information about the scaling activities in the specified namespace from the previous six weeks. This call returns one page. Use describeScalingActivitiesPages to read subsequent pages. */
       describeScalingActivities: bindOperation(
-        describeScalingActivitiesOperation,
+        describeScalingActivitiesOperationDefinition,
       ),
       /** Describes the Application Auto Scaling scaling policies for the specified service namespace. This call returns one page. Use describeScalingPoliciesPages to read subsequent pages. */
-      describeScalingPolicies: bindOperation(describeScalingPoliciesOperation),
+      describeScalingPolicies: bindOperation(
+        describeScalingPoliciesOperationDefinition,
+      ),
       /** Describes the Application Auto Scaling scheduled actions for the specified service namespace. This call returns one page. Use describeScheduledActionsPages to read subsequent pages. */
       describeScheduledActions: bindOperation(
-        describeScheduledActionsOperation,
+        describeScheduledActionsOperationDefinition,
       ),
       /** Retrieves the forecast data for a predictive scaling policy. */
       getPredictiveScalingForecast: bindOperation(
-        getPredictiveScalingForecastOperation,
+        getPredictiveScalingForecastOperation(),
       ),
       /** Returns all the tags on the specified Application Auto Scaling scalable target. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation),
+      listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** Creates or updates a scaling policy for an Application Auto Scaling scalable target. */
-      putScalingPolicy: bindOperation(putScalingPolicyOperation),
+      putScalingPolicy: bindOperation(putScalingPolicyOperation()),
       /** Creates or updates a scheduled action for an Application Auto Scaling scalable target. Success means AWS accepted the request. */
-      putScheduledAction: bindOperation(putScheduledActionOperation),
+      putScheduledAction: bindOperation(putScheduledActionOperation()),
       /** Registers or updates a scalable target, which is the resource that you want to scale. */
-      registerScalableTarget: bindOperation(registerScalableTargetOperation),
+      registerScalableTarget: bindOperation(registerScalableTargetOperation()),
       /** Adds or edits tags on an Application Auto Scaling scalable target. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation),
+      tagResource: bindOperation(tagResourceOperation()),
       /** Deletes tags from an Application Auto Scaling scalable target. To delete a tag, specify the tag key and the Application Auto Scaling scalable target. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation),
+      untagResource: bindOperation(untagResourceOperation()),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       describeScalableTargetsPages: bindOperationPages(
-        describeScalableTargetsOperation,
+        describeScalableTargetsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       describeScalingActivitiesPages: bindOperationPages(
-        describeScalingActivitiesOperation,
+        describeScalingActivitiesOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       describeScalingPoliciesPages: bindOperationPages(
-        describeScalingPoliciesOperation,
+        describeScalingPoliciesOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       describeScheduledActionsPages: bindOperationPages(
-        describeScheduledActionsOperation,
+        describeScheduledActionsOperationDefinition,
       ),
     };
   },

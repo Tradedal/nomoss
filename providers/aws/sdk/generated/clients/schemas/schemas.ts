@@ -1,1055 +1,850 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { optionalRestJsonMember } from "@nomoss/aws/json-codecs";
-import { Schema } from "effect";
+import { apply } from "effect/Function";
+import * as Schema from "effect/Schema";
 
-export type Tags = { readonly [x: string]: string };
+const initializeSchema = /* @__PURE__ */ apply(undefined);
 
-export const Tags = Schema.Record(Schema.String, Schema.String).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "Tags",
+export const BadRequestException = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Code: Schema.String,
+    Message: Schema.String,
   }),
 );
 
-export type DiscovererState = string;
+export type BadRequestException = typeof BadRequestException.Type;
 
-export const DiscovererState = Schema.String.annotate({
-  identifier: "DiscovererState",
-});
+export const ConflictException = BadRequestException;
 
-export type Type = string;
+export type ConflictException = typeof ConflictException.Type;
 
-export const Type = Schema.String.annotate({ identifier: "Type" });
+export const ForbiddenException = BadRequestException;
 
-export type CodeGenerationStatus = string;
+export type ForbiddenException = typeof ForbiddenException.Type;
 
-export const CodeGenerationStatus = Schema.String.annotate({
-  identifier: "CodeGenerationStatus",
-});
+export const InternalServerErrorException = BadRequestException;
 
-export type DiscovererSummary = {
-  readonly DiscovererArn?: string;
-  readonly DiscovererId?: string;
-  readonly SourceArn?: string;
-  readonly State?: DiscovererState;
-  readonly CrossAccount?: boolean;
-  readonly tags?: Tags;
-};
+export type InternalServerErrorException =
+  typeof InternalServerErrorException.Type;
 
-export const DiscovererSummary = Schema.Struct({
-  DiscovererArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
-  CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-}).annotate({ identifier: "DiscovererSummary" });
+export const ServiceUnavailableException = BadRequestException;
 
-export type RegistrySummary = {
-  readonly RegistryArn?: string;
-  readonly RegistryName?: string;
-  readonly tags?: Tags;
-};
+export type ServiceUnavailableException =
+  typeof ServiceUnavailableException.Type;
 
-export const RegistrySummary = Schema.Struct({
-  RegistryArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-}).annotate({ identifier: "RegistrySummary" });
+export const UnauthorizedException = BadRequestException;
 
-export type SchemaVersionSummary = {
-  readonly SchemaArn?: string;
-  readonly SchemaName?: string;
-  readonly SchemaVersion?: string;
-  readonly Type?: Type;
-};
+export type UnauthorizedException = typeof UnauthorizedException.Type;
 
-export const SchemaVersionSummary = Schema.Struct({
-  SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Type: Schema.optionalKey(optionalRestJsonMember(Type)),
-}).annotate({ identifier: "SchemaVersionSummary" });
+export const DeleteDiscovererRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    DiscovererId: Schema.String,
+  }),
+);
 
-export type SchemaSummary = {
-  readonly LastModified?: string;
-  readonly SchemaArn?: string;
-  readonly SchemaName?: string;
-  readonly tags?: Tags;
-  readonly VersionCount?: number;
-};
+export type DeleteDiscovererRequest = typeof DeleteDiscovererRequest.Type;
 
-export const SchemaSummary = Schema.Struct({
-  LastModified: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-  VersionCount: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-}).annotate({ identifier: "SchemaSummary" });
+export const NotFoundException = BadRequestException;
 
-export type SearchSchemaVersionSummary = {
-  readonly CreatedDate?: string;
-  readonly SchemaVersion?: string;
-  readonly Type?: Type;
-};
+export type NotFoundException = typeof NotFoundException.Type;
 
-export const SearchSchemaVersionSummary = Schema.Struct({
-  CreatedDate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Type: Schema.optionalKey(optionalRestJsonMember(Type)),
-}).annotate({ identifier: "SearchSchemaVersionSummary" });
+export const DeleteRegistryRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RegistryName: Schema.String,
+  }),
+);
 
-export type SearchSchemaSummary = {
-  readonly RegistryName?: string;
-  readonly SchemaArn?: string;
-  readonly SchemaName?: string;
-  readonly SchemaVersions?: globalThis.ReadonlyArray<SearchSchemaVersionSummary>;
-};
+export type DeleteRegistryRequest = typeof DeleteRegistryRequest.Type;
 
-export const SearchSchemaSummary = Schema.Struct({
-  RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaVersions: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(SearchSchemaVersionSummary)),
-  ),
-}).annotate({ identifier: "SearchSchemaSummary" });
+export const DeleteResourcePolicyRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
 
-export type CreateDiscovererRequest = {
-  readonly Description?: string;
-  readonly SourceArn: string;
-  readonly CrossAccount?: boolean;
-  readonly tags?: Tags;
-};
+export type DeleteResourcePolicyRequest =
+  typeof DeleteResourcePolicyRequest.Type;
 
-export const CreateDiscovererRequest = Schema.Struct({
-  Description: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
+export const DeleteSchemaRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RegistryName: Schema.String,
+    SchemaName: Schema.String,
+  }),
+);
+
+export type DeleteSchemaRequest = typeof DeleteSchemaRequest.Type;
+
+export const DeleteSchemaVersionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RegistryName: Schema.String,
+    SchemaName: Schema.String,
+    SchemaVersion: Schema.String,
+  }),
+);
+
+export type DeleteSchemaVersionRequest = typeof DeleteSchemaVersionRequest.Type;
+
+export const DescribeCodeBindingRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Language: Schema.String,
+    RegistryName: Schema.String,
+    SchemaName: Schema.String,
+    SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type DescribeCodeBindingRequest = typeof DescribeCodeBindingRequest.Type;
+
+export const TooManyRequestsException = BadRequestException;
+
+export type TooManyRequestsException = typeof TooManyRequestsException.Type;
+
+export const DescribeDiscovererRequest = DeleteDiscovererRequest;
+
+export type DescribeDiscovererRequest = typeof DescribeDiscovererRequest.Type;
+
+export const DescribeRegistryRequest = DeleteRegistryRequest;
+
+export type DescribeRegistryRequest = typeof DescribeRegistryRequest.Type;
+
+export const DescribeSchemaRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RegistryName: Schema.String,
+    SchemaName: Schema.String,
+    SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type DescribeSchemaRequest = typeof DescribeSchemaRequest.Type;
+
+export const ExportSchemaRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RegistryName: Schema.String,
+    SchemaName: Schema.String,
+    SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Type: Schema.String,
+  }),
+);
+
+export type ExportSchemaRequest = typeof ExportSchemaRequest.Type;
+
+export const ExportSchemaResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Content: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
+
+export type ExportSchemaResponseContent =
+  typeof ExportSchemaResponseContent.Type;
+
+export const GetCodeBindingSourceRequest = DescribeCodeBindingRequest;
+
+export type GetCodeBindingSourceRequest =
+  typeof GetCodeBindingSourceRequest.Type;
+
+export const GetCodeBindingSourceResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Body: Schema.optionalKey(
+        Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
+      ),
+    }),
+);
+
+export type GetCodeBindingSourceResponse =
+  typeof GetCodeBindingSourceResponse.Type;
+
+export const GetDiscoveredSchemaResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Content: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetDiscoveredSchemaResponseContent =
+  typeof GetDiscoveredSchemaResponseContent.Type;
+
+export const GetResourcePolicyRequest = DeleteResourcePolicyRequest;
+
+export type GetResourcePolicyRequest = typeof GetResourcePolicyRequest.Type;
+
+export const GetResourcePolicyResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      RevisionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+  );
+
+export type GetResourcePolicyResponseContent =
+  typeof GetResourcePolicyResponseContent.Type;
+
+export const ListDiscoverersRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    DiscovererIdPrefix: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    Limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  SourceArn: Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(1600).annotate({
-      expected: "a string with at most 1600 code points",
-    }),
-  ),
-  CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
+    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    SourceArnPrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
 
-export type CreateDiscovererResponseContent = {
-  readonly Description?: string;
-  readonly DiscovererArn?: string;
-  readonly DiscovererId?: string;
-  readonly SourceArn?: string;
-  readonly State?: DiscovererState;
-  readonly CrossAccount?: boolean;
-  readonly tags?: Tags;
-};
+export type ListDiscoverersRequest = typeof ListDiscoverersRequest.Type;
 
-export const CreateDiscovererResponseContent = Schema.Struct({
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  DiscovererArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
-  CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
-
-export type BadRequestException = {
-  readonly Code: string;
-  readonly Message: string;
-};
-
-export const BadRequestException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
-
-export type ConflictException = {
-  readonly Code: string;
-  readonly Message: string;
-};
-
-export const ConflictException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
-
-export type ForbiddenException = {
-  readonly Code: string;
-  readonly Message: string;
-};
-
-export const ForbiddenException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
-
-export type InternalServerErrorException = {
-  readonly Code: string;
-  readonly Message: string;
-};
-
-export const InternalServerErrorException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
-
-export type ServiceUnavailableException = {
-  readonly Code: string;
-  readonly Message: string;
-};
-
-export const ServiceUnavailableException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
-
-export type UnauthorizedException = {
-  readonly Code: string;
-  readonly Message: string;
-};
-
-export const UnauthorizedException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
-
-export type CreateRegistryRequest = {
-  readonly Description?: string;
-  readonly RegistryName: string;
-  readonly tags?: Tags;
-};
-
-export const CreateRegistryRequest = Schema.Struct({
-  Description: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
+export const ListRegistriesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
-  ),
-  RegistryName: Schema.String,
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
+    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    RegistryNamePrefix: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String),
+    ),
+    Scope: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
 
-export type CreateRegistryResponseContent = {
-  readonly Description?: string;
-  readonly RegistryArn?: string;
-  readonly RegistryName?: string;
-  readonly tags?: Tags;
-};
+export type ListRegistriesRequest = typeof ListRegistriesRequest.Type;
 
-export const CreateRegistryResponseContent = Schema.Struct({
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
-
-export type CreateSchemaRequest = {
-  readonly Content: string;
-  readonly Description?: string;
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-  readonly tags?: Tags;
-  readonly Type: Type;
-};
-
-export const CreateSchemaRequest = Schema.Struct({
-  Content: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  ).check(
-    Schema.isMaxCodePoints(100000).annotate({
-      expected: "a string with at most 100000 code points",
-    }),
-  ),
-  Description: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
+export const ListSchemaVersionsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
       ),
     ),
+    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    RegistryName: Schema.String,
+    SchemaName: Schema.String,
+  }),
+);
+
+export type ListSchemaVersionsRequest = typeof ListSchemaVersionsRequest.Type;
+
+export const ListSchemasRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    RegistryName: Schema.String,
+    SchemaNamePrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type ListSchemasRequest = typeof ListSchemasRequest.Type;
+
+export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArn: Schema.String,
+  }),
+);
+
+export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
+
+export const PutCodeBindingRequest = DescribeCodeBindingRequest;
+
+export type PutCodeBindingRequest = typeof PutCodeBindingRequest.Type;
+
+export const GoneException = BadRequestException;
+
+export type GoneException = typeof GoneException.Type;
+
+export const PutResourcePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Policy: Schema.String,
+    RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    RevisionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  }),
+);
+
+export type PutResourcePolicyRequest = typeof PutResourcePolicyRequest.Type;
+
+export const PutResourcePolicyResponseContent =
+  GetResourcePolicyResponseContent;
+
+export type PutResourcePolicyResponseContent =
+  typeof PutResourcePolicyResponseContent.Type;
+
+export const PreconditionFailedException = BadRequestException;
+
+export type PreconditionFailedException =
+  typeof PreconditionFailedException.Type;
+
+export const SearchSchemasRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Keywords: Schema.String,
+    Limit: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    RegistryName: Schema.String,
+  }),
+);
+
+export type SearchSchemasRequest = typeof SearchSchemasRequest.Type;
+
+export const StartDiscovererRequest = DeleteDiscovererRequest;
+
+export type StartDiscovererRequest = typeof StartDiscovererRequest.Type;
+
+export const StopDiscovererRequest = DeleteDiscovererRequest;
+
+export type StopDiscovererRequest = typeof StopDiscovererRequest.Type;
+
+export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArn: Schema.String,
+    TagKeys: Schema.Array(Schema.String),
+  }),
+);
+
+export type UntagResourceRequest = typeof UntagResourceRequest.Type;
+
+export const UpdateDiscovererRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Description: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        ),
+      ),
+    ),
+    DiscovererId: Schema.String,
+    CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+  }),
+);
+
+export type UpdateDiscovererRequest = typeof UpdateDiscovererRequest.Type;
+
+export const UpdateRegistryRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Description: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        ),
+      ),
+    ),
+    RegistryName: Schema.String,
+  }),
+);
+
+export type UpdateRegistryRequest = typeof UpdateRegistryRequest.Type;
+
+export const Tags = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.String).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "Tags",
+      expected: "an object with property names matching the schema",
+    }),
   ),
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-  Type: Type,
-});
+);
 
-export type CreateSchemaResponseContent = {
-  readonly Description?: string;
-  readonly LastModified?: string;
-  readonly SchemaArn?: string;
-  readonly SchemaName?: string;
-  readonly SchemaVersion?: string;
-  readonly tags?: Tags;
-  readonly Type?: string;
-  readonly VersionCreatedDate?: string;
-};
+export type Tags = typeof Tags.Type;
 
-export const CreateSchemaResponseContent = Schema.Struct({
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  LastModified: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-  Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  VersionCreatedDate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-});
+export const DiscovererState = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "DiscovererState" }),
+);
 
-export type DeleteDiscovererRequest = { readonly DiscovererId: string };
+export type DiscovererState = typeof DiscovererState.Type;
 
-export const DeleteDiscovererRequest = Schema.Struct({
-  DiscovererId: Schema.String,
-});
+export const Type = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "Type" }),
+);
 
-export type NotFoundException = {
-  readonly Code: string;
-  readonly Message: string;
-};
+export type Type = typeof Type.Type;
 
-export const NotFoundException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
+export const CodeGenerationStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.annotate({ identifier: "CodeGenerationStatus" }),
+);
 
-export type DeleteRegistryRequest = { readonly RegistryName: string };
+export type CodeGenerationStatus = typeof CodeGenerationStatus.Type;
 
-export const DeleteRegistryRequest = Schema.Struct({
-  RegistryName: Schema.String,
-});
+export const CreateDiscovererRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Description: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        ),
+      ),
+    ),
+    SourceArn: Schema.String.check(
+      Schema.isMinCodePoints(20).annotate({
+        expected: "a string with at least 20 code points",
+      }),
+      Schema.isMaxCodePoints(1600).annotate({
+        expected: "a string with at most 1600 code points",
+      }),
+    ),
+    CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+  }),
+);
 
-export type DeleteResourcePolicyRequest = { readonly RegistryName?: string };
+export type CreateDiscovererRequest = typeof CreateDiscovererRequest.Type;
 
-export const DeleteResourcePolicyRequest = Schema.Struct({
-  RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+export const CreateRegistryRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Description: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        ),
+      ),
+    ),
+    RegistryName: Schema.String,
+    tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+  }),
+);
 
-export type DeleteSchemaRequest = {
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-};
+export type CreateRegistryRequest = typeof CreateRegistryRequest.Type;
 
-export const DeleteSchemaRequest = Schema.Struct({
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-});
+export const CreateRegistryResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      RegistryArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+    }),
+);
 
-export type DeleteSchemaVersionRequest = {
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-  readonly SchemaVersion: string;
-};
+export type CreateRegistryResponseContent =
+  typeof CreateRegistryResponseContent.Type;
 
-export const DeleteSchemaVersionRequest = Schema.Struct({
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-  SchemaVersion: Schema.String,
-});
+export const CreateSchemaResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      LastModified: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+      ),
+      SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+      Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      VersionCreatedDate: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+      ),
+    }),
+);
 
-export type DescribeCodeBindingRequest = {
-  readonly Language: string;
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-  readonly SchemaVersion?: string;
-};
+export type CreateSchemaResponseContent =
+  typeof CreateSchemaResponseContent.Type;
 
-export const DescribeCodeBindingRequest = Schema.Struct({
-  Language: Schema.String,
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+export const DescribeRegistryResponseContent = CreateRegistryResponseContent;
 
-export type DescribeCodeBindingResponseContent = {
-  readonly CreationDate?: string;
-  readonly LastModified?: string;
-  readonly SchemaVersion?: string;
-  readonly Status?: CodeGenerationStatus;
-};
+export type DescribeRegistryResponseContent =
+  typeof DescribeRegistryResponseContent.Type;
 
-export const DescribeCodeBindingResponseContent = Schema.Struct({
-  CreationDate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  LastModified: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Status: Schema.optionalKey(optionalRestJsonMember(CodeGenerationStatus)),
-});
+export const DescribeSchemaResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Content: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      LastModified: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+      ),
+      SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+      Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      VersionCreatedDate: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+      ),
+    }),
+);
 
-export type TooManyRequestsException = {
-  readonly Code: string;
-  readonly Message: string;
-};
+export type DescribeSchemaResponseContent =
+  typeof DescribeSchemaResponseContent.Type;
 
-export const TooManyRequestsException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
+export const ListTagsForResourceResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+    }),
+  );
 
-export type DescribeDiscovererRequest = { readonly DiscovererId: string };
+export type ListTagsForResourceResponseContent =
+  typeof ListTagsForResourceResponseContent.Type;
 
-export const DescribeDiscovererRequest = Schema.Struct({
-  DiscovererId: Schema.String,
-});
+export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArn: Schema.String,
+    tags: Tags,
+  }),
+);
 
-export type DescribeDiscovererResponseContent = {
-  readonly Description?: string;
-  readonly DiscovererArn?: string;
-  readonly DiscovererId?: string;
-  readonly SourceArn?: string;
-  readonly State?: DiscovererState;
-  readonly CrossAccount?: boolean;
-  readonly tags?: Tags;
-};
+export type TagResourceRequest = typeof TagResourceRequest.Type;
 
-export const DescribeDiscovererResponseContent = Schema.Struct({
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  DiscovererArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
-  CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
+export const UpdateRegistryResponseContent = CreateRegistryResponseContent;
 
-export type DescribeRegistryRequest = { readonly RegistryName: string };
+export type UpdateRegistryResponseContent =
+  typeof UpdateRegistryResponseContent.Type;
 
-export const DescribeRegistryRequest = Schema.Struct({
-  RegistryName: Schema.String,
-});
+export const UpdateSchemaResponseContent = CreateSchemaResponseContent;
 
-export type DescribeRegistryResponseContent = {
-  readonly Description?: string;
-  readonly RegistryArn?: string;
-  readonly RegistryName?: string;
-  readonly tags?: Tags;
-};
+export type UpdateSchemaResponseContent =
+  typeof UpdateSchemaResponseContent.Type;
 
-export const DescribeRegistryResponseContent = Schema.Struct({
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
+export const RegistrySummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RegistryArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+  }).annotate({ identifier: "RegistrySummary" }),
+);
 
-export type DescribeSchemaRequest = {
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-  readonly SchemaVersion?: string;
-};
+export type RegistrySummary = typeof RegistrySummary.Type;
 
-export const DescribeSchemaRequest = Schema.Struct({
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+export const SchemaSummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    LastModified: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+    ),
+    SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+    VersionCount: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "SchemaSummary" }),
+);
 
-export type DescribeSchemaResponseContent = {
-  readonly Content?: string;
-  readonly Description?: string;
-  readonly LastModified?: string;
-  readonly SchemaArn?: string;
-  readonly SchemaName?: string;
-  readonly SchemaVersion?: string;
-  readonly tags?: Tags;
-  readonly Type?: string;
-  readonly VersionCreatedDate?: string;
-};
+export type SchemaSummary = typeof SchemaSummary.Type;
 
-export const DescribeSchemaResponseContent = Schema.Struct({
-  Content: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  LastModified: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-  Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  VersionCreatedDate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-});
+export const CreateDiscovererResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      DiscovererArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
+      CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+      tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+    }),
+);
 
-export type ExportSchemaRequest = {
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-  readonly SchemaVersion?: string;
-  readonly Type: string;
-};
+export type CreateDiscovererResponseContent =
+  typeof CreateDiscovererResponseContent.Type;
 
-export const ExportSchemaRequest = Schema.Struct({
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Type: Schema.String,
-});
+export const DescribeDiscovererResponseContent =
+  CreateDiscovererResponseContent;
 
-export type ExportSchemaResponseContent = {
-  readonly Content?: string;
-  readonly SchemaArn?: string;
-  readonly SchemaName?: string;
-  readonly SchemaVersion?: string;
-  readonly Type?: string;
-};
+export type DescribeDiscovererResponseContent =
+  typeof DescribeDiscovererResponseContent.Type;
 
-export const ExportSchemaResponseContent = Schema.Struct({
-  Content: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+export const StartDiscovererResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
+    }),
+);
 
-export type GetCodeBindingSourceRequest = {
-  readonly Language: string;
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-  readonly SchemaVersion?: string;
-};
+export type StartDiscovererResponseContent =
+  typeof StartDiscovererResponseContent.Type;
 
-export const GetCodeBindingSourceRequest = Schema.Struct({
-  Language: Schema.String,
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
+export const StopDiscovererResponseContent = StartDiscovererResponseContent;
 
-export type GetCodeBindingSourceResponse = {
-  readonly Body?: globalThis.Uint8Array;
-};
+export type StopDiscovererResponseContent =
+  typeof StopDiscovererResponseContent.Type;
 
-export const GetCodeBindingSourceResponse = Schema.Struct({
-  Body: Schema.optionalKey(
-    Schema.Uint8Array.annotate({ expected: "Uint8Array" }),
-  ),
-});
+export const UpdateDiscovererResponseContent = CreateDiscovererResponseContent;
 
-export type GetDiscoveredSchemaRequest = {
-  readonly Events: globalThis.ReadonlyArray<string>;
-  readonly Type: Type;
-};
+export type UpdateDiscovererResponseContent =
+  typeof UpdateDiscovererResponseContent.Type;
 
-export const GetDiscoveredSchemaRequest = Schema.Struct({
-  Events: Schema.Array(
-    Schema.String.check(
+export const DiscovererSummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    DiscovererArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    SourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
+    CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+  }).annotate({ identifier: "DiscovererSummary" }),
+);
+
+export type DiscovererSummary = typeof DiscovererSummary.Type;
+
+export const CreateSchemaRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Content: Schema.String.check(
       Schema.isMinLength(1).annotate({
         expected: "a value with a length of at least 1",
       }),
-    ).check(
       Schema.isMaxCodePoints(100000).annotate({
         expected: "a string with at most 100000 code points",
       }),
     ),
-  )
-    .check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    )
-    .check(
-      Schema.isMaxLength(10).annotate({
-        expected: "a value with a length of at most 10",
-      }),
-    ),
-  Type: Type,
-});
-
-export type GetDiscoveredSchemaResponseContent = { readonly Content?: string };
-
-export const GetDiscoveredSchemaResponseContent = Schema.Struct({
-  Content: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetResourcePolicyRequest = { readonly RegistryName?: string };
-
-export const GetResourcePolicyRequest = Schema.Struct({
-  RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type GetResourcePolicyResponseContent = {
-  readonly Policy?: string;
-  readonly RevisionId?: string;
-};
-
-export const GetResourcePolicyResponseContent = Schema.Struct({
-  Policy: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.annotate({ contentMediaType: "application/json" }),
-    ),
-  ),
-  RevisionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type ListDiscoverersRequest = {
-  readonly DiscovererIdPrefix?: string;
-  readonly Limit?: number;
-  readonly NextToken?: string;
-  readonly SourceArnPrefix?: string;
-};
-
-export const ListDiscoverersRequest = Schema.Struct({
-  DiscovererIdPrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SourceArnPrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type ListDiscoverersResponseContent = {
-  readonly Discoverers?: globalThis.ReadonlyArray<DiscovererSummary>;
-  readonly NextToken?: string;
-};
-
-export const ListDiscoverersResponseContent = Schema.Struct({
-  Discoverers: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(DiscovererSummary)),
-  ),
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type ListRegistriesRequest = {
-  readonly Limit?: number;
-  readonly NextToken?: string;
-  readonly RegistryNamePrefix?: string;
-  readonly Scope?: string;
-};
-
-export const ListRegistriesRequest = Schema.Struct({
-  Limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryNamePrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Scope: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type ListRegistriesResponseContent = {
-  readonly NextToken?: string;
-  readonly Registries?: globalThis.ReadonlyArray<RegistrySummary>;
-};
-
-export const ListRegistriesResponseContent = Schema.Struct({
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Registries: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(RegistrySummary)),
-  ),
-});
-
-export type ListSchemaVersionsRequest = {
-  readonly Limit?: number;
-  readonly NextToken?: string;
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-};
-
-export const ListSchemaVersionsRequest = Schema.Struct({
-  Limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-});
-
-export type ListSchemaVersionsResponseContent = {
-  readonly NextToken?: string;
-  readonly SchemaVersions?: globalThis.ReadonlyArray<SchemaVersionSummary>;
-};
-
-export const ListSchemaVersionsResponseContent = Schema.Struct({
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaVersions: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(SchemaVersionSummary)),
-  ),
-});
-
-export type ListSchemasRequest = {
-  readonly Limit?: number;
-  readonly NextToken?: string;
-  readonly RegistryName: string;
-  readonly SchemaNamePrefix?: string;
-};
-
-export const ListSchemasRequest = Schema.Struct({
-  Limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryName: Schema.String,
-  SchemaNamePrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type ListSchemasResponseContent = {
-  readonly NextToken?: string;
-  readonly Schemas?: globalThis.ReadonlyArray<SchemaSummary>;
-};
-
-export const ListSchemasResponseContent = Schema.Struct({
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Schemas: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(SchemaSummary)),
-  ),
-});
-
-export type ListTagsForResourceRequest = { readonly ResourceArn: string };
-
-export const ListTagsForResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String,
-});
-
-export type ListTagsForResourceResponseContent = { readonly tags?: Tags };
-
-export const ListTagsForResourceResponseContent = Schema.Struct({
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
-
-export type PutCodeBindingRequest = {
-  readonly Language: string;
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-  readonly SchemaVersion?: string;
-};
-
-export const PutCodeBindingRequest = Schema.Struct({
-  Language: Schema.String,
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type PutCodeBindingResponseContent = {
-  readonly CreationDate?: string;
-  readonly LastModified?: string;
-  readonly SchemaVersion?: string;
-  readonly Status?: CodeGenerationStatus;
-};
-
-export const PutCodeBindingResponseContent = Schema.Struct({
-  CreationDate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  LastModified: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Status: Schema.optionalKey(optionalRestJsonMember(CodeGenerationStatus)),
-});
-
-export type GoneException = { readonly Code: string; readonly Message: string };
-
-export const GoneException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
-
-export type PutResourcePolicyRequest = {
-  readonly Policy: string;
-  readonly RegistryName?: string;
-  readonly RevisionId?: string;
-};
-
-export const PutResourcePolicyRequest = Schema.Struct({
-  Policy: Schema.String.annotate({ contentMediaType: "application/json" }),
-  RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RevisionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type PutResourcePolicyResponseContent = {
-  readonly Policy?: string;
-  readonly RevisionId?: string;
-};
-
-export const PutResourcePolicyResponseContent = Schema.Struct({
-  Policy: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.annotate({ contentMediaType: "application/json" }),
-    ),
-  ),
-  RevisionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-});
-
-export type PreconditionFailedException = {
-  readonly Code: string;
-  readonly Message: string;
-};
-
-export const PreconditionFailedException = Schema.Struct({
-  Code: Schema.String,
-  Message: Schema.String,
-});
-
-export type SearchSchemasRequest = {
-  readonly Keywords: string;
-  readonly Limit?: number;
-  readonly NextToken?: string;
-  readonly RegistryName: string;
-};
-
-export const SearchSchemasRequest = Schema.Struct({
-  Keywords: Schema.String,
-  Limit: Schema.optionalKey(optionalRestJsonMember(Schema.Finite)),
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryName: Schema.String,
-});
-
-export type SearchSchemasResponseContent = {
-  readonly NextToken?: string;
-  readonly Schemas?: globalThis.ReadonlyArray<SearchSchemaSummary>;
-};
-
-export const SearchSchemasResponseContent = Schema.Struct({
-  NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  Schemas: Schema.optionalKey(
-    optionalRestJsonMember(Schema.Array(SearchSchemaSummary)),
-  ),
-});
-
-export type StartDiscovererRequest = { readonly DiscovererId: string };
-
-export const StartDiscovererRequest = Schema.Struct({
-  DiscovererId: Schema.String,
-});
-
-export type StartDiscovererResponseContent = {
-  readonly DiscovererId?: string;
-  readonly State?: DiscovererState;
-};
-
-export const StartDiscovererResponseContent = Schema.Struct({
-  DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
-});
-
-export type StopDiscovererRequest = { readonly DiscovererId: string };
-
-export const StopDiscovererRequest = Schema.Struct({
-  DiscovererId: Schema.String,
-});
-
-export type StopDiscovererResponseContent = {
-  readonly DiscovererId?: string;
-  readonly State?: DiscovererState;
-};
-
-export const StopDiscovererResponseContent = Schema.Struct({
-  DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
-});
-
-export type TagResourceRequest = {
-  readonly ResourceArn: string;
-  readonly tags: Tags;
-};
-
-export const TagResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String,
-  tags: Tags,
-});
-
-export type UntagResourceRequest = {
-  readonly ResourceArn: string;
-  readonly TagKeys: globalThis.ReadonlyArray<string>;
-};
-
-export const UntagResourceRequest = Schema.Struct({
-  ResourceArn: Schema.String,
-  TagKeys: Schema.Array(Schema.String),
-});
-
-export type UpdateDiscovererRequest = {
-  readonly Description?: string;
-  readonly DiscovererId: string;
-  readonly CrossAccount?: boolean;
-};
-
-export const UpdateDiscovererRequest = Schema.Struct({
-  Description: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
+    Description: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        ),
       ),
     ),
-  ),
-  DiscovererId: Schema.String,
-  CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-});
+    RegistryName: Schema.String,
+    SchemaName: Schema.String,
+    tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+    Type: Type,
+  }),
+);
 
-export type UpdateDiscovererResponseContent = {
-  readonly Description?: string;
-  readonly DiscovererArn?: string;
-  readonly DiscovererId?: string;
-  readonly SourceArn?: string;
-  readonly State?: DiscovererState;
-  readonly CrossAccount?: boolean;
-  readonly tags?: Tags;
-};
+export type CreateSchemaRequest = typeof CreateSchemaRequest.Type;
 
-export const UpdateDiscovererResponseContent = Schema.Struct({
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  DiscovererArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  DiscovererId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  State: Schema.optionalKey(optionalRestJsonMember(DiscovererState)),
-  CrossAccount: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
-
-export type UpdateRegistryRequest = {
-  readonly Description?: string;
-  readonly RegistryName: string;
-};
-
-export const UpdateRegistryRequest = Schema.Struct({
-  Description: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
-    ),
-  ),
-  RegistryName: Schema.String,
-});
-
-export type UpdateRegistryResponseContent = {
-  readonly Description?: string;
-  readonly RegistryArn?: string;
-  readonly RegistryName?: string;
-  readonly tags?: Tags;
-};
-
-export const UpdateRegistryResponseContent = Schema.Struct({
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-});
-
-export type UpdateSchemaRequest = {
-  readonly ClientTokenId?: string;
-  readonly Content?: string;
-  readonly Description?: string;
-  readonly RegistryName: string;
-  readonly SchemaName: string;
-  readonly Type?: Type;
-};
-
-export const UpdateSchemaRequest = Schema.Struct({
-  ClientTokenId: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(36).annotate({
-          expected: "a string with at most 36 code points",
-        }),
-      ),
-    ),
-  ),
-  Content: Schema.optionalKey(
-    optionalRestJsonMember(
+export const GetDiscoveredSchemaRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Events: Schema.Array(
       Schema.String.check(
         Schema.isMinLength(1).annotate({
           expected: "a value with a length of at least 1",
         }),
-      ).check(
         Schema.isMaxCodePoints(100000).annotate({
           expected: "a string with at most 100000 code points",
         }),
       ),
+    ).check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+      Schema.isMaxLength(10).annotate({
+        expected: "a value with a length of at most 10",
+      }),
     ),
-  ),
-  Description: Schema.optionalKey(
-    optionalRestJsonMember(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
+    Type: Type,
+  }),
+);
+
+export type GetDiscoveredSchemaRequest = typeof GetDiscoveredSchemaRequest.Type;
+
+export const UpdateSchemaRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ClientTokenId: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+          Schema.isMaxCodePoints(36).annotate({
+            expected: "a string with at most 36 code points",
+          }),
+        ),
       ),
     ),
-  ),
-  RegistryName: Schema.String,
-  SchemaName: Schema.String,
-  Type: Schema.optionalKey(optionalRestJsonMember(Type)),
-});
+    Content: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+          Schema.isMaxCodePoints(100000).annotate({
+            expected: "a string with at most 100000 code points",
+          }),
+        ),
+      ),
+    ),
+    Description: Schema.optionalKey(
+      optionalRestJsonMember(
+        Schema.String.check(
+          Schema.isMinCodePoints(0).annotate({
+            expected: "a string with at least 0 code points",
+          }),
+          Schema.isMaxCodePoints(256).annotate({
+            expected: "a string with at most 256 code points",
+          }),
+        ),
+      ),
+    ),
+    RegistryName: Schema.String,
+    SchemaName: Schema.String,
+    Type: Schema.optionalKey(optionalRestJsonMember(Type)),
+  }),
+);
 
-export type UpdateSchemaResponseContent = {
-  readonly Description?: string;
-  readonly LastModified?: string;
-  readonly SchemaArn?: string;
-  readonly SchemaName?: string;
-  readonly SchemaVersion?: string;
-  readonly tags?: Tags;
-  readonly Type?: string;
-  readonly VersionCreatedDate?: string;
-};
+export type UpdateSchemaRequest = typeof UpdateSchemaRequest.Type;
 
-export const UpdateSchemaResponseContent = Schema.Struct({
-  Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  LastModified: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-  SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-  Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  VersionCreatedDate: Schema.optionalKey(
-    optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
-  ),
-});
+export const SchemaVersionSummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Type: Schema.optionalKey(optionalRestJsonMember(Type)),
+  }).annotate({ identifier: "SchemaVersionSummary" }),
+);
+
+export type SchemaVersionSummary = typeof SchemaVersionSummary.Type;
+
+export const SearchSchemaVersionSummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    CreatedDate: Schema.optionalKey(
+      optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+    ),
+    SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Type: Schema.optionalKey(optionalRestJsonMember(Type)),
+  }).annotate({ identifier: "SearchSchemaVersionSummary" }),
+);
+
+export type SearchSchemaVersionSummary = typeof SearchSchemaVersionSummary.Type;
+
+export const DescribeCodeBindingResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      CreationDate: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+      ),
+      LastModified: Schema.optionalKey(
+        optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+      ),
+      SchemaVersion: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      Status: Schema.optionalKey(optionalRestJsonMember(CodeGenerationStatus)),
+    }),
+  );
+
+export type DescribeCodeBindingResponseContent =
+  typeof DescribeCodeBindingResponseContent.Type;
+
+export const PutCodeBindingResponseContent = DescribeCodeBindingResponseContent;
+
+export type PutCodeBindingResponseContent =
+  typeof PutCodeBindingResponseContent.Type;
+
+export const ListRegistriesResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      Registries: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(RegistrySummary)),
+      ),
+    }),
+);
+
+export type ListRegistriesResponseContent =
+  typeof ListRegistriesResponseContent.Type;
+
+export const ListSchemasResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Schemas: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(SchemaSummary)),
+    ),
+  }),
+);
+
+export type ListSchemasResponseContent = typeof ListSchemasResponseContent.Type;
+
+export const ListDiscoverersResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Discoverers: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(DiscovererSummary)),
+      ),
+      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    }),
+);
+
+export type ListDiscoverersResponseContent =
+  typeof ListDiscoverersResponseContent.Type;
+
+export const ListSchemaVersionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      SchemaVersions: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(SchemaVersionSummary)),
+      ),
+    }),
+  );
+
+export type ListSchemaVersionsResponseContent =
+  typeof ListSchemaVersionsResponseContent.Type;
+
+export const SearchSchemaSummary = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RegistryName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    SchemaArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    SchemaName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    SchemaVersions: Schema.optionalKey(
+      optionalRestJsonMember(Schema.Array(SearchSchemaVersionSummary)),
+    ),
+  }).annotate({ identifier: "SearchSchemaSummary" }),
+);
+
+export type SearchSchemaSummary = typeof SearchSchemaSummary.Type;
+
+export const SearchSchemasResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      Schemas: Schema.optionalKey(
+        optionalRestJsonMember(Schema.Array(SearchSchemaSummary)),
+      ),
+    }),
+);
+
+export type SearchSchemasResponseContent =
+  typeof SearchSchemasResponseContent.Type;

@@ -1,4 +1,6 @@
-import { Schema, SchemaTransformation, String as Str } from "effect";
+import * as Schema from "effect/Schema";
+import * as SchemaTransformation from "effect/SchemaTransformation";
+import * as Str from "effect/String";
 
 /**
  * The arnLabel pattern accepts a partition or service label such as

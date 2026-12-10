@@ -1,75 +1,9 @@
-import { AwsClient } from "@nomoss/aws";
+import { awsHttpApiClient as AwsClient } from "@nomoss/aws";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
-import * as Fx from "effect";
-import { HttpApiSchema } from "effect/http-api";
-import {
-  AddPermissionRequest,
-  BatchEntryIdsNotDistinct,
-  BatchRequestTooLong,
-  CancelMessageMoveTaskRequest,
-  CancelMessageMoveTaskResult,
-  ChangeMessageVisibilityBatchRequest,
-  ChangeMessageVisibilityBatchResult,
-  ChangeMessageVisibilityRequest,
-  CreateQueueRequest,
-  CreateQueueResult,
-  DeleteMessageBatchRequest,
-  DeleteMessageBatchResult,
-  DeleteMessageRequest,
-  DeleteQueueRequest,
-  EmptyBatchRequest,
-  GetQueueAttributesRequest,
-  GetQueueAttributesResult,
-  GetQueueUrlRequest,
-  GetQueueUrlResult,
-  InvalidAddress,
-  InvalidAttributeName,
-  InvalidAttributeValue,
-  InvalidBatchEntryId,
-  InvalidIdFormat,
-  InvalidMessageContents,
-  InvalidSecurity,
-  KmsAccessDenied,
-  KmsDisabled,
-  KmsInvalidKeyUsage,
-  KmsInvalidState,
-  KmsNotFound,
-  KmsOptInRequired,
-  KmsThrottled,
-  ListDeadLetterSourceQueuesRequest,
-  ListDeadLetterSourceQueuesResult,
-  ListMessageMoveTasksRequest,
-  ListMessageMoveTasksResult,
-  ListQueuesRequest,
-  ListQueuesResult,
-  ListQueueTagsRequest,
-  ListQueueTagsResult,
-  MessageNotInflight,
-  OverLimit,
-  PurgeQueueInProgress,
-  PurgeQueueRequest,
-  QueueDeletedRecently,
-  QueueDoesNotExist,
-  QueueNameExists,
-  ReceiptHandleIsInvalid,
-  ReceiveMessageRequest,
-  ReceiveMessageResult,
-  RemovePermissionRequest,
-  RequestThrottled,
-  ResourceNotFoundException,
-  SendMessageBatchRequest,
-  SendMessageBatchResult,
-  SendMessageRequest,
-  SendMessageResult,
-  SetQueueAttributesRequest,
-  StartMessageMoveTaskRequest,
-  StartMessageMoveTaskResult,
-  TagQueueRequest,
-  TooManyEntriesInBatchRequest,
-  UnsupportedOperation,
-  UntagQueueRequest,
-} from "./schemas.js";
+import * as FxEffect from "effect/Effect";
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
+import * as Schemas from "./schemas.js";
 
 export const sqsService: AwsServiceDefinition = {
   service: "com.amazonaws.sqs#AmazonSQS",
@@ -203,991 +137,1076 @@ export const sqsService: AwsServiceDefinition = {
   awsQueryCompatible: true,
 };
 
-const sqsErrors = {
-  QueueDoesNotExist: {
-    name: "QueueDoesNotExist",
-    code: "AWS.SimpleQueueService.NonExistentQueue",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: QueueDoesNotExist,
-  },
-  UnsupportedOperation: {
-    name: "UnsupportedOperation",
-    code: "AWS.SimpleQueueService.UnsupportedOperation",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: UnsupportedOperation,
-  },
-  InvalidSecurity: {
-    name: "InvalidSecurity",
-    code: "InvalidSecurity",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    schema: InvalidSecurity,
-  },
-  OverLimit: {
-    name: "OverLimit",
-    code: "OverLimit",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    schema: OverLimit,
-  },
-  RequestThrottled: {
-    name: "RequestThrottled",
-    code: "RequestThrottled",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    schema: RequestThrottled,
-  },
-  InvalidAddress: {
-    name: "InvalidAddress",
-    code: "InvalidAddress",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: InvalidAddress,
-  },
-  ResourceNotFoundException: {
-    name: "ResourceNotFoundException",
-    code: "ResourceNotFoundException",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: ResourceNotFoundException,
-  },
-  MessageNotInflight: {
-    name: "MessageNotInflight",
-    code: "AWS.SimpleQueueService.MessageNotInflight",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: MessageNotInflight,
-  },
-  ReceiptHandleIsInvalid: {
-    name: "ReceiptHandleIsInvalid",
-    code: "ReceiptHandleIsInvalid",
-    fault: "client",
-    httpStatus: 404,
-    retryable: null,
-    schema: ReceiptHandleIsInvalid,
-  },
-  BatchEntryIdsNotDistinct: {
-    name: "BatchEntryIdsNotDistinct",
-    code: "AWS.SimpleQueueService.BatchEntryIdsNotDistinct",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: BatchEntryIdsNotDistinct,
-  },
-  EmptyBatchRequest: {
-    name: "EmptyBatchRequest",
-    code: "AWS.SimpleQueueService.EmptyBatchRequest",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: EmptyBatchRequest,
-  },
-  InvalidBatchEntryId: {
-    name: "InvalidBatchEntryId",
-    code: "AWS.SimpleQueueService.InvalidBatchEntryId",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidBatchEntryId,
-  },
-  TooManyEntriesInBatchRequest: {
-    name: "TooManyEntriesInBatchRequest",
-    code: "AWS.SimpleQueueService.TooManyEntriesInBatchRequest",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: TooManyEntriesInBatchRequest,
-  },
-  InvalidAttributeName: {
-    name: "InvalidAttributeName",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidAttributeName,
-  },
-  InvalidAttributeValue: {
-    name: "InvalidAttributeValue",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidAttributeValue,
-  },
-  QueueDeletedRecently: {
-    name: "QueueDeletedRecently",
-    code: "AWS.SimpleQueueService.QueueDeletedRecently",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: QueueDeletedRecently,
-  },
-  QueueNameExists: {
-    name: "QueueNameExists",
-    code: "QueueAlreadyExists",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: QueueNameExists,
-  },
-  InvalidIdFormat: {
-    name: "InvalidIdFormat",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidIdFormat,
-  },
-  PurgeQueueInProgress: {
-    name: "PurgeQueueInProgress",
-    code: "AWS.SimpleQueueService.PurgeQueueInProgress",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    schema: PurgeQueueInProgress,
-  },
-  KmsAccessDenied: {
-    name: "KmsAccessDenied",
-    code: "KMS.AccessDeniedException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: KmsAccessDenied,
-  },
-  KmsDisabled: {
-    name: "KmsDisabled",
-    code: "KMS.DisabledException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: KmsDisabled,
-  },
-  KmsInvalidKeyUsage: {
-    name: "KmsInvalidKeyUsage",
-    code: "KMS.InvalidKeyUsageException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: KmsInvalidKeyUsage,
-  },
-  KmsInvalidState: {
-    name: "KmsInvalidState",
-    code: "KMS.InvalidStateException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: KmsInvalidState,
-  },
-  KmsNotFound: {
-    name: "KmsNotFound",
-    code: "KMS.NotFoundException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: KmsNotFound,
-  },
-  KmsThrottled: {
-    name: "KmsThrottled",
-    code: "KMS.ThrottlingException",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: KmsThrottled,
-  },
-  KmsOptInRequired: {
-    name: "KmsOptInRequired",
-    code: "KMS.OptInRequired",
-    fault: "client",
-    httpStatus: 403,
-    retryable: null,
-    schema: KmsOptInRequired,
-  },
-  InvalidMessageContents: {
-    name: "InvalidMessageContents",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: InvalidMessageContents,
-  },
-  BatchRequestTooLong: {
-    name: "BatchRequestTooLong",
-    code: "AWS.SimpleQueueService.BatchRequestTooLong",
-    fault: "client",
-    httpStatus: 400,
-    retryable: null,
-    schema: BatchRequestTooLong,
-  },
+const sqsErrorQueueDoesNotExist = {
+  name: "QueueDoesNotExist",
+  code: "AWS.SimpleQueueService.NonExistentQueue",
+  retryable: null,
+  schema: Schemas.QueueDoesNotExist,
 };
 
-const addPermissionOperation = {
-  name: "AddPermission",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.AddPermission",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: AddPermissionRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: AddPermissionRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.OverLimit,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorUnsupportedOperation = {
+  name: "UnsupportedOperation",
+  code: "AWS.SimpleQueueService.UnsupportedOperation",
+  retryable: null,
+  schema: Schemas.UnsupportedOperation,
+};
 
-const cancelMessageMoveTaskOperation = {
-  name: "CancelMessageMoveTask",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.CancelMessageMoveTask",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: CancelMessageMoveTaskRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: CancelMessageMoveTaskRequest,
-  output: CancelMessageMoveTaskResult,
-  errors: [
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-    sqsErrors.ResourceNotFoundException,
-  ],
-} as const;
+const sqsErrorInvalidSecurity = {
+  name: "InvalidSecurity",
+  code: "InvalidSecurity",
+  retryable: null,
+  schema: Schemas.InvalidSecurity,
+};
 
-const changeMessageVisibilityOperation = {
-  name: "ChangeMessageVisibility",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ChangeMessageVisibility",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: ChangeMessageVisibilityRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ChangeMessageVisibilityRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.MessageNotInflight,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-    sqsErrors.ReceiptHandleIsInvalid,
-  ],
-} as const;
+const sqsErrorOverLimit = {
+  name: "OverLimit",
+  code: "OverLimit",
+  retryable: null,
+  schema: Schemas.OverLimit,
+};
 
-const changeMessageVisibilityBatchOperation = {
-  name: "ChangeMessageVisibilityBatch",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ChangeMessageVisibilityBatch",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: ChangeMessageVisibilityBatchRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ChangeMessageVisibilityBatchRequest,
-  output: ChangeMessageVisibilityBatchResult,
-  errors: [
-    sqsErrors.BatchEntryIdsNotDistinct,
-    sqsErrors.EmptyBatchRequest,
-    sqsErrors.InvalidBatchEntryId,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.TooManyEntriesInBatchRequest,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorRequestThrottled = {
+  name: "RequestThrottled",
+  code: "RequestThrottled",
+  retryable: null,
+  schema: Schemas.RequestThrottled,
+};
 
-const createQueueOperation = {
-  name: "CreateQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.CreateQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: CreateQueueRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: CreateQueueRequest,
-  output: CreateQueueResult,
-  errors: [
-    sqsErrors.InvalidAttributeName,
-    sqsErrors.InvalidAttributeValue,
-    sqsErrors.QueueDeletedRecently,
-    sqsErrors.QueueNameExists,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorInvalidAddress = {
+  name: "InvalidAddress",
+  code: "InvalidAddress",
+  retryable: null,
+  schema: Schemas.InvalidAddress,
+};
 
-const deleteMessageOperation = {
-  name: "DeleteMessage",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.DeleteMessage",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: DeleteMessageRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: DeleteMessageRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.InvalidIdFormat,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-    sqsErrors.ReceiptHandleIsInvalid,
-  ],
-} as const;
+const sqsErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  code: "ResourceNotFoundException",
+  retryable: null,
+  schema: Schemas.ResourceNotFoundException,
+};
 
-const deleteMessageBatchOperation = {
-  name: "DeleteMessageBatch",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.DeleteMessageBatch",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: DeleteMessageBatchRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: DeleteMessageBatchRequest,
-  output: DeleteMessageBatchResult,
-  errors: [
-    sqsErrors.BatchEntryIdsNotDistinct,
-    sqsErrors.EmptyBatchRequest,
-    sqsErrors.InvalidBatchEntryId,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.TooManyEntriesInBatchRequest,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorMessageNotInflight = {
+  name: "MessageNotInflight",
+  code: "AWS.SimpleQueueService.MessageNotInflight",
+  retryable: null,
+  schema: Schemas.MessageNotInflight,
+};
 
-const deleteQueueOperation = {
-  name: "DeleteQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.DeleteQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: DeleteQueueRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: DeleteQueueRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorReceiptHandleIsInvalid = {
+  name: "ReceiptHandleIsInvalid",
+  code: "ReceiptHandleIsInvalid",
+  retryable: null,
+  schema: Schemas.ReceiptHandleIsInvalid,
+};
 
-const getQueueAttributesOperation = {
-  name: "GetQueueAttributes",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.GetQueueAttributes",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: GetQueueAttributesRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: GetQueueAttributesRequest,
-  output: GetQueueAttributesResult,
-  errors: [
-    sqsErrors.InvalidAttributeName,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorBatchEntryIdsNotDistinct = {
+  name: "BatchEntryIdsNotDistinct",
+  code: "AWS.SimpleQueueService.BatchEntryIdsNotDistinct",
+  retryable: null,
+  schema: Schemas.BatchEntryIdsNotDistinct,
+};
 
-const getQueueUrlOperation = {
-  name: "GetQueueUrl",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.GetQueueUrl",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: GetQueueUrlRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: GetQueueUrlRequest,
-  output: GetQueueUrlResult,
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorEmptyBatchRequest = {
+  name: "EmptyBatchRequest",
+  code: "AWS.SimpleQueueService.EmptyBatchRequest",
+  retryable: null,
+  schema: Schemas.EmptyBatchRequest,
+};
 
-const listDeadLetterSourceQueuesOperation = {
-  name: "ListDeadLetterSourceQueues",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ListDeadLetterSourceQueues",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "queueUrls",
-    pageSize: "MaxResults",
-  },
-  requestFields: {
-    payload: ListDeadLetterSourceQueuesRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ListDeadLetterSourceQueuesRequest,
-  output: ListDeadLetterSourceQueuesResult,
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorInvalidBatchEntryId = {
+  name: "InvalidBatchEntryId",
+  code: "AWS.SimpleQueueService.InvalidBatchEntryId",
+  retryable: null,
+  schema: Schemas.InvalidBatchEntryId,
+};
 
-const listMessageMoveTasksOperation = {
-  name: "ListMessageMoveTasks",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ListMessageMoveTasks",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: ListMessageMoveTasksRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ListMessageMoveTasksRequest,
-  output: ListMessageMoveTasksResult,
-  errors: [
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-    sqsErrors.ResourceNotFoundException,
-  ],
-} as const;
+const sqsErrorTooManyEntriesInBatchRequest = {
+  name: "TooManyEntriesInBatchRequest",
+  code: "AWS.SimpleQueueService.TooManyEntriesInBatchRequest",
+  retryable: null,
+  schema: Schemas.TooManyEntriesInBatchRequest,
+};
 
-const listQueueTagsOperation = {
-  name: "ListQueueTags",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ListQueueTags",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: ListQueueTagsRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ListQueueTagsRequest,
-  output: ListQueueTagsResult,
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorInvalidAttributeName = {
+  name: "InvalidAttributeName",
+  retryable: null,
+  schema: Schemas.InvalidAttributeName,
+};
 
-const listQueuesOperation = {
-  name: "ListQueues",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ListQueues",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {
-    inputToken: "NextToken",
-    outputToken: "NextToken",
-    items: "QueueUrls",
-    pageSize: "MaxResults",
-  },
-  requestFields: {
-    payload: ListQueuesRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ListQueuesRequest,
-  output: ListQueuesResult,
-  errors: [
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorInvalidAttributeValue = {
+  name: "InvalidAttributeValue",
+  retryable: null,
+  schema: Schemas.InvalidAttributeValue,
+};
 
-const purgeQueueOperation = {
-  name: "PurgeQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.PurgeQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: PurgeQueueRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: PurgeQueueRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.PurgeQueueInProgress,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorQueueDeletedRecently = {
+  name: "QueueDeletedRecently",
+  code: "AWS.SimpleQueueService.QueueDeletedRecently",
+  retryable: null,
+  schema: Schemas.QueueDeletedRecently,
+};
 
-const receiveMessageOperation = {
-  name: "ReceiveMessage",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.ReceiveMessage",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: ReceiveMessageRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: ReceiveMessageRequest,
-  output: ReceiveMessageResult,
-  errors: [
-    sqsErrors.KmsAccessDenied,
-    sqsErrors.KmsDisabled,
-    sqsErrors.KmsInvalidKeyUsage,
-    sqsErrors.KmsInvalidState,
-    sqsErrors.KmsNotFound,
-    sqsErrors.KmsThrottled,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.KmsOptInRequired,
-    sqsErrors.OverLimit,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorQueueNameExists = {
+  name: "QueueNameExists",
+  code: "QueueAlreadyExists",
+  retryable: null,
+  schema: Schemas.QueueNameExists,
+};
 
-const removePermissionOperation = {
-  name: "RemovePermission",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.RemovePermission",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: RemovePermissionRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: RemovePermissionRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorInvalidIdFormat = {
+  name: "InvalidIdFormat",
+  retryable: null,
+  schema: Schemas.InvalidIdFormat,
+};
 
-const sendMessageOperation = {
-  name: "SendMessage",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.SendMessage",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: SendMessageRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: SendMessageRequest,
-  output: SendMessageResult,
-  errors: [
-    sqsErrors.InvalidMessageContents,
-    sqsErrors.KmsAccessDenied,
-    sqsErrors.KmsDisabled,
-    sqsErrors.KmsInvalidKeyUsage,
-    sqsErrors.KmsInvalidState,
-    sqsErrors.KmsNotFound,
-    sqsErrors.KmsThrottled,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.KmsOptInRequired,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorPurgeQueueInProgress = {
+  name: "PurgeQueueInProgress",
+  code: "AWS.SimpleQueueService.PurgeQueueInProgress",
+  retryable: null,
+  schema: Schemas.PurgeQueueInProgress,
+};
 
-const sendMessageBatchOperation = {
-  name: "SendMessageBatch",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.SendMessageBatch",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: SendMessageBatchRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: SendMessageBatchRequest,
-  output: SendMessageBatchResult,
-  errors: [
-    sqsErrors.BatchEntryIdsNotDistinct,
-    sqsErrors.BatchRequestTooLong,
-    sqsErrors.EmptyBatchRequest,
-    sqsErrors.InvalidBatchEntryId,
-    sqsErrors.KmsAccessDenied,
-    sqsErrors.KmsDisabled,
-    sqsErrors.KmsInvalidKeyUsage,
-    sqsErrors.KmsInvalidState,
-    sqsErrors.KmsNotFound,
-    sqsErrors.KmsThrottled,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.TooManyEntriesInBatchRequest,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.KmsOptInRequired,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorKmsAccessDenied = {
+  name: "KmsAccessDenied",
+  code: "KMS.AccessDeniedException",
+  retryable: null,
+  schema: Schemas.KmsAccessDenied,
+};
 
-const setQueueAttributesOperation = {
-  name: "SetQueueAttributes",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.SetQueueAttributes",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: SetQueueAttributesRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: SetQueueAttributesRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.InvalidAttributeName,
-    sqsErrors.InvalidAttributeValue,
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.OverLimit,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorKmsDisabled = {
+  name: "KmsDisabled",
+  code: "KMS.DisabledException",
+  retryable: null,
+  schema: Schemas.KmsDisabled,
+};
 
-const startMessageMoveTaskOperation = {
-  name: "StartMessageMoveTask",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.StartMessageMoveTask",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: StartMessageMoveTaskRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: StartMessageMoveTaskRequest,
-  output: StartMessageMoveTaskResult,
-  errors: [
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-    sqsErrors.ResourceNotFoundException,
-  ],
-} as const;
+const sqsErrorKmsInvalidKeyUsage = {
+  name: "KmsInvalidKeyUsage",
+  code: "KMS.InvalidKeyUsageException",
+  retryable: null,
+  schema: Schemas.KmsInvalidKeyUsage,
+};
 
-const tagQueueOperation = {
-  name: "TagQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.TagQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: TagQueueRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: TagQueueRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorKmsInvalidState = {
+  name: "KmsInvalidState",
+  code: "KMS.InvalidStateException",
+  retryable: null,
+  schema: Schemas.KmsInvalidState,
+};
 
-const untagQueueOperation = {
-  name: "UntagQueue",
-  method: "POST",
-  path: "/",
-  headers: {
-    "x-amz-target": "AmazonSQS.UntagQueue",
-    "content-type": "application/x-amz-json-1.0",
-  },
-  idempotencyTokens: [],
-  pagination: {},
-  requestFields: {
-    payload: UntagQueueRequest.pipe(
-      HttpApiSchema.asJson({
-        contentType: "application/x-amz-json-1.0",
-      }),
-    ),
-  },
-  input: UntagQueueRequest,
-  output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
-  errors: [
-    sqsErrors.QueueDoesNotExist,
-    sqsErrors.UnsupportedOperation,
-    sqsErrors.InvalidSecurity,
-    sqsErrors.RequestThrottled,
-    sqsErrors.InvalidAddress,
-  ],
-} as const;
+const sqsErrorKmsNotFound = {
+  name: "KmsNotFound",
+  code: "KMS.NotFoundException",
+  retryable: null,
+  schema: Schemas.KmsNotFound,
+};
+
+const sqsErrorKmsThrottled = {
+  name: "KmsThrottled",
+  code: "KMS.ThrottlingException",
+  retryable: null,
+  schema: Schemas.KmsThrottled,
+};
+
+const sqsErrorKmsOptInRequired = {
+  name: "KmsOptInRequired",
+  code: "KMS.OptInRequired",
+  retryable: null,
+  schema: Schemas.KmsOptInRequired,
+};
+
+const sqsErrorInvalidMessageContents = {
+  name: "InvalidMessageContents",
+  retryable: null,
+  schema: Schemas.InvalidMessageContents,
+};
+
+const sqsErrorBatchRequestTooLong = {
+  name: "BatchRequestTooLong",
+  code: "AWS.SimpleQueueService.BatchRequestTooLong",
+  retryable: null,
+  schema: Schemas.BatchRequestTooLong,
+};
+
+const addPermissionOperation = () =>
+  ({
+    name: "AddPermission",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.AddPermission",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.AddPermissionRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.AddPermissionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorOverLimit,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const cancelMessageMoveTaskOperation = () =>
+  ({
+    name: "CancelMessageMoveTask",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.CancelMessageMoveTask",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.CancelMessageMoveTaskRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.CancelMessageMoveTaskRequest,
+    output: Schemas.CancelMessageMoveTaskResult,
+    errors: [
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+      sqsErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const changeMessageVisibilityOperation = () =>
+  ({
+    name: "ChangeMessageVisibility",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.ChangeMessageVisibility",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.ChangeMessageVisibilityRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ChangeMessageVisibilityRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorMessageNotInflight,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+      sqsErrorReceiptHandleIsInvalid,
+    ],
+  }) as const;
+
+const changeMessageVisibilityBatchOperation = () =>
+  ({
+    name: "ChangeMessageVisibilityBatch",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.ChangeMessageVisibilityBatch",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.ChangeMessageVisibilityBatchRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ChangeMessageVisibilityBatchRequest,
+    output: Schemas.ChangeMessageVisibilityBatchResult,
+    errors: [
+      sqsErrorBatchEntryIdsNotDistinct,
+      sqsErrorEmptyBatchRequest,
+      sqsErrorInvalidBatchEntryId,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorTooManyEntriesInBatchRequest,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const createQueueOperation = () =>
+  ({
+    name: "CreateQueue",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.CreateQueue",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.CreateQueueRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.CreateQueueRequest,
+    output: Schemas.CreateQueueResult,
+    errors: [
+      sqsErrorInvalidAttributeName,
+      sqsErrorInvalidAttributeValue,
+      sqsErrorQueueDeletedRecently,
+      sqsErrorQueueNameExists,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const deleteMessageOperation = () =>
+  ({
+    name: "DeleteMessage",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.DeleteMessage",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.DeleteMessageRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.DeleteMessageRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorInvalidIdFormat,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+      sqsErrorReceiptHandleIsInvalid,
+    ],
+  }) as const;
+
+const deleteMessageBatchOperation = () =>
+  ({
+    name: "DeleteMessageBatch",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.DeleteMessageBatch",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.DeleteMessageBatchRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.DeleteMessageBatchRequest,
+    output: Schemas.DeleteMessageBatchResult,
+    errors: [
+      sqsErrorBatchEntryIdsNotDistinct,
+      sqsErrorEmptyBatchRequest,
+      sqsErrorInvalidBatchEntryId,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorTooManyEntriesInBatchRequest,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const deleteQueueOperation = () =>
+  ({
+    name: "DeleteQueue",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.DeleteQueue",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.DeleteQueueRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.DeleteQueueRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const getQueueAttributesOperation = () =>
+  ({
+    name: "GetQueueAttributes",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.GetQueueAttributes",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.GetQueueAttributesRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.GetQueueAttributesRequest,
+    output: Schemas.GetQueueAttributesResult,
+    errors: [
+      sqsErrorInvalidAttributeName,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const getQueueUrlOperation = () =>
+  ({
+    name: "GetQueueUrl",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.GetQueueUrl",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.GetQueueUrlRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.GetQueueUrlRequest,
+    output: Schemas.GetQueueUrlResult,
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const listDeadLetterSourceQueuesOperation = () =>
+  ({
+    name: "ListDeadLetterSourceQueues",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.ListDeadLetterSourceQueues",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas.ListDeadLetterSourceQueuesRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ListDeadLetterSourceQueuesRequest,
+    output: Schemas.ListDeadLetterSourceQueuesResult,
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const listMessageMoveTasksOperation = () =>
+  ({
+    name: "ListMessageMoveTasks",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.ListMessageMoveTasks",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.ListMessageMoveTasksRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ListMessageMoveTasksRequest,
+    output: Schemas.ListMessageMoveTasksResult,
+    errors: [
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+      sqsErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const listQueueTagsOperation = () =>
+  ({
+    name: "ListQueueTags",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.ListQueueTags",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.ListQueueTagsRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ListQueueTagsRequest,
+    output: Schemas.ListQueueTagsResult,
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const listQueuesOperation = () =>
+  ({
+    name: "ListQueues",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.ListQueues",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: Schemas.ListQueuesRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ListQueuesRequest,
+    output: Schemas.ListQueuesResult,
+    errors: [
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const purgeQueueOperation = () =>
+  ({
+    name: "PurgeQueue",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.PurgeQueue",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.PurgeQueueRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.PurgeQueueRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorPurgeQueueInProgress,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const receiveMessageOperation = () =>
+  ({
+    name: "ReceiveMessage",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.ReceiveMessage",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.ReceiveMessageRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.ReceiveMessageRequest,
+    output: Schemas.ReceiveMessageResult,
+    errors: [
+      sqsErrorKmsAccessDenied,
+      sqsErrorKmsDisabled,
+      sqsErrorKmsInvalidKeyUsage,
+      sqsErrorKmsInvalidState,
+      sqsErrorKmsNotFound,
+      sqsErrorKmsThrottled,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorKmsOptInRequired,
+      sqsErrorOverLimit,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const removePermissionOperation = () =>
+  ({
+    name: "RemovePermission",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.RemovePermission",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.RemovePermissionRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.RemovePermissionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const sendMessageOperation = () =>
+  ({
+    name: "SendMessage",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.SendMessage",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.SendMessageRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.SendMessageRequest,
+    output: Schemas.SendMessageResult,
+    errors: [
+      sqsErrorInvalidMessageContents,
+      sqsErrorKmsAccessDenied,
+      sqsErrorKmsDisabled,
+      sqsErrorKmsInvalidKeyUsage,
+      sqsErrorKmsInvalidState,
+      sqsErrorKmsNotFound,
+      sqsErrorKmsThrottled,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorKmsOptInRequired,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const sendMessageBatchOperation = () =>
+  ({
+    name: "SendMessageBatch",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.SendMessageBatch",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.SendMessageBatchRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.SendMessageBatchRequest,
+    output: Schemas.SendMessageBatchResult,
+    errors: [
+      sqsErrorBatchEntryIdsNotDistinct,
+      sqsErrorBatchRequestTooLong,
+      sqsErrorEmptyBatchRequest,
+      sqsErrorInvalidBatchEntryId,
+      sqsErrorKmsAccessDenied,
+      sqsErrorKmsDisabled,
+      sqsErrorKmsInvalidKeyUsage,
+      sqsErrorKmsInvalidState,
+      sqsErrorKmsNotFound,
+      sqsErrorKmsThrottled,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorTooManyEntriesInBatchRequest,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorKmsOptInRequired,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const setQueueAttributesOperation = () =>
+  ({
+    name: "SetQueueAttributes",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.SetQueueAttributes",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.SetQueueAttributesRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.SetQueueAttributesRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorInvalidAttributeName,
+      sqsErrorInvalidAttributeValue,
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorOverLimit,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const startMessageMoveTaskOperation = () =>
+  ({
+    name: "StartMessageMoveTask",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.StartMessageMoveTask",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.StartMessageMoveTaskRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.StartMessageMoveTaskRequest,
+    output: Schemas.StartMessageMoveTaskResult,
+    errors: [
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+      sqsErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const tagQueueOperation = () =>
+  ({
+    name: "TagQueue",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.TagQueue",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.TagQueueRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.TagQueueRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+const untagQueueOperation = () =>
+  ({
+    name: "UntagQueue",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AmazonSQS.UntagQueue",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: Schemas.UntagQueueRequest.pipe(
+        HttpApiSchema.asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: Schemas.UntagQueueRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      sqsErrorQueueDoesNotExist,
+      sqsErrorUnsupportedOperation,
+      sqsErrorInvalidSecurity,
+      sqsErrorRequestThrottled,
+      sqsErrorInvalidAddress,
+    ],
+  }) as const;
+
+/** Adds a permission to a queue for a specific principal. This allows sharing access to the queue. Success means AWS accepted the request. */
+export const makeAddPermission = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(addPermissionOperation()),
+  );
+
+/** Cancels a specified message movement task. A message movement can only be cancelled when the current status is RUNNING. Cancelling a message movement task does not revert the messages that have already been moved. It can only stop the messages that have not been moved yet. */
+export const makeCancelMessageMoveTask = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(cancelMessageMoveTaskOperation()),
+  );
+
+/** Changes the visibility timeout of a specified message in a queue to a new value. The default visibility timeout for a message is 30 seconds. The minimum is 0 seconds. The maximum is 12 hours. For more information, see Visibility Timeout in the Amazon SQS Developer Guide. Success means AWS accepted the request. */
+export const makeChangeMessageVisibility = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(changeMessageVisibilityOperation()),
+  );
+
+/** Changes the visibility timeout of multiple messages. This is a batch version of ChangeMessageVisibility. The result of the action on each message is reported individually in the response. You can send up to 10 ChangeMessageVisibility requests with each ChangeMessageVisibilityBatch action. */
+export const makeChangeMessageVisibilityBatch = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(changeMessageVisibilityBatchOperation()),
+  );
+
+/** Creates a new standard or FIFO queue. You can pass one or more attributes in the request. Keep the following in mind: */
+export const makeCreateQueue = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(createQueueOperation()),
+  );
+
+/** Deletes the specified message from the specified queue. To select the message to delete, use the ReceiptHandle of the message (not the MessageId which you receive when you send the message). Amazon SQS can delete a message from a queue even if a visibility timeout setting causes the message to be locked by another consumer. Amazon SQS automatically deletes messages left in a queue longer than the retention period configured for the queue. Success means AWS accepted the request. */
+export const makeDeleteMessage = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(deleteMessageOperation()),
+  );
+
+/** Deletes up to ten messages from the specified queue. This is a batch version of DeleteMessage. The result of the action on each message is reported individually in the response. */
+export const makeDeleteMessageBatch = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(deleteMessageBatchOperation()),
+  );
+
+/** Deletes the queue specified by the QueueUrl, regardless of the queue's contents. Success means AWS accepted the request. */
+export const makeDeleteQueue = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(deleteQueueOperation()),
+  );
+
+/** Gets attributes for the specified queue. */
+export const makeGetQueueAttributes = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(getQueueAttributesOperation()),
+  );
+
+/** The GetQueueUrl API returns the URL of an existing Amazon SQS queue. This is useful when you know the queue's name but need to retrieve its URL for further operations. */
+export const makeGetQueueUrl = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(getQueueUrlOperation()),
+  );
+
+/** Returns a list of your queues that have the RedrivePolicy queue attribute configured with a dead-letter queue. This call returns one page. Use listDeadLetterSourceQueuesPages to read subsequent pages. */
+export const makeListDeadLetterSourceQueues = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(listDeadLetterSourceQueuesOperation()),
+  );
+
+/** Gets the most recent message movement tasks (up to 10) under a specific source queue. */
+export const makeListMessageMoveTasks = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(listMessageMoveTasksOperation()),
+  );
+
+/** List all cost allocation tags added to the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues in the Amazon SQS Developer Guide. */
+export const makeListQueueTags = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(listQueueTagsOperation()),
+  );
+
+/** Returns a list of your queues in the current region. The response includes a maximum of 1,000 results. If you specify a value for the optional QueueNamePrefix parameter, only queues with a name that begins with the specified value are returned. This call returns one page. Use listQueuesPages to read subsequent pages. */
+export const makeListQueues = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(listQueuesOperation()),
+  );
+
+/** Deletes available messages in a queue (including in-flight messages) specified by the QueueURL parameter. Success means AWS accepted the request. */
+export const makePurgeQueue = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(purgeQueueOperation()),
+  );
+
+/** Retrieves one or more messages (up to 10), from the specified queue. Using the WaitTimeSeconds parameter enables long-poll support. For more information, see Amazon SQS Long Polling in the Amazon SQS Developer Guide. */
+export const makeReceiveMessage = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(receiveMessageOperation()),
+  );
+
+/** Revokes any permissions in the queue policy that matches the specified Label parameter. Success means AWS accepted the request. */
+export const makeRemovePermission = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(removePermissionOperation()),
+  );
+
+/** Delivers a message to the specified queue. */
+export const makeSendMessage = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(sendMessageOperation()),
+  );
+
+/** You can use SendMessageBatch to send up to 10 messages to the specified queue by assigning either identical or different values to each message (or by not assigning values at all). This is a batch version of SendMessage. For a FIFO queue, multiple messages within a single batch are enqueued in the order they are sent. */
+export const makeSendMessageBatch = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(sendMessageBatchOperation()),
+  );
+
+/** Sets the value of one or more queue attributes, like a policy. When you change a queue's attributes, the change can take up to 60 seconds for most of the attributes to propagate throughout the Amazon SQS system. Changes made to the MessageRetentionPeriod attribute can take up to 15 minutes and will impact existing messages in the queue potentially causing them to be expired and deleted if the MessageRetentionPeriod is reduced below the age of existing messages. Success means AWS accepted the request. */
+export const makeSetQueueAttributes = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(setQueueAttributesOperation()),
+  );
+
+/** Starts an asynchronous task to move messages from a specified source queue to a specified destination queue. */
+export const makeStartMessageMoveTask = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(startMessageMoveTaskOperation()),
+  );
+
+/** Add cost allocation tags to the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues in the Amazon SQS Developer Guide. Success means AWS accepted the request. */
+export const makeTagQueue = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(tagQueueOperation()),
+  );
+
+/** Remove cost allocation tags from the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues in the Amazon SQS Developer Guide. Success means AWS accepted the request. */
+export const makeUntagQueue = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(sqsService)(untagQueueOperation()),
+  );
 
 /** The makeSQSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSQSClient = Fx.Effect.map(AwsClient, (aws) => {
+export const makeSQSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(sqsService);
   const bindOperationPages = aws.bindOperationPages(sqsService);
+  const listDeadLetterSourceQueuesOperationDefinition =
+    listDeadLetterSourceQueuesOperation();
+  const listQueuesOperationDefinition = listQueuesOperation();
   return {
     /** Adds a permission to a queue for a specific principal. This allows sharing access to the queue. Success means AWS accepted the request. */
-    addPermission: bindOperation(addPermissionOperation),
+    addPermission: bindOperation(addPermissionOperation()),
     /** Cancels a specified message movement task. A message movement can only be cancelled when the current status is RUNNING. Cancelling a message movement task does not revert the messages that have already been moved. It can only stop the messages that have not been moved yet. */
-    cancelMessageMoveTask: bindOperation(cancelMessageMoveTaskOperation),
+    cancelMessageMoveTask: bindOperation(cancelMessageMoveTaskOperation()),
     /** Changes the visibility timeout of a specified message in a queue to a new value. The default visibility timeout for a message is 30 seconds. The minimum is 0 seconds. The maximum is 12 hours. For more information, see Visibility Timeout in the Amazon SQS Developer Guide. Success means AWS accepted the request. */
-    changeMessageVisibility: bindOperation(changeMessageVisibilityOperation),
+    changeMessageVisibility: bindOperation(changeMessageVisibilityOperation()),
     /** Changes the visibility timeout of multiple messages. This is a batch version of ChangeMessageVisibility. The result of the action on each message is reported individually in the response. You can send up to 10 ChangeMessageVisibility requests with each ChangeMessageVisibilityBatch action. */
     changeMessageVisibilityBatch: bindOperation(
-      changeMessageVisibilityBatchOperation,
+      changeMessageVisibilityBatchOperation(),
     ),
     /** Creates a new standard or FIFO queue. You can pass one or more attributes in the request. Keep the following in mind: */
-    createQueue: bindOperation(createQueueOperation),
+    createQueue: bindOperation(createQueueOperation()),
     /** Deletes the specified message from the specified queue. To select the message to delete, use the ReceiptHandle of the message (not the MessageId which you receive when you send the message). Amazon SQS can delete a message from a queue even if a visibility timeout setting causes the message to be locked by another consumer. Amazon SQS automatically deletes messages left in a queue longer than the retention period configured for the queue. Success means AWS accepted the request. */
-    deleteMessage: bindOperation(deleteMessageOperation),
+    deleteMessage: bindOperation(deleteMessageOperation()),
     /** Deletes up to ten messages from the specified queue. This is a batch version of DeleteMessage. The result of the action on each message is reported individually in the response. */
-    deleteMessageBatch: bindOperation(deleteMessageBatchOperation),
+    deleteMessageBatch: bindOperation(deleteMessageBatchOperation()),
     /** Deletes the queue specified by the QueueUrl, regardless of the queue's contents. Success means AWS accepted the request. */
-    deleteQueue: bindOperation(deleteQueueOperation),
+    deleteQueue: bindOperation(deleteQueueOperation()),
     /** Gets attributes for the specified queue. */
-    getQueueAttributes: bindOperation(getQueueAttributesOperation),
+    getQueueAttributes: bindOperation(getQueueAttributesOperation()),
     /** The GetQueueUrl API returns the URL of an existing Amazon SQS queue. This is useful when you know the queue's name but need to retrieve its URL for further operations. */
-    getQueueUrl: bindOperation(getQueueUrlOperation),
+    getQueueUrl: bindOperation(getQueueUrlOperation()),
     /** Returns a list of your queues that have the RedrivePolicy queue attribute configured with a dead-letter queue. This call returns one page. Use listDeadLetterSourceQueuesPages to read subsequent pages. */
     listDeadLetterSourceQueues: bindOperation(
-      listDeadLetterSourceQueuesOperation,
+      listDeadLetterSourceQueuesOperationDefinition,
     ),
     /** Gets the most recent message movement tasks (up to 10) under a specific source queue. */
-    listMessageMoveTasks: bindOperation(listMessageMoveTasksOperation),
+    listMessageMoveTasks: bindOperation(listMessageMoveTasksOperation()),
     /** List all cost allocation tags added to the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues in the Amazon SQS Developer Guide. */
-    listQueueTags: bindOperation(listQueueTagsOperation),
+    listQueueTags: bindOperation(listQueueTagsOperation()),
     /** Returns a list of your queues in the current region. The response includes a maximum of 1,000 results. If you specify a value for the optional QueueNamePrefix parameter, only queues with a name that begins with the specified value are returned. This call returns one page. Use listQueuesPages to read subsequent pages. */
-    listQueues: bindOperation(listQueuesOperation),
+    listQueues: bindOperation(listQueuesOperationDefinition),
     /** Deletes available messages in a queue (including in-flight messages) specified by the QueueURL parameter. Success means AWS accepted the request. */
-    purgeQueue: bindOperation(purgeQueueOperation),
+    purgeQueue: bindOperation(purgeQueueOperation()),
     /** Retrieves one or more messages (up to 10), from the specified queue. Using the WaitTimeSeconds parameter enables long-poll support. For more information, see Amazon SQS Long Polling in the Amazon SQS Developer Guide. */
-    receiveMessage: bindOperation(receiveMessageOperation),
+    receiveMessage: bindOperation(receiveMessageOperation()),
     /** Revokes any permissions in the queue policy that matches the specified Label parameter. Success means AWS accepted the request. */
-    removePermission: bindOperation(removePermissionOperation),
+    removePermission: bindOperation(removePermissionOperation()),
     /** Delivers a message to the specified queue. */
-    sendMessage: bindOperation(sendMessageOperation),
+    sendMessage: bindOperation(sendMessageOperation()),
     /** You can use SendMessageBatch to send up to 10 messages to the specified queue by assigning either identical or different values to each message (or by not assigning values at all). This is a batch version of SendMessage. For a FIFO queue, multiple messages within a single batch are enqueued in the order they are sent. */
-    sendMessageBatch: bindOperation(sendMessageBatchOperation),
+    sendMessageBatch: bindOperation(sendMessageBatchOperation()),
     /** Sets the value of one or more queue attributes, like a policy. When you change a queue's attributes, the change can take up to 60 seconds for most of the attributes to propagate throughout the Amazon SQS system. Changes made to the MessageRetentionPeriod attribute can take up to 15 minutes and will impact existing messages in the queue potentially causing them to be expired and deleted if the MessageRetentionPeriod is reduced below the age of existing messages. Success means AWS accepted the request. */
-    setQueueAttributes: bindOperation(setQueueAttributesOperation),
+    setQueueAttributes: bindOperation(setQueueAttributesOperation()),
     /** Starts an asynchronous task to move messages from a specified source queue to a specified destination queue. */
-    startMessageMoveTask: bindOperation(startMessageMoveTaskOperation),
+    startMessageMoveTask: bindOperation(startMessageMoveTaskOperation()),
     /** Add cost allocation tags to the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues in the Amazon SQS Developer Guide. Success means AWS accepted the request. */
-    tagQueue: bindOperation(tagQueueOperation),
+    tagQueue: bindOperation(tagQueueOperation()),
     /** Remove cost allocation tags from the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues in the Amazon SQS Developer Guide. Success means AWS accepted the request. */
-    untagQueue: bindOperation(untagQueueOperation),
+    untagQueue: bindOperation(untagQueueOperation()),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listDeadLetterSourceQueuesPages: bindOperationPages(
-      listDeadLetterSourceQueuesOperation,
+      listDeadLetterSourceQueuesOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-    listQueuesPages: bindOperationPages(listQueuesOperation),
+    listQueuesPages: bindOperationPages(listQueuesOperationDefinition),
   };
 });

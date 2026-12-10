@@ -7,10 +7,10 @@ import {
   Path,
   Schema,
 } from "effect";
-import { awsClientDirectory, awsServiceClients } from "../awsClientPackages.js";
 import { AwsClientGenerator } from "../awsCloudControl/clientGenerator.js";
 import { makeGenerationWorkspace } from "../codegen/generationWorkspace.js";
-import { TypeScriptModulePublisher } from "../typeScriptModulePublisher.js";
+import { TypeScriptModulePublisher } from "../codegen/typeScriptModulePublisher.js";
+import { awsClientDirectory, awsServiceClients } from "./awsClientPackages.js";
 import type { AwsServiceResourceManifest } from "./model.js";
 
 interface AwsServiceOperationSource {
@@ -129,7 +129,15 @@ export class AwsServiceOperationGeneration extends Context.Service<AwsServiceOpe
 
         const files = yield* publisher.publishModules(directory, modules);
 
-        return { entry, files };
+        // The typed emitter declares shared patterns in schemas.ts. Remove the
+        // old generated module only after the new files pass validation and
+        // have been written. FileSystem.remove tolerates a missing file with
+        // force enabled. See refs/effect/packages/effect/src/FileSystem.ts.
+        yield* fs.remove(path.join(directory, "schemaPatterns.ts"), {
+          force: true,
+        });
+
+        return { entry, files, stats: client.stats };
       });
 
       /**

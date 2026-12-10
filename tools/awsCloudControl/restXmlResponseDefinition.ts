@@ -31,7 +31,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
       const operations = yield* AwsOperationDefinition;
 
       const factory = ts.factory;
-      const effectSchema = access("Fx", "Schema");
+      const effectSchema = identifier("FxSchema");
 
       const emptyResponse = (status: number) =>
         call(access("HttpApiSchema", "Empty"), [
@@ -67,7 +67,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
           property("headers", factory.createObjectLiteralExpression(headers)),
         ]);
 
-        const struct = access("Fx", "Struct");
+        const struct = identifier("FxStruct");
         const renameKeys = access(struct, "renameKeys");
         const members = Record.mapEntries(names, (wire, member) => [
           wire,
@@ -141,7 +141,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         return call(factory.createPropertyAccessExpression(source, "pipe"), [
           call(access(effectSchema, "decodeTo"), [
             target,
-            call(access(access("Fx", "SchemaTransformation"), "transform"), [
+            call(access("FxSchemaTransformation", "transform"), [
               factory.createObjectLiteralExpression(
                 [
                   factory.createPropertyAssignment("decode", transform(decode)),
@@ -169,7 +169,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
       ) =>
         Option.match(prefix, {
           onNone: () => {
-            const pick = call(access(access("Fx", "Struct"), "pick"), [
+            const pick = call(access(identifier("FxStruct"), "pick"), [
               strings(Record.keys(names)),
             ]);
             const selected = call(access(output, "mapFields"), [pick]);
@@ -265,7 +265,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         }: Extract<XmlResponse, { readonly _tag: "Payload" }>,
       ) => {
         const members = [member];
-        const pick = call(access(access("Fx", "Struct"), "pick"), [
+        const pick = call(access(identifier("FxStruct"), "pick"), [
           strings(members),
         ]);
         const field = call(access(output, "mapFields"), [pick]);
@@ -273,7 +273,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
         const decoded = factory.createObjectLiteralExpression([
           factory.createPropertyAssignment(literal(member), identifier("body")),
         ]);
-        const getters = access("Fx", "SchemaGetter");
+        const getters = identifier("FxSchemaGetter");
         const transform = factory.createObjectLiteralExpression([
           property(
             "decode",
@@ -336,7 +336,7 @@ export class AwsRestXmlResponseDefinition extends Context.Service<AwsRestXmlResp
           }),
           Match.tag("Payload", ({ member, allowEmpty }) => {
             const selected = call(access(output, "mapFields"), [
-              call(access(access("Fx", "Struct"), "pick"), [strings(members)]),
+              call(access(identifier("FxStruct"), "pick"), [strings(members)]),
             ]);
 
             return call(access("AwsXml", "awsRestXmlPayload"), [

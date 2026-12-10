@@ -106,6 +106,30 @@
         "overrides": [
           {
             "include": [
+              "providers/aws/sdk/**/*.ts",
+              "tests/support/awsPerformance/**/*.ts",
+              "tests/support/awsPerformanceNomoss.ts"
+            ],
+            "options": {
+              "barrelImportPackages": []
+            }
+          },
+          {
+            "include": [
+              "providers/aws/sdk/client-core/awsXmlDocument.ts"
+            ],
+            "options": {
+              "barrelImportPackages": [],
+              "allowedExperimentalApis": [
+                "effect/encoding/Xml#Element",
+                "effect/encoding/Xml#XmlError",
+                "effect/encoding/Xml#decodeString",
+                "effect/encoding/Xml#elements"
+              ]
+            }
+          },
+          {
+            "include": [
               "src/providers/stripe/client/generated/resourceBindings/**/*.ts"
             ],
             "options": {

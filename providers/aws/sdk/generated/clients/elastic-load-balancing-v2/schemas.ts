@@ -1,1054 +1,2456 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import {
   awsXmlList,
   awsXmlMap,
   awsXmlStruct,
 } from "@nomoss/aws/rest-xml-codecs";
-import { Schema } from "effect";
+import { apply } from "effect/Function";
+import * as Schema from "effect/Schema";
 
-export type Certificate = {
-  readonly CertificateArn?: string;
-  readonly IsDefault?: boolean;
-};
+const initializeSchema = /* @__PURE__ */ apply(undefined);
 
-export const Certificate = awsXmlStruct(
-  Schema.Struct({
-    CertificateArn: Schema.optionalKey(Schema.String),
-    IsDefault: Schema.optionalKey(Schema.Boolean),
-  }).annotate({ identifier: "Certificate" }),
+const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^(ipv4pool-coip-)[a-zA-Z0-9]+$", "u"),
+  ),
 );
 
-export type Tag = { readonly Key: string; readonly Value?: string };
+const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$", "u"),
+  ),
+);
 
-export const Tag = Schema.Struct({
-  Key: Schema.String.check(
+const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(
+    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+  ),
+);
+
+const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^(ipam-pool-)[a-zA-Z0-9]+$", "u")),
+);
+
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9._]+$", "u")),
+);
+
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^(HTTPS?|#\\{protocol\\})$", "u")),
+);
+
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  Schema.isPattern(new globalThis.RegExp("^(2|4|5)\\d\\d$", "u")),
+);
+
+export const CertificateNotFoundException = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        Message: Schema.optionalKey(Schema.String),
+      }),
+    ),
+);
+
+export type CertificateNotFoundException =
+  typeof CertificateNotFoundException.Type;
+
+export const ListenerNotFoundException = CertificateNotFoundException;
+
+export type ListenerNotFoundException = typeof ListenerNotFoundException.Type;
+
+export const TooManyCertificatesException = CertificateNotFoundException;
+
+export type TooManyCertificatesException =
+  typeof TooManyCertificatesException.Type;
+
+export const AddTagsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ),
+);
+
+export type AddTagsOutput = typeof AddTagsOutput.Type;
+
+export const DuplicateTagKeysException = CertificateNotFoundException;
+
+export type DuplicateTagKeysException = typeof DuplicateTagKeysException.Type;
+
+export const LoadBalancerNotFoundException = CertificateNotFoundException;
+
+export type LoadBalancerNotFoundException =
+  typeof LoadBalancerNotFoundException.Type;
+
+export const RuleNotFoundException = CertificateNotFoundException;
+
+export type RuleNotFoundException = typeof RuleNotFoundException.Type;
+
+export const TargetGroupNotFoundException = CertificateNotFoundException;
+
+export type TargetGroupNotFoundException =
+  typeof TargetGroupNotFoundException.Type;
+
+export const TooManyTagsException = CertificateNotFoundException;
+
+export type TooManyTagsException = typeof TooManyTagsException.Type;
+
+export const TrustStoreNotFoundException = CertificateNotFoundException;
+
+export type TrustStoreNotFoundException =
+  typeof TrustStoreNotFoundException.Type;
+
+export const InvalidRevocationContentException = CertificateNotFoundException;
+
+export type InvalidRevocationContentException =
+  typeof InvalidRevocationContentException.Type;
+
+export const RevocationContentNotFoundException = CertificateNotFoundException;
+
+export type RevocationContentNotFoundException =
+  typeof RevocationContentNotFoundException.Type;
+
+export const TooManyTrustStoreRevocationEntriesException =
+  CertificateNotFoundException;
+
+export type TooManyTrustStoreRevocationEntriesException =
+  typeof TooManyTrustStoreRevocationEntriesException.Type;
+
+export const ALPNPolicyNotSupportedException = CertificateNotFoundException;
+
+export type ALPNPolicyNotSupportedException =
+  typeof ALPNPolicyNotSupportedException.Type;
+
+export const DuplicateListenerException = CertificateNotFoundException;
+
+export type DuplicateListenerException = typeof DuplicateListenerException.Type;
+
+export const IncompatibleProtocolsException = CertificateNotFoundException;
+
+export type IncompatibleProtocolsException =
+  typeof IncompatibleProtocolsException.Type;
+
+export const InvalidConfigurationRequestException =
+  CertificateNotFoundException;
+
+export type InvalidConfigurationRequestException =
+  typeof InvalidConfigurationRequestException.Type;
+
+export const InvalidLoadBalancerActionException = CertificateNotFoundException;
+
+export type InvalidLoadBalancerActionException =
+  typeof InvalidLoadBalancerActionException.Type;
+
+export const SSLPolicyNotFoundException = CertificateNotFoundException;
+
+export type SSLPolicyNotFoundException = typeof SSLPolicyNotFoundException.Type;
+
+export const TargetGroupAssociationLimitException =
+  CertificateNotFoundException;
+
+export type TargetGroupAssociationLimitException =
+  typeof TargetGroupAssociationLimitException.Type;
+
+export const TooManyActionsException = CertificateNotFoundException;
+
+export type TooManyActionsException = typeof TooManyActionsException.Type;
+
+export const TooManyListenersException = CertificateNotFoundException;
+
+export type TooManyListenersException = typeof TooManyListenersException.Type;
+
+export const TooManyRegistrationsForTargetIdException =
+  CertificateNotFoundException;
+
+export type TooManyRegistrationsForTargetIdException =
+  typeof TooManyRegistrationsForTargetIdException.Type;
+
+export const TooManyTargetsException = CertificateNotFoundException;
+
+export type TooManyTargetsException = typeof TooManyTargetsException.Type;
+
+export const TooManyUniqueTargetGroupsPerLoadBalancerException =
+  CertificateNotFoundException;
+
+export type TooManyUniqueTargetGroupsPerLoadBalancerException =
+  typeof TooManyUniqueTargetGroupsPerLoadBalancerException.Type;
+
+export const TrustStoreNotReadyException = CertificateNotFoundException;
+
+export type TrustStoreNotReadyException =
+  typeof TrustStoreNotReadyException.Type;
+
+export const UnsupportedProtocolException = CertificateNotFoundException;
+
+export type UnsupportedProtocolException =
+  typeof UnsupportedProtocolException.Type;
+
+export const AllocationIdNotFoundException = CertificateNotFoundException;
+
+export type AllocationIdNotFoundException =
+  typeof AllocationIdNotFoundException.Type;
+
+export const AvailabilityZoneNotSupportedException =
+  CertificateNotFoundException;
+
+export type AvailabilityZoneNotSupportedException =
+  typeof AvailabilityZoneNotSupportedException.Type;
+
+export const DuplicateLoadBalancerNameException = CertificateNotFoundException;
+
+export type DuplicateLoadBalancerNameException =
+  typeof DuplicateLoadBalancerNameException.Type;
+
+export const InvalidSchemeException = CertificateNotFoundException;
+
+export type InvalidSchemeException = typeof InvalidSchemeException.Type;
+
+export const InvalidSecurityGroupException = CertificateNotFoundException;
+
+export type InvalidSecurityGroupException =
+  typeof InvalidSecurityGroupException.Type;
+
+export const InvalidSubnetException = CertificateNotFoundException;
+
+export type InvalidSubnetException = typeof InvalidSubnetException.Type;
+
+export const OperationNotPermittedException = CertificateNotFoundException;
+
+export type OperationNotPermittedException =
+  typeof OperationNotPermittedException.Type;
+
+export const ResourceInUseException = CertificateNotFoundException;
+
+export type ResourceInUseException = typeof ResourceInUseException.Type;
+
+export const SubnetNotFoundException = CertificateNotFoundException;
+
+export type SubnetNotFoundException = typeof SubnetNotFoundException.Type;
+
+export const TooManyLoadBalancersException = CertificateNotFoundException;
+
+export type TooManyLoadBalancersException =
+  typeof TooManyLoadBalancersException.Type;
+
+export const PriorityInUseException = CertificateNotFoundException;
+
+export type PriorityInUseException = typeof PriorityInUseException.Type;
+
+export const TooManyRulesException = CertificateNotFoundException;
+
+export type TooManyRulesException = typeof TooManyRulesException.Type;
+
+export const TooManyTargetGroupsException = CertificateNotFoundException;
+
+export type TooManyTargetGroupsException =
+  typeof TooManyTargetGroupsException.Type;
+
+export const DuplicateTargetGroupNameException = CertificateNotFoundException;
+
+export type DuplicateTargetGroupNameException =
+  typeof DuplicateTargetGroupNameException.Type;
+
+export const CaCertificatesBundleNotFoundException =
+  CertificateNotFoundException;
+
+export type CaCertificatesBundleNotFoundException =
+  typeof CaCertificatesBundleNotFoundException.Type;
+
+export const DuplicateTrustStoreNameException = CertificateNotFoundException;
+
+export type DuplicateTrustStoreNameException =
+  typeof DuplicateTrustStoreNameException.Type;
+
+export const InvalidCaCertificatesBundleException =
+  CertificateNotFoundException;
+
+export type InvalidCaCertificatesBundleException =
+  typeof InvalidCaCertificatesBundleException.Type;
+
+export const TooManyTrustStoresException = CertificateNotFoundException;
+
+export type TooManyTrustStoresException =
+  typeof TooManyTrustStoresException.Type;
+
+export const DeleteListenerInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ListenerArn: Schema.String,
+  }),
+);
+
+export type DeleteListenerInput = typeof DeleteListenerInput.Type;
+
+export const DeleteListenerOutput = AddTagsOutput;
+
+export type DeleteListenerOutput = typeof DeleteListenerOutput.Type;
+
+export const DeleteLoadBalancerInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    LoadBalancerArn: Schema.String,
+  }),
+);
+
+export type DeleteLoadBalancerInput = typeof DeleteLoadBalancerInput.Type;
+
+export const DeleteLoadBalancerOutput = AddTagsOutput;
+
+export type DeleteLoadBalancerOutput = typeof DeleteLoadBalancerOutput.Type;
+
+export const DeleteRuleInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RuleArn: Schema.String,
+  }),
+);
+
+export type DeleteRuleInput = typeof DeleteRuleInput.Type;
+
+export const DeleteRuleOutput = AddTagsOutput;
+
+export type DeleteRuleOutput = typeof DeleteRuleOutput.Type;
+
+export const DeleteSharedTrustStoreAssociationInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TrustStoreArn: Schema.String,
+      ResourceArn: Schema.String,
+    }),
+  );
+
+export type DeleteSharedTrustStoreAssociationInput =
+  typeof DeleteSharedTrustStoreAssociationInput.Type;
+
+export const DeleteSharedTrustStoreAssociationOutput = AddTagsOutput;
+
+export type DeleteSharedTrustStoreAssociationOutput =
+  typeof DeleteSharedTrustStoreAssociationOutput.Type;
+
+export const DeleteAssociationSameAccountException =
+  CertificateNotFoundException;
+
+export type DeleteAssociationSameAccountException =
+  typeof DeleteAssociationSameAccountException.Type;
+
+export const TrustStoreAssociationNotFoundException =
+  CertificateNotFoundException;
+
+export type TrustStoreAssociationNotFoundException =
+  typeof TrustStoreAssociationNotFoundException.Type;
+
+export const DeleteTargetGroupInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TargetGroupArn: Schema.String,
+  }),
+);
+
+export type DeleteTargetGroupInput = typeof DeleteTargetGroupInput.Type;
+
+export const DeleteTargetGroupOutput = AddTagsOutput;
+
+export type DeleteTargetGroupOutput = typeof DeleteTargetGroupOutput.Type;
+
+export const DeleteTrustStoreInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TrustStoreArn: Schema.String,
+  }),
+);
+
+export type DeleteTrustStoreInput = typeof DeleteTrustStoreInput.Type;
+
+export const DeleteTrustStoreOutput = AddTagsOutput;
+
+export type DeleteTrustStoreOutput = typeof DeleteTrustStoreOutput.Type;
+
+export const TrustStoreInUseException = CertificateNotFoundException;
+
+export type TrustStoreInUseException = typeof TrustStoreInUseException.Type;
+
+export const DeregisterTargetsOutput = AddTagsOutput;
+
+export type DeregisterTargetsOutput = typeof DeregisterTargetsOutput.Type;
+
+export const InvalidTargetException = CertificateNotFoundException;
+
+export type InvalidTargetException = typeof InvalidTargetException.Type;
+
+export const DescribeAccountLimitsInput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  ),
+);
+
+export type DescribeAccountLimitsInput = typeof DescribeAccountLimitsInput.Type;
+
+export const DescribeCapacityReservationInput = DeleteLoadBalancerInput;
+
+export type DescribeCapacityReservationInput =
+  typeof DescribeCapacityReservationInput.Type;
+
+export const DescribeListenerAttributesInput = DeleteListenerInput;
+
+export type DescribeListenerAttributesInput =
+  typeof DescribeListenerAttributesInput.Type;
+
+export const DescribeListenerCertificatesInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      ListenerArn: Schema.String,
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  );
+
+export type DescribeListenerCertificatesInput =
+  typeof DescribeListenerCertificatesInput.Type;
+
+export const DescribeListenersInput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      LoadBalancerArn: Schema.optionalKey(Schema.String),
+      ListenerArns: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  ),
+);
+
+export type DescribeListenersInput = typeof DescribeListenersInput.Type;
+
+export const DescribeLoadBalancerAttributesInput = DeleteLoadBalancerInput;
+
+export type DescribeLoadBalancerAttributesInput =
+  typeof DescribeLoadBalancerAttributesInput.Type;
+
+export const DescribeLoadBalancersInput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      LoadBalancerArns: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Names: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  ),
+);
+
+export type DescribeLoadBalancersInput = typeof DescribeLoadBalancersInput.Type;
+
+export const DescribeRulesInput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      ListenerArn: Schema.optionalKey(Schema.String),
+      RuleArns: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  ),
+);
+
+export type DescribeRulesInput = typeof DescribeRulesInput.Type;
+
+export const DescribeTagsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArns: awsXmlList(Schema.Array(Schema.String), "member", true),
+  }),
+);
+
+export type DescribeTagsInput = typeof DescribeTagsInput.Type;
+
+export const DescribeTargetGroupAttributesInput = DeleteTargetGroupInput;
+
+export type DescribeTargetGroupAttributesInput =
+  typeof DescribeTargetGroupAttributesInput.Type;
+
+export const DescribeTargetGroupsInput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      LoadBalancerArn: Schema.optionalKey(Schema.String),
+      TargetGroupArns: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Names: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  ),
+);
+
+export type DescribeTargetGroupsInput = typeof DescribeTargetGroupsInput.Type;
+
+export const HealthUnavailableException = CertificateNotFoundException;
+
+export type HealthUnavailableException = typeof HealthUnavailableException.Type;
+
+export const DescribeTrustStoreAssociationsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TrustStoreArn: Schema.String,
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  );
+
+export type DescribeTrustStoreAssociationsInput =
+  typeof DescribeTrustStoreAssociationsInput.Type;
+
+export const DescribeTrustStoreRevocationsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TrustStoreArn: Schema.String,
+      RevocationIds: Schema.optionalKey(
+        awsXmlList(
+          Schema.Array(
+            Schema.Number.check(
+              Schema.isFinite().annotate({ expected: "a finite number" }),
+            ),
+          ),
+          "member",
+          true,
+        ),
+      ),
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  );
+
+export type DescribeTrustStoreRevocationsInput =
+  typeof DescribeTrustStoreRevocationsInput.Type;
+
+export const RevocationIdNotFoundException = CertificateNotFoundException;
+
+export type RevocationIdNotFoundException =
+  typeof RevocationIdNotFoundException.Type;
+
+export const GetResourcePolicyInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArn: Schema.String,
+  }),
+);
+
+export type GetResourcePolicyInput = typeof GetResourcePolicyInput.Type;
+
+export const ResourceNotFoundException = CertificateNotFoundException;
+
+export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
+
+export const GetTrustStoreCaCertificatesBundleInput = DeleteTrustStoreInput;
+
+export type GetTrustStoreCaCertificatesBundleInput =
+  typeof GetTrustStoreCaCertificatesBundleInput.Type;
+
+export const GetTrustStoreCaCertificatesBundleOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        Location: Schema.optionalKey(Schema.String),
+      }),
+    ),
+  );
+
+export type GetTrustStoreCaCertificatesBundleOutput =
+  typeof GetTrustStoreCaCertificatesBundleOutput.Type;
+
+export const GetTrustStoreRevocationContentInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TrustStoreArn: Schema.String,
+      RevocationId: Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ),
+    }),
+  );
+
+export type GetTrustStoreRevocationContentInput =
+  typeof GetTrustStoreRevocationContentInput.Type;
+
+export const GetTrustStoreRevocationContentOutput =
+  GetTrustStoreCaCertificatesBundleOutput;
+
+export type GetTrustStoreRevocationContentOutput =
+  typeof GetTrustStoreRevocationContentOutput.Type;
+
+export const CapacityDecreaseRequestsLimitExceededException =
+  CertificateNotFoundException;
+
+export type CapacityDecreaseRequestsLimitExceededException =
+  typeof CapacityDecreaseRequestsLimitExceededException.Type;
+
+export const CapacityReservationPendingException = CertificateNotFoundException;
+
+export type CapacityReservationPendingException =
+  typeof CapacityReservationPendingException.Type;
+
+export const CapacityUnitsLimitExceededException = CertificateNotFoundException;
+
+export type CapacityUnitsLimitExceededException =
+  typeof CapacityUnitsLimitExceededException.Type;
+
+export const InsufficientCapacityException = CertificateNotFoundException;
+
+export type InsufficientCapacityException =
+  typeof InsufficientCapacityException.Type;
+
+export const PriorRequestNotCompleteException = CertificateNotFoundException;
+
+export type PriorRequestNotCompleteException =
+  typeof PriorRequestNotCompleteException.Type;
+
+export const ModifyTrustStoreInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TrustStoreArn: Schema.String,
+    CaCertificatesBundleS3Bucket: Schema.String,
+    CaCertificatesBundleS3Key: Schema.String,
+    CaCertificatesBundleS3ObjectVersion: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type ModifyTrustStoreInput = typeof ModifyTrustStoreInput.Type;
+
+export const RegisterTargetsOutput = AddTagsOutput;
+
+export type RegisterTargetsOutput = typeof RegisterTargetsOutput.Type;
+
+export const RemoveListenerCertificatesOutput = AddTagsOutput;
+
+export type RemoveListenerCertificatesOutput =
+  typeof RemoveListenerCertificatesOutput.Type;
+
+export const RemoveTagsOutput = AddTagsOutput;
+
+export type RemoveTagsOutput = typeof RemoveTagsOutput.Type;
+
+export const RemoveTrustStoreRevocationsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TrustStoreArn: Schema.String,
+      RevocationIds: awsXmlList(
+        Schema.Array(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+        "member",
+        true,
+      ),
+    }),
+  );
+
+export type RemoveTrustStoreRevocationsInput =
+  typeof RemoveTrustStoreRevocationsInput.Type;
+
+export const RemoveTrustStoreRevocationsOutput = AddTagsOutput;
+
+export type RemoveTrustStoreRevocationsOutput =
+  typeof RemoveTrustStoreRevocationsOutput.Type;
+
+export const Certificate = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      CertificateArn: Schema.optionalKey(Schema.String),
+      IsDefault: Schema.optionalKey(Schema.Boolean),
+    }).annotate({ identifier: "Certificate" }),
+  ),
+);
+
+export type Certificate = typeof Certificate.Type;
+
+export const ProtocolEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("HTTP"),
+    Schema.Literal("HTTPS"),
+    Schema.Literal("TCP"),
+    Schema.Literal("TLS"),
+    Schema.Literal("UDP"),
+    Schema.Literal("TCP_UDP"),
+    Schema.Literal("GENEVE"),
+    Schema.Literal("QUIC"),
+    Schema.Literal("TCP_QUIC"),
+  ]).annotate({ identifier: "ProtocolEnum" }),
+);
+
+export type ProtocolEnum = typeof ProtocolEnum.Type;
+
+export const SubnetMapping = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      SubnetId: Schema.optionalKey(Schema.String),
+      AllocationId: Schema.optionalKey(Schema.String),
+      PrivateIPv4Address: Schema.optionalKey(Schema.String),
+      IPv6Address: Schema.optionalKey(Schema.String),
+      SourceNatIpv6Prefix: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "SubnetMapping" }),
+  ),
+);
+
+export type SubnetMapping = typeof SubnetMapping.Type;
+
+export const LoadBalancerSchemeEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("internet-facing"),
+    Schema.Literal("internal"),
+  ]).annotate({ identifier: "LoadBalancerSchemeEnum" }),
+);
+
+export type LoadBalancerSchemeEnum = typeof LoadBalancerSchemeEnum.Type;
+
+export const LoadBalancerTypeEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("application"),
+    Schema.Literal("network"),
+    Schema.Literal("gateway"),
+  ]).annotate({ identifier: "LoadBalancerTypeEnum" }),
+);
+
+export type LoadBalancerTypeEnum = typeof LoadBalancerTypeEnum.Type;
+
+export const IpAddressType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("ipv4"),
+    Schema.Literal("dualstack"),
+    Schema.Literal("dualstack-without-public-ipv4"),
+  ]).annotate({ identifier: "IpAddressType" }),
+);
+
+export type IpAddressType = typeof IpAddressType.Type;
+
+export const CustomerOwnedIpv4Pool = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+    schemaPattern.annotate({ identifier: "CustomerOwnedIpv4Pool" }),
+  ),
+);
+
+export type CustomerOwnedIpv4Pool = typeof CustomerOwnedIpv4Pool.Type;
+
+export const EnablePrefixForIpv6SourceNatEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([Schema.Literal("on"), Schema.Literal("off")]).annotate({
+      identifier: "EnablePrefixForIpv6SourceNatEnum",
+    }),
+  );
+
+export type EnablePrefixForIpv6SourceNatEnum =
+  typeof EnablePrefixForIpv6SourceNatEnum.Type;
+
+export const Path = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
     Schema.isMinLength(1).annotate({
       expected: "a value with a length of at least 1",
     }),
-  )
-    .check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-      ).annotate({
-        expected:
-          "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-      }),
-    ),
-  Value: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
-        }),
-      ),
+    Schema.isMaxCodePoints(1024).annotate({
+      identifier: "Path",
+      expected: "a string with at most 1024 code points",
+    }),
   ),
-}).annotate({ identifier: "Tag" });
-
-export type RevocationType = "CRL";
-
-export const RevocationType = Schema.Literal("CRL").annotate({
-  identifier: "RevocationType",
-});
-
-export type RevocationContent = {
-  readonly S3Bucket?: string;
-  readonly S3Key?: string;
-  readonly S3ObjectVersion?: string;
-  readonly RevocationType?: RevocationType;
-};
-
-export const RevocationContent = awsXmlStruct(
-  Schema.Struct({
-    S3Bucket: Schema.optionalKey(Schema.String),
-    S3Key: Schema.optionalKey(Schema.String),
-    S3ObjectVersion: Schema.optionalKey(Schema.String),
-    RevocationType: Schema.optionalKey(RevocationType),
-  }).annotate({ identifier: "RevocationContent" }),
 );
 
-export type TrustStoreRevocation = {
-  readonly TrustStoreArn?: string;
-  readonly RevocationId?: number;
-  readonly RevocationType?: RevocationType;
-  readonly NumberOfRevokedEntries?: number;
-};
+export type Path = typeof Path.Type;
 
-export const TrustStoreRevocation = awsXmlStruct(
-  Schema.Struct({
-    TrustStoreArn: Schema.optionalKey(Schema.String),
-    RevocationId: Schema.optionalKey(Schema.Finite),
-    RevocationType: Schema.optionalKey(RevocationType),
-    NumberOfRevokedEntries: Schema.optionalKey(Schema.Finite),
-  }).annotate({ identifier: "TrustStoreRevocation" }),
+export const Matcher = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      HttpCode: Schema.optionalKey(Schema.String),
+      GrpcCode: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "Matcher" }),
+  ),
 );
 
-export type ProtocolEnum =
-  | "HTTP"
-  | "HTTPS"
-  | "TCP"
-  | "TLS"
-  | "UDP"
-  | "TCP_UDP"
-  | "GENEVE"
-  | "QUIC"
-  | "TCP_QUIC";
+export type Matcher = typeof Matcher.Type;
 
-export const ProtocolEnum = Schema.Literals([
-  "HTTP",
-  "HTTPS",
-  "TCP",
-  "TLS",
-  "UDP",
-  "TCP_UDP",
-  "GENEVE",
-  "QUIC",
-  "TCP_QUIC",
-]).annotate({ identifier: "ProtocolEnum" });
+export const TargetTypeEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("instance"),
+    Schema.Literal("ip"),
+    Schema.Literal("lambda"),
+    Schema.Literal("alb"),
+  ]).annotate({ identifier: "TargetTypeEnum" }),
+);
 
-export type ActionTypeEnum =
-  | "forward"
-  | "authenticate-oidc"
-  | "authenticate-cognito"
-  | "redirect"
-  | "fixed-response"
-  | "jwt-validation";
+export type TargetTypeEnum = typeof TargetTypeEnum.Type;
 
-export const ActionTypeEnum = Schema.Literals([
-  "forward",
-  "authenticate-oidc",
-  "authenticate-cognito",
-  "redirect",
-  "fixed-response",
-  "jwt-validation",
-]).annotate({ identifier: "ActionTypeEnum" });
+export const TargetGroupIpAddressTypeEnum = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([Schema.Literal("ipv4"), Schema.Literal("ipv6")]).annotate({
+      identifier: "TargetGroupIpAddressTypeEnum",
+    }),
+);
 
-export type AuthenticateOidcActionAuthenticationRequestExtraParams = {
-  readonly [x: string]: string;
-};
+export type TargetGroupIpAddressTypeEnum =
+  typeof TargetGroupIpAddressTypeEnum.Type;
+
+export const TrustStoreName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(32).annotate({
+      expected: "a string with at most 32 code points",
+    }),
+    schemaPattern_2.annotate({ identifier: "TrustStoreName" }),
+  ),
+);
+
+export type TrustStoreName = typeof TrustStoreName.Type;
+
+export const Limit = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Name: Schema.optionalKey(Schema.String),
+      Max: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "Limit" }),
+  ),
+);
+
+export type Limit = typeof Limit.Type;
+
+export const MinimumLoadBalancerCapacity = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        CapacityUnits: Schema.optionalKey(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      }).annotate({ identifier: "MinimumLoadBalancerCapacity" }),
+    ),
+);
+
+export type MinimumLoadBalancerCapacity =
+  typeof MinimumLoadBalancerCapacity.Type;
+
+export const DescribeTargetHealthInputIncludeEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("AnomalyDetection"),
+      Schema.Literal("All"),
+    ]).annotate({ identifier: "DescribeTargetHealthInputIncludeEnum" }),
+  );
+
+export type DescribeTargetHealthInputIncludeEnum =
+  typeof DescribeTargetHealthInputIncludeEnum.Type;
+
+export const TrustStoreAssociation = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      ResourceArn: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "TrustStoreAssociation" }),
+  ),
+);
+
+export type TrustStoreAssociation = typeof TrustStoreAssociation.Type;
+
+export const Policy = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      identifier: "Policy",
+      expected: "a value with a length of at least 1",
+    }),
+  ),
+);
+
+export type Policy = typeof Policy.Type;
+
+export const RemoveIpamPoolEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("ipv4").annotate({ identifier: "RemoveIpamPoolEnum" }),
+);
+
+export type RemoveIpamPoolEnum = typeof RemoveIpamPoolEnum.Type;
+
+export const TagKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      expected: "a string with at most 128 code points",
+    }),
+    schemaPattern_3.annotate({ identifier: "TagKey" }),
+  ),
+);
+
+export type TagKey = typeof TagKey.Type;
+
+export const RulePriorityPair = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      RuleArn: Schema.optionalKey(Schema.String),
+      Priority: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(50000).annotate({
+            expected: "a value less than or equal to 50000",
+          }),
+        ),
+      ),
+    }).annotate({ identifier: "RulePriorityPair" }),
+  ),
+);
+
+export type RulePriorityPair = typeof RulePriorityPair.Type;
+
+export const EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([Schema.Literal("on"), Schema.Literal("off")]).annotate({
+      identifier: "EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum",
+    }),
+  );
+
+export type EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum =
+  typeof EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum.Type;
+
+export const TagValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+    schemaPattern_3.annotate({ identifier: "TagValue" }),
+  ),
+);
+
+export type TagValue = typeof TagValue.Type;
+
+export const RevocationType = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Literal("CRL").annotate({ identifier: "RevocationType" }),
+);
+
+export type RevocationType = typeof RevocationType.Type;
+
+export const ActionTypeEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("forward"),
+    Schema.Literal("authenticate-oidc"),
+    Schema.Literal("authenticate-cognito"),
+    Schema.Literal("redirect"),
+    Schema.Literal("fixed-response"),
+    Schema.Literal("jwt-validation"),
+  ]).annotate({ identifier: "ActionTypeEnum" }),
+);
+
+export type ActionTypeEnum = typeof ActionTypeEnum.Type;
+
+export const TrustStoreAssociationStatusEnum = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("active"),
+      Schema.Literal("removed"),
+    ]).annotate({ identifier: "TrustStoreAssociationStatusEnum" }),
+);
+
+export type TrustStoreAssociationStatusEnum =
+  typeof TrustStoreAssociationStatusEnum.Type;
+
+export const AdvertiseTrustStoreCaNamesEnum = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([Schema.Literal("on"), Schema.Literal("off")]).annotate({
+      identifier: "AdvertiseTrustStoreCaNamesEnum",
+    }),
+);
+
+export type AdvertiseTrustStoreCaNamesEnum =
+  typeof AdvertiseTrustStoreCaNamesEnum.Type;
+
+export const IpamPoolId = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(1000).annotate({
+      expected: "a string with at most 1000 code points",
+    }),
+    schemaPattern_4.annotate({ identifier: "IpamPoolId" }),
+  ),
+);
+
+export type IpamPoolId = typeof IpamPoolId.Type;
+
+export const ConditionFieldName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(64).annotate({
+      identifier: "ConditionFieldName",
+      expected: "a string with at most 64 code points",
+    }),
+  ),
+);
+
+export type ConditionFieldName = typeof ConditionFieldName.Type;
+
+export const HostHeaderConditionConfig = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Values: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      RegexValues: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+    }).annotate({ identifier: "HostHeaderConditionConfig" }),
+  ),
+);
+
+export type HostHeaderConditionConfig = typeof HostHeaderConditionConfig.Type;
+
+export const PathPatternConditionConfig = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Values: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      RegexValues: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+    }).annotate({ identifier: "PathPatternConditionConfig" }),
+  ),
+);
+
+export type PathPatternConditionConfig = typeof PathPatternConditionConfig.Type;
+
+export const HttpHeaderConditionConfig = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      HttpHeaderName: Schema.optionalKey(Schema.String),
+      Values: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      RegexValues: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+    }).annotate({ identifier: "HttpHeaderConditionConfig" }),
+  ),
+);
+
+export type HttpHeaderConditionConfig = typeof HttpHeaderConditionConfig.Type;
+
+export const HttpRequestMethodConditionConfig =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        Values: Schema.optionalKey(
+          awsXmlList(Schema.Array(Schema.String), "member", true),
+        ),
+      }).annotate({ identifier: "HttpRequestMethodConditionConfig" }),
+    ),
+  );
+
+export type HttpRequestMethodConditionConfig =
+  typeof HttpRequestMethodConditionConfig.Type;
+
+export const TransformTypeEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("host-header-rewrite"),
+    Schema.Literal("url-rewrite"),
+  ]).annotate({ identifier: "TransformTypeEnum" }),
+);
+
+export type TransformTypeEnum = typeof TransformTypeEnum.Type;
+
+export const TrustStoreStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("ACTIVE"), Schema.Literal("CREATING")]).annotate(
+    { identifier: "TrustStoreStatus" },
+  ),
+);
+
+export type TrustStoreStatus = typeof TrustStoreStatus.Type;
+
+export const QuicServerId = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      identifier: "QuicServerId",
+      expected: "a string with at most 256 code points",
+    }),
+  ),
+);
+
+export type QuicServerId = typeof QuicServerId.Type;
+
+export const ListenerAttributeKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+    schemaPattern_5.annotate({ identifier: "ListenerAttributeKey" }),
+  ),
+);
+
+export type ListenerAttributeKey = typeof ListenerAttributeKey.Type;
+
+export const LoadBalancerAttributeKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+    schemaPattern_5.annotate({ identifier: "LoadBalancerAttributeKey" }),
+  ),
+);
+
+export type LoadBalancerAttributeKey = typeof LoadBalancerAttributeKey.Type;
+
+export const LoadBalancerAttributeValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(1024).annotate({
+      identifier: "LoadBalancerAttributeValue",
+      expected: "a string with at most 1024 code points",
+    }),
+  ),
+);
+
+export type LoadBalancerAttributeValue = typeof LoadBalancerAttributeValue.Type;
+
+export const Cipher = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Name: Schema.optionalKey(Schema.String),
+      Priority: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    }).annotate({ identifier: "Cipher" }),
+  ),
+);
+
+export type Cipher = typeof Cipher.Type;
+
+export const TargetGroupAttributeKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(256).annotate({
+      expected: "a string with at most 256 code points",
+    }),
+    schemaPattern_5.annotate({ identifier: "TargetGroupAttributeKey" }),
+  ),
+);
+
+export type TargetGroupAttributeKey = typeof TargetGroupAttributeKey.Type;
+
+export const LoadBalancerAddress = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      IpAddress: Schema.optionalKey(Schema.String),
+      AllocationId: Schema.optionalKey(Schema.String),
+      PrivateIPv4Address: Schema.optionalKey(Schema.String),
+      IPv6Address: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "LoadBalancerAddress" }),
+  ),
+);
+
+export type LoadBalancerAddress = typeof LoadBalancerAddress.Type;
 
 export const AuthenticateOidcActionAuthenticationRequestExtraParams =
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
-      expected: "an object with property names matching the schema",
-      identifier: "AuthenticateOidcActionAuthenticationRequestExtraParams",
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Record(Schema.String, Schema.String).check(
+      Schema.isPropertyNames(Schema.String).annotate({
+        identifier: "AuthenticateOidcActionAuthenticationRequestExtraParams",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+  );
+
+export type AuthenticateOidcActionAuthenticationRequestExtraParams =
+  typeof AuthenticateOidcActionAuthenticationRequestExtraParams.Type;
+
+export const AuthenticateOidcActionConditionalBehaviorEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("deny"),
+      Schema.Literal("allow"),
+      Schema.Literal("authenticate"),
+    ]).annotate({
+      identifier: "AuthenticateOidcActionConditionalBehaviorEnum",
     }),
   );
 
 export type AuthenticateOidcActionConditionalBehaviorEnum =
-  | "deny"
-  | "allow"
-  | "authenticate";
-
-export const AuthenticateOidcActionConditionalBehaviorEnum = Schema.Literals([
-  "deny",
-  "allow",
-  "authenticate",
-]).annotate({ identifier: "AuthenticateOidcActionConditionalBehaviorEnum" });
-
-export type AuthenticateOidcActionConfig = {
-  readonly Issuer: string;
-  readonly AuthorizationEndpoint: string;
-  readonly TokenEndpoint: string;
-  readonly UserInfoEndpoint: string;
-  readonly ClientId: string;
-  readonly ClientSecret?: string;
-  readonly SessionCookieName?: string;
-  readonly Scope?: string;
-  readonly SessionTimeout?: number;
-  readonly AuthenticationRequestExtraParams?: AuthenticateOidcActionAuthenticationRequestExtraParams;
-  readonly OnUnauthenticatedRequest?: AuthenticateOidcActionConditionalBehaviorEnum;
-  readonly UseExistingClientSecret?: boolean;
-};
-
-export const AuthenticateOidcActionConfig = Schema.Struct({
-  Issuer: Schema.String,
-  AuthorizationEndpoint: Schema.String,
-  TokenEndpoint: Schema.String,
-  UserInfoEndpoint: Schema.String,
-  ClientId: Schema.String,
-  ClientSecret: Schema.optionalKey(Schema.String),
-  SessionCookieName: Schema.optionalKey(Schema.String),
-  Scope: Schema.optionalKey(Schema.String),
-  SessionTimeout: Schema.optionalKey(Schema.Finite),
-  AuthenticationRequestExtraParams: Schema.optionalKey(
-    awsXmlMap(
-      AuthenticateOidcActionAuthenticationRequestExtraParams,
-      "key",
-      "value",
-      false,
-      true,
-    ),
-  ),
-  OnUnauthenticatedRequest: Schema.optionalKey(
-    AuthenticateOidcActionConditionalBehaviorEnum,
-  ),
-  UseExistingClientSecret: Schema.optionalKey(Schema.Boolean),
-}).annotate({ identifier: "AuthenticateOidcActionConfig" });
-
-export type AuthenticateCognitoActionAuthenticationRequestExtraParams = {
-  readonly [x: string]: string;
-};
+  typeof AuthenticateOidcActionConditionalBehaviorEnum.Type;
 
 export const AuthenticateCognitoActionAuthenticationRequestExtraParams =
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
-      expected: "an object with property names matching the schema",
-      identifier: "AuthenticateCognitoActionAuthenticationRequestExtraParams",
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Record(Schema.String, Schema.String).check(
+      Schema.isPropertyNames(Schema.String).annotate({
+        identifier: "AuthenticateCognitoActionAuthenticationRequestExtraParams",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+  );
+
+export type AuthenticateCognitoActionAuthenticationRequestExtraParams =
+  typeof AuthenticateCognitoActionAuthenticationRequestExtraParams.Type;
+
+export const AuthenticateCognitoActionConditionalBehaviorEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("deny"),
+      Schema.Literal("allow"),
+      Schema.Literal("authenticate"),
+    ]).annotate({
+      identifier: "AuthenticateCognitoActionConditionalBehaviorEnum",
     }),
   );
 
 export type AuthenticateCognitoActionConditionalBehaviorEnum =
-  | "deny"
-  | "allow"
-  | "authenticate";
+  typeof AuthenticateCognitoActionConditionalBehaviorEnum.Type;
 
-export const AuthenticateCognitoActionConditionalBehaviorEnum = Schema.Literals(
-  ["deny", "allow", "authenticate"],
-).annotate({ identifier: "AuthenticateCognitoActionConditionalBehaviorEnum" });
-
-export type AuthenticateCognitoActionConfig = {
-  readonly UserPoolArn: string;
-  readonly UserPoolClientId: string;
-  readonly UserPoolDomain: string;
-  readonly SessionCookieName?: string;
-  readonly Scope?: string;
-  readonly SessionTimeout?: number;
-  readonly AuthenticationRequestExtraParams?: AuthenticateCognitoActionAuthenticationRequestExtraParams;
-  readonly OnUnauthenticatedRequest?: AuthenticateCognitoActionConditionalBehaviorEnum;
-};
-
-export const AuthenticateCognitoActionConfig = Schema.Struct({
-  UserPoolArn: Schema.String,
-  UserPoolClientId: Schema.String,
-  UserPoolDomain: Schema.String,
-  SessionCookieName: Schema.optionalKey(Schema.String),
-  Scope: Schema.optionalKey(Schema.String),
-  SessionTimeout: Schema.optionalKey(Schema.Finite),
-  AuthenticationRequestExtraParams: Schema.optionalKey(
-    awsXmlMap(
-      AuthenticateCognitoActionAuthenticationRequestExtraParams,
-      "key",
-      "value",
-      false,
-      true,
-    ),
+export const RedirectActionProtocol = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    schemaPattern_6.annotate({ identifier: "RedirectActionProtocol" }),
   ),
-  OnUnauthenticatedRequest: Schema.optionalKey(
-    AuthenticateCognitoActionConditionalBehaviorEnum,
-  ),
-}).annotate({ identifier: "AuthenticateCognitoActionConfig" });
+);
 
-export type RedirectActionStatusCodeEnum = "HTTP_301" | "HTTP_302";
+export type RedirectActionProtocol = typeof RedirectActionProtocol.Type;
 
-export const RedirectActionStatusCodeEnum = Schema.Literals([
-  "HTTP_301",
-  "HTTP_302",
-]).annotate({ identifier: "RedirectActionStatusCodeEnum" });
-
-export type RedirectActionConfig = {
-  readonly Protocol?: string;
-  readonly Port?: string;
-  readonly Host?: string;
-  readonly Path?: string;
-  readonly Query?: string;
-  readonly StatusCode: RedirectActionStatusCodeEnum;
-};
-
-export const RedirectActionConfig = Schema.Struct({
-  Protocol: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        new globalThis.RegExp("^(HTTPS?|#\\{protocol\\})$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^(HTTPS?|#\\{protocol\\})$",
-      }),
-    ),
-  ),
-  Port: Schema.optionalKey(Schema.String),
-  Host: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Path: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  Query: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
-    ),
-  ),
-  StatusCode: RedirectActionStatusCodeEnum,
-}).annotate({ identifier: "RedirectActionConfig" });
-
-export type FixedResponseActionConfig = {
-  readonly MessageBody?: string;
-  readonly StatusCode: string;
-  readonly ContentType?: string;
-};
-
-export const FixedResponseActionConfig = Schema.Struct({
-  MessageBody: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
-  StatusCode: Schema.String.check(
-    Schema.isPattern(new globalThis.RegExp("^(2|4|5)\\d\\d$", "u")).annotate({
-      expected: "a string matching the RegExp ^(2|4|5)\\d\\d$",
+export const RedirectActionHost = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "RedirectActionHost",
+      expected: "a string with at most 128 code points",
     }),
   ),
-  ContentType: Schema.optionalKey(
+);
+
+export type RedirectActionHost = typeof RedirectActionHost.Type;
+
+export const RedirectActionPath = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinLength(1).annotate({
+      expected: "a value with a length of at least 1",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "RedirectActionPath",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type RedirectActionPath = typeof RedirectActionPath.Type;
+
+export const RedirectActionQuery = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(128).annotate({
+      identifier: "RedirectActionQuery",
+      expected: "a string with at most 128 code points",
+    }),
+  ),
+);
+
+export type RedirectActionQuery = typeof RedirectActionQuery.Type;
+
+export const RedirectActionStatusCodeEnum = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("HTTP_301"),
+      Schema.Literal("HTTP_302"),
+    ]).annotate({ identifier: "RedirectActionStatusCodeEnum" }),
+);
+
+export type RedirectActionStatusCodeEnum =
+  typeof RedirectActionStatusCodeEnum.Type;
+
+export const FixedResponseActionMessage = /* @__PURE__ */ initializeSchema(() =>
+  Schema.String.check(
+    Schema.isMinCodePoints(0).annotate({
+      expected: "a string with at least 0 code points",
+    }),
+    Schema.isMaxCodePoints(1024).annotate({
+      identifier: "FixedResponseActionMessage",
+      expected: "a string with at most 1024 code points",
+    }),
+  ),
+);
+
+export type FixedResponseActionMessage = typeof FixedResponseActionMessage.Type;
+
+export const FixedResponseActionStatusCode = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.String.check(
+      schemaPattern_7.annotate({ identifier: "FixedResponseActionStatusCode" }),
+    ),
+);
+
+export type FixedResponseActionStatusCode =
+  typeof FixedResponseActionStatusCode.Type;
+
+export const FixedResponseActionContentType = /* @__PURE__ */ initializeSchema(
+  () =>
     Schema.String.check(
       Schema.isMinCodePoints(0).annotate({
         expected: "a string with at least 0 code points",
       }),
-    ).check(
       Schema.isMaxCodePoints(32).annotate({
+        identifier: "FixedResponseActionContentType",
         expected: "a string with at most 32 code points",
       }),
     ),
+);
+
+export type FixedResponseActionContentType =
+  typeof FixedResponseActionContentType.Type;
+
+export const TargetGroupTuple = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TargetGroupArn: Schema.optionalKey(Schema.String),
+      Weight: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    }).annotate({ identifier: "TargetGroupTuple" }),
   ),
-}).annotate({ identifier: "FixedResponseActionConfig" });
-
-export type TargetGroupTuple = {
-  readonly TargetGroupArn?: string;
-  readonly Weight?: number;
-};
-
-export const TargetGroupTuple = awsXmlStruct(
-  Schema.Struct({
-    TargetGroupArn: Schema.optionalKey(Schema.String),
-    Weight: Schema.optionalKey(Schema.Finite),
-  }).annotate({ identifier: "TargetGroupTuple" }),
 );
 
-export type TargetGroupStickinessConfig = {
-  readonly Enabled?: boolean;
-  readonly DurationSeconds?: number;
-};
+export type TargetGroupTuple = typeof TargetGroupTuple.Type;
 
-export const TargetGroupStickinessConfig = awsXmlStruct(
-  Schema.Struct({
-    Enabled: Schema.optionalKey(Schema.Boolean),
-    DurationSeconds: Schema.optionalKey(Schema.Finite),
-  }).annotate({ identifier: "TargetGroupStickinessConfig" }),
-);
-
-export type ForwardActionConfig = {
-  readonly TargetGroups?: globalThis.ReadonlyArray<TargetGroupTuple>;
-  readonly TargetGroupStickinessConfig?: TargetGroupStickinessConfig;
-};
-
-export const ForwardActionConfig = awsXmlStruct(
-  Schema.Struct({
-    TargetGroups: Schema.optionalKey(
-      awsXmlList(Schema.Array(TargetGroupTuple), "member", true),
+export const TargetGroupStickinessConfig = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        Enabled: Schema.optionalKey(Schema.Boolean),
+        DurationSeconds: Schema.optionalKey(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      }).annotate({ identifier: "TargetGroupStickinessConfig" }),
     ),
-    TargetGroupStickinessConfig: Schema.optionalKey(
-      TargetGroupStickinessConfig,
-    ),
-  }).annotate({ identifier: "ForwardActionConfig" }),
 );
+
+export type TargetGroupStickinessConfig =
+  typeof TargetGroupStickinessConfig.Type;
+
+export const LoadBalancerStateEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("active"),
+    Schema.Literal("provisioning"),
+    Schema.Literal("active_impaired"),
+    Schema.Literal("failed"),
+  ]).annotate({ identifier: "LoadBalancerStateEnum" }),
+);
+
+export type LoadBalancerStateEnum = typeof LoadBalancerStateEnum.Type;
+
+export const QueryStringKeyValuePair = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Key: Schema.optionalKey(Schema.String),
+      Value: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "QueryStringKeyValuePair" }),
+  ),
+);
+
+export type QueryStringKeyValuePair = typeof QueryStringKeyValuePair.Type;
+
+export const SourceIpAddressTypeEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("ipv4"), Schema.Literal("ipv6")]).annotate({
+    identifier: "SourceIpAddressTypeEnum",
+  }),
+);
+
+export type SourceIpAddressTypeEnum = typeof SourceIpAddressTypeEnum.Type;
+
+export const RewriteConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Regex: Schema.String,
+    Replace: Schema.String,
+  }).annotate({ identifier: "RewriteConfig" }),
+);
+
+export type RewriteConfig = typeof RewriteConfig.Type;
+
+export const CapacityReservationStateEnum = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Union([
+      Schema.Literal("provisioned"),
+      Schema.Literal("pending"),
+      Schema.Literal("rebalancing"),
+      Schema.Literal("failed"),
+    ]).annotate({ identifier: "CapacityReservationStateEnum" }),
+);
+
+export type CapacityReservationStateEnum =
+  typeof CapacityReservationStateEnum.Type;
+
+export const TargetHealthStateEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("initial"),
+    Schema.Literal("healthy"),
+    Schema.Literal("unhealthy"),
+    Schema.Literal("unhealthy.draining"),
+    Schema.Literal("unused"),
+    Schema.Literal("draining"),
+    Schema.Literal("unavailable"),
+  ]).annotate({ identifier: "TargetHealthStateEnum" }),
+);
+
+export type TargetHealthStateEnum = typeof TargetHealthStateEnum.Type;
+
+export const TargetHealthReasonEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("Elb.RegistrationInProgress"),
+    Schema.Literal("Elb.InitialHealthChecking"),
+    Schema.Literal("Target.ResponseCodeMismatch"),
+    Schema.Literal("Target.Timeout"),
+    Schema.Literal("Target.FailedHealthChecks"),
+    Schema.Literal("Target.NotRegistered"),
+    Schema.Literal("Target.NotInUse"),
+    Schema.Literal("Target.DeregistrationInProgress"),
+    Schema.Literal("Target.InvalidState"),
+    Schema.Literal("Target.IpUnusable"),
+    Schema.Literal("Target.HealthCheckDisabled"),
+    Schema.Literal("Elb.InternalError"),
+  ]).annotate({ identifier: "TargetHealthReasonEnum" }),
+);
+
+export type TargetHealthReasonEnum = typeof TargetHealthReasonEnum.Type;
+
+export const AnomalyResultEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("anomalous"),
+    Schema.Literal("normal"),
+  ]).annotate({ identifier: "AnomalyResultEnum" }),
+);
+
+export type AnomalyResultEnum = typeof AnomalyResultEnum.Type;
+
+export const MitigationInEffectEnum = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([Schema.Literal("yes"), Schema.Literal("no")]).annotate({
+    identifier: "MitigationInEffectEnum",
+  }),
+);
+
+export type MitigationInEffectEnum = typeof MitigationInEffectEnum.Type;
+
+export const TargetAdministrativeOverrideStateEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("unknown"),
+      Schema.Literal("no_override"),
+      Schema.Literal("zonal_shift_active"),
+      Schema.Literal("zonal_shift_delegated_to_dns"),
+    ]).annotate({ identifier: "TargetAdministrativeOverrideStateEnum" }),
+  );
+
+export type TargetAdministrativeOverrideStateEnum =
+  typeof TargetAdministrativeOverrideStateEnum.Type;
+
+export const TargetAdministrativeOverrideReasonEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("AdministrativeOverride.Unknown"),
+      Schema.Literal("AdministrativeOverride.NoOverride"),
+      Schema.Literal("AdministrativeOverride.ZonalShiftActive"),
+      Schema.Literal("AdministrativeOverride.ZonalShiftDelegatedToDns"),
+    ]).annotate({ identifier: "TargetAdministrativeOverrideReasonEnum" }),
+  );
+
+export type TargetAdministrativeOverrideReasonEnum =
+  typeof TargetAdministrativeOverrideReasonEnum.Type;
+
+export const JwtValidationActionAdditionalClaimFormatEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Union([
+      Schema.Literal("single-string"),
+      Schema.Literal("string-array"),
+      Schema.Literal("space-separated-values"),
+    ]).annotate({ identifier: "JwtValidationActionAdditionalClaimFormatEnum" }),
+  );
 
 export type JwtValidationActionAdditionalClaimFormatEnum =
-  | "single-string"
-  | "string-array"
-  | "space-separated-values";
+  typeof JwtValidationActionAdditionalClaimFormatEnum.Type;
 
-export const JwtValidationActionAdditionalClaimFormatEnum = Schema.Literals([
-  "single-string",
-  "string-array",
-  "space-separated-values",
-]).annotate({ identifier: "JwtValidationActionAdditionalClaimFormatEnum" });
-
-export type JwtValidationActionAdditionalClaim = {
-  readonly Format: JwtValidationActionAdditionalClaimFormatEnum;
-  readonly Name: string;
-  readonly Values: globalThis.ReadonlyArray<string>;
-};
-
-export const JwtValidationActionAdditionalClaim = Schema.Struct({
-  Format: JwtValidationActionAdditionalClaimFormatEnum,
-  Name: Schema.String,
-  Values: awsXmlList(Schema.Array(Schema.String), "member", true),
-}).annotate({ identifier: "JwtValidationActionAdditionalClaim" });
-
-export type JwtValidationActionConfig = {
-  readonly JwksEndpoint: string;
-  readonly Issuer: string;
-  readonly AdditionalClaims?: globalThis.ReadonlyArray<JwtValidationActionAdditionalClaim>;
-};
-
-export const JwtValidationActionConfig = Schema.Struct({
-  JwksEndpoint: Schema.String,
-  Issuer: Schema.String,
-  AdditionalClaims: Schema.optionalKey(
-    awsXmlList(
-      Schema.Array(JwtValidationActionAdditionalClaim),
-      "member",
-      true,
-    ),
-  ),
-}).annotate({ identifier: "JwtValidationActionConfig" });
-
-export type Action = {
-  readonly Type: ActionTypeEnum;
-  readonly TargetGroupArn?: string;
-  readonly AuthenticateOidcConfig?: AuthenticateOidcActionConfig;
-  readonly AuthenticateCognitoConfig?: AuthenticateCognitoActionConfig;
-  readonly Order?: number;
-  readonly RedirectConfig?: RedirectActionConfig;
-  readonly FixedResponseConfig?: FixedResponseActionConfig;
-  readonly ForwardConfig?: ForwardActionConfig;
-  readonly JwtValidationConfig?: JwtValidationActionConfig;
-};
-
-export const Action = Schema.Struct({
-  Type: ActionTypeEnum,
-  TargetGroupArn: Schema.optionalKey(Schema.String),
-  AuthenticateOidcConfig: Schema.optionalKey(AuthenticateOidcActionConfig),
-  AuthenticateCognitoConfig: Schema.optionalKey(
-    AuthenticateCognitoActionConfig,
-  ),
-  Order: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(50000).annotate({
-        expected: "a value less than or equal to 50000",
-      }),
-    ),
-  ),
-  RedirectConfig: Schema.optionalKey(RedirectActionConfig),
-  FixedResponseConfig: Schema.optionalKey(FixedResponseActionConfig),
-  ForwardConfig: Schema.optionalKey(ForwardActionConfig),
-  JwtValidationConfig: Schema.optionalKey(JwtValidationActionConfig),
-}).annotate({ identifier: "Action" });
-
-export type TrustStoreAssociationStatusEnum = "active" | "removed";
-
-export const TrustStoreAssociationStatusEnum = Schema.Literals([
-  "active",
-  "removed",
-]).annotate({ identifier: "TrustStoreAssociationStatusEnum" });
-
-export type AdvertiseTrustStoreCaNamesEnum = "on" | "off";
-
-export const AdvertiseTrustStoreCaNamesEnum = Schema.Literals([
-  "on",
-  "off",
-]).annotate({ identifier: "AdvertiseTrustStoreCaNamesEnum" });
-
-export type MutualAuthenticationAttributes = {
-  readonly Mode?: string;
-  readonly TrustStoreArn?: string;
-  readonly IgnoreClientCertificateExpiry?: boolean;
-  readonly TrustStoreAssociationStatus?: TrustStoreAssociationStatusEnum;
-  readonly AdvertiseTrustStoreCaNames?: AdvertiseTrustStoreCaNamesEnum;
-};
-
-export const MutualAuthenticationAttributes = awsXmlStruct(
-  Schema.Struct({
-    Mode: Schema.optionalKey(Schema.String),
-    TrustStoreArn: Schema.optionalKey(Schema.String),
-    IgnoreClientCertificateExpiry: Schema.optionalKey(Schema.Boolean),
-    TrustStoreAssociationStatus: Schema.optionalKey(
-      TrustStoreAssociationStatusEnum,
-    ),
-    AdvertiseTrustStoreCaNames: Schema.optionalKey(
-      AdvertiseTrustStoreCaNamesEnum,
-    ),
-  }).annotate({ identifier: "MutualAuthenticationAttributes" }),
+export const AddListenerCertificatesInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ListenerArn: Schema.String,
+      Certificates: awsXmlList(Schema.Array(Certificate), "member", true),
+    }),
 );
 
-export type Listener = {
-  readonly ListenerArn?: string;
-  readonly LoadBalancerArn?: string;
-  readonly Port?: number;
-  readonly Protocol?: ProtocolEnum;
-  readonly Certificates?: globalThis.ReadonlyArray<Certificate>;
-  readonly SslPolicy?: string;
-  readonly DefaultActions?: globalThis.ReadonlyArray<Action>;
-  readonly AlpnPolicy?: globalThis.ReadonlyArray<string>;
-  readonly MutualAuthentication?: MutualAuthenticationAttributes;
-};
+export type AddListenerCertificatesInput =
+  typeof AddListenerCertificatesInput.Type;
 
-export const Listener = awsXmlStruct(
+export const AddListenerCertificatesOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        Certificates: Schema.optionalKey(
+          awsXmlList(Schema.Array(Certificate), "member", true),
+        ),
+      }),
+    ),
+);
+
+export type AddListenerCertificatesOutput =
+  typeof AddListenerCertificatesOutput.Type;
+
+export const DescribeListenerCertificatesOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        Certificates: Schema.optionalKey(
+          awsXmlList(Schema.Array(Certificate), "member", true),
+        ),
+        NextMarker: Schema.optionalKey(Schema.String),
+      }),
+    ),
+  );
+
+export type DescribeListenerCertificatesOutput =
+  typeof DescribeListenerCertificatesOutput.Type;
+
+export const RemoveListenerCertificatesInput = AddListenerCertificatesInput;
+
+export type RemoveListenerCertificatesInput =
+  typeof RemoveListenerCertificatesInput.Type;
+
+export const DescribeSSLPoliciesInput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Names: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+      LoadBalancerType: Schema.optionalKey(LoadBalancerTypeEnum),
+    }),
+  ),
+);
+
+export type DescribeSSLPoliciesInput = typeof DescribeSSLPoliciesInput.Type;
+
+export const SetIpAddressTypeInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    ListenerArn: Schema.optionalKey(Schema.String),
-    LoadBalancerArn: Schema.optionalKey(Schema.String),
+    LoadBalancerArn: Schema.String,
+    IpAddressType: IpAddressType,
+  }),
+);
+
+export type SetIpAddressTypeInput = typeof SetIpAddressTypeInput.Type;
+
+export const SetIpAddressTypeOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      IpAddressType: Schema.optionalKey(IpAddressType),
+    }),
+  ),
+);
+
+export type SetIpAddressTypeOutput = typeof SetIpAddressTypeOutput.Type;
+
+export const SetSubnetsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    LoadBalancerArn: Schema.String,
+    Subnets: Schema.optionalKey(
+      awsXmlList(Schema.Array(Schema.String), "member", true),
+    ),
+    SubnetMappings: Schema.optionalKey(
+      awsXmlList(Schema.Array(SubnetMapping), "member", true),
+    ),
+    IpAddressType: Schema.optionalKey(IpAddressType),
+    EnablePrefixForIpv6SourceNat: Schema.optionalKey(
+      EnablePrefixForIpv6SourceNatEnum,
+    ),
+  }),
+);
+
+export type SetSubnetsInput = typeof SetSubnetsInput.Type;
+
+export const ModifyTargetGroupInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TargetGroupArn: Schema.String,
+    HealthCheckProtocol: Schema.optionalKey(ProtocolEnum),
+    HealthCheckPort: Schema.optionalKey(Schema.String),
+    HealthCheckPath: Schema.optionalKey(Path),
+    HealthCheckEnabled: Schema.optionalKey(Schema.Boolean),
+    HealthCheckIntervalSeconds: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(5).annotate({
+          expected: "a value greater than or equal to 5",
+        }),
+        Schema.isLessThanOrEqualTo(300).annotate({
+          expected: "a value less than or equal to 300",
+        }),
+      ),
+    ),
+    HealthCheckTimeoutSeconds: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(2).annotate({
+          expected: "a value greater than or equal to 2",
+        }),
+        Schema.isLessThanOrEqualTo(120).annotate({
+          expected: "a value less than or equal to 120",
+        }),
+      ),
+    ),
+    HealthyThresholdCount: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(2).annotate({
+          expected: "a value greater than or equal to 2",
+        }),
+        Schema.isLessThanOrEqualTo(10).annotate({
+          expected: "a value less than or equal to 10",
+        }),
+      ),
+    ),
+    UnhealthyThresholdCount: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(2).annotate({
+          expected: "a value greater than or equal to 2",
+        }),
+        Schema.isLessThanOrEqualTo(10).annotate({
+          expected: "a value less than or equal to 10",
+        }),
+      ),
+    ),
+    Matcher: Schema.optionalKey(Matcher),
+  }),
+);
+
+export type ModifyTargetGroupInput = typeof ModifyTargetGroupInput.Type;
+
+export const TargetGroup = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TargetGroupArn: Schema.optionalKey(Schema.String),
+      TargetGroupName: Schema.optionalKey(Schema.String),
+      Protocol: Schema.optionalKey(ProtocolEnum),
+      Port: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(65535).annotate({
+            expected: "a value less than or equal to 65535",
+          }),
+        ),
+      ),
+      VpcId: Schema.optionalKey(Schema.String),
+      HealthCheckProtocol: Schema.optionalKey(ProtocolEnum),
+      HealthCheckPort: Schema.optionalKey(Schema.String),
+      HealthCheckEnabled: Schema.optionalKey(Schema.Boolean),
+      HealthCheckIntervalSeconds: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(5).annotate({
+            expected: "a value greater than or equal to 5",
+          }),
+          Schema.isLessThanOrEqualTo(300).annotate({
+            expected: "a value less than or equal to 300",
+          }),
+        ),
+      ),
+      HealthCheckTimeoutSeconds: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(2).annotate({
+            expected: "a value greater than or equal to 2",
+          }),
+          Schema.isLessThanOrEqualTo(120).annotate({
+            expected: "a value less than or equal to 120",
+          }),
+        ),
+      ),
+      HealthyThresholdCount: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(2).annotate({
+            expected: "a value greater than or equal to 2",
+          }),
+          Schema.isLessThanOrEqualTo(10).annotate({
+            expected: "a value less than or equal to 10",
+          }),
+        ),
+      ),
+      UnhealthyThresholdCount: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(2).annotate({
+            expected: "a value greater than or equal to 2",
+          }),
+          Schema.isLessThanOrEqualTo(10).annotate({
+            expected: "a value less than or equal to 10",
+          }),
+        ),
+      ),
+      HealthCheckPath: Schema.optionalKey(Path),
+      Matcher: Schema.optionalKey(Matcher),
+      LoadBalancerArns: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      TargetType: Schema.optionalKey(TargetTypeEnum),
+      ProtocolVersion: Schema.optionalKey(Schema.String),
+      IpAddressType: Schema.optionalKey(TargetGroupIpAddressTypeEnum),
+      TargetControlPort: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(65535).annotate({
+            expected: "a value less than or equal to 65535",
+          }),
+        ),
+      ),
+    }).annotate({ identifier: "TargetGroup" }),
+  ),
+);
+
+export type TargetGroup = typeof TargetGroup.Type;
+
+export const DescribeTrustStoresInput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TrustStoreArns: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Names: Schema.optionalKey(
+        awsXmlList(Schema.Array(TrustStoreName), "member", true),
+      ),
+      Marker: Schema.optionalKey(Schema.String),
+      PageSize: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(400).annotate({
+            expected: "a value less than or equal to 400",
+          }),
+        ),
+      ),
+    }),
+  ),
+);
+
+export type DescribeTrustStoresInput = typeof DescribeTrustStoresInput.Type;
+
+export const DescribeAccountLimitsOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        Limits: Schema.optionalKey(
+          awsXmlList(Schema.Array(Limit), "member", true),
+        ),
+        NextMarker: Schema.optionalKey(Schema.String),
+      }),
+    ),
+);
+
+export type DescribeAccountLimitsOutput =
+  typeof DescribeAccountLimitsOutput.Type;
+
+export const ModifyCapacityReservationInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      LoadBalancerArn: Schema.String,
+      MinimumLoadBalancerCapacity: Schema.optionalKey(
+        MinimumLoadBalancerCapacity,
+      ),
+      ResetCapacityReservation: Schema.optionalKey(Schema.Boolean),
+    }),
+);
+
+export type ModifyCapacityReservationInput =
+  typeof ModifyCapacityReservationInput.Type;
+
+export const DescribeTrustStoreAssociationsOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        TrustStoreAssociations: Schema.optionalKey(
+          awsXmlList(Schema.Array(TrustStoreAssociation), "member", true),
+        ),
+        NextMarker: Schema.optionalKey(Schema.String),
+      }),
+    ),
+  );
+
+export type DescribeTrustStoreAssociationsOutput =
+  typeof DescribeTrustStoreAssociationsOutput.Type;
+
+export const GetResourcePolicyOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Policy: Schema.optionalKey(Policy),
+    }),
+  ),
+);
+
+export type GetResourcePolicyOutput = typeof GetResourcePolicyOutput.Type;
+
+export const RemoveTagsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    ResourceArns: awsXmlList(Schema.Array(Schema.String), "member", true),
+    TagKeys: awsXmlList(Schema.Array(TagKey), "member", true),
+  }),
+);
+
+export type RemoveTagsInput = typeof RemoveTagsInput.Type;
+
+export const SetRulePrioritiesInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    RulePriorities: awsXmlList(Schema.Array(RulePriorityPair), "member", true),
+  }),
+);
+
+export type SetRulePrioritiesInput = typeof SetRulePrioritiesInput.Type;
+
+export const SetSecurityGroupsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    LoadBalancerArn: Schema.String,
+    SecurityGroups: awsXmlList(Schema.Array(Schema.String), "member", true),
+    EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
+      EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum,
+    ),
+  }),
+);
+
+export type SetSecurityGroupsInput = typeof SetSecurityGroupsInput.Type;
+
+export const SetSecurityGroupsOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      SecurityGroupIds: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
+        EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum,
+      ),
+    }),
+  ),
+);
+
+export type SetSecurityGroupsOutput = typeof SetSecurityGroupsOutput.Type;
+
+export const Tag = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Key: TagKey,
+    Value: Schema.optionalKey(TagValue),
+  }).annotate({ identifier: "Tag" }),
+);
+
+export type Tag = typeof Tag.Type;
+
+export const RevocationContent = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      S3Bucket: Schema.optionalKey(Schema.String),
+      S3Key: Schema.optionalKey(Schema.String),
+      S3ObjectVersion: Schema.optionalKey(Schema.String),
+      RevocationType: Schema.optionalKey(RevocationType),
+    }).annotate({ identifier: "RevocationContent" }),
+  ),
+);
+
+export type RevocationContent = typeof RevocationContent.Type;
+
+export const TrustStoreRevocation = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TrustStoreArn: Schema.optionalKey(Schema.String),
+      RevocationId: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+      RevocationType: Schema.optionalKey(RevocationType),
+      NumberOfRevokedEntries: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    }).annotate({ identifier: "TrustStoreRevocation" }),
+  ),
+);
+
+export type TrustStoreRevocation = typeof TrustStoreRevocation.Type;
+
+export const DescribeTrustStoreRevocation = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        TrustStoreArn: Schema.optionalKey(Schema.String),
+        RevocationId: Schema.optionalKey(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+        RevocationType: Schema.optionalKey(RevocationType),
+        NumberOfRevokedEntries: Schema.optionalKey(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      }).annotate({ identifier: "DescribeTrustStoreRevocation" }),
+    ),
+);
+
+export type DescribeTrustStoreRevocation =
+  typeof DescribeTrustStoreRevocation.Type;
+
+export const MutualAuthenticationAttributes = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        Mode: Schema.optionalKey(Schema.String),
+        TrustStoreArn: Schema.optionalKey(Schema.String),
+        IgnoreClientCertificateExpiry: Schema.optionalKey(Schema.Boolean),
+        TrustStoreAssociationStatus: Schema.optionalKey(
+          TrustStoreAssociationStatusEnum,
+        ),
+        AdvertiseTrustStoreCaNames: Schema.optionalKey(
+          AdvertiseTrustStoreCaNamesEnum,
+        ),
+      }).annotate({ identifier: "MutualAuthenticationAttributes" }),
+    ),
+);
+
+export type MutualAuthenticationAttributes =
+  typeof MutualAuthenticationAttributes.Type;
+
+export const IpamPools = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Ipv4IpamPoolId: Schema.optionalKey(IpamPoolId),
+    }).annotate({ identifier: "IpamPools" }),
+  ),
+);
+
+export type IpamPools = typeof IpamPools.Type;
+
+export const TrustStore = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Name: Schema.optionalKey(TrustStoreName),
+      TrustStoreArn: Schema.optionalKey(Schema.String),
+      Status: Schema.optionalKey(TrustStoreStatus),
+      NumberOfCaCertificates: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+      TotalRevokedEntries: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+    }).annotate({ identifier: "TrustStore" }),
+  ),
+);
+
+export type TrustStore = typeof TrustStore.Type;
+
+export const TargetDescription = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.String,
     Port: Schema.optionalKey(
-      Schema.Finite.check(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
         Schema.isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-      ).check(
         Schema.isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    Protocol: Schema.optionalKey(ProtocolEnum),
-    Certificates: Schema.optionalKey(
-      awsXmlList(Schema.Array(Certificate), "member", true),
-    ),
-    SslPolicy: Schema.optionalKey(Schema.String),
-    DefaultActions: Schema.optionalKey(
-      awsXmlList(Schema.Array(Action), "member", true),
-    ),
-    AlpnPolicy: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    MutualAuthentication: Schema.optionalKey(MutualAuthenticationAttributes),
-  }).annotate({ identifier: "Listener" }),
+    AvailabilityZone: Schema.optionalKey(Schema.String),
+    QuicServerId: Schema.optionalKey(QuicServerId),
+  }).annotate({ identifier: "TargetDescription" }),
 );
 
-export type SubnetMapping = {
-  readonly SubnetId?: string;
-  readonly AllocationId?: string;
-  readonly PrivateIPv4Address?: string;
-  readonly IPv6Address?: string;
-  readonly SourceNatIpv6Prefix?: string;
-};
+export type TargetDescription = typeof TargetDescription.Type;
 
-export const SubnetMapping = awsXmlStruct(
-  Schema.Struct({
-    SubnetId: Schema.optionalKey(Schema.String),
-    AllocationId: Schema.optionalKey(Schema.String),
-    PrivateIPv4Address: Schema.optionalKey(Schema.String),
-    IPv6Address: Schema.optionalKey(Schema.String),
-    SourceNatIpv6Prefix: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "SubnetMapping" }),
+export const ListenerAttribute = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Key: Schema.optionalKey(ListenerAttributeKey),
+      Value: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "ListenerAttribute" }),
+  ),
 );
 
-export type LoadBalancerSchemeEnum = "internet-facing" | "internal";
+export type ListenerAttribute = typeof ListenerAttribute.Type;
 
-export const LoadBalancerSchemeEnum = Schema.Literals([
-  "internet-facing",
-  "internal",
-]).annotate({ identifier: "LoadBalancerSchemeEnum" });
+export const LoadBalancerAttribute = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Key: Schema.optionalKey(LoadBalancerAttributeKey),
+      Value: Schema.optionalKey(LoadBalancerAttributeValue),
+    }).annotate({ identifier: "LoadBalancerAttribute" }),
+  ),
+);
 
-export type LoadBalancerTypeEnum = "application" | "network" | "gateway";
+export type LoadBalancerAttribute = typeof LoadBalancerAttribute.Type;
 
-export const LoadBalancerTypeEnum = Schema.Literals([
-  "application",
-  "network",
-  "gateway",
-]).annotate({ identifier: "LoadBalancerTypeEnum" });
+export const SslPolicy = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      SslProtocols: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      Ciphers: Schema.optionalKey(
+        awsXmlList(Schema.Array(Cipher), "member", true),
+      ),
+      Name: Schema.optionalKey(Schema.String),
+      SupportedLoadBalancerTypes: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+    }).annotate({ identifier: "SslPolicy" }),
+  ),
+);
 
-export type IpAddressType =
-  | "ipv4"
-  | "dualstack"
-  | "dualstack-without-public-ipv4";
+export type SslPolicy = typeof SslPolicy.Type;
 
-export const IpAddressType = Schema.Literals([
-  "ipv4",
-  "dualstack",
-  "dualstack-without-public-ipv4",
-]).annotate({ identifier: "IpAddressType" });
+export const TargetGroupAttribute = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Key: Schema.optionalKey(TargetGroupAttributeKey),
+      Value: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "TargetGroupAttribute" }),
+  ),
+);
 
-export type EnablePrefixForIpv6SourceNatEnum = "on" | "off";
+export type TargetGroupAttribute = typeof TargetGroupAttribute.Type;
 
-export const EnablePrefixForIpv6SourceNatEnum = Schema.Literals([
-  "on",
-  "off",
-]).annotate({ identifier: "EnablePrefixForIpv6SourceNatEnum" });
+export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      ZoneName: Schema.optionalKey(Schema.String),
+      SubnetId: Schema.optionalKey(Schema.String),
+      OutpostId: Schema.optionalKey(Schema.String),
+      LoadBalancerAddresses: Schema.optionalKey(
+        awsXmlList(Schema.Array(LoadBalancerAddress), "member", true),
+      ),
+      SourceNatIpv6Prefixes: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+    }).annotate({ identifier: "AvailabilityZone" }),
+  ),
+);
 
-export type IpamPools = { readonly Ipv4IpamPoolId?: string };
+export type AvailabilityZone = typeof AvailabilityZone.Type;
 
-export const IpamPools = awsXmlStruct(
-  Schema.Struct({
-    Ipv4IpamPoolId: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(1000).annotate({
-            expected: "a string with at most 1000 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^(ipam-pool-)[a-zA-Z0-9]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^(ipam-pool-)[a-zA-Z0-9]+$",
-          }),
+export const AuthenticateOidcActionConfig = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Issuer: Schema.String,
+      AuthorizationEndpoint: Schema.String,
+      TokenEndpoint: Schema.String,
+      UserInfoEndpoint: Schema.String,
+      ClientId: Schema.String,
+      ClientSecret: Schema.optionalKey(Schema.String),
+      SessionCookieName: Schema.optionalKey(Schema.String),
+      Scope: Schema.optionalKey(Schema.String),
+      SessionTimeout: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
         ),
-    ),
-  }).annotate({ identifier: "IpamPools" }),
-);
-
-export type LoadBalancerStateEnum =
-  | "active"
-  | "provisioning"
-  | "active_impaired"
-  | "failed";
-
-export const LoadBalancerStateEnum = Schema.Literals([
-  "active",
-  "provisioning",
-  "active_impaired",
-  "failed",
-]).annotate({ identifier: "LoadBalancerStateEnum" });
-
-export type LoadBalancerState = {
-  readonly Code?: LoadBalancerStateEnum;
-  readonly Reason?: string;
-};
-
-export const LoadBalancerState = awsXmlStruct(
-  Schema.Struct({
-    Code: Schema.optionalKey(LoadBalancerStateEnum),
-    Reason: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "LoadBalancerState" }),
-);
-
-export type LoadBalancerAddress = {
-  readonly IpAddress?: string;
-  readonly AllocationId?: string;
-  readonly PrivateIPv4Address?: string;
-  readonly IPv6Address?: string;
-};
-
-export const LoadBalancerAddress = awsXmlStruct(
-  Schema.Struct({
-    IpAddress: Schema.optionalKey(Schema.String),
-    AllocationId: Schema.optionalKey(Schema.String),
-    PrivateIPv4Address: Schema.optionalKey(Schema.String),
-    IPv6Address: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "LoadBalancerAddress" }),
-);
-
-export type AvailabilityZone = {
-  readonly ZoneName?: string;
-  readonly SubnetId?: string;
-  readonly OutpostId?: string;
-  readonly LoadBalancerAddresses?: globalThis.ReadonlyArray<LoadBalancerAddress>;
-  readonly SourceNatIpv6Prefixes?: globalThis.ReadonlyArray<string>;
-};
-
-export const AvailabilityZone = awsXmlStruct(
-  Schema.Struct({
-    ZoneName: Schema.optionalKey(Schema.String),
-    SubnetId: Schema.optionalKey(Schema.String),
-    OutpostId: Schema.optionalKey(Schema.String),
-    LoadBalancerAddresses: Schema.optionalKey(
-      awsXmlList(Schema.Array(LoadBalancerAddress), "member", true),
-    ),
-    SourceNatIpv6Prefixes: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-  }).annotate({ identifier: "AvailabilityZone" }),
-);
-
-export type LoadBalancer = {
-  readonly LoadBalancerArn?: string;
-  readonly DNSName?: string;
-  readonly CanonicalHostedZoneId?: string;
-  readonly CreatedTime?: string;
-  readonly LoadBalancerName?: string;
-  readonly Scheme?: LoadBalancerSchemeEnum;
-  readonly VpcId?: string;
-  readonly State?: LoadBalancerState;
-  readonly Type?: LoadBalancerTypeEnum;
-  readonly AvailabilityZones?: globalThis.ReadonlyArray<AvailabilityZone>;
-  readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
-  readonly IpAddressType?: IpAddressType;
-  readonly CustomerOwnedIpv4Pool?: string;
-  readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: string;
-  readonly EnablePrefixForIpv6SourceNat?: EnablePrefixForIpv6SourceNatEnum;
-  readonly IpamPools?: IpamPools;
-};
-
-export const LoadBalancer = awsXmlStruct(
-  Schema.Struct({
-    LoadBalancerArn: Schema.optionalKey(Schema.String),
-    DNSName: Schema.optionalKey(Schema.String),
-    CanonicalHostedZoneId: Schema.optionalKey(Schema.String),
-    CreatedTime: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
-    LoadBalancerName: Schema.optionalKey(Schema.String),
-    Scheme: Schema.optionalKey(LoadBalancerSchemeEnum),
-    VpcId: Schema.optionalKey(Schema.String),
-    State: Schema.optionalKey(LoadBalancerState),
-    Type: Schema.optionalKey(LoadBalancerTypeEnum),
-    AvailabilityZones: Schema.optionalKey(
-      awsXmlList(Schema.Array(AvailabilityZone), "member", true),
-    ),
-    SecurityGroups: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    IpAddressType: Schema.optionalKey(IpAddressType),
-    CustomerOwnedIpv4Pool: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^(ipv4pool-coip-)[a-zA-Z0-9]+$", "u"),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^(ipv4pool-coip-)[a-zA-Z0-9]+$",
-          }),
+      ),
+      AuthenticationRequestExtraParams: Schema.optionalKey(
+        awsXmlMap(
+          AuthenticateOidcActionAuthenticationRequestExtraParams,
+          "key",
+          "value",
+          false,
+          true,
         ),
-    ),
-    EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
-      Schema.String,
-    ),
-    EnablePrefixForIpv6SourceNat: Schema.optionalKey(
-      EnablePrefixForIpv6SourceNatEnum,
-    ),
-    IpamPools: Schema.optionalKey(IpamPools),
-  }).annotate({ identifier: "LoadBalancer" }),
+      ),
+      OnUnauthenticatedRequest: Schema.optionalKey(
+        AuthenticateOidcActionConditionalBehaviorEnum,
+      ),
+      UseExistingClientSecret: Schema.optionalKey(Schema.Boolean),
+    }).annotate({ identifier: "AuthenticateOidcActionConfig" }),
 );
 
-export type HostHeaderConditionConfig = {
-  readonly Values?: globalThis.ReadonlyArray<string>;
-  readonly RegexValues?: globalThis.ReadonlyArray<string>;
-};
+export type AuthenticateOidcActionConfig =
+  typeof AuthenticateOidcActionConfig.Type;
 
-export const HostHeaderConditionConfig = awsXmlStruct(
-  Schema.Struct({
-    Values: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    RegexValues: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-  }).annotate({ identifier: "HostHeaderConditionConfig" }),
+export const AuthenticateCognitoActionConfig = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      UserPoolArn: Schema.String,
+      UserPoolClientId: Schema.String,
+      UserPoolDomain: Schema.String,
+      SessionCookieName: Schema.optionalKey(Schema.String),
+      Scope: Schema.optionalKey(Schema.String),
+      SessionTimeout: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+        ),
+      ),
+      AuthenticationRequestExtraParams: Schema.optionalKey(
+        awsXmlMap(
+          AuthenticateCognitoActionAuthenticationRequestExtraParams,
+          "key",
+          "value",
+          false,
+          true,
+        ),
+      ),
+      OnUnauthenticatedRequest: Schema.optionalKey(
+        AuthenticateCognitoActionConditionalBehaviorEnum,
+      ),
+    }).annotate({ identifier: "AuthenticateCognitoActionConfig" }),
 );
 
-export type PathPatternConditionConfig = {
-  readonly Values?: globalThis.ReadonlyArray<string>;
-  readonly RegexValues?: globalThis.ReadonlyArray<string>;
-};
+export type AuthenticateCognitoActionConfig =
+  typeof AuthenticateCognitoActionConfig.Type;
 
-export const PathPatternConditionConfig = awsXmlStruct(
+export const RedirectActionConfig = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    Values: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    RegexValues: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-  }).annotate({ identifier: "PathPatternConditionConfig" }),
+    Protocol: Schema.optionalKey(RedirectActionProtocol),
+    Port: Schema.optionalKey(Schema.String),
+    Host: Schema.optionalKey(RedirectActionHost),
+    Path: Schema.optionalKey(RedirectActionPath),
+    Query: Schema.optionalKey(RedirectActionQuery),
+    StatusCode: RedirectActionStatusCodeEnum,
+  }).annotate({ identifier: "RedirectActionConfig" }),
 );
 
-export type HttpHeaderConditionConfig = {
-  readonly HttpHeaderName?: string;
-  readonly Values?: globalThis.ReadonlyArray<string>;
-  readonly RegexValues?: globalThis.ReadonlyArray<string>;
-};
+export type RedirectActionConfig = typeof RedirectActionConfig.Type;
 
-export const HttpHeaderConditionConfig = awsXmlStruct(
+export const FixedResponseActionConfig = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    HttpHeaderName: Schema.optionalKey(Schema.String),
-    Values: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    RegexValues: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-  }).annotate({ identifier: "HttpHeaderConditionConfig" }),
+    MessageBody: Schema.optionalKey(FixedResponseActionMessage),
+    StatusCode: FixedResponseActionStatusCode,
+    ContentType: Schema.optionalKey(FixedResponseActionContentType),
+  }).annotate({ identifier: "FixedResponseActionConfig" }),
 );
 
-export type QueryStringKeyValuePair = {
-  readonly Key?: string;
-  readonly Value?: string;
-};
+export type FixedResponseActionConfig = typeof FixedResponseActionConfig.Type;
 
-export const QueryStringKeyValuePair = awsXmlStruct(
-  Schema.Struct({
-    Key: Schema.optionalKey(Schema.String),
-    Value: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "QueryStringKeyValuePair" }),
+export const ForwardActionConfig = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TargetGroups: Schema.optionalKey(
+        awsXmlList(Schema.Array(TargetGroupTuple), "member", true),
+      ),
+      TargetGroupStickinessConfig: Schema.optionalKey(
+        TargetGroupStickinessConfig,
+      ),
+    }).annotate({ identifier: "ForwardActionConfig" }),
+  ),
 );
 
-export type QueryStringConditionConfig = {
-  readonly Values?: globalThis.ReadonlyArray<QueryStringKeyValuePair>;
-};
+export type ForwardActionConfig = typeof ForwardActionConfig.Type;
 
-export const QueryStringConditionConfig = awsXmlStruct(
-  Schema.Struct({
-    Values: Schema.optionalKey(
-      awsXmlList(Schema.Array(QueryStringKeyValuePair), "member", true),
-    ),
-  }).annotate({ identifier: "QueryStringConditionConfig" }),
+export const LoadBalancerState = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Code: Schema.optionalKey(LoadBalancerStateEnum),
+      Reason: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "LoadBalancerState" }),
+  ),
 );
 
-export type HttpRequestMethodConditionConfig = {
-  readonly Values?: globalThis.ReadonlyArray<string>;
-};
+export type LoadBalancerState = typeof LoadBalancerState.Type;
 
-export const HttpRequestMethodConditionConfig = awsXmlStruct(
-  Schema.Struct({
-    Values: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-  }).annotate({ identifier: "HttpRequestMethodConditionConfig" }),
+export const QueryStringConditionConfig = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Values: Schema.optionalKey(
+        awsXmlList(Schema.Array(QueryStringKeyValuePair), "member", true),
+      ),
+    }).annotate({ identifier: "QueryStringConditionConfig" }),
+  ),
 );
 
-export type SourceIpAddressTypeEnum = "ipv4" | "ipv6";
+export type QueryStringConditionConfig = typeof QueryStringConditionConfig.Type;
 
-export const SourceIpAddressTypeEnum = Schema.Literals([
-  "ipv4",
-  "ipv6",
-]).annotate({ identifier: "SourceIpAddressTypeEnum" });
-
-export type SourceIpConditionConfig = {
-  readonly Values?: globalThis.ReadonlyArray<string>;
-  readonly IpAddressType?: SourceIpAddressTypeEnum;
-};
-
-export const SourceIpConditionConfig = awsXmlStruct(
-  Schema.Struct({
-    Values: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    IpAddressType: Schema.optionalKey(SourceIpAddressTypeEnum),
-  }).annotate({ identifier: "SourceIpConditionConfig" }),
+export const SourceIpConditionConfig = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Values: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      IpAddressType: Schema.optionalKey(SourceIpAddressTypeEnum),
+    }).annotate({ identifier: "SourceIpConditionConfig" }),
+  ),
 );
 
-export type RuleCondition = {
-  readonly Field?: string;
-  readonly Values?: globalThis.ReadonlyArray<string>;
-  readonly HostHeaderConfig?: HostHeaderConditionConfig;
-  readonly PathPatternConfig?: PathPatternConditionConfig;
-  readonly HttpHeaderConfig?: HttpHeaderConditionConfig;
-  readonly QueryStringConfig?: QueryStringConditionConfig;
-  readonly HttpRequestMethodConfig?: HttpRequestMethodConditionConfig;
-  readonly SourceIpConfig?: SourceIpConditionConfig;
-  readonly RegexValues?: globalThis.ReadonlyArray<string>;
-};
+export type SourceIpConditionConfig = typeof SourceIpConditionConfig.Type;
 
-export const RuleCondition = awsXmlStruct(
+export const HostHeaderRewriteConfig = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Rewrites: Schema.optionalKey(
+        awsXmlList(Schema.Array(RewriteConfig), "member", true),
+      ),
+    }).annotate({ identifier: "HostHeaderRewriteConfig" }),
+  ),
+);
+
+export type HostHeaderRewriteConfig = typeof HostHeaderRewriteConfig.Type;
+
+export const UrlRewriteConfig = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Rewrites: Schema.optionalKey(
+        awsXmlList(Schema.Array(RewriteConfig), "member", true),
+      ),
+    }).annotate({ identifier: "UrlRewriteConfig" }),
+  ),
+);
+
+export type UrlRewriteConfig = typeof UrlRewriteConfig.Type;
+
+export const CapacityReservationStatus = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Code: Schema.optionalKey(CapacityReservationStateEnum),
+      Reason: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "CapacityReservationStatus" }),
+  ),
+);
+
+export type CapacityReservationStatus = typeof CapacityReservationStatus.Type;
+
+export const TargetHealth = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      State: Schema.optionalKey(TargetHealthStateEnum),
+      Reason: Schema.optionalKey(TargetHealthReasonEnum),
+      Description: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "TargetHealth" }),
+  ),
+);
+
+export type TargetHealth = typeof TargetHealth.Type;
+
+export const AnomalyDetection = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Result: Schema.optionalKey(AnomalyResultEnum),
+      MitigationInEffect: Schema.optionalKey(MitigationInEffectEnum),
+    }).annotate({ identifier: "AnomalyDetection" }),
+  ),
+);
+
+export type AnomalyDetection = typeof AnomalyDetection.Type;
+
+export const AdministrativeOverride = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      State: Schema.optionalKey(TargetAdministrativeOverrideStateEnum),
+      Reason: Schema.optionalKey(TargetAdministrativeOverrideReasonEnum),
+      Description: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "AdministrativeOverride" }),
+  ),
+);
+
+export type AdministrativeOverride = typeof AdministrativeOverride.Type;
+
+export const JwtValidationActionAdditionalClaim =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Format: JwtValidationActionAdditionalClaimFormatEnum,
+      Name: Schema.String,
+      Values: awsXmlList(Schema.Array(Schema.String), "member", true),
+    }).annotate({ identifier: "JwtValidationActionAdditionalClaim" }),
+  );
+
+export type JwtValidationActionAdditionalClaim =
+  typeof JwtValidationActionAdditionalClaim.Type;
+
+export const CreateTargetGroupOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TargetGroups: Schema.optionalKey(
+        awsXmlList(Schema.Array(TargetGroup), "member", true),
+      ),
+    }),
+  ),
+);
+
+export type CreateTargetGroupOutput = typeof CreateTargetGroupOutput.Type;
+
+export const DescribeTargetGroupsOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TargetGroups: Schema.optionalKey(
+        awsXmlList(Schema.Array(TargetGroup), "member", true),
+      ),
+      NextMarker: Schema.optionalKey(Schema.String),
+    }),
+  ),
+);
+
+export type DescribeTargetGroupsOutput = typeof DescribeTargetGroupsOutput.Type;
+
+export const ModifyTargetGroupOutput = CreateTargetGroupOutput;
+
+export type ModifyTargetGroupOutput = typeof ModifyTargetGroupOutput.Type;
+
+export const AddTagsInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    Field: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
+    ResourceArns: awsXmlList(Schema.Array(Schema.String), "member", true),
+    Tags: awsXmlList(
+      Schema.Array(Tag).check(
+        Schema.isMinLength(1).annotate({
+          expected: "a value with a length of at least 1",
         }),
       ),
+      "member",
+      true,
     ),
-    Values: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    HostHeaderConfig: Schema.optionalKey(HostHeaderConditionConfig),
-    PathPatternConfig: Schema.optionalKey(PathPatternConditionConfig),
-    HttpHeaderConfig: Schema.optionalKey(HttpHeaderConditionConfig),
-    QueryStringConfig: Schema.optionalKey(QueryStringConditionConfig),
-    HttpRequestMethodConfig: Schema.optionalKey(
-      HttpRequestMethodConditionConfig,
-    ),
-    SourceIpConfig: Schema.optionalKey(SourceIpConditionConfig),
-    RegexValues: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-  }).annotate({ identifier: "RuleCondition" }),
+  }),
 );
 
-export type TransformTypeEnum = "host-header-rewrite" | "url-rewrite";
+export type AddTagsInput = typeof AddTagsInput.Type;
 
-export const TransformTypeEnum = Schema.Literals([
-  "host-header-rewrite",
-  "url-rewrite",
-]).annotate({ identifier: "TransformTypeEnum" });
-
-export type RewriteConfig = {
-  readonly Regex: string;
-  readonly Replace: string;
-};
-
-export const RewriteConfig = Schema.Struct({
-  Regex: Schema.String,
-  Replace: Schema.String,
-}).annotate({ identifier: "RewriteConfig" });
-
-export type HostHeaderRewriteConfig = {
-  readonly Rewrites?: globalThis.ReadonlyArray<RewriteConfig>;
-};
-
-export const HostHeaderRewriteConfig = awsXmlStruct(
+export const CreateTargetGroupInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    Rewrites: Schema.optionalKey(
-      awsXmlList(Schema.Array(RewriteConfig), "member", true),
-    ),
-  }).annotate({ identifier: "HostHeaderRewriteConfig" }),
-);
-
-export type UrlRewriteConfig = {
-  readonly Rewrites?: globalThis.ReadonlyArray<RewriteConfig>;
-};
-
-export const UrlRewriteConfig = awsXmlStruct(
-  Schema.Struct({
-    Rewrites: Schema.optionalKey(
-      awsXmlList(Schema.Array(RewriteConfig), "member", true),
-    ),
-  }).annotate({ identifier: "UrlRewriteConfig" }),
-);
-
-export type RuleTransform = {
-  readonly Type: TransformTypeEnum;
-  readonly HostHeaderRewriteConfig?: HostHeaderRewriteConfig;
-  readonly UrlRewriteConfig?: UrlRewriteConfig;
-};
-
-export const RuleTransform = Schema.Struct({
-  Type: TransformTypeEnum,
-  HostHeaderRewriteConfig: Schema.optionalKey(HostHeaderRewriteConfig),
-  UrlRewriteConfig: Schema.optionalKey(UrlRewriteConfig),
-}).annotate({ identifier: "RuleTransform" });
-
-export type Rule = {
-  readonly RuleArn?: string;
-  readonly Priority?: string;
-  readonly Conditions?: globalThis.ReadonlyArray<RuleCondition>;
-  readonly Actions?: globalThis.ReadonlyArray<Action>;
-  readonly IsDefault?: boolean;
-  readonly Transforms?: globalThis.ReadonlyArray<RuleTransform>;
-};
-
-export const Rule = awsXmlStruct(
-  Schema.Struct({
-    RuleArn: Schema.optionalKey(Schema.String),
-    Priority: Schema.optionalKey(Schema.String),
-    Conditions: Schema.optionalKey(
-      awsXmlList(Schema.Array(RuleCondition), "member", true),
-    ),
-    Actions: Schema.optionalKey(
-      awsXmlList(Schema.Array(Action), "member", true),
-    ),
-    IsDefault: Schema.optionalKey(Schema.Boolean),
-    Transforms: Schema.optionalKey(
-      awsXmlList(Schema.Array(RuleTransform), "member", true),
-    ),
-  }).annotate({ identifier: "Rule" }),
-);
-
-export type Matcher = {
-  readonly HttpCode?: string;
-  readonly GrpcCode?: string;
-};
-
-export const Matcher = awsXmlStruct(
-  Schema.Struct({
-    HttpCode: Schema.optionalKey(Schema.String),
-    GrpcCode: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "Matcher" }),
-);
-
-export type TargetTypeEnum = "instance" | "ip" | "lambda" | "alb";
-
-export const TargetTypeEnum = Schema.Literals([
-  "instance",
-  "ip",
-  "lambda",
-  "alb",
-]).annotate({ identifier: "TargetTypeEnum" });
-
-export type TargetGroupIpAddressTypeEnum = "ipv4" | "ipv6";
-
-export const TargetGroupIpAddressTypeEnum = Schema.Literals([
-  "ipv4",
-  "ipv6",
-]).annotate({ identifier: "TargetGroupIpAddressTypeEnum" });
-
-export type TargetGroup = {
-  readonly TargetGroupArn?: string;
-  readonly TargetGroupName?: string;
-  readonly Protocol?: ProtocolEnum;
-  readonly Port?: number;
-  readonly VpcId?: string;
-  readonly HealthCheckProtocol?: ProtocolEnum;
-  readonly HealthCheckPort?: string;
-  readonly HealthCheckEnabled?: boolean;
-  readonly HealthCheckIntervalSeconds?: number;
-  readonly HealthCheckTimeoutSeconds?: number;
-  readonly HealthyThresholdCount?: number;
-  readonly UnhealthyThresholdCount?: number;
-  readonly HealthCheckPath?: string;
-  readonly Matcher?: Matcher;
-  readonly LoadBalancerArns?: globalThis.ReadonlyArray<string>;
-  readonly TargetType?: TargetTypeEnum;
-  readonly ProtocolVersion?: string;
-  readonly IpAddressType?: TargetGroupIpAddressTypeEnum;
-  readonly TargetControlPort?: number;
-};
-
-export const TargetGroup = awsXmlStruct(
-  Schema.Struct({
-    TargetGroupArn: Schema.optionalKey(Schema.String),
-    TargetGroupName: Schema.optionalKey(Schema.String),
+    Name: Schema.String,
     Protocol: Schema.optionalKey(ProtocolEnum),
+    ProtocolVersion: Schema.optionalKey(Schema.String),
     Port: Schema.optionalKey(
-      Schema.Finite.check(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
         Schema.isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-      ).check(
         Schema.isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
@@ -1058,329 +2460,53 @@ export const TargetGroup = awsXmlStruct(
     HealthCheckProtocol: Schema.optionalKey(ProtocolEnum),
     HealthCheckPort: Schema.optionalKey(Schema.String),
     HealthCheckEnabled: Schema.optionalKey(Schema.Boolean),
+    HealthCheckPath: Schema.optionalKey(Path),
     HealthCheckIntervalSeconds: Schema.optionalKey(
-      Schema.Finite.check(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
         Schema.isGreaterThanOrEqualTo(5).annotate({
           expected: "a value greater than or equal to 5",
         }),
-      ).check(
         Schema.isLessThanOrEqualTo(300).annotate({
           expected: "a value less than or equal to 300",
         }),
       ),
     ),
     HealthCheckTimeoutSeconds: Schema.optionalKey(
-      Schema.Finite.check(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
         Schema.isGreaterThanOrEqualTo(2).annotate({
           expected: "a value greater than or equal to 2",
         }),
-      ).check(
         Schema.isLessThanOrEqualTo(120).annotate({
           expected: "a value less than or equal to 120",
         }),
       ),
     ),
     HealthyThresholdCount: Schema.optionalKey(
-      Schema.Finite.check(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
         Schema.isGreaterThanOrEqualTo(2).annotate({
           expected: "a value greater than or equal to 2",
         }),
-      ).check(
         Schema.isLessThanOrEqualTo(10).annotate({
           expected: "a value less than or equal to 10",
         }),
       ),
     ),
     UnhealthyThresholdCount: Schema.optionalKey(
-      Schema.Finite.check(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
         Schema.isGreaterThanOrEqualTo(2).annotate({
           expected: "a value greater than or equal to 2",
         }),
-      ).check(
         Schema.isLessThanOrEqualTo(10).annotate({
           expected: "a value less than or equal to 10",
         }),
       ),
     ),
-    HealthCheckPath: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      ),
-    ),
     Matcher: Schema.optionalKey(Matcher),
-    LoadBalancerArns: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
     TargetType: Schema.optionalKey(TargetTypeEnum),
-    ProtocolVersion: Schema.optionalKey(Schema.String),
-    IpAddressType: Schema.optionalKey(TargetGroupIpAddressTypeEnum),
-    TargetControlPort: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(65535).annotate({
-          expected: "a value less than or equal to 65535",
-        }),
-      ),
-    ),
-  }).annotate({ identifier: "TargetGroup" }),
-);
-
-export type TrustStoreStatus = "ACTIVE" | "CREATING";
-
-export const TrustStoreStatus = Schema.Literals([
-  "ACTIVE",
-  "CREATING",
-]).annotate({ identifier: "TrustStoreStatus" });
-
-export type TrustStore = {
-  readonly Name?: string;
-  readonly TrustStoreArn?: string;
-  readonly Status?: TrustStoreStatus;
-  readonly NumberOfCaCertificates?: number;
-  readonly TotalRevokedEntries?: number;
-};
-
-export const TrustStore = awsXmlStruct(
-  Schema.Struct({
-    Name: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(32).annotate({
-            expected: "a string with at most 32 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$", "u"),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$",
-          }),
-        ),
-    ),
-    TrustStoreArn: Schema.optionalKey(Schema.String),
-    Status: Schema.optionalKey(TrustStoreStatus),
-    NumberOfCaCertificates: Schema.optionalKey(Schema.Finite),
-    TotalRevokedEntries: Schema.optionalKey(Schema.Finite),
-  }).annotate({ identifier: "TrustStore" }),
-);
-
-export type TargetDescription = {
-  readonly Id: string;
-  readonly Port?: number;
-  readonly AvailabilityZone?: string;
-  readonly QuicServerId?: string;
-};
-
-export const TargetDescription = Schema.Struct({
-  Id: Schema.String,
-  Port: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(65535).annotate({
-        expected: "a value less than or equal to 65535",
-      }),
-    ),
-  ),
-  AvailabilityZone: Schema.optionalKey(Schema.String),
-  QuicServerId: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
-  ),
-}).annotate({ identifier: "TargetDescription" });
-
-export type Limit = { readonly Name?: string; readonly Max?: string };
-
-export const Limit = awsXmlStruct(
-  Schema.Struct({
-    Name: Schema.optionalKey(Schema.String),
-    Max: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "Limit" }),
-);
-
-export type MinimumLoadBalancerCapacity = { readonly CapacityUnits?: number };
-
-export const MinimumLoadBalancerCapacity = awsXmlStruct(
-  Schema.Struct({ CapacityUnits: Schema.optionalKey(Schema.Finite) }).annotate({
-    identifier: "MinimumLoadBalancerCapacity",
-  }),
-);
-
-export type CapacityReservationStateEnum =
-  | "provisioned"
-  | "pending"
-  | "rebalancing"
-  | "failed";
-
-export const CapacityReservationStateEnum = Schema.Literals([
-  "provisioned",
-  "pending",
-  "rebalancing",
-  "failed",
-]).annotate({ identifier: "CapacityReservationStateEnum" });
-
-export type CapacityReservationStatus = {
-  readonly Code?: CapacityReservationStateEnum;
-  readonly Reason?: string;
-};
-
-export const CapacityReservationStatus = awsXmlStruct(
-  Schema.Struct({
-    Code: Schema.optionalKey(CapacityReservationStateEnum),
-    Reason: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "CapacityReservationStatus" }),
-);
-
-export type ZonalCapacityReservationState = {
-  readonly State?: CapacityReservationStatus;
-  readonly AvailabilityZone?: string;
-  readonly EffectiveCapacityUnits?: number;
-};
-
-export const ZonalCapacityReservationState = awsXmlStruct(
-  Schema.Struct({
-    State: Schema.optionalKey(CapacityReservationStatus),
-    AvailabilityZone: Schema.optionalKey(Schema.String),
-    EffectiveCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-  }).annotate({ identifier: "ZonalCapacityReservationState" }),
-);
-
-export type ListenerAttribute = {
-  readonly Key?: string;
-  readonly Value?: string;
-};
-
-export const ListenerAttribute = awsXmlStruct(
-  Schema.Struct({
-    Key: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[a-zA-Z0-9._]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[a-zA-Z0-9._]+$",
-          }),
-        ),
-    ),
-    Value: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "ListenerAttribute" }),
-);
-
-export type LoadBalancerAttribute = {
-  readonly Key?: string;
-  readonly Value?: string;
-};
-
-export const LoadBalancerAttribute = awsXmlStruct(
-  Schema.Struct({
-    Key: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[a-zA-Z0-9._]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[a-zA-Z0-9._]+$",
-          }),
-        ),
-    ),
-    Value: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      ).check(
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      ),
-    ),
-  }).annotate({ identifier: "LoadBalancerAttribute" }),
-);
-
-export type Cipher = { readonly Name?: string; readonly Priority?: number };
-
-export const Cipher = awsXmlStruct(
-  Schema.Struct({
-    Name: Schema.optionalKey(Schema.String),
-    Priority: Schema.optionalKey(Schema.Finite),
-  }).annotate({ identifier: "Cipher" }),
-);
-
-export type SslPolicy = {
-  readonly SslProtocols?: globalThis.ReadonlyArray<string>;
-  readonly Ciphers?: globalThis.ReadonlyArray<Cipher>;
-  readonly Name?: string;
-  readonly SupportedLoadBalancerTypes?: globalThis.ReadonlyArray<string>;
-};
-
-export const SslPolicy = awsXmlStruct(
-  Schema.Struct({
-    SslProtocols: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    Ciphers: Schema.optionalKey(
-      awsXmlList(Schema.Array(Cipher), "member", true),
-    ),
-    Name: Schema.optionalKey(Schema.String),
-    SupportedLoadBalancerTypes: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-  }).annotate({ identifier: "SslPolicy" }),
-);
-
-export type TagDescription = {
-  readonly ResourceArn?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const TagDescription = awsXmlStruct(
-  Schema.Struct({
-    ResourceArn: Schema.optionalKey(Schema.String),
     Tags: Schema.optionalKey(
       awsXmlList(
         Schema.Array(Tag).check(
@@ -1392,2325 +2518,839 @@ export const TagDescription = awsXmlStruct(
         true,
       ),
     ),
-  }).annotate({ identifier: "TagDescription" }),
-);
-
-export type TargetGroupAttribute = {
-  readonly Key?: string;
-  readonly Value?: string;
-};
-
-export const TargetGroupAttribute = awsXmlStruct(
-  Schema.Struct({
-    Key: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^[a-zA-Z0-9._]+$", "u"),
-          ).annotate({
-            expected: "a string matching the RegExp ^[a-zA-Z0-9._]+$",
-          }),
-        ),
-    ),
-    Value: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "TargetGroupAttribute" }),
-);
-
-export type DescribeTargetHealthInputIncludeEnum = "AnomalyDetection" | "All";
-
-export const DescribeTargetHealthInputIncludeEnum = Schema.Literals([
-  "AnomalyDetection",
-  "All",
-]).annotate({ identifier: "DescribeTargetHealthInputIncludeEnum" });
-
-export type TargetHealthStateEnum =
-  | "initial"
-  | "healthy"
-  | "unhealthy"
-  | "unhealthy.draining"
-  | "unused"
-  | "draining"
-  | "unavailable";
-
-export const TargetHealthStateEnum = Schema.Literals([
-  "initial",
-  "healthy",
-  "unhealthy",
-  "unhealthy.draining",
-  "unused",
-  "draining",
-  "unavailable",
-]).annotate({ identifier: "TargetHealthStateEnum" });
-
-export type TargetHealthReasonEnum =
-  | "Elb.RegistrationInProgress"
-  | "Elb.InitialHealthChecking"
-  | "Target.ResponseCodeMismatch"
-  | "Target.Timeout"
-  | "Target.FailedHealthChecks"
-  | "Target.NotRegistered"
-  | "Target.NotInUse"
-  | "Target.DeregistrationInProgress"
-  | "Target.InvalidState"
-  | "Target.IpUnusable"
-  | "Target.HealthCheckDisabled"
-  | "Elb.InternalError";
-
-export const TargetHealthReasonEnum = Schema.Literals([
-  "Elb.RegistrationInProgress",
-  "Elb.InitialHealthChecking",
-  "Target.ResponseCodeMismatch",
-  "Target.Timeout",
-  "Target.FailedHealthChecks",
-  "Target.NotRegistered",
-  "Target.NotInUse",
-  "Target.DeregistrationInProgress",
-  "Target.InvalidState",
-  "Target.IpUnusable",
-  "Target.HealthCheckDisabled",
-  "Elb.InternalError",
-]).annotate({ identifier: "TargetHealthReasonEnum" });
-
-export type TargetHealth = {
-  readonly State?: TargetHealthStateEnum;
-  readonly Reason?: TargetHealthReasonEnum;
-  readonly Description?: string;
-};
-
-export const TargetHealth = awsXmlStruct(
-  Schema.Struct({
-    State: Schema.optionalKey(TargetHealthStateEnum),
-    Reason: Schema.optionalKey(TargetHealthReasonEnum),
-    Description: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "TargetHealth" }),
-);
-
-export type AnomalyResultEnum = "anomalous" | "normal";
-
-export const AnomalyResultEnum = Schema.Literals([
-  "anomalous",
-  "normal",
-]).annotate({ identifier: "AnomalyResultEnum" });
-
-export type MitigationInEffectEnum = "yes" | "no";
-
-export const MitigationInEffectEnum = Schema.Literals(["yes", "no"]).annotate({
-  identifier: "MitigationInEffectEnum",
-});
-
-export type AnomalyDetection = {
-  readonly Result?: AnomalyResultEnum;
-  readonly MitigationInEffect?: MitigationInEffectEnum;
-};
-
-export const AnomalyDetection = awsXmlStruct(
-  Schema.Struct({
-    Result: Schema.optionalKey(AnomalyResultEnum),
-    MitigationInEffect: Schema.optionalKey(MitigationInEffectEnum),
-  }).annotate({ identifier: "AnomalyDetection" }),
-);
-
-export type TargetAdministrativeOverrideStateEnum =
-  | "unknown"
-  | "no_override"
-  | "zonal_shift_active"
-  | "zonal_shift_delegated_to_dns";
-
-export const TargetAdministrativeOverrideStateEnum = Schema.Literals([
-  "unknown",
-  "no_override",
-  "zonal_shift_active",
-  "zonal_shift_delegated_to_dns",
-]).annotate({ identifier: "TargetAdministrativeOverrideStateEnum" });
-
-export type TargetAdministrativeOverrideReasonEnum =
-  | "AdministrativeOverride.Unknown"
-  | "AdministrativeOverride.NoOverride"
-  | "AdministrativeOverride.ZonalShiftActive"
-  | "AdministrativeOverride.ZonalShiftDelegatedToDns";
-
-export const TargetAdministrativeOverrideReasonEnum = Schema.Literals([
-  "AdministrativeOverride.Unknown",
-  "AdministrativeOverride.NoOverride",
-  "AdministrativeOverride.ZonalShiftActive",
-  "AdministrativeOverride.ZonalShiftDelegatedToDns",
-]).annotate({ identifier: "TargetAdministrativeOverrideReasonEnum" });
-
-export type AdministrativeOverride = {
-  readonly State?: TargetAdministrativeOverrideStateEnum;
-  readonly Reason?: TargetAdministrativeOverrideReasonEnum;
-  readonly Description?: string;
-};
-
-export const AdministrativeOverride = awsXmlStruct(
-  Schema.Struct({
-    State: Schema.optionalKey(TargetAdministrativeOverrideStateEnum),
-    Reason: Schema.optionalKey(TargetAdministrativeOverrideReasonEnum),
-    Description: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "AdministrativeOverride" }),
-);
-
-export type TargetHealthDescription = {
-  readonly Target?: TargetDescription;
-  readonly HealthCheckPort?: string;
-  readonly TargetHealth?: TargetHealth;
-  readonly AnomalyDetection?: AnomalyDetection;
-  readonly AdministrativeOverride?: AdministrativeOverride;
-};
-
-export const TargetHealthDescription = awsXmlStruct(
-  Schema.Struct({
-    Target: Schema.optionalKey(TargetDescription),
-    HealthCheckPort: Schema.optionalKey(Schema.String),
-    TargetHealth: Schema.optionalKey(TargetHealth),
-    AnomalyDetection: Schema.optionalKey(AnomalyDetection),
-    AdministrativeOverride: Schema.optionalKey(AdministrativeOverride),
-  }).annotate({ identifier: "TargetHealthDescription" }),
-);
-
-export type TrustStoreAssociation = { readonly ResourceArn?: string };
-
-export const TrustStoreAssociation = awsXmlStruct(
-  Schema.Struct({ ResourceArn: Schema.optionalKey(Schema.String) }).annotate({
-    identifier: "TrustStoreAssociation",
-  }),
-);
-
-export type DescribeTrustStoreRevocation = {
-  readonly TrustStoreArn?: string;
-  readonly RevocationId?: number;
-  readonly RevocationType?: RevocationType;
-  readonly NumberOfRevokedEntries?: number;
-};
-
-export const DescribeTrustStoreRevocation = awsXmlStruct(
-  Schema.Struct({
-    TrustStoreArn: Schema.optionalKey(Schema.String),
-    RevocationId: Schema.optionalKey(Schema.Finite),
-    RevocationType: Schema.optionalKey(RevocationType),
-    NumberOfRevokedEntries: Schema.optionalKey(Schema.Finite),
-  }).annotate({ identifier: "DescribeTrustStoreRevocation" }),
-);
-
-export type RemoveIpamPoolEnum = "ipv4";
-
-export const RemoveIpamPoolEnum = Schema.Literal("ipv4").annotate({
-  identifier: "RemoveIpamPoolEnum",
-});
-
-export type RulePriorityPair = {
-  readonly RuleArn?: string;
-  readonly Priority?: number;
-};
-
-export const RulePriorityPair = awsXmlStruct(
-  Schema.Struct({
-    RuleArn: Schema.optionalKey(Schema.String),
-    Priority: Schema.optionalKey(
-      Schema.Finite.check(
+    IpAddressType: Schema.optionalKey(TargetGroupIpAddressTypeEnum),
+    TargetControlPort: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
         Schema.isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-      ).check(
+        Schema.isLessThanOrEqualTo(65535).annotate({
+          expected: "a value less than or equal to 65535",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type CreateTargetGroupInput = typeof CreateTargetGroupInput.Type;
+
+export const CreateTrustStoreInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Name: TrustStoreName,
+    CaCertificatesBundleS3Bucket: Schema.String,
+    CaCertificatesBundleS3Key: Schema.String,
+    CaCertificatesBundleS3ObjectVersion: Schema.optionalKey(Schema.String),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ),
+        "member",
+        true,
+      ),
+    ),
+  }),
+);
+
+export type CreateTrustStoreInput = typeof CreateTrustStoreInput.Type;
+
+export const TagDescription = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      ResourceArn: Schema.optionalKey(Schema.String),
+      Tags: Schema.optionalKey(
+        awsXmlList(
+          Schema.Array(Tag).check(
+            Schema.isMinLength(1).annotate({
+              expected: "a value with a length of at least 1",
+            }),
+          ),
+          "member",
+          true,
+        ),
+      ),
+    }).annotate({ identifier: "TagDescription" }),
+  ),
+);
+
+export type TagDescription = typeof TagDescription.Type;
+
+export const AddTrustStoreRevocationsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      TrustStoreArn: Schema.String,
+      RevocationContents: Schema.optionalKey(
+        awsXmlList(Schema.Array(RevocationContent), "member", true),
+      ),
+    }),
+);
+
+export type AddTrustStoreRevocationsInput =
+  typeof AddTrustStoreRevocationsInput.Type;
+
+export const AddTrustStoreRevocationsOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        TrustStoreRevocations: Schema.optionalKey(
+          awsXmlList(Schema.Array(TrustStoreRevocation), "member", true),
+        ),
+      }),
+    ),
+);
+
+export type AddTrustStoreRevocationsOutput =
+  typeof AddTrustStoreRevocationsOutput.Type;
+
+export const DescribeTrustStoreRevocationsOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        TrustStoreRevocations: Schema.optionalKey(
+          awsXmlList(
+            Schema.Array(DescribeTrustStoreRevocation),
+            "member",
+            true,
+          ),
+        ),
+        NextMarker: Schema.optionalKey(Schema.String),
+      }),
+    ),
+  );
+
+export type DescribeTrustStoreRevocationsOutput =
+  typeof DescribeTrustStoreRevocationsOutput.Type;
+
+export const CreateLoadBalancerInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Name: Schema.String,
+    Subnets: Schema.optionalKey(
+      awsXmlList(Schema.Array(Schema.String), "member", true),
+    ),
+    SubnetMappings: Schema.optionalKey(
+      awsXmlList(Schema.Array(SubnetMapping), "member", true),
+    ),
+    SecurityGroups: Schema.optionalKey(
+      awsXmlList(Schema.Array(Schema.String), "member", true),
+    ),
+    Scheme: Schema.optionalKey(LoadBalancerSchemeEnum),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ),
+        "member",
+        true,
+      ),
+    ),
+    Type: Schema.optionalKey(LoadBalancerTypeEnum),
+    IpAddressType: Schema.optionalKey(IpAddressType),
+    CustomerOwnedIpv4Pool: Schema.optionalKey(CustomerOwnedIpv4Pool),
+    EnablePrefixForIpv6SourceNat: Schema.optionalKey(
+      EnablePrefixForIpv6SourceNatEnum,
+    ),
+    IpamPools: Schema.optionalKey(IpamPools),
+  }),
+);
+
+export type CreateLoadBalancerInput = typeof CreateLoadBalancerInput.Type;
+
+export const ModifyIpPoolsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    LoadBalancerArn: Schema.String,
+    IpamPools: Schema.optionalKey(IpamPools),
+    RemoveIpamPools: Schema.optionalKey(
+      awsXmlList(Schema.Array(RemoveIpamPoolEnum), "member", true),
+    ),
+  }),
+);
+
+export type ModifyIpPoolsInput = typeof ModifyIpPoolsInput.Type;
+
+export const ModifyIpPoolsOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      IpamPools: Schema.optionalKey(IpamPools),
+    }),
+  ),
+);
+
+export type ModifyIpPoolsOutput = typeof ModifyIpPoolsOutput.Type;
+
+export const CreateTrustStoreOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TrustStores: Schema.optionalKey(
+        awsXmlList(Schema.Array(TrustStore), "member", true),
+      ),
+    }),
+  ),
+);
+
+export type CreateTrustStoreOutput = typeof CreateTrustStoreOutput.Type;
+
+export const DescribeTrustStoresOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TrustStores: Schema.optionalKey(
+        awsXmlList(Schema.Array(TrustStore), "member", true),
+      ),
+      NextMarker: Schema.optionalKey(Schema.String),
+    }),
+  ),
+);
+
+export type DescribeTrustStoresOutput = typeof DescribeTrustStoresOutput.Type;
+
+export const ModifyTrustStoreOutput = CreateTrustStoreOutput;
+
+export type ModifyTrustStoreOutput = typeof ModifyTrustStoreOutput.Type;
+
+export const DeregisterTargetsInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TargetGroupArn: Schema.String,
+    Targets: awsXmlList(Schema.Array(TargetDescription), "member", true),
+  }),
+);
+
+export type DeregisterTargetsInput = typeof DeregisterTargetsInput.Type;
+
+export const DescribeTargetHealthInput = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TargetGroupArn: Schema.String,
+    Targets: Schema.optionalKey(
+      awsXmlList(Schema.Array(TargetDescription), "member", true),
+    ),
+    Include: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(DescribeTargetHealthInputIncludeEnum),
+        "member",
+        true,
+      ),
+    ),
+  }),
+);
+
+export type DescribeTargetHealthInput = typeof DescribeTargetHealthInput.Type;
+
+export const RegisterTargetsInput = DeregisterTargetsInput;
+
+export type RegisterTargetsInput = typeof RegisterTargetsInput.Type;
+
+export const DescribeListenerAttributesOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        Attributes: Schema.optionalKey(
+          awsXmlList(Schema.Array(ListenerAttribute), "member", true),
+        ),
+      }),
+    ),
+  );
+
+export type DescribeListenerAttributesOutput =
+  typeof DescribeListenerAttributesOutput.Type;
+
+export const ModifyListenerAttributesInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ListenerArn: Schema.String,
+      Attributes: awsXmlList(Schema.Array(ListenerAttribute), "member", true),
+    }),
+);
+
+export type ModifyListenerAttributesInput =
+  typeof ModifyListenerAttributesInput.Type;
+
+export const ModifyListenerAttributesOutput = DescribeListenerAttributesOutput;
+
+export type ModifyListenerAttributesOutput =
+  typeof ModifyListenerAttributesOutput.Type;
+
+export const DescribeLoadBalancerAttributesOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        Attributes: Schema.optionalKey(
+          awsXmlList(
+            Schema.Array(LoadBalancerAttribute).check(
+              Schema.isMinLength(0).annotate({
+                expected: "a value with a length of at least 0",
+              }),
+              Schema.isMaxLength(20).annotate({
+                expected: "a value with a length of at most 20",
+              }),
+            ),
+            "member",
+            true,
+          ),
+        ),
+      }),
+    ),
+  );
+
+export type DescribeLoadBalancerAttributesOutput =
+  typeof DescribeLoadBalancerAttributesOutput.Type;
+
+export const ModifyLoadBalancerAttributesInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      LoadBalancerArn: Schema.String,
+      Attributes: awsXmlList(
+        Schema.Array(LoadBalancerAttribute).check(
+          Schema.isMinLength(0).annotate({
+            expected: "a value with a length of at least 0",
+          }),
+          Schema.isMaxLength(20).annotate({
+            expected: "a value with a length of at most 20",
+          }),
+        ),
+        "member",
+        true,
+      ),
+    }),
+  );
+
+export type ModifyLoadBalancerAttributesInput =
+  typeof ModifyLoadBalancerAttributesInput.Type;
+
+export const ModifyLoadBalancerAttributesOutput =
+  DescribeLoadBalancerAttributesOutput;
+
+export type ModifyLoadBalancerAttributesOutput =
+  typeof ModifyLoadBalancerAttributesOutput.Type;
+
+export const DescribeSSLPoliciesOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      SslPolicies: Schema.optionalKey(
+        awsXmlList(Schema.Array(SslPolicy), "member", true),
+      ),
+      NextMarker: Schema.optionalKey(Schema.String),
+    }),
+  ),
+);
+
+export type DescribeSSLPoliciesOutput = typeof DescribeSSLPoliciesOutput.Type;
+
+export const DescribeTargetGroupAttributesOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        Attributes: Schema.optionalKey(
+          awsXmlList(Schema.Array(TargetGroupAttribute), "member", true),
+        ),
+      }),
+    ),
+  );
+
+export type DescribeTargetGroupAttributesOutput =
+  typeof DescribeTargetGroupAttributesOutput.Type;
+
+export const ModifyTargetGroupAttributesInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      TargetGroupArn: Schema.String,
+      Attributes: awsXmlList(
+        Schema.Array(TargetGroupAttribute),
+        "member",
+        true,
+      ),
+    }),
+  );
+
+export type ModifyTargetGroupAttributesInput =
+  typeof ModifyTargetGroupAttributesInput.Type;
+
+export const ModifyTargetGroupAttributesOutput =
+  DescribeTargetGroupAttributesOutput;
+
+export type ModifyTargetGroupAttributesOutput =
+  typeof ModifyTargetGroupAttributesOutput.Type;
+
+export const SetSubnetsOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      AvailabilityZones: Schema.optionalKey(
+        awsXmlList(Schema.Array(AvailabilityZone), "member", true),
+      ),
+      IpAddressType: Schema.optionalKey(IpAddressType),
+      EnablePrefixForIpv6SourceNat: Schema.optionalKey(
+        EnablePrefixForIpv6SourceNatEnum,
+      ),
+    }),
+  ),
+);
+
+export type SetSubnetsOutput = typeof SetSubnetsOutput.Type;
+
+export const LoadBalancer = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      LoadBalancerArn: Schema.optionalKey(Schema.String),
+      DNSName: Schema.optionalKey(Schema.String),
+      CanonicalHostedZoneId: Schema.optionalKey(Schema.String),
+      CreatedTime: Schema.optionalKey(
+        Schema.String.annotate({ format: "date-time" }),
+      ),
+      LoadBalancerName: Schema.optionalKey(Schema.String),
+      Scheme: Schema.optionalKey(LoadBalancerSchemeEnum),
+      VpcId: Schema.optionalKey(Schema.String),
+      State: Schema.optionalKey(LoadBalancerState),
+      Type: Schema.optionalKey(LoadBalancerTypeEnum),
+      AvailabilityZones: Schema.optionalKey(
+        awsXmlList(Schema.Array(AvailabilityZone), "member", true),
+      ),
+      SecurityGroups: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      IpAddressType: Schema.optionalKey(IpAddressType),
+      CustomerOwnedIpv4Pool: Schema.optionalKey(CustomerOwnedIpv4Pool),
+      EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
+        Schema.String,
+      ),
+      EnablePrefixForIpv6SourceNat: Schema.optionalKey(
+        EnablePrefixForIpv6SourceNatEnum,
+      ),
+      IpamPools: Schema.optionalKey(IpamPools),
+    }).annotate({ identifier: "LoadBalancer" }),
+  ),
+);
+
+export type LoadBalancer = typeof LoadBalancer.Type;
+
+export const RuleCondition = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Field: Schema.optionalKey(ConditionFieldName),
+      Values: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      HostHeaderConfig: Schema.optionalKey(HostHeaderConditionConfig),
+      PathPatternConfig: Schema.optionalKey(PathPatternConditionConfig),
+      HttpHeaderConfig: Schema.optionalKey(HttpHeaderConditionConfig),
+      QueryStringConfig: Schema.optionalKey(QueryStringConditionConfig),
+      HttpRequestMethodConfig: Schema.optionalKey(
+        HttpRequestMethodConditionConfig,
+      ),
+      SourceIpConfig: Schema.optionalKey(SourceIpConditionConfig),
+      RegexValues: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+    }).annotate({ identifier: "RuleCondition" }),
+  ),
+);
+
+export type RuleCondition = typeof RuleCondition.Type;
+
+export const RuleTransform = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Type: TransformTypeEnum,
+    HostHeaderRewriteConfig: Schema.optionalKey(HostHeaderRewriteConfig),
+    UrlRewriteConfig: Schema.optionalKey(UrlRewriteConfig),
+  }).annotate({ identifier: "RuleTransform" }),
+);
+
+export type RuleTransform = typeof RuleTransform.Type;
+
+export const ZonalCapacityReservationState = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        State: Schema.optionalKey(CapacityReservationStatus),
+        AvailabilityZone: Schema.optionalKey(Schema.String),
+        EffectiveCapacityUnits: Schema.optionalKey(
+          Schema.Number.annotate({ format: "double" }).check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+      }).annotate({ identifier: "ZonalCapacityReservationState" }),
+    ),
+);
+
+export type ZonalCapacityReservationState =
+  typeof ZonalCapacityReservationState.Type;
+
+export const TargetHealthDescription = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Target: Schema.optionalKey(TargetDescription),
+      HealthCheckPort: Schema.optionalKey(Schema.String),
+      TargetHealth: Schema.optionalKey(TargetHealth),
+      AnomalyDetection: Schema.optionalKey(AnomalyDetection),
+      AdministrativeOverride: Schema.optionalKey(AdministrativeOverride),
+    }).annotate({ identifier: "TargetHealthDescription" }),
+  ),
+);
+
+export type TargetHealthDescription = typeof TargetHealthDescription.Type;
+
+export const JwtValidationActionConfig = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    JwksEndpoint: Schema.String,
+    Issuer: Schema.String,
+    AdditionalClaims: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(JwtValidationActionAdditionalClaim),
+        "member",
+        true,
+      ),
+    ),
+  }).annotate({ identifier: "JwtValidationActionConfig" }),
+);
+
+export type JwtValidationActionConfig = typeof JwtValidationActionConfig.Type;
+
+export const DescribeTagsOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TagDescriptions: Schema.optionalKey(
+        awsXmlList(Schema.Array(TagDescription), "member", true),
+      ),
+    }),
+  ),
+);
+
+export type DescribeTagsOutput = typeof DescribeTagsOutput.Type;
+
+export const CreateLoadBalancerOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      LoadBalancers: Schema.optionalKey(
+        awsXmlList(Schema.Array(LoadBalancer), "member", true),
+      ),
+    }),
+  ),
+);
+
+export type CreateLoadBalancerOutput = typeof CreateLoadBalancerOutput.Type;
+
+export const DescribeLoadBalancersOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Schema.Struct({
+        LoadBalancers: Schema.optionalKey(
+          awsXmlList(Schema.Array(LoadBalancer), "member", true),
+        ),
+        NextMarker: Schema.optionalKey(Schema.String),
+      }),
+    ),
+);
+
+export type DescribeLoadBalancersOutput =
+  typeof DescribeLoadBalancersOutput.Type;
+
+export const DescribeCapacityReservationOutput =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Schema.Struct({
+        LastModifiedTime: Schema.optionalKey(
+          Schema.String.annotate({ format: "date-time" }),
+        ),
+        DecreaseRequestsRemaining: Schema.optionalKey(
+          Schema.Number.check(
+            Schema.isFinite().annotate({ expected: "a finite number" }),
+          ),
+        ),
+        MinimumLoadBalancerCapacity: Schema.optionalKey(
+          MinimumLoadBalancerCapacity,
+        ),
+        CapacityReservationState: Schema.optionalKey(
+          awsXmlList(
+            Schema.Array(ZonalCapacityReservationState),
+            "member",
+            true,
+          ),
+        ),
+      }),
+    ),
+  );
+
+export type DescribeCapacityReservationOutput =
+  typeof DescribeCapacityReservationOutput.Type;
+
+export const ModifyCapacityReservationOutput =
+  DescribeCapacityReservationOutput;
+
+export type ModifyCapacityReservationOutput =
+  typeof ModifyCapacityReservationOutput.Type;
+
+export const DescribeTargetHealthOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      TargetHealthDescriptions: Schema.optionalKey(
+        awsXmlList(Schema.Array(TargetHealthDescription), "member", true),
+      ),
+    }),
+  ),
+);
+
+export type DescribeTargetHealthOutput = typeof DescribeTargetHealthOutput.Type;
+
+export const Action = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Type: ActionTypeEnum,
+    TargetGroupArn: Schema.optionalKey(Schema.String),
+    AuthenticateOidcConfig: Schema.optionalKey(AuthenticateOidcActionConfig),
+    AuthenticateCognitoConfig: Schema.optionalKey(
+      AuthenticateCognitoActionConfig,
+    ),
+    Order: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
         Schema.isLessThanOrEqualTo(50000).annotate({
           expected: "a value less than or equal to 50000",
         }),
       ),
     ),
-  }).annotate({ identifier: "RulePriorityPair" }),
+    RedirectConfig: Schema.optionalKey(RedirectActionConfig),
+    FixedResponseConfig: Schema.optionalKey(FixedResponseActionConfig),
+    ForwardConfig: Schema.optionalKey(ForwardActionConfig),
+    JwtValidationConfig: Schema.optionalKey(JwtValidationActionConfig),
+  }).annotate({ identifier: "Action" }),
 );
 
-export type EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum =
-  | "on"
-  | "off";
+export type Action = typeof Action.Type;
 
-export const EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum =
-  Schema.Literals(["on", "off"]).annotate({
-    identifier: "EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum",
-  });
-
-export type AddListenerCertificatesInput = {
-  readonly ListenerArn: string;
-  readonly Certificates: globalThis.ReadonlyArray<Certificate>;
-};
-
-export const AddListenerCertificatesInput = Schema.Struct({
-  ListenerArn: Schema.String,
-  Certificates: awsXmlList(Schema.Array(Certificate), "member", true),
-});
-
-export type AddListenerCertificatesOutput = {
-  readonly Certificates?: globalThis.ReadonlyArray<Certificate>;
-};
-
-export const AddListenerCertificatesOutput = awsXmlStruct(
+export const CreateListenerInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
+    LoadBalancerArn: Schema.String,
+    Protocol: Schema.optionalKey(ProtocolEnum),
+    Port: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(65535).annotate({
+          expected: "a value less than or equal to 65535",
+        }),
+      ),
+    ),
+    SslPolicy: Schema.optionalKey(Schema.String),
     Certificates: Schema.optionalKey(
       awsXmlList(Schema.Array(Certificate), "member", true),
     ),
+    DefaultActions: awsXmlList(Schema.Array(Action), "member", true),
+    AlpnPolicy: Schema.optionalKey(
+      awsXmlList(Schema.Array(Schema.String), "member", true),
+    ),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ),
+        "member",
+        true,
+      ),
+    ),
+    MutualAuthentication: Schema.optionalKey(MutualAuthenticationAttributes),
   }),
 );
 
-export type CertificateNotFoundException = { readonly Message?: string };
+export type CreateListenerInput = typeof CreateListenerInput.Type;
 
-export const CertificateNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type ListenerNotFoundException = { readonly Message?: string };
-
-export const ListenerNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyCertificatesException = { readonly Message?: string };
-
-export const TooManyCertificatesException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type AddTagsInput = {
-  readonly ResourceArns: globalThis.ReadonlyArray<string>;
-  readonly Tags: globalThis.ReadonlyArray<Tag>;
-};
-
-export const AddTagsInput = Schema.Struct({
-  ResourceArns: awsXmlList(Schema.Array(Schema.String), "member", true),
-  Tags: awsXmlList(
-    Schema.Array(Tag).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-    "member",
-    true,
-  ),
-});
-
-export type AddTagsOutput = { readonly [x: string]: Schema.Json };
-
-export const AddTagsOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type DuplicateTagKeysException = { readonly Message?: string };
-
-export const DuplicateTagKeysException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type LoadBalancerNotFoundException = { readonly Message?: string };
-
-export const LoadBalancerNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type RuleNotFoundException = { readonly Message?: string };
-
-export const RuleNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TargetGroupNotFoundException = { readonly Message?: string };
-
-export const TargetGroupNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyTagsException = { readonly Message?: string };
-
-export const TooManyTagsException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TrustStoreNotFoundException = { readonly Message?: string };
-
-export const TrustStoreNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type AddTrustStoreRevocationsInput = {
-  readonly TrustStoreArn: string;
-  readonly RevocationContents?: globalThis.ReadonlyArray<RevocationContent>;
-};
-
-export const AddTrustStoreRevocationsInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-  RevocationContents: Schema.optionalKey(
-    awsXmlList(Schema.Array(RevocationContent), "member", true),
-  ),
-});
-
-export type AddTrustStoreRevocationsOutput = {
-  readonly TrustStoreRevocations?: globalThis.ReadonlyArray<TrustStoreRevocation>;
-};
-
-export const AddTrustStoreRevocationsOutput = awsXmlStruct(
+export const CreateRuleInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    TrustStoreRevocations: Schema.optionalKey(
-      awsXmlList(Schema.Array(TrustStoreRevocation), "member", true),
-    ),
-  }),
-);
-
-export type InvalidRevocationContentException = { readonly Message?: string };
-
-export const InvalidRevocationContentException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type RevocationContentNotFoundException = { readonly Message?: string };
-
-export const RevocationContentNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyTrustStoreRevocationEntriesException = {
-  readonly Message?: string;
-};
-
-export const TooManyTrustStoreRevocationEntriesException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type CreateListenerInput = {
-  readonly LoadBalancerArn: string;
-  readonly Protocol?: ProtocolEnum;
-  readonly Port?: number;
-  readonly SslPolicy?: string;
-  readonly Certificates?: globalThis.ReadonlyArray<Certificate>;
-  readonly DefaultActions: globalThis.ReadonlyArray<Action>;
-  readonly AlpnPolicy?: globalThis.ReadonlyArray<string>;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly MutualAuthentication?: MutualAuthenticationAttributes;
-};
-
-export const CreateListenerInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-  Protocol: Schema.optionalKey(ProtocolEnum),
-  Port: Schema.optionalKey(
-    Schema.Finite.check(
+    ListenerArn: Schema.String,
+    Conditions: awsXmlList(Schema.Array(RuleCondition), "member", true),
+    Priority: Schema.Number.check(
+      Schema.isFinite().annotate({ expected: "a finite number" }),
       Schema.isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-    ).check(
-      Schema.isLessThanOrEqualTo(65535).annotate({
-        expected: "a value less than or equal to 65535",
+      Schema.isLessThanOrEqualTo(50000).annotate({
+        expected: "a value less than or equal to 50000",
       }),
     ),
-  ),
-  SslPolicy: Schema.optionalKey(Schema.String),
-  Certificates: Schema.optionalKey(
-    awsXmlList(Schema.Array(Certificate), "member", true),
-  ),
-  DefaultActions: awsXmlList(Schema.Array(Action), "member", true),
-  AlpnPolicy: Schema.optionalKey(
-    awsXmlList(Schema.Array(Schema.String), "member", true),
-  ),
-  Tags: Schema.optionalKey(
-    awsXmlList(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
+    Actions: awsXmlList(Schema.Array(Action), "member", true),
+    Tags: Schema.optionalKey(
+      awsXmlList(
+        Schema.Array(Tag).check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ),
+        "member",
+        true,
       ),
-      "member",
-      true,
     ),
-  ),
-  MutualAuthentication: Schema.optionalKey(MutualAuthenticationAttributes),
-});
-
-export type CreateListenerOutput = {
-  readonly Listeners?: globalThis.ReadonlyArray<Listener>;
-};
-
-export const CreateListenerOutput = awsXmlStruct(
-  Schema.Struct({
-    Listeners: Schema.optionalKey(
-      awsXmlList(Schema.Array(Listener), "member", true),
+    Transforms: Schema.optionalKey(
+      awsXmlList(Schema.Array(RuleTransform), "member", true),
     ),
   }),
 );
 
-export type ALPNPolicyNotSupportedException = { readonly Message?: string };
+export type CreateRuleInput = typeof CreateRuleInput.Type;
 
-export const ALPNPolicyNotSupportedException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DuplicateListenerException = { readonly Message?: string };
-
-export const DuplicateListenerException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type IncompatibleProtocolsException = { readonly Message?: string };
-
-export const IncompatibleProtocolsException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type InvalidConfigurationRequestException = {
-  readonly Message?: string;
-};
-
-export const InvalidConfigurationRequestException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type InvalidLoadBalancerActionException = { readonly Message?: string };
-
-export const InvalidLoadBalancerActionException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type SSLPolicyNotFoundException = { readonly Message?: string };
-
-export const SSLPolicyNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TargetGroupAssociationLimitException = {
-  readonly Message?: string;
-};
-
-export const TargetGroupAssociationLimitException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyActionsException = { readonly Message?: string };
-
-export const TooManyActionsException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyListenersException = { readonly Message?: string };
-
-export const TooManyListenersException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyRegistrationsForTargetIdException = {
-  readonly Message?: string;
-};
-
-export const TooManyRegistrationsForTargetIdException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyTargetsException = { readonly Message?: string };
-
-export const TooManyTargetsException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyUniqueTargetGroupsPerLoadBalancerException = {
-  readonly Message?: string;
-};
-
-export const TooManyUniqueTargetGroupsPerLoadBalancerException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TrustStoreNotReadyException = { readonly Message?: string };
-
-export const TrustStoreNotReadyException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type UnsupportedProtocolException = { readonly Message?: string };
-
-export const UnsupportedProtocolException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type CreateLoadBalancerInput = {
-  readonly Name: string;
-  readonly Subnets?: globalThis.ReadonlyArray<string>;
-  readonly SubnetMappings?: globalThis.ReadonlyArray<SubnetMapping>;
-  readonly SecurityGroups?: globalThis.ReadonlyArray<string>;
-  readonly Scheme?: LoadBalancerSchemeEnum;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly Type?: LoadBalancerTypeEnum;
-  readonly IpAddressType?: IpAddressType;
-  readonly CustomerOwnedIpv4Pool?: string;
-  readonly EnablePrefixForIpv6SourceNat?: EnablePrefixForIpv6SourceNatEnum;
-  readonly IpamPools?: IpamPools;
-};
-
-export const CreateLoadBalancerInput = Schema.Struct({
-  Name: Schema.String,
-  Subnets: Schema.optionalKey(
-    awsXmlList(Schema.Array(Schema.String), "member", true),
-  ),
-  SubnetMappings: Schema.optionalKey(
-    awsXmlList(Schema.Array(SubnetMapping), "member", true),
-  ),
-  SecurityGroups: Schema.optionalKey(
-    awsXmlList(Schema.Array(Schema.String), "member", true),
-  ),
-  Scheme: Schema.optionalKey(LoadBalancerSchemeEnum),
-  Tags: Schema.optionalKey(
-    awsXmlList(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-      "member",
-      true,
-    ),
-  ),
-  Type: Schema.optionalKey(LoadBalancerTypeEnum),
-  IpAddressType: Schema.optionalKey(IpAddressType),
-  CustomerOwnedIpv4Pool: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-    )
-      .check(
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      )
-      .check(
-        Schema.isPattern(
-          new globalThis.RegExp("^(ipv4pool-coip-)[a-zA-Z0-9]+$", "u"),
-        ).annotate({
-          expected:
-            "a string matching the RegExp ^(ipv4pool-coip-)[a-zA-Z0-9]+$",
-        }),
-      ),
-  ),
-  EnablePrefixForIpv6SourceNat: Schema.optionalKey(
-    EnablePrefixForIpv6SourceNatEnum,
-  ),
-  IpamPools: Schema.optionalKey(IpamPools),
-});
-
-export type CreateLoadBalancerOutput = {
-  readonly LoadBalancers?: globalThis.ReadonlyArray<LoadBalancer>;
-};
-
-export const CreateLoadBalancerOutput = awsXmlStruct(
+export const ModifyListenerInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    LoadBalancers: Schema.optionalKey(
-      awsXmlList(Schema.Array(LoadBalancer), "member", true),
-    ),
-  }),
-);
-
-export type AllocationIdNotFoundException = { readonly Message?: string };
-
-export const AllocationIdNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type AvailabilityZoneNotSupportedException = {
-  readonly Message?: string;
-};
-
-export const AvailabilityZoneNotSupportedException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DuplicateLoadBalancerNameException = { readonly Message?: string };
-
-export const DuplicateLoadBalancerNameException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type InvalidSchemeException = { readonly Message?: string };
-
-export const InvalidSchemeException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type InvalidSecurityGroupException = { readonly Message?: string };
-
-export const InvalidSecurityGroupException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type InvalidSubnetException = { readonly Message?: string };
-
-export const InvalidSubnetException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type OperationNotPermittedException = { readonly Message?: string };
-
-export const OperationNotPermittedException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type ResourceInUseException = { readonly Message?: string };
-
-export const ResourceInUseException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type SubnetNotFoundException = { readonly Message?: string };
-
-export const SubnetNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyLoadBalancersException = { readonly Message?: string };
-
-export const TooManyLoadBalancersException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type CreateRuleInput = {
-  readonly ListenerArn: string;
-  readonly Conditions: globalThis.ReadonlyArray<RuleCondition>;
-  readonly Priority: number;
-  readonly Actions: globalThis.ReadonlyArray<Action>;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly Transforms?: globalThis.ReadonlyArray<RuleTransform>;
-};
-
-export const CreateRuleInput = Schema.Struct({
-  ListenerArn: Schema.String,
-  Conditions: awsXmlList(Schema.Array(RuleCondition), "member", true),
-  Priority: Schema.Finite.check(
-    Schema.isGreaterThanOrEqualTo(1).annotate({
-      expected: "a value greater than or equal to 1",
-    }),
-  ).check(
-    Schema.isLessThanOrEqualTo(50000).annotate({
-      expected: "a value less than or equal to 50000",
-    }),
-  ),
-  Actions: awsXmlList(Schema.Array(Action), "member", true),
-  Tags: Schema.optionalKey(
-    awsXmlList(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-      "member",
-      true,
-    ),
-  ),
-  Transforms: Schema.optionalKey(
-    awsXmlList(Schema.Array(RuleTransform), "member", true),
-  ),
-});
-
-export type CreateRuleOutput = {
-  readonly Rules?: globalThis.ReadonlyArray<Rule>;
-};
-
-export const CreateRuleOutput = awsXmlStruct(
-  Schema.Struct({
-    Rules: Schema.optionalKey(awsXmlList(Schema.Array(Rule), "member", true)),
-  }),
-);
-
-export type PriorityInUseException = { readonly Message?: string };
-
-export const PriorityInUseException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyRulesException = { readonly Message?: string };
-
-export const TooManyRulesException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyTargetGroupsException = { readonly Message?: string };
-
-export const TooManyTargetGroupsException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type CreateTargetGroupInput = {
-  readonly Name: string;
-  readonly Protocol?: ProtocolEnum;
-  readonly ProtocolVersion?: string;
-  readonly Port?: number;
-  readonly VpcId?: string;
-  readonly HealthCheckProtocol?: ProtocolEnum;
-  readonly HealthCheckPort?: string;
-  readonly HealthCheckEnabled?: boolean;
-  readonly HealthCheckPath?: string;
-  readonly HealthCheckIntervalSeconds?: number;
-  readonly HealthCheckTimeoutSeconds?: number;
-  readonly HealthyThresholdCount?: number;
-  readonly UnhealthyThresholdCount?: number;
-  readonly Matcher?: Matcher;
-  readonly TargetType?: TargetTypeEnum;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-  readonly IpAddressType?: TargetGroupIpAddressTypeEnum;
-  readonly TargetControlPort?: number;
-};
-
-export const CreateTargetGroupInput = Schema.Struct({
-  Name: Schema.String,
-  Protocol: Schema.optionalKey(ProtocolEnum),
-  ProtocolVersion: Schema.optionalKey(Schema.String),
-  Port: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(65535).annotate({
-        expected: "a value less than or equal to 65535",
-      }),
-    ),
-  ),
-  VpcId: Schema.optionalKey(Schema.String),
-  HealthCheckProtocol: Schema.optionalKey(ProtocolEnum),
-  HealthCheckPort: Schema.optionalKey(Schema.String),
-  HealthCheckEnabled: Schema.optionalKey(Schema.Boolean),
-  HealthCheckPath: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
-  HealthCheckIntervalSeconds: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(5).annotate({
-        expected: "a value greater than or equal to 5",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(300).annotate({
-        expected: "a value less than or equal to 300",
-      }),
-    ),
-  ),
-  HealthCheckTimeoutSeconds: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(2).annotate({
-        expected: "a value greater than or equal to 2",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(120).annotate({
-        expected: "a value less than or equal to 120",
-      }),
-    ),
-  ),
-  HealthyThresholdCount: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(2).annotate({
-        expected: "a value greater than or equal to 2",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10).annotate({
-        expected: "a value less than or equal to 10",
-      }),
-    ),
-  ),
-  UnhealthyThresholdCount: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(2).annotate({
-        expected: "a value greater than or equal to 2",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10).annotate({
-        expected: "a value less than or equal to 10",
-      }),
-    ),
-  ),
-  Matcher: Schema.optionalKey(Matcher),
-  TargetType: Schema.optionalKey(TargetTypeEnum),
-  Tags: Schema.optionalKey(
-    awsXmlList(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-      "member",
-      true,
-    ),
-  ),
-  IpAddressType: Schema.optionalKey(TargetGroupIpAddressTypeEnum),
-  TargetControlPort: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(65535).annotate({
-        expected: "a value less than or equal to 65535",
-      }),
-    ),
-  ),
-});
-
-export type CreateTargetGroupOutput = {
-  readonly TargetGroups?: globalThis.ReadonlyArray<TargetGroup>;
-};
-
-export const CreateTargetGroupOutput = awsXmlStruct(
-  Schema.Struct({
-    TargetGroups: Schema.optionalKey(
-      awsXmlList(Schema.Array(TargetGroup), "member", true),
-    ),
-  }),
-);
-
-export type DuplicateTargetGroupNameException = { readonly Message?: string };
-
-export const DuplicateTargetGroupNameException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type CreateTrustStoreInput = {
-  readonly Name: string;
-  readonly CaCertificatesBundleS3Bucket: string;
-  readonly CaCertificatesBundleS3Key: string;
-  readonly CaCertificatesBundleS3ObjectVersion?: string;
-  readonly Tags?: globalThis.ReadonlyArray<Tag>;
-};
-
-export const CreateTrustStoreInput = Schema.Struct({
-  Name: Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-  )
-    .check(
-      Schema.isMaxCodePoints(32).annotate({
-        expected: "a string with at most 32 code points",
-      }),
-    )
-    .check(
-      Schema.isPattern(
-        new globalThis.RegExp("^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$", "u"),
-      ).annotate({
-        expected: "a string matching the RegExp ^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$",
-      }),
-    ),
-  CaCertificatesBundleS3Bucket: Schema.String,
-  CaCertificatesBundleS3Key: Schema.String,
-  CaCertificatesBundleS3ObjectVersion: Schema.optionalKey(Schema.String),
-  Tags: Schema.optionalKey(
-    awsXmlList(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-      "member",
-      true,
-    ),
-  ),
-});
-
-export type CreateTrustStoreOutput = {
-  readonly TrustStores?: globalThis.ReadonlyArray<TrustStore>;
-};
-
-export const CreateTrustStoreOutput = awsXmlStruct(
-  Schema.Struct({
-    TrustStores: Schema.optionalKey(
-      awsXmlList(Schema.Array(TrustStore), "member", true),
-    ),
-  }),
-);
-
-export type CaCertificatesBundleNotFoundException = {
-  readonly Message?: string;
-};
-
-export const CaCertificatesBundleNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DuplicateTrustStoreNameException = { readonly Message?: string };
-
-export const DuplicateTrustStoreNameException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type InvalidCaCertificatesBundleException = {
-  readonly Message?: string;
-};
-
-export const InvalidCaCertificatesBundleException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TooManyTrustStoresException = { readonly Message?: string };
-
-export const TooManyTrustStoresException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DeleteListenerInput = { readonly ListenerArn: string };
-
-export const DeleteListenerInput = Schema.Struct({
-  ListenerArn: Schema.String,
-});
-
-export type DeleteListenerOutput = { readonly [x: string]: Schema.Json };
-
-export const DeleteListenerOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type DeleteLoadBalancerInput = { readonly LoadBalancerArn: string };
-
-export const DeleteLoadBalancerInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-});
-
-export type DeleteLoadBalancerOutput = { readonly [x: string]: Schema.Json };
-
-export const DeleteLoadBalancerOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type DeleteRuleInput = { readonly RuleArn: string };
-
-export const DeleteRuleInput = Schema.Struct({ RuleArn: Schema.String });
-
-export type DeleteRuleOutput = { readonly [x: string]: Schema.Json };
-
-export const DeleteRuleOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type DeleteSharedTrustStoreAssociationInput = {
-  readonly TrustStoreArn: string;
-  readonly ResourceArn: string;
-};
-
-export const DeleteSharedTrustStoreAssociationInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-  ResourceArn: Schema.String,
-});
-
-export type DeleteSharedTrustStoreAssociationOutput = {
-  readonly [x: string]: Schema.Json;
-};
-
-export const DeleteSharedTrustStoreAssociationOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type DeleteAssociationSameAccountException = {
-  readonly Message?: string;
-};
-
-export const DeleteAssociationSameAccountException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type TrustStoreAssociationNotFoundException = {
-  readonly Message?: string;
-};
-
-export const TrustStoreAssociationNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DeleteTargetGroupInput = { readonly TargetGroupArn: string };
-
-export const DeleteTargetGroupInput = Schema.Struct({
-  TargetGroupArn: Schema.String,
-});
-
-export type DeleteTargetGroupOutput = { readonly [x: string]: Schema.Json };
-
-export const DeleteTargetGroupOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type DeleteTrustStoreInput = { readonly TrustStoreArn: string };
-
-export const DeleteTrustStoreInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-});
-
-export type DeleteTrustStoreOutput = { readonly [x: string]: Schema.Json };
-
-export const DeleteTrustStoreOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type TrustStoreInUseException = { readonly Message?: string };
-
-export const TrustStoreInUseException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DeregisterTargetsInput = {
-  readonly TargetGroupArn: string;
-  readonly Targets: globalThis.ReadonlyArray<TargetDescription>;
-};
-
-export const DeregisterTargetsInput = Schema.Struct({
-  TargetGroupArn: Schema.String,
-  Targets: awsXmlList(Schema.Array(TargetDescription), "member", true),
-});
-
-export type DeregisterTargetsOutput = { readonly [x: string]: Schema.Json };
-
-export const DeregisterTargetsOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type InvalidTargetException = { readonly Message?: string };
-
-export const InvalidTargetException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DescribeAccountLimitsInput = {
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeAccountLimitsInput = awsXmlStruct(
-  Schema.Struct({
-    Marker: Schema.optionalKey(Schema.String),
-    PageSize: Schema.optionalKey(
-      Schema.Finite.check(
+    ListenerArn: Schema.String,
+    Port: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isFinite().annotate({ expected: "a finite number" }),
         Schema.isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-      ).check(
-        Schema.isLessThanOrEqualTo(400).annotate({
-          expected: "a value less than or equal to 400",
+        Schema.isLessThanOrEqualTo(65535).annotate({
+          expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-  }),
-);
-
-export type DescribeAccountLimitsOutput = {
-  readonly Limits?: globalThis.ReadonlyArray<Limit>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeAccountLimitsOutput = awsXmlStruct(
-  Schema.Struct({
-    Limits: Schema.optionalKey(awsXmlList(Schema.Array(Limit), "member", true)),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type DescribeCapacityReservationInput = {
-  readonly LoadBalancerArn: string;
-};
-
-export const DescribeCapacityReservationInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-});
-
-export type DescribeCapacityReservationOutput = {
-  readonly LastModifiedTime?: string;
-  readonly DecreaseRequestsRemaining?: number;
-  readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
-  readonly CapacityReservationState?: globalThis.ReadonlyArray<ZonalCapacityReservationState>;
-};
-
-export const DescribeCapacityReservationOutput = awsXmlStruct(
-  Schema.Struct({
-    LastModifiedTime: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
-    DecreaseRequestsRemaining: Schema.optionalKey(Schema.Finite),
-    MinimumLoadBalancerCapacity: Schema.optionalKey(
-      MinimumLoadBalancerCapacity,
-    ),
-    CapacityReservationState: Schema.optionalKey(
-      awsXmlList(Schema.Array(ZonalCapacityReservationState), "member", true),
-    ),
-  }),
-);
-
-export type DescribeListenerAttributesInput = { readonly ListenerArn: string };
-
-export const DescribeListenerAttributesInput = Schema.Struct({
-  ListenerArn: Schema.String,
-});
-
-export type DescribeListenerAttributesOutput = {
-  readonly Attributes?: globalThis.ReadonlyArray<ListenerAttribute>;
-};
-
-export const DescribeListenerAttributesOutput = awsXmlStruct(
-  Schema.Struct({
-    Attributes: Schema.optionalKey(
-      awsXmlList(Schema.Array(ListenerAttribute), "member", true),
-    ),
-  }),
-);
-
-export type DescribeListenerCertificatesInput = {
-  readonly ListenerArn: string;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeListenerCertificatesInput = Schema.Struct({
-  ListenerArn: Schema.String,
-  Marker: Schema.optionalKey(Schema.String),
-  PageSize: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(400).annotate({
-        expected: "a value less than or equal to 400",
-      }),
-    ),
-  ),
-});
-
-export type DescribeListenerCertificatesOutput = {
-  readonly Certificates?: globalThis.ReadonlyArray<Certificate>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeListenerCertificatesOutput = awsXmlStruct(
-  Schema.Struct({
+    Protocol: Schema.optionalKey(ProtocolEnum),
+    SslPolicy: Schema.optionalKey(Schema.String),
     Certificates: Schema.optionalKey(
       awsXmlList(Schema.Array(Certificate), "member", true),
     ),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type DescribeListenersInput = {
-  readonly LoadBalancerArn?: string;
-  readonly ListenerArns?: globalThis.ReadonlyArray<string>;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeListenersInput = awsXmlStruct(
-  Schema.Struct({
-    LoadBalancerArn: Schema.optionalKey(Schema.String),
-    ListenerArns: Schema.optionalKey(
+    DefaultActions: Schema.optionalKey(
+      awsXmlList(Schema.Array(Action), "member", true),
+    ),
+    AlpnPolicy: Schema.optionalKey(
       awsXmlList(Schema.Array(Schema.String), "member", true),
     ),
-    Marker: Schema.optionalKey(Schema.String),
-    PageSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(400).annotate({
-          expected: "a value less than or equal to 400",
-        }),
-      ),
-    ),
+    MutualAuthentication: Schema.optionalKey(MutualAuthenticationAttributes),
   }),
 );
 
-export type DescribeListenersOutput = {
-  readonly Listeners?: globalThis.ReadonlyArray<Listener>;
-  readonly NextMarker?: string;
-};
+export type ModifyListenerInput = typeof ModifyListenerInput.Type;
 
-export const DescribeListenersOutput = awsXmlStruct(
+export const ModifyRuleInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    Listeners: Schema.optionalKey(
-      awsXmlList(Schema.Array(Listener), "member", true),
+    RuleArn: Schema.String,
+    Conditions: Schema.optionalKey(
+      awsXmlList(Schema.Array(RuleCondition), "member", true),
     ),
-    NextMarker: Schema.optionalKey(Schema.String),
+    Actions: Schema.optionalKey(
+      awsXmlList(Schema.Array(Action), "member", true),
+    ),
+    Transforms: Schema.optionalKey(
+      awsXmlList(Schema.Array(RuleTransform), "member", true),
+    ),
+    ResetTransforms: Schema.optionalKey(Schema.Boolean),
   }),
 );
 
-export type DescribeLoadBalancerAttributesInput = {
-  readonly LoadBalancerArn: string;
-};
-
-export const DescribeLoadBalancerAttributesInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-});
-
-export type DescribeLoadBalancerAttributesOutput = {
-  readonly Attributes?: globalThis.ReadonlyArray<LoadBalancerAttribute>;
-};
-
-export const DescribeLoadBalancerAttributesOutput = awsXmlStruct(
-  Schema.Struct({
-    Attributes: Schema.optionalKey(
-      awsXmlList(
-        Schema.Array(LoadBalancerAttribute)
-          .check(
-            Schema.isMinLength(0).annotate({
-              expected: "a value with a length of at least 0",
-            }),
-          )
-          .check(
-            Schema.isMaxLength(20).annotate({
-              expected: "a value with a length of at most 20",
-            }),
-          ),
-        "member",
-        true,
-      ),
-    ),
-  }),
-);
-
-export type DescribeLoadBalancersInput = {
-  readonly LoadBalancerArns?: globalThis.ReadonlyArray<string>;
-  readonly Names?: globalThis.ReadonlyArray<string>;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeLoadBalancersInput = awsXmlStruct(
-  Schema.Struct({
-    LoadBalancerArns: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    Names: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    Marker: Schema.optionalKey(Schema.String),
-    PageSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(400).annotate({
-          expected: "a value less than or equal to 400",
-        }),
-      ),
-    ),
-  }),
-);
-
-export type DescribeLoadBalancersOutput = {
-  readonly LoadBalancers?: globalThis.ReadonlyArray<LoadBalancer>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeLoadBalancersOutput = awsXmlStruct(
-  Schema.Struct({
-    LoadBalancers: Schema.optionalKey(
-      awsXmlList(Schema.Array(LoadBalancer), "member", true),
-    ),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type DescribeRulesInput = {
-  readonly ListenerArn?: string;
-  readonly RuleArns?: globalThis.ReadonlyArray<string>;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeRulesInput = awsXmlStruct(
-  Schema.Struct({
-    ListenerArn: Schema.optionalKey(Schema.String),
-    RuleArns: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    Marker: Schema.optionalKey(Schema.String),
-    PageSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(400).annotate({
-          expected: "a value less than or equal to 400",
-        }),
-      ),
-    ),
-  }),
-);
-
-export type DescribeRulesOutput = {
-  readonly Rules?: globalThis.ReadonlyArray<Rule>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeRulesOutput = awsXmlStruct(
-  Schema.Struct({
-    Rules: Schema.optionalKey(awsXmlList(Schema.Array(Rule), "member", true)),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type DescribeSSLPoliciesInput = {
-  readonly Names?: globalThis.ReadonlyArray<string>;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-  readonly LoadBalancerType?: LoadBalancerTypeEnum;
-};
-
-export const DescribeSSLPoliciesInput = awsXmlStruct(
-  Schema.Struct({
-    Names: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    Marker: Schema.optionalKey(Schema.String),
-    PageSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(400).annotate({
-          expected: "a value less than or equal to 400",
-        }),
-      ),
-    ),
-    LoadBalancerType: Schema.optionalKey(LoadBalancerTypeEnum),
-  }),
-);
-
-export type DescribeSSLPoliciesOutput = {
-  readonly SslPolicies?: globalThis.ReadonlyArray<SslPolicy>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeSSLPoliciesOutput = awsXmlStruct(
-  Schema.Struct({
-    SslPolicies: Schema.optionalKey(
-      awsXmlList(Schema.Array(SslPolicy), "member", true),
-    ),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type DescribeTagsInput = {
-  readonly ResourceArns: globalThis.ReadonlyArray<string>;
-};
-
-export const DescribeTagsInput = Schema.Struct({
-  ResourceArns: awsXmlList(Schema.Array(Schema.String), "member", true),
-});
-
-export type DescribeTagsOutput = {
-  readonly TagDescriptions?: globalThis.ReadonlyArray<TagDescription>;
-};
-
-export const DescribeTagsOutput = awsXmlStruct(
-  Schema.Struct({
-    TagDescriptions: Schema.optionalKey(
-      awsXmlList(Schema.Array(TagDescription), "member", true),
-    ),
-  }),
-);
-
-export type DescribeTargetGroupAttributesInput = {
-  readonly TargetGroupArn: string;
-};
-
-export const DescribeTargetGroupAttributesInput = Schema.Struct({
-  TargetGroupArn: Schema.String,
-});
-
-export type DescribeTargetGroupAttributesOutput = {
-  readonly Attributes?: globalThis.ReadonlyArray<TargetGroupAttribute>;
-};
-
-export const DescribeTargetGroupAttributesOutput = awsXmlStruct(
-  Schema.Struct({
-    Attributes: Schema.optionalKey(
-      awsXmlList(Schema.Array(TargetGroupAttribute), "member", true),
-    ),
-  }),
-);
-
-export type DescribeTargetGroupsInput = {
-  readonly LoadBalancerArn?: string;
-  readonly TargetGroupArns?: globalThis.ReadonlyArray<string>;
-  readonly Names?: globalThis.ReadonlyArray<string>;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeTargetGroupsInput = awsXmlStruct(
-  Schema.Struct({
-    LoadBalancerArn: Schema.optionalKey(Schema.String),
-    TargetGroupArns: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    Names: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    Marker: Schema.optionalKey(Schema.String),
-    PageSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(400).annotate({
-          expected: "a value less than or equal to 400",
-        }),
-      ),
-    ),
-  }),
-);
-
-export type DescribeTargetGroupsOutput = {
-  readonly TargetGroups?: globalThis.ReadonlyArray<TargetGroup>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeTargetGroupsOutput = awsXmlStruct(
-  Schema.Struct({
-    TargetGroups: Schema.optionalKey(
-      awsXmlList(Schema.Array(TargetGroup), "member", true),
-    ),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type DescribeTargetHealthInput = {
-  readonly TargetGroupArn: string;
-  readonly Targets?: globalThis.ReadonlyArray<TargetDescription>;
-  readonly Include?: globalThis.ReadonlyArray<DescribeTargetHealthInputIncludeEnum>;
-};
-
-export const DescribeTargetHealthInput = Schema.Struct({
-  TargetGroupArn: Schema.String,
-  Targets: Schema.optionalKey(
-    awsXmlList(Schema.Array(TargetDescription), "member", true),
-  ),
-  Include: Schema.optionalKey(
-    awsXmlList(
-      Schema.Array(DescribeTargetHealthInputIncludeEnum),
-      "member",
-      true,
-    ),
-  ),
-});
-
-export type DescribeTargetHealthOutput = {
-  readonly TargetHealthDescriptions?: globalThis.ReadonlyArray<TargetHealthDescription>;
-};
-
-export const DescribeTargetHealthOutput = awsXmlStruct(
-  Schema.Struct({
-    TargetHealthDescriptions: Schema.optionalKey(
-      awsXmlList(Schema.Array(TargetHealthDescription), "member", true),
-    ),
-  }),
-);
-
-export type HealthUnavailableException = { readonly Message?: string };
-
-export const HealthUnavailableException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DescribeTrustStoreAssociationsInput = {
-  readonly TrustStoreArn: string;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeTrustStoreAssociationsInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-  Marker: Schema.optionalKey(Schema.String),
-  PageSize: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(400).annotate({
-        expected: "a value less than or equal to 400",
-      }),
-    ),
-  ),
-});
-
-export type DescribeTrustStoreAssociationsOutput = {
-  readonly TrustStoreAssociations?: globalThis.ReadonlyArray<TrustStoreAssociation>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeTrustStoreAssociationsOutput = awsXmlStruct(
-  Schema.Struct({
-    TrustStoreAssociations: Schema.optionalKey(
-      awsXmlList(Schema.Array(TrustStoreAssociation), "member", true),
-    ),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type DescribeTrustStoreRevocationsInput = {
-  readonly TrustStoreArn: string;
-  readonly RevocationIds?: globalThis.ReadonlyArray<number>;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeTrustStoreRevocationsInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-  RevocationIds: Schema.optionalKey(
-    awsXmlList(Schema.Array(Schema.Finite), "member", true),
-  ),
-  Marker: Schema.optionalKey(Schema.String),
-  PageSize: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(400).annotate({
-        expected: "a value less than or equal to 400",
-      }),
-    ),
-  ),
-});
-
-export type DescribeTrustStoreRevocationsOutput = {
-  readonly TrustStoreRevocations?: globalThis.ReadonlyArray<DescribeTrustStoreRevocation>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeTrustStoreRevocationsOutput = awsXmlStruct(
-  Schema.Struct({
-    TrustStoreRevocations: Schema.optionalKey(
-      awsXmlList(Schema.Array(DescribeTrustStoreRevocation), "member", true),
-    ),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type RevocationIdNotFoundException = { readonly Message?: string };
-
-export const RevocationIdNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type DescribeTrustStoresInput = {
-  readonly TrustStoreArns?: globalThis.ReadonlyArray<string>;
-  readonly Names?: globalThis.ReadonlyArray<string>;
-  readonly Marker?: string;
-  readonly PageSize?: number;
-};
-
-export const DescribeTrustStoresInput = awsXmlStruct(
-  Schema.Struct({
-    TrustStoreArns: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    Names: Schema.optionalKey(
-      awsXmlList(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-          )
-            .check(
-              Schema.isMaxCodePoints(32).annotate({
-                expected: "a string with at most 32 code points",
-              }),
-            )
-            .check(
-              Schema.isPattern(
-                new globalThis.RegExp("^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$", "u"),
-              ).annotate({
-                expected:
-                  "a string matching the RegExp ^([a-zA-Z0-9]+-)*[a-zA-Z0-9]+$",
-              }),
-            ),
-        ),
-        "member",
-        true,
-      ),
-    ),
-    Marker: Schema.optionalKey(Schema.String),
-    PageSize: Schema.optionalKey(
-      Schema.Finite.check(
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-      ).check(
-        Schema.isLessThanOrEqualTo(400).annotate({
-          expected: "a value less than or equal to 400",
-        }),
-      ),
-    ),
-  }),
-);
-
-export type DescribeTrustStoresOutput = {
-  readonly TrustStores?: globalThis.ReadonlyArray<TrustStore>;
-  readonly NextMarker?: string;
-};
-
-export const DescribeTrustStoresOutput = awsXmlStruct(
-  Schema.Struct({
-    TrustStores: Schema.optionalKey(
-      awsXmlList(Schema.Array(TrustStore), "member", true),
-    ),
-    NextMarker: Schema.optionalKey(Schema.String),
-  }),
-);
-
-export type GetResourcePolicyInput = { readonly ResourceArn: string };
-
-export const GetResourcePolicyInput = Schema.Struct({
-  ResourceArn: Schema.String,
-});
-
-export type GetResourcePolicyOutput = { readonly Policy?: string };
-
-export const GetResourcePolicyOutput = awsXmlStruct(
-  Schema.Struct({
-    Policy: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-  }),
-);
-
-export type ResourceNotFoundException = { readonly Message?: string };
-
-export const ResourceNotFoundException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type GetTrustStoreCaCertificatesBundleInput = {
-  readonly TrustStoreArn: string;
-};
-
-export const GetTrustStoreCaCertificatesBundleInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-});
-
-export type GetTrustStoreCaCertificatesBundleOutput = {
-  readonly Location?: string;
-};
-
-export const GetTrustStoreCaCertificatesBundleOutput = awsXmlStruct(
-  Schema.Struct({ Location: Schema.optionalKey(Schema.String) }),
-);
-
-export type GetTrustStoreRevocationContentInput = {
-  readonly TrustStoreArn: string;
-  readonly RevocationId: number;
-};
-
-export const GetTrustStoreRevocationContentInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-  RevocationId: Schema.Finite,
-});
-
-export type GetTrustStoreRevocationContentOutput = {
-  readonly Location?: string;
-};
-
-export const GetTrustStoreRevocationContentOutput = awsXmlStruct(
-  Schema.Struct({ Location: Schema.optionalKey(Schema.String) }),
-);
-
-export type ModifyCapacityReservationInput = {
-  readonly LoadBalancerArn: string;
-  readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
-  readonly ResetCapacityReservation?: boolean;
-};
-
-export const ModifyCapacityReservationInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-  MinimumLoadBalancerCapacity: Schema.optionalKey(MinimumLoadBalancerCapacity),
-  ResetCapacityReservation: Schema.optionalKey(Schema.Boolean),
-});
-
-export type ModifyCapacityReservationOutput = {
-  readonly LastModifiedTime?: string;
-  readonly DecreaseRequestsRemaining?: number;
-  readonly MinimumLoadBalancerCapacity?: MinimumLoadBalancerCapacity;
-  readonly CapacityReservationState?: globalThis.ReadonlyArray<ZonalCapacityReservationState>;
-};
-
-export const ModifyCapacityReservationOutput = awsXmlStruct(
-  Schema.Struct({
-    LastModifiedTime: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
-    DecreaseRequestsRemaining: Schema.optionalKey(Schema.Finite),
-    MinimumLoadBalancerCapacity: Schema.optionalKey(
-      MinimumLoadBalancerCapacity,
-    ),
-    CapacityReservationState: Schema.optionalKey(
-      awsXmlList(Schema.Array(ZonalCapacityReservationState), "member", true),
-    ),
-  }),
-);
-
-export type CapacityDecreaseRequestsLimitExceededException = {
-  readonly Message?: string;
-};
-
-export const CapacityDecreaseRequestsLimitExceededException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type CapacityReservationPendingException = { readonly Message?: string };
-
-export const CapacityReservationPendingException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type CapacityUnitsLimitExceededException = { readonly Message?: string };
-
-export const CapacityUnitsLimitExceededException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type InsufficientCapacityException = { readonly Message?: string };
-
-export const InsufficientCapacityException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type PriorRequestNotCompleteException = { readonly Message?: string };
-
-export const PriorRequestNotCompleteException = awsXmlStruct(
-  Schema.Struct({ Message: Schema.optionalKey(Schema.String) }),
-);
-
-export type ModifyIpPoolsInput = {
-  readonly LoadBalancerArn: string;
-  readonly IpamPools?: IpamPools;
-  readonly RemoveIpamPools?: globalThis.ReadonlyArray<RemoveIpamPoolEnum>;
-};
-
-export const ModifyIpPoolsInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-  IpamPools: Schema.optionalKey(IpamPools),
-  RemoveIpamPools: Schema.optionalKey(
-    awsXmlList(Schema.Array(RemoveIpamPoolEnum), "member", true),
-  ),
-});
-
-export type ModifyIpPoolsOutput = { readonly IpamPools?: IpamPools };
-
-export const ModifyIpPoolsOutput = awsXmlStruct(
-  Schema.Struct({ IpamPools: Schema.optionalKey(IpamPools) }),
-);
-
-export type ModifyListenerInput = {
-  readonly ListenerArn: string;
-  readonly Port?: number;
-  readonly Protocol?: ProtocolEnum;
-  readonly SslPolicy?: string;
-  readonly Certificates?: globalThis.ReadonlyArray<Certificate>;
-  readonly DefaultActions?: globalThis.ReadonlyArray<Action>;
-  readonly AlpnPolicy?: globalThis.ReadonlyArray<string>;
-  readonly MutualAuthentication?: MutualAuthenticationAttributes;
-};
-
-export const ModifyListenerInput = Schema.Struct({
-  ListenerArn: Schema.String,
-  Port: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(1).annotate({
-        expected: "a value greater than or equal to 1",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(65535).annotate({
-        expected: "a value less than or equal to 65535",
-      }),
-    ),
-  ),
-  Protocol: Schema.optionalKey(ProtocolEnum),
-  SslPolicy: Schema.optionalKey(Schema.String),
-  Certificates: Schema.optionalKey(
-    awsXmlList(Schema.Array(Certificate), "member", true),
-  ),
-  DefaultActions: Schema.optionalKey(
-    awsXmlList(Schema.Array(Action), "member", true),
-  ),
-  AlpnPolicy: Schema.optionalKey(
-    awsXmlList(Schema.Array(Schema.String), "member", true),
-  ),
-  MutualAuthentication: Schema.optionalKey(MutualAuthenticationAttributes),
-});
-
-export type ModifyListenerOutput = {
-  readonly Listeners?: globalThis.ReadonlyArray<Listener>;
-};
-
-export const ModifyListenerOutput = awsXmlStruct(
-  Schema.Struct({
-    Listeners: Schema.optionalKey(
-      awsXmlList(Schema.Array(Listener), "member", true),
-    ),
-  }),
-);
-
-export type ModifyListenerAttributesInput = {
-  readonly ListenerArn: string;
-  readonly Attributes: globalThis.ReadonlyArray<ListenerAttribute>;
-};
-
-export const ModifyListenerAttributesInput = Schema.Struct({
-  ListenerArn: Schema.String,
-  Attributes: awsXmlList(Schema.Array(ListenerAttribute), "member", true),
-});
-
-export type ModifyListenerAttributesOutput = {
-  readonly Attributes?: globalThis.ReadonlyArray<ListenerAttribute>;
-};
-
-export const ModifyListenerAttributesOutput = awsXmlStruct(
-  Schema.Struct({
-    Attributes: Schema.optionalKey(
-      awsXmlList(Schema.Array(ListenerAttribute), "member", true),
-    ),
-  }),
-);
-
-export type ModifyLoadBalancerAttributesInput = {
-  readonly LoadBalancerArn: string;
-  readonly Attributes: globalThis.ReadonlyArray<LoadBalancerAttribute>;
-};
-
-export const ModifyLoadBalancerAttributesInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-  Attributes: awsXmlList(
-    Schema.Array(LoadBalancerAttribute)
-      .check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-      )
-      .check(
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
-      ),
-    "member",
-    true,
-  ),
-});
-
-export type ModifyLoadBalancerAttributesOutput = {
-  readonly Attributes?: globalThis.ReadonlyArray<LoadBalancerAttribute>;
-};
-
-export const ModifyLoadBalancerAttributesOutput = awsXmlStruct(
-  Schema.Struct({
-    Attributes: Schema.optionalKey(
-      awsXmlList(
-        Schema.Array(LoadBalancerAttribute)
-          .check(
-            Schema.isMinLength(0).annotate({
-              expected: "a value with a length of at least 0",
-            }),
-          )
-          .check(
-            Schema.isMaxLength(20).annotate({
-              expected: "a value with a length of at most 20",
-            }),
-          ),
-        "member",
-        true,
-      ),
-    ),
-  }),
-);
-
-export type ModifyRuleInput = {
-  readonly RuleArn: string;
-  readonly Conditions?: globalThis.ReadonlyArray<RuleCondition>;
-  readonly Actions?: globalThis.ReadonlyArray<Action>;
-  readonly Transforms?: globalThis.ReadonlyArray<RuleTransform>;
-  readonly ResetTransforms?: boolean;
-};
-
-export const ModifyRuleInput = Schema.Struct({
-  RuleArn: Schema.String,
-  Conditions: Schema.optionalKey(
-    awsXmlList(Schema.Array(RuleCondition), "member", true),
-  ),
-  Actions: Schema.optionalKey(awsXmlList(Schema.Array(Action), "member", true)),
-  Transforms: Schema.optionalKey(
-    awsXmlList(Schema.Array(RuleTransform), "member", true),
-  ),
-  ResetTransforms: Schema.optionalKey(Schema.Boolean),
-});
-
-export type ModifyRuleOutput = {
-  readonly Rules?: globalThis.ReadonlyArray<Rule>;
-};
-
-export const ModifyRuleOutput = awsXmlStruct(
-  Schema.Struct({
-    Rules: Schema.optionalKey(awsXmlList(Schema.Array(Rule), "member", true)),
-  }),
-);
-
-export type ModifyTargetGroupInput = {
-  readonly TargetGroupArn: string;
-  readonly HealthCheckProtocol?: ProtocolEnum;
-  readonly HealthCheckPort?: string;
-  readonly HealthCheckPath?: string;
-  readonly HealthCheckEnabled?: boolean;
-  readonly HealthCheckIntervalSeconds?: number;
-  readonly HealthCheckTimeoutSeconds?: number;
-  readonly HealthyThresholdCount?: number;
-  readonly UnhealthyThresholdCount?: number;
-  readonly Matcher?: Matcher;
-};
-
-export const ModifyTargetGroupInput = Schema.Struct({
-  TargetGroupArn: Schema.String,
-  HealthCheckProtocol: Schema.optionalKey(ProtocolEnum),
-  HealthCheckPort: Schema.optionalKey(Schema.String),
-  HealthCheckPath: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ).check(
-      Schema.isMaxCodePoints(1024).annotate({
-        expected: "a string with at most 1024 code points",
-      }),
-    ),
-  ),
-  HealthCheckEnabled: Schema.optionalKey(Schema.Boolean),
-  HealthCheckIntervalSeconds: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(5).annotate({
-        expected: "a value greater than or equal to 5",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(300).annotate({
-        expected: "a value less than or equal to 300",
-      }),
-    ),
-  ),
-  HealthCheckTimeoutSeconds: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(2).annotate({
-        expected: "a value greater than or equal to 2",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(120).annotate({
-        expected: "a value less than or equal to 120",
-      }),
-    ),
-  ),
-  HealthyThresholdCount: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(2).annotate({
-        expected: "a value greater than or equal to 2",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10).annotate({
-        expected: "a value less than or equal to 10",
-      }),
-    ),
-  ),
-  UnhealthyThresholdCount: Schema.optionalKey(
-    Schema.Finite.check(
-      Schema.isGreaterThanOrEqualTo(2).annotate({
-        expected: "a value greater than or equal to 2",
-      }),
-    ).check(
-      Schema.isLessThanOrEqualTo(10).annotate({
-        expected: "a value less than or equal to 10",
-      }),
-    ),
-  ),
-  Matcher: Schema.optionalKey(Matcher),
-});
-
-export type ModifyTargetGroupOutput = {
-  readonly TargetGroups?: globalThis.ReadonlyArray<TargetGroup>;
-};
-
-export const ModifyTargetGroupOutput = awsXmlStruct(
-  Schema.Struct({
-    TargetGroups: Schema.optionalKey(
-      awsXmlList(Schema.Array(TargetGroup), "member", true),
-    ),
-  }),
-);
-
-export type ModifyTargetGroupAttributesInput = {
-  readonly TargetGroupArn: string;
-  readonly Attributes: globalThis.ReadonlyArray<TargetGroupAttribute>;
-};
-
-export const ModifyTargetGroupAttributesInput = Schema.Struct({
-  TargetGroupArn: Schema.String,
-  Attributes: awsXmlList(Schema.Array(TargetGroupAttribute), "member", true),
-});
-
-export type ModifyTargetGroupAttributesOutput = {
-  readonly Attributes?: globalThis.ReadonlyArray<TargetGroupAttribute>;
-};
-
-export const ModifyTargetGroupAttributesOutput = awsXmlStruct(
-  Schema.Struct({
-    Attributes: Schema.optionalKey(
-      awsXmlList(Schema.Array(TargetGroupAttribute), "member", true),
-    ),
-  }),
-);
-
-export type ModifyTrustStoreInput = {
-  readonly TrustStoreArn: string;
-  readonly CaCertificatesBundleS3Bucket: string;
-  readonly CaCertificatesBundleS3Key: string;
-  readonly CaCertificatesBundleS3ObjectVersion?: string;
-};
-
-export const ModifyTrustStoreInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-  CaCertificatesBundleS3Bucket: Schema.String,
-  CaCertificatesBundleS3Key: Schema.String,
-  CaCertificatesBundleS3ObjectVersion: Schema.optionalKey(Schema.String),
-});
-
-export type ModifyTrustStoreOutput = {
-  readonly TrustStores?: globalThis.ReadonlyArray<TrustStore>;
-};
-
-export const ModifyTrustStoreOutput = awsXmlStruct(
-  Schema.Struct({
-    TrustStores: Schema.optionalKey(
-      awsXmlList(Schema.Array(TrustStore), "member", true),
-    ),
-  }),
-);
-
-export type RegisterTargetsInput = {
-  readonly TargetGroupArn: string;
-  readonly Targets: globalThis.ReadonlyArray<TargetDescription>;
-};
-
-export const RegisterTargetsInput = Schema.Struct({
-  TargetGroupArn: Schema.String,
-  Targets: awsXmlList(Schema.Array(TargetDescription), "member", true),
-});
-
-export type RegisterTargetsOutput = { readonly [x: string]: Schema.Json };
-
-export const RegisterTargetsOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type RemoveListenerCertificatesInput = {
-  readonly ListenerArn: string;
-  readonly Certificates: globalThis.ReadonlyArray<Certificate>;
-};
-
-export const RemoveListenerCertificatesInput = Schema.Struct({
-  ListenerArn: Schema.String,
-  Certificates: awsXmlList(Schema.Array(Certificate), "member", true),
-});
-
-export type RemoveListenerCertificatesOutput = {
-  readonly [x: string]: Schema.Json;
-};
-
-export const RemoveListenerCertificatesOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type RemoveTagsInput = {
-  readonly ResourceArns: globalThis.ReadonlyArray<string>;
-  readonly TagKeys: globalThis.ReadonlyArray<string>;
-};
-
-export const RemoveTagsInput = Schema.Struct({
-  ResourceArns: awsXmlList(Schema.Array(Schema.String), "member", true),
-  TagKeys: awsXmlList(
-    Schema.Array(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      )
-        .check(
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
+export type ModifyRuleInput = typeof ModifyRuleInput.Type;
+
+export const Listener = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      ListenerArn: Schema.optionalKey(Schema.String),
+      LoadBalancerArn: Schema.optionalKey(Schema.String),
+      Port: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isFinite().annotate({ expected: "a finite number" }),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-        )
-        .check(
-          Schema.isPattern(
-            new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-          ).annotate({
-            expected:
-              "a string matching the RegExp ^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$",
+          Schema.isLessThanOrEqualTo(65535).annotate({
+            expected: "a value less than or equal to 65535",
           }),
         ),
-    ),
-    "member",
-    true,
+      ),
+      Protocol: Schema.optionalKey(ProtocolEnum),
+      Certificates: Schema.optionalKey(
+        awsXmlList(Schema.Array(Certificate), "member", true),
+      ),
+      SslPolicy: Schema.optionalKey(Schema.String),
+      DefaultActions: Schema.optionalKey(
+        awsXmlList(Schema.Array(Action), "member", true),
+      ),
+      AlpnPolicy: Schema.optionalKey(
+        awsXmlList(Schema.Array(Schema.String), "member", true),
+      ),
+      MutualAuthentication: Schema.optionalKey(MutualAuthenticationAttributes),
+    }).annotate({ identifier: "Listener" }),
   ),
-});
-
-export type RemoveTagsOutput = { readonly [x: string]: Schema.Json };
-
-export const RemoveTagsOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
 );
 
-export type RemoveTrustStoreRevocationsInput = {
-  readonly TrustStoreArn: string;
-  readonly RevocationIds: globalThis.ReadonlyArray<number>;
-};
+export type Listener = typeof Listener.Type;
 
-export const RemoveTrustStoreRevocationsInput = Schema.Struct({
-  TrustStoreArn: Schema.String,
-  RevocationIds: awsXmlList(Schema.Array(Schema.Finite), "member", true),
-});
-
-export type RemoveTrustStoreRevocationsOutput = {
-  readonly [x: string]: Schema.Json;
-};
-
-export const RemoveTrustStoreRevocationsOutput = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
-);
-
-export type SetIpAddressTypeInput = {
-  readonly LoadBalancerArn: string;
-  readonly IpAddressType: IpAddressType;
-};
-
-export const SetIpAddressTypeInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-  IpAddressType: IpAddressType,
-});
-
-export type SetIpAddressTypeOutput = { readonly IpAddressType?: IpAddressType };
-
-export const SetIpAddressTypeOutput = awsXmlStruct(
-  Schema.Struct({ IpAddressType: Schema.optionalKey(IpAddressType) }),
-);
-
-export type SetRulePrioritiesInput = {
-  readonly RulePriorities: globalThis.ReadonlyArray<RulePriorityPair>;
-};
-
-export const SetRulePrioritiesInput = Schema.Struct({
-  RulePriorities: awsXmlList(Schema.Array(RulePriorityPair), "member", true),
-});
-
-export type SetRulePrioritiesOutput = {
-  readonly Rules?: globalThis.ReadonlyArray<Rule>;
-};
-
-export const SetRulePrioritiesOutput = awsXmlStruct(
-  Schema.Struct({
-    Rules: Schema.optionalKey(awsXmlList(Schema.Array(Rule), "member", true)),
-  }),
-);
-
-export type SetSecurityGroupsInput = {
-  readonly LoadBalancerArn: string;
-  readonly SecurityGroups: globalThis.ReadonlyArray<string>;
-  readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum;
-};
-
-export const SetSecurityGroupsInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-  SecurityGroups: awsXmlList(Schema.Array(Schema.String), "member", true),
-  EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
-    EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum,
+export const Rule = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      RuleArn: Schema.optionalKey(Schema.String),
+      Priority: Schema.optionalKey(Schema.String),
+      Conditions: Schema.optionalKey(
+        awsXmlList(Schema.Array(RuleCondition), "member", true),
+      ),
+      Actions: Schema.optionalKey(
+        awsXmlList(Schema.Array(Action), "member", true),
+      ),
+      IsDefault: Schema.optionalKey(Schema.Boolean),
+      Transforms: Schema.optionalKey(
+        awsXmlList(Schema.Array(RuleTransform), "member", true),
+      ),
+    }).annotate({ identifier: "Rule" }),
   ),
-});
-
-export type SetSecurityGroupsOutput = {
-  readonly SecurityGroupIds?: globalThis.ReadonlyArray<string>;
-  readonly EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic?: EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum;
-};
-
-export const SetSecurityGroupsOutput = awsXmlStruct(
-  Schema.Struct({
-    SecurityGroupIds: Schema.optionalKey(
-      awsXmlList(Schema.Array(Schema.String), "member", true),
-    ),
-    EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic: Schema.optionalKey(
-      EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum,
-    ),
-  }),
 );
 
-export type SetSubnetsInput = {
-  readonly LoadBalancerArn: string;
-  readonly Subnets?: globalThis.ReadonlyArray<string>;
-  readonly SubnetMappings?: globalThis.ReadonlyArray<SubnetMapping>;
-  readonly IpAddressType?: IpAddressType;
-  readonly EnablePrefixForIpv6SourceNat?: EnablePrefixForIpv6SourceNatEnum;
-};
+export type Rule = typeof Rule.Type;
 
-export const SetSubnetsInput = Schema.Struct({
-  LoadBalancerArn: Schema.String,
-  Subnets: Schema.optionalKey(
-    awsXmlList(Schema.Array(Schema.String), "member", true),
+export const CreateListenerOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Listeners: Schema.optionalKey(
+        awsXmlList(Schema.Array(Listener), "member", true),
+      ),
+    }),
   ),
-  SubnetMappings: Schema.optionalKey(
-    awsXmlList(Schema.Array(SubnetMapping), "member", true),
-  ),
-  IpAddressType: Schema.optionalKey(IpAddressType),
-  EnablePrefixForIpv6SourceNat: Schema.optionalKey(
-    EnablePrefixForIpv6SourceNatEnum,
-  ),
-});
-
-export type SetSubnetsOutput = {
-  readonly AvailabilityZones?: globalThis.ReadonlyArray<AvailabilityZone>;
-  readonly IpAddressType?: IpAddressType;
-  readonly EnablePrefixForIpv6SourceNat?: EnablePrefixForIpv6SourceNatEnum;
-};
-
-export const SetSubnetsOutput = awsXmlStruct(
-  Schema.Struct({
-    AvailabilityZones: Schema.optionalKey(
-      awsXmlList(Schema.Array(AvailabilityZone), "member", true),
-    ),
-    IpAddressType: Schema.optionalKey(IpAddressType),
-    EnablePrefixForIpv6SourceNat: Schema.optionalKey(
-      EnablePrefixForIpv6SourceNatEnum,
-    ),
-  }),
 );
+
+export type CreateListenerOutput = typeof CreateListenerOutput.Type;
+
+export const DescribeListenersOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Listeners: Schema.optionalKey(
+        awsXmlList(Schema.Array(Listener), "member", true),
+      ),
+      NextMarker: Schema.optionalKey(Schema.String),
+    }),
+  ),
+);
+
+export type DescribeListenersOutput = typeof DescribeListenersOutput.Type;
+
+export const ModifyListenerOutput = CreateListenerOutput;
+
+export type ModifyListenerOutput = typeof ModifyListenerOutput.Type;
+
+export const CreateRuleOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Rules: Schema.optionalKey(awsXmlList(Schema.Array(Rule), "member", true)),
+    }),
+  ),
+);
+
+export type CreateRuleOutput = typeof CreateRuleOutput.Type;
+
+export const DescribeRulesOutput = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Schema.Struct({
+      Rules: Schema.optionalKey(awsXmlList(Schema.Array(Rule), "member", true)),
+      NextMarker: Schema.optionalKey(Schema.String),
+    }),
+  ),
+);
+
+export type DescribeRulesOutput = typeof DescribeRulesOutput.Type;
+
+export const ModifyRuleOutput = CreateRuleOutput;
+
+export type ModifyRuleOutput = typeof ModifyRuleOutput.Type;
+
+export const SetRulePrioritiesOutput = CreateRuleOutput;
+
+export type SetRulePrioritiesOutput = typeof SetRulePrioritiesOutput.Type;

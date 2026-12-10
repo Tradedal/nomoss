@@ -7,6 +7,7 @@
     "operations": [
       "CreateFunction",
       "GetFunctionConfiguration",
+      "ListFunctions",
       "UpdateFunctionConfiguration",
       "UpdateFunctionCode",
       "PublishVersion",

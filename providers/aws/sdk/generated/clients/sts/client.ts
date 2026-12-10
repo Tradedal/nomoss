@@ -1,6 +1,9 @@
-import { AwsClient } from "@nomoss/aws";
 import type { AwsServiceDefinition } from "@nomoss/aws/model";
-import * as Fx from "effect";
+import {
+  awsQueryOperationClient as AwsClient,
+  awsQueryOperation,
+} from "@nomoss/aws/rest-xml-codecs";
+import * as FxEffect from "effect/Effect";
 import * as Schemas from "./schemas.js";
 
 export const stsService: AwsServiceDefinition = {
@@ -11,43 +14,7 @@ export const stsService: AwsServiceDefinition = {
   routes: {
     standard: [
       {
-        locations: [
-          "af-south-1",
-          "ap-east-1",
-          "ap-east-2",
-          "ap-northeast-1",
-          "ap-northeast-2",
-          "ap-northeast-3",
-          "ap-south-1",
-          "ap-south-2",
-          "ap-southeast-1",
-          "ap-southeast-2",
-          "ap-southeast-3",
-          "ap-southeast-4",
-          "ap-southeast-5",
-          "ap-southeast-6",
-          "ap-southeast-7",
-          "ca-central-1",
-          "ca-west-1",
-          "eu-central-1",
-          "eu-central-2",
-          "eu-north-1",
-          "eu-south-1",
-          "eu-south-2",
-          "eu-west-1",
-          "eu-west-2",
-          "eu-west-3",
-          "il-central-1",
-          "me-central-1",
-          "me-south-1",
-          "mx-central-1",
-          "sa-east-1",
-          "us-east-1",
-          "us-east-2",
-          "us-west-1",
-          "us-west-2",
-          "aws-us-gov",
-        ],
+        locations: ["aws", "aws-us-gov"],
         url: "https://sts.{region}.amazonaws.com",
       },
       {
@@ -176,95 +143,124 @@ export const stsService: AwsServiceDefinition = {
   xmlNamespace: "https://sts.amazonaws.com/doc/2011-06-15/",
 };
 
-const stsErrors = {
-  ExpiredTokenException: {
-    name: "ExpiredTokenException",
-    code: "ExpiredTokenException",
-    retryable: null,
-    schema: Schemas.ExpiredTokenException,
-  },
-  MalformedPolicyDocumentException: {
-    name: "MalformedPolicyDocumentException",
-    code: "MalformedPolicyDocument",
-    retryable: null,
-    schema: Schemas.MalformedPolicyDocumentException,
-  },
-  PackedPolicyTooLargeException: {
-    name: "PackedPolicyTooLargeException",
-    code: "PackedPolicyTooLarge",
-    retryable: null,
-    schema: Schemas.PackedPolicyTooLargeException,
-  },
-  RegionDisabledException: {
-    name: "RegionDisabledException",
-    code: "RegionDisabledException",
-    retryable: null,
-    schema: Schemas.RegionDisabledException,
-  },
-  IDPCommunicationErrorException: {
-    name: "IDPCommunicationErrorException",
-    code: "IDPCommunicationError",
-    retryable: null,
-    schema: Schemas.IDPCommunicationErrorException,
-  },
-  IDPRejectedClaimException: {
-    name: "IDPRejectedClaimException",
-    code: "IDPRejectedClaim",
-    retryable: null,
-    schema: Schemas.IDPRejectedClaimException,
-  },
-  InvalidIdentityTokenException: {
-    name: "InvalidIdentityTokenException",
-    code: "InvalidIdentityToken",
-    retryable: null,
-    schema: Schemas.InvalidIdentityTokenException,
-  },
+const stsErrorExpiredTokenException = {
+  name: "ExpiredTokenException",
+  code: "ExpiredTokenException",
+  retryable: null,
+  schema: Schemas.ExpiredTokenException,
 };
 
-/** The makeSTSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSTSClient = Fx.Effect.map(AwsClient, (aws) => {
-  const bindOperation = aws.bindOperation(stsService);
-  const queryOperation = aws.queryCodec.operation(stsService.version);
-  const assumeRoleOperation = queryOperation({
+const stsErrorMalformedPolicyDocumentException = {
+  name: "MalformedPolicyDocumentException",
+  code: "MalformedPolicyDocument",
+  retryable: null,
+  schema: Schemas.MalformedPolicyDocumentException,
+};
+
+const stsErrorPackedPolicyTooLargeException = {
+  name: "PackedPolicyTooLargeException",
+  code: "PackedPolicyTooLarge",
+  retryable: null,
+  schema: Schemas.PackedPolicyTooLargeException,
+};
+
+const stsErrorRegionDisabledException = {
+  name: "RegionDisabledException",
+  code: "RegionDisabledException",
+  retryable: null,
+  schema: Schemas.RegionDisabledException,
+};
+
+const stsErrorIDPCommunicationErrorException = {
+  name: "IDPCommunicationErrorException",
+  code: "IDPCommunicationError",
+  retryable: null,
+  schema: Schemas.IDPCommunicationErrorException,
+};
+
+const stsErrorIDPRejectedClaimException = {
+  name: "IDPRejectedClaimException",
+  code: "IDPRejectedClaim",
+  retryable: null,
+  schema: Schemas.IDPRejectedClaimException,
+};
+
+const stsErrorInvalidIdentityTokenException = {
+  name: "InvalidIdentityTokenException",
+  code: "InvalidIdentityToken",
+  retryable: null,
+  schema: Schemas.InvalidIdentityTokenException,
+};
+
+const assumeRoleOperation = () =>
+  queryOperation({
     name: "AssumeRole",
     input: Schemas.AssumeRoleRequest,
     output: Schemas.AssumeRoleResponse,
     errors: [
-      stsErrors.ExpiredTokenException,
-      stsErrors.MalformedPolicyDocumentException,
-      stsErrors.PackedPolicyTooLargeException,
-      stsErrors.RegionDisabledException,
+      stsErrorExpiredTokenException,
+      stsErrorMalformedPolicyDocumentException,
+      stsErrorPackedPolicyTooLargeException,
+      stsErrorRegionDisabledException,
     ],
   } as const);
-  const assumeRoleWithWebIdentityOperation = queryOperation({
+
+const assumeRoleWithWebIdentityOperation = () =>
+  queryOperation({
     name: "AssumeRoleWithWebIdentity",
     unsigned: true,
     input: Schemas.AssumeRoleWithWebIdentityRequest,
     output: Schemas.AssumeRoleWithWebIdentityResponse,
     errors: [
-      stsErrors.ExpiredTokenException,
-      stsErrors.IDPCommunicationErrorException,
-      stsErrors.IDPRejectedClaimException,
-      stsErrors.InvalidIdentityTokenException,
-      stsErrors.MalformedPolicyDocumentException,
-      stsErrors.PackedPolicyTooLargeException,
-      stsErrors.RegionDisabledException,
+      stsErrorExpiredTokenException,
+      stsErrorIDPCommunicationErrorException,
+      stsErrorIDPRejectedClaimException,
+      stsErrorInvalidIdentityTokenException,
+      stsErrorMalformedPolicyDocumentException,
+      stsErrorPackedPolicyTooLargeException,
+      stsErrorRegionDisabledException,
     ],
   } as const);
-  const getCallerIdentityOperation = queryOperation({
+
+const getCallerIdentityOperation = () =>
+  queryOperation({
     name: "GetCallerIdentity",
     input: Schemas.GetCallerIdentityRequest,
     output: Schemas.GetCallerIdentityResponse,
     errors: [],
   } as const);
+
+const queryOperation = /* @__PURE__ */ awsQueryOperation(stsService.version);
+
+/** Returns a set of temporary security credentials that you can use to access Amazon Web Services resources. These temporary credentials consist of an access key ID, a secret access key, and a security token. Typically, you use AssumeRole within your account or for cross-account access. For a comparison of AssumeRole with other API operations that produce temporary credentials, see Requesting Temporary Security Credentials and Compare STS credentials in the IAM User Guide. */
+export const makeAssumeRole = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(stsService)(assumeRoleOperation()),
+  );
+
+/** Returns a set of temporary security credentials for users who have been authenticated in a mobile or web application with a web identity provider. Example providers include the OAuth 2.0 providers Login with Amazon and Facebook, or any OpenID Connect-compatible identity provider such as Google or Amazon Cognito federated identities. */
+export const makeAssumeRoleWithWebIdentity = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(stsService)(assumeRoleWithWebIdentityOperation()),
+  );
+
+/** Returns details about the IAM user or role whose credentials are used to call the operation. */
+export const makeGetCallerIdentity = () =>
+  FxEffect.map(AwsClient, (aws) =>
+    aws.bindOperation(stsService)(getCallerIdentityOperation()),
+  );
+
+/** The makeSTSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
+export const makeSTSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(stsService);
   return {
     /** Returns a set of temporary security credentials that you can use to access Amazon Web Services resources. These temporary credentials consist of an access key ID, a secret access key, and a security token. Typically, you use AssumeRole within your account or for cross-account access. For a comparison of AssumeRole with other API operations that produce temporary credentials, see Requesting Temporary Security Credentials and Compare STS credentials in the IAM User Guide. */
-    assumeRole: bindOperation(assumeRoleOperation),
+    assumeRole: bindOperation(assumeRoleOperation()),
     /** Returns a set of temporary security credentials for users who have been authenticated in a mobile or web application with a web identity provider. Example providers include the OAuth 2.0 providers Login with Amazon and Facebook, or any OpenID Connect-compatible identity provider such as Google or Amazon Cognito federated identities. */
     assumeRoleWithWebIdentity: bindOperation(
-      assumeRoleWithWebIdentityOperation,
+      assumeRoleWithWebIdentityOperation(),
     ),
     /** Returns details about the IAM user or role whose credentials are used to call the operation. */
-    getCallerIdentity: bindOperation(getCallerIdentityOperation),
+    getCallerIdentity: bindOperation(getCallerIdentityOperation()),
   };
 });

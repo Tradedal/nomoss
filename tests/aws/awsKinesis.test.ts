@@ -2,8 +2,8 @@ import { Buffer } from "node:buffer";
 import { createServer } from "node:http2";
 import { NodeHttpServer } from "@effect/platform-node";
 import { expect, it } from "@effect/vitest";
-import { awsClientLayerLive } from "@nomoss/aws/credentials";
 import { makeKinesisClient } from "@nomoss/aws/kinesis";
+import { awsClientNodeHttp2Layer } from "@nomoss/aws/node-http2";
 import {
   ConfigProvider,
   Deferred,
@@ -78,7 +78,7 @@ const subscribe = (body: Stream.Stream<Uint8Array>) =>
         }),
       ),
       Stream.unwrap,
-      Stream.provide(awsClientLayerLive),
+      Stream.provide(awsClientNodeHttp2Layer),
       Stream.provideService(ConfigProvider.ConfigProvider, settings),
     );
   }).pipe(Stream.unwrap);

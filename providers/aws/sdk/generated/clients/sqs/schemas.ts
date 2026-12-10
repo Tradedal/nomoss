@@ -1,947 +1,827 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
-// biome-ignore-all lint/complexity/useRegexLiterals: Preserve Effect's generated regular expressions.
+// biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
-import { Schema } from "effect";
+import { apply } from "effect/Function";
+import * as Schema from "effect/Schema";
 
-export type ChangeMessageVisibilityBatchRequestEntry = {
-  readonly Id: string;
-  readonly ReceiptHandle: string;
-  readonly VisibilityTimeout?: number;
-};
+const initializeSchema = /* @__PURE__ */ apply(undefined);
 
-export const ChangeMessageVisibilityBatchRequestEntry = Schema.Struct({
-  Id: Schema.String,
-  ReceiptHandle: Schema.String,
-  VisibilityTimeout: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-}).annotate({ identifier: "ChangeMessageVisibilityBatchRequestEntry" });
-
-export type ChangeMessageVisibilityBatchResultEntry = { readonly Id: string };
-
-export const ChangeMessageVisibilityBatchResultEntry = Schema.Struct({
-  Id: Schema.String,
-}).annotate({ identifier: "ChangeMessageVisibilityBatchResultEntry" });
-
-export type BatchResultErrorEntry = {
-  readonly Id: string;
-  readonly SenderFault: boolean;
-  readonly Code: string;
-  readonly Message?: string;
-};
-
-export const BatchResultErrorEntry = Schema.Struct({
-  Id: Schema.String,
-  SenderFault: Schema.Boolean.annotate({ default: false }),
-  Code: Schema.String,
-  Message: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "BatchResultErrorEntry" });
-
-export type QueueAttributeMap = { readonly [x: string]: string };
-
-export const QueueAttributeMap = Schema.Record(
-  Schema.String,
-  Schema.String,
-).check(
-  Schema.isPropertyNames(
-    Schema.Literals([
-      "All",
-      "Policy",
-      "VisibilityTimeout",
-      "MaximumMessageSize",
-      "MessageRetentionPeriod",
-      "ApproximateNumberOfMessages",
-      "ApproximateNumberOfMessagesNotVisible",
-      "CreatedTimestamp",
-      "LastModifiedTimestamp",
-      "QueueArn",
-      "ApproximateNumberOfMessagesDelayed",
-      "DelaySeconds",
-      "ReceiveMessageWaitTimeSeconds",
-      "RedrivePolicy",
-      "FifoQueue",
-      "ContentBasedDeduplication",
-      "KmsMasterKeyId",
-      "KmsDataKeyReusePeriodSeconds",
-      "DeduplicationScope",
-      "FifoThroughputLimit",
-      "RedriveAllowPolicy",
-      "SqsManagedSseEnabled",
-    ]),
-  ).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "QueueAttributeMap",
+export const AddPermissionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    Label: Schema.String,
+    AWSAccountIds: Schema.Array(Schema.String),
+    Actions: Schema.Array(Schema.String),
   }),
 );
 
-export type TagMap = { readonly [x: string]: string };
+export type AddPermissionRequest = typeof AddPermissionRequest.Type;
 
-export const TagMap = Schema.Record(Schema.String, Schema.String).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "TagMap",
+export const QueueDoesNotExist = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    message: Schema.optionalKey(Schema.String),
   }),
 );
 
-export type DeleteMessageBatchRequestEntry = {
-  readonly Id: string;
-  readonly ReceiptHandle: string;
-};
+export type QueueDoesNotExist = typeof QueueDoesNotExist.Type;
 
-export const DeleteMessageBatchRequestEntry = Schema.Struct({
-  Id: Schema.String,
-  ReceiptHandle: Schema.String,
-}).annotate({ identifier: "DeleteMessageBatchRequestEntry" });
+export const UnsupportedOperation = QueueDoesNotExist;
 
-export type DeleteMessageBatchResultEntry = { readonly Id: string };
+export type UnsupportedOperation = typeof UnsupportedOperation.Type;
 
-export const DeleteMessageBatchResultEntry = Schema.Struct({
-  Id: Schema.String,
-}).annotate({ identifier: "DeleteMessageBatchResultEntry" });
+export const InvalidSecurity = QueueDoesNotExist;
 
-export type QueueAttributeName =
-  | "All"
-  | "Policy"
-  | "VisibilityTimeout"
-  | "MaximumMessageSize"
-  | "MessageRetentionPeriod"
-  | "ApproximateNumberOfMessages"
-  | "ApproximateNumberOfMessagesNotVisible"
-  | "CreatedTimestamp"
-  | "LastModifiedTimestamp"
-  | "QueueArn"
-  | "ApproximateNumberOfMessagesDelayed"
-  | "DelaySeconds"
-  | "ReceiveMessageWaitTimeSeconds"
-  | "RedrivePolicy"
-  | "FifoQueue"
-  | "ContentBasedDeduplication"
-  | "KmsMasterKeyId"
-  | "KmsDataKeyReusePeriodSeconds"
-  | "DeduplicationScope"
-  | "FifoThroughputLimit"
-  | "RedriveAllowPolicy"
-  | "SqsManagedSseEnabled";
+export type InvalidSecurity = typeof InvalidSecurity.Type;
 
-export const QueueAttributeName = Schema.Literals([
-  "All",
-  "Policy",
-  "VisibilityTimeout",
-  "MaximumMessageSize",
-  "MessageRetentionPeriod",
-  "ApproximateNumberOfMessages",
-  "ApproximateNumberOfMessagesNotVisible",
-  "CreatedTimestamp",
-  "LastModifiedTimestamp",
-  "QueueArn",
-  "ApproximateNumberOfMessagesDelayed",
-  "DelaySeconds",
-  "ReceiveMessageWaitTimeSeconds",
-  "RedrivePolicy",
-  "FifoQueue",
-  "ContentBasedDeduplication",
-  "KmsMasterKeyId",
-  "KmsDataKeyReusePeriodSeconds",
-  "DeduplicationScope",
-  "FifoThroughputLimit",
-  "RedriveAllowPolicy",
-  "SqsManagedSseEnabled",
-]).annotate({ identifier: "QueueAttributeName" });
+export const OverLimit = QueueDoesNotExist;
 
-export type ListMessageMoveTasksResultEntry = {
-  readonly TaskHandle?: string;
-  readonly Status?: string;
-  readonly SourceArn?: string;
-  readonly DestinationArn?: string;
-  readonly MaxNumberOfMessagesPerSecond?: number;
-  readonly ApproximateNumberOfMessagesMoved?: number;
-  readonly ApproximateNumberOfMessagesToMove?: number;
-  readonly FailureReason?: string;
-  readonly StartedTimestamp?: number;
-};
+export type OverLimit = typeof OverLimit.Type;
 
-export const ListMessageMoveTasksResultEntry = Schema.Struct({
-  TaskHandle: Schema.optionalKey(Schema.String),
-  Status: Schema.optionalKey(Schema.String),
-  SourceArn: Schema.optionalKey(Schema.String),
-  DestinationArn: Schema.optionalKey(Schema.String),
-  MaxNumberOfMessagesPerSecond: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+export const RequestThrottled = QueueDoesNotExist;
+
+export type RequestThrottled = typeof RequestThrottled.Type;
+
+export const InvalidAddress = QueueDoesNotExist;
+
+export type InvalidAddress = typeof InvalidAddress.Type;
+
+export const CancelMessageMoveTaskRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      TaskHandle: Schema.String,
+    }),
+);
+
+export type CancelMessageMoveTaskRequest =
+  typeof CancelMessageMoveTaskRequest.Type;
+
+export const CancelMessageMoveTaskResult = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      ApproximateNumberOfMessagesMoved: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int64", default: 0 }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+    }),
+);
+
+export type CancelMessageMoveTaskResult =
+  typeof CancelMessageMoveTaskResult.Type;
+
+export const ResourceNotFoundException = QueueDoesNotExist;
+
+export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
+
+export const ChangeMessageVisibilityRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      QueueUrl: Schema.String,
+      ReceiptHandle: Schema.String,
+      VisibilityTimeout: Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
+    }),
+);
+
+export type ChangeMessageVisibilityRequest =
+  typeof ChangeMessageVisibilityRequest.Type;
+
+export const MessageNotInflight = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
   ),
-  ApproximateNumberOfMessagesMoved: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  ApproximateNumberOfMessagesToMove: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  FailureReason: Schema.optionalKey(Schema.String),
-  StartedTimestamp: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-}).annotate({ identifier: "ListMessageMoveTasksResultEntry" });
+);
 
-export type MessageSystemAttributeName =
-  | "All"
-  | "SenderId"
-  | "SentTimestamp"
-  | "ApproximateReceiveCount"
-  | "ApproximateFirstReceiveTimestamp"
-  | "SequenceNumber"
-  | "MessageDeduplicationId"
-  | "MessageGroupId"
-  | "AWSTraceHeader"
-  | "DeadLetterQueueSourceArn";
+export type MessageNotInflight = typeof MessageNotInflight.Type;
 
-export const MessageSystemAttributeName = Schema.Literals([
-  "All",
-  "SenderId",
-  "SentTimestamp",
-  "ApproximateReceiveCount",
-  "ApproximateFirstReceiveTimestamp",
-  "SequenceNumber",
-  "MessageDeduplicationId",
-  "MessageGroupId",
-  "AWSTraceHeader",
-  "DeadLetterQueueSourceArn",
-]).annotate({ identifier: "MessageSystemAttributeName" });
+export const ReceiptHandleIsInvalid = QueueDoesNotExist;
 
-export type MessageSystemAttributeMap = { readonly [x: string]: string };
+export type ReceiptHandleIsInvalid = typeof ReceiptHandleIsInvalid.Type;
 
-export const MessageSystemAttributeMap = Schema.Record(
-  Schema.String,
-  Schema.String,
-).check(
-  Schema.isPropertyNames(
-    Schema.Literals([
-      "All",
-      "SenderId",
-      "SentTimestamp",
-      "ApproximateReceiveCount",
-      "ApproximateFirstReceiveTimestamp",
-      "SequenceNumber",
-      "MessageDeduplicationId",
-      "MessageGroupId",
-      "AWSTraceHeader",
-      "DeadLetterQueueSourceArn",
-    ]),
-  ).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MessageSystemAttributeMap",
+export const BatchEntryIdsNotDistinct = QueueDoesNotExist;
+
+export type BatchEntryIdsNotDistinct = typeof BatchEntryIdsNotDistinct.Type;
+
+export const EmptyBatchRequest = QueueDoesNotExist;
+
+export type EmptyBatchRequest = typeof EmptyBatchRequest.Type;
+
+export const InvalidBatchEntryId = QueueDoesNotExist;
+
+export type InvalidBatchEntryId = typeof InvalidBatchEntryId.Type;
+
+export const TooManyEntriesInBatchRequest = QueueDoesNotExist;
+
+export type TooManyEntriesInBatchRequest =
+  typeof TooManyEntriesInBatchRequest.Type;
+
+export const CreateQueueResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.optionalKey(Schema.String),
   }),
 );
 
-export type MessageAttributeValue = {
-  readonly StringValue?: string;
-  readonly BinaryValue?: string;
-  readonly StringListValues?: globalThis.ReadonlyArray<string>;
-  readonly BinaryListValues?: globalThis.ReadonlyArray<string>;
-  readonly DataType: string;
-};
+export type CreateQueueResult = typeof CreateQueueResult.Type;
 
-export const MessageAttributeValue = Schema.Struct({
-  StringValue: Schema.optionalKey(Schema.String),
-  BinaryValue: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" }),
-  ),
-  StringListValues: Schema.optionalKey(Schema.Array(Schema.String)),
-  BinaryListValues: Schema.optionalKey(
-    Schema.Array(Schema.String.annotate({ contentEncoding: "byte" })),
-  ),
-  DataType: Schema.String,
-}).annotate({ identifier: "MessageAttributeValue" });
+export const InvalidAttributeName = QueueDoesNotExist;
 
-export type MessageBodyAttributeMap = {
-  readonly [x: string]: MessageAttributeValue;
-};
+export type InvalidAttributeName = typeof InvalidAttributeName.Type;
 
-export const MessageBodyAttributeMap = Schema.Record(
-  Schema.String,
-  MessageAttributeValue,
-).check(
-  Schema.isPropertyNames(Schema.String).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MessageBodyAttributeMap",
+export const InvalidAttributeValue = QueueDoesNotExist;
+
+export type InvalidAttributeValue = typeof InvalidAttributeValue.Type;
+
+export const QueueDeletedRecently = QueueDoesNotExist;
+
+export type QueueDeletedRecently = typeof QueueDeletedRecently.Type;
+
+export const QueueNameExists = QueueDoesNotExist;
+
+export type QueueNameExists = typeof QueueNameExists.Type;
+
+export const DeleteMessageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    ReceiptHandle: Schema.String,
   }),
 );
 
-export type Message = {
-  readonly MessageId?: string;
-  readonly ReceiptHandle?: string;
-  readonly MD5OfBody?: string;
-  readonly Body?: string;
-  readonly Attributes?: MessageSystemAttributeMap;
-  readonly MD5OfMessageAttributes?: string;
-  readonly MessageAttributes?: MessageBodyAttributeMap;
-};
+export type DeleteMessageRequest = typeof DeleteMessageRequest.Type;
 
-export const Message = Schema.Struct({
-  MessageId: Schema.optionalKey(Schema.String),
-  ReceiptHandle: Schema.optionalKey(Schema.String),
-  MD5OfBody: Schema.optionalKey(Schema.String),
-  Body: Schema.optionalKey(Schema.String),
-  Attributes: Schema.optionalKey(MessageSystemAttributeMap),
-  MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
-  MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
-}).annotate({ identifier: "Message" });
+export const InvalidIdFormat = MessageNotInflight;
 
-export type MessageSystemAttributeValue = {
-  readonly StringValue?: string;
-  readonly BinaryValue?: string;
-  readonly StringListValues?: globalThis.ReadonlyArray<string>;
-  readonly BinaryListValues?: globalThis.ReadonlyArray<string>;
-  readonly DataType: string;
-};
+export type InvalidIdFormat = typeof InvalidIdFormat.Type;
 
-export const MessageSystemAttributeValue = Schema.Struct({
-  StringValue: Schema.optionalKey(Schema.String),
-  BinaryValue: Schema.optionalKey(
-    Schema.String.annotate({ contentEncoding: "byte" }),
-  ),
-  StringListValues: Schema.optionalKey(Schema.Array(Schema.String)),
-  BinaryListValues: Schema.optionalKey(
-    Schema.Array(Schema.String.annotate({ contentEncoding: "byte" })),
-  ),
-  DataType: Schema.String,
-}).annotate({ identifier: "MessageSystemAttributeValue" });
-
-export type MessageBodySystemAttributeMap = {
-  readonly [x: string]: MessageSystemAttributeValue;
-};
-
-export const MessageBodySystemAttributeMap = Schema.Record(
-  Schema.String,
-  MessageSystemAttributeValue,
-).check(
-  Schema.isPropertyNames(Schema.Literal("AWSTraceHeader")).annotate({
-    expected: "an object with property names matching the schema",
-    identifier: "MessageBodySystemAttributeMap",
+export const DeleteQueueRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
   }),
 );
 
-export type SendMessageBatchRequestEntry = {
-  readonly Id: string;
-  readonly MessageBody: string;
-  readonly DelaySeconds?: number;
-  readonly MessageAttributes?: MessageBodyAttributeMap;
-  readonly MessageSystemAttributes?: MessageBodySystemAttributeMap;
-  readonly MessageDeduplicationId?: string;
-  readonly MessageGroupId?: string;
-};
+export type DeleteQueueRequest = typeof DeleteQueueRequest.Type;
 
-export const SendMessageBatchRequestEntry = Schema.Struct({
-  Id: Schema.String,
-  MessageBody: Schema.String,
-  DelaySeconds: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-  MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
-  MessageSystemAttributes: Schema.optionalKey(MessageBodySystemAttributeMap),
-  MessageDeduplicationId: Schema.optionalKey(Schema.String),
-  MessageGroupId: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "SendMessageBatchRequestEntry" });
-
-export type SendMessageBatchResultEntry = {
-  readonly Id: string;
-  readonly MessageId: string;
-  readonly MD5OfMessageBody: string;
-  readonly MD5OfMessageAttributes?: string;
-  readonly MD5OfMessageSystemAttributes?: string;
-  readonly SequenceNumber?: string;
-};
-
-export const SendMessageBatchResultEntry = Schema.Struct({
-  Id: Schema.String,
-  MessageId: Schema.String,
-  MD5OfMessageBody: Schema.String,
-  MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
-  MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
-  SequenceNumber: Schema.optionalKey(Schema.String),
-}).annotate({ identifier: "SendMessageBatchResultEntry" });
-
-export type AddPermissionRequest = {
-  readonly QueueUrl: string;
-  readonly Label: string;
-  readonly AWSAccountIds: globalThis.ReadonlyArray<string>;
-  readonly Actions: globalThis.ReadonlyArray<string>;
-};
-
-export const AddPermissionRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  Label: Schema.String,
-  AWSAccountIds: Schema.Array(Schema.String),
-  Actions: Schema.Array(Schema.String),
-});
-
-export type QueueDoesNotExist = { readonly message?: string };
-
-export const QueueDoesNotExist = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type UnsupportedOperation = { readonly message?: string };
-
-export const UnsupportedOperation = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidSecurity = { readonly message?: string };
-
-export const InvalidSecurity = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type OverLimit = { readonly message?: string };
-
-export const OverLimit = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type RequestThrottled = { readonly message?: string };
-
-export const RequestThrottled = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidAddress = { readonly message?: string };
-
-export const InvalidAddress = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CancelMessageMoveTaskRequest = { readonly TaskHandle: string };
-
-export const CancelMessageMoveTaskRequest = Schema.Struct({
-  TaskHandle: Schema.String,
-});
-
-export type CancelMessageMoveTaskResult = {
-  readonly ApproximateNumberOfMessagesMoved?: number;
-};
-
-export const CancelMessageMoveTaskResult = Schema.Struct({
-  ApproximateNumberOfMessagesMoved: Schema.optionalKey(
-    Schema.Number.annotate({ default: 0, format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-});
-
-export type ResourceNotFoundException = { readonly message?: string };
-
-export const ResourceNotFoundException = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type ChangeMessageVisibilityRequest = {
-  readonly QueueUrl: string;
-  readonly ReceiptHandle: string;
-  readonly VisibilityTimeout: number;
-};
-
-export const ChangeMessageVisibilityRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  ReceiptHandle: Schema.String,
-  VisibilityTimeout: Schema.Number.annotate({ format: "int32" }).check(
-    Schema.isInt().annotate({ expected: "an integer" }),
-  ),
-});
-
-export type MessageNotInflight = { readonly [x: string]: Schema.Json };
-
-export const MessageNotInflight = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const GetQueueUrlRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueName: Schema.String,
+    QueueOwnerAWSAccountId: Schema.optionalKey(Schema.String),
+  }),
 );
 
-export type ReceiptHandleIsInvalid = { readonly message?: string };
+export type GetQueueUrlRequest = typeof GetQueueUrlRequest.Type;
 
-export const ReceiptHandleIsInvalid = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const GetQueueUrlResult = CreateQueueResult;
 
-export type ChangeMessageVisibilityBatchRequest = {
-  readonly QueueUrl: string;
-  readonly Entries: globalThis.ReadonlyArray<ChangeMessageVisibilityBatchRequestEntry>;
-};
+export type GetQueueUrlResult = typeof GetQueueUrlResult.Type;
 
-export const ChangeMessageVisibilityBatchRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  Entries: Schema.Array(ChangeMessageVisibilityBatchRequestEntry),
-});
+export const ListDeadLetterSourceQueuesRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      QueueUrl: Schema.String,
+      NextToken: Schema.optionalKey(Schema.String),
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+    }),
+  );
 
-export type ChangeMessageVisibilityBatchResult = {
-  readonly Successful: globalThis.ReadonlyArray<ChangeMessageVisibilityBatchResultEntry>;
-  readonly Failed: globalThis.ReadonlyArray<BatchResultErrorEntry>;
-};
+export type ListDeadLetterSourceQueuesRequest =
+  typeof ListDeadLetterSourceQueuesRequest.Type;
 
-export const ChangeMessageVisibilityBatchResult = Schema.Struct({
-  Successful: Schema.Array(ChangeMessageVisibilityBatchResultEntry),
-  Failed: Schema.Array(BatchResultErrorEntry),
-});
+export const ListDeadLetterSourceQueuesResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      queueUrls: Schema.Array(Schema.String),
+      NextToken: Schema.optionalKey(Schema.String),
+    }),
+  );
 
-export type BatchEntryIdsNotDistinct = { readonly message?: string };
+export type ListDeadLetterSourceQueuesResult =
+  typeof ListDeadLetterSourceQueuesResult.Type;
 
-export const BatchEntryIdsNotDistinct = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type EmptyBatchRequest = { readonly message?: string };
-
-export const EmptyBatchRequest = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidBatchEntryId = { readonly message?: string };
-
-export const InvalidBatchEntryId = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type TooManyEntriesInBatchRequest = { readonly message?: string };
-
-export const TooManyEntriesInBatchRequest = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type CreateQueueRequest = {
-  readonly QueueName: string;
-  readonly Attributes?: QueueAttributeMap;
-  readonly tags?: TagMap;
-};
-
-export const CreateQueueRequest = Schema.Struct({
-  QueueName: Schema.String,
-  Attributes: Schema.optionalKey(QueueAttributeMap),
-  tags: Schema.optionalKey(TagMap),
-});
-
-export type CreateQueueResult = { readonly QueueUrl?: string };
-
-export const CreateQueueResult = Schema.Struct({
-  QueueUrl: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidAttributeName = { readonly message?: string };
-
-export const InvalidAttributeName = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type InvalidAttributeValue = { readonly message?: string };
-
-export const InvalidAttributeValue = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type QueueDeletedRecently = { readonly message?: string };
-
-export const QueueDeletedRecently = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type QueueNameExists = { readonly message?: string };
-
-export const QueueNameExists = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type DeleteMessageRequest = {
-  readonly QueueUrl: string;
-  readonly ReceiptHandle: string;
-};
-
-export const DeleteMessageRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  ReceiptHandle: Schema.String,
-});
-
-export type InvalidIdFormat = { readonly [x: string]: Schema.Json };
-
-export const InvalidIdFormat = Schema.Record(
-  Schema.String,
-  Schema.Json.annotate({ expected: "JSON value" }),
+export const ListMessageMoveTasksRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      SourceArn: Schema.String,
+      MaxResults: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+    }),
 );
 
-export type DeleteMessageBatchRequest = {
-  readonly QueueUrl: string;
-  readonly Entries: globalThis.ReadonlyArray<DeleteMessageBatchRequestEntry>;
-};
+export type ListMessageMoveTasksRequest =
+  typeof ListMessageMoveTasksRequest.Type;
 
-export const DeleteMessageBatchRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  Entries: Schema.Array(DeleteMessageBatchRequestEntry),
-});
+export const ListQueueTagsRequest = DeleteQueueRequest;
 
-export type DeleteMessageBatchResult = {
-  readonly Successful: globalThis.ReadonlyArray<DeleteMessageBatchResultEntry>;
-  readonly Failed: globalThis.ReadonlyArray<BatchResultErrorEntry>;
-};
+export type ListQueueTagsRequest = typeof ListQueueTagsRequest.Type;
 
-export const DeleteMessageBatchResult = Schema.Struct({
-  Successful: Schema.Array(DeleteMessageBatchResultEntry),
-  Failed: Schema.Array(BatchResultErrorEntry),
-});
-
-export type DeleteQueueRequest = { readonly QueueUrl: string };
-
-export const DeleteQueueRequest = Schema.Struct({ QueueUrl: Schema.String });
-
-export type GetQueueAttributesRequest = {
-  readonly QueueUrl: string;
-  readonly AttributeNames?: globalThis.ReadonlyArray<QueueAttributeName>;
-};
-
-export const GetQueueAttributesRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  AttributeNames: Schema.optionalKey(Schema.Array(QueueAttributeName)),
-});
-
-export type GetQueueAttributesResult = {
-  readonly Attributes?: QueueAttributeMap;
-};
-
-export const GetQueueAttributesResult = Schema.Struct({
-  Attributes: Schema.optionalKey(QueueAttributeMap),
-});
-
-export type GetQueueUrlRequest = {
-  readonly QueueName: string;
-  readonly QueueOwnerAWSAccountId?: string;
-};
-
-export const GetQueueUrlRequest = Schema.Struct({
-  QueueName: Schema.String,
-  QueueOwnerAWSAccountId: Schema.optionalKey(Schema.String),
-});
-
-export type GetQueueUrlResult = { readonly QueueUrl?: string };
-
-export const GetQueueUrlResult = Schema.Struct({
-  QueueUrl: Schema.optionalKey(Schema.String),
-});
-
-export type ListDeadLetterSourceQueuesRequest = {
-  readonly QueueUrl: string;
-  readonly NextToken?: string;
-  readonly MaxResults?: number;
-};
-
-export const ListDeadLetterSourceQueuesRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  NextToken: Schema.optionalKey(Schema.String),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+export const ListQueuesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueNamePrefix: Schema.optionalKey(Schema.String),
+    NextToken: Schema.optionalKey(Schema.String),
+    MaxResults: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
     ),
+  }),
+);
+
+export type ListQueuesRequest = typeof ListQueuesRequest.Type;
+
+export const ListQueuesResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrls: Schema.optionalKey(Schema.Array(Schema.String)),
+    NextToken: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type ListQueuesResult = typeof ListQueuesResult.Type;
+
+export const PurgeQueueRequest = DeleteQueueRequest;
+
+export type PurgeQueueRequest = typeof PurgeQueueRequest.Type;
+
+export const PurgeQueueInProgress = QueueDoesNotExist;
+
+export type PurgeQueueInProgress = typeof PurgeQueueInProgress.Type;
+
+export const KmsAccessDenied = QueueDoesNotExist;
+
+export type KmsAccessDenied = typeof KmsAccessDenied.Type;
+
+export const KmsDisabled = QueueDoesNotExist;
+
+export type KmsDisabled = typeof KmsDisabled.Type;
+
+export const KmsInvalidKeyUsage = QueueDoesNotExist;
+
+export type KmsInvalidKeyUsage = typeof KmsInvalidKeyUsage.Type;
+
+export const KmsInvalidState = QueueDoesNotExist;
+
+export type KmsInvalidState = typeof KmsInvalidState.Type;
+
+export const KmsNotFound = QueueDoesNotExist;
+
+export type KmsNotFound = typeof KmsNotFound.Type;
+
+export const KmsThrottled = QueueDoesNotExist;
+
+export type KmsThrottled = typeof KmsThrottled.Type;
+
+export const KmsOptInRequired = QueueDoesNotExist;
+
+export type KmsOptInRequired = typeof KmsOptInRequired.Type;
+
+export const RemovePermissionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    Label: Schema.String,
+  }),
+);
+
+export type RemovePermissionRequest = typeof RemovePermissionRequest.Type;
+
+export const SendMessageResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    MD5OfMessageBody: Schema.optionalKey(Schema.String),
+    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
+    MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
+    MessageId: Schema.optionalKey(Schema.String),
+    SequenceNumber: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type SendMessageResult = typeof SendMessageResult.Type;
+
+export const InvalidMessageContents = QueueDoesNotExist;
+
+export type InvalidMessageContents = typeof InvalidMessageContents.Type;
+
+export const BatchRequestTooLong = QueueDoesNotExist;
+
+export type BatchRequestTooLong = typeof BatchRequestTooLong.Type;
+
+export const StartMessageMoveTaskRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      SourceArn: Schema.String,
+      DestinationArn: Schema.optionalKey(Schema.String),
+      MaxNumberOfMessagesPerSecond: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+    }),
+);
+
+export type StartMessageMoveTaskRequest =
+  typeof StartMessageMoveTaskRequest.Type;
+
+export const StartMessageMoveTaskResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    TaskHandle: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type StartMessageMoveTaskResult = typeof StartMessageMoveTaskResult.Type;
+
+export const UntagQueueRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    TagKeys: Schema.Array(Schema.String),
+  }),
+);
+
+export type UntagQueueRequest = typeof UntagQueueRequest.Type;
+
+export const ChangeMessageVisibilityBatchRequestEntry =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Id: Schema.String,
+      ReceiptHandle: Schema.String,
+      VisibilityTimeout: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+    }).annotate({ identifier: "ChangeMessageVisibilityBatchRequestEntry" }),
+  );
+
+export type ChangeMessageVisibilityBatchRequestEntry =
+  typeof ChangeMessageVisibilityBatchRequestEntry.Type;
+
+export const ChangeMessageVisibilityBatchResultEntry =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Id: Schema.String,
+    }).annotate({ identifier: "ChangeMessageVisibilityBatchResultEntry" }),
+  );
+
+export type ChangeMessageVisibilityBatchResultEntry =
+  typeof ChangeMessageVisibilityBatchResultEntry.Type;
+
+export const BatchResultErrorEntry = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Id: Schema.String,
+    SenderFault: Schema.Boolean.annotate({ default: false }),
+    Code: Schema.String,
+    Message: Schema.optionalKey(Schema.String),
+  }).annotate({ identifier: "BatchResultErrorEntry" }),
+);
+
+export type BatchResultErrorEntry = typeof BatchResultErrorEntry.Type;
+
+export const QueueAttributeMap = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.String).check(
+    Schema.isPropertyNames(
+      Schema.Union([
+        Schema.Literal("All"),
+        Schema.Literal("Policy"),
+        Schema.Literal("VisibilityTimeout"),
+        Schema.Literal("MaximumMessageSize"),
+        Schema.Literal("MessageRetentionPeriod"),
+        Schema.Literal("ApproximateNumberOfMessages"),
+        Schema.Literal("ApproximateNumberOfMessagesNotVisible"),
+        Schema.Literal("CreatedTimestamp"),
+        Schema.Literal("LastModifiedTimestamp"),
+        Schema.Literal("QueueArn"),
+        Schema.Literal("ApproximateNumberOfMessagesDelayed"),
+        Schema.Literal("DelaySeconds"),
+        Schema.Literal("ReceiveMessageWaitTimeSeconds"),
+        Schema.Literal("RedrivePolicy"),
+        Schema.Literal("FifoQueue"),
+        Schema.Literal("ContentBasedDeduplication"),
+        Schema.Literal("KmsMasterKeyId"),
+        Schema.Literal("KmsDataKeyReusePeriodSeconds"),
+        Schema.Literal("DeduplicationScope"),
+        Schema.Literal("FifoThroughputLimit"),
+        Schema.Literal("RedriveAllowPolicy"),
+        Schema.Literal("SqsManagedSseEnabled"),
+      ]),
+    ).annotate({
+      identifier: "QueueAttributeMap",
+      expected: "an object with property names matching the schema",
+    }),
   ),
-});
+);
 
-export type ListDeadLetterSourceQueuesResult = {
-  readonly queueUrls: globalThis.ReadonlyArray<string>;
-  readonly NextToken?: string;
-};
+export type QueueAttributeMap = typeof QueueAttributeMap.Type;
 
-export const ListDeadLetterSourceQueuesResult = Schema.Struct({
-  queueUrls: Schema.Array(Schema.String),
-  NextToken: Schema.optionalKey(Schema.String),
-});
+export const TagMap = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.String).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "TagMap",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
 
-export type ListMessageMoveTasksRequest = {
-  readonly SourceArn: string;
-  readonly MaxResults?: number;
-};
+export type TagMap = typeof TagMap.Type;
 
-export const ListMessageMoveTasksRequest = Schema.Struct({
-  SourceArn: Schema.String,
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+export const DeleteMessageBatchRequestEntry = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Id: Schema.String,
+      ReceiptHandle: Schema.String,
+    }).annotate({ identifier: "DeleteMessageBatchRequestEntry" }),
+);
+
+export type DeleteMessageBatchRequestEntry =
+  typeof DeleteMessageBatchRequestEntry.Type;
+
+export const DeleteMessageBatchResultEntry = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Id: Schema.String,
+    }).annotate({ identifier: "DeleteMessageBatchResultEntry" }),
+);
+
+export type DeleteMessageBatchResultEntry =
+  typeof DeleteMessageBatchResultEntry.Type;
+
+export const QueueAttributeName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("All"),
+    Schema.Literal("Policy"),
+    Schema.Literal("VisibilityTimeout"),
+    Schema.Literal("MaximumMessageSize"),
+    Schema.Literal("MessageRetentionPeriod"),
+    Schema.Literal("ApproximateNumberOfMessages"),
+    Schema.Literal("ApproximateNumberOfMessagesNotVisible"),
+    Schema.Literal("CreatedTimestamp"),
+    Schema.Literal("LastModifiedTimestamp"),
+    Schema.Literal("QueueArn"),
+    Schema.Literal("ApproximateNumberOfMessagesDelayed"),
+    Schema.Literal("DelaySeconds"),
+    Schema.Literal("ReceiveMessageWaitTimeSeconds"),
+    Schema.Literal("RedrivePolicy"),
+    Schema.Literal("FifoQueue"),
+    Schema.Literal("ContentBasedDeduplication"),
+    Schema.Literal("KmsMasterKeyId"),
+    Schema.Literal("KmsDataKeyReusePeriodSeconds"),
+    Schema.Literal("DeduplicationScope"),
+    Schema.Literal("FifoThroughputLimit"),
+    Schema.Literal("RedriveAllowPolicy"),
+    Schema.Literal("SqsManagedSseEnabled"),
+  ]).annotate({ identifier: "QueueAttributeName" }),
+);
+
+export type QueueAttributeName = typeof QueueAttributeName.Type;
+
+export const ListMessageMoveTasksResultEntry = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      TaskHandle: Schema.optionalKey(Schema.String),
+      Status: Schema.optionalKey(Schema.String),
+      SourceArn: Schema.optionalKey(Schema.String),
+      DestinationArn: Schema.optionalKey(Schema.String),
+      MaxNumberOfMessagesPerSecond: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      ApproximateNumberOfMessagesMoved: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int64", default: 0 }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      ApproximateNumberOfMessagesToMove: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int64" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      FailureReason: Schema.optionalKey(Schema.String),
+      StartedTimestamp: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int64", default: 0 }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+    }).annotate({ identifier: "ListMessageMoveTasksResultEntry" }),
+);
+
+export type ListMessageMoveTasksResultEntry =
+  typeof ListMessageMoveTasksResultEntry.Type;
+
+export const MessageSystemAttributeName = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Union([
+    Schema.Literal("All"),
+    Schema.Literal("SenderId"),
+    Schema.Literal("SentTimestamp"),
+    Schema.Literal("ApproximateReceiveCount"),
+    Schema.Literal("ApproximateFirstReceiveTimestamp"),
+    Schema.Literal("SequenceNumber"),
+    Schema.Literal("MessageDeduplicationId"),
+    Schema.Literal("MessageGroupId"),
+    Schema.Literal("AWSTraceHeader"),
+    Schema.Literal("DeadLetterQueueSourceArn"),
+  ]).annotate({ identifier: "MessageSystemAttributeName" }),
+);
+
+export type MessageSystemAttributeName = typeof MessageSystemAttributeName.Type;
+
+export const SendMessageBatchResultEntry = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Id: Schema.String,
+      MessageId: Schema.String,
+      MD5OfMessageBody: Schema.String,
+      MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
+      MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
+      SequenceNumber: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "SendMessageBatchResultEntry" }),
+);
+
+export type SendMessageBatchResultEntry =
+  typeof SendMessageBatchResultEntry.Type;
+
+export const MessageSystemAttributeMap = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, Schema.String).check(
+    Schema.isPropertyNames(
+      Schema.Union([
+        Schema.Literal("All"),
+        Schema.Literal("SenderId"),
+        Schema.Literal("SentTimestamp"),
+        Schema.Literal("ApproximateReceiveCount"),
+        Schema.Literal("ApproximateFirstReceiveTimestamp"),
+        Schema.Literal("SequenceNumber"),
+        Schema.Literal("MessageDeduplicationId"),
+        Schema.Literal("MessageGroupId"),
+        Schema.Literal("AWSTraceHeader"),
+        Schema.Literal("DeadLetterQueueSourceArn"),
+      ]),
+    ).annotate({
+      identifier: "MessageSystemAttributeMap",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type MessageSystemAttributeMap = typeof MessageSystemAttributeMap.Type;
+
+export const MessageAttributeValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    StringValue: Schema.optionalKey(Schema.String),
+    BinaryValue: Schema.optionalKey(Schema.String),
+    StringListValues: Schema.optionalKey(Schema.Array(Schema.String)),
+    BinaryListValues: Schema.optionalKey(Schema.Array(Schema.String)),
+    DataType: Schema.String,
+  }).annotate({ identifier: "MessageAttributeValue" }),
+);
+
+export type MessageAttributeValue = typeof MessageAttributeValue.Type;
+
+export const MessageSystemAttributeValue = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      StringValue: Schema.optionalKey(Schema.String),
+      BinaryValue: Schema.optionalKey(Schema.String),
+      StringListValues: Schema.optionalKey(Schema.Array(Schema.String)),
+      BinaryListValues: Schema.optionalKey(Schema.Array(Schema.String)),
+      DataType: Schema.String,
+    }).annotate({ identifier: "MessageSystemAttributeValue" }),
+);
+
+export type MessageSystemAttributeValue =
+  typeof MessageSystemAttributeValue.Type;
+
+export const ChangeMessageVisibilityBatchRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      QueueUrl: Schema.String,
+      Entries: Schema.Array(ChangeMessageVisibilityBatchRequestEntry),
+    }),
+  );
+
+export type ChangeMessageVisibilityBatchRequest =
+  typeof ChangeMessageVisibilityBatchRequest.Type;
+
+export const ChangeMessageVisibilityBatchResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.Struct({
+      Successful: Schema.Array(ChangeMessageVisibilityBatchResultEntry),
+      Failed: Schema.Array(BatchResultErrorEntry),
+    }),
+  );
+
+export type ChangeMessageVisibilityBatchResult =
+  typeof ChangeMessageVisibilityBatchResult.Type;
+
+export const GetQueueAttributesResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Attributes: Schema.optionalKey(QueueAttributeMap),
+  }),
+);
+
+export type GetQueueAttributesResult = typeof GetQueueAttributesResult.Type;
+
+export const SetQueueAttributesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    Attributes: QueueAttributeMap,
+  }),
+);
+
+export type SetQueueAttributesRequest = typeof SetQueueAttributesRequest.Type;
+
+export const CreateQueueRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueName: Schema.String,
+    Attributes: Schema.optionalKey(QueueAttributeMap),
+    tags: Schema.optionalKey(TagMap),
+  }),
+);
+
+export type CreateQueueRequest = typeof CreateQueueRequest.Type;
+
+export const ListQueueTagsResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Tags: Schema.optionalKey(TagMap),
+  }),
+);
+
+export type ListQueueTagsResult = typeof ListQueueTagsResult.Type;
+
+export const TagQueueRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    Tags: TagMap,
+  }),
+);
+
+export type TagQueueRequest = typeof TagQueueRequest.Type;
+
+export const DeleteMessageBatchRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    Entries: Schema.Array(DeleteMessageBatchRequestEntry),
+  }),
+);
+
+export type DeleteMessageBatchRequest = typeof DeleteMessageBatchRequest.Type;
+
+export const DeleteMessageBatchResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Successful: Schema.Array(DeleteMessageBatchResultEntry),
+    Failed: Schema.Array(BatchResultErrorEntry),
+  }),
+);
+
+export type DeleteMessageBatchResult = typeof DeleteMessageBatchResult.Type;
+
+export const GetQueueAttributesRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    AttributeNames: Schema.optionalKey(Schema.Array(QueueAttributeName)),
+  }),
+);
+
+export type GetQueueAttributesRequest = typeof GetQueueAttributesRequest.Type;
+
+export const ListMessageMoveTasksResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Results: Schema.optionalKey(Schema.Array(ListMessageMoveTasksResultEntry)),
+  }),
+);
+
+export type ListMessageMoveTasksResult = typeof ListMessageMoveTasksResult.Type;
+
+export const ReceiveMessageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    AttributeNames: Schema.optionalKey(Schema.Array(QueueAttributeName)),
+    MessageSystemAttributeNames: Schema.optionalKey(
+      Schema.Array(MessageSystemAttributeName),
     ),
-  ),
-});
-
-export type ListMessageMoveTasksResult = {
-  readonly Results?: globalThis.ReadonlyArray<ListMessageMoveTasksResultEntry>;
-};
-
-export const ListMessageMoveTasksResult = Schema.Struct({
-  Results: Schema.optionalKey(Schema.Array(ListMessageMoveTasksResultEntry)),
-});
-
-export type ListQueueTagsRequest = { readonly QueueUrl: string };
-
-export const ListQueueTagsRequest = Schema.Struct({ QueueUrl: Schema.String });
-
-export type ListQueueTagsResult = { readonly Tags?: TagMap };
-
-export const ListQueueTagsResult = Schema.Struct({
-  Tags: Schema.optionalKey(TagMap),
-});
-
-export type ListQueuesRequest = {
-  readonly QueueNamePrefix?: string;
-  readonly NextToken?: string;
-  readonly MaxResults?: number;
-};
-
-export const ListQueuesRequest = Schema.Struct({
-  QueueNamePrefix: Schema.optionalKey(Schema.String),
-  NextToken: Schema.optionalKey(Schema.String),
-  MaxResults: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    MessageAttributeNames: Schema.optionalKey(Schema.Array(Schema.String)),
+    MaxNumberOfMessages: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
     ),
-  ),
-});
-
-export type ListQueuesResult = {
-  readonly QueueUrls?: globalThis.ReadonlyArray<string>;
-  readonly NextToken?: string;
-};
-
-export const ListQueuesResult = Schema.Struct({
-  QueueUrls: Schema.optionalKey(Schema.Array(Schema.String)),
-  NextToken: Schema.optionalKey(Schema.String),
-});
-
-export type PurgeQueueRequest = { readonly QueueUrl: string };
-
-export const PurgeQueueRequest = Schema.Struct({ QueueUrl: Schema.String });
-
-export type PurgeQueueInProgress = { readonly message?: string };
-
-export const PurgeQueueInProgress = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type ReceiveMessageRequest = {
-  readonly QueueUrl: string;
-  readonly AttributeNames?: globalThis.ReadonlyArray<QueueAttributeName>;
-  readonly MessageSystemAttributeNames?: globalThis.ReadonlyArray<MessageSystemAttributeName>;
-  readonly MessageAttributeNames?: globalThis.ReadonlyArray<string>;
-  readonly MaxNumberOfMessages?: number;
-  readonly VisibilityTimeout?: number;
-  readonly WaitTimeSeconds?: number;
-  readonly ReceiveRequestAttemptId?: string;
-};
-
-export const ReceiveMessageRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  AttributeNames: Schema.optionalKey(Schema.Array(QueueAttributeName)),
-  MessageSystemAttributeNames: Schema.optionalKey(
-    Schema.Array(MessageSystemAttributeName),
-  ),
-  MessageAttributeNames: Schema.optionalKey(Schema.Array(Schema.String)),
-  MaxNumberOfMessages: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    VisibilityTimeout: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
     ),
-  ),
-  VisibilityTimeout: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+    WaitTimeSeconds: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
     ),
+    ReceiveRequestAttemptId: Schema.optionalKey(Schema.String),
+  }),
+);
+
+export type ReceiveMessageRequest = typeof ReceiveMessageRequest.Type;
+
+export const SendMessageBatchResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Successful: Schema.Array(SendMessageBatchResultEntry),
+    Failed: Schema.Array(BatchResultErrorEntry),
+  }),
+);
+
+export type SendMessageBatchResult = typeof SendMessageBatchResult.Type;
+
+export const MessageBodyAttributeMap = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(Schema.String, MessageAttributeValue).check(
+    Schema.isPropertyNames(Schema.String).annotate({
+      identifier: "MessageBodyAttributeMap",
+      expected: "an object with property names matching the schema",
+    }),
   ),
-  WaitTimeSeconds: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+);
+
+export type MessageBodyAttributeMap = typeof MessageBodyAttributeMap.Type;
+
+export const MessageBodySystemAttributeMap = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Record(Schema.String, MessageSystemAttributeValue).check(
+      Schema.isPropertyNames(Schema.Literal("AWSTraceHeader")).annotate({
+        identifier: "MessageBodySystemAttributeMap",
+        expected: "an object with property names matching the schema",
+      }),
     ),
-  ),
-  ReceiveRequestAttemptId: Schema.optionalKey(Schema.String),
-});
+);
 
-export type ReceiveMessageResult = {
-  readonly Messages?: globalThis.ReadonlyArray<Message>;
-};
+export type MessageBodySystemAttributeMap =
+  typeof MessageBodySystemAttributeMap.Type;
 
-export const ReceiveMessageResult = Schema.Struct({
-  Messages: Schema.optionalKey(Schema.Array(Message)),
-});
+export const Message = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    MessageId: Schema.optionalKey(Schema.String),
+    ReceiptHandle: Schema.optionalKey(Schema.String),
+    MD5OfBody: Schema.optionalKey(Schema.String),
+    Body: Schema.optionalKey(Schema.String),
+    Attributes: Schema.optionalKey(MessageSystemAttributeMap),
+    MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
+    MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
+  }).annotate({ identifier: "Message" }),
+);
 
-export type KmsAccessDenied = { readonly message?: string };
+export type Message = typeof Message.Type;
 
-export const KmsAccessDenied = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KmsDisabled = { readonly message?: string };
-
-export const KmsDisabled = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KmsInvalidKeyUsage = { readonly message?: string };
-
-export const KmsInvalidKeyUsage = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KmsInvalidState = { readonly message?: string };
-
-export const KmsInvalidState = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KmsNotFound = { readonly message?: string };
-
-export const KmsNotFound = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KmsThrottled = { readonly message?: string };
-
-export const KmsThrottled = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type KmsOptInRequired = { readonly message?: string };
-
-export const KmsOptInRequired = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type RemovePermissionRequest = {
-  readonly QueueUrl: string;
-  readonly Label: string;
-};
-
-export const RemovePermissionRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  Label: Schema.String,
-});
-
-export type SendMessageRequest = {
-  readonly QueueUrl: string;
-  readonly MessageBody: string;
-  readonly DelaySeconds?: number;
-  readonly MessageAttributes?: MessageBodyAttributeMap;
-  readonly MessageSystemAttributes?: MessageBodySystemAttributeMap;
-  readonly MessageDeduplicationId?: string;
-  readonly MessageGroupId?: string;
-};
-
-export const SendMessageRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  MessageBody: Schema.String,
-  DelaySeconds: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
+export const SendMessageRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    MessageBody: Schema.String,
+    DelaySeconds: Schema.optionalKey(
+      Schema.Number.annotate({ format: "int32" }).check(
+        Schema.isInt().annotate({ expected: "an integer" }),
+      ),
     ),
-  ),
-  MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
-  MessageSystemAttributes: Schema.optionalKey(MessageBodySystemAttributeMap),
-  MessageDeduplicationId: Schema.optionalKey(Schema.String),
-  MessageGroupId: Schema.optionalKey(Schema.String),
-});
+    MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
+    MessageSystemAttributes: Schema.optionalKey(MessageBodySystemAttributeMap),
+    MessageDeduplicationId: Schema.optionalKey(Schema.String),
+    MessageGroupId: Schema.optionalKey(Schema.String),
+  }),
+);
 
-export type SendMessageResult = {
-  readonly MD5OfMessageBody?: string;
-  readonly MD5OfMessageAttributes?: string;
-  readonly MD5OfMessageSystemAttributes?: string;
-  readonly MessageId?: string;
-  readonly SequenceNumber?: string;
-};
+export type SendMessageRequest = typeof SendMessageRequest.Type;
 
-export const SendMessageResult = Schema.Struct({
-  MD5OfMessageBody: Schema.optionalKey(Schema.String),
-  MD5OfMessageAttributes: Schema.optionalKey(Schema.String),
-  MD5OfMessageSystemAttributes: Schema.optionalKey(Schema.String),
-  MessageId: Schema.optionalKey(Schema.String),
-  SequenceNumber: Schema.optionalKey(Schema.String),
-});
+export const SendMessageBatchRequestEntry = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.Struct({
+      Id: Schema.String,
+      MessageBody: Schema.String,
+      DelaySeconds: Schema.optionalKey(
+        Schema.Number.annotate({ format: "int32" }).check(
+          Schema.isInt().annotate({ expected: "an integer" }),
+        ),
+      ),
+      MessageAttributes: Schema.optionalKey(MessageBodyAttributeMap),
+      MessageSystemAttributes: Schema.optionalKey(
+        MessageBodySystemAttributeMap,
+      ),
+      MessageDeduplicationId: Schema.optionalKey(Schema.String),
+      MessageGroupId: Schema.optionalKey(Schema.String),
+    }).annotate({ identifier: "SendMessageBatchRequestEntry" }),
+);
 
-export type InvalidMessageContents = { readonly message?: string };
+export type SendMessageBatchRequestEntry =
+  typeof SendMessageBatchRequestEntry.Type;
 
-export const InvalidMessageContents = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
+export const ReceiveMessageResult = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    Messages: Schema.optionalKey(Schema.Array(Message)),
+  }),
+);
 
-export type SendMessageBatchRequest = {
-  readonly QueueUrl: string;
-  readonly Entries: globalThis.ReadonlyArray<SendMessageBatchRequestEntry>;
-};
+export type ReceiveMessageResult = typeof ReceiveMessageResult.Type;
 
-export const SendMessageBatchRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  Entries: Schema.Array(SendMessageBatchRequestEntry),
-});
+export const SendMessageBatchRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Struct({
+    QueueUrl: Schema.String,
+    Entries: Schema.Array(SendMessageBatchRequestEntry),
+  }),
+);
 
-export type SendMessageBatchResult = {
-  readonly Successful: globalThis.ReadonlyArray<SendMessageBatchResultEntry>;
-  readonly Failed: globalThis.ReadonlyArray<BatchResultErrorEntry>;
-};
-
-export const SendMessageBatchResult = Schema.Struct({
-  Successful: Schema.Array(SendMessageBatchResultEntry),
-  Failed: Schema.Array(BatchResultErrorEntry),
-});
-
-export type BatchRequestTooLong = { readonly message?: string };
-
-export const BatchRequestTooLong = Schema.Struct({
-  message: Schema.optionalKey(Schema.String),
-});
-
-export type SetQueueAttributesRequest = {
-  readonly QueueUrl: string;
-  readonly Attributes: QueueAttributeMap;
-};
-
-export const SetQueueAttributesRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  Attributes: QueueAttributeMap,
-});
-
-export type StartMessageMoveTaskRequest = {
-  readonly SourceArn: string;
-  readonly DestinationArn?: string;
-  readonly MaxNumberOfMessagesPerSecond?: number;
-};
-
-export const StartMessageMoveTaskRequest = Schema.Struct({
-  SourceArn: Schema.String,
-  DestinationArn: Schema.optionalKey(Schema.String),
-  MaxNumberOfMessagesPerSecond: Schema.optionalKey(
-    Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
-  ),
-});
-
-export type StartMessageMoveTaskResult = { readonly TaskHandle?: string };
-
-export const StartMessageMoveTaskResult = Schema.Struct({
-  TaskHandle: Schema.optionalKey(Schema.String),
-});
-
-export type TagQueueRequest = {
-  readonly QueueUrl: string;
-  readonly Tags: TagMap;
-};
-
-export const TagQueueRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  Tags: TagMap,
-});
-
-export type UntagQueueRequest = {
-  readonly QueueUrl: string;
-  readonly TagKeys: globalThis.ReadonlyArray<string>;
-};
-
-export const UntagQueueRequest = Schema.Struct({
-  QueueUrl: Schema.String,
-  TagKeys: Schema.Array(Schema.String),
-});
+export type SendMessageBatchRequest = typeof SendMessageBatchRequest.Type;
