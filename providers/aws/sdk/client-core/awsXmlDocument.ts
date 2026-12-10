@@ -6,9 +6,9 @@ import * as Schema from "effect/Schema";
 import * as SchemaGetter from "effect/SchemaGetter";
 import * as SchemaIssue from "effect/SchemaIssue";
 import type { AwsErrorDocumentReader } from "./awsClientModel.js";
+import { readAwsXml } from "./awsXmlReader.js";
 
-export const xmlLocalName = (name: string) =>
-  name.substring(name.indexOf(":") + 1);
+export { xmlLocalName } from "./awsXmlReader.js";
 
 /**
  * Query and REST XML codecs need the original text to distinguish a string
@@ -23,8 +23,7 @@ export const xmlLocalName = (name: string) =>
 export const AwsXmlDocument = /* @__PURE__ */ Schema.String.pipe(
   Schema.decodeTo(Schema.Unknown, {
     decode: SchemaGetter.transformEffect((text, options) =>
-      Effect.promise(() => import("./awsXmlReader.js")).pipe(
-        Effect.flatMap(({ readAwsXml }) => readAwsXml(text)),
+      readAwsXml(text).pipe(
         Effect.mapError(
           () =>
             new SchemaIssue.InvalidValue(
