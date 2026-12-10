@@ -34,6 +34,7 @@ import {
   ResourceLifecycle,
   type ResourceUpdate,
 } from "nomoss/core/resource/resourceLifecycle";
+import { ResourceStabilization } from "nomoss/core/resource/resourceStabilization";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import { AWSCertificateRequestSchema } from "../../generated/resources/certificatemanager/certificate.js";
 import { AwsResourceTags } from "../resourceTags.js";
@@ -86,6 +87,7 @@ export class AcmCertificatePolicy extends Context.Service<AcmCertificatePolicy>(
       const model = yield* ResourceModel;
       const environment = yield* AwsEnvironment;
       const resourceLifecycle = yield* ResourceLifecycle;
+      const stabilization = yield* ResourceStabilization;
       const digest = yield* Digest.Digest;
       const tags = (yield* AwsResourceTags).forResource({
         declared: Schema.Array(Acm.Tag),
@@ -390,18 +392,35 @@ export class AcmCertificatePolicy extends Context.Service<AcmCertificatePolicy>(
         );
       });
 
+      /**
+       * ACM can still report an association after the dependent service confirms
+       * deletion. If it persists past the retry budget, the stack retains the
+       * certificate identity and reports the provider rejection.
+       * @see ../../../../refs/aws-api-models/models/acm/service/2015-12-08/acm-2015-12-08.json (DeleteCertificate, ResourceInUseException)
+       * @see ../../../../refs/effect/packages/effect/src/Effect.ts (retry)
+       */
       const destroy = lifecycle.remove(({ identity: { Id } }) =>
-        acm
-          .deleteCertificate({ CertificateArn: Id })
-          .pipe(Effect.catchIf(missing, () => Effect.void)),
+        acm.deleteCertificate({ CertificateArn: Id }).pipe(
+          Effect.retry(
+            stabilization.retrySchedule(
+              AwsServiceError.hasCode("ResourceInUseException"),
+              "2 minutes",
+            ),
+          ),
+          Effect.catchIf(missing, () => Effect.void),
+        ),
       );
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: lifecycle.observe,
-          Update: update,
-          Destroy: destroy,
-        }),
+
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: lifecycle.observe,
+            Update: update,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return { execute };

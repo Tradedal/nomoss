@@ -19,17 +19,21 @@ import {
   Layer,
   Match,
   Option,
-  Schedule,
   Schema,
   Stream,
 } from "effect";
 import { SecureRandom } from "effect/crypto";
+import {
+  ResourceStabilization,
+  resourceStabilizationLayer,
+} from "../src/core/resource/resourceStabilization.js";
 import { NomossTracingLive } from "../src/core/runtime/tracing.js";
 import { awsIntegrationConfigLayer } from "./support/awsResourceIntegrationFixture.js";
 
-const liveClientLayer = Layer.merge(
+const liveClientLayer = Layer.mergeAll(
   awsClientLayer.pipe(Layer.provideMerge(awsIntegrationConfigLayer)),
   SecureRandom.layerWebCrypto,
+  resourceStabilizationLayer,
 );
 
 class UnexpectedCallerIdentity extends Data.TaggedError(
@@ -41,10 +45,6 @@ class UnexpectedCallerIdentity extends Data.TaggedError(
   readonly observedArn: string | undefined;
 }> {}
 
-class TemporaryBucketStillPresent extends Data.TaggedError(
-  "TemporaryBucketStillPresent",
-)<{ readonly bucket: string }> {}
-
 /** Each check uses the generated client and the credentials configured for the integration run. */
 class AwsClientValidation extends Context.Service<AwsClientValidation>()(
   "nomoss/tests/awsServiceResources.integration.test/AwsClientValidation",
@@ -55,6 +55,7 @@ class AwsClientValidation extends Context.Service<AwsClientValidation>()(
       const s3 = yield* makeS3Client;
       const ssm = yield* makeSSMClient;
       const pipes = yield* makePipesClient;
+      const stabilization = yield* ResourceStabilization;
 
       /** A successful STS response must identify the principal selected for this run. */
       const checkCallerIdentity = Effect.fn(
@@ -192,27 +193,21 @@ class AwsClientValidation extends Context.Service<AwsClientValidation>()(
       /**
        * The confirmBucketDeletion operation waits for HeadBucket to report
        * HTTP 404. S3 can still return the bucket immediately after accepting
-       * deletion, so the check waits five seconds between retries.
+       * deletion. A denial or transport error leaves removal unconfirmed.
        *
-       * @see AWS SDK for JavaScript, waitUntilBucketNotExists.
+       * @see ../refs/aws-api-models/models/s3/service/2006-03-01/s3-2006-03-01.json (HeadBucket)
        */
       const confirmBucketDeletion = Effect.fn(
         "AwsClientValidation.confirmBucketDeletion",
       )((Bucket: string) =>
         s3.headBucket({ Bucket }).pipe(
-          Effect.flatMap(() =>
-            Effect.fail(new TemporaryBucketStillPresent({ bucket: Bucket })),
-          ),
+          Effect.asSome,
           Effect.catchIf(
             (failure) =>
               failure instanceof AwsServiceError && failure.statusCode === 404,
-            () => Effect.void,
+            () => Effect.succeedNone,
           ),
-          Effect.retry({
-            schedule: Schedule.spaced("5 seconds"),
-            times: 6,
-            while: (failure) => failure instanceof TemporaryBucketStillPresent,
-          }),
+          stabilization.waitForAbsence("30 seconds"),
         ),
       );
 
@@ -424,6 +419,7 @@ const waitForVisibilityTimeout = Effect.fn(
   "SqsIntegration.waitForVisibilityTimeout",
 )(function* (queueUrl: string, seconds: number) {
   const client = yield* makeSQSClient;
+  const stabilization = yield* ResourceStabilization;
 
   const observed: GetQueueAttributesResult = yield* client
     .getQueueAttributes({
@@ -431,12 +427,10 @@ const waitForVisibilityTimeout = Effect.fn(
       AttributeNames: ["QueueArn", "VisibilityTimeout"],
     })
     .pipe(
-      Effect.repeat({
-        while: (response) =>
-          response.Attributes?.VisibilityTimeout !== String(seconds),
-        schedule: Schedule.spaced("1 second"),
-      }),
-      Effect.timeout("75 seconds"),
+      stabilization.waitFor<GetQueueAttributesResult>(
+        ({ Attributes }) => Attributes?.VisibilityTimeout === String(seconds),
+        "75 seconds",
+      ),
     );
 
   return observed;
@@ -450,6 +444,7 @@ const waitForVisibilityTimeout = Effect.fn(
 const waitForQueueRemoval = Effect.fn("SqsIntegration.waitForQueueRemoval")(
   function* (queueUrl: string) {
     const client = yield* makeSQSClient;
+    const stabilization = yield* ResourceStabilization;
 
     const observed: Option.Option<GetQueueAttributesResult> = yield* client
       .getQueueAttributes({ QueueUrl: queueUrl, AttributeNames: ["QueueArn"] })
@@ -461,11 +456,10 @@ const waitForQueueRemoval = Effect.fn("SqsIntegration.waitForQueueRemoval")(
             Match.orElse(() => Effect.fail(failure)),
           ),
         ),
-        Effect.repeat({
-          while: Option.isSome,
-          schedule: Schedule.spaced("1 second"),
-        }),
-        Effect.timeout("75 seconds"),
+        stabilization.waitFor<Option.Option<GetQueueAttributesResult>>(
+          Option.isNone,
+          "75 seconds",
+        ),
       );
 
     return observed;

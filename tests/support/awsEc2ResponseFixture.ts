@@ -9,10 +9,17 @@ type Vpc = {
 type Subnet = Vpc & { readonly vpcId: string };
 type RouteTable = Pick<Subnet, "id" | "vpcId" | "active">;
 
+type LambdaInterface = {
+  readonly id: string;
+  readonly subnetId: string;
+  readonly groupId: string;
+};
+
 type Network = {
   readonly vpcs: ReadonlyArray<Vpc>;
   readonly subnets: ReadonlyArray<Subnet>;
   readonly routeTables: ReadonlyArray<RouteTable>;
+  readonly lambdaInterface?: LambdaInterface;
   readonly subnetConflict?: { readonly vpcId: string; readonly cidr: string };
 };
 
@@ -45,6 +52,9 @@ const subnetXml = ({ id, vpcId, cidr }: Subnet) =>
 
 const routeTableXml = ({ id, vpcId }: RouteTable) =>
   `<routeTableId>${id}</routeTableId><vpcId>${vpcId}</vpcId>`;
+
+const lambdaInterfaceXml = ({ id, subnetId, groupId }: LambdaInterface) =>
+  `<item><networkInterfaceId>${id}</networkInterfaceId><subnetId>${subnetId}</subnetId><interfaceType>lambda</interfaceType><status>in-use</status><groupSet><item><groupId>${groupId}</groupId></item></groupSet></item>`;
 
 const ec2Id = (kind: "vpc" | "subnet" | "rtb", index: number) =>
   `${kind}-${(index + 1).toString(16).padStart(17, "0")}`;
@@ -106,6 +116,29 @@ const respond = (
   const unexpected = [undefined, network] as const;
 
   return Match.value(query).pipe(
+    Match.when(
+      { valid: true, action: "DescribeNetworkInterfaces" },
+      ({ action }) => {
+        const eni = Option.fromUndefinedOr(network.lambdaInterface).pipe(
+          Option.filter(
+            ({ id, subnetId }) =>
+              (form.get("Filter.1.Name") === "network-interface-id" &&
+                form.get("Filter.1.Value.1") === id) ||
+              (form.get("Filter.1.Name") === "interface-type" &&
+                form.get("Filter.1.Value.1") === "lambda" &&
+                form.get("Filter.2.Name") === "subnet-id" &&
+                form.get("Filter.2.Value.1") === subnetId),
+          ),
+          Option.map(lambdaInterfaceXml),
+          Option.getOrElse(() => ""),
+        );
+
+        return [
+          response(action, `<networkInterfaceSet>${eni}</networkInterfaceSet>`),
+          network,
+        ] as const;
+      },
+    ),
     Match.when({ valid: true, action: "CreateRouteTable" }, ({ action }) =>
       Option.fromNullOr(form.get("VpcId")).pipe(
         Option.filter(() => matchesFields(form, "VpcId", "ClientToken")),
@@ -303,18 +336,37 @@ const respond = (
         Option.match({
           onNone: () => unexpected,
           onSome: ({ id }) =>
-            [
-              response(action, "<return>true</return>"),
-              {
-                ...network,
-                subnets: network.subnets.map((subnet) =>
-                  Match.value(subnet.id === id).pipe(
-                    Match.when(true, () => ({ ...subnet, active: false })),
-                    Match.orElse(() => subnet),
-                  ),
-                ),
-              },
-            ] as const,
+            Match.value(network.lambdaInterface?.subnetId === id).pipe(
+              Match.when(
+                true,
+                () =>
+                  [
+                    rejection(
+                      "DependencyViolation",
+                      "A Lambda interface still uses the subnet.",
+                    ),
+                    network,
+                  ] as const,
+              ),
+              Match.orElse(
+                () =>
+                  [
+                    response(action, "<return>true</return>"),
+                    {
+                      ...network,
+                      subnets: network.subnets.map((subnet) =>
+                        Match.value(subnet.id === id).pipe(
+                          Match.when(true, () => ({
+                            ...subnet,
+                            active: false,
+                          })),
+                          Match.orElse(() => subnet),
+                        ),
+                      ),
+                    },
+                  ] as const,
+              ),
+            ),
         }),
       ),
     ),
@@ -443,8 +495,11 @@ export const makeAwsEc2ResponseFixture = Effect.gen(function* () {
   const rejectSubnetCidr = (vpcId: string, cidr: string) =>
     Ref.update(network, Struct.assign({ subnetConflict: { vpcId, cidr } }));
 
+  const setLambdaInterface = (lambdaInterface: LambdaInterface | undefined) =>
+    Ref.update(network, Struct.assign({ lambdaInterface }));
+
   const request = (form: URLSearchParams) =>
     Ref.modify(network, (current) => respond(form, current));
 
-  return { rejectSubnetCidr, request };
+  return { rejectSubnetCidr, setLambdaInterface, request };
 });

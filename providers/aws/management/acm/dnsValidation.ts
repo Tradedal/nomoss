@@ -12,11 +12,9 @@ import {
   Schema,
   String as Str,
 } from "effect";
-import { ResourceStabilization } from "nomoss/core/resource/resourceStabilization";
 import {
   absoluteDnsName,
   bareRoute53Id,
-  changeId,
   hostedZoneId,
   Route53Changes,
 } from "../route53/changes.js";
@@ -42,8 +40,7 @@ export class AcmDnsValidation extends Context.Service<AcmDnsValidation>()(
   {
     make: Effect.gen(function* () {
       const route53 = yield* makeRoute53Client;
-      const { waitForSync } = yield* Route53Changes;
-      const stabilization = yield* ResourceStabilization;
+      const { submit, waitForSync } = yield* Route53Changes;
       const decodeZone = Schema.decodeEffect(hostedZoneId);
       const bareZone = bareRoute53Id("/hostedzone/");
 
@@ -115,35 +112,26 @@ export class AcmDnsValidation extends Context.Service<AcmDnsValidation>()(
           ),
         );
 
-        yield* route53
-          .changeResourceRecordSets({
-            HostedZoneId,
-            ChangeBatch: { Changes: [{ Action: "CREATE", ResourceRecordSet }] },
-          })
-          .pipe(
-            Effect.retry({
-              while: AwsServiceError.hasCode("PriorRequestNotComplete"),
-              schedule: stabilization.retrySchedule("2 minutes"),
-            }),
-            Effect.flatMap(({ ChangeInfo }) =>
-              Schema.decodeEffect(changeId)(ChangeInfo.Id),
-            ),
-            Effect.flatMap(waitForSync),
-            Effect.catchIf(
-              AwsServiceError.hasCode("InvalidChangeBatch"),
-              (rejected) =>
-                find().pipe(
-                  Effect.flatMap((record) =>
-                    Effect.fail(rejected).pipe(
-                      Effect.when(
-                        Effect.succeed(!Option.exists(record, matches)),
-                      ),
+        yield* submit({
+          HostedZoneId,
+          ChangeBatch: { Changes: [{ Action: "CREATE", ResourceRecordSet }] },
+        }).pipe(
+          Effect.flatMap(waitForSync),
+          Effect.catchIf(
+            AwsServiceError.hasCode("InvalidChangeBatch"),
+            (rejected) =>
+              find().pipe(
+                Effect.flatMap((record) =>
+                  Effect.fail(rejected).pipe(
+                    Effect.when(
+                      Effect.succeed(!Option.exists(record, matches)),
                     ),
                   ),
                 ),
-            ),
-            Effect.when(Effect.succeed(Option.isNone(existing))),
-          );
+              ),
+          ),
+          Effect.when(Effect.succeed(Option.isNone(existing))),
+        );
       });
 
       return { publish };

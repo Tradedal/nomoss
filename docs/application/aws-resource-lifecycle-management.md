@@ -38,4 +38,18 @@ Before a change, the resource policy establishes the provider identity and defin
 
 A resource policy selects the native AWS operations for its lifecycle. The operation contract defines how Nomoss interprets requests and responses. The lifecycle defines how long to wait for confirmation and which failures permit a retry or require recovery. The CLI presents the resulting plan and progress. [CLI contract](cli-workflow.md)
 
+Nomoss checks resource status immediately after a change. While the provider reports that the change is pending, the shared policy doubles the delay between checks from a base of one second up to ten seconds. It adds random variation to spread requests from concurrent operations. Each resource sets the deadline for confirmation.
+
+Some AWS rejections report that a prerequisite is still pending, such as Route 53 processing another change in the same zone. The resource policy selects the rejection it can retry. The shared retry schedule starts at 200 milliseconds, doubles up to a base of five seconds, and varies each delay. When the next retry would exceed the operation's retry budget, Nomoss returns the AWS rejection.
+
 Saved Cloud Control records remain readable for inspection. Stack commands reject those records because their identifiers were issued for a different API and cannot be used to change or remove native AWS resources.
+
+## Lambda VPC teardown
+
+Functions and published versions that use the same subnet and security groups can share a Lambda network interface. Nomoss lists those versions before deleting a function. When the function is the last user of an interface, Nomoss saves the interface ID and waits up to 45 minutes for EC2 to stop reporting it. The stack keeps the function's removal open during the wait, which keeps its execution role and network dependencies available. A retry resumes the wait from saved state even after Lambda has removed the function.
+
+The credentials running the stack need `lambda:ListFunctions` to check for other users and `ec2:DescribeNetworkInterfaces` to confirm that AWS released the interface. The function's own execution role needs the EC2 permissions Lambda uses to release it. See [Lambda VPC documentation](https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html#configuration-vpc-enis).
+
+## ACM validation records
+
+Certificate destroy retains the DNS validation CNAME. ACM can reuse the record for replacement certificates and can depend on it to renew a surviving certificate. A certificate declaration may also have reused a record that existed before apply. Remove a validation CNAME separately after verifying its DNS ownership and checking that no surviving certificate uses it. A separately declared Route 53 record follows its own lifecycle and ownership rules.

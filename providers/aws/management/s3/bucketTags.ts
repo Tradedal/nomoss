@@ -42,6 +42,10 @@ export class S3BucketTags extends Context.Service<S3BucketTags>()(
       const s3 = yield* makeS3Client;
       const control = yield* makeS3ControlClient;
       const stabilization = yield* ResourceStabilization;
+      const bucketVisibilitySchedule = stabilization.retrySchedule(
+        errorCode("NoSuchResource"),
+        "10 seconds",
+      );
       const tags = yield* AwsResourceTags;
 
       const bucketTags = tags.forResource({
@@ -75,10 +79,7 @@ export class S3BucketTags extends Context.Service<S3BucketTags>()(
       const readControlTags = Effect.fn("S3BucketTags.readControlTags")(
         (target: S3Control.ListTagsForResourceRequest) =>
           control.listTagsForResource(target).pipe(
-            Effect.retry({
-              schedule: stabilization.retrySchedule("10 seconds"),
-              while: errorCode("NoSuchResource"),
-            }),
+            Effect.retry(bucketVisibilitySchedule),
             Effect.map(({ Tags }) => Tags ?? []),
           ),
       );

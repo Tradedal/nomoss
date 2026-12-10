@@ -385,13 +385,16 @@ export class CloudFrontDistributionPolicy extends Context.Service<CloudFrontDist
         }).pipe(Effect.catchIf(missing, () => Effect.void)),
       );
 
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: lifecycle.observe,
-          Update: update,
-          Destroy: destroy,
-        }),
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: lifecycle.observe,
+            Update: update,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return {

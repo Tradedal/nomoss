@@ -95,6 +95,10 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
       const model = yield* ResourceModel;
       const resourceLifecycle = yield* ResourceLifecycle;
       const stabilization = yield* ResourceStabilization;
+      const zoneThrottlingSchedule = stabilization.retrySchedule(
+        throttled,
+        "2 minutes",
+      );
       const environment = yield* AwsEnvironment;
       const { waitForSync } = yield* Route53Changes;
       const digest = yield* Digest.Digest;
@@ -492,10 +496,7 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
               // Retrying an AWS throttling rejection keeps the same
               // CallerReference so Route 53 cannot create a second zone.
               // See refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (CreateHostedZoneRequest.CallerReference).
-              Effect.retry({
-                while: throttled,
-                schedule: stabilization.retrySchedule("2 minutes"),
-              }),
+              Effect.retry(zoneThrottlingSchedule),
               Effect.flatMap(({ HostedZone, DelegationSet, ChangeInfo }) =>
                 Schema.decodeUnknownEffect(observation)({
                   Id: bareZone(HostedZone.Id),
@@ -578,13 +579,16 @@ export class HostedZonePolicy extends Context.Service<HostedZonePolicy>()(
         ),
       );
 
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: read,
-          Update: update,
-          Destroy: destroy,
-        }),
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: read,
+            Update: update,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return {

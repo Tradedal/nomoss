@@ -4,10 +4,11 @@ import { eventBridgeRuleWithLambdaTargets } from "@nomoss/aws/events/targets";
 import { makeLambdaClient } from "@nomoss/aws/lambda";
 import { AwsArn, AwsServiceError } from "@nomoss/aws/model";
 import { makeS3Client } from "@nomoss/aws/s3";
-import { Effect, Match, Schedule, Schema, Stream } from "effect";
+import { Effect, Match, Schema, Stream } from "effect";
 import { AWSRole } from "../../../../providers/aws/generated/resources/iam/role.js";
 import { AWSFunction } from "../../../../providers/aws/generated/resources/lambda/function.js";
 import { AWSBucket } from "../../../../providers/aws/generated/resources/s3/bucket.js";
+import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
 import {
   awsIntegrationStackLayer,
   openAwsIntegrationStack,
@@ -143,6 +144,11 @@ it.live(
       const s3 = yield* makeS3Client;
       const events = yield* makeEventBridgeClient;
       const lambda = yield* makeLambdaClient;
+      const stabilization = yield* ResourceStabilization;
+      const reportRequestSchedule = stabilization.retrySchedule(
+        AwsServiceError.hasCode("NoSuchKey"),
+        "80 seconds",
+      );
 
       const declare = (edition: ReportEdition) =>
         stack.Stack(name, declareReportWriter(name, reportsArn, edition));
@@ -158,33 +164,28 @@ it.live(
         ).pipe(Effect.orDie),
       );
 
-      const getReport = Effect.fnUntraced(
-        function* (edition: "draft" | "final") {
-          const response = yield* events.putEvents({
-            Entries: [{ Source: name, DetailType: eventName, Detail: "{}" }],
-          });
+      const getReport = Effect.fnUntraced(function* (
+        edition: "draft" | "final",
+      ) {
+        const response = yield* events.putEvents({
+          Entries: [{ Source: name, DetailType: eventName, Detail: "{}" }],
+        });
 
-          assert.deepEqual(
-            response.FailedEntryCount,
-            0,
-            "EventBridge accepted the report request",
-          );
+        assert.deepEqual(
+          response.FailedEntryCount,
+          0,
+          "EventBridge accepted the report request",
+        );
 
-          const { Body } = yield* s3.getObject({
-            Bucket,
-            Key: reportKey(edition),
-          });
+        const { Body } = yield* s3.getObject({
+          Bucket,
+          Key: reportKey(edition),
+        });
 
-          const body = yield* Body.pipe(Stream.decodeText(), Stream.runCollect);
+        const body = yield* Body.pipe(Stream.decodeText(), Stream.runCollect);
 
-          return yield* Schema.decodeEffect(reportSchema)(body.join(""));
-        },
-        Effect.retry({
-          schedule: Schedule.spaced("4 seconds"),
-          times: 20,
-          while: AwsServiceError.hasCode("NoSuchKey"),
-        }),
-      );
+        return yield* Schema.decodeEffect(reportSchema)(body.join(""));
+      }, Effect.retry(reportRequestSchedule));
 
       assert.deepEqual(yield* getReport("draft"), { edition: "draft" });
 

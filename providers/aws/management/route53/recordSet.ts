@@ -27,7 +27,6 @@ import {
   ResourceLifecycle,
   type ResourceUpdate,
 } from "nomoss/core/resource/resourceLifecycle";
-import { ResourceStabilization } from "nomoss/core/resource/resourceStabilization";
 import { AwsEnvironment } from "../../awsEnvironment.js";
 import { AWSRecordSetRequestSchema } from "../../generated/resources/route53/recordset.js";
 import {
@@ -79,7 +78,6 @@ const observation = identity.pipe(
 );
 
 const missingZone = AwsServiceError.hasCode("NoSuchHostedZone");
-const pendingChange = AwsServiceError.hasCode("PriorRequestNotComplete");
 const bareZone = bareRoute53Id("/hostedzone/");
 
 /**
@@ -97,8 +95,8 @@ export class RecordSetPolicy extends Context.Service<RecordSetPolicy>()(
       const model = yield* ResourceModel;
       const environment = yield* AwsEnvironment;
       const resourceLifecycle = yield* ResourceLifecycle;
-      const stabilization = yield* ResourceStabilization;
-      const { waitForSync } = yield* Route53Changes;
+      const changes = yield* Route53Changes;
+      const { waitForSync } = changes;
       const decodeRecordKey = Schema.decodeEffect(recordKey);
 
       const lookup = Effect.fn("RecordSet.lookup")(function* ({
@@ -245,19 +243,10 @@ export class RecordSetPolicy extends Context.Service<RecordSetPolicy>()(
           }),
         );
 
-        const { ChangeInfo } = yield* route53
-          .changeResourceRecordSets({
-            HostedZoneId,
-            ChangeBatch: Struct.assign(comment, { Changes }),
-          })
-          .pipe(
-            Effect.retry({
-              while: pendingChange,
-              schedule: stabilization.retrySchedule("2 minutes"),
-            }),
-          );
-
-        return yield* Schema.decodeEffect(changeId)(ChangeInfo.Id);
+        return yield* changes.submit({
+          HostedZoneId,
+          ChangeBatch: Struct.assign(comment, { Changes }),
+        });
       });
 
       const encodeAddress = (
@@ -564,13 +553,16 @@ export class RecordSetPolicy extends Context.Service<RecordSetPolicy>()(
         }).pipe(Effect.catchIf(missingZone, () => Effect.void)),
       );
 
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: read,
-          Update: update,
-          Destroy: destroy,
-        }),
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: read,
+            Update: update,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return {
