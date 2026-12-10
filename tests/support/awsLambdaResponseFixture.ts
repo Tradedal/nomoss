@@ -1,5 +1,6 @@
 import * as Lambda from "@nomoss/aws/lambda/schemas";
 import {
+  Array as Arr,
   Boolean as Bool,
   Effect,
   HashMap,
@@ -9,6 +10,7 @@ import {
   Record,
   Ref,
   Schema,
+  Struct,
 } from "effect";
 import { Digest } from "effect/crypto";
 import { Base64 } from "effect/encoding";
@@ -21,6 +23,14 @@ const lambdaFailure = (code: string, status: number, Message: string) =>
 
 const notFound = () =>
   lambdaFailure("ResourceNotFoundException", 404, "Function not found");
+
+type LambdaReadiness = Pick<
+  Lambda.GetFunctionConfigurationResponseContent,
+  | "State"
+  | "StateReasonCode"
+  | "LastUpdateStatus"
+  | "LastUpdateStatusReasonCode"
+>;
 
 /**
  * The makeAwsLambdaResponseFixture operation lets a stack exercise a code
@@ -39,6 +49,15 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     HashMap.empty<string, Readonly<Record<string, string>>>(),
   );
   const tagWriteConflicts = yield* Ref.make(HashSet.empty<string>());
+  const createFailures = yield* Ref.make(
+    HashMap.empty<
+      string,
+      { readonly message: string; readonly persistent: boolean }
+    >(),
+  );
+  const readinessReads = yield* Ref.make(
+    HashMap.empty<string, ReadonlyArray<LambdaReadiness>>(),
+  );
 
   const digest = yield* Digest.Digest;
 
@@ -51,6 +70,14 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
    */
   const rejectNextTagWrite = (arn: string) =>
     Ref.update(tagWriteConflicts, HashSet.add(arn));
+
+  const rejectCreate = (name: string, message: string, persistent = false) =>
+    Ref.update(createFailures, HashMap.set(name, { message, persistent }));
+
+  const setReadinessReads = (
+    arn: string,
+    reads: ReadonlyArray<LambdaReadiness>,
+  ) => Ref.update(readinessReads, HashMap.set(arn, reads));
 
   /** The setConfiguration fixture method makes the next read return the supplied identity or report that the function has gone. */
   const setConfiguration = (
@@ -82,11 +109,9 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
       new TextDecoder().decode(body),
     ).pipe(Effect.orDie);
 
-  const create = Effect.fn("AwsLambdaResponseFixture.create")(function* (
-    body: Uint8Array,
-  ) {
-    const request = yield* decodeBody(Lambda.CreateFunctionRequest, body);
-
+  const createConfiguration = Effect.fn(
+    "AwsLambdaResponseFixture.createConfiguration",
+  )(function* (request: Lambda.CreateFunctionRequest) {
     const Arn = `arn:aws:lambda:${region}:${account}:function:${request.FunctionName}`;
     const CodeSha256 = yield* archiveHash(request.Code.ZipFile);
 
@@ -97,7 +122,9 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
       State: "Active",
       LastUpdateStatus: "Successful",
       RevisionId: "initial",
+      VpcConfig: request.VpcConfig,
       Environment: request.Environment,
+      SnapStart: request.SnapStart,
     };
 
     yield* setConfiguration(Arn, configuration);
@@ -107,10 +134,63 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     return Response.json(configuration, { status: 201 });
   });
 
+  const create = Effect.fn("AwsLambdaResponseFixture.create")(function* (
+    body: Uint8Array,
+  ) {
+    const request = yield* decodeBody(Lambda.CreateFunctionRequest, body);
+    const rejection = yield* Ref.modify(createFailures, (failures) => {
+      const pending = HashMap.get(failures, request.FunctionName);
+      const remaining = Bool.match(
+        Option.exists(pending, ({ persistent }) => persistent),
+        {
+          onTrue: () => failures,
+          onFalse: () => HashMap.remove(failures, request.FunctionName),
+        },
+      );
+
+      return [pending, remaining] as const;
+    });
+
+    return yield* Option.match(rejection, {
+      onNone: () => createConfiguration(request),
+      onSome: ({ message }) =>
+        Effect.succeed(
+          Response.json(
+            { Type: null, message },
+            {
+              status: 400,
+              headers: { "x-amzn-errortype": "InvalidParameterValueException" },
+            },
+          ),
+        ),
+    });
+  });
+
+  const readWithProviderState = (
+    arn: string,
+    configuration: Lambda.GetFunctionConfigurationResponseContent,
+  ) =>
+    Ref.modify(readinessReads, (reads) => {
+      const pending = Option.getOrElse(HashMap.get(reads, arn), () => []);
+      const remaining = Arr.drop(pending, 1);
+
+      return [
+        pending[0],
+        Bool.match(Arr.isReadonlyArrayNonEmpty(remaining), {
+          onTrue: () => HashMap.set(reads, arn, remaining),
+          onFalse: () => HashMap.remove(reads, arn),
+        }),
+      ] as const;
+    }).pipe(
+      Effect.map((override) =>
+        Response.json(Struct.assign(configuration, override ?? {})),
+      ),
+    );
+
   const read = (arn: string) =>
     Ref.modify(configurations, (current) =>
       Option.match(HashMap.get(current, arn), {
-        onNone: () => [notFound(), current] as const,
+        onNone: () => [Option.none(), current] as const,
         onSome: (prior) => {
           const configuration = Match.value(prior.LastUpdateStatus).pipe(
             Match.when("InProgress", () => ({
@@ -121,11 +201,18 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
           );
 
           return [
-            Response.json(configuration),
+            Option.some(configuration),
             HashMap.set(current, arn, configuration),
           ] as const;
         },
       }),
+    ).pipe(
+      Effect.flatMap(
+        Option.match({
+          onNone: () => Effect.sync(notFound),
+          onSome: (configuration) => readWithProviderState(arn, configuration),
+        }),
+      ),
     );
 
   const updateConfiguration = Effect.fn(
@@ -305,6 +392,15 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     },
   );
 
+  const listFunctions = () =>
+    Ref.get(configurations).pipe(
+      Effect.map((functions) =>
+        Response.json({
+          Functions: Arr.fromIterable(HashMap.values(functions)),
+        }),
+      ),
+    );
+
   /** The respond fixture method handles Lambda requests against the fixture's provider state. */
   const respond = Effect.fn("AwsLambdaResponseFixture.respond")(
     (request: HttpClientRequest.HttpClientRequest, url: URL) => {
@@ -315,10 +411,20 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
       return Match.value({
         date,
         collection,
+        identity,
         operation,
         method: request.method,
         body: request.body,
       }).pipe(
+        Match.when(
+          {
+            date: "2015-03-31",
+            collection: "functions",
+            identity: "",
+            method: "GET",
+          },
+          listFunctions,
+        ),
         Match.when(
           {
             date: "2015-03-31",
@@ -381,5 +487,11 @@ export const makeAwsLambdaResponseFixture = Effect.fn(
     },
   );
 
-  return { setConfiguration, rejectNextTagWrite, respond };
+  return {
+    setConfiguration,
+    setReadinessReads,
+    rejectCreate,
+    rejectNextTagWrite,
+    respond,
+  };
 });

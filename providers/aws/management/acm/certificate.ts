@@ -401,20 +401,26 @@ export class AcmCertificatePolicy extends Context.Service<AcmCertificatePolicy>(
        */
       const destroy = lifecycle.remove(({ identity: { Id } }) =>
         acm.deleteCertificate({ CertificateArn: Id }).pipe(
-          Effect.retry({
-            while: AwsServiceError.hasCode("ResourceInUseException"),
-            schedule: stabilization.retrySchedule("2 minutes"),
-          }),
+          Effect.retry(
+            stabilization.retrySchedule(
+              AwsServiceError.hasCode("ResourceInUseException"),
+              "2 minutes",
+            ),
+          ),
           Effect.catchIf(missing, () => Effect.void),
         ),
       );
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: lifecycle.observe,
-          Update: update,
-          Destroy: destroy,
-        }),
+
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: lifecycle.observe,
+            Update: update,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return { execute };

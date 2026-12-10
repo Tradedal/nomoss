@@ -288,13 +288,16 @@ export class SqsQueueInlinePolicy extends Context.Service<SqsQueueInlinePolicy>(
         }),
       );
 
-      const { execute } = ResourceLifecycle.execute(
-        ResourceLifecycle.commands({
-          Create: create,
-          Read: read,
-          Update: update,
-          Destroy: destroy,
-        }),
+      const execute = Effect.fn("ResourceLifecycle.execute")(
+        ResourceLifecycle.commandAction,
+        Effect.flatMap(
+          ResourceLifecycle.commands({
+            Create: create,
+            Read: read,
+            Update: update,
+            Destroy: destroy,
+          }),
+        ),
       );
 
       return { create, read, update, destroy, execute };

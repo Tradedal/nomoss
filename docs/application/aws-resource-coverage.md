@@ -2,15 +2,18 @@
 
 ## Resources a stack can manage
 
-The [management registry](../../providers/aws/generated/managementRegistry.ts) lists the types that a Nomoss stack can create, read, update, and remove through AWS service APIs. The table uses the resource names from the generated TypeScript declarations.
+The [management registry](../../providers/aws/generated/managementRegistry.ts) lists the resource types with native AWS policies. The table uses the resource names from the generated TypeScript declarations.
 
 | AWS service | Resources |
 | --- | --- |
+| API Gateway V2 | Api, ApiMapping, Authorizer, DomainName, Integration, Route, Stage |
 | Certificate Manager (ACM) | Certificate |
 | CloudFront | Distribution, OriginAccessControl |
 | CloudWatch | Alarm |
 | CloudWatch Logs | LogGroup |
-| EC2 | InternetGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCGatewayAttachment |
+| Cognito | UserPool, UserPoolClient, UserPoolDomain |
+| DynamoDB | Table |
+| EC2 | InternetGateway, Route, RouteTable, Subnet, SubnetRouteTableAssociation, VPC, VPCEndpoint, VPCGatewayAttachment |
 | EventBridge | Rule |
 | IAM | Role |
 | Lambda | EventInvokeConfig, Function, Permission |
@@ -34,7 +37,7 @@ Import a [generated resource declaration](../../providers/aws/generated/resource
 
 ## API Gateway V2
 
-The [generated declarations](../../providers/aws/generated/resources/apigatewayv2/) cover API, integration, route, stage, and other gateway settings. The [management tracker](../../attempts/dev-attempts_aws-resource-management-repair.md#expand-aws-resource-coverage) tracks the native policies needed to deploy the HTTP workload.
+The [Items API example](../../examples/items-api/README.md) declares an HTTP API, a Cognito JWT authorizer, one Lambda integration per route, and a stage that publishes the routes automatically. The custom domain maps to that stage.
 
 ## Lambda
 
@@ -73,6 +76,8 @@ The [VPC policy](../../providers/aws/management/ec2/vpc.ts) creates a VPC, waits
 Pass the VPC declaration as `VpcId` on an [AWSSubnet declaration](../../providers/aws/generated/resources/ec2/subnet.ts) to create the subnet in that VPC. The stack resolves the VPC ID during apply and removes the subnet before it removes the VPC. The [live network cases](../../tests/aws/native/ec2/vpc.integration.test.ts) verify that changing public IP assignment keeps the subnet ID and that a VPC replacement moves the declared subnet before the old VPC is removed. If EC2 rejects an overlapping subnet range, the applied subnet stays available while the application submits a corrected range.
 
 Declare a [route table](../../providers/aws/generated/resources/ec2/routetable.ts) and pass it with the subnet to a [subnet route table association](../../providers/aws/generated/resources/ec2/subnetroutetableassociation.ts). The [live routing case](../../tests/aws/native/ec2/routeTable.integration.test.ts) verifies that changing the selected table creates a new association for the same subnet. Between removal and creation, AWS uses the VPC's main table. The [VPC coverage tracker](../../attempts/dev-attempts_aws-vpc-coverage.md) maps the remaining configurations in the CDK VPC guide to native work.
+
+Pass the isolated subnet's route table to an [EC2 gateway declaration](../../providers/aws/generated/resources/ec2/vpcendpoint.ts) for DynamoDB. Nomoss confirms that EC2 has associated the declared route table with the gateway.
 
 Declare an [internet gateway](../../providers/aws/generated/resources/ec2/internetgateway.ts) to manage the gateway independently of a VPC. The [live gateway case](../../tests/aws/native/ec2/internetGateway.integration.test.ts) verifies that a stack can remove its own tag while preserving the gateway ID and tags set outside the stack. Teardown removes the gateway by its saved ID.
 

@@ -4,6 +4,7 @@ import { AwsAccountId } from "@nomoss/aws/model";
 import { makeRoute53Client } from "@nomoss/aws/route-53";
 import type {
   ChangeAction,
+  GetChangeResponse,
   ResourceRecordSet,
 } from "@nomoss/aws/route-53/schemas";
 import { makeSTSClient } from "@nomoss/aws/sts";
@@ -15,15 +16,19 @@ import {
   Layer,
   Option,
   Predicate,
-  Schedule,
   String as Str,
 } from "effect";
 import { SecureRandom } from "effect/crypto";
+import {
+  ResourceStabilization,
+  resourceStabilizationLayer,
+} from "../../src/core/resource/resourceStabilization.js";
 import { awsIntegrationConfigLayer } from "../support/awsResourceIntegrationFixture.js";
 
-const liveClientLayer = Layer.merge(
+const liveClientLayer = Layer.mergeAll(
   awsClientLayer.pipe(Layer.provide(awsIntegrationConfigLayer)),
   SecureRandom.layerWebCrypto,
+  resourceStabilizationLayer,
 );
 
 const hostedZoneId = Str.replace("/hostedzone/", "");
@@ -36,6 +41,7 @@ it.live(
       const client = yield* makeRoute53Client;
       const sts = yield* makeSTSClient;
       const random = yield* SecureRandom.SecureRandom;
+      const stabilization = yield* ResourceStabilization;
 
       const expectedAccount = yield* Config.schema(
         AwsAccountId,
@@ -93,11 +99,10 @@ it.live(
        */
       const awaitChange = (id: string) =>
         client.getChange({ Id: changeId(id) }).pipe(
-          Effect.repeat({
-            while: ({ ChangeInfo }) => ChangeInfo.Status === "PENDING",
-            schedule: Schedule.spaced("2 seconds"),
-          }),
-          Effect.timeout("90 seconds"),
+          stabilization.waitFor<GetChangeResponse>(
+            ({ ChangeInfo }) => ChangeInfo.Status === "INSYNC",
+            "90 seconds",
+          ),
           Effect.asVoid,
         );
 

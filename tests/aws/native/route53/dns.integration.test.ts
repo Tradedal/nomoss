@@ -4,6 +4,7 @@ import { AwsAccountId, AwsServiceError } from "@nomoss/aws/model";
 import { makeRoute53Client } from "@nomoss/aws/route-53";
 import type {
   Change,
+  GetChangeResponse,
   ResourceRecordSet,
   RRType,
 } from "@nomoss/aws/route-53/schemas";
@@ -18,7 +19,6 @@ import {
   Option,
   pipe,
   Record,
-  Schedule,
   String as Str,
   Struct,
 } from "effect";
@@ -30,6 +30,7 @@ import {
 } from "../../../../providers/aws/generated/resources/route53/hostedzone.js";
 import { AWSRecordSet } from "../../../../providers/aws/generated/resources/route53/recordset.js";
 import { awsNativeStackLayer } from "../../../../providers/aws/runtime.js";
+import { ResourceStabilization } from "../../../../src/core/resource/resourceStabilization.js";
 import {
   ResourceStackOperations,
   resourceStackOperationsLayer,
@@ -75,15 +76,17 @@ const waitForChange = Effect.fn("Route53Integration.waitForChange")(function* (
   changeId: string,
 ) {
   const route53 = yield* makeRoute53Client;
+  const stabilization = yield* ResourceStabilization;
   const Id = Str.replace("/change/", "")(changeId);
 
-  yield* route53.getChange({ Id }).pipe(
-    Effect.repeat({
-      until: ({ ChangeInfo }) => ChangeInfo.Status === "INSYNC",
-      schedule: Schedule.spaced("1 second"),
-    }),
-    Effect.timeout("2 minutes"),
-  );
+  yield* route53
+    .getChange({ Id })
+    .pipe(
+      stabilization.waitFor<GetChangeResponse>(
+        ({ ChangeInfo }) => ChangeInfo.Status === "INSYNC",
+        "2 minutes",
+      ),
+    );
 });
 
 const retainedRecords = (
@@ -685,15 +688,7 @@ it.live(
             ChangeBatch: { Changes: [{ Action, ResourceRecordSet }] },
           });
 
-          yield* route53
-            .getChange({ Id: Str.replace("/change/", "")(ChangeInfo.Id) })
-            .pipe(
-              Effect.repeat({
-                while: ({ ChangeInfo }) => ChangeInfo.Status === "PENDING",
-                schedule: Schedule.spaced("1 second"),
-              }),
-              Effect.timeout("2 minutes"),
-            );
+          yield* waitForChange(ChangeInfo.Id);
         },
       );
 

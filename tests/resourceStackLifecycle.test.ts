@@ -259,16 +259,17 @@ const deleteSavedWebhook = Effect.fnUntraced(function* (stackName: string) {
 });
 
 const keychainHandle = (value: Option.Option<string>) => {
+  const code = ChildProcessSpawner.ExitCode(
+    Option.match(value, { onNone: () => 1, onSome: () => 0 }),
+  );
   const stdout = Stream.encodeText(
     Stream.make(Option.getOrElse(value, () => "")),
   );
+
   return ChildProcessSpawner.makeHandle({
     pid: ChildProcessSpawner.ProcessId(1),
-    exitCode: Effect.succeed(
-      ChildProcessSpawner.ExitCode(
-        Option.match(value, { onNone: () => 1, onSome: () => 0 }),
-      ),
-    ),
+    exitCode: Effect.succeed(code),
+    exitStatus: Effect.succeed({ _tag: "Exited", code }),
     isRunning: Effect.succeed(false),
     kill: () => Effect.void,
     stdin: Sink.drain,

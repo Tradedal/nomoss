@@ -371,6 +371,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-api.json",
+      "management": {
+        "module": "apigatewayv2/api",
+        "export": "GatewayApiPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "37a4a489f3072cbf7fdb4913440a3b5887816604c0b877e6c150184e5cbca55f"
     },
@@ -385,6 +389,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-integration.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayIntegrationPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "8b8cbc049eb3625b75144520c05c28498e936d6a4170aaa2f61490b08affedb3"
     },
@@ -395,22 +403,38 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-route.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayRoutePolicy"
+      },
       "relationshipValuePrefixes": { "Target": "integrations/" },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c6c9119fb6aec601c0f8b675bcf8ce7298f270fb7fe7e237284fd206c3647c05"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-stage.json",
+      "management": {
+        "module": "apigatewayv2/stage",
+        "export": "GatewayStagePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "d257a8bc9dbb7e6c47f3396fc4021a60b5cb9cf7920117a3187d1f8f6c2b30e8"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-apimapping.json",
+      "management": {
+        "module": "apigatewayv2/apiMapping",
+        "export": "ApiMappingPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "9d6ccc289e73a3c32644288cbf04952733a5b0c94ef2eaaad1a132b4a1f41bc6"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-authorizer.json",
+      "management": {
+        "module": "apigatewayv2/routing",
+        "export": "GatewayAuthorizerPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "6f2e4de42cba36e5677311f0b1b5e7af6367e1c495ed94f6e428f2f1529fe8d9"
     },
@@ -421,6 +445,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-apigatewayv2-domainname.json",
+      "management": {
+        "module": "apigatewayv2/domainName",
+        "export": "GatewayDomainNamePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "842a0b499246b3aaa17c1660df54a9c0f4e32ee1c26129340767c480157c575d"
     },
@@ -1011,6 +1039,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-dynamodb-table.json",
+      "management": {
+        "module": "dynamodb/table",
+        "export": "DynamoDBTablePolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "c8ddc8141afab41bddceaae5ad368109be24890d68a0c4637fe71b450f0db490",
       "corrections": [
@@ -1299,6 +1331,10 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-ec2-vpcendpoint.json",
+      "management": {
+        "module": "ec2/vpcEndpoint",
+        "export": "VpcEndpointPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "ffce6f406713227a168e986953f431096f6ca5f12e5dca69bce7149915a44790"
     },
@@ -1535,16 +1571,29 @@
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpool.json",
+      "management": {
+        "module": "cognito/userPool",
+        "export": "UserPoolPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "426349712c9b66a3fc28aa0fbf2b52b75d5b125273a237aba489f121ec8309e5"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpoolclient.json",
+      "management": {
+        "module": "cognito/userPoolClient",
+        "export": "UserPoolClientPolicy"
+      },
+      "stateSecretOutputKeys": ["ClientSecret"],
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "0ed7c9358804bf2f53e28afc5173d45bdbc76abce35536f88e2f426587c9a3c8"
     },
     {
       "specification": "refs/aws-cdk-service-spec/sources/CloudFormationSchema/us-east-1/aws-cognito-userpooldomain.json",
+      "management": {
+        "module": "cognito/userPoolDomain",
+        "export": "UserPoolDomainPolicy"
+      },
       "revision": "43c6b9e2fc6ef24d010a9bafbd024b71bd22971f",
       "sha256": "694b7905d5c1dd0884097073cdd4e10131768957ccc6bf61dffd029366efbab2"
     },
@@ -1600,6 +1649,16 @@
     }
   ],
   "relationshipOverrides": {
+    "AWS::ApiGatewayV2::ApiMapping": {
+      "relationships": {
+        "Stage": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::Stage",
+            "propertyPath": "/properties/StageName"
+          }
+        ]
+      }
+    },
     "AWS::SQS::QueueInlinePolicy": {
       "relationships": {
         "Queue": [
@@ -1612,6 +1671,18 @@
     },
     "AWS::Route53::RecordSet": {
       "relationships": {
+        "AliasTarget/DNSName": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::DomainName",
+            "propertyPath": "/properties/RegionalDomainName"
+          }
+        ],
+        "AliasTarget/HostedZoneId": [
+          {
+            "cloudformationType": "AWS::ApiGatewayV2::DomainName",
+            "propertyPath": "/properties/RegionalHostedZoneId"
+          }
+        ],
         "HostedZoneId": [
           {
             "cloudformationType": "AWS::Route53::HostedZone",
@@ -1773,12 +1844,82 @@
         ]
       }
     },
+    "AWS::ApiGatewayV2::Api": {
+      "relationships": {
+        "CredentialsArn": [
+          {
+            "cloudformationType": "AWS::IAM::Role",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::DomainName": {
+      "relationships": {
+        "DomainNameConfigurations/CertificateArn": [
+          {
+            "cloudformationType": "AWS::CertificateManager::Certificate",
+            "propertyPath": "/properties/Id"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::Authorizer": {
+      "relationships": {
+        "JwtConfiguration/Issuer": [
+          {
+            "cloudformationType": "AWS::Cognito::UserPool",
+            "propertyPath": "/properties/ProviderURL"
+          }
+        ],
+        "JwtConfiguration/Audience": [
+          {
+            "cloudformationType": "AWS::Cognito::UserPoolClient",
+            "propertyPath": "/properties/ClientId"
+          }
+        ]
+      }
+    },
+    "AWS::ApiGatewayV2::Integration": {
+      "relationships": {
+        "CredentialsArn": [
+          {
+            "cloudformationType": "AWS::IAM::Role",
+            "propertyPath": "/properties/Arn"
+          }
+        ]
+      }
+    },
+    "AWS::Cognito::UserPoolDomain": {
+      "relationships": {
+        "UserPoolId": [
+          {
+            "cloudformationType": "AWS::Cognito::UserPool",
+            "propertyPath": "/properties/UserPoolId"
+          }
+        ]
+      }
+    },
     "AWS::ApiGatewayV2::Stage": {
       "relationships": {
         "ApiId": [
           {
             "cloudformationType": "AWS::ApiGatewayV2::Api",
             "propertyPath": "/properties/ApiId"
+          }
+        ]
+      }
+    },
+    "AWS::Lambda::Function": {
+      "relationships": {
+        "VpcConfig/SecurityGroupIds": [
+          {
+            "cloudformationType": "AWS::EC2::SecurityGroup",
+            "propertyPath": "/properties/Id"
+          },
+          {
+            "cloudformationType": "AWS::EC2::VPC",
+            "propertyPath": "/properties/DefaultSecurityGroup"
           }
         ]
       }

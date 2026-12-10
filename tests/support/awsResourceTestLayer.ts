@@ -108,8 +108,11 @@ export class AwsResponseFixture extends Context.Service<AwsResponseFixture>()(
         http,
         associateCertificate: acm.associate,
         setLambdaConfiguration: lambda.setConfiguration,
+        setLambdaReadinessReads: lambda.setReadinessReads,
+        rejectLambdaCreate: lambda.rejectCreate,
         rejectNextLambdaTagWrite: lambda.rejectNextTagWrite,
         rejectSubnetCidr: ec2.rejectSubnetCidr,
+        setLambdaInterface: ec2.setLambdaInterface,
       };
     }),
   },

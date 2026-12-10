@@ -1,5 +1,9 @@
+import { AwsServiceError } from "@nomoss/aws/model";
 import { makeRoute53Client } from "@nomoss/aws/route-53";
-import type { ChangeInfo } from "@nomoss/aws/route-53/schemas";
+import type {
+  ChangeInfo,
+  ChangeResourceRecordSetsRequest,
+} from "@nomoss/aws/route-53/schemas";
 import {
   Context,
   Effect,
@@ -60,6 +64,27 @@ export class Route53Changes extends Context.Service<Route53Changes>()(
       const route53 = yield* makeRoute53Client;
       const stabilization = yield* ResourceStabilization;
       const bareChangeId = bareRoute53Id("/change/");
+      const pendingChangeSchedule = stabilization.retrySchedule(
+        AwsServiceError.hasCode("PriorRequestNotComplete"),
+        "2 minutes",
+      );
+
+      /**
+       * Route 53 can reject a batch while it is processing a previous
+       * request for the same zone. Retry that rejection with the same batch.
+       * The returned change ID lets the caller confirm propagation.
+       *
+       * @see ../../../../refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json (PriorRequestNotComplete)
+       */
+      const submit = Effect.fn("Route53Changes.submit")(
+        (request: ChangeResourceRecordSetsRequest) =>
+          route53.changeResourceRecordSets(request).pipe(
+            Effect.retry(pendingChangeSchedule),
+            Effect.flatMap(({ ChangeInfo }) =>
+              Schema.decodeEffect(changeId)(ChangeInfo.Id),
+            ),
+          ),
+      );
 
       /**
        * Supply the change ID from the mutation response. A provider failure
@@ -91,7 +116,7 @@ export class Route53Changes extends Context.Service<Route53Changes>()(
         );
       });
 
-      return { waitForSync };
+      return { submit, waitForSync };
     }),
   },
 ) {
