@@ -6,6 +6,7 @@ import {
   Effect,
   Exit,
   Fiber,
+  Function as Fn,
   Graph,
   HashMap,
   Layer,
@@ -23,7 +24,6 @@ import {
   type ResourceApplyPlan,
   type ResourceApplyResult,
   type ResourceDestroyPlan,
-  type ResourceDestroyResult,
   type ResourcePreparedStack,
   type ResourceReconcileResult,
   ResourceStackLifecycle,
@@ -154,15 +154,13 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
 
       yield* Effect.addFinalizer(() => Ref.set(records, Option.none()));
 
+      const runtimeClosed = (stackName: string) =>
+        new ResourcePlanUnavailable({ stackName, reason: "RuntimeClosed" });
+
       const openRecords = (stackName: string) =>
         Ref.get(records).pipe(
-          Effect.flatMap(Effect.fromOption),
-          Effect.mapError(
-            () =>
-              new ResourcePlanUnavailable({
-                stackName,
-                reason: "RuntimeClosed",
-              }),
+          Effect.flatMap((open) =>
+            Effect.fromOption(open, () => runtimeClosed(stackName)),
           ),
         );
 
@@ -170,9 +168,14 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
         record: ResourcePreparedStack,
         status: "Available" | "Used" = "Available",
       ) =>
-        Ref.update(
+        Ref.getAndUpdate(
           records,
           Option.map((open) => HashMap.set(open, record, status)),
+        ).pipe(
+          Effect.flatMap((open) =>
+            Effect.fromOption(open, () => runtimeClosed(record.stackName)),
+          ),
+          Effect.asVoid,
         );
 
       const ownedRecord = (record: ResourcePreparedStack) =>
@@ -205,56 +208,36 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
         );
 
       /**
-       * A reviewed plan can wait behind another operation. Check it again
-       * under the permit so only one caller can start executing it. Shutdown
-       * stops the work through Effect.forkIn, and caller cancellation stops it
-       * through the acquireUseRelease finalizer.
+       * A declaration and subsequent operations share the same resource
+       * registry. Hold the permit through scope cleanup so another operation
+       * cannot use a partial declaration. Closing the application interrupts
+       * active work, and releasing the joined fiber handles caller cancellation.
        *
-       * See “Fork in Specific Scope” in the Effect v4 guide
-       * concurrency/fibers.mdx and acquireUseRelease in Effect.ts.
+       * @see ../../../refs/effect/packages/effect/src/Effect.ts (scoped, forkIn, and acquireUseRelease)
+       * @see ../../../refs/effect/packages/effect/src/Semaphore.ts (withPermit)
        */
-      // CLEANUP_Q [manual-effect-channels] Compose the permit and scoped fork with the inferred operation before Effect.acquireUseRelease joins it.
-      const runInApplication = Effect.fnUntraced(function* <A, E, R>(
-        record: ResourcePreparedStack,
-        operation: Effect.Effect<A, E, R>,
-      ) {
-        yield* ownedRecord(record);
-
-        return yield* Effect.acquireUseRelease(
-          operation.pipe(
-            Effect.catchCause((cause) =>
+      const runInApplication = (stackName: string) =>
+        Fn.flow(
+          Effect.scoped,
+          (operation) =>
+            Effect.catchCause(operation, (cause) =>
               Effect.failCause(
                 Cause.annotate(
                   cause,
-                  Context.make(ResourceStackName, record.stackName),
+                  Context.make(ResourceStackName, stackName),
                 ),
               ),
             ),
-            Effect.scoped,
-            execution.withPermit,
-            Effect.forkIn(owner),
-          ),
-          Fiber.join,
-          Fiber.interrupt,
-        );
-      });
-
-      // CLEANUP_Q [manual-effect-channels] Compose the ownership check with Effect.andThen inside the permitted operation.
-      const runOwned = <A, E, R>(
-        record: ResourcePreparedStack,
-        operation: Effect.Effect<A, E, R>,
-      ) =>
-        runInApplication(
-          record,
-          ownedRecord(record).pipe(Effect.andThen(operation)),
+          execution.withPermit,
+          Effect.forkIn(owner),
+          (acquire) =>
+            Effect.acquireUseRelease(acquire, Fiber.join, Fiber.interrupt),
         );
 
-      // CLEANUP_Q [manual-effect-channels] Compose the plan claim with Effect.andThen inside the permitted operation.
-      const runPlan = <A, E, R>(
-        plan: ResourceApplyPlan | ResourceDestroyPlan,
-        operation: Effect.Effect<A, E, R>,
-      ) =>
-        runInApplication(plan, claimPlan(plan).pipe(Effect.andThen(operation)));
+      const runOwned = (record: ResourcePreparedStack) =>
+        Fn.flow(runInApplication(record.stackName), (use) =>
+          Effect.andThen(ownedRecord(record), use),
+        );
 
       /**
        * The Stack service method registers the application's resources and
@@ -262,40 +245,39 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
        * callback that apply evaluates after it saves provider outputs.
        */
       // CLEANUP_Q [manual-effect-channels] Infer declaration channels where the declaration is composed with preparation in the open scope.
-      const Stack = Effect.fn("ResourceStackOperations.Stack")(function* <
-        Output,
-        Error,
-        Requirements,
-      >(
-        stackName: string,
-        declaration: Effect.Effect<() => Output, Error, Requirements>,
-      ) {
-        yield* openRecords(stackName);
+      const Stack = Effect.fn("ResourceStackOperations.Stack")(
+        function* <Output, Error, Requirements>(
+          stackName: string,
+          declaration: Effect.Effect<() => Output, Error, Requirements>,
+        ) {
+          yield* openRecords(stackName);
 
-        yield* execution.takeScoped(1);
-        yield* openRecords(stackName);
+          // A failed declaration must clear partial registrations before another
+          // command can acquire the graph. Effect runs scope finalizers in reverse
+          // order; see resource-management/scope.mdx in the Effect v4 guide.
+          yield* Effect.addFinalizer((exit) =>
+            graph.reset.pipe(Effect.when(Effect.succeed(Exit.isFailure(exit)))),
+          );
 
-        // A failed declaration must clear partial registrations before another
-        // command can acquire the graph. Effect runs scope finalizers in reverse
-        // order; see resource-management/scope.mdx in the Effect v4 guide.
-        yield* Effect.addFinalizer((exit) =>
-          graph.reset.pipe(Effect.when(Effect.succeed(Exit.isFailure(exit)))),
-        );
+          yield* graph.reset;
 
-        yield* graph.reset;
+          const output = yield* declaration;
+          const stack = yield* lifecycle.prepare(stackName);
 
-        const output = yield* declaration;
-        const stack = yield* lifecycle.prepare(stackName);
+          const prepared: ResourceApplicationPreparation<Output> = {
+            ...stack,
+            output,
+          };
 
-        const prepared: ResourceApplicationPreparation<Output> = {
-          ...stack,
-          output,
-        };
+          yield* retain(prepared);
 
-        yield* retain(prepared);
-
-        return prepared;
-      }, Effect.scoped);
+          return prepared;
+        },
+        (operation, stackName) =>
+          openRecords(stackName).pipe(
+            Effect.andThen(runInApplication(stackName)(operation)),
+          ),
+      );
 
       /**
        * The planPrepared service method plans an owned preparation without
@@ -315,7 +297,11 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
 
           return planned;
         },
-        (operation, prepared) => runOwned(prepared, operation),
+        (operation, prepared) =>
+          ownedRecord(prepared).pipe(
+            Effect.andThen(operation),
+            runOwned(prepared),
+          ),
       );
 
       /**
@@ -345,7 +331,8 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
 
           return result;
         },
-        (operation, planned) => runPlan(planned, operation),
+        (operation, planned) =>
+          claimPlan(planned).pipe(Effect.andThen(operation), runOwned(planned)),
       );
 
       /**
@@ -364,7 +351,11 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
 
           return planned;
         },
-        (operation, prepared) => runOwned(prepared, operation),
+        (operation, prepared) =>
+          ownedRecord(prepared).pipe(
+            Effect.andThen(operation),
+            runOwned(prepared),
+          ),
       );
 
       /**
@@ -375,7 +366,10 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
       const destroyPrepared = Effect.fn(
         "ResourceStackOperations.destroyPrepared",
       )((planned: ResourceDestroyPlan) =>
-        runPlan(planned, lifecycle.destroyPlan(planned)),
+        claimPlan(planned).pipe(
+          Effect.andThen(lifecycle.destroyPlan(planned)),
+          runOwned(planned),
+        ),
       );
 
       /**
@@ -395,7 +389,10 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
        */
       const reconcile = Effect.fn("ResourceStackOperations.reconcile")(
         (prepared: ResourcePreparedStack) =>
-          runOwned(prepared, lifecycle.reconcile(prepared)),
+          ownedRecord(prepared).pipe(
+            Effect.andThen(lifecycle.reconcile(prepared)),
+            runOwned(prepared),
+          ),
       );
 
       /**
@@ -443,22 +440,24 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
       const renderDependencies = Effect.fn(
         "ResourceStackOperations.renderDependencies",
       )((prepared: ResourcePreparedStack) =>
-        runOwned(
-          prepared,
-          Effect.forEach(Graph.topo(prepared.desired), ([, node]) =>
-            graph.dependencyEdgesOf(prepared.desired, node.key).pipe(
-              Effect.map((edges) => ({
-                node,
-                prerequisites: Arr.dedupe(
-                  Arr.map(edges, (edge) => edge.source.logicalId),
-                ),
-              })),
-            ),
-          ).pipe(
-            Effect.flatMap((resources) =>
-              renderer.renderDependencies(prepared.stackName, resources),
+        ownedRecord(prepared).pipe(
+          Effect.andThen(() =>
+            Effect.forEach(Graph.topo(prepared.desired), ([, node]) =>
+              graph.dependencyEdgesOf(prepared.desired, node.key).pipe(
+                Effect.map((edges) => ({
+                  node,
+                  prerequisites: Arr.dedupe(
+                    Arr.map(edges, (edge) => edge.source.logicalId),
+                  ),
+                })),
+              ),
+            ).pipe(
+              Effect.flatMap((resources) =>
+                renderer.renderDependencies(prepared.stackName, resources),
+              ),
             ),
           ),
+          runOwned(prepared),
         ),
       );
 
@@ -501,6 +500,21 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
         ),
       );
 
+      const renderAppliedPlan = Effect.fnUntraced(function* <Output>(
+        planned: ResourceApplicationPlan<Output>,
+      ) {
+        const [duration, { result, summary }] = yield* Effect.gen(function* () {
+          const summary = yield* renderer.watchProgress(planned.stackName);
+          const result = yield* applyPrepared(planned);
+
+          return { result, summary };
+        }).pipe(Effect.scoped, Effect.timed);
+
+        yield* summary(result, duration);
+
+        return result;
+      });
+
       /**
        * The renderApply service method returns evaluated application outputs
        * and displays deployment totals with the time spent applying the plan.
@@ -512,13 +526,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
         function* <Output>(prepared: ResourceApplicationPreparation<Output>) {
           const planned = yield* planPrepared(prepared);
 
-          const result: ResourceApplicationResult<Output> =
-            yield* renderer.watchProgress(
-              planned.stackName,
-              applyPrepared(planned),
-            );
-
-          return result;
+          return yield* renderAppliedPlan(planned);
         },
       );
 
@@ -534,13 +542,7 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
           Match.orElse(() => renderer.renderPlan(planned)),
         );
 
-        const result: ResourceApplicationResult<Output> =
-          yield* renderer.watchProgress(
-            planned.stackName,
-            applyPrepared(planned),
-          );
-
-        return result;
+        return yield* renderAppliedPlan(planned);
       });
 
       /**
@@ -633,10 +635,16 @@ export class ResourceStackOperations extends Context.Service<ResourceStackOperat
             plan: planned.plan,
           });
 
-          const result: ResourceDestroyResult = yield* renderer.watchProgress(
-            planned.stackName,
-            destroyPrepared(planned),
-          );
+          const [duration, { result, summary }] = yield* Effect.gen(
+            function* () {
+              const summary = yield* renderer.watchProgress(planned.stackName);
+              const result = yield* destroyPrepared(planned);
+
+              return { result, summary };
+            },
+          ).pipe(Effect.scoped, Effect.timed);
+
+          yield* summary(result, duration);
 
           return result;
         },

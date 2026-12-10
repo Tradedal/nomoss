@@ -8,6 +8,7 @@ import {
   Context,
   Deferred,
   Effect,
+  Exit,
   Fiber,
   Layer,
   Match,
@@ -15,6 +16,7 @@ import {
   Record,
   Redacted,
   Ref,
+  Scope,
   Sink,
   Stream,
   Struct,
@@ -1488,6 +1490,40 @@ const runtime = queueStackRuntime.pipe(
   Layer.provide(provider),
   Layer.provideMerge(Layer.effect(QueueResponses, Deferred.make<void>())),
   Layer.provideMerge(ConfigProvider.layer(ConfigProvider.fromUnknown({}))),
+);
+
+it.effect("Closing the stack runtime stops a declaration in progress", () =>
+  Effect.gen(function* () {
+    const scope = yield* Effect.acquireRelease(Scope.make(), (scope) =>
+      Scope.close(scope, Exit.void),
+    );
+    const services = yield* Layer.buildWithScope(runtime, scope);
+    const stacks = Context.get(services, ResourceStackOperations);
+
+    const declared = yield* Deferred.make<void>();
+    const finish = yield* Deferred.make<void>();
+
+    const work = yield* stacks
+      .Stack(
+        "shutdown-while-declaring",
+        AWSQueue({
+          logicalId: "Orders",
+          props: { QueueName: "orders" },
+        }).pipe(
+          Effect.tap(() => Deferred.succeed(declared, undefined)),
+          Effect.tap(() => Deferred.await(finish)),
+          Effect.map((queue) => () => queue.QueueUrl),
+        ),
+      )
+      .pipe(Effect.provideContext(services), Effect.forkScoped);
+    yield* Deferred.await(declared);
+
+    yield* Scope.close(scope, Exit.void);
+    yield* Deferred.succeed(finish, undefined);
+    const result = yield* Fiber.await(work);
+
+    assert.isTrue(Exit.hasInterrupts(result));
+  }),
 );
 
 const schedulingResources = Effect.fnUntraced(function* () {
