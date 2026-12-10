@@ -26,6 +26,7 @@ Use one branch per deliverable and validate the files in each proposed commit be
 - [x] Regenerate the Stripe client and use the shared module publisher. Source `feat/acm-cloudfront-policies`, commit `c5b3e4cb`; merged into `dev` at `7ffcd5ca`. The Stripe and module publisher suites passed 10 tests on the merge.
 - [x] Add the Items API example for Nomoss and CDK. The Lambda environment and IAM policy declarations use the DynamoDB resource's selected outputs. Source `feat/acm-cloudfront-policies`, commit `1295b08e`; merged into `dev` at `a2852cfd`. The earlier live runs are recorded in [the resource lifecycle tracker](dev-attempts_resource-output-references-and-aws-lifecycle.md).
 - [x] Add the paired SDK benchmarks and update the SDK transport diagram. Source `feat/acm-cloudfront-policies`, commits `dccbe95a` and `8ab17444`; merged into `dev` at `7ae7f449` and `f59f4af3`. Both local bundle checks passed. The compiler fix for the split XML reader is commit `cae31bc4`, merged at `233360d3`.
+- [x] Use a static import for the XML reader. Source `feat/acm-cloudfront-policies`, commit `e3dadcc4`; merged into `dev` at `b801d5d6`. Scoped lint and all 140 non-integration tests passed on the merge.
 
 ## Tasks
 
